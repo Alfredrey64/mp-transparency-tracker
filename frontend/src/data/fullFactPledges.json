@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30",
+ "generatedAt": "2026-12-01",
  "source": "https://fullfact.org/government-tracker/",
  "pledges": [
   {
@@ -589,6 +589,13 @@
    "pledge": "Ending the wasteful Migration and Economic Development partnership with Rwanda",
    "status": "achieved",
    "updated": "2026-09-24"
+  },
+  {
+   "slug": "net-migration-fall-labour-government",
+   "area": "Migration",
+   "pledge": "Labour will reduce net migration",
+   "status": "appears-on-track",
+   "updated": "2026-12-01"
   },
   {
    "slug": "1000-additional-returns-enforcement-staff",
