@@ -12,107 +12,8 @@ X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:634da270a56be782@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
-DTSTART:20261201T092500Z
-DTEND:20261201T102500Z
-SUMMARY:Visitor Levy (England) Bill
-LOCATION:Commons\, General Committee
-DESCRIPTION:A committee going through a bill line by line.\nParliament list
- s a start time but not an end time\, so this is shown as one hour.\nMore o
- n Domesday Live: https://domesdaylive.co.uk/thisWeek/ahead
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:7590f79a08550a4b@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
-DTSTART:20261201T140000Z
-DTEND:20261201T150000Z
-SUMMARY:Visitor Levy (England) Bill
-LOCATION:Commons\, General Committee
-DESCRIPTION:A committee going through a bill line by line.\nParliament list
- s a start time but not an end time\, so this is shown as one hour.\nMore o
- n Domesday Live: https://domesdaylive.co.uk/thisWeek/ahead
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:50b4fbf9dea3e783@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261201
-DTEND;VALUE=DATE:20261202
-SUMMARY:Armed Forces Bill: consideration of Commons amendments (dinner brea
- k business around 7.30pm)
-LOCATION:Lords
-DESCRIPTION:A stage of a bill in this House.\nBill page: https://bills.parl
- iament.uk/Bills/4065\nMore on Domesday Live: https://domesdaylive.co.uk/th
- isWeek/ahead
-TRANSP:TRANSPARENT
-URL:https://bills.parliament.uk/Bills/4065
-END:VEVENT
-BEGIN:VEVENT
-UID:c444026620acb35d@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261201
-DTEND;VALUE=DATE:20261202
-SUMMARY:Courts and Tribunals Bill: report stage (part one)
-LOCATION:Lords
-DESCRIPTION:A stage of a bill in this House.\nBill page: https://bills.parl
- iament.uk/Bills/4083\nMore on Domesday Live: https://domesdaylive.co.uk/th
- isWeek/ahead
-TRANSP:TRANSPARENT
-URL:https://bills.parliament.uk/Bills/4083
-END:VEVENT
-BEGIN:VEVENT
-UID:7604ad12a8988048@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261201
-DTEND;VALUE=DATE:20261202
-SUMMARY:Courts and Tribunals Bill: report stage (part two)
-LOCATION:Lords
-DESCRIPTION:A stage of a bill in this House.\nBill page: https://bills.parl
- iament.uk/Bills/4083\nMore on Domesday Live: https://domesdaylive.co.uk/th
- isWeek/ahead
-TRANSP:TRANSPARENT
-URL:https://bills.parliament.uk/Bills/4083
-END:VEVENT
-BEGIN:VEVENT
-UID:8648890257b6c777@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261201
-DTEND;VALUE=DATE:20261202
-SUMMARY:Finance Bill: Committee of the Whole House Rates of alcohol duty (C
- lause 83\; and any new Clauses or new Schedules relating to the subject ma
- tter of that Clause) (up to two hours after the start of proceedings on th
- e Bill)\; Environmental taxes (Clauses 90\, and 92 to 95\; and any new Cla
- uses or new Schedules relating to the subject matter of those Clauses) (up
-  to four hours after the start of proceedings on the Bill)\; High value co
- uncil tax surcharge (Clauses 97 to 115 and Schedules 12 and 13\; and any n
- ew Clauses or new Schedules relating to the subject matter of those Clause
- s and Schedules) (up to six hours after the start of proceedings on the Bi
- ll)
-LOCATION:Commons
-DESCRIPTION:A stage of a bill in this House.\nBill page: https://bills.parl
- iament.uk/Bills/4316\nMore on Domesday Live: https://domesdaylive.co.uk/th
- isWeek/ahead
-TRANSP:TRANSPARENT
-URL:https://bills.parliament.uk/Bills/4316
-END:VEVENT
-BEGIN:VEVENT
-UID:596792aeef4eceb1@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261202
-DTEND;VALUE=DATE:20261203
-SUMMARY:Northern Ireland Troubles Bill: second reading
-LOCATION:Lords
-DESCRIPTION:A stage of a bill in this House.\nBill page: https://bills.parl
- iament.uk/Bills/4022\nMore on Domesday Live: https://domesdaylive.co.uk/th
- isWeek/ahead
-TRANSP:TRANSPARENT
-URL:https://bills.parliament.uk/Bills/4022
-END:VEVENT
-BEGIN:VEVENT
 UID:f965eeeed6466b03@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART:20261203T113000Z
 DTEND:20261203T123000Z
 SUMMARY:Financial Services and Markets Bill [Lords]
@@ -124,7 +25,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:5c9a42cd1b7c2635@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART:20261203T113000Z
 DTEND:20261203T123000Z
 SUMMARY:Visitor Levy (England) Bill
@@ -136,7 +37,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:b1ee977e9c9d26ed@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART:20261203T140000Z
 DTEND:20261203T150000Z
 SUMMARY:Financial Services and Markets Bill [Lords]
@@ -148,7 +49,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:e5501c19918200f1@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART:20261203T140000Z
 DTEND:20261203T150000Z
 SUMMARY:Visitor Levy (England) Bill
@@ -160,7 +61,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ea6b5a5af253cb97@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
 SUMMARY:Energy Independence Bill: Second Reading
@@ -173,7 +74,7 @@ URL:https://bills.parliament.uk/Bills/4319
 END:VEVENT
 BEGIN:VEVENT
 UID:8c781b3792ff65c7@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Courts and Tribunals Bill: third reading
@@ -186,7 +87,7 @@ URL:https://bills.parliament.uk/Bills/4083
 END:VEVENT
 BEGIN:VEVENT
 UID:3400395853fc1d78@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Cyber Security and Resilience (Network and Information Systems) Bil
@@ -200,7 +101,7 @@ URL:https://bills.parliament.uk/Bills/4035
 END:VEVENT
 BEGIN:VEVENT
 UID:afc559535c3babd1@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:European Partnership Bill: Second Reading
@@ -213,7 +114,7 @@ URL:https://bills.parliament.uk/Bills/4337
 END:VEVENT
 BEGIN:VEVENT
 UID:8d9a03b82470abd8@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Public Office (Accountability) Bill: report stage
@@ -226,7 +127,7 @@ URL:https://bills.parliament.uk/Bills/4019
 END:VEVENT
 BEGIN:VEVENT
 UID:c3c1a9245e48165a@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART:20261208T092500Z
 DTEND:20261208T102500Z
 SUMMARY:Financial Services and Markets Bill [Lords]
@@ -238,7 +139,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:d2ba6cd1d44207ed@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART:20261208T092500Z
 DTEND:20261208T102500Z
 SUMMARY:Visitor Levy (England) Bill
@@ -250,7 +151,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:f373660a9c1387ea@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART:20261208T140000Z
 DTEND:20261208T150000Z
 SUMMARY:Financial Services and Markets Bill [Lords]
@@ -262,7 +163,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:77e56a943f9662b1@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART:20261208T140000Z
 DTEND:20261208T150000Z
 SUMMARY:Visitor Levy (England) Bill
@@ -273,11 +174,11 @@ DESCRIPTION:A committee going through a bill line by line.\nParliament list
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:64a70be77c182bb1@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+UID:7022046c5d63e21a@domesdaylive.co.uk
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
-SUMMARY:Health Bill: committee day (final day)
+SUMMARY:Health Bill: committee day (day 8)
 LOCATION:Lords
 DESCRIPTION:A stage of a bill in this House.\nBill page: https://bills.parl
  iament.uk/Bills/4124\nMore on Domesday Live: https://domesdaylive.co.uk/th
@@ -287,7 +188,7 @@ URL:https://bills.parliament.uk/Bills/4124
 END:VEVENT
 BEGIN:VEVENT
 UID:3ccfd98f49c0fb4d@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
 SUMMARY:Railways Bill: report stage (day 2)
@@ -300,7 +201,7 @@ URL:https://bills.parliament.uk/Bills/4030
 END:VEVENT
 BEGIN:VEVENT
 UID:19791692751405fc@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Representation of the People Bill: committee (day 5)
@@ -313,7 +214,7 @@ URL:https://bills.parliament.uk/Bills/4080
 END:VEVENT
 BEGIN:VEVENT
 UID:612b6ad0a24b6155@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART:20261210T113000Z
 DTEND:20261210T123000Z
 SUMMARY:Visitor Levy (England) Bill
@@ -325,7 +226,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ab39436b7cc41aaa@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART:20261210T140000Z
 DTEND:20261210T150000Z
 SUMMARY:Visitor Levy (England) Bill
@@ -337,7 +238,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:434303158328fee5@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART:20261211T100000Z
 DTEND:20261211T110000Z
 SUMMARY:Youth Justice Board for England and Wales (Restoration of Powers an
@@ -352,7 +253,7 @@ URL:https://bills.parliament.uk/Bills/4145
 END:VEVENT
 BEGIN:VEVENT
 UID:648f354fc411a8be@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Health and Disability Benefits Reform Bill [HL]: second reading
@@ -365,7 +266,7 @@ URL:https://bills.parliament.uk/Bills/4150
 END:VEVENT
 BEGIN:VEVENT
 UID:9d7a0da7787b31b7@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Mental Health Support (Sentence of Detention and Imprisonment for P
@@ -379,7 +280,7 @@ URL:https://bills.parliament.uk/Bills/4149
 END:VEVENT
 BEGIN:VEVENT
 UID:f30b24c4ef084891@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Regulated Professions (Freedom of Speech) Bill [HL]: second reading
@@ -392,7 +293,7 @@ URL:https://bills.parliament.uk/Bills/4148
 END:VEVENT
 BEGIN:VEVENT
 UID:2f5569125982147d@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Railways Bill: third reading
@@ -405,7 +306,7 @@ URL:https://bills.parliament.uk/Bills/4030
 END:VEVENT
 BEGIN:VEVENT
 UID:e8bfc51ff85d2e43@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Representation of the People Bill: committee (day 6)
@@ -418,7 +319,7 @@ URL:https://bills.parliament.uk/Bills/4080
 END:VEVENT
 BEGIN:VEVENT
 UID:f712ae8d32dd66ef@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART:20261215T092500Z
 DTEND:20261215T102500Z
 SUMMARY:Financial Services and Markets Bill [Lords]
@@ -430,7 +331,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:b18834214b6c2986@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART:20261215T140000Z
 DTEND:20261215T150000Z
 SUMMARY:Financial Services and Markets Bill [Lords]
@@ -442,7 +343,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:e160a5fb8caabbb7@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Railways Bill: report stage (day 2)
@@ -455,7 +356,7 @@ URL:https://bills.parliament.uk/Bills/4030
 END:VEVENT
 BEGIN:VEVENT
 UID:a43a331f96b078cc@domesdaylive.co.uk
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Representation of the People Bill: committee stage (day 7)

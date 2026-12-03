@@ -468,18 +468,18 @@
     "companyNumber": "06410885",
     "sicCode": "41100"
   },
-  "Strathgrove Ltd": {
-    "sector": "Construction & Property",
-    "source": "companies-house",
-    "companyName": "STRATHGROVE LIMITED",
-    "companyNumber": "00972224",
-    "sicCode": "41100"
-  },
   "Stamford Property Company Ltd": {
     "sector": "Construction & Property",
     "source": "companies-house",
     "companyName": "STAMFORD PROPERTY COMPANY LIMITED",
     "companyNumber": "03016148",
+    "sicCode": "41100"
+  },
+  "Strathgrove Ltd": {
+    "sector": "Construction & Property",
+    "source": "companies-house",
+    "companyName": "STRATHGROVE LIMITED",
+    "companyNumber": "00972224",
     "sicCode": "41100"
   },
   "Grantham Investments Ltd": {
