@@ -1,6 +1,7 @@
 import { useWatchlistChanges } from "../lib/useWatchlistChanges";
 import { useState, useEffect, useMemo } from "react";
-import { m as motion, useMotionValue, animate } from "motion/react";
+import { m as motion } from "motion/react";
+import { tween } from "../lib/tween";
 import { supabase } from "../supabaseClient";
 import { COLORS, FONT_DISPLAY, FONT_BODY, FONT_MONO, readable, solid } from "../theme";
 import { formatDate, partyColour, shortCategory, timeAgo } from "../lib/format";
@@ -75,17 +76,16 @@ function WatchlistNote({ onNavigate }) {
 
 function CountUp({ value }) {
   const [display, setDisplay] = useState(0);
-  const mv = useMotionValue(0);
 
   useEffect(() => {
     if (!value) return;
-    const controls = animate(mv, value, {
+    const controls = tween(0, value, {
       duration: 1,
       ease: "easeOut",
       onUpdate: (v) => setDisplay(Math.round(v)),
     });
     return () => controls.stop();
-  }, [value, mv]);
+  }, [value]);
 
   return <>{value ? display : "…"}</>;
 }

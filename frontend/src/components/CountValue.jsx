@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { animate, useInView } from "motion/react";
+import { useInView } from "motion/react";
+import { tween } from "../lib/tween";
 
 // A headline figure that counts up to its value the first time it scrolls into view. The text it settles on is exactly the text it was given
 // ("£39,200", "5.6 times", "32.7%"); a value that is not a plain figure, or a visitor who asks for less motion, just gets the text.
@@ -29,7 +30,7 @@ export default function CountValue({ children }) {
 
   useEffect(() => {
     if (!active || !inView) return undefined;
-    const controls = animate(0, parts.value, { duration: 1.1, ease: [0.22, 1, 0.36, 1], onUpdate: (v) => setText(show(parts, v)), onComplete: () => setText(children) });
+    const controls = tween(0, parts.value, { duration: 1.1, ease: [0.22, 1, 0.36, 1], onUpdate: (v) => setText(show(parts, v)), onComplete: () => setText(children) });
     return () => controls.stop();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active, inView, children]);

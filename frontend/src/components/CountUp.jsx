@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { animate, useInView, useReducedMotion } from "motion/react";
+import { useInView, useReducedMotion } from "motion/react";
+import { tween } from "../lib/tween";
 
 // A number that counts up to its value the first time it scrolls into view.
 // Shows the final value straight away for anyone who prefers reduced motion,
@@ -16,7 +17,7 @@ export default function CountUp({ value, format = (n) => Math.round(n).toLocaleS
 
   useEffect(() => {
     if (!inView || reduce) return;
-    const controls = animate(0, value, { duration, ease: "easeOut", onUpdate: setShown });
+    const controls = tween(0, value, { duration, ease: "easeOut", onUpdate: setShown });
     return () => controls.stop();
   }, [inView, reduce, value, duration]);
 

@@ -1,6 +1,7 @@
 /** @jsxImportSource react */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { animate, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
+import { tween } from "../../lib/tween";
 import { useGo } from "./useGo";
 import AnimatedValue from "./AnimatedValue";
 import { squarify } from "../../lib/treemap";
@@ -38,7 +39,7 @@ function useGlide(target, reduce) {
   const from = useRef(target);
   useEffect(() => {
     if (reduce) return undefined;
-    const c = animate(from.current, target, { duration: 1.2, ease: "easeInOut", onUpdate: (x) => { from.current = x; setV(x); } });
+    const c = tween(from.current, target, { duration: 1.2, ease: "easeInOut", onUpdate: (x) => { from.current = x; setV(x); } });
     return () => c.stop();
   }, [target, reduce]);
   return reduce ? target : v;
