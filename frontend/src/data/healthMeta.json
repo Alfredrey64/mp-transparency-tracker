@@ -1,16 +1,16 @@
 {
- "builtAt": "2026-11-19",
- "asAt": "2 November 2026",
+ "builtAt": "2026-12-04",
+ "asAt": "1 December 2026",
  "source": "https://www.cqc.org.uk/about-us/transparency/using-cqc-data",
- "places": 21522,
+ "places": 21505,
  "counts": {
-  "CH": 13604,
-  "GP": 6005,
+  "CH": 13594,
+  "GP": 5997,
   "CO": 133,
-  "HO": 1240,
-  "MH": 233,
-  "UC": 135,
-  "HS": 172
+  "HO": 1246,
+  "MH": 232,
+  "UC": 133,
+  "HS": 170
  },
  "tiles": 488
 }
