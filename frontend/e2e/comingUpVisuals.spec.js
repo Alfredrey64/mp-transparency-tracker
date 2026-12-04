@@ -61,6 +61,12 @@ for (const width of [1000, 375]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
     const names = await box.locator(".dd-name").evaluateAll((els) => els.map((e) => e.scrollWidth <= e.clientWidth));
     expect(names.every(Boolean)).toBe(true);
+    // Every dot sits on its own lane's clock: not below it, and not under the lane's name (a phone's button rules once pulled them out of place).
+    const stray = await box.locator(".dd-lane").evaluateAll((lanes) => lanes.flatMap((lane) => {
+      const track = lane.querySelector(".dd-track").getBoundingClientRect(), name = lane.querySelector(".dd-name").getBoundingClientRect();
+      return [...lane.querySelectorAll(".dd-dot i")].map((i) => i.getBoundingClientRect()).filter((r) => r.top < track.top - 1 || r.bottom > track.bottom + 1 || r.left < name.right - 1).length;
+    }));
+    expect(stray.every((n) => n === 0)).toBe(true);
     // A dot opens that entry, and Back returns to the day.
     await box.locator(".dd-dot").first().click();
     await expect(page.getByRole("button", { name: "Back to the day" })).toBeVisible();

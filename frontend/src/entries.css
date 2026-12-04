@@ -110,24 +110,23 @@
 .dd-legend li i { width: 10px; height: 10px; border-radius: 50%; }
 .dd-legend b { color: var(--c-ink); font-variant-numeric: lining-nums; }
 .dd-clock { container-type: inline-size; }
-.dd-plot { --row: 46px; --nw: 100px; display: grid; gap: 6px; }
-.dd-axis { position: relative; height: 16px; margin: 0 14px 0 var(--nw); }
+.dd-plot { --row: 46px; --nw: 100px; --dw: 44px; display: grid; gap: 6px; }
+.dd-axis { position: relative; height: 16px; margin: 0 14px 0 calc(var(--nw) + var(--dw) / 2); }
 .dd-axis span { position: absolute; transform: translateX(-50%); font: 700 11px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); font-variant-numeric: lining-nums; white-space: nowrap; }
 .dd-lane { display: grid; grid-template-columns: var(--nw) minmax(0, 1fr); align-items: stretch; }
 .dd-name { display: flex; align-items: center; padding-left: 9px; border-left: 4px solid var(--lc); border-radius: 3px 0 0 3px; font: 800 12.5px "Figures", "Public Sans", system-ui, sans-serif; color: var(--lc); }
-.dd-track { position: relative; height: calc(var(--rows) * var(--row) + 4px); margin-right: 14px; border-radius: 10px; background-color: color-mix(in srgb, var(--lc) 7%, var(--c-paper-card)); background-image: repeating-linear-gradient(to right, var(--c-hairline) 0 1px, transparent 1px calc(100% / var(--hrs))); }
-.dd-dot { position: absolute; top: calc(var(--r) * var(--row) + 6px); display: grid; justify-items: center; gap: 1px; width: 44px; margin-left: -22px; padding: 0; border: 0; background: none; color: var(--c-ink); cursor: pointer; font: inherit; }
+.dd-track { position: relative; height: calc(var(--rows) * var(--row) + 4px); margin: 0 14px 0 calc(var(--dw) / 2); border-radius: 10px; background-color: color-mix(in srgb, var(--lc) 7%, var(--c-paper-card)); background-image: repeating-linear-gradient(to right, var(--c-hairline) 0 1px, transparent 1px calc(100% / var(--hrs))); }
+.dd-dot { position: absolute; top: calc(var(--r) * var(--row) + 6px); display: grid; justify-items: center; gap: 1px; width: var(--dw); margin-left: calc(var(--dw) / -2); padding: 0; border: 0; background: none; color: var(--c-ink); cursor: pointer; font: inherit; }
 .dd-dot i { width: 18px; height: 18px; border-radius: 50%; background: var(--lc); border: 3px solid var(--c-paper-card); box-shadow: 0 0 0 1.5px var(--lc); transition: transform 0.18s var(--ease-out); }
 .dd-dot:hover i, .dd-dot:focus-visible i { transform: scale(1.25); }
 .dd-dot:focus-visible { outline: 2px solid var(--c-brand); outline-offset: 1px; border-radius: 8px; }
 .dd-t { font: 700 10.5px "Figures", "Public Sans", system-ui, sans-serif; font-variant-numeric: lining-nums; white-space: nowrap; }
 .dd-note { margin: 10px 0 0; font: 400 12.5px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 @container (max-width: 470px) {
-  .dd-plot { --row: 30px; --nw: 82px; }
+  .dd-plot { --row: 30px; --nw: 82px; --dw: 26px; }
   .dd-axis span:nth-child(even) { display: none; }
   .dd-name { font-size: 11px; padding-left: 6px; }
   .dd-t { display: none; }
-  .dd-dot { width: 26px; margin-left: -13px; }
 }
 @container (max-width: 330px) {
   .dd-axis span:nth-child(even) { display: inline; }

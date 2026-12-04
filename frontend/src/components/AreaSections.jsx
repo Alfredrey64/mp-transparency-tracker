@@ -945,13 +945,13 @@ function DatesLine({ contests, council }) {
   const stops = merged.slice(0, 4);
   const span = end - today;
   const at = (iso) => Math.min(100, Math.max(0, ((new Date(`${iso}T00:00:00Z`) - today) / span) * 100));
-  const years = [2027, 2028, 2029].filter((y) => at(`${y}-01-01`) > 12);
+  const years = [2027, 2028, 2029].filter((y) => at(`${y}-01-01`) > 16);
   return (
     <div className="ma-dates-line">
       <div className="ma-track" role="img" aria-label="A line from today to the general election, with the dates listed below marked on it">
         <i className="ma-track-line" />
         {years.map((y) => <span key={y} className="ma-track-year" style={{ left: `${at(`${y}-01-01`)}%` }}>{y}</span>)}
-        <b className="ma-track-dot ma-track-now" style={{ left: "0%" }}>Today</b>
+        <span className="ma-track-today">Today</span>
         {stops.map((s, n) => <b key={s.date} className="ma-track-dot" style={{ left: `${at(s.date)}%`, "--n": n + 1 }}>{n + 1}</b>)}
         <b className="ma-track-dot ma-track-ge" style={{ left: "100%", "--n": stops.length + 1 }}>{stops.length + 1}</b>
       </div>

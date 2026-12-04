@@ -32,8 +32,7 @@ function Card({ q, i }) {
         </div>
         <div className="iq-leaf" role="img" aria-label={`Latest report: ${q.report.what}, ${q.report.month} ${q.report.year}`}>
           <small>Latest report</small>
-          <b>{q.report.month}</b>
-          <strong>{q.report.year}</strong>
+          <span className="iq-date"><b>{q.report.month}</b><strong>{q.report.year}</strong></span>
           <em>{q.report.what}</em>
         </div>
       </header>

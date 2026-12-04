@@ -1,4 +1,5 @@
 /** @jsxImportSource react */
+import { useEffect, useRef, useState } from "react";
 import { layoutTimeline, LANE_COLOUR } from "../../lib/dayTimeline";
 import { KIND_GROUPS, groupOf, clock } from "../../lib/upcoming";
 import "../../entries.css";
@@ -24,12 +25,30 @@ function Mix({ items }) {
   );
 }
 
+// How far apart (in percent of the track) two dots in one row must be so they never touch: a dot, or on a wide clock a dot with its time label, over the track's real width.
+function useGap(ref) {
+  const [width, setWidth] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return undefined;
+    const watch = new ResizeObserver(() => setWidth(el.clientWidth));
+    watch.observe(el);
+    setWidth(el.clientWidth);
+    return () => watch.disconnect();
+  }, [ref]);
+  if (!width) return GAP;
+  const narrow = width <= 470;
+  const track = width - 28 - (narrow ? 82 + 13 : 100 + 22) - 14;
+  return Math.min(30, Math.max(GAP, ((narrow ? 24 : 48) / Math.max(120, track)) * 100));
+}
+
 function Clock({ items, open }) {
-  const lay = layoutTimeline(items, null, GAP);
+  const box = useRef(null);
+  const lay = layoutTimeline(items, null, useGap(box));
   if (!lay) return null;
   let k = 0;
   return (
-    <figure className="dd-card dd-clock">
+    <figure ref={box} className="dd-card dd-clock">
       <figcaption><b>When things start</b><span>Press a dot to read about it</span></figcaption>
       <div className="dd-plot">
         <div className="dd-axis" aria-hidden="true">
@@ -40,7 +59,7 @@ function Clock({ items, open }) {
             <span className="dd-name">{lane.name}</span>
             <div className="dd-track" style={{ "--hrs": lay.hours.length - 1 }}>
               {lane.dots.map(({ entry, at, row }) => (
-                <button key={entry.id} type="button" className="dd-dot" style={{ left: `${at}%`, "--r": row, "--k": k++ }} aria-haspopup="dialog" title={`${clock(entry.time)}: ${entry.title}`} onClick={(ev) => open(entry, ev.currentTarget)}>
+                <button key={entry.id} type="button" className="dd-dot" style={{ position: "absolute", left: `${at}%`, "--r": row, "--k": k++ }} aria-haspopup="dialog" title={`${clock(entry.time)}: ${entry.title}`} onClick={(ev) => open(entry, ev.currentTarget)}>
                   <i aria-hidden="true" />
                   <span className="dd-t" aria-hidden="true">{clock(entry.time)}</span>
                   <span className="sr-only">{clock(entry.time)}: {entry.title}</span>
