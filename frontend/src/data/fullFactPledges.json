@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03",
+ "generatedAt": "2026-12-04",
  "source": "https://fullfact.org/government-tracker/",
  "pledges": [
   {
@@ -358,6 +358,13 @@
    "pledge": "We will end the use of offshore trusts to avoid inheritance tax so that everyone who makes their home here in the UK pays their taxes here",
    "status": "achieved",
    "updated": "2026-05-20"
+  },
+  {
+   "slug": "good-growth-every-postcode",
+   "area": "Economy",
+   "pledge": "When I say we need good growth in every postcode, I mean every postcode across the whole of the UK.",
+   "status": "unclear-or-disputed",
+   "updated": "2026-12-03"
   },
   {
    "slug": "75-percent-ready-to-learn",

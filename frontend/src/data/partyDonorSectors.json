@@ -1,29 +1,26 @@
 {
-  "UNISON": {
-    "sector": "Trade Unions",
-    "source": "donor-status"
-  },
   "Unite the Union": {
     "sector": "Trade Unions",
     "source": "donor-status"
   },
-  "Flowidea Limited": {
-    "sector": "Finance & Banking",
-    "source": "companies-house-crn",
-    "companyName": "FLOWIDEA LIMITED",
-    "companyNumber": "02463564",
-    "sicCode": "64999"
+  "UNISON": {
+    "sector": "Trade Unions",
+    "source": "donor-status"
+  },
+  "Union of Shop, Distributive and Allied Workers (USDAW)": {
+    "sector": "Trade Unions",
+    "source": "donor-status"
   },
   "GMB": {
     "sector": "Trade Unions",
     "source": "donor-status"
   },
-  "The Westminster Foundation for Democracy Limited": {
+  "UK ONWARD THINKTANK LTD": {
     "sector": "Other / Uncategorised",
     "source": "companies-house-crn",
-    "companyName": "THE WESTMINSTER FOUNDATION FOR DEMOCRACY LIMITED",
-    "companyNumber": "02693163",
-    "sicCode": "84210"
+    "companyName": "UK ONWARD THINKTANK LTD",
+    "companyNumber": "11326052",
+    "sicCode": "94990"
   },
   "Dalglen (No 1811) Limited": {
     "sector": "Construction & Property",
@@ -32,19 +29,16 @@
     "companyNumber": "SC559988",
     "sicCode": "68209"
   },
+  "Communication Workers Union (CWU)": {
+    "sector": "Trade Unions",
+    "source": "donor-status"
+  },
   "Renewable Energy Partnerships Ltd": {
     "sector": "Construction & Property",
     "source": "companies-house-crn",
     "companyName": "RENEWABLE ENERGY PARTNERSHIPS LIMITED",
     "companyNumber": "04599328",
     "sicCode": "42220"
-  },
-  "Paul Mackings Consulting Limited": {
-    "sector": "Legal & Professional Services",
-    "source": "companies-house-crn",
-    "companyName": "PAUL MACKINGS CONSULTING LIMITED",
-    "companyNumber": "08586788",
-    "sicCode": "70229"
   },
   "Investors In Private Capital Ltd": {
     "sector": "Other / Uncategorised",
@@ -60,20 +54,19 @@
     "companyNumber": "16359847",
     "sicCode": "94920"
   },
-  "Communication Workers Union (CWU)": {
-    "sector": "Trade Unions",
-    "source": "donor-status"
-  },
-  "Eldridge Capital Management Services (UK) LTD": {
-    "sector": "Other / Uncategorised",
+  "Access Industries (UK) Ltd": {
+    "sector": "Legal & Professional Services",
     "source": "companies-house-crn",
-    "companyName": "ELDRIDGE CAPITAL MANAGEMENT SERVICES (UK) LIMITED",
-    "companyNumber": "15958977",
-    "sicCode": "64209"
+    "companyName": "ACCESS INDUSTRIES (UK) LIMITED",
+    "companyNumber": "05035508",
+    "sicCode": "74909"
   },
-  "Union of Shop, Distributive and Allied Workers (USDAW)": {
-    "sector": "Trade Unions",
-    "source": "donor-status"
+  "London AC Ltd": {
+    "sector": "Construction & Property",
+    "source": "companies-house-crn",
+    "companyName": "LONDON AC LIMITED",
+    "companyNumber": "10153269",
+    "sicCode": "43220"
   },
   "Lambeth Labour Group": {
     "sector": "Other / Uncategorised",
@@ -82,19 +75,54 @@
     "companyNumber": "10256879",
     "sicCode": "99999"
   },
-  "Charlie Parsons Creative Limited": {
+  "HEATHROW AIRPORT HOLDINGS LIMITED": {
     "sector": "Other / Uncategorised",
     "source": "companies-house-crn",
-    "companyName": "CHARLIE PARSONS CREATIVE LIMITED",
-    "companyNumber": "05943538",
-    "sicCode": "90030"
+    "companyName": "HEATHROW AIRPORT HOLDINGS LIMITED",
+    "companyNumber": "05757208",
+    "sicCode": "70100"
   },
-  "JB DRAX HONORE (UK) LIMITED": {
+  "Beacon Rock Limited": {
+    "sector": "Other / Uncategorised",
+    "source": "companies-house-crn",
+    "companyName": "BEACON ROCK LIMITED",
+    "companyNumber": "10660746",
+    "sicCode": "70100"
+  },
+  "KJ Costa Advisory Limited": {
+    "sector": "Legal & Professional Services",
+    "source": "companies-house-crn",
+    "companyName": "K J COSTA ADVISORY LTD",
+    "companyNumber": "07353802",
+    "sicCode": "70229"
+  },
+  "Golden Lane Securities Limited": {
+    "sector": "Construction & Property",
+    "source": "companies-house-crn",
+    "companyName": "GOLDEN LANE SECURITIES LIMITED",
+    "companyNumber": "01076848",
+    "sicCode": "68209"
+  },
+  "Bestway Wholesale Ltd": {
+    "sector": "Retail & Consumer",
+    "source": "companies-house-crn",
+    "companyName": "BESTWAY WHOLESALE LIMITED",
+    "companyNumber": "01207120",
+    "sicCode": "46390"
+  },
+  "FOUR GARDENS CAPITAL LIMITED": {
     "sector": "Finance & Banking",
     "source": "companies-house-crn",
-    "companyName": "JB DRAX HONORE (UK) LIMITED",
-    "companyNumber": "08137487",
-    "sicCode": "66220"
+    "companyName": "FOUR GARDENS CAPITAL LIMITED",
+    "companyNumber": "13395655",
+    "sicCode": "64205"
+  },
+  "TATTERSALLS LIMITED": {
+    "sector": "Retail & Consumer",
+    "source": "companies-house-crn",
+    "companyName": "TATTERSALLS LIMITED",
+    "companyNumber": "00791113",
+    "sicCode": "46230"
   },
   "Playscan Limited": {
     "sector": "Construction & Property",
@@ -103,6 +131,41 @@
     "companyNumber": "01966393",
     "sicCode": "41100"
   },
+  "Jersey House (Developments) Ltd": {
+    "sector": "Finance & Banking",
+    "source": "companies-house-crn",
+    "companyName": "JERSEY HOUSE (DEVELOPMENTS) LIMITED",
+    "companyNumber": "03340027",
+    "sicCode": "64304"
+  },
+  "RMB Associates Limited": {
+    "sector": "Legal & Professional Services",
+    "source": "companies-house-crn",
+    "companyName": "RMB ASSOCIATES LTD",
+    "companyNumber": "08823586",
+    "sicCode": "70229"
+  },
+  "GOLDEN ACRE FOODS LIMITED": {
+    "sector": "Retail & Consumer",
+    "source": "companies-house-crn",
+    "companyName": "GOLDEN ACRE FOODS LIMITED",
+    "companyNumber": "SC252388",
+    "sicCode": "46170"
+  },
+  "Jupiter Visual Communications LTD": {
+    "sector": "Chemicals & Manufacturing",
+    "source": "companies-house-crn",
+    "companyName": "JUPITER VISUAL COMMUNICATIONS LIMITED",
+    "companyNumber": "09041508",
+    "sicCode": "18129"
+  },
+  "Community Wind Power EBT Limited": {
+    "sector": "Other / Uncategorised",
+    "source": "companies-house-crn",
+    "companyName": "COMMUNITY WIND POWER EBT LIMITED",
+    "companyNumber": "13697724",
+    "sicCode": "82990"
+  },
   "Flow Lloyds HOLDCO Limited": {
     "sector": "Other / Uncategorised",
     "source": "companies-house-crn",
@@ -110,7 +173,14 @@
     "companyNumber": "15582638",
     "sicCode": "64209"
   },
-  "Communication Workers Union": {
+  "The Westminster Foundation for Democracy Limited": {
+    "sector": "Other / Uncategorised",
+    "source": "companies-house-crn",
+    "companyName": "THE WESTMINSTER FOUNDATION FOR DEMOCRACY LIMITED",
+    "companyNumber": "02693163",
+    "sicCode": "84210"
+  },
+  "Community Union": {
     "sector": "Trade Unions",
     "source": "donor-status"
   },
@@ -121,40 +191,40 @@
     "companyNumber": "04120606",
     "sicCode": "68209"
   },
-  "J C Bamford Excavators Ltd": {
-    "sector": "Chemicals & Manufacturing",
+  "ADAM MANAGEMENT HOLDINGS LTD": {
+    "sector": "Legal & Professional Services",
     "source": "companies-house-crn",
-    "companyName": "J.C. BAMFORD EXCAVATORS LIMITED",
-    "companyNumber": "00561597",
-    "sicCode": "28922"
+    "companyName": "ADAM MANAGEMENT HOLDINGS LTD",
+    "companyNumber": "13453522",
+    "sicCode": "70229"
   },
-  "VOLARE AVIATION LIMITED": {
-    "sector": "Transport & Logistics",
-    "source": "companies-house-crn",
-    "companyName": "VOLARE AVIATION LIMITED",
-    "companyNumber": "08557765",
-    "sicCode": "51102"
-  },
-  "J. T. LEAVESLEY (ALREWAS) LIMITED": {
-    "sector": "Retail & Consumer",
-    "source": "companies-house-crn",
-    "companyName": "J. T. LEAVESLEY (ALREWAS) LIMITED",
-    "companyNumber": "00931247",
-    "sicCode": "47300"
-  },
-  "Centrax Industries Ltd": {
+  "A.C. WORLDWIDE GROUP LTD": {
     "sector": "Other / Uncategorised",
     "source": "companies-house-crn",
-    "companyName": "CENTRAX INDUSTRIES LIMITED",
-    "companyNumber": "03955434",
+    "companyName": "A.C. WORLDWIDE GROUP LIMITED",
+    "companyNumber": "04513462",
     "sicCode": "70100"
   },
-  "TATTERSALLS LIMITED": {
+  "Trades Union Congress": {
+    "sector": "Trade Unions",
+    "source": "companies-house",
+    "companyName": "TRADES UNION CONGRESS FOR ENGLAND",
+    "companyNumber": "09921296",
+    "sicCode": "94200"
+  },
+  "Regatta Ltd": {
     "sector": "Retail & Consumer",
     "source": "companies-house-crn",
-    "companyName": "TATTERSALLS LIMITED",
-    "companyNumber": "00791113",
-    "sicCode": "46230"
+    "companyName": "REGATTA LTD",
+    "companyNumber": "01063450",
+    "sicCode": "46420"
+  },
+  "Panther Securities Plc": {
+    "sector": "Construction & Property",
+    "source": "companies-house-crn",
+    "companyName": "PANTHER SECURITIES P L C",
+    "companyNumber": "00293147",
+    "sicCode": "68100"
   },
   "THE JOSEPH ROWNTREE REFORM TRUST LIMITED": {
     "sector": "Other / Uncategorised",
@@ -163,6 +233,13 @@
     "companyNumber": "00357963",
     "sicCode": "94920"
   },
+  "Keltbray Built Environment Ltd": {
+    "sector": "Construction & Property",
+    "source": "companies-house-crn",
+    "companyName": "KELTBRAY BUILT ENVIRONMENT LIMITED",
+    "companyNumber": "12548732",
+    "sicCode": "42990"
+  },
   "Joseph Rowntree Reform Trust Ltd": {
     "sector": "Other / Uncategorised",
     "source": "companies-house-crn",
@@ -170,25 +247,11 @@
     "companyNumber": "00357963",
     "sicCode": "94920"
   },
-  "United Kingdom Sotheby's International Realty Limited": {
-    "sector": "Construction & Property",
-    "source": "companies-house-crn",
-    "companyName": "UNITED KINGDOM SOTHEBY'S INTERNATIONAL REALTY LIMITED",
-    "companyNumber": "01266162",
-    "sicCode": "68310"
-  },
-  "Nova Venture Holdings Ltd": {
+  "Centrax Industries Ltd": {
     "sector": "Other / Uncategorised",
     "source": "companies-house-crn",
-    "companyName": "NOVA VENTURE HOLDINGS LIMITED",
-    "companyNumber": "12582946",
+    "companyName": "CENTRAX INDUSTRIES LIMITED",
+    "companyNumber": "03955434",
     "sicCode": "70100"
-  },
-  "CPG Chester Ltd": {
-    "sector": "Construction & Property",
-    "source": "companies-house-crn",
-    "companyName": "CPG CHESTER LIMITED",
-    "companyNumber": "10932289",
-    "sicCode": "68209"
   }
 }
