@@ -56,6 +56,20 @@ if (cap) {
   if (end && end < now) moving.push({ name: "Energy page", problem: `shows a price cap that ended on ${cap[1]}. Update CAP_NOW in src/data/energy.js` });
 }
 
+// The Promises tracker: the verdict on each curated pledge comes straight from Full Fact's daily feed, but the sentence explaining it is written by hand. Say which sentences
+// Full Fact has moved on from since they were read, and which pledges have gone from Full Fact's list altogether.
+try {
+  const text = read("promises.js");
+  const readOn = /EXPLANATIONS_READ = "(\d{4}-\d{2}-\d{2})"/.exec(text)?.[1];
+  const feed = new Map(JSON.parse(read("fullFactPledges.json")).pledges.map((p) => [p.slug, p]));
+  for (const m of text.matchAll(/promise: "((?:[^"\\]|\\.)*)",\s+slug: "([^"]+)"/g)) {
+    const live = feed.get(m[2]);
+    const name = m[1].replace(/\\"/g, '"');
+    if (!live) moving.push({ name: "Promises tracker", problem: `"${name}" is no longer on Full Fact's list (${m[2]}). Find its new address or remove it from src/data/promises.js` });
+    else if (readOn && live.updated > readOn) moving.push({ name: "Promises tracker", problem: `Full Fact updated "${name}" on ${live.updated}, after its explanation was last read (${readOn}). Read https://fullfact.org/government-tracker/${m[2]}/, correct the "reality" sentence in src/data/promises.js, then set EXPLANATIONS_READ` });
+  }
+} catch { /* the data file is checked elsewhere */ }
+
 const files = [];
 (function walk(dir, rel = "") {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {

@@ -58,6 +58,16 @@
 .dp[data-go="1"] .dp-badge { animation: dpBadge 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 4.3s backwards; }
 @keyframes dpBadge { from { transform: scale(0) rotate(-40deg); opacity: 0; } }
 
+/* Side by side, the three stops share five rows (number, heading, picture, big words, small print), so each kind of text starts at the same height in every column however tall the pictures are. */
+@media (min-width: 781px) {
+  @supports (grid-template-rows: subgrid) {
+    .dp-path { grid-template-rows: auto auto minmax(0, 1fr) auto auto; row-gap: 10px; }
+    .dp-stop { grid-row: span 5; grid-template-rows: subgrid; align-content: stretch; }
+    .dp-stop > .dp-homes, .dp-stop > .dp-gate, .dp-stop > .dp-cal { align-self: center; }
+    .dp-stop > .dp-fig, .dp-stop > .dp-txt { align-self: start; }
+  }
+}
+
 @media (max-width: 780px) {
   .dp-path { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .dp-path::before { left: 17px; right: auto; top: 20px; bottom: 20px; width: 0; height: auto; border-top: 0; border-left: 3px dashed rgba(155, 190, 255, 0.4); }

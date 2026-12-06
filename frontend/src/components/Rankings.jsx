@@ -3,7 +3,7 @@ import { m as motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { supabase } from "../supabaseClient";
 import { fetchAllRows } from "../lib/supabasePagination";
 import { LoadFailedNote } from "./MpCards";
-import { COLORS, FONT_DISPLAY, FONT_BODY, FONT_MONO, PAGE_PADDING, readable, chip } from "../theme";
+import { COLORS, FONT_DISPLAY, FONT_BODY, FONT_NUMERIC, PAGE_PADDING, readable, chip } from "../theme";
 import { PageHeader } from "./shared";
 import WhatThisMeans, { Everyday } from "./WhatThisMeans";
 import { describeSpread } from "../lib/interpret";
@@ -12,6 +12,7 @@ import { partyColour, initials } from "../lib/format";
 import { IconRankings, IconSearch } from "./icons";
 import { withScrollPreserved } from "../lib/preserveScroll";
 import Loading from "./Loading";
+import "../rankings.css";
 
 // Independents and the Speaker don't sit under a party whip, so "voted
 // against the party majority" isn't a meaningful idea for them — the same
@@ -32,7 +33,7 @@ const EARNINGS_CATEGORIES = [
 
 const TOP_N = 30;
 
-function Avatar({ url, name, color, size = 36 }) {
+function Avatar({ url, name, color, size = 36, eager = false }) {
   const [errored, setErrored] = useState(false);
   if (!url || errored) {
     return (
@@ -47,7 +48,8 @@ function Avatar({ url, name, color, size = 36 }) {
     );
   }
   return (
-    <img loading="lazy" decoding="async"
+    <img loading={eager ? "eager" : "lazy"} decoding={eager ? "sync" : "async"}
+      width={size} height={size}
       src={url}
       alt=""
       onError={() => setErrored(true)}
@@ -185,7 +187,7 @@ function DistributionChart({ data, color, shownCount, formatValue, activeBin, on
               }}
             >
               <div style={{ width: 1, height: 5, background: COLORS.hairline, marginLeft: atStart ? 0 : atEnd ? "auto" : "50%" }} />
-              <div style={{ fontFamily: FONT_MONO, fontSize: 11, fontWeight: 600, color: COLORS.ink, marginTop: 4, whiteSpace: "nowrap" }}>
+              <div style={{ fontFamily: FONT_NUMERIC, fontVariantNumeric: "lining-nums tabular-nums", fontSize: 11, fontWeight: 650, color: COLORS.ink, marginTop: 4, whiteSpace: "nowrap" }}>
                 {formatValue({ value })}
               </div>
             </div>
@@ -219,41 +221,30 @@ function Medal({ rank, size = 26 }) {
 }
 
 // The top three on a podium: the tallest column in the middle, with the MP's face, their party's colour round it and a medal.
-function Podium({ entries, color, formatValue, maxValue, onSelectPolitician }) {
-  const reduce = useReducedMotion();
+// Each place has a fixed height (see rankings.css), so the podium is the same size on every tab and is revealed by clipping, which never moves the page.
+function Podium({ entries, color, formatValue, onSelectPolitician }) {
   const order = [entries[1], entries[0], entries[2]].filter(Boolean);
   return (
-    <div role="group" aria-label="The top three" style={{ display: "grid", gridTemplateColumns: `repeat(${order.length}, minmax(0, 1fr))`, gap: "clamp(6px, 2vw, 18px)", alignItems: "end", margin: "6px 0 22px", padding: "18px clamp(8px, 2vw, 22px) 0", borderRadius: 18, background: `radial-gradient(420px 220px at 50% 0%, ${color}26, transparent 70%)` }}>
+    <div role="group" aria-label="The top three" className="rk-pod" style={{ "--c": color }}>
       {order.map((entry) => {
         const p = entry.politician;
         const pColor = partyColour(p.party_colour, COLORS.inkSoft);
         const first = entry.rank === 1;
-        const height = 54 + Math.max(0.18, entry.value / maxValue) * (first ? 120 : 96);
-        const avatar = first ? 84 : 66;
         return (
-          <motion.button
-            key={p.id} type="button" onClick={() => onSelectPolitician(p)}
-            initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: first ? 0.05 : entry.rank === 2 ? 0.2 : 0.32, type: "spring", stiffness: 160, damping: 18 }}
-            whileHover={reduce ? undefined : { y: -4 }}
-            style={{ display: "flex", flexDirection: "column", alignItems: "center", background: "none", border: "none", padding: 0, cursor: "pointer", minWidth: 0, color: "inherit" }}
-          >
-            <span style={{ position: "relative", display: "inline-flex", marginBottom: 8 }}>
-              <span style={{ display: "inline-flex", borderRadius: "50%", padding: 3, background: `linear-gradient(145deg, ${pColor}, ${pColor}88)`, boxShadow: `0 10px 26px -8px ${pColor}aa` }}>
-                <Avatar url={p.thumbnail_url} name={p.name} color={pColor} size={avatar} />
+          <button key={p.id} type="button" className="rk-pod-col" data-place={entry.rank} onClick={() => onSelectPolitician(p)} style={{ "--pc": pColor }}>
+            <span className="rk-pod-head">
+              <span className="rk-pod-face">
+                <span className="rk-pod-ring"><Avatar url={p.thumbnail_url} name={p.name} color={pColor} size={first ? 84 : 66} eager /></span>
+                <span className="rk-pod-medal"><Medal rank={entry.rank} size={first ? 32 : 28} /></span>
               </span>
-              <span style={{ position: "absolute", right: -6, bottom: -4 }}><Medal rank={entry.rank} size={first ? 32 : 28} /></span>
+              <span className="rk-pod-name">{p.name}</span>
+              <span className="rk-pod-party">{p.party ?? "No party"}</span>
             </span>
-            <span style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: first ? 14.5 : 13, color: COLORS.ink, textAlign: "center", lineHeight: 1.25, maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>{p.name}</span>
-            <span style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, textAlign: "center", marginBottom: 6, maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.party ?? "No party"}</span>
-            <motion.span
-              aria-hidden="true"
-              initial={reduce ? false : { height: 0 }} animate={{ height }} transition={{ delay: 0.1, type: "spring", stiffness: 90, damping: 16 }}
-              style={{ position: "relative", display: "flex", alignItems: "flex-start", justifyContent: "center", width: "100%", borderRadius: "14px 14px 0 0", background: `linear-gradient(180deg, ${color}, ${color}55)`, boxShadow: `inset 0 2px 0 rgba(255,255,255,0.35), 0 -10px 30px -14px ${color}`, overflow: "hidden" }}
-            >
-              <span style={{ marginTop: 10, fontFamily: FONT_MONO, fontWeight: 800, fontSize: first ? 20 : 16, color: "#fff", textShadow: "0 1px 3px rgba(0,0,0,0.4)", letterSpacing: "-0.02em" }}>{formatValue(entry)}</span>
-              <span style={{ position: "absolute", left: 0, right: 0, bottom: -14, textAlign: "center", fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: 84, lineHeight: 1, color: "rgba(255,255,255,0.14)" }}>{entry.rank}</span>
-            </motion.span>
-          </motion.button>
+            <span className="rk-pod-block" aria-hidden="true">
+              <span className="rk-pod-val rk-num">{formatValue(entry)}</span>
+              <span className="rk-pod-place">{entry.rank}</span>
+            </span>
+          </button>
         );
       })}
     </div>
@@ -266,40 +257,29 @@ function RaceRow({ entry, index, maxValue, color, valueLabel, onSelectPolitician
   const p = entry.politician;
   const pColor = partyColour(p.party_colour, COLORS.inkSoft);
   const pct = Math.min(100, Math.max(8, (entry.value / maxValue) * 100));
+  const delay = Math.min(index, 12) * 0.03;
   return (
     <motion.button
       layout="position"
-      initial={reduce ? false : { opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={reduce ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
       transition={{ duration: 0.2, delay: Math.min(index, 12) * 0.02 }}
-      whileHover={reduce ? undefined : { x: 3 }}
       onClick={() => onSelectPolitician(p)}
-      className="race-row"
-      style={{
-        display: "grid", gridTemplateColumns: "34px minmax(0, 1fr)", gap: "0 12px", alignItems: "center", width: "100%", textAlign: "left", cursor: "pointer",
-        background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 14, padding: "10px 14px 10px 10px",
-      }}
+      className="rk-row"
+      style={{ "--c": color, "--pc": pColor, "--rk-ink": readable(color) }}
     >
-      <span style={{ alignSelf: "center", justifySelf: "center" }}>
-        {entry.rank <= 3 ? <Medal rank={entry.rank} size={28} /> : <span style={{ fontFamily: FONT_DISPLAY, fontSize: 14, fontWeight: 700, color: COLORS.inkSoft }}>{entry.rank}</span>}
-      </span>
+      <span className="rk-rank">{entry.rank <= 3 ? <Medal rank={entry.rank} size={28} /> : <span className="rk-num">{entry.rank}</span>}</span>
       <span style={{ minWidth: 0, display: "block" }}>
-        <span style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 10 }}>
-          <span style={{ minWidth: 0, fontFamily: FONT_BODY, fontWeight: 700, fontSize: 13.5, color: COLORS.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-            {p.name}
-            <span style={{ fontWeight: 500, fontSize: 11.5, color: COLORS.inkSoft }}>{"  "}{p.party ?? "No party"} · {p.constituency ?? "No constituency"}</span>
+        <span className="rk-top">
+          <span style={{ minWidth: 0 }}>
+            <span className="rk-who">{p.name}</span>
+            <span className="rk-who rk-sub">{p.party ?? "No party"} · {p.constituency ?? "No constituency"}</span>
           </span>
-          <span style={{ flexShrink: 0, fontFamily: FONT_MONO, fontWeight: 800, fontSize: 14, color: readable(color) }}>{valueLabel}</span>
+          <span className="rk-val rk-num">{valueLabel}</span>
         </span>
-        <span aria-hidden="true" style={{ position: "relative", display: "block", height: 34, marginTop: 4 }}>
-          <motion.span
-            initial={reduce ? false : { width: 0 }} animate={{ width: `${pct}%` }} transition={{ delay: Math.min(index, 12) * 0.03, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            style={{ position: "absolute", left: 0, top: 10, height: 14, borderRadius: 7, background: `color-mix(in srgb, ${color} 7%, ${color})` }}
-          />
-          <motion.span
-            initial={reduce ? false : { left: "0%" }} animate={{ left: `${pct}%` }} transition={{ delay: Math.min(index, 12) * 0.03, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            style={{ position: "absolute", top: 0, transform: "translateX(-100%)", display: "inline-flex", borderRadius: "50%", padding: 2, background: pColor }}
-          >
+        <span aria-hidden="true" className="rk-track">
+          <motion.span className="rk-fill" initial={reduce ? false : { width: 0 }} animate={{ width: `${pct}%` }} transition={{ delay, duration: 0.7, ease: [0.22, 1, 0.36, 1] }} />
+          <motion.span className="rk-face" initial={reduce ? false : { left: "0%" }} animate={{ left: `${pct}%` }} transition={{ delay, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
             <Avatar url={p.thumbnail_url} name={p.name} color={pColor} size={30} />
           </motion.span>
         </span>
@@ -331,7 +311,7 @@ function PartyStrip({ entries }) {
         {parts.slice(0, 8).map((p) => (
           <span key={p.party} style={{ display: "inline-flex", alignItems: "center", gap: 6, fontFamily: FONT_BODY, fontSize: 12, color: COLORS.ink }}>
             <span aria-hidden="true" style={{ width: 9, height: 9, borderRadius: "50%", background: p.colour }} />
-            {p.party} <strong style={{ fontFamily: FONT_MONO }}>{p.count}</strong>
+            {p.party} <strong className="rk-num">{p.count}</strong>
           </span>
         ))}
       </div>
@@ -670,7 +650,7 @@ export default function Rankings({ onSelectPolitician, onNavigate }) {
 
       <AnimatePresence mode="wait">
         <motion.div key={category} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.18 }} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          {showPodium && <Podium entries={shown.slice(0, 3)} color={active.color} formatValue={active.formatValue} maxValue={maxValue} onSelectPolitician={onSelectPolitician} />}
+          {showPodium && <Podium entries={shown.slice(0, 3)} color={active.color} formatValue={active.formatValue} onSelectPolitician={onSelectPolitician} />}
           {!loading && shown.length > 0 && <PartyStrip entries={shown} />}
           {showPodium && rest.length > 0 && <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, margin: "-6px 0 2px" }}>The bars below are measured against {rest[0].politician.name}, in 4th place, so the gaps between MPs are easy to see.</div>}
           {rest.map((entry, i) => (

@@ -41,10 +41,7 @@ function Explainer({ latest }) {
       </ol>
       <div className="lv-eg">
         <p><strong>The latest vote, on {longDay(latest.date)}:</strong> {latest.title}</p>
-        <span className="lv-tally" role="img" aria-label={`${latest.content} content, ${latest.notContent} not content`}>
-          <i className="lv-tally-c" style={{ width: `${(latest.content / total) * 100}%` }}><span className="lv-lab"><b>{fmt(latest.content)}</b> <small>Content</small></span></i>
-          <i className="lv-tally-n" style={{ width: `${(latest.notContent / total) * 100}%` }}><span className="lv-lab"><b>{fmt(latest.notContent)}</b> <small>Not content</small></span></i>
-        </span>
+        <Tally content={latest.content} notContent={latest.notContent} total={total} />
       </div>
     </section>
   );
@@ -196,10 +193,7 @@ function Division({ d, colours }) {
           <span className="lv-div-date">{longDay(d.date)}</span>
         </span>
         {d.note && <span className="lv-div-note">{brief(d.note)}</span>}
-        <span className="lv-tally" role="img" aria-label={`${d.content} content, ${d.notContent} not content`}>
-          <i className="lv-tally-c" style={{ width: `${(d.content / total) * 100}%` }}><span className="lv-lab"><b>{fmt(d.content)}</b> <small>Content</small></span></i>
-          <i className="lv-tally-n" style={{ width: `${(d.notContent / total) * 100}%` }}><span className="lv-lab"><b>{fmt(d.notContent)}</b> <small>Not content</small></span></i>
-        </span>
+        <Tally content={d.content} notContent={d.notContent} total={total} />
         <span className="lv-div-meta">
           <span className="lv-pill" data-tone={agreed ? "ok" : "no"}>{agreed ? "Proposal passed" : "Proposal failed"}</span>
           {d.govWin === false && <span className="lv-pill" data-tone="warn">Government lost</span>}{d.govWin === true && <span className="lv-pill" data-tone="plain">Government won</span>}
@@ -275,6 +269,22 @@ function Peers({ rows, parties, divisions }) {
       </ul>
       {list.length > shown && <div className="lv-more"><button type="button" className="btn btn-secondary btn-lg" onClick={() => setShown((n) => n + 36)}>Show {Math.min(36, list.length - shown)} more of {fmt(list.length - shown)} left</button></div>}
     </section>
+  );
+}
+
+// The two sides of a vote as one bar, with the count and the name of each side on a single line underneath, so the words never wrap or stack inside a short stretch of bar.
+function Tally({ content, notContent, total }) {
+  return (
+    <span className="lv-tally-wrap">
+      <span className="lv-tally" role="img" aria-label={`${content} content, ${notContent} not content`}>
+        <i className="lv-tally-c" style={{ width: `${(content / total) * 100}%` }} />
+        <i className="lv-tally-n" style={{ width: `${(notContent / total) * 100}%` }} />
+      </span>
+      <span className="lv-tally-keys" aria-hidden="true">
+        <span className="lv-key-c"><b>{fmt(content)}</b> Content</span>
+        <span className="lv-key-n"><b>{fmt(notContent)}</b> Not content</span>
+      </span>
+    </span>
   );
 }
 

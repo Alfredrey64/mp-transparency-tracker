@@ -66,3 +66,6 @@ button.tw-card { width: 100%; text-align: left; font: inherit; cursor: pointer; 
 .tw-plain em { font: 700 11.5px "Figures", "Public Sans", system-ui, sans-serif; font-style: normal; color: color-mix(in srgb, var(--kc) 80%, var(--c-ink)); }
 .tw-card .tw-go { align-self: end; margin-top: 6px; font: 700 12.5px "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--kc) 80%, var(--c-ink)); }
 button.tw-card:hover .tw-go { text-decoration: underline; }
+
+/* The subject key sits one standard gap (18px) below the tiles above it, and is as wide as they are. */
+.ct ~ .sx-key, .tw-chips ~ .sx-key, .tw-note ~ .sx-key { margin: 18px 0 10px; }

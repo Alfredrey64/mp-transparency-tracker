@@ -1,0 +1,104 @@
+/* MP league tables: the podium for the top three and the race rows below it.
+   The podium has fixed heights by place, so it is the same size on every tab and nothing moves while it loads. It is revealed by clipping, never by resizing. */
+
+.rk-num { font-family: "Figures", "Public Sans", system-ui, sans-serif; font-variant-numeric: lining-nums tabular-nums; font-feature-settings: "lnum" 1, "tnum" 1; }
+
+/* ---- Podium ---- */
+.rk-pod {
+  --c: #2f6fa3;
+  position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end;
+  gap: clamp(8px, 2.4vw, 22px); margin: 6px 0 24px; padding: 26px clamp(10px, 2.6vw, 30px) 0; overflow: hidden;
+  border-radius: 20px; border: 1px solid color-mix(in srgb, var(--c) 24%, var(--c-hairline));
+  background:
+    radial-gradient(520px 260px at 50% -10%, color-mix(in srgb, var(--c) 20%, transparent), transparent 70%),
+    var(--c-paper-card);
+}
+.rk-pod::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: color-mix(in srgb, var(--c) 70%, #000); }
+.rk-pod-col {
+  position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 0;
+  background: none; border: none; cursor: pointer; color: inherit; font: inherit; text-align: center;
+}
+.rk-pod-col:focus-visible { outline: 3px solid var(--c); outline-offset: 3px; border-radius: 12px; }
+.rk-pod-head { display: flex; flex-direction: column; align-items: center; width: 100%; padding-bottom: 12px; animation: rk-fade 0.4s ease-out backwards; }
+.rk-pod-face { position: relative; display: inline-flex; margin-bottom: 10px; transition: transform 0.2s ease; }
+.rk-pod-col:hover .rk-pod-face { transform: translateY(-3px); }
+.rk-pod-ring { display: inline-flex; border-radius: 50%; padding: 3px; background: var(--pc); box-shadow: 0 10px 24px -10px var(--pc); }
+.rk-pod-medal { position: absolute; right: -7px; bottom: -5px; }
+.rk-pod-name {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; width: 100%; min-height: 2.5em;
+  font: 700 13px/1.25 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); align-content: end;
+}
+.rk-pod-col[data-place="1"] .rk-pod-name { font-size: 14.5px; }
+.rk-pod-party { width: 100%; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 11.5px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.rk-pod-block {
+  position: relative; display: flex; justify-content: center; width: 100%; overflow: hidden; border-radius: 14px 14px 0 0;
+  background: linear-gradient(180deg, var(--c) 0%, color-mix(in srgb, var(--c) 72%, #000) 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  animation: rk-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.rk-pod-col[data-place="1"] .rk-pod-block { height: 156px; }
+.rk-pod-col[data-place="2"] .rk-pod-block { height: 122px; }
+.rk-pod-col[data-place="3"] .rk-pod-block { height: 98px; }
+.rk-pod-block::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, rgba(255, 255, 255, 0.16), transparent 42%); pointer-events: none; }
+.rk-pod-val { position: relative; margin-top: 14px; font-weight: 800; font-size: 17px; line-height: 1; letter-spacing: -0.01em; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
+.rk-pod-col[data-place="1"] .rk-pod-val { font-size: 22px; }
+.rk-pod-place { position: absolute; left: 0; right: 0; bottom: -6px; text-align: center; font: 800 62px/1 "Figures", "Newsreader", Georgia, serif; color: rgba(255, 255, 255, 0.16); pointer-events: none; }
+.rk-pod-col[data-place="1"] .rk-pod-place { font-size: 84px; }
+.rk-pod-col[data-place="3"] .rk-pod-place { font-size: 48px; bottom: -4px; }
+.rk-pod-col[data-place="3"] .rk-pod-block, .rk-pod-col[data-place="3"] .rk-pod-head { animation-delay: 0.04s; }
+.rk-pod-col[data-place="2"] .rk-pod-block, .rk-pod-col[data-place="2"] .rk-pod-head { animation-delay: 0.14s; }
+.rk-pod-col[data-place="1"] .rk-pod-block, .rk-pod-col[data-place="1"] .rk-pod-head { animation-delay: 0.26s; }
+
+@keyframes rk-rise { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes rk-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 560px) {
+  .rk-pod { padding-top: 20px; }
+  .rk-pod-col[data-place="1"] .rk-pod-block { height: 132px; }
+  .rk-pod-col[data-place="2"] .rk-pod-block { height: 104px; }
+  .rk-pod-col[data-place="3"] .rk-pod-block { height: 84px; }
+  .rk-pod-val { font-size: 15px; margin-top: 12px; }
+  .rk-pod-col[data-place="1"] .rk-pod-val { font-size: 18px; }
+  .rk-pod-name { font-size: 12px; }
+  .rk-pod-col[data-place="1"] .rk-pod-name { font-size: 13px; }
+  .rk-pod-place { font-size: 50px; }
+  .rk-pod-col[data-place="1"] .rk-pod-place { font-size: 66px; }
+  .rk-pod-col[data-place="3"] .rk-pod-place { font-size: 40px; }
+}
+
+/* ---- Race rows ---- */
+.rk-row {
+  --c: #2f6fa3; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px; align-items: center; width: 100%; box-sizing: border-box;
+  padding: 11px 14px 9px 10px; text-align: left; cursor: pointer; font: inherit; color: inherit;
+  background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-radius: 14px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.rk-row:hover { border-color: color-mix(in srgb, var(--c) 45%, var(--c-hairline)); box-shadow: 0 8px 20px -14px var(--c); }
+.rk-row:focus-visible { outline: 3px solid var(--c); outline-offset: 2px; }
+.rk-rank { justify-self: center; font-weight: 700; font-size: 14px; color: var(--c-ink-soft); }
+.rk-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rk-who { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 13.5px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.rk-sub { margin-left: 8px; font-weight: 500; font-size: 11.5px; color: var(--c-ink-soft); }
+.rk-val {
+  flex-shrink: 0; padding: 3px 11px; border-radius: 999px; font-weight: 800; font-size: 13.5px; line-height: 1.35; letter-spacing: -0.01em; white-space: nowrap;
+  color: var(--rk-ink, var(--c)); background: color-mix(in srgb, var(--c) 12%, transparent);
+}
+.rk-track { position: relative; display: block; height: 34px; margin-top: 3px; }
+.rk-track::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--c) 10%, var(--c-paper)); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06); }
+.rk-fill {
+  position: absolute; left: 0; top: 11px; height: 12px; border-radius: 6px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 50%, #fff), var(--c));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 4px 10px -5px var(--c);
+}
+.rk-face { position: absolute; top: 0; transform: translateX(-100%); display: inline-flex; border-radius: 50%; padding: 2px; background: var(--pc); box-shadow: 0 3px 8px -3px var(--pc); }
+
+@media (max-width: 560px) {
+  .rk-who, .rk-sub { display: block; }
+  .rk-sub { margin: 1px 0 0; }
+  .rk-top { align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rk-pod-head, .rk-pod-block { animation: none; }
+  .rk-pod-face { transition: none; }
+}
