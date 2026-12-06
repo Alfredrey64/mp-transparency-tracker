@@ -552,13 +552,15 @@ export function RecentActivityBox({ politician, onNavigate }) {
   const activity = politician.recent_activity;
   const contributions = activity?.contributions ?? [];
   const writtenQuestions = activity?.writtenQuestions ?? [];
-  if (contributions.length === 0 && writtenQuestions.length === 0) return null;
+  const { data: edmData } = useDataFile(edms);
+  const hasEdms = Boolean(politician.parliament_member_id && edmData && describeEdms(edmData.members?.[politician.parliament_member_id], edmData));
+  if (contributions.length === 0 && writtenQuestions.length === 0 && !hasEdms) return null;
   const colour = partyColour(politician.party_colour, COLORS.accent);
 
   return (
     <CardShell title="What they have done in Parliament lately">
       <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft, marginBottom: 14, lineHeight: 1.5 }}>
-        Their most recent debates and written questions, from Hansard and the official record. Each one opens the real thing on Parliament's own site.
+        Their most recent debates, written questions and early day motions, from Hansard and the official record. Each one opens the real thing on Parliament's own site.
       </div>
 
       {contributions.length > 0 && (
