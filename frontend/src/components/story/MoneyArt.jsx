@@ -101,7 +101,7 @@ export default function MoneyArt({ mps, anyOutside, byParty, total, perSeat, mem
       </figcaption>
 
       <div className="mm-stage">
-        <div className="mm-wrap">
+        <div className="mm-hemi-wrap">
           <svg ref={svgRef} className="mm-hemi" viewBox="0 0 640 330" role="group" aria-label={alt}>{dots}{hits}</svg>
           {who && (
             <div className="mm-tip" data-below={seat.y < 200 ? "1" : "0"} style={{ "--x": `${(seat.x / 640) * 100}%`, "--y": `${(seat.y / 330) * 100}%`, "--pc": groups[seat.g].colour }} aria-hidden="true">

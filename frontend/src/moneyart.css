@@ -6,7 +6,7 @@
 .mm-art > figcaption span { max-width: 62ch; font: 400 14.5px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: #b9c8e6; }
 
 .mm-stage { position: relative; }
-.mm-wrap { position: relative; }
+.mm-hemi-wrap { position: relative; }
 .mm-hemi { display: block; width: 100%; height: auto; overflow: visible; }
 .mm-seat { transform-box: fill-box; transform-origin: center; transition: opacity 0.7s ease, transform 0.7s ease, stroke-width 0.5s ease; transition-delay: 0s; }
 .mm-art[data-go="0"] .mm-seat { opacity: 0; transform: scale(0.2); }
