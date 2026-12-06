@@ -1,7 +1,7 @@
 // What the Net zero and energy bills page says that is not in energyData.json (built by scripts/build-energy-data.mjs): where each figure comes from,
 // the legal limits and targets, the latest price cap, and the facts the arguments rest on. Each is as the named body published it.
 
-export const CHECKED = "14 November 2026";
+export const CHECKED = "6 December 2026";
 
 export const SOURCES = {
   ghg: { label: "DESNZ, Final UK greenhouse gas emissions statistics: 1990 to 2024", url: "https://www.gov.uk/government/statistics/final-uk-greenhouse-gas-emissions-statistics-1990-to-2024" },
@@ -12,7 +12,7 @@ export const SOURCES = {
   bills: { label: "DESNZ, Annual domestic energy bills (Quarterly Energy Prices tables 2.2 and 2.3)", url: "https://www.gov.uk/government/statistical-data-sets/annual-domestic-energy-price-statistics" },
   euPrices: { label: "DESNZ, International domestic energy prices (Eurostat, table 5.6.1)", url: "https://www.gov.uk/government/statistical-data-sets/international-domestic-energy-prices" },
   cap: { label: "Ofgem, Energy price cap: default tariff levels (model, historical level tables)", url: "https://www.ofgem.gov.uk/energy-regulation/domestic-and-non-domestic/energy-pricing-rules/energy-price-cap/energy-price-cap-default-tariff-levels" },
-  capNews: { label: "Ofgem, Energy price cap will rise by 4% from October 2026 (26 August 2026)", url: "https://ofgem.gov.uk/press-release/energy-price-cap-will-rise-4-october-2026" },
+  capNews: { label: "Ofgem, Energy price cap to rise by 26% from January 2027 (25 November 2026)", url: "https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027" },
   fuelPoverty: { label: "DESNZ, Fuel poverty trends 2026 (England)", url: "https://www.gov.uk/government/statistics/fuel-poverty-trends-2026" },
   cpi: { label: "ONS, Consumer price inflation (CPI index, all items, annual average)", url: "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23" },
   cpiEnergy: { label: "ONS, Consumer price inflation: electricity, gas and other fuels", url: "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/latest" },
@@ -43,7 +43,7 @@ export const TARGETS = {
 };
 
 // The latest price cap, from Ofgem's announcement.
-export const CAP_NOW = { from: "1 October 2026", to: "31 December 2026", value: 1723, previous: 1663, announced: "26 August 2026", pct: 4 };
+export const CAP_NOW = { from: "1 January 2027", to: "31 March 2027", value: 2166, previous: 1723, announced: "25 November 2026", pct: 26 };
 
 export const FACTS = {
   ccc7NetCost: "The Climate Change Committee estimates that the net cost of reaching net zero is around £4 billion a year on average between 2025 and 2050, about 0.2% of GDP, with the cost front-loaded and net savings during the Seventh Carbon Budget period, 2038 to 2042.",

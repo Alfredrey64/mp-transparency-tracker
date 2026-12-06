@@ -3,7 +3,7 @@ import { buildAsylum, dateOf } from "./asylum-support-lib.mjs";
 import { readTA1, readA1, buildHomelessness } from "./homelessness-lib.mjs";
 import { readChildPoverty, buildChildPoverty } from "./child-poverty-lib.mjs";
 import { csvRows, pick, buildLocalHealth, SPECS } from "./local-health-lib.mjs";
-import { endOf } from "./build-homelessness.mjs";
+import { endOf, asAtOf } from "./build-homelessness.mjs";
 import { readSupply, readStock, buildSupply, yearOf } from "./housing-supply-lib.mjs";
 
 describe("asylum support table", () => {
@@ -52,6 +52,9 @@ describe("homelessness tables", () => {
   });
   it("finds the end of a quarter from a title", () => {
     expect(endOf("Detailed local authority level tables: January to March 2026")).toBeGreaterThan(endOf("Detailed local authority level tables: October to December 2025 (revised)"));
+    expect(asAtOf("Table TA1 - Number of households by type of temporary accommodation provided, 30 June 2026, England [note 1]")).toBe("30 June 2026");
+    expect(asAtOf("Table TA1 - Number of households in temporary accommodation as at 31 March 2026")).toBe("31 March 2026");
+    expect(asAtOf("Table TA1 - no date here")).toBeNull();
     expect(endOf("Something else")).toBeNull();
   });
 });

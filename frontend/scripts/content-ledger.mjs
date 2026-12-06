@@ -5,7 +5,7 @@
 // from the sources named; a row's `where` says which files to look at.
 
 export const DUE = [
-  { date: "2026-11-26", lead: 4, what: "Ofgem announces the next energy price cap (for 1 January to 31 March 2027)", where: "CAP_NOW in src/data/energy.js, the price-cap lines on the Energy page, and the capNews source" },
+  { date: "2027-02-23", lead: 4, what: "Ofgem announces the next energy price cap (for 1 April to 30 June 2027)", where: "CAP_NOW in src/data/energy.js, the price-cap lines on the Energy page, and the capNews source" },
   { date: "2027-02-01", lead: 14, what: "Alcohol duty rises on 1 February 2027", where: "src/data/taxSeries.json (alcohol.*), which already holds the new rates, and the Alcohol duty page of src/data/taxCatalogue.js" },
   { date: "2027-02-28", lead: 21, what: "The Pensions Commission's final report is due in February 2027", where: "src/components/Ageing.jsx (the 'What the Autumn Budget 2026 decided' panel)" },
   { date: "2027-03-31", lead: 30, what: "The Spring forecast / next fiscal event, and the end of the 2026-27 tax year", where: "NEXT_BUDGET in src/data/taxEvents.js, the 'Budget' explainers (howBudgetWorks.jsx), and any rate that changes on 6 April 2027" },

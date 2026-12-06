@@ -31,6 +31,12 @@ export async function newestFile() {
   return files.sort((a, b) => b.end - a.end)[0];
 }
 
+// The day the temporary accommodation count is for. The title line used to say "... as at 31 March 2026" and now says "... type of temporary accommodation provided, 30 June 2026, England", so both are read.
+export const asAtOf = (title) => {
+  const t = String(title ?? "");
+  return (/as at (\d{1,2} \w+ \d{4})/i.exec(t) ?? /, (\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4})\b/i.exec(t) ?? [])[1] ?? null;
+};
+
 async function main() {
   const file = await newestFile();
   console.log(`Homelessness: ${file.title}`);
@@ -38,7 +44,7 @@ async function main() {
   const book = /\.xlsx$/i.test(file.url) ? readXlsx(buf) : readOds(buf);
   const sheet = (n) => Array.from(book[n] ?? [], (r) => r ?? []);
   const ta1 = sheet("TA1");
-  const asAt = (/as at (\d{1,2} \w+ \d{4})/i.exec(String(ta1[0]?.[0] ?? "")) ?? [])[1] ?? null;
+  const asAt = asAtOf(ta1[0]?.[0]);
   const quarter = (/tables: (\w+ to \w+ \d{4})/i.exec(file.title) ?? [])[1] ?? null;
   const data = buildHomelessness(readTA1(ta1), readA1(sheet("A1")), { quarter, asAt });
   if (!data || !asAt || !quarter || data.reported < 100) {
