@@ -12,8 +12,9 @@ import { plainSentence } from "../lib/billPlain";
 import { withScrollPreserved } from "../lib/preserveScroll";
 import Loading from "./Loading";
 import { useDataFile } from "../lib/useDataFile";
-import { mpSpeaking } from "../lib/dataFiles";
+import { mpSpeaking, edms } from "../lib/dataFiles";
 import { describeSpeaking } from "../lib/mpSpeakingView";
+import { describeEdms, edmUrl } from "../lib/mpEdmsView";
 import BillMore from "./BillMore";
 
 // Lazy: this file is part of the bundle every page load pays for, and the
@@ -521,6 +522,32 @@ function SpeakingLine({ memberId }) {
   );
 }
 
+// Early day motions they signed and tabled in the last 12 months (data/edms.json, fetch-edms.js, rebuilt weekly), with their latest motions linked to Parliament's own page for each.
+function EdmSection({ memberId }) {
+  const { data } = useDataFile(edms);
+  const e = data ? describeEdms(data.members?.[memberId], data) : null;
+  if (!e) return null;
+  return (
+    <section aria-labelledby="act-edms" style={{ marginTop: 20 }}>
+      <h3 id="act-edms" className="mpact-h">Early day motions</h3>
+      <p className="mpact-speak">
+        They signed <b>{e.signed.toLocaleString("en-GB")}</b> early day {e.signed === 1 ? "motion" : "motions"} and put down <b>{e.tabled.toLocaleString("en-GB")}</b> of their own in the 12 months to {formatDate(data.to)}: {e.against}, who signed <b>{e.typical.toLocaleString("en-GB")}</b>.
+        An early day motion is a message to the government that MPs sign to show support. Almost none are debated, and ministers, their aides and the Speaker&apos;s team do not sign them, so the count shows what an MP chose to back, not what will happen.
+      </p>
+      {e.latest.length > 0 && (
+        <ul className="mpact-edms">
+          {e.latest.map((m) => (
+            <li key={m.id}>
+              <a href={edmUrl(m.id)} target="_blank" rel="noreferrer">{m.title}<span className="sr-only"> (opens in a new tab)</span></a>
+              <span>{m.date ? formatDate(m.date) : ""}{m.signers != null ? `, ${m.signers.toLocaleString("en-GB")} ${m.signers === 1 ? "signature" : "signatures"}` : ""}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
 export function RecentActivityBox({ politician, onNavigate }) {
   const activity = politician.recent_activity;
   const contributions = activity?.contributions ?? [];
@@ -556,6 +583,7 @@ export function RecentActivityBox({ politician, onNavigate }) {
           )}
         </section>
       )}
+      {politician.parliament_member_id ? <EdmSection memberId={politician.parliament_member_id} /> : null}
     </CardShell>
   );
 }

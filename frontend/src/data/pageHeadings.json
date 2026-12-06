@@ -893,6 +893,16 @@
    "Where this comes from"
   ]
  },
+ "mpMoney": {
+  "title": "What MPs cost and earn",
+  "heads": [
+   "What the offices and staff cost",
+   "What MPs are paid",
+   "Outside work and payments",
+   "Where to look next",
+   "Where this comes from"
+  ]
+ },
  "myArea": {
   "title": "Your area",
   "heads": []

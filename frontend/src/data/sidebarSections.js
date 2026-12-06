@@ -236,6 +236,7 @@ export const SECTIONS = [
       { key: "appg", label: "Cross-party groups", icon: IconGroup, hint: "APPGs, and who funds them", aka: ["appg memberships", "appg"] },
       { key: "compare", label: "Compare MPs", icon: IconCompare, hint: "Side by side" },
       { key: "rankings", label: "MP league tables", icon: IconRankings, hint: "Expenses, votes and earnings", aka: ["rankings"] },
+      { key: "mpMoney", label: "What MPs cost and earn", icon: IconCoin, hint: "Staff and office costs, salary and outside payments", aka: ["mp pay", "mp salary", "second jobs", "outside earnings", "mp expenses", "ipsa", "cost of mps", "what do mps cost", "outside income", "moonlighting"] },
     ],
   },
 ];
@@ -306,7 +307,7 @@ export const HUBS = [
   { key: "lords", label: "The House of Lords", hint: "The peers, how they vote, and how people become peers", pages: [["lords", "The peers"], ["lordsVotes", "How peers vote"], ["honours", "Peerages"]] },
   // How MPs behave
   { key: "mpvotes", label: "How MPs vote", hint: "Every vote, who breaks ranks, and the laws ministers make", pages: [["voting", "How MPs voted"], ["rebels", "MPs who defy their party"], ["statutoryInstruments", "Laws made by ministers"], ["backbench", "Backbench bills"]] },
-  { key: "mpcompare", label: "Compare MPs", hint: "Side by side, and in league tables", pages: [["compare", "Compare MPs"], ["rankings", "League tables"]] },
+  { key: "mpcompare", label: "Compare MPs", hint: "Side by side, in league tables, and what they cost and earn", pages: [["compare", "Compare MPs"], ["rankings", "League tables"], ["mpMoney", "What MPs cost and earn"]] },
   { key: "questions", label: "Questions to ministers", hint: "What MPs ask ministers", pages: [["writtenQuestions", "Questions to ministers"], ["topics", "Who's asking about a topic"]] },
   { key: "scrutiny", label: "Watchdog committees", hint: "MPs who question ministers, and the reports the government answers", pages: [["committees", "The committees"], ["committeeReports", "Reports and replies"], ["auditWatch", "Spending watchdog"]] },
   // Money & influence

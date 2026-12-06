@@ -18,6 +18,7 @@ const pages = [
   ["auditWatch", "The spending watchdog", "value for money"],
   ["consultations", "Have your say on new rules", "consultation"],
   ["specialAdvisers", "Special advisers", "pay bands"],
+  ["mpMoney", "What MPs cost and earn", "Basic salary"],
   ["foreignPolicy", "The UK abroad: aid and treaties", "Treaties before Parliament"],
   ["councilComplaints", "How councils handle complaints", "Upheld"],
   ["nearYou", "Schools and A&E near you", "postcode"],

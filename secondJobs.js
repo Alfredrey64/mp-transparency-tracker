@@ -1,0 +1,81 @@
+// secondJobs.js
+//
+// Outside work and payments MPs have declared in the Register of Members' Financial Interests (category 1, "Employment and earnings"), summed up across all sitting MPs.
+// Two kinds of entry matter here:
+//   - ad hoc payments: one-off payments, each with the day it was received and an amount ("Payment received on 13 May 2026 - £5,000.00"), and
+//   - ongoing paid employment: a standing paid job or agreement, which the register does not give a single comparable amount for, so it is counted but never added up.
+// A payment is counted only if it was received in the 12 months to the day the file was built. The register is what MPs have declared: a payment below the threshold, or one not yet
+// registered, is not here. Pure functions, no network, so they can be tested.
+
+export const ADHOC = "Employment and earnings - Ad hoc payments";
+export const ONGOING = "Employment and earnings - Ongoing paid employment";
+
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+
+// "Payment received on 13 May 2026 - £555.72" -> "2026-05-13", or null.
+export function receivedOn(summary) {
+  const m = /received on (\d{1,2}) (\w+) (\d{4})/i.exec(String(summary ?? ""));
+  const month = m ? MONTHS.indexOf(m[2].toLowerCase()) : -1;
+  if (month < 0) return null;
+  return `${m[3]}-${String(month + 1).padStart(2, "0")}-${String(Number(m[1])).padStart(2, "0")}`;
+}
+
+export const windowTo = (today) => {
+  const d = new Date(`${today}T00:00:00Z`);
+  d.setUTCFullYear(d.getUTCFullYear() - 1);
+  return { from: d.toISOString().slice(0, 10), to: today };
+};
+
+export const median = (values) => {
+  const v = values.filter((x) => Number.isFinite(x)).sort((a, b) => a - b);
+  if (!v.length) return null;
+  const mid = Math.floor(v.length / 2);
+  return v.length % 2 ? v[mid] : Math.round((v[mid - 1] + v[mid]) / 2);
+};
+
+// Labour (Co-op) MPs are Labour MPs who are also members of the Co-operative Party; they are counted with Labour.
+const partyOf = (p) => (/^Labour \(Co-op\)$/i.test(String(p ?? "")) ? "Labour" : p);
+
+// mps: [{ id, name, party, party_colour, constituency }]; interests: [{ politician_id, category, summary, value_amount }]; window: { from, to }.
+export function buildSecondJobs(mps, interests, { from, to }) {
+  const byId = new Map(mps.map((m) => [m.id, m]));
+  const paid = new Map(); // mp id -> { total, payments }
+  const ongoing = new Set();
+  for (const r of interests) {
+    if (!byId.has(r.politician_id)) continue;
+    if (r.category === ONGOING) ongoing.add(r.politician_id);
+    if (r.category !== ADHOC || !(r.value_amount > 0)) continue;
+    const day = receivedOn(r.summary);
+    if (!day || day < from || day > to) continue;
+    const e = paid.get(r.politician_id) ?? { total: 0, payments: 0 };
+    e.total += r.value_amount;
+    e.payments += 1;
+    paid.set(r.politician_id, e);
+  }
+  const round = (v) => Math.round(v * 100) / 100;
+  const totals = [...paid.values()].map((e) => e.total);
+  const parties = new Map();
+  for (const m of mps) {
+    const party = partyOf(m.party);
+    const p = parties.get(party) ?? { party, colour: m.party_colour ?? null, mps: 0, withOutside: 0, total: 0 };
+    p.mps += 1;
+    if (paid.has(m.id) || ongoing.has(m.id)) p.withOutside += 1;
+    p.total += paid.get(m.id)?.total ?? 0;
+    parties.set(party, p);
+  }
+  const top = [...paid.entries()]
+    .map(([id, e]) => ({ id, name: byId.get(id).name, party: byId.get(id).party, colour: byId.get(id).party_colour ?? null, constituency: byId.get(id).constituency ?? null, total: round(e.total), payments: e.payments }))
+    .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name))
+    .slice(0, 15);
+  const anyOutside = new Set([...paid.keys(), ...ongoing]);
+  return {
+    from,
+    to,
+    mps: mps.length,
+    anyOutside: anyOutside.size,
+    ongoing: { mps: ongoing.size },
+    adHoc: { mps: paid.size, payments: [...paid.values()].reduce((a, e) => a + e.payments, 0), total: round(totals.reduce((a, b) => a + b, 0)), median: median(totals) },
+    top,
+    byParty: [...parties.values()].filter((p) => p.mps >= 3).map((p) => ({ ...p, total: round(p.total) })).sort((a, b) => b.mps - a.mps),
+  };
+}

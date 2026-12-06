@@ -601,6 +601,11 @@ export const PAGE_GUIDES = {
     why: "Backbench bills and motions are how an issue the government has not chosen can still reach Parliament, and few succeed.",
     notShown: "Whether a bill was debated, how any MP voted on it, and the text of each motion beyond its title.",
   },
+  mpMoney: {
+    what: "What the 650 MPs spent on staff, offices, accommodation and travel each year, their basic salary, and the one-off payments and ongoing paid jobs MPs have declared in the last 12 months.",
+    why: "MPs are paid and supported by public money, and many are allowed other paid work. The two official registers say how much, so anyone can check.",
+    notShown: "What the Commons and the Lords cost to run, what an outside job involves or how many hours it takes, and payments below the registration threshold or not yet registered.",
+  },
   specialAdvisers: {
     what: "How many special advisers there are, what they cost, the four pay bands, and who works for which minister, from the Cabinet Office's annual report.",
     why: "They are paid from public money and work beside ministers, but are not elected, so the report is the public record of their number and cost.",

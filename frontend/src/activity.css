@@ -12,3 +12,8 @@
 .mpact-link:hover { text-decoration: underline; }
 .mpact-speak { margin: 0 0 12px; font: 500 13.5px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .mpact-speak b { color: var(--c-ink); font-variant-numeric: lining-nums; }
+.mpact-edms { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.mpact-edms li { display: grid; gap: 2px; padding: 10px 14px; border-radius: 12px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); }
+.mpact-edms a { font: 700 14.5px/1.4 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); text-decoration: none; }
+.mpact-edms a:hover { text-decoration: underline; }
+.mpact-edms span { font: 500 12.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
