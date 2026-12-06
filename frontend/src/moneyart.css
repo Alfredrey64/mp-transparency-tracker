@@ -1,0 +1,60 @@
+/* The picture at the top of the What MPs cost and earn page (components/story/MoneyArt.jsx). It plays once, when it scrolls into view (data-go="1"), then rests. */
+.mm-art { margin: 0 0 28px; padding: clamp(16px, 3vw, 30px); border-radius: 24px; color: #eaf1ff; overflow: hidden; border: 1px solid rgba(155, 190, 255, 0.2); box-shadow: var(--shadow-1);
+  background: radial-gradient(110% 80% at 50% 0%, #1c3a6e 0%, #0f1e3d 52%, #0a1429 100%); }
+.mm-art > figcaption { display: grid; gap: 4px; margin-bottom: 14px; text-align: center; justify-items: center; }
+.mm-art > figcaption b { font: 700 clamp(21px, 3vw, 29px)/1.2 "Figures", "Newsreader", Georgia, serif; letter-spacing: -0.01em; }
+.mm-art > figcaption span { max-width: 62ch; font: 400 14.5px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: #b9c8e6; }
+
+.mm-stage { position: relative; }
+.mm-hemi { display: block; width: 100%; height: auto; overflow: visible; }
+.mm-seat { transform-box: fill-box; transform-origin: center; transition: opacity 0.7s ease, transform 0.7s ease, stroke-width 0.5s ease; transition-delay: 0s; }
+.mm-art[data-go="0"] .mm-seat { opacity: 0; transform: scale(0.2); }
+.mm-art[data-go="1"] .mm-seat { transition: opacity 0.5s ease var(--d), transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) var(--d), stroke-width 0.5s ease; }
+/* once the dots are in place the seats with outside pay keep their colour, ringed in white, and the rest sink back */
+.mm-art[data-sharp="1"] .mm-seat { opacity: 0.3; transition-delay: 0s; }
+.mm-art[data-sharp="1"] .mm-seat.lit { opacity: 1; stroke: #fff; stroke-width: 1.6; transform: scale(1.12); }
+.mm-art .mm-seat.off, .mm-art[data-sharp="1"] .mm-seat.off { opacity: 0.1; stroke-width: 0; }
+.mm-art[data-sharp="1"] .mm-seat.lit.off { stroke-width: 0; }
+.mm-total { position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); margin: 0; display: grid; justify-items: center; gap: 2px; text-align: center; }
+.mm-total b { font: 800 clamp(26px, 4.6vw, 46px)/1.05 "Figures", "Newsreader", Georgia, serif; color: #fff; font-variant-numeric: lining-nums tabular-nums; }
+.mm-total small { font: 600 12px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: #9fb4dc; }
+.mm-art[data-go="0"] .mm-total { opacity: 0; }
+.mm-total { transition: opacity 0.6s ease 0.6s; }
+
+.mm-parties { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; }
+.mm-parties button, .mm-key button { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 3px 11px; border-radius: 999px; border: 1px solid rgba(155, 190, 255, 0.22); background: rgba(255, 255, 255, 0.05); color: #eaf1ff; font: 600 12.5px/1.2 "Figures", "Public Sans", system-ui, sans-serif; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease; }
+.mm-parties button:hover, .mm-key button:hover, .mm-parties button[aria-pressed="true"], .mm-key button[aria-pressed="true"] { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.5); }
+.mm-parties button:focus-visible, .mm-key button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.mm-parties i { width: 10px; height: 10px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.55); }
+.mm-parties b { font-weight: 800; font-variant-numeric: lining-nums tabular-nums; }
+.mm-parties em { font-style: normal; font-weight: 500; color: #9fb4dc; }
+
+.mm-slip { margin-top: 22px; padding-top: 18px; border-top: 1px dashed rgba(155, 190, 255, 0.28); display: grid; gap: 12px; }
+.mm-slip-t { margin: 0; text-align: center; font: 600 15px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: #b9c8e6; }
+.mm-slip-t b { font: 800 22px "Figures", "Newsreader", Georgia, serif; color: #fff; font-variant-numeric: lining-nums; }
+.mm-bar { display: flex; height: 26px; gap: 3px; border-radius: 13px; overflow: hidden; clip-path: inset(0 0 0 0 round 13px); transition: clip-path 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1.2s; }
+.mm-art[data-go="0"] .mm-bar { clip-path: inset(0 100% 0 0 round 13px); }
+.mm-bar i { flex-basis: 0; min-width: 4px; background: linear-gradient(180deg, color-mix(in srgb, var(--sc) 78%, #fff), var(--sc)); transition: opacity 0.25s ease; }
+.mm-bar i.off { opacity: 0.25; }
+.mm-key { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; }
+.mm-key button { width: 100%; justify-content: flex-start; border-radius: 12px; padding: 6px 11px; }
+.mm-key i { flex-shrink: 0; width: 11px; height: 11px; border-radius: 3px; background: var(--sc); }
+.mm-key span { flex: 1; min-width: 0; text-align: left; font-weight: 600; }
+.mm-key b { font-weight: 800; font-variant-numeric: lining-nums tabular-nums; }
+.mm-art[data-go="0"] .mm-key, .mm-art[data-go="0"] .mm-parties { opacity: 0; }
+.mm-key, .mm-parties { transition: opacity 0.6s ease 1.1s; }
+
+@media (max-width: 640px) {
+  .mm-total { position: static; transform: none; margin: 4px 0 6px; }
+  .mm-total small:last-child { display: none; }
+  .mm-parties { gap: 5px 6px; }
+  .mm-parties button { min-height: 28px; padding: 2px 9px; gap: 6px; font-size: 11.5px; }
+  .mm-parties i { width: 8px; height: 8px; }
+  .mm-parties em { display: none; }
+  .mm-key { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .mm-key button { padding: 5px 11px; font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mm-art *, .mm-art { transition: none !important; animation: none !important; }
+}
+html[data-calm] .mm-art *, html[data-calm] .mm-art { transition: none !important; animation: none !important; }

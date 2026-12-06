@@ -3,6 +3,7 @@ import ExplainerPage from "../story/ExplainerPage";
 import Loading from "../Loading";
 import { LoadFailedNote } from "../MpCards";
 import { IconCoin } from "../icons";
+import MoneyArt from "../story/MoneyArt";
 import { useDataFile } from "../../lib/useDataFile";
 import { mpCosts, secondJobs } from "../../lib/dataFiles";
 import { dateLong } from "../../lib/upcoming";
@@ -37,6 +38,10 @@ const PARTS = [
   ["travel", "Travel and subsistence", "#3F7D5C"],
   ["other", "Other costs", "#8A8F98"],
 ];
+
+// One seat's year: the basic salary, then each kind of cost shared over the 650 seats (the same sharing the page's "about £310,000 for each seat" uses). On a dark picture, so lighter colours.
+const SLIP = [["staffing", "Staff pay", "#6FB1FF"], ["office", "Constituency office", "#F0B14F"], ["accommodation", "Work accommodation", "#B49CFF"], ["travel", "Travel and subsistence", "#7FD3A6"], ["other", "Other costs", "#9AA6B8"]];
+const perSeat = (now) => [{ label: "Basic salary", value: MP_SALARY.value, colour: "#FFD76A" }, ...SLIP.filter(([key]) => now[key] > 0).map(([key, label, colour]) => ({ label, value: now[key] / 650, colour }))];
 
 function build(costs, jobs) {
   const [now, before] = costs.years;
@@ -82,18 +87,28 @@ function build(costs, jobs) {
           { label: "Middle MP who was paid", value: `£${n(jobs.adHoc.median)}`, note: "Half of the MPs with a payment received more than this in total, half less." },
           { label: "Ongoing paid jobs", value: n(jobs.ongoing.mps), note: "MPs with a standing paid job or agreement. The register does not give a comparable amount for these, so they are counted, not added up." },
         ] },
-        { note: `The money is very uneven: the five MPs with the largest totals received ${m1(top5)}, which is ${pc(top5, jobs.adHoc.total)} of all the one-off payments declared.` },
+        { node: (
+          <figure className="mm-conc">
+            <figcaption><strong>The money is very uneven.</strong> The five MPs with the largest totals received {m1(top5)}, which is {pc(top5, jobs.adHoc.total)} of all the one-off payments declared.</figcaption>
+            <div className="mm-conc-bar" role="img" aria-label={`The five largest totals: ${jobs.top.slice(0, 5).map((r) => `${r.name} ${money(r.total)}`).join(", ")}. Everyone else: ${money(jobs.adHoc.total - top5)}.`}>
+              {jobs.top.slice(0, 5).map((r) => <i key={r.id} style={{ flexGrow: r.total, "--pc": `#${r.colour ?? "7B5BD6"}` }} title={`${r.name}: ${money(r.total)}`} />)}
+              <i className="rest" style={{ flexGrow: Math.max(0, jobs.adHoc.total - top5) }} title={`The other ${jobs.adHoc.mps - 5} MPs: ${money(jobs.adHoc.total - top5)}`} />
+            </div>
+            <p className="mm-conc-key"><span><b>{jobs.top.slice(0, 5).map((r) => r.name.replace(/^(Sir|Dame|Dr|Ms|Mr|Mrs|Rt Hon|Lord|Lady) /, "").split(" ").slice(-1)[0]).join(", ")}</b> {pc(top5, jobs.adHoc.total)}</span><span>The other {jobs.adHoc.mps - 5} MPs who were paid <b>{pc(jobs.adHoc.total - top5, jobs.adHoc.total)}</b></span></p>
+          </figure>
+        ) },
         ...(parties.length ? [{ bars: { items: parties.map((p) => ({ label: p.party, value: Math.round((p.withOutside / p.mps) * 100), text: `${p.withOutside} of ${p.mps}`, colour: "#7B5BD6" })), max: 100, note: "MPs who declared a one-off payment or an ongoing paid job, by party (parties with eight or more MPs). The bar shows the share of the party's MPs." } }] : []),
         { node: (
           <div className="mm-top">
             <h3 className="mm-h">The 15 MPs with the largest one-off payments declared</h3>
             <ol className="mm-list">
               {jobs.top.map((r) => (
-                <li key={r.id}>
+                <li key={r.id} style={{ "--w": r.total / jobs.top[0].total, "--pc": `#${r.colour ?? "7B5BD6"}` }}>
                   <a href={`#/mp/${r.id}`}>{r.name}</a>
                   <span>{r.party}{r.constituency ? `, ${r.constituency}` : ""}</span>
                   <strong>{money(r.total)}</strong>
                   <small>{r.payments} {r.payments === 1 ? "payment" : "payments"}</small>
+                  <i className="mm-list-bar" aria-hidden="true" />
                 </li>
               ))}
             </ol>
@@ -125,11 +140,7 @@ export default function MpMoney() {
   return (
     <ExplainerPage
       {...HEAD}
-      tiles={[
-        { label: `Spent on MPs' staff and offices, ${now.year}`, value: m1(now.total), colour: "#6FB1FF", sub: `About ${k0(now.total / 650)} for each seat` },
-        { label: "Basic salaries for 650 MPs", value: m1(650 * MP_SALARY.value), colour: "#E3B04B", sub: `£${n(MP_SALARY.value)} each from 1 April 2026` },
-        { label: "MPs with outside pay declared", value: n(jobs.anyOutside), colour: "#8FD1A8", sub: `Of ${n(jobs.mps)}, in the 12 months to ${dateLong(jobs.to)}` },
-      ]}
+      lead={<MoneyArt mps={jobs.mps} anyOutside={jobs.anyOutside} byParty={jobs.byParty} total={now.total + 650 * MP_SALARY.value} perSeat={perSeat(now)} />}
       why={{ colour: "#2C7DA0", text: "MPs are paid by the public and supported by public money, and many are allowed other paid work. The two official registers say how much, so anyone can check rather than guess." }}
       {...build(costs, jobs)}
       sources={[

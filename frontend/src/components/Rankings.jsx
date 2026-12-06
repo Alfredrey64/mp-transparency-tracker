@@ -12,6 +12,8 @@ import { partyColour, initials } from "../lib/format";
 import { IconRankings, IconSearch } from "./icons";
 import { withScrollPreserved } from "../lib/preserveScroll";
 import Loading from "./Loading";
+import CountUp from "./CountUp";
+import { CrownShape } from "./story/CrownArt";
 import "../rankings.css";
 
 // Independents and the Speaker don't sit under a party whip, so "voted
@@ -33,14 +35,17 @@ const EARNINGS_CATEGORIES = [
 
 const TOP_N = 30;
 
-function Avatar({ url, name, color, size = 36, eager = false }) {
+function Avatar({ url, name, color, size = 36, eager = false, fluid = false }) {
   const [errored, setErrored] = useState(false);
+  // `fluid` takes its size from the --av variable in rankings.css, so the podium can have smaller faces on a phone.
+  const dim = fluid ? "var(--av)" : size;
   if (!url || errored) {
     return (
       <div
+        className={fluid ? "rk-av" : undefined}
         style={{
-          flexShrink: 0, width: size, height: size, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center",
-          ...chip(color), fontFamily: FONT_DISPLAY, fontSize: size * 0.36, fontWeight: 600,
+          flexShrink: 0, width: dim, height: dim, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center",
+          ...chip(color), fontFamily: FONT_DISPLAY, fontSize: fluid ? "calc(var(--av) * 0.34)" : size * 0.36, fontWeight: 600, boxSizing: "border-box",
         }}
       >
         {initials(name)}
@@ -49,11 +54,12 @@ function Avatar({ url, name, color, size = 36, eager = false }) {
   }
   return (
     <img loading={eager ? "eager" : "lazy"} decoding={eager ? "sync" : "async"}
+      className={fluid ? "rk-av" : undefined}
       width={size} height={size}
       src={url}
       alt=""
       onError={() => setErrored(true)}
-      style={{ flexShrink: 0, width: size, height: size, borderRadius: "50%", objectFit: "cover", background: COLORS.paper, border: `1px solid ${COLORS.hairline}` }}
+      style={{ flexShrink: 0, width: dim, height: dim, borderRadius: "50%", objectFit: "cover", background: COLORS.paper, border: `1px solid ${COLORS.hairline}`, boxSizing: "border-box" }}
     />
   );
 }
@@ -220,10 +226,11 @@ function Medal({ rank, size = 26 }) {
   );
 }
 
-// The top three on a podium: the tallest column in the middle, with the MP's face, their party's colour round it and a medal.
-// Each place has a fixed height (see rankings.css), so the podium is the same size on every tab and is revealed by clipping, which never moves the page.
-function Podium({ entries, color, formatValue, onSelectPolitician }) {
+// The top three on a stage: the tallest plinth in the middle, a spotlight over each place, the MP's face with a medal, and, on the plinth, the figure counting up to its value and how far
+// it is behind the leader. Each place has a fixed height (see rankings.css), so the stage is the same size on every tab and nothing moves the page while it plays.
+function Podium({ entries, color, formatValue, gap, total, onSelectPolitician }) {
   const order = [entries[1], entries[0], entries[2]].filter(Boolean);
+  const leader = entries[0];
   return (
     <div role="group" aria-label="The top three" className="rk-pod" style={{ "--c": color }}>
       {order.map((entry) => {
@@ -233,15 +240,18 @@ function Podium({ entries, color, formatValue, onSelectPolitician }) {
         return (
           <button key={p.id} type="button" className="rk-pod-col" data-place={entry.rank} onClick={() => onSelectPolitician(p)} style={{ "--pc": pColor }}>
             <span className="rk-pod-head">
+              {first && <span className="rk-pod-crown" aria-hidden="true"><svg viewBox="0 2 80 66"><CrownShape /></svg></span>}
               <span className="rk-pod-face">
-                <span className="rk-pod-ring"><Avatar url={p.thumbnail_url} name={p.name} color={pColor} size={first ? 84 : 66} eager /></span>
+                <span className="rk-pod-ring"><Avatar url={p.thumbnail_url} name={p.name} color={pColor} size={first ? 86 : 66} eager fluid /></span>
                 <span className="rk-pod-medal"><Medal rank={entry.rank} size={first ? 32 : 28} /></span>
               </span>
               <span className="rk-pod-name">{p.name}</span>
-              <span className="rk-pod-party">{p.party ?? "No party"}</span>
+              <span className="rk-pod-party"><i aria-hidden="true" /><span>{p.party ?? "No party"}</span></span>
             </span>
             <span className="rk-pod-block" aria-hidden="true">
-              <span className="rk-pod-val rk-num">{formatValue(entry)}</span>
+              <span className="rk-pod-cap" />
+              <span className="rk-pod-val rk-num"><CountUp value={entry.value} format={(v) => formatValue({ value: v })} duration={1.3} /></span>
+              <span className="rk-pod-gap">{first ? `Leads ${total.toLocaleString("en-GB")} MPs` : gap(leader.value - entry.value)}</span>
               <span className="rk-pod-place">{entry.rank}</span>
             </span>
           </button>
@@ -419,6 +429,7 @@ export default function Rankings({ onSelectPolitician, onNavigate }) {
         color: "#2F6FA3",
         data: expensesRanking,
         formatValue: (e) => `£${Math.round(e.value).toLocaleString()}`,
+        gap: (d) => `£${Math.round(d).toLocaleString()} behind 1st`,
         intro: (
           <>
             How much each MP has claimed in business costs, staffing, travel, accommodation, and office running
@@ -446,6 +457,7 @@ export default function Rankings({ onSelectPolitician, onNavigate }) {
         color: "#1E8E85",
         data: earningsRanking,
         formatValue: (e) => `£${Math.round(e.value).toLocaleString()}`,
+        gap: (d) => `£${Math.round(d).toLocaleString()} behind 1st`,
         intro: "Total declared outside earnings (ongoing paid roles and one-off payments such as speeches, articles, or consultancy) from the Register of Members' Financial Interests.",
         caveat: "Declaring outside earnings isn't a breach of any rule. It's what the register is for. MPs with no entries here simply haven't declared any outside income, not necessarily none at all if something is below the registration threshold.",
       },
@@ -455,6 +467,7 @@ export default function Rankings({ onSelectPolitician, onNavigate }) {
         color: "#7A5BC7",
         data: rebellionRanking,
         formatValue: (e) => `${e.value}%`,
+        gap: (d) => `${(Math.round(d * 10) / 10).toLocaleString("en-GB")} points behind 1st`,
         intro: (
           <>
             How often an MP voted against their own party's majority, across the {totalDivisions} Commons{" "}
@@ -469,6 +482,7 @@ export default function Rankings({ onSelectPolitician, onNavigate }) {
         color: "#3E9B4F",
         data: attendanceRanking,
         formatValue: (e) => `${e.value}%`,
+        gap: (d) => `${(Math.round(d * 10) / 10).toLocaleString("en-GB")} points behind 1st`,
         intro: (
           <>
             The share of the {totalDivisions} recorded Commons <GlossaryTerm term="Division">divisions</GlossaryTerm>{" "}
@@ -650,7 +664,7 @@ export default function Rankings({ onSelectPolitician, onNavigate }) {
 
       <AnimatePresence mode="wait">
         <motion.div key={category} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.18 }} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          {showPodium && <Podium entries={shown.slice(0, 3)} color={active.color} formatValue={active.formatValue} onSelectPolitician={onSelectPolitician} />}
+          {showPodium && <Podium entries={shown.slice(0, 3)} color={active.color} formatValue={active.formatValue} gap={active.gap} total={active.data.length} onSelectPolitician={onSelectPolitician} />}
           {!loading && shown.length > 0 && <PartyStrip entries={shown} />}
           {showPodium && rest.length > 0 && <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, margin: "-6px 0 2px" }}>The bars below are measured against {rest[0].politician.name}, in 4th place, so the gaps between MPs are easy to see.</div>}
           {rest.map((entry, i) => (
