@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-05T12:31:48.396Z",
-  "succeededCount": 52,
-  "totalCount": 56,
+  "generatedAt": "2026-12-06T12:46:58.477Z",
+  "succeededCount": 55,
+  "totalCount": 59,
   "sources": [
     {
       "label": "Financial interests",
@@ -157,6 +157,18 @@
     },
     {
       "label": "How often MPs speak (Hansard)",
+      "succeeded": true
+    },
+    {
+      "label": "Early day motions MPs signed",
+      "succeeded": true
+    },
+    {
+      "label": "What MPs cost (IPSA total spend)",
+      "succeeded": true
+    },
+    {
+      "label": "MPs' outside payments summary",
       "succeeded": true
     },
     {
