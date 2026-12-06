@@ -4,6 +4,7 @@ import Loading from "../Loading";
 import { LoadFailedNote } from "../MpCards";
 import { IconCoin } from "../icons";
 import MoneyArt from "../story/MoneyArt";
+import MoneyTop from "../story/MoneyTop";
 import { useDataFile } from "../../lib/useDataFile";
 import { mpCosts, secondJobs } from "../../lib/dataFiles";
 import { dateLong } from "../../lib/upcoming";
@@ -101,17 +102,7 @@ function build(costs, jobs) {
         { node: (
           <div className="mm-top">
             <h3 className="mm-h">The 15 MPs with the largest one-off payments declared</h3>
-            <ol className="mm-list">
-              {jobs.top.map((r) => (
-                <li key={r.id} style={{ "--w": r.total / jobs.top[0].total, "--pc": `#${r.colour ?? "7B5BD6"}` }}>
-                  <a href={`#/mp/${r.id}`}>{r.name}</a>
-                  <span>{r.party}{r.constituency ? `, ${r.constituency}` : ""}</span>
-                  <strong>{money(r.total)}</strong>
-                  <small>{r.payments} {r.payments === 1 ? "payment" : "payments"}</small>
-                  <i className="mm-list-bar" aria-hidden="true" />
-                </li>
-              ))}
-            </ol>
+            <MoneyTop rows={jobs.top} />
           </div>
         ) },
         { note: "A payment is money received, not profit: costs and tax come out of it. Declaring a payment is what the rules require and is not wrongdoing. Payments below the registration threshold, or not yet registered, are not here." },
@@ -140,7 +131,7 @@ export default function MpMoney() {
   return (
     <ExplainerPage
       {...HEAD}
-      lead={<MoneyArt mps={jobs.mps} anyOutside={jobs.anyOutside} byParty={jobs.byParty} total={now.total + 650 * MP_SALARY.value} perSeat={perSeat(now)} />}
+      lead={<MoneyArt mps={jobs.mps} anyOutside={jobs.anyOutside} byParty={jobs.byParty} members={jobs.members} total={now.total + 650 * MP_SALARY.value} perSeat={perSeat(now)} />}
       why={{ colour: "#2C7DA0", text: "MPs are paid by the public and supported by public money, and many are allowed other paid work. The two official registers say how much, so anyone can check rather than guess." }}
       {...build(costs, jobs)}
       sources={[

@@ -1,0 +1,36 @@
+/* The list of the largest one-off payments (components/story/MoneyTop.jsx): a card for each MP with a sharp portrait and a bar for their total against the largest. */
+.mt-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.mt-row {
+  --pc: #7b5bd6; position: relative; display: grid; grid-template-columns: 26px 64px minmax(0, 1fr) auto; grid-template-areas: "rank face who amt" ". . track track"; column-gap: 14px; row-gap: 9px; align-items: center;
+  padding: 12px 18px 14px 12px; border-radius: 16px; background: var(--c-paper-card); border: 1px solid var(--c-hairline);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.mt-row:hover, .mt-row:focus-within { border-color: color-mix(in srgb, var(--pc) 55%, var(--c-hairline)); box-shadow: 0 12px 26px -18px var(--pc); }
+.mt-rank { grid-area: rank; justify-self: center; font: 700 13px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); font-variant-numeric: lining-nums tabular-nums; }
+.mt-ring { grid-area: face; display: inline-flex; width: 64px; height: 64px; border-radius: 50%; padding: 2px; background: linear-gradient(145deg, var(--pc), color-mix(in srgb, var(--pc) 55%, #000)); box-shadow: 0 8px 16px -10px color-mix(in srgb, var(--pc) 80%, #000); }
+.mt-face { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center top; background: var(--c-paper); border: 2.5px solid var(--c-paper-card); box-sizing: border-box; }
+.mt-initials { display: flex; align-items: center; justify-content: center; font: 700 20px "Newsreader", Georgia, serif; color: var(--pc); background: color-mix(in srgb, var(--pc) 12%, var(--c-paper-card)); }
+.mt-who { grid-area: who; display: grid; gap: 3px; min-width: 0; }
+.mt-who a { font: 700 16px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); text-decoration: none; overflow-wrap: anywhere; }
+.mt-who a::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
+.mt-who a:hover { text-decoration: underline; }
+.mt-who a:focus-visible { outline: 3px solid var(--pc); outline-offset: 2px; border-radius: 6px; }
+.mt-sub { display: inline-flex; align-items: center; gap: 7px; font: 500 12.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); min-width: 0; }
+.mt-sub i { flex-shrink: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--pc); }
+.mt-amt { grid-area: amt; display: grid; justify-items: end; gap: 2px; }
+.mt-amt strong { font: 800 20px/1.15 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); letter-spacing: -0.01em; font-variant-numeric: lining-nums tabular-nums; }
+.mt-amt small { font: 500 12px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.mt-track { grid-area: track; position: relative; display: block; height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--pc) 10%, var(--c-paper)); box-shadow: inset 0 1px 2px rgba(16, 24, 40, 0.07); overflow: hidden; }
+.mt-track i { position: absolute; inset: 0 auto 0 0; width: calc(var(--w) * 100%); border-radius: 6px; transform-origin: left; background: linear-gradient(90deg, color-mix(in srgb, var(--pc) 55%, #fff), var(--pc)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 70ms + 150ms); }
+.mt-list[data-go="0"] .mt-track i { transform: scaleX(0); }
+
+@media (max-width: 560px) {
+  .mt-row { grid-template-columns: 54px minmax(0, 1fr) auto; grid-template-areas: "face who amt" "track track track"; column-gap: 11px; padding: 11px 13px 13px 11px; }
+  .mt-rank { display: none; }
+  .mt-ring { width: 54px; height: 54px; }
+  .mt-who a { font-size: 15px; }
+  .mt-amt strong { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .mt-track i { transition: none; } }
+html[data-calm] .mt-track i { transition: none; }

@@ -30,7 +30,7 @@ async function all(query) {
 
 async function main() {
   const today = new Date().toISOString().slice(0, 10);
-  const mps = await all(() => supabase.from("politicians").select("id, name, party, party_colour, constituency").order("id"));
+  const mps = await all(() => supabase.from("politicians").select("id, name, party, party_colour, constituency, thumbnail_url").order("id"));
   if (mps.length < MIN_MPS) throw new Error(`Only ${mps.length} MPs came back, so ${OUTPUT} was left as it is.`);
   const interests = await all(() => supabase.from("financial_interests").select("id, politician_id, category, summary, value_amount").like("category", "Employment and earnings%").order("id"));
   if (interests.length < 100) throw new Error(`Only ${interests.length} employment entries came back, so ${OUTPUT} was left as it is.`);

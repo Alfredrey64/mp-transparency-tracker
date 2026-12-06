@@ -8,7 +8,7 @@ describe("second jobs", () => {
     expect(receivedOn("Solicitor - Thompsons")).toBeNull();
   });
   const mps = [
-    { id: 1, name: "A One", party: "Labour", constituency: "X" },
+    { id: 1, name: "A One", party: "Labour", constituency: "X", thumbnail_url: "https://members-api.parliament.uk/api/Members/4212/Thumbnail" },
     { id: 2, name: "B Two", party: "Labour" },
     { id: 3, name: "C Three", party: "Labour (Co-op)" },
     { id: 4, name: "D Four", party: "Conservative" },
@@ -28,6 +28,10 @@ describe("second jobs", () => {
     expect(out.ongoing.mps).toBe(1);
     expect(out.anyOutside).toBe(2);
     expect(out.top).toEqual([expect.objectContaining({ id: 1, total: 1500, payments: 2 })]);
+    expect(out.members).toEqual([
+      expect.objectContaining({ id: 1, face: "4212", total: 1500, payments: 2, ongoing: false }),
+      expect.objectContaining({ id: 3, total: 0, payments: 0, ongoing: true }),
+    ]);
   });
   it("tallies parties with three or more MPs", () => {
     const out = buildSecondJobs(mps, rows, w);

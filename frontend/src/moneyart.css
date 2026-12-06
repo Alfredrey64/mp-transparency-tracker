@@ -6,15 +6,33 @@
 .mm-art > figcaption span { max-width: 62ch; font: 400 14.5px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: #b9c8e6; }
 
 .mm-stage { position: relative; }
+.mm-wrap { position: relative; }
 .mm-hemi { display: block; width: 100%; height: auto; overflow: visible; }
 .mm-seat { transform-box: fill-box; transform-origin: center; transition: opacity 0.7s ease, transform 0.7s ease, stroke-width 0.5s ease; transition-delay: 0s; }
 .mm-art[data-go="0"] .mm-seat { opacity: 0; transform: scale(0.2); }
 .mm-art[data-go="1"] .mm-seat { transition: opacity 0.5s ease var(--d), transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) var(--d), stroke-width 0.5s ease; }
+/* the bright seats are real MPs: an invisible larger circle over each takes the pointer, and the one being looked at is ringed and lifted */
+.mm-hit { fill: transparent; cursor: pointer; outline: none; pointer-events: all; }
+.mm-hit:focus-visible { stroke: #fff; stroke-width: 2; stroke-dasharray: 3 2; }
+.mm-tip { position: absolute; z-index: 5; left: clamp(124px, var(--x), calc(100% - 124px)); top: var(--y); width: 248px; max-width: calc(100% - 8px); box-sizing: border-box; padding: 10px 12px 9px; border-radius: 14px; pointer-events: none;
+  display: grid; grid-template-columns: 46px minmax(0, 1fr); column-gap: 11px; align-items: center; color: var(--c-ink, #14213d); background: #fff; box-shadow: 0 16px 34px -10px rgba(2, 8, 24, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, calc(-100% - 16px)); animation: mm-tip-in 0.16s ease-out; }
+.mm-tip[data-below="1"] { transform: translate(-50%, 16px); }
+.mm-tip-face { grid-row: 1 / span 3; width: 46px; height: 46px; border-radius: 50%; object-fit: cover; object-position: top; background: #e8ecf4; box-shadow: 0 0 0 2.5px var(--pc), 0 0 0 4.5px #fff; justify-self: center; }
+.mm-tip-initials { display: flex; align-items: center; justify-content: center; font: 700 16px "Newsreader", Georgia, serif; color: var(--pc); }
+.mm-tip b { font: 800 14.5px/1.25 "Figures", "Public Sans", system-ui, sans-serif; color: #101a33; }
+.mm-tip span { font: 500 12px/1.35 "Figures", "Public Sans", system-ui, sans-serif; color: #55607a; overflow-wrap: anywhere; }
+.mm-tip strong { font: 800 15.5px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: #101a33; font-variant-numeric: lining-nums tabular-nums; }
+.mm-tip strong small { display: block; font: 500 12px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: #55607a; }
+.mm-tip em { grid-column: 2; font: 500 11.5px/1.35 "Figures", "Public Sans", system-ui, sans-serif; font-style: normal; color: #55607a; }
+.mm-tip .mm-tip-go { grid-column: 1 / -1; margin-top: 7px; padding-top: 6px; border-top: 1px solid #e3e8f2; font: 600 11px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: #2f5fb3; text-align: center; }
+@keyframes mm-tip-in { from { opacity: 0; } to { opacity: 1; } }
 /* once the dots are in place the seats with outside pay keep their colour, ringed in white, and the rest sink back */
 .mm-art[data-sharp="1"] .mm-seat { opacity: 0.3; transition-delay: 0s; }
 .mm-art[data-sharp="1"] .mm-seat.lit { opacity: 1; stroke: #fff; stroke-width: 1.6; transform: scale(1.12); }
 .mm-art .mm-seat.off, .mm-art[data-sharp="1"] .mm-seat.off { opacity: 0.1; stroke-width: 0; }
 .mm-art[data-sharp="1"] .mm-seat.lit.off { stroke-width: 0; }
+.mm-art .mm-seat.pick, .mm-art[data-sharp="1"] .mm-seat.lit.pick { opacity: 1; stroke: #fff; stroke-width: 2.4; transform: scale(1.7); transition-delay: 0s; }
 .mm-total { position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); margin: 0; display: grid; justify-items: center; gap: 2px; text-align: center; }
 .mm-total b { font: 800 clamp(26px, 4.6vw, 46px)/1.05 "Figures", "Newsreader", Georgia, serif; color: #fff; font-variant-numeric: lining-nums tabular-nums; }
 .mm-total small { font: 600 12px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: #9fb4dc; }
@@ -45,6 +63,10 @@
 .mm-key, .mm-parties { transition: opacity 0.6s ease 1.1s; }
 
 @media (max-width: 640px) {
+  .mm-tip { width: 232px; grid-template-columns: 40px minmax(0, 1fr); column-gap: 9px; padding: 9px 10px 8px; }
+  .mm-tip-face { width: 40px; height: 40px; }
+  .mm-tip b { font-size: 13.5px; }
+  .mm-tip strong { font-size: 14.5px; }
   .mm-total { position: static; transform: none; margin: 4px 0 6px; }
   .mm-total small:last-child { display: none; }
   .mm-parties { gap: 5px 6px; }

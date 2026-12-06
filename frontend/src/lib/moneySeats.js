@@ -24,13 +24,26 @@ export function layoutSeats(count) {
   return seats.sort((p, q) => q.a - p.a || p.r - q.r);
 }
 
-// Hands the seats, left to right, to each group in turn. Within a group, `lit` seats are chosen at even gaps (so exactly `lit` of them, none bunched together).
-export function assignSeats(seats, groups) {
+// Labour (Co-op) MPs are counted with Labour, as in secondJobs.js.
+const partyOf = (p) => (/^Labour \(Co-op\)$/i.test(String(p ?? "")) ? "Labour" : p);
+
+// Hands the seats, left to right, to each group in turn. Within a group, `lit` seats are chosen at even gaps (so exactly `lit` of them, none bunched together). If `members` (the MPs
+// with outside pay, biggest total first) are given, each lit seat is handed the next one from its own party, so the bright seats name real people: the seat's position in the party's
+// block is not their seat in the chamber, only which party it belongs to. A party outside the listed groups (or the Speaker) goes to the "Others" group.
+export function assignSeats(seats, groups, members = []) {
+  const others = groups.findIndex((g) => g.full === "Other parties and the Speaker");
+  const queues = groups.map(() => []);
+  for (const m of members) {
+    const gi = groups.findIndex((g) => g.full === partyOf(m.party));
+    const into = gi >= 0 ? gi : others;
+    if (into >= 0) queues[into].push(m);
+  }
   let at = 0;
   const out = [];
   groups.forEach((g, gi) => {
     for (let j = 0; j < g.seats && at < seats.length; j += 1, at += 1) {
-      out.push({ ...seats[at], g: gi, lit: Math.floor(((j + 1) * g.lit) / g.seats) > Math.floor((j * g.lit) / g.seats) });
+      const lit = Math.floor(((j + 1) * g.lit) / g.seats) > Math.floor((j * g.lit) / g.seats);
+      out.push({ ...seats[at], g: gi, lit, member: lit ? queues[gi].shift() ?? null : null });
     }
   });
   return out;

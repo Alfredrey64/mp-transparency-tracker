@@ -31,4 +31,22 @@ describe("the seats in the money picture", () => {
       expect(mine.filter((s) => s.lit)).toHaveLength(g.lit);
     });
   });
+  it("hands each bright seat an MP from its own party, biggest total first, and the rest to Others", () => {
+    const groups = partyGroups(byParty, 650, 106);
+    const members = [
+      ...Array.from({ length: 35 }, (_, i) => ({ id: i + 1, name: `L${i}`, party: i % 2 ? "Labour (Co-op)" : "Labour", total: 1000 - i })),
+      ...Array.from({ length: 40 }, (_, i) => ({ id: 100 + i, name: `C${i}`, party: "Conservative", total: 5000 - i })),
+      ...Array.from({ length: 19 }, (_, i) => ({ id: 200 + i, name: `D${i}`, party: "Liberal Democrat", total: 900 - i })),
+      { id: 300, name: "S", party: "Scottish National Party", total: 10 },
+      ...Array.from({ length: 11 }, (_, i) => ({ id: 400 + i, name: `O${i}`, party: "Independent", total: 5 })),
+    ];
+    const out = assignSeats(layoutSeats(650), groups, members);
+    const named = out.filter((s) => s.member);
+    expect(named).toHaveLength(106);
+    expect(new Set(named.map((s) => s.member.id)).size).toBe(106);
+    named.forEach((s) => expect(s.lit).toBe(true));
+    const con = out.findIndex((s) => groups[s.g].label === "Conservative" && s.lit);
+    expect(out[con].member.name).toBe("C0");
+    expect(named.filter((s) => groups[s.g].label === "Others")).toHaveLength(11);
+  });
 });

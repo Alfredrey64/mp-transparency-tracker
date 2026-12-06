@@ -36,7 +36,10 @@ export const median = (values) => {
 // Labour (Co-op) MPs are Labour MPs who are also members of the Co-operative Party; they are counted with Labour.
 const partyOf = (p) => (/^Labour \(Co-op\)$/i.test(String(p ?? "")) ? "Labour" : p);
 
-// mps: [{ id, name, party, party_colour, constituency }]; interests: [{ politician_id, category, summary, value_amount }]; window: { from, to }.
+// The Parliament member number in a thumbnail address (".../Members/4212/Thumbnail"): it names the portrait files kept on the site, and is not the same as the database id. Null when there is none.
+export const faceOf = (url) => /\/Members\/(\d+)\/Thumbnail/i.exec(String(url ?? ""))?.[1] ?? null;
+
+// mps: [{ id, name, party, party_colour, constituency, thumbnail_url }]; interests: [{ politician_id, category, summary, value_amount }]; window: { from, to }.
 export function buildSecondJobs(mps, interests, { from, to }) {
   const byId = new Map(mps.map((m) => [m.id, m]));
   const paid = new Map(); // mp id -> { total, payments }
@@ -64,10 +67,14 @@ export function buildSecondJobs(mps, interests, { from, to }) {
     parties.set(party, p);
   }
   const top = [...paid.entries()]
-    .map(([id, e]) => ({ id, name: byId.get(id).name, party: byId.get(id).party, colour: byId.get(id).party_colour ?? null, constituency: byId.get(id).constituency ?? null, total: round(e.total), payments: e.payments }))
+    .map(([id, e]) => ({ id, name: byId.get(id).name, party: byId.get(id).party, colour: byId.get(id).party_colour ?? null, constituency: byId.get(id).constituency ?? null, face: faceOf(byId.get(id).thumbnail_url), total: round(e.total), payments: e.payments }))
     .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name))
     .slice(0, 15);
   const anyOutside = new Set([...paid.keys(), ...ongoing]);
+  // Everyone with outside pay of either kind, for the seat picture on the page (each bright seat names its MP). `total` is 0 for an MP with only an ongoing job, whose amount the register does not give.
+  const members = [...anyOutside]
+    .map((id) => ({ id, name: byId.get(id).name, party: byId.get(id).party ?? null, colour: byId.get(id).party_colour ?? null, constituency: byId.get(id).constituency ?? null, face: faceOf(byId.get(id).thumbnail_url), total: round(paid.get(id)?.total ?? 0), payments: paid.get(id)?.payments ?? 0, ongoing: ongoing.has(id) }))
+    .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
   return {
     from,
     to,
@@ -76,6 +83,7 @@ export function buildSecondJobs(mps, interests, { from, to }) {
     ongoing: { mps: ongoing.size },
     adHoc: { mps: paid.size, payments: [...paid.values()].reduce((a, e) => a + e.payments, 0), total: round(totals.reduce((a, b) => a + b, 0)), median: median(totals) },
     top,
+    members,
     byParty: [...parties.values()].filter((p) => p.mps >= 3).map((p) => ({ ...p, total: round(p.total) })).sort((a, b) => b.mps - a.mps),
   };
 }
