@@ -23,8 +23,6 @@
 .rk-pod-col[data-place="3"] { --m1: #dfa06e; --m2: #9a5d2f; }
 .rk-pod-col:focus-visible { outline: 3px solid var(--c); outline-offset: 3px; border-radius: 14px; }
 .rk-pod-head { display: flex; flex-direction: column; align-items: center; width: 100%; padding-bottom: 16px; animation: rk-drop 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
-.rk-pod-crown { width: clamp(32px, 4.6vw, 42px); margin-bottom: -3px; animation: rk-crown 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) 0.95s backwards; }
-.rk-pod-crown svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 2px 3px rgba(120, 80, 10, 0.25)); }
 .rk-pod-face { position: relative; display: inline-flex; margin-bottom: 12px; transition: transform 0.25s ease; }
 .rk-pod-col:hover .rk-pod-face { transform: translateY(-3px); }
 .rk-pod-ring { display: inline-flex; border-radius: 50%; padding: 2px; background: linear-gradient(145deg, var(--m1), var(--m2)); box-shadow: 0 0 0 3px var(--c-paper-card, #fff), 0 10px 22px -10px rgba(16, 24, 40, 0.45); }
@@ -39,31 +37,34 @@
 .rk-pod-party { display: inline-flex; align-items: center; justify-content: center; gap: 6px; max-width: 100%; margin-top: 3px; font: 500 12px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .rk-pod-party i { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--pc); }
 .rk-pod-party span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* the plinth */
+/* the plinth: a column in the tab's own colour, lit from the top left, with a metal lid and, inside, a small bar for how its value compares with the leader's */
 .rk-pod-block {
-  position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; padding-top: 26px; overflow: hidden; border-radius: 10px 10px 0 0;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 13%, var(--c-paper-card, #fff)) 0%, color-mix(in srgb, var(--c) 3%, var(--c-paper-card, #fff)) 100%);
-  border: 1px solid color-mix(in srgb, var(--c) 18%, var(--c-hairline)); border-bottom: 0;
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; width: 100%; padding: 30px 12px 0; overflow: hidden; border-radius: 14px 14px 0 0; color: #fff;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 42%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 18px),
+    linear-gradient(180deg, color-mix(in srgb, var(--c) 88%, #fff) 0%, color-mix(in srgb, var(--c) 74%, #000) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
   animation: rk-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
-.rk-pod-cap { position: absolute; left: 0; right: 0; top: 0; height: 5px; background: linear-gradient(90deg, var(--m2), var(--m1) 50%, var(--m2)); }
-.rk-pod-col[data-place="1"] .rk-pod-block { height: 190px; }
-.rk-pod-col[data-place="2"] .rk-pod-block { height: 150px; }
-.rk-pod-col[data-place="3"] .rk-pod-block { height: 122px; }
-.rk-pod-val { position: relative; font-weight: 800; font-size: 21px; line-height: 1.15; letter-spacing: -0.015em; color: var(--ink-c); white-space: nowrap; }
-.rk-pod-col[data-place="1"] .rk-pod-val { font-size: 27px; }
-.rk-pod-gap { position: relative; max-width: 92%; font: 600 11.5px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.rk-pod-place { position: absolute; left: 0; right: 0; bottom: -8px; text-align: center; font: 800 52px/1 "Figures", "Newsreader", Georgia, serif; color: color-mix(in srgb, var(--c) 12%, transparent); pointer-events: none; }
-.rk-pod-col[data-place="1"] .rk-pod-place { font-size: 88px; }
-.rk-pod-col[data-place="3"] .rk-pod-place { font-size: 42px; }
+.rk-pod-cap { position: absolute; left: 0; right: 0; top: 0; height: 14px; background: linear-gradient(180deg, var(--m1), var(--m2)); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) inset, 0 3px 8px -2px rgba(0, 0, 0, 0.35); }
+.rk-pod-cap::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent); }
+.rk-pod-col[data-place="1"] .rk-pod-block { height: 196px; }
+.rk-pod-col[data-place="2"] .rk-pod-block { height: 156px; }
+.rk-pod-col[data-place="3"] .rk-pod-block { height: 128px; }
+.rk-pod-val { position: relative; font-weight: 800; font-size: 25px; line-height: 1.1; letter-spacing: -0.02em; color: #fff; white-space: nowrap; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25); }
+.rk-pod-col[data-place="1"] .rk-pod-val { font-size: 32px; }
+.rk-pod-gap { position: relative; max-width: 92%; font: 600 12px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: rgba(255, 255, 255, 0.86); }
+.rk-pod-meter { position: relative; display: block; width: 62%; height: 6px; margin-top: 9px; border-radius: 3px; background: rgba(255, 255, 255, 0.22); overflow: hidden; }
+.rk-pod-meter i { display: block; height: 100%; width: calc(var(--s) * 100%); border-radius: 3px; background: #fff; box-shadow: 0 0 10px rgba(255, 255, 255, 0.7); transform-origin: left; animation: rk-meter 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1s backwards; }
 /* the order they arrive in: third, second, then first, each plinth before its person */
 .rk-pod-col[data-place="3"] .rk-pod-block { animation-delay: 0.05s; }  .rk-pod-col[data-place="3"] .rk-pod-head { animation-delay: 0.45s; }
 .rk-pod-col[data-place="2"] .rk-pod-block { animation-delay: 0.2s; }   .rk-pod-col[data-place="2"] .rk-pod-head { animation-delay: 0.6s; }
 .rk-pod-col[data-place="1"] .rk-pod-block { animation-delay: 0.35s; }  .rk-pod-col[data-place="1"] .rk-pod-head { animation-delay: 0.75s; }
 
+@keyframes rk-meter { from { transform: scaleX(0); } to { transform: none; } }
 @keyframes rk-rise { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes rk-drop { from { opacity: 0; transform: translateY(-14px) scale(0.96); } to { opacity: 1; transform: none; } }
-@keyframes rk-crown { from { opacity: 0; transform: translateY(-26px) rotate(-10deg); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 560px) {
   .rk-pod-col { --av: 52px; }
@@ -72,13 +73,13 @@
   .rk-pod-col[data-place="1"] .rk-pod-block { height: 156px; }
   .rk-pod-col[data-place="2"] .rk-pod-block { height: 124px; }
   .rk-pod-col[data-place="3"] .rk-pod-block { height: 102px; }
-  .rk-pod-val { font-size: 16px; }
-  .rk-pod-col[data-place="1"] .rk-pod-val { font-size: 20px; }
+  .rk-pod-block { padding: 26px 6px 0; }
+  .rk-pod-val { font-size: 17px; }
+  .rk-pod-col[data-place="1"] .rk-pod-val { font-size: 22px; }
+  .rk-pod-meter { width: 70%; margin-top: 7px; }
   .rk-pod-name { font-size: 12px; }
   .rk-pod-col[data-place="1"] .rk-pod-name { font-size: 13px; }
   .rk-pod-gap { font-size: 10.5px; }
-  .rk-pod-col[data-place="2"] .rk-pod-place, .rk-pod-col[data-place="3"] .rk-pod-place { display: none; }
-  .rk-pod-col[data-place="1"] .rk-pod-place { font-size: 56px; }
 }
 
 /* ---- Race rows ---- */
@@ -113,8 +114,8 @@
   .rk-top { align-items: flex-start; }
 }
 
-html[data-calm] .rk-pod-head, html[data-calm] .rk-pod-block, html[data-calm] .rk-pod-crown { animation: none; }
+html[data-calm] .rk-pod-head, html[data-calm] .rk-pod-block, html[data-calm] .rk-pod-meter i { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .rk-pod-head, .rk-pod-block, .rk-pod-crown { animation: none; }
+  .rk-pod-head, .rk-pod-block, .rk-pod-meter i { animation: none; }
   .rk-pod-face { transition: none; }
 }

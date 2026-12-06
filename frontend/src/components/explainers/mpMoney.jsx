@@ -5,6 +5,8 @@ import { LoadFailedNote } from "../MpCards";
 import { IconCoin } from "../icons";
 import MoneyArt from "../story/MoneyArt";
 import MoneyTop from "../story/MoneyTop";
+import CostYears from "../story/CostYears";
+import DonutShare from "../story/DonutShare";
 import { useDataFile } from "../../lib/useDataFile";
 import { mpCosts, secondJobs } from "../../lib/dataFiles";
 import { dateLong } from "../../lib/upcoming";
@@ -41,6 +43,13 @@ const PARTS = [
 ];
 
 // One seat's year: the basic salary, then each kind of cost shared over the 650 seats (the same sharing the page's "about £310,000 for each seat" uses). On a dark picture, so lighter colours.
+const ABOUT = {
+  staffing: "Pay for the people MPs hire to work for them. MPs choose their staff; IPSA pays them.",
+  office: "The constituency office budget.",
+  accommodation: "The budget for work accommodation.",
+  travel: "Travel and subsistence for parliamentary work.",
+  other: "The other categories in IPSA's Total spend file.",
+};
 const SLIP = [["staffing", "Staff pay", "#6FB1FF"], ["office", "Constituency office", "#F0B14F"], ["accommodation", "Work accommodation", "#B49CFF"], ["travel", "Travel and subsistence", "#7FD3A6"], ["other", "Other costs", "#9AA6B8"]];
 const perSeat = (now) => [{ label: "Basic salary", value: MP_SALARY.value, colour: "#FFD76A" }, ...SLIP.filter(([key]) => now[key] > 0).map(([key, label, colour]) => ({ label, value: now[key] / 650, colour }))];
 
@@ -61,8 +70,16 @@ function build(costs, jobs) {
           { label: "Staff pay", value: pc(now.staffing, now.total), note: `${m1(now.staffing)} of it. MPs hire their staff; IPSA pays them.` },
           { label: "Year before", value: m1(before.total), note: `${before.year}, the year of the 2024 general election, when 350 MPs left and IPSA supported 2,023 of their staff.` },
         ] },
-        { bars: { items: parts.map(([k, label, colour]) => ({ label, value: now[k], text: m1(now[k]), colour })), max: Math.max(...parts.map(([k]) => now[k])), note: `What MPs spent in ${now.year}, by kind of cost.` } },
-        { duo: { beforeName: before.year, afterName: now.year, items: parts.map(([k, label]) => ({ label, before: before[k], after: now[k], beforeText: m1(before[k]), afterText: m1(now[k]) })), note: `Spending by kind of cost in the last two years, in £ million. ${before.year} was a general election year, and the costs that followed the election were published with that year's figures.` } },
+        { node: <DonutShare
+          title={`Where the ${m1(now.total)} went in ${now.year}`}
+          items={parts.map(([k, label, colour]) => ({ key: k, label, value: now[k], colour, about: ABOUT[k] }))}
+          total={parts.reduce((a, [k]) => a + now[k], 0)}
+          format={m1}
+          centre={`Spent in ${String(now.year).replace(/-/g, "\u2011")}`}
+          aria={`What MPs spent in ${now.year}, by kind of cost: ${parts.map(([k, label]) => `${label} ${m1(now[k])}`).join(", ")}`}
+          note={`What MPs spent in ${now.year}, by kind of cost, from IPSA's Total spend file.`}
+        /> },
+        { node: <CostYears beforeName={before.year} afterName={now.year} items={parts.map(([k, label, colour]) => ({ label, colour, before: before[k], after: now[k], beforeText: m1(before[k]), afterText: m1(now[k]) }))} note={`Spending by kind of cost in the last two years. ${before.year} was a general election year, and the costs that followed the election were published with that year's figures.`} /> },
         { note: `IPSA's own report for ${now.year} puts staff pay at 78% of the funding it provided; the file above gives ${pc(now.staffing, now.total)}. They measure slightly differently, and both are IPSA's. This is what MPs spent against their budgets: it is not what MPs are paid, and it does not include the cost of running the Commons and the Lords.` },
       ],
     },
@@ -98,7 +115,7 @@ function build(costs, jobs) {
             <p className="mm-conc-key"><span><b>{jobs.top.slice(0, 5).map((r) => r.name.replace(/^(Sir|Dame|Dr|Ms|Mr|Mrs|Rt Hon|Lord|Lady) /, "").split(" ").slice(-1)[0]).join(", ")}</b> {pc(top5, jobs.adHoc.total)}</span><span>The other {jobs.adHoc.mps - 5} MPs who were paid <b>{pc(jobs.adHoc.total - top5, jobs.adHoc.total)}</b></span></p>
           </figure>
         ) },
-        ...(parties.length ? [{ bars: { items: parties.map((p) => ({ label: p.party, value: Math.round((p.withOutside / p.mps) * 100), text: `${p.withOutside} of ${p.mps}`, colour: "#7B5BD6" })), max: 100, note: "MPs who declared a one-off payment or an ongoing paid job, by party (parties with eight or more MPs). The bar shows the share of the party's MPs." } }] : []),
+        ...(parties.length ? [{ bars: { items: parties.map((p) => ({ label: p.party, value: Math.round((p.withOutside / p.mps) * 100), text: `${p.withOutside} of ${p.mps}`, colour: `#${p.colour ?? "7B5BD6"}` })), max: 100, note: "MPs who declared a one-off payment or an ongoing paid job, by party (parties with eight or more MPs). The bar shows the share of the party's MPs." } }] : []),
         { node: (
           <div className="mm-top">
             <h3 className="mm-h">The 15 MPs with the largest one-off payments declared</h3>

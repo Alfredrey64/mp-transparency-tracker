@@ -13,7 +13,6 @@ import { IconRankings, IconSearch } from "./icons";
 import { withScrollPreserved } from "../lib/preserveScroll";
 import Loading from "./Loading";
 import CountUp from "./CountUp";
-import { CrownShape } from "./story/CrownArt";
 import "../rankings.css";
 
 // Independents and the Speaker don't sit under a party whip, so "voted
@@ -226,8 +225,8 @@ function Medal({ rank, size = 26 }) {
   );
 }
 
-// The top three on a stage: the tallest plinth in the middle, a spotlight over each place, the MP's face with a medal, and, on the plinth, the figure counting up to its value and how far
-// it is behind the leader. Each place has a fixed height (see rankings.css), so the stage is the same size on every tab and nothing moves the page while it plays.
+// The top three on a stage: the tallest plinth in the middle, the MP's face with a medal, and, on the plinth, the figure counting up to its value, a small bar for how it compares with
+// the leader's, and how far behind the leader it is. Each place has a fixed height (see rankings.css), so the stage is the same size on every tab and nothing moves the page while it plays.
 function Podium({ entries, color, formatValue, gap, total, onSelectPolitician }) {
   const order = [entries[1], entries[0], entries[2]].filter(Boolean);
   const leader = entries[0];
@@ -237,10 +236,11 @@ function Podium({ entries, color, formatValue, gap, total, onSelectPolitician })
         const p = entry.politician;
         const pColor = partyColour(p.party_colour, COLORS.inkSoft);
         const first = entry.rank === 1;
+        // how this value compares with the leader's, as a bar inside the plinth (only when both are positive, so the comparison means something)
+        const share = leader.value > 0 && entry.value > 0 ? Math.min(1, entry.value / leader.value) : null;
         return (
           <button key={p.id} type="button" className="rk-pod-col" data-place={entry.rank} onClick={() => onSelectPolitician(p)} style={{ "--pc": pColor }}>
             <span className="rk-pod-head">
-              {first && <span className="rk-pod-crown" aria-hidden="true"><svg viewBox="0 2 80 66"><CrownShape /></svg></span>}
               <span className="rk-pod-face">
                 <span className="rk-pod-ring"><Avatar url={p.thumbnail_url} name={p.name} color={pColor} size={first ? 86 : 66} eager fluid /></span>
                 <span className="rk-pod-medal"><Medal rank={entry.rank} size={first ? 32 : 28} /></span>
@@ -252,7 +252,7 @@ function Podium({ entries, color, formatValue, gap, total, onSelectPolitician })
               <span className="rk-pod-cap" />
               <span className="rk-pod-val rk-num"><CountUp value={entry.value} format={(v) => formatValue({ value: v })} duration={1.3} /></span>
               <span className="rk-pod-gap">{first ? `Leads ${total.toLocaleString("en-GB")} MPs` : gap(leader.value - entry.value)}</span>
-              <span className="rk-pod-place">{entry.rank}</span>
+              {share != null && <span className="rk-pod-meter"><i style={{ "--s": share }} /></span>}
             </span>
           </button>
         );

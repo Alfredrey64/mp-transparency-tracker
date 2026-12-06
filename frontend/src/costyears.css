@@ -1,0 +1,35 @@
+/* The two-year cost chart on What MPs cost and earn (components/story/CostYears.jsx). */
+.cy { margin: 0; padding: clamp(16px, 2.6vw, 28px); border-radius: 22px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1); }
+.cy-key { display: flex; gap: 8px 22px; margin: 0 0 6px; font: 700 13.5px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.cy-key span { display: inline-flex; align-items: center; gap: 8px; }
+.cy-key i { width: 24px; height: 10px; border-radius: 5px; background: #6b7a90; }
+.cy-key i.then, .cy i.then { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--tc, #6b7a90) 42%, var(--c-paper-card)) 0 5px, color-mix(in srgb, var(--tc, #6b7a90) 22%, var(--c-paper-card)) 5px 10px); }
+.cy-key i.now { background: linear-gradient(90deg, #4a5a72, #1f2c42); }
+.cy-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.cy-list li { display: grid; gap: 7px; padding: 18px 0 17px; border-top: 1px solid var(--c-hairline); }
+.cy-list li:first-child { border-top: 0; }
+.cy-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 2px; }
+.cy-name { display: inline-flex; align-items: center; gap: 10px; font: 800 16.5px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.cy-name i { width: 14px; height: 14px; border-radius: 5px; background: linear-gradient(135deg, color-mix(in srgb, var(--tc) 60%, #fff), var(--tc)); box-shadow: 0 3px 8px -3px var(--tc); }
+.cy-chg { flex-shrink: 0; padding: 3px 11px 3px 9px; border-radius: 999px; font: 700 12.5px/1.4 "Figures", "Public Sans", system-ui, sans-serif; background: color-mix(in srgb, var(--c-ink-soft) 10%, var(--c-paper-card)); color: var(--c-ink); }
+.cy-chg span { font-size: 9px; vertical-align: 1px; }
+.cy-chg[data-dir="up"], .cy-chg[data-dir="down"] { background: color-mix(in srgb, var(--tc) 11%, var(--c-paper-card)); color: color-mix(in srgb, var(--tc) 62%, var(--c-ink)); }
+.cy-row { display: grid; grid-template-columns: 62px minmax(0, 1fr) 82px; gap: 12px; align-items: center; }
+.cy-yr { font: 600 12px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); font-variant-numeric: lining-nums tabular-nums; }
+.cy-track { position: relative; display: block; height: 20px; border-radius: 10px; background: color-mix(in srgb, var(--tc) 7%, var(--c-paper));
+  background-image: linear-gradient(90deg, transparent calc(25% - 1px), rgba(120, 130, 150, 0.16) calc(25% - 1px) 25%, transparent 25%, transparent calc(50% - 1px), rgba(120, 130, 150, 0.16) calc(50% - 1px) 50%, transparent 50%, transparent calc(75% - 1px), rgba(120, 130, 150, 0.16) calc(75% - 1px) 75%, transparent 75%); }
+.cy-track i { position: absolute; inset: 0 auto 0 0; width: calc(var(--w) * 100%); border-radius: 10px; transform-origin: left; transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--k) * 90ms + 120ms); }
+.cy-track i.now { background: linear-gradient(180deg, color-mix(in srgb, var(--tc) 70%, #fff) 0%, var(--tc) 55%, color-mix(in srgb, var(--tc) 82%, #000) 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 12px -6px var(--tc); transition-delay: calc(var(--k) * 90ms + 320ms); }
+.cy-row b { justify-self: end; font: 700 16px/1 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink-soft); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.cy-row b.now { font-size: 19px; color: var(--c-ink); }
+.cy[data-go="0"] .cy-track i { transform: scaleX(0); }
+.cy figcaption { margin-top: 6px; padding-top: 14px; border-top: 1px dashed var(--c-hairline); font: 500 13.5px/1.55 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+@media (max-width: 560px) {
+  .cy-row { grid-template-columns: 54px minmax(0, 1fr) 66px; gap: 9px; }
+  .cy-name { font-size: 15px; }
+  .cy-row b { font-size: 14px; }
+  .cy-row b.now { font-size: 16px; }
+  .cy-track { height: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .cy-track i { transition: none; } }
+html[data-calm] .cy-track i { transition: none; }
