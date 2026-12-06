@@ -76,7 +76,7 @@ export default function BrexitSociety() {
           <li style={li}><strong style={strong}>Research.</strong> The UK was outside the EU's research programme, Horizon Europe, from 2021 and became an associated country again on 1 January 2024.</li>
           <li style={li}><strong style={strong}>Students.</strong> The UK left Erasmus+ and set up its own Turing scheme. In December 2025 the UK and the European Commission agreed that the UK will take part in Erasmus+ again from 2027, at a cost of about £570 million in that year.</li>
           <li style={li}><strong style={strong}>Travel.</strong> British travellers are now treated as visitors from outside the EU, and when the EU's entry and exit system is in place they will face new checks. The 2025 reset says there will be no legal barriers to British citizens using automatic passport gates.</li>
-          <li style={li}><strong style={strong}>Young people.</strong> A youth experience scheme was still being negotiated in October 2026, including how many young people could take part.</li>
+          <li style={li}><strong style={strong}>Young people.</strong> A youth experience scheme was agreed in negotiations on 20 November 2026: 100,000 people aged 18 to 31 from each side a year could work, study or travel in the other's territory for up to three years. The first travellers are expected by January 2030.</li>
         </ul>
       </Panel>
     </div>

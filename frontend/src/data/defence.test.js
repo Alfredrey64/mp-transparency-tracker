@@ -50,7 +50,7 @@ describe("defence data", () => {
     const f = D.forces;
     for (const k of ["all", "navy", "army", "airForce"]) expect(f[k]).toHaveLength(f.times.length);
     expect(f.times[0]).toBe(2012.25);
-    expect(last(f.times)).toBe(2026.5);
+    expect(last(f.times)).toBe(2026.75);
     expect(last(f.all)).toBe(FORCES.trained);
     expect(last(f.navy)).toBe(FORCES.navy);
     expect(last(f.army)).toBe(FORCES.army);

@@ -1,23 +1,23 @@
 [
   {
-    "name": "360 Degrees Communications Limited",
-    "type": "Company",
-    "registeredSince": "2024-06-14"
-  },
-  {
     "name": "56 Degrees North Ltd",
     "type": "Company",
     "registeredSince": "2021-03-30"
   },
   {
-    "name": "5654 & Company Limited",
-    "type": "Company",
-    "registeredSince": "2020-11-16"
-  },
-  {
     "name": "89up Ltd",
     "type": "Company",
     "registeredSince": "2022-02-22"
+  },
+  {
+    "name": "360 Degrees Communications Limited",
+    "type": "Company",
+    "registeredSince": "2024-06-14"
+  },
+  {
+    "name": "5654 & Company Limited",
+    "type": "Company",
+    "registeredSince": "2020-11-16"
   },
   {
     "name": "AA Access Partnership Limited",
@@ -43,11 +43,6 @@
     "name": "Allen Moss Ltd",
     "type": "Company",
     "registeredSince": "2024-07-12"
-  },
-  {
-    "name": "Alpaca Communications Limited",
-    "type": "Company",
-    "registeredSince": "2023-05-30"
   },
   {
     "name": "ANACTA STRATEGIES UK LIMITED",
@@ -80,6 +75,11 @@
     "registeredSince": "2022-08-17"
   },
   {
+    "name": "AZ19 Limited",
+    "type": "Company",
+    "registeredSince": "2026-10-26"
+  },
+  {
     "name": "Barndoor Strategy Ltd",
     "type": "Company",
     "registeredSince": "2021-06-25"
@@ -110,6 +110,11 @@
     "registeredSince": "2022-03-30"
   },
   {
+    "name": "Braedown Ltd",
+    "type": "Company",
+    "registeredSince": "2026-10-03"
+  },
+  {
     "name": "Brands2Life Limited",
     "type": "Company",
     "registeredSince": "2015-03-27"
@@ -125,7 +130,7 @@
     "registeredSince": "2025-05-22"
   },
   {
-    "name": "Brunswick Group Advisory Ltd",
+    "name": "Brunswick Group Advisory Limited",
     "type": "Partnership",
     "registeredSince": "2016-09-14"
   },
@@ -163,6 +168,11 @@
     "name": "Capital Markets Communications Ltd",
     "type": "Company",
     "registeredSince": "2025-01-05"
+  },
+  {
+    "name": "Capital Public Relations Limited",
+    "type": "Company",
+    "registeredSince": "2026-10-08"
   },
   {
     "name": "Cardew Group Limited",
@@ -238,6 +248,11 @@
     "name": "Community Communications Partnership Ltd",
     "type": "Company",
     "registeredSince": "2024-09-24"
+  },
+  {
+    "name": "Confluence Consulting NI Limited",
+    "type": "Company",
+    "registeredSince": "2026-10-01"
   },
   {
     "name": "Connect Public Affairs Limited",
@@ -375,6 +390,11 @@
     "registeredSince": "2026-05-15"
   },
   {
+    "name": "Fenton Fitzwilliam UK Ltd",
+    "type": "Company",
+    "registeredSince": "2026-09-07"
+  },
+  {
     "name": "FGS Global (UK) Limited",
     "type": "Company",
     "registeredSince": "2015-03-25"
@@ -403,11 +423,6 @@
     "name": "Flint Global Ltd",
     "type": "Company",
     "registeredSince": "2021-04-15"
-  },
-  {
-    "name": "Forward Global (United Kingdom) Limited",
-    "type": "Company",
-    "registeredSince": "2024-11-14"
   },
   {
     "name": "FOUNDERS COMMS LTD",
@@ -458,11 +473,6 @@
     "name": "Future PR Ltd",
     "type": "Company",
     "registeredSince": "2026-09-24"
-  },
-  {
-    "name": "Garnish Hall Enterprises Ltd",
-    "type": "Company",
-    "registeredSince": "2020-03-05"
   },
   {
     "name": "Gary Sambrook Consultancy Limited",
@@ -645,11 +655,6 @@
     "registeredSince": "2015-03-26"
   },
   {
-    "name": "IPK European Strategy Ltd",
-    "type": "Company",
-    "registeredSince": "2020-10-08"
-  },
-  {
     "name": "James Grugeon",
     "type": "Individual",
     "registeredSince": "2025-07-15"
@@ -658,6 +663,11 @@
     "name": "JBP Associates Ltd",
     "type": "Company",
     "registeredSince": "2015-10-26"
+  },
+  {
+    "name": "Jefferson Communications JC Limited",
+    "type": "Company",
+    "registeredSince": "2026-11-13"
   },
   {
     "name": "Jeremy Jones Associates Limited",
@@ -750,11 +760,6 @@
     "registeredSince": "2020-05-05"
   },
   {
-    "name": "Lucy Frazer",
-    "type": "Individual",
-    "registeredSince": "2026-07-20"
-  },
-  {
     "name": "Luther Pendragon Limited",
     "type": "Company",
     "registeredSince": "2015-03-27"
@@ -790,11 +795,6 @@
     "registeredSince": "2015-03-27"
   },
   {
-    "name": "Mike Penning Consulting Limited",
-    "type": "Company",
-    "registeredSince": "2025-11-17"
-  },
-  {
     "name": "Milltown Partners GBR Limited",
     "type": "Company",
     "registeredSince": "2019-10-06"
@@ -820,11 +820,6 @@
     "registeredSince": "2022-06-21"
   },
   {
-    "name": "Moxy Communications Ltd",
-    "type": "Company",
-    "registeredSince": "2025-05-14"
-  },
-  {
     "name": "Nepean Communications Limited",
     "type": "Company",
     "registeredSince": "2024-09-26"
@@ -838,6 +833,11 @@
     "name": "New Century Media Limited",
     "type": "Company",
     "registeredSince": "2019-11-25"
+  },
+  {
+    "name": "New Consensus Communications Limited.",
+    "type": "Company",
+    "registeredSince": "2026-10-17"
   },
   {
     "name": "Newmarket Strategy Limited",
@@ -870,11 +870,6 @@
     "registeredSince": "2021-03-09"
   },
   {
-    "name": "Orelius Ltd",
-    "type": "Company",
-    "registeredSince": "2025-09-17"
-  },
-  {
     "name": "Overton Advisory Ltd.",
     "type": "Company",
     "registeredSince": "2024-08-28"
@@ -883,6 +878,11 @@
     "name": "Ovid Consulting Ltd",
     "type": "Company",
     "registeredSince": "2021-09-30"
+  },
+  {
+    "name": "Pagefield Group",
+    "type": "Company",
+    "registeredSince": "2015-03-31"
   },
   {
     "name": "Palace Yard Events Limited",
@@ -910,14 +910,14 @@
     "registeredSince": "2015-11-09"
   },
   {
+    "name": "Pierbrook Ltd",
+    "type": "Company",
+    "registeredSince": "2025-09-17"
+  },
+  {
     "name": "Pinsent Masons LLP",
     "type": "Partnership",
     "registeredSince": "2019-05-09"
-  },
-  {
-    "name": "POLELE",
-    "type": "Company",
-    "registeredSince": "2026-06-11"
   },
   {
     "name": "Policy Advice Ltd",
@@ -928,11 +928,6 @@
     "name": "Policy Connect Limited",
     "type": "Company",
     "registeredSince": "2017-06-05"
-  },
-  {
-    "name": "PolicyDepartment Ltd",
-    "type": "Company",
-    "registeredSince": "2021-07-19"
   },
   {
     "name": "Political Lobbying & Media Relations Limited",
@@ -1100,11 +1095,6 @@
     "registeredSince": "2015-03-30"
   },
   {
-    "name": "SPL Strategies",
-    "type": "Company",
-    "registeredSince": "2025-04-06"
-  },
-  {
     "name": "Stephenson-Mohl Group",
     "type": "Company",
     "registeredSince": "2024-09-11"
@@ -1163,11 +1153,6 @@
     "name": "The Blakeney Group Ltd",
     "type": "Company",
     "registeredSince": "2017-05-30"
-  },
-  {
-    "name": "The Brief Writers Ltd",
-    "type": "Company",
-    "registeredSince": "2023-10-08"
   },
   {
     "name": "The Difference Limited",

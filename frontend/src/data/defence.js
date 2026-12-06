@@ -7,7 +7,7 @@ export const SOURCES = {
   sipri: { label: "SIPRI Military Expenditure Database, 1949 to 2025", url: "https://www.sipri.org/databases/milex" },
   modBulletin: { label: "Ministry of Defence, Finance and economics annual statistical bulletin: international defence 2025", url: "https://www.gov.uk/government/publications/international-defence-expenditure-2025/finance-and-economics-annual-statistical-bulletin-international-defence-2025" },
   nato: { label: "NATO, Defence expenditure of NATO countries 2014 to 2025", url: "https://www.nato.int/content/dam/nato/webready/documents/finance/def-exp-2025-en.pdf" },
-  personnel: { label: "Ministry of Defence, Quarterly service personnel statistics: 1 July 2026", url: "https://www.gov.uk/government/statistics/quarterly-service-personnel-statistics-2026/quarterly-service-personnel-statistics-1-july-2026" },
+  personnel: { label: "Ministry of Defence, Quarterly service personnel statistics: 1 October 2026", url: "https://www.gov.uk/government/statistics/quarterly-service-personnel-statistics-2026/quarterly-service-personnel-statistics-1-october-2026" },
   onsGdp: { label: "ONS, Gross Domestic Product at market prices, current prices (quarterly)", url: "https://www.ons.gov.uk/economy/grossdomesticproductgdp" },
   investmentPlan: { label: "Ministry of Defence, The Defence Investment Plan (2026)", url: "https://assets.publishing.service.gov.uk/media/6a44e989167a99cf0018da38/The_Defence_Investment_Plan.pdf" },
   commonsLibrary: { label: "House of Commons Library, UK defence spending", url: "https://commonslibrary.parliament.uk/research-briefings/cbp-8175/" },
@@ -29,14 +29,14 @@ export const PROMISES = [
   { when: "By 2035", text: "At their 2025 summit NATO allies agreed to spend at least 3.5% of GDP on core defence by 2035, plus up to 1.5% on wider security and resilience such as infrastructure and cyber defence." },
 ];
 
-// UK Armed Forces, 1 July 2026 (Ministry of Defence).
+// UK Armed Forces, 1 October 2026 (Ministry of Defence; published 3 December 2026).
 export const FORCES = {
-  date: "1 July 2026",
-  total: 182980, totalChange: 2210,
-  trained: 127060, trainedChange: 880,
-  navy: 28260, army: 70950, airForce: 27850,
-  reserves: 28880,
-  intake: 14500, outflow: 13050,
+  date: "1 October 2026",
+  total: 184340, totalChange: 2280,
+  trained: 127020, trainedChange: 1340,
+  navy: 28250, army: 70840, airForce: 27930,
+  reserves: 28920,
+  intake: 14340, outflow: 12770,
 };
 
 // Where the UK sits (Ministry of Defence bulletin, 2024).

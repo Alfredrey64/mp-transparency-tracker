@@ -60,6 +60,7 @@ const SCRIPTS = [
   { id: "fetch_charities", label: "Think tank charity register entries" },
   { id: "fetch_mp_speaking", label: "How often MPs speak (Hansard)" },
   { id: "fetch_edms", label: "Early day motions MPs signed" },
+  { id: "fetch_consultant_lobbyists", label: "Register of consultant lobbyists" },
   { id: "fetch_mp_costs", label: "What MPs cost (IPSA total spend)" },
   { id: "fetch_second_jobs", label: "MPs' outside payments summary" },
   { id: "fetch_bill_amendments", label: "Bill amendments" },

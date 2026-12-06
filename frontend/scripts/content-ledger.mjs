@@ -5,6 +5,9 @@
 // from the sources named; a row's `where` says which files to look at.
 
 export const DUE = [
+  { date: "2027-02-25", lead: 7, what: "The UK Covid-19 Inquiry publishes its eighth report (children and young people) on 25 February 2027, and its ninth (the economic response) on 18 March 2027", where: "the covid entry in src/data/publicInquiries.js and the Covid line in src/components/explainers/inquiries.jsx" },
+  { date: "2027-05-31", lead: 21, what: "The Southport Inquiry's Phase 2 report is due by May 2027, and the Thirlwall and Horizon inquiries may have published or been answered by then", where: "the southport and horizon entries in src/data/publicInquiries.js (check the Horizon inquiry's progress update for the date of Volumes 2 to 5)" },
+  { date: "2027-01-28", lead: 14, what: "The Scottish Government publishes the next Scottish Index of Multiple Deprivation (SIMD 2026), after the last in 2020", where: "The Scotland tab text in src/components/DeprivationNations.jsx, the Methodology page, and the Scottish figures in src/data/deprivation*.json (rebuild with the deprivation row of scripts/hand-kept.mjs)" },
   { date: "2027-02-23", lead: 4, what: "Ofgem announces the next energy price cap (for 1 April to 30 June 2027)", where: "CAP_NOW in src/data/energy.js, the price-cap lines on the Energy page, and the capNews source" },
   { date: "2027-02-01", lead: 14, what: "Alcohol duty rises on 1 February 2027", where: "src/data/taxSeries.json (alcohol.*), which already holds the new rates, and the Alcohol duty page of src/data/taxCatalogue.js" },
   { date: "2027-02-28", lead: 21, what: "The Pensions Commission's final report is due in February 2027", where: "src/components/Ageing.jsx (the 'What the Autumn Budget 2026 decided' panel)" },

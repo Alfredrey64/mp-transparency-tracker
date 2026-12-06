@@ -167,7 +167,7 @@ export default function Methodology({ onNavigate }) {
               name="Welsh Index of Multiple Deprivation 2025 (Welsh Government, via StatsWales), Scottish Index of Multiple Deprivation 2020 v2 (Scottish Government) and Northern Ireland Multiple Deprivation Measure 2017 (NISRA)"
               url="https://www.gov.wales/welsh-index-multiple-deprivation-wimd-2025-results-report-overall-index-html"
               auth="No key required, Open Government Licence v3.0"
-              use="The Wales, Scotland and Northern Ireland tabs on the Deprivation page: each nation ranks only its own small areas (1,917 neighbourhoods in Wales, 6,976 data zones in Scotland, 462 wards in Northern Ireland), so figures say how an area compares with the rest of its own nation. Added up here into council areas and into Westminster constituencies using ONS lookups (Scottish wards are matched to constituencies, and a ward split between two seats is shared equally). The Scottish edition is from 2020 (a new one is planned for late 2026) and the Northern Ireland one from 2017. Published once, so it does not update."
+              use="The Wales, Scotland and Northern Ireland tabs on the Deprivation page: each nation ranks only its own small areas (1,917 neighbourhoods in Wales, 6,976 data zones in Scotland, 462 wards in Northern Ireland), so figures say how an area compares with the rest of its own nation. Added up here into council areas and into Westminster constituencies using ONS lookups (Scottish wards are matched to constituencies, and a ward split between two seats is shared equally). The Scottish edition is from 2020 (the next is due on 28 January 2027) and the Northern Ireland one from 2017. Published once, so it does not update."
             />
             <SourceRow
               name="Past general election results by constituency (Democracy Club)"
@@ -347,7 +347,7 @@ export default function Methodology({ onNavigate }) {
               name="Office of the Registrar of Consultant Lobbyists"
               url="https://registrarofconsultantlobbyists.org.uk/"
               auth="Register downloaded by hand"
-              use="The total count of registered firms and the real recent investigations on the Consultant Lobbyists page. The register only covers paid lobbying-for-hire, not the larger volume of in-house lobbying, explained on that page, and per-firm client lists change every quarter, so this is refreshed periodically by hand rather than automatically."
+              use="The total count of registered firms and the real recent investigations on the Consultant Lobbyists page. The register only covers paid lobbying-for-hire, not the larger volume of in-house lobbying, explained on that page, and per-firm client lists change every quarter, so only the list of firms is refreshed automatically each week; the investigations are read by hand."
             />
           </div>
         </Section>
@@ -363,7 +363,7 @@ export default function Methodology({ onNavigate }) {
             manifesto summaries, the Government Tracker's selected pledges (though their status still reflects Full
             Fact's current published verdict), the Government Budget figures, the Ministerial Meetings sample, the
             APPG registered financial benefits sample, the Dark Money and Revolving Door explainers, the Think Tank
-            Funding sample, and the Consultant Lobbyists register snapshot.
+            Funding sample, and the Consultant Lobbyists investigations.
           </p>
           <div style={{ marginTop: 16 }}>
             <PipelineStatus />

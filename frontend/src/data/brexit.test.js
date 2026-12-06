@@ -48,7 +48,8 @@ describe("Brexit page data", () => {
     expect(OPTIONS).toHaveLength(5);
     const all = JSON.stringify({ TIMELINE, OPTIONS, GDP_ESTIMATES });
     expect(all).not.toMatch(/—|–|→/);
-    expect(TIMELINE.at(-1).text).toMatch(/In January 2026 the government said/);
+    expect(TIMELINE.at(-1).date).toBe("20 November 2026");
+    expect(TIMELINE.at(-2).text).toMatch(/In January 2026 the previous government had said/);
     expect(OPTIONS.at(-1).text).toMatch(/In January 2026/);
   });
 });

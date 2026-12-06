@@ -17,7 +17,7 @@ describe("Defence page", () => {
     const html = renderToStaticMarkup(<Defence param="overview" />);
     expect(html).toContain("2.3%");
     expect(html).toContain("3.5%");
-    expect(html).toContain("182,980");
+    expect(html).toContain("184,340");
   });
   it("has the comparison, ranking and cost tools", () => {
     const spending = renderToStaticMarkup(<Defence param="spending" />);

@@ -1,4 +1,4 @@
-// Eight well-known public inquiries: why each began, what it found and what followed. Every line comes from the inquiry's own website or GOV.UK, fetched on 3 November 2026, and each
+// Eight well-known public inquiries: why each began, what it found and what followed. Every line comes from the inquiry's own website or GOV.UK, last checked on 6 December 2026, and each
 // entry names its sources. This is a selection, not a full list: the Institute for Government and the House of Commons Library list the rest. Add to it only from a source read in full.
 //   status   "reporting" if the inquiry still has a report to come, "finished" if it has published its last report
 //   report   the month and year of the latest report, shown as a calendar leaf at the top right of every card
@@ -16,8 +16,8 @@ export const INQUIRIES = [
     timeline: [["29 Jul 2024", "The attack"], ["13 Apr 2026", "Phase 1 report"], ["Spring 2027", "Phase 2 recommendations due"]],
     why: "A knife attack in Southport on 29 July 2024 killed three girls. A full statutory inquiry was set up to examine how the agencies that had dealt with the attacker had acted.",
     found: "Phase 1 reported on 13 April 2026. It found failures across several public bodies: information was poorly recorded and shared, no agency fully understood the risk, and nobody was clearly in charge.",
-    followed: "The government set out a new Prevent assessment framework with mandatory training, tighter checks on repeat referrals, controls on online knife sales and plans for a new offence of planning an attack without a set ideology. Phase 2 is looking at how violence by people fixated on it can be prevented, with its recommendations due next spring.",
-    sources: [{ label: "GOV.UK: The Southport Inquiry Phase 1 report", url: "https://www.gov.uk/government/speeches/the-southport-inquiry-phase-1-report" }],
+    followed: "The government set out a new Prevent assessment framework with mandatory training, tighter checks on repeat referrals, controls on online knife sales and plans for a new offence of planning an attack without a set ideology. On 2 July 2026 it published its response, which agrees with all 67 recommendations and accepts those for central government to deliver. Phase 2 is looking at how violence by people fixated on it can be prevented, with its recommendations due next spring.",
+    sources: [{ label: "GOV.UK: The Southport Inquiry Phase 1 report", url: "https://www.gov.uk/government/speeches/the-southport-inquiry-phase-1-report" }, { label: "GOV.UK: Southport Inquiry phase 1, government response", url: "https://www.gov.uk/government/publications/southport-inquiry-phase-1-government-response" }, { label: "GOV.UK: Southport Inquiry Phase 2 terms of reference", url: "https://www.gov.uk/government/publications/southport-inquiry-phase-2-terms-of-reference/phase-2-terms-of-reference" }],
   },
   {
     id: "horizon",
@@ -27,30 +27,31 @@ export const INQUIRIES = [
     colour: "#2C7DA0",
     report: { month: "Jul", year: "2025", what: "Volume 1" },
     recs: { n: 19, label: "urgent recommendations, all on redress" },
-    timeline: [["29 Sep 2020", "Set up, without legal powers"], ["1 Jun 2021", "Made statutory"], ["8 Jul 2025", "Volume 1 on redress"], ["Still to come", "The other volumes"]],
+    timeline: [["29 Sep 2020", "Set up, without legal powers"], ["1 Jun 2021", "Made statutory"], ["8 Jul 2025", "Volume 1 on redress"], ["8 Jul 2026", "Chair's update on the rest"], ["No date yet", "Five more volumes"]],
     why: "The Horizon computer system at the Post Office led to subpostmasters being suspended, losing their contracts, and being prosecuted and convicted. The inquiry was set up to give a public account of the failings. It began without legal powers and was made statutory in June 2021.",
     found: "Volume 1, published on 8 July 2025, looked at the human cost and at redress. It found that people claiming under the Horizon Shortfall Scheme had not received full and fair redress, partly because the Post Office and its advisers took an unnecessarily adversarial approach to first offers.",
-    followed: "The chair made 19 urgent recommendations and asked for a government reply by 10 October 2025. The remaining volumes, on how the scandal happened, are still to come and have been delayed because they are much larger and more complex than expected.",
+    followed: "The chair made 19 urgent recommendations and asked for a government reply by 10 October 2025. In an update on 8 July 2026 he said the rest of his report will be five more volumes (2 to 6), that drafting is taking longer than he expected, and that he is still \"some months away\" from publishing. Warning letters to people and bodies likely to be criticised in Volumes 2 and 3 have been sent, and the rest will follow. He plans to publish Volumes 2 to 5 together.",
     sources: [
       { label: "Post Office Horizon IT Inquiry: about the inquiry", url: "https://www.postofficehorizoninquiry.org.uk/about-inquiry" },
       { label: "Post Office Horizon IT Inquiry: Volume 1 announcement", url: "https://www.postofficehorizoninquiry.org.uk/news/chair-calls-swift-action-deliver-full-and-fair-compensation-urgent-report" },
+      { label: "Post Office Horizon IT Inquiry: progress update from the chair, 8 July 2026", url: "https://www.postofficehorizoninquiry.org.uk/progress-update-sir-wyn-williams-0" },
     ],
   },
   {
     id: "covid",
     name: "The UK Covid-19 Inquiry",
     status: "reporting",
-    started: "Reports since July 2024",
+    started: "Seven reports so far, since July 2024",
     colour: "#5A4FCF",
-    report: { month: "Nov", year: "2025", what: "Second report" },
-    timeline: [["Jun 2023", "Hearings begin"], ["Jul 2024", "First report"], ["20 Nov 2025", "Second report"], ["25 Mar 2026", "UK government response"]],
-    why: "An independent public inquiry set up to examine the UK's response to the pandemic and its impact, so that lessons can be learned for the future. It works in modules, each with its own hearings and report.",
-    found: "Its second report, on core decision-making and political governance, was published on 20 November 2025. It covers the UK government and the governments of Scotland, Wales and Northern Ireland. Hearings for the modules ran from June 2023 to March 2026.",
-    followed: "The UK government published its response to the second report on 25 March 2026, and the Northern Ireland Executive has said a group drawn from its departments will help carry out the recommendations.",
+    report: { month: "Nov", year: "2026", what: "Seventh report" },
+    timeline: [["18 Jul 2024", "First report"], ["20 Nov 2025", "Second report"], ["19 Mar to 20 Oct 2026", "Reports three to six"], ["19 Nov 2026", "Seventh report"], ["25 Feb and 18 Mar 2027", "Reports eight and nine due"]],
+    why: "An independent public inquiry set up to examine the UK's response to the pandemic and its impact, so that lessons can be learned for the future. It works in modules, each with its own hearings and report, and has 10 investigations in all.",
+    found: "Seven reports are out: resilience and preparedness (18 July 2024), core decision-making (20 November 2025), healthcare systems (19 March 2026), vaccines and therapeutics (16 April 2026), procurement (14 July 2026), the care sector (20 October 2026) and test, trace and isolate (19 November 2026). The seventh found the UK was \"simply not prepared\" for test and trace at the scale needed, which left decision-makers \"effectively blind\" to the spread of the virus in the first months.",
+    followed: "The UK government has published responses to the first four reports, the latest on 16 October 2026 for the vaccines report. We did not find responses to the procurement, care sector or test, trace and isolate reports in the sources checked, so none is listed here. The eighth report, on children and young people, is due on 25 February 2027, and the ninth, on the economic response, on 18 March 2027.",
     sources: [
-      { label: "GOV.UK: UK Covid-19 Inquiry, Modules 2, 2A, 2B and 2C report", url: "https://www.gov.uk/government/publications/uk-covid-19-inquiry-core-decision-making-and-political-governance-modules-2-2a-2b-2c-report" },
-      { label: "GOV.UK: UK government response to the Module 2 report", url: "https://www.gov.uk/government/publications/uk-government-response-to-the-covid-19-inquiry-module-2-report" },
-      { label: "Northern Ireland Assembly: Executive Office statement on the Module 2 report", url: "https://www.niassembly.gov.uk/assembly-business/official-report/written-ministerial-statements/the-executive-office-publication-of-the-covid-19-module-2-report-by-the-rt-hon-the-baroness-hallett-dbe" },
+      { label: "UK Covid-19 Inquiry: reports", url: "https://covid19.public-inquiry.uk/reports/" },
+      { label: "UK Covid-19 Inquiry: news, including the next report dates", url: "https://covid19.public-inquiry.uk/news/" },
+      { label: "GOV.UK: UK Covid-19 Inquiry, collection of reports and government responses", url: "https://www.gov.uk/government/collections/uk-covid-19-inquiry" },
     ],
   },
   {
@@ -64,10 +65,11 @@ export const INQUIRIES = [
     timeline: [["19 Oct 2023", "Terms of reference"], ["Sep 2024 to Mar 2025", "Public hearings"], ["15 Sep 2026", "Report published"]],
     why: "Former neonatal nurse Lucy Letby was convicted of murdering and attempting to murder babies at the Countess of Chester Hospital. The inquiry was set up to examine events at the hospital from 2015 to 2018 and what they mean for the future.",
     found: "Public hearings ran from September 2024 to March 2025. The report, published on 15 September 2026, found a profound failure of management, governance and safeguarding by all those responsible for the safety of babies at the hospital.",
-    followed: "The report comes with a summary, three volumes and standalone recommendations documents. It makes 17 recommendations, on subjects from cameras and monitoring on wards to the regulation of hospital managers. We did not find a government reply in the sources checked, so none is listed here.",
+    followed: "The report comes with a summary, three volumes and standalone recommendations documents. It makes 17 recommendations, on subjects from cameras and monitoring on wards to the regulation of hospital managers. On the day it was published, the Health and Social Care Secretary apologised to the families in the Commons and said the government would consider the recommendations in full. It began work on plans for cameras (\"cot cams\") in neonatal units, new guidance on storing insulin, a barring scheme to regulate NHS managers, and a single tracker for the recommendations of maternity and neonatal inquiries.",
     sources: [
       { label: "GOV.UK: Thirlwall Inquiry report", url: "https://www.gov.uk/government/publications/thirlwall-inquiry-report" },
       { label: "Thirlwall Inquiry: recommendations", url: "https://thirlwall.public-inquiry.uk/recommendations/" },
+      { label: "GOV.UK: Government to act on Thirlwall patient safety recommendations", url: "https://www.gov.uk/government/news/government-to-act-on-thirlwall-patient-safety-recommendations" },
     ],
   },
   {
@@ -95,14 +97,14 @@ export const INQUIRIES = [
     colour: "#B45A3C",
     report: { month: "Sep", year: "2024", what: "Phase 2 report" },
     recs: { n: 58, label: "recommendations, all accepted" },
-    timeline: [["14 Jun 2017", "The fire"], ["4 Sep 2024", "Phase 2 report"], ["Feb 2025", "Government response"], ["May 2026", "21 of 61 complete"]],
+    timeline: [["14 Jun 2017", "The fire"], ["4 Sep 2024", "Phase 2 report"], ["Feb 2025", "Government response"], ["Sep 2026", "30 of 61 complete"]],
     why: "The fire at Grenfell Tower on 14 June 2017 claimed 72 lives. The inquiry that followed was led by Sir Martin Moore-Bick.",
     found: "Its second-phase report, published on 4 September 2024, made 58 recommendations, and the government and the other bodies responsible accepted all of them.",
-    followed: "The government tracks progress in public. In May 2026 it listed 21 recommendations complete and 40 in progress, out of 61 it counts, which include earlier ones. By the end of 2025, work had started or finished on 2,168 of the 4,126 buildings over 11 metres with unsafe cladding that are in its programmes, and was fully done on 1,475.",
+    followed: "The government tracks progress in public. In its September 2026 report it listed 30 recommendations complete and 31 in progress, out of 61 it counts, which include earlier ones. At the end of July 2026 it was monitoring 4,697 buildings over 11 metres with unsafe cladding: work had started on 2,551 (54%) and was finished on 1,833 (39%). It plans a further progress report in December.",
     sources: [
       { label: "GOV.UK: Grenfell Tower Inquiry Phase 2 annual report, February 2026", url: "https://www.gov.uk/government/publications/grenfell-tower-inquiry-government-annual-report-february-2026/grenfell-tower-inquiry-phase-2-annual-report-february-2026" },
       { label: "GOV.UK: Grenfell Tower Inquiry Phase 2 recommendations", url: "https://www.gov.uk/government/publications/grenfell-tower-inquiry-phase-2-recommendations" },
-      { label: "GOV.UK: Grenfell Tower Inquiry progress report, May 2026", url: "https://www.gov.uk/government/publications/grenfell-tower-inquiry-government-progress-report-may-2026/progress-report-may-2026-summary-update" },
+      { label: "GOV.UK: Grenfell Tower Inquiry progress report, September 2026", url: "https://www.gov.uk/government/publications/grenfell-tower-inquiry-government-progress-report-september-2026/progress-report-september-2026-summary-update" },
     ],
   },
   {

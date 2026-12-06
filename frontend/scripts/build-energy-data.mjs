@@ -295,13 +295,14 @@ async function euPrices() {
   const wb = await book(attachment(page, /Domestic electricity prices in the EU/i));
   const rows = rowsOf(wb, "Annual incl tax");
   const head = rows[headerIndex(rows, (c) => c === "Customer size")];
-  const idx = (name) => head.indexOf(name);
   const countries = head.slice(2).map((c, i) => ({ name: String(c), i: i + 2 })).filter((x) => x.name && !/median|rank|relative/i.test(x.name));
   const medium = rows.filter((r) => r[0] === "Medium" && typeof r[1] === "number");
   const years = medium.map((r) => r[1]);
   const byCountry = Object.fromEntries(countries.map((c) => [c.name, medium.map((r) => (typeof r[c.i] === "number" ? round(r[c.i], 2) : null))]));
-  const med = idx("EU 27 plus UK median [Note 1]");
-  const rank = idx("UK relative to EU 27 plus UK rank [Note 2]");
+  // The note numbers in these headings change between editions ("[Note 1]" became "[Note 1, 2]"), so find them by their wording.
+  const med = head.findIndex((c) => /^EU 27 plus UK median/i.test(String(c)));
+  const rank = head.findIndex((c) => /^UK relative to EU 27 plus UK rank/i.test(String(c)));
+  if (med < 0 || rank < 0) throw new Error("The EU electricity price table no longer has its EU 27 plus UK median and rank columns.");
   return {
     release: page.title, updated: page.public_updated_at.slice(0, 10), years, byCountry, median: medium.map((r) => (typeof r[med] === "number" ? round(r[med], 2) : null)),
     ukRank: medium.map((r) => (typeof r[rank] === "number" ? r[rank] : null)),

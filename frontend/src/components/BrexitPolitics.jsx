@@ -38,7 +38,7 @@ export default function BrexitPolitics() {
       <Panel
         id="h-bxp-next" title="Where could it go from here?"
         lead="UK in a Changing Europe sets out five options for the relationship, each closer to the EU than the last, and says each brings more economic gain than the one before and more trade-offs."
-        sources={[SOURCES.ukiceTenYears]}
+        sources={[SOURCES.ukiceTenYears, SOURCES.ifgBurnham]}
       >
         <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 10 }}>
           {OPTIONS.map((o, i) => (

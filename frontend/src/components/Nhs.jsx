@@ -99,7 +99,7 @@ function Overview({ onPick }) {
         />
       </Panel>
 
-      <Panel id="h-hl-standards" title="Where the NHS is against its standards" lead="Each bar pair is the latest figure and the standard the NHS works to. Closer is better. Some standards are far off, and a few are close." sources={[SOURCES.rtt, SOURCES.ae, SOURCES.cancer]}>
+      <Panel id="h-hl-standards" title="Where the NHS is against its standards" lead="Each bar pair is the latest figure and the standard the NHS works to. Closer is better. Some standards are far off, and a few are close." sources={[SOURCES.planning, SOURCES.rtt, SOURCES.ae, SOURCES.cancer]}>
         <PairBars
           label="Latest figure against the NHS standard, percent" max={100}
           legend={[{ name: "Latest", colour: ACCENT }, { name: "Standard", colour: "#9CA3AF" }]}
@@ -329,7 +329,7 @@ function About() {
           <li style={li}><strong style={strong}>Pathways, not people.</strong> A waiting list counts open pathways, and one person can have more than one. The headline list includes estimates for trusts that did not report. The regional figures do not, so they are a little lower.</li>
           <li style={li}><strong style={strong}>Measures of speed.</strong> Waiting times say nothing about the quality of care or outcomes such as survival.</li>
           <li style={li}><strong style={strong}>International comparisons.</strong> Health spending counts public and private spending, and the latest year differs by country. More doctors or beds is not by itself better care.</li>
-          <li style={li}><strong style={strong}>Standards change.</strong> The targets shown, such as the 65% interim target for March 2026, are as NHS England set them and can be revised.</li>
+          <li style={li}><strong style={strong}>Standards change.</strong> The targets shown, such as the 70% national goal for 18-week waits in 2026/27, are as NHS England set them in its planning framework and can be revised.</li>
           <li style={li}><strong style={strong}>Not covered.</strong> Social care, mental health waits in detail, GP appointments, dentistry, and the quality and safety of care.</li>
         </ul>
       </Panel>

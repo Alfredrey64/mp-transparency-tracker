@@ -10,11 +10,13 @@ import { formatDate } from "../lib/format";
 import { IconRegister, IconShield, IconGavel, IconSearch } from "./icons";
 import LOBBYISTS from "../data/consultantLobbyists.json";
 
-// Months are counted from July 2025 (0) so the three investigations can be drawn on one shared timeline: `from` is the first month of each, `to` the month after its last.
-const CASE_MONTHS = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb"];
+// Each investigation is drawn on a short timeline of its own: `months` are the labels along it, `from` is the index of the first month of the case, `to` the month after its last.
+const MONTHS_2025 = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb"]; // July 2025 to February 2026
+const MONTHS_2026 = ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]; // June to December 2026
 const CASES = [
   {
     name: "Tony Blair Institute",
+    months: MONTHS_2025,
     color: readable("#5A7FA6"),
     period: "Investigated October–December 2025",
     from: 3, to: 6,
@@ -23,6 +25,7 @@ const CASES = [
   },
   {
     name: "Chamber Group",
+    months: MONTHS_2025,
     color: readable("#9C6B30"),
     period: "Investigated December 2025–February 2026",
     from: 5, to: 8,
@@ -31,30 +34,49 @@ const CASES = [
   },
   {
     name: "George Freeman MP",
+    months: MONTHS_2025,
     color: readable("#3F7D5C"),
     period: "Investigated July–October 2025",
     from: 0, to: 4,
     looked: "Investigated after leaked emails reported by The Times appeared to show him discussing parliamentary questions with the director of GHGSat, a firm paying him as an adviser after he'd been explicitly advised by ACOBA not to lobby on its behalf.",
     found: "Cleared on the narrow lobbying-registration question. See the Revolving Door page for the fuller story.",
   },
+  {
+    name: "Flint Global",
+    months: MONTHS_2026,
+    color: readable("#2C7DA0"),
+    period: "Investigated July–November 2026",
+    from: 1, to: 6,
+    looked: "Whether Flint Global, a firm that is on the register, had failed to declare some registrable activity, including a breakfast roundtable it organised in March 2025 with a trade minister.",
+    found: "The Registrar concluded the events she asked about were not registrable, because they did not appear to be on behalf of a client or in return for payment.",
+  },
+  {
+    name: "SMMT",
+    months: MONTHS_2026,
+    color: readable("#B3262E"),
+    period: "Investigated October–November 2026",
+    from: 4, to: 6,
+    looked: "Whether the Society of Motor Manufacturers and Traders, a trade body, is a consultant lobbyist and so should be on the register, after a statement on its website about lobbying and eight ministerial meetings listed in transparency releases.",
+    found: "Not a consultant lobbyist: the Registrar found its messages to ministers state the collective view of the organisation, not a view on behalf of a member (a client). She said it would need to register if that changed.",
+  },
 ];
 
-// One investigation as a case file: who, when it ran (a bar on a timeline shared by all three, so you can see they overlapped), what it was about, and the finding pinned to the foot of the card.
+// One investigation as a case file: who, when it ran (a bar on a short timeline), what it was about, and the finding pinned to the foot of the card.
 function CaseFile({ c, i }) {
   const [ref, go] = useGo(0.3);
-  const n = CASE_MONTHS.length;
+  const n = c.months.length;
   return (
-    <li ref={ref} data-go={go} className="lrc" style={{ "--tc": c.color, "--i": i, "--a": c.from / n, "--b": c.to / n }}>
+    <li ref={ref} data-go={go} className="lrc" style={{ "--tc": c.color, "--i": i, "--n": n, "--a": c.from / n, "--b": c.to / n }}>
       <header>
         <span className="st-avatar" aria-hidden="true">{c.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>
         <h3>{c.name}</h3>
       </header>
       <div className="lrc-time">
         <div className="lrc-track" aria-hidden="true">
-          {CASE_MONTHS.map((m, k) => <i key={m} style={{ "--k": k }} />)}
+          {c.months.map((m, k) => <i key={m} style={{ "--k": k }} />)}
           <b />
         </div>
-        <div className="lrc-months" aria-hidden="true">{CASE_MONTHS.map((m, k) => <span key={m} data-on={k >= c.from && k < c.to ? "1" : undefined}>{m}</span>)}</div>
+        <div className="lrc-months" aria-hidden="true">{c.months.map((m, k) => <span key={m} data-on={k >= c.from && k < c.to ? "1" : undefined}>{m}</span>)}</div>
         <p>{c.period}</p>
       </div>
       <section className="lrc-q"><h4>What the Registrar looked at</h4><p>{c.looked}</p></section>
@@ -137,7 +159,7 @@ function RegisterSearch() {
   return (
     <div>
       <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft, lineHeight: 1.65, margin: "0 0 16px", maxWidth: 760 }}>
-        A snapshot taken by hand from the official register (see Data & Methodology for when). It shows who's registered, not who they lobbied for or when. Where a
+        A copy of the official register, refreshed every week from the Registrar's own download. It shows who's registered, not who they lobbied for or when. Where a
         firm's general practice area is well-established public knowledge it is shown under the name: a broad category only, not a claim about a client or issue.
         Most firms are smaller consultancies this site can't confidently categorise, so they're left unlabelled rather than guessed at.
       </p>
@@ -250,7 +272,7 @@ export default function LobbyingRegister() {
         </Show>
       </Chapter>
 
-      <Chapter n={5} title="The register in action: real recent investigations" colour="#E8741A" lede="The Registrar can and does open investigations into whether lobbying should have been registered and wasn't. Three recent examples: all ultimately cleared, which is itself informative about how narrow the legal definition is.">
+      <Chapter n={5} title="The register in action: real recent investigations" colour="#E8741A" lede="The Registrar can and does open investigations into whether lobbying should have been registered and wasn't. Five recent examples: all ultimately cleared, which is itself informative about how narrow the legal definition is.">
         <ul className="lrc-grid">
           {CASES.map((c, i) => <CaseFile key={c.name} c={c} i={i} />)}
         </ul>
@@ -260,7 +282,7 @@ export default function LobbyingRegister() {
         <Cards items={[
           { icon: IconShield, colour: "#3F7D5C", title: "On the register is a real signal", text: "If a firm appears on this register, that's a genuine, useful signal. It's telling you a client paid someone specifically to approach the very top of government." },
           { icon: IconSearch, colour: "#9C3B3B", title: "Absent tells you nothing", text: "If a company isn't on it, that tells you nothing either way: the vast majority of real-world lobbying, done in-house or aimed at officials below permanent secretary level, simply never has to appear here." },
-          { icon: IconGavel, colour: "#5A7FA6", title: "A snapshot, not a live feed", text: "The list above was taken from the live register in September 2026 and is refreshed periodically by hand, not daily. For current, quarter-by-quarter client lists per firm, search the official register at registrarofconsultantlobbyists.org.uk." },
+          { icon: IconGavel, colour: "#5A7FA6", title: "A snapshot, not a live feed", text: "The list above is a copy of the Registrar's own download, refreshed every week, so a firm that signs up or leaves can take several days to show here. For current, quarter-by-quarter client lists per firm, search the official register at registrarofconsultantlobbyists.org.uk." },
         ]} />
         <p className="st-note"><a href="https://registrarofconsultantlobbyists.org.uk/" target="_blank" rel="noreferrer" style={{ color: COLORS.ink, fontWeight: 600 }}>Open the official register</a></p>
       </Chapter>

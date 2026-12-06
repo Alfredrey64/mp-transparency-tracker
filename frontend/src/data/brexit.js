@@ -1,7 +1,7 @@
 // What the Brexit page says, with where each figure comes from. Every number here was read from the named source; the page says when it was
 // last checked, and the figures that are expert estimates say who made them and how, because they differ.
 
-export const CHECKED = "14 October 2026";
+export const CHECKED = "6 December 2026";
 
 export const SOURCES = {
   obr: { label: "Office for Budget Responsibility, Brexit analysis (March 2026 forecast)", url: "https://obr.uk/forecasts-in-depth/the-economy-forecast/brexit-analysis/" },
@@ -12,13 +12,15 @@ export const SOURCES = {
   cepMinford: { label: "Centre for Economic Performance, Economists for Brexit: a critique (Sampson and others)", url: "https://cep.lse.ac.uk/pubs/download/brexit06.pdf" },
   onsTrade: { label: "ONS, UK trade: December 2025", url: "https://www.ons.gov.uk/economy/nationalaccounts/balanceofpayments/bulletins/uktrade/december2025" },
   eurostat: { label: "Eurostat, EU trade in goods with the United Kingdom in 2015 to 2025", url: "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260622-1" },
-  onsMigration: { label: "ONS, Long-term international migration, provisional: year ending December 2025", url: "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/internationalmigration/bulletins/longterminternationalmigrationprovisional/yearendingdecember2025" },
+  onsMigration: { label: "ONS, Long-term international migration, provisional: year ending June 2026", url: "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/internationalmigration/bulletins/longterminternationalmigrationprovisional/yearendingjune2026" },
   yougov: { label: "YouGov, What do Britons think of Brexit, 10 years since the referendum?", url: "https://yougov.com/en-gb/articles/54925-what-do-britons-think-of-brexit-10-years-since-the-referendum" },
   yougovTracker: { label: "YouGov, Brexit tracker (24 to 25 September 2026)", url: "https://ygo-assets-websites-editorial-emea.yougov.net/documents/Internal_BrexitTracker_260925.pdf" },
   oecdGdp: { label: "OECD, Quarterly National Accounts: GDP per capita (US dollars, constant prices and PPPs)", url: "https://data-explorer.oecd.org/" },
   onsTradeSeries: { label: "ONS, UK trade (quarterly goods trade with the EU and non-EU countries)", url: "https://www.ons.gov.uk/economy/nationalaccounts/balanceofpayments/bulletins/uktrade/latest" },
   hmrcRegional: { label: "HMRC, UK regional trade in goods statistics, fourth quarter 2025", url: "https://www.gov.uk/government/statistics/uk-regional-trade-in-goods-statistics-fourth-quarter-october-to-december-2025" },
   onsPopulation: { label: "ONS, Population estimates for the UK, England, Wales, Scotland and Northern Ireland: mid-2025 (table MYE3)", url: "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2025" },
+  summit2026: { label: "GOV.UK, UK-EU Summit 2026 explainer (20 November 2026)", url: "https://www.gov.uk/government/publications/ukeu-summit-2026-key-documents/uk-eu-summit-2026-explainer-html" },
+  ifgBurnham: { label: "Institute for Government, Andy Burnham has opened the door to EU membership (1 October 2026)", url: "https://www.instituteforgovernment.org.uk/comment/andy-burnham-has-opened-door-eu-membership" },
   commonUnderstanding: { label: "GOV.UK, UK-EU summit: Common Understanding (19 May 2025)", url: "https://www.gov.uk/government/publications/ukeu-summit-key-documentation/uk-eu-summit-common-understanding-html" },
   windsor: { label: "GOV.UK, Windsor Framework unveiled (27 February 2023)", url: "https://www.gov.uk/government/news/windsor-framework-unveiled-to-fix-problems-of-the-northern-ireland-protocol" },
   ifgRegulation: { label: "Institute for Government, Brexit at 10: Regulation", url: "https://www.instituteforgovernment.org.uk/comment/brexit-10-regulation" },
@@ -38,7 +40,8 @@ export const TIMELINE = [
   { date: "1 January 2024", title: "Back into Horizon Europe", text: "The UK became an associated country in the EU's research programme, Horizon Europe, after being outside it since 2021." },
   { date: "19 May 2025", title: "The first UK-EU summit", text: "The two sides agreed a 'reset': to work towards a food and farming (SPS) agreement, linking carbon markets, a youth experience scheme and Erasmus+, with fishing access for both sides extended to 30 June 2038, and a security and defence partnership." },
   { date: "December 2025", title: "Erasmus+", text: "The UK and the European Commission agreed that the UK will take part in Erasmus+ from 2027, at a cost of about £570 million in 2027." },
-  { date: "October 2026", title: "Where things stand", text: "Talks on the food and farming agreement, linked carbon markets and the youth experience scheme were still going on. In January 2026 the government said the UK would not rejoin the EU." },
+  { date: "Late September 2026", title: "New options for the EU relationship", text: "At the Labour conference the Prime Minister, Andy Burnham, said he would set out long-term options for the UK's future relationship with the EU. He mentioned a customs union and the single market, and said full membership could be on the table. In January 2026 the previous government had said the UK would not rejoin." },
+  { date: "20 November 2026", title: "The second UK-EU summit", text: "The two sides finished negotiating three agreements. The food and farming agreement (SPS) is due to apply from 1 March 2028, removing most border checks and export health certificates on food. The UK and EU emissions trading schemes are to be linked, aiming for 1 January 2028. A youth experience scheme would let 100,000 people aged 18 to 31 from each side work, study or travel in the other's territory for up to three years each year, with the first travellers expected by January 2030. The agreements still need approval through each side's own procedures." },
 ];
 
 export const REFERENDUM = {
@@ -95,12 +98,12 @@ export const EU_SHARES = {
   years: [2015, 2025],
 };
 
-// Long-term international migration (ONS, provisional, year ending December 2025). Numbers of people.
+// Long-term international migration (ONS, provisional, year ending June 2026, released 26 November 2026). Numbers of people. EU+ is the EU, EEA and Switzerland.
 export const MIGRATION = {
-  period: "year ending December 2025",
-  net: 171000, netPeak: 944000, netPeakPeriod: "year ending March 2023",
-  immigration: 813000, immigrationPeak: 1469000,
-  euNet: -42000, nonEuNet: 350000, britishNet: -136000,
+  period: "year ending June 2026",
+  net: 77000, netPeak: 944000, netPeakPeriod: "year ending March 2023",
+  immigration: 738000, immigrationPeak: 1469000,
+  euNet: -45000, nonEuNet: 258000, britishNet: -137000,
 };
 
 // What the government's own assessments say the main new trade deals will add, in the long run.
@@ -113,9 +116,9 @@ export const FOOD_PRICES = { riseWithBrexit: 25, withoutBrexit: 17, period: "Dec
 
 // Where leaving the EU could go from here: the options set out by UK in a Changing Europe, each closer to the EU than the last.
 export const OPTIONS = [
-  { name: "The current deal, with small changes", text: "The Trade and Cooperation Agreement and the 2025 reset. No customs union or single market." },
+  { name: "The current deal, with small changes", text: "The Trade and Cooperation Agreement and the 2025 and 2026 UK-EU summit agreements. No customs union or single market." },
   { name: "A customs union", text: "No customs checks on goods between the UK and EU, but the UK would follow the EU's trade policy with other countries." },
   { name: "A Swiss-style deal", text: "Access to parts of the single market through many separate agreements, following EU rules in those areas." },
   { name: "The European Economic Area", text: "Membership of the single market, with free movement of people and EU rules, but outside the EU's political bodies." },
-  { name: "Rejoining the EU", text: "Full membership. In January 2026 the government said the UK would not rejoin." },
+  { name: "Rejoining the EU", text: "Full membership. In January 2026 the government said the UK would not rejoin; in September 2026 the Prime Minister said full membership could be among the options he sets out." },
 ];

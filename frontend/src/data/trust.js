@@ -1,10 +1,11 @@
 // What the Trust in politics page says that is not in trustData.json (built by scripts/build-trust-data.mjs): where each figure comes from, and the
 // survey results from the British Social Attitudes survey, each with the date NatCen published it. They are as published; none is recalculated.
 
-export const CHECKED = "15 October 2026";
+export const CHECKED = "6 December 2026";
 
 export const SOURCES = {
   oecd: { label: "OECD, Government at a Glance 2025: Trust Survey (2021 and 2023)", url: "https://sdmx.oecd.org/public/rest/dataflow/OECD.GOV.GIP/DSD_GOV_INT@DF_GOV_TDG_2025/1.1" },
+  oecdNew: { label: "OECD, Survey on Drivers of Trust in Public Institutions: 2026 results (2025 survey, published June 2026)", url: "https://www.oecd.org/en/publications/oecd-survey-on-drivers-of-trust-in-public-institutions-2026-results_9eb63fec-en.html" },
   ons: { label: "ONS, Trust in government, UK: 2023", url: "https://www.ons.gov.uk/peoplepopulationandcommunity/wellbeing/bulletins/trustingovernmentuk/2023" },
   bsa41: { label: "NatCen, Trust and confidence in Britain's system of government at record low (British Social Attitudes, 12 June 2024)", url: "https://natcen.ac.uk/news/trust-and-confidence-britains-system-government-record-low" },
   bsa42: { label: "Research Live, Public trust in government sees further decline (British Social Attitudes, 25 June 2025)", url: "https://www.research-live.com/article/news/public-trust-in-government-sees-further-decline/id/5140263" },

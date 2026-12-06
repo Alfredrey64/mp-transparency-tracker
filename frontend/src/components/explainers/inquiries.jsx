@@ -81,7 +81,7 @@ const PAGE = {
           { label: "Recommendations made", value: "3,175", note: "By those 54 inquiries." },
         ] },
         { text: ["Not every inquiry has to make recommendations: it depends on its terms of reference. The Institute for Government's explainer does not say whether governments must act on what is recommended, and no single list shows how many recommendations have been carried out."] },
-        { text: ["The eight inquiries above show how different the answers can be. The Grenfell recommendations were all accepted and are tracked in public, with 21 of 61 complete in May 2026. The child sexual abuse inquiry's recommendations were accepted bar one, with some set to be consulted on first. After Southport, the government set out changes already under way and promised a response to the recommendations for national government. The Post Office inquiry's urgent recommendations asked for a reply by a set date."] },
+        { text: ["The eight inquiries above show how different the answers can be. The Grenfell recommendations were all accepted and are tracked in public, with 30 of 61 complete in September 2026. The child sexual abuse inquiry's recommendations were accepted bar one, with some set to be consulted on first. After Southport, the government set out changes already under way and then agreed with all 67 recommendations. The Post Office inquiry's urgent recommendations asked for a reply by a set date."] },
       ],
     },
     {
@@ -108,15 +108,15 @@ const PAGE = {
     { label: "House of Commons Library: how much do public inquiries cost and how long do they last?", url: "https://commonslibrary.parliament.uk/research-briefings/cbp-10981/", note: "Costs and timings of each statutory inquiry." },
     { label: "GOV.UK: The Southport Inquiry Phase 1 report", url: "https://www.gov.uk/government/speeches/the-southport-inquiry-phase-1-report", note: "Why it was set up, the findings and the government's response." },
     { label: "Post Office Horizon IT Inquiry", url: "https://www.postofficehorizoninquiry.org.uk/about-inquiry", note: "Why it was set up, when it became statutory and the Volume 1 announcement of 8 July 2025." },
-    { label: "GOV.UK: UK Covid-19 Inquiry Modules 2, 2A, 2B and 2C report", url: "https://www.gov.uk/government/publications/uk-covid-19-inquiry-core-decision-making-and-political-governance-modules-2-2a-2b-2c-report", note: "What the inquiry is and when its second report came out." },
+    { label: "UK Covid-19 Inquiry: reports", url: "https://covid19.public-inquiry.uk/reports/", note: "What the inquiry is, the date of each of its seven reports so far and when the next two are due." },
     { label: "GOV.UK: Thirlwall Inquiry report", url: "https://www.gov.uk/government/publications/thirlwall-inquiry-report", note: "Why it was set up, when it sat and when it reported." },
     { label: "GOV.UK: Government response to the Infected Blood Inquiry", url: "https://www.gov.uk/government/publications/government-response-to-the-infected-blood-inquiry/government-response-to-the-infected-blood-inquiry-html", note: "The findings, the recommendations and what the government has done." },
     { label: "GOV.UK: Grenfell Tower Inquiry Phase 2 annual report, February 2026", url: "https://www.gov.uk/government/publications/grenfell-tower-inquiry-government-annual-report-february-2026/grenfell-tower-inquiry-phase-2-annual-report-february-2026", note: "The recommendations and the progress on cladding removal." },
-    { label: "GOV.UK: Grenfell Tower Inquiry progress report, May 2026", url: "https://www.gov.uk/government/publications/grenfell-tower-inquiry-government-progress-report-may-2026/progress-report-may-2026-summary-update", note: "How many recommendations are complete or in progress." },
+    { label: "GOV.UK: Grenfell Tower Inquiry progress report, September 2026", url: "https://www.gov.uk/government/publications/grenfell-tower-inquiry-government-progress-report-september-2026/progress-report-september-2026-summary-update", note: "How many recommendations are complete or in progress." },
     { label: "GOV.UK: Government response to the final report of the Independent Inquiry into Child Sexual Abuse", url: "https://www.gov.uk/government/publications/response-to-the-final-report-of-the-independent-inquiry-into-child-sexual-abuse/government-response-to-the-final-report-of-the-independent-inquiry-into-child-sexual-abuse", note: "The recommendations and what the government accepted, May 2023." },
     { label: "GOV.UK: statement on the Iraq Inquiry, 6 July 2016", url: "https://www.gov.uk/government/speeches/pm-statement-on-the-iraq-inquiry-6-july-2016", note: "The report's size, findings and the changes the government cited." },
   ],
-  checked: "3 November 2026",
+  checked: "6 December 2026",
 };
 
 export default function Inquiries() {

@@ -1,10 +1,10 @@
 // What the Devolution and the union page says that is not in devolutionData.json (built by scripts/build-devolution-data.mjs): where each figure comes
 // from, the 2014 referendum result and the 2022 court ruling, and the English devolution Act. Each is as the named body published it, with its date.
 
-export const CHECKED = "15 October 2026";
+export const CHECKED = "6 December 2026";
 
 export const SOURCES = {
-  cra: { label: "HM Treasury, Country and regional analysis: 2025 (19 November 2025)", url: "https://www.gov.uk/government/statistics/country-and-regional-analysis-2025" },
+  cra: { label: "HM Treasury, Country and regional analysis: 2026 (18 November 2026)", url: "https://www.gov.uk/government/statistics/country-and-regional-analysis-2026" },
   fiscal: { label: "ONS, Country and regional public sector finances: net fiscal balance tables, financial year ending 2025 (26 May 2026)", url: "https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance/datasets/countryandregionalpublicsectorfinancesnetfiscalbalancetables" },
   gdp: { label: "ONS, Regional economic activity by gross domestic product, UK: 1998 to 2024 (15 April 2026)", url: "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/regionaleconomicactivitybygrossdomesticproductuk/1998to2024" },
   scotlandAct: { label: "legislation.gov.uk, Scotland Act 1998", url: "https://www.legislation.gov.uk/ukpga/1998/46/contents" },

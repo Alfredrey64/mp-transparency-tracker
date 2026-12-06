@@ -280,7 +280,7 @@ function People() {
           lines={view === "total"
             ? [{ name: "Fully trained, full-time", color: ACCENT, points: toPoints(t.times, t.all, timeLabel) }]
             : [{ name: "Army", color: ACCENT, points: toPoints(t.times, t.army, timeLabel) }, { name: "Royal Navy and Royal Marines", color: "#1D4ED8", points: toPoints(t.times, t.navy, timeLabel) }, { name: "Royal Air Force", color: "#7A5AF0", points: toPoints(t.times, t.airForce, timeLabel) }]}
-          ariaLabel={`Fully trained full-time armed forces, April 2012 to July 2026. Army ${n(t.army[0])} to ${n(last(t.army))}, Navy and Marines ${n(t.navy[0])} to ${n(last(t.navy))}, Royal Air Force ${n(t.airForce[0])} to ${n(last(t.airForce))}.`}
+          ariaLabel={`Fully trained full-time armed forces, April 2012 to October 2026. Army ${n(t.army[0])} to ${n(last(t.army))}, Navy and Marines ${n(t.navy[0])} to ${n(last(t.navy))}, Royal Air Force ${n(t.airForce[0])} to ${n(last(t.airForce))}.`}
         />
         <p style={para}>The Army has shrunk the most in numbers, from {n(t.army[0])} to {n(last(t.army))}. The Royal Navy and Royal Marines went from {n(t.navy[0])} to {n(last(t.navy))} and the Royal Air Force from {n(t.airForce[0])} to {n(last(t.airForce))}. The faint lines mark two breaks in the Ministry of Defence's series in 2020, where its counting changed. The Army counts "trade trained" and the others "trained".</p>
       </Panel>

@@ -79,7 +79,7 @@ export default function BrexitOverview({ onPick }) {
         <Caution title="Not our view">We set out the evidence and the arguments and do not say whether Brexit was right. Where experts disagree, the page says who thinks what.</Caution>
       </Panel>
 
-      <Panel id="h-bx-time" title="The main dates" sources={[SOURCES.commonUnderstanding, SOURCES.windsor]}>
+      <Panel id="h-bx-time" title="The main dates" sources={[SOURCES.commonUnderstanding, SOURCES.windsor, SOURCES.summit2026, SOURCES.ifgBurnham]}>
         <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 10 }}>
           {TIMELINE.map((t) => (
             <li key={t.date} style={{ padding: "12px 16px", borderRadius: 14, background: COLORS.paper, border: `1px solid ${COLORS.hairline}`, borderLeft: `4px solid ${ACCENT}` }}>
@@ -89,7 +89,7 @@ export default function BrexitOverview({ onPick }) {
             </li>
           ))}
         </ol>
-        <p style={{ ...para, fontSize: 13 }}>Checked on {CHECKED}. Talks on the 2025 reset were still going on, so this part may have moved on.</p>
+        <p style={{ ...para, fontSize: 13 }}>Checked on {CHECKED}. The agreements reached on 20 November 2026 have yet to take effect, so this part may move on.</p>
       </Panel>
 
       <Panel id="h-bx-agree" title="Where experts agree and disagree" sources={[SOURCES.ukiceTenYears, SOURCES.ukiceEconomy, SOURCES.iea]}>
