@@ -47,3 +47,27 @@ describe("page groups in the menus", () => {
     for (const s of SECTIONS) expect(collapseItems(s.items.filter((i) => i.key !== "start" && !i.standalone)).length, s.key).toBeLessThanOrEqual(8);
   });
 });
+
+describe("the five headings of the top menu", () => {
+  const headingOf = (page) => MENU.find((m) => m.groups.some((g) => g.items.some((i) => i.key === hubLead(page))))?.key;
+  it("are named for what a visitor wants to do", () => {
+    expect(MENU.map((m) => m.label)).toEqual(["Your area", "How MPs behave", "Money", "How it works", "Numbers"]);
+  });
+  it("hold every page of the menus once, whichever heading it sits under", () => {
+    const all = SECTIONS.flatMap((s) => s.items).filter((i) => i.key !== "start" && !i.standalone).map((i) => hubLead(i.key));
+    const shown = MENU.flatMap((m) => m.groups.flatMap((g) => g.items.map((i) => i.key)));
+    expect(new Set(shown).size).toBe(shown.length);
+    expect([...new Set(all)].sort()).toEqual([...shown].sort());
+  });
+  it("keep the pages that belong together under one heading", () => {
+    // where you live, and what you can do about it
+    for (const p of ["constituency", "councils", "mayors", "getThingsDone", "howtovote", "myBallot", "petitions"]) expect(headingOf(p), p).toBe("area");
+    // what MPs do with their power
+    for (const p of ["voting", "rebels", "compare", "rankings", "mpMoney", "writtenQuestions", "committees", "standards", "appg"]) expect(headingOf(p), p).toBe("behave");
+    // the money pages: funders, public spending, and what the records miss (what MPs cost and earn stays with Compare MPs: that page is a different width)
+    for (const p of ["list", "donors", "partyFinances", "govContracts", "departments", "electionSpending", "darkMoney", "lobbyingRegister"]) expect(headingOf(p), p).toBe("money");
+    // how the system works, including ministers, the Lords and elections
+    for (const p of ["howitworks", "civilService", "cabinet", "lords", "generalElection", "howElectionsWork", "parties"]) expect(headingOf(p), p).toBe("how");
+    expect(headingOf("economy")).toBe("numbers");
+  });
+});

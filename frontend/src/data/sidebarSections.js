@@ -87,14 +87,16 @@ export const SECTIONS = [
       { key: "councilSpending", label: "Council budgets", icon: IconCouncilBudget, hint: "Where your council spends", aka: ["council spending", "section 114", "social care spending"] },
       { key: "policeCommissioners", label: "Police and crime commissioners", icon: IconPolice, hint: "Who answers for your police force", aka: ["pcc", "police commissioner"] },
       { key: "planning", label: "Planning and building", icon: IconPlanning, hint: "Who decides what gets built", aka: ["planning permission", "nimby", "planning committee"] },
+      { key: "howtovote", label: "How to vote", icon: IconBallot, hint: "Register, ID and polling day", essential: true, aka: ["register to vote", "voting", "polling station", "photo id", "postal vote", "proxy vote", "election day", "ballot"] },
+      { key: "myBallot", label: "Who is on my ballot", icon: IconWhoStands, hint: "The candidates standing where you live", essential: true, aka: ["candidates", "who is standing", "who can i vote for", "ballot paper", "my ballot", "by-election", "candidate list", "who is running", "postcode", "whocanivotefor"] },
     ],
   },
   {
-    // Everything about elections in one place: the last general election's result, the votes in between, the next council elections, and
-    // how to take part. How to vote and Local elections used to sit under "Your area & your say" and By-elections under "Who's in charge".
+    // Everything about elections in one place: the results, the votes in between, the next council elections, how a seat is won and what the
+    // parties promise. How to vote and Who is on my ballot sit under "Your area & your say", because they are things you do where you live.
     key: "elections",
     label: "Elections",
-    blurb: "Results, and how to take part",
+    blurb: "Results, how a seat is won, and what parties promise",
     accent: "#7A5AF0",
     items: [
       { key: "generalElection", label: "General elections", icon: IconVote, hint: "Every result since 1945, and who governed", essential: true, aka: ["general election", "general elections", "election result", "election results", "past elections", "election history", "2024 election", "1997", "landslide", "first past the post", "fptp", "seats and votes", "results", "july 2024", "who won", "governments", "prime ministers", "manifesto promises", "kept promises", "history of governments", "thatcher", "blair", "attlee", "scottish parliament", "holyrood", "senedd", "stormont", "northern ireland assembly", "devolved elections", "compare elections", "swing", "how elections work", "hung parliament", "d'hondt", "your seat history"] },
@@ -105,8 +107,6 @@ export const SECTIONS = [
       { key: "trust", label: "Trust in politics", icon: IconBallot, hint: "Trust in government, turnout, votes against seats, and the arguments", essential: true, aka: ["trust", "trust in government", "trust in politicians", "turnout", "voter turnout", "voting system", "proportional representation", "first past the post", "electoral reform", "political trust", "confidence in parliament", "disillusion", "politicians lie", "honesty", "apathy", "non voters"] },
       { key: "parties", label: "What parties promise", icon: IconManifesto, hint: "Manifesto positions side by side", aka: ["party policies", "manifesto"] },
       { key: "partymatch", label: "Which party suits me?", icon: IconCompass, hint: "A short quiz", aka: ["find your party", "quiz"] },
-      { key: "howtovote", label: "How to vote", icon: IconBallot, hint: "Register, ID and polling day", essential: true, aka: ["register to vote", "voting", "polling station", "photo id", "postal vote", "proxy vote", "election day", "ballot"] },
-      { key: "myBallot", label: "Who is on my ballot", icon: IconWhoStands, hint: "The candidates standing where you live", essential: true, aka: ["candidates", "who is standing", "who can i vote for", "ballot paper", "my ballot", "by-election", "candidate list", "who is running", "postcode", "whocanivotefor"] },
     ],
   },
   {
@@ -297,11 +297,11 @@ export const HUBS = [
   { key: "council", label: "Your council", hint: "Who runs it, your councillors, and how it compares", pages: [["councils", "Your council"], ["councillors", "Your councillors"], ["compareCouncils", "Compare councils"], ["councilSpending", "Budgets"]] },
   { key: "localpower", label: "Local power", hint: "Mayors, police commissioners and planning", pages: [["mayors", "Mayors"], ["policeCommissioners", "Police commissioners"], ["planning", "Planning"]] },
   { key: "takeaction", label: "Get things done", hint: "Who to contact, how to complain, how councils handle complaints, how to start a petition, and open consultations", pages: [["getThingsDone", "How to get something done"], ["petitions", "Petitions"], ["councilComplaints", "Council complaints"], ["consultations", "Have your say"]] },
+  { key: "yourvote", label: "Your vote", hint: "How to vote, and who is on your ballot", pages: [["howtovote", "How to vote"], ["myBallot", "Who is on my ballot"]] },
   // Elections
   { key: "results", label: "Election results", hint: "General, by- and local elections, and the polls", pages: [["generalElection", "General elections"], ["byElections", "By-elections"], ["localElections", "Local elections"], ["polling", "Polls explained"]] },
   { key: "electionsexplained", label: "Elections explained", hint: "How a seat is won, and how far people trust the system", pages: [["howElectionsWork", "How elections work"], ["trust", "Trust and turnout"]] },
   { key: "partyhub", label: "Parties", hint: "What they promise, and which one suits you", pages: [["parties", "What parties promise"], ["partymatch", "Which party suits me?"]] },
-  { key: "yourvote", label: "Your vote", hint: "How to vote, and who is on your ballot", pages: [["howtovote", "How to vote"], ["myBallot", "Who is on my ballot"]] },
   // Who's in charge
   { key: "ministers", label: "Ministers and promises", hint: "The Cabinet, every past post, and whether promises were kept", pages: [["cabinet", "Cabinet now"], ["offices", "Who held which job"], ["tracker", "Promises tracker"], ["specialAdvisers", "Special advisers"]] },
   { key: "lords", label: "The House of Lords", hint: "The peers, how they vote, and how people become peers", pages: [["lords", "The peers"], ["lordsVotes", "How peers vote"], ["honours", "Peerages"]] },

@@ -1,13 +1,19 @@
 import { SECTIONS, collapseItems, hubLead } from "./sidebarSections";
 
-// The top menu: five headings, each opening a panel that holds one or two of the page groups in sidebarSections.js. The groups are the same
-// ones the page headers, the search and the phone menu use, so a page is always found under the same name.
+// The top menu: five headings, each opening a panel that holds one or more of the page groups in sidebarSections.js. The headings are named for what a
+// visitor wants to do, and a page group always moves as a whole. The groups are the same ones the page headers, the search and the phone menu use, so a
+// page is always found under the same name. The names are short on purpose: the five have to fit beside the search box at 1261px (e2e/menu.spec.js).
+//   Your area         where you live: your seat, council and councillors, local power, getting things done, your vote
+//   How MPs behave    how they vote, how they compare, what they ask, who holds them to account
+//   Money             who funds politics, public contracts and spending, what MPs cost and earn, and what the records miss
+//   How it works      Parliament, the state, ministers and the Lords, elections and parties, history, and plain-English answers
+//   Numbers           official statistics on the country
 export const MENU_GROUPS = [
-  { key: "learn", label: "Learn", sections: ["learn"] },
-  { key: "area", label: "Your area", sections: ["involved", "elections"] },
-  { key: "parliament", label: "Parliament", sections: ["government", "accountability"] },
+  { key: "area", label: "Your area", sections: ["involved"] },
+  { key: "behave", label: "How MPs behave", sections: ["accountability"] },
   { key: "money", label: "Money", sections: ["money", "gaps"] },
-  { key: "numbers", label: "Britain in numbers", sections: ["country"] },
+  { key: "how", label: "How it works", sections: ["learn", "government", "elections"] },
+  { key: "numbers", label: "Numbers", sections: ["country"] },
 ];
 
 const byKey = new Map(SECTIONS.map((s) => [s.key, s]));
