@@ -47,6 +47,8 @@ const PageTools = lazy(() => import("./components/PageTools"));
 const ReadAloud = lazy(() => import("./components/ReadAloud"));
 const PageFoot = lazy(() => import("./components/PageFoot"));
 const LOAD_DETAIL = () => import("./components/PoliticianDetail");
+// One MP's full record by id, or null when there is none (an MP who has left the Commons is taken out of the table) or the request failed.
+const loadMp = (id) => supabase.from("politicians").select("*").eq("id", id).single().then(({ data }) => (data?.id ? data : null), () => null);
 const PoliticianDetail = lazyPage(LOAD_DETAIL);
 const VotingRecords = lazyPage(LOADERS.voting);
 const HowParliamentWorks = lazyPage(LOADERS.howitworks);
@@ -242,13 +244,16 @@ Object.assign(PAGE_TITLES, {
   whatsnew: "What's new",
 });
 
+// Pages whose address carries a parameter that makes a poor tab title (a peer's id, a series code, a seat or council name, a tab): they keep the page's own title.
+// Any other page with a parameter is titled with it first.
+const PLAIN_TITLE_VIEWS = new Set(["myArea", "thisWeek", "lords", "numbers", "councils", "indicators", "regions", "answers", "deprivation", "compareSeats", "compareCouncils", "parties", "generalElection", "taxRates", "inequality", "brexit", "defence", "education", "ageing", "nhs", "energy", "trust", "care", "transport", "union", "calculators", "teacher"]);
+
 function titleForState(view, selected, param, tr = (x) => x) {
   const base = "Domesday Live";
   if (selected) return `${selected.name} | ${base}`;
   if (view === "numbers" && param === "lords") return `Parliament in Numbers: the Lords | ${base}`;
   if (view === "numbers" && param === "who") return `Parliament in Numbers: who they are | ${base}`;
-  // For the Lords the parameter is a peer's id, which makes a poor title.
-  if (param && view !== "myArea" && view !== "thisWeek" && view !== "lords" && view !== "numbers" && view !== "councils" && view !== "indicators" && !SECTOR_VIEWS.has(view) && view !== "regions" && view !== "answers" && view !== "deprivation" && view !== "compareSeats" && view !== "compareCouncils" && view !== "parties" && view !== "generalElection" && view !== "taxRates" && view !== "inequality" && view !== "brexit" && view !== "defence" && view !== "education" && view !== "ageing" && view !== "nhs" && view !== "energy" && view !== "trust" && view !== "care" && view !== "transport" && view !== "union" && view !== "calculators" && view !== "teacher") return `${param} | ${tr(PAGE_TITLES[view] ?? base)} | ${base}`;
+  if (param && !PLAIN_TITLE_VIEWS.has(view) && !SECTOR_VIEWS.has(view)) return `${param} | ${tr(PAGE_TITLES[view] ?? base)} | ${base}`;
   if (view === "home") return base;
   const label = PAGE_TITLES[view];
   return label ? `${tr(label)} | ${base}` : base;
@@ -353,6 +358,8 @@ export default function App() {
   // just landing at the top of its full list.
   const [pendingBill, setPendingBill] = useState(null);
   const isPopping = useRef(false);
+  // Which address change is the latest, so a slow MP record from an earlier one is not put on the page after the visitor has moved on.
+  const popToken = useRef(0);
   // The page's main region: the skip link jumps to it, and it takes focus when the page
   // changes so a screen reader announces the new page instead of staying on the old link.
   const mainRef = useRef(null);
@@ -438,18 +445,31 @@ export default function App() {
   // exactly why the URL-sync effect above needs no guard against this one.
   useEffect(() => {
     function syncFromUrl() {
+      // An old-style "#/page" address is first turned into a path (lib/route.js) and announced again; this earlier event is skipped, so the page is not changed twice.
+      if (window.location.hash.startsWith("#/")) return;
       isPopping.current = true;
       const parsed = parseHash();
+      const token = ++popToken.current;
       if (parsed.mpId) {
-        swapPage("list", () => {
-          setSelected(null);
-          setViewParam(null);
-          setView("list");
-        });
-        supabase.from("politicians").select("*").eq("id", parsed.mpId).single().then(({ data }) => {
-          if (data?.id) startNav(() => setSelected(data));
+        // The MP's record and the page are fetched together and set in the same step. They used to be set separately, so a record that arrived before the page had finished
+        // changing was wiped by it, and the link ended on the list of MPs instead of the profile.
+        let mp;
+        let applied = false;
+        const found = loadMp(parsed.mpId);
+        found.then((m) => {
+          mp = m;
+          if (!applied || token !== popToken.current) return;
+          if (m) startNav(() => setSelected(m));
           else setMissingMp(true);
         });
+        // The page waits for the record for up to two seconds; after that it opens and the record is put on it when it arrives.
+        swapPage("list", () => {
+          applied = true;
+          setSelected(mp ?? null);
+          setViewParam(null);
+          setView("list");
+          if (mp === null) setMissingMp(true);
+        }, () => Promise.all([LOAD_DETAIL(), Promise.race([found, new Promise((resolve) => setTimeout(resolve, 2000))])]));
       } else {
         swapPage(parsed.view, () => {
           setSelected(null);

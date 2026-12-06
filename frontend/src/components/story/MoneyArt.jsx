@@ -5,6 +5,7 @@ import CountUp from "../CountUp";
 import FaceImg from "../FaceImg";
 import { useGo } from "./useGo";
 import { initials } from "../../lib/format";
+import { navigate } from "../../lib/route";
 import { layoutSeats, assignSeats, partyGroups } from "../../lib/moneySeats";
 import "../../moneyart.css";
 
@@ -48,7 +49,7 @@ export default function MoneyArt({ mps, anyOutside, byParty, total, perSeat, mem
     return <circle key={i} className={cls} cx={s.x.toFixed(1)} cy={s.y.toFixed(1)} r={DOT} fill={groups[s.g].colour} style={{ "--d": `${i * 2}ms` }} />;
   }), [seats, groups, hl, tip]);
 
-  const open = useCallback((i) => { const m = seats[i]?.member; if (m) window.location.hash = `#/mp/${m.id}`; }, [seats]);
+  const open = useCallback((i) => { const m = seats[i]?.member; if (m) navigate(`/mp/${m.id}`); }, [seats]);
   const hop = (from, by) => {
     const at = named.indexOf(from);
     const to = named[(at + by + named.length) % named.length];
