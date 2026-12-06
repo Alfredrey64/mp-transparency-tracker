@@ -4,6 +4,9 @@ import { partyColour } from "../lib/format";
 import { Panel } from "./Constituency";
 import { electionList, changesOfParty, shortParty } from "../lib/seatElections";
 import { scrollRegion } from "../lib/a11y";
+import { useDataFile } from "../lib/useDataFile";
+import { boundaryChanges } from "../lib/dataFiles";
+import { boundaryNote } from "../lib/boundaryNote";
 
 // A seat's general elections side by side: the 2010, 2015, 2017 and 2019 results for the old seat of the same name (from
 // Democracy Club, via electionHistory.json) and the 2024 result for today's seat. Boundaries changed in 2024, so 2024 is not
@@ -86,6 +89,23 @@ function Winners({ list, colourOf }) {
   );
 }
 
+// Whether the 2024 election was fought on this seat's old boundaries or new ones, from the Boundary Commission for England's final recommendations (England only).
+function Boundaries({ name }) {
+  const { data } = useDataFile(boundaryChanges);
+  const note = boundaryNote(name, data);
+  if (!note) return null;
+  const para = { fontFamily: FONT_BODY, fontSize: 14, color: COLORS.ink, lineHeight: 1.6, margin: 0, maxWidth: 640 };
+  const small = { fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft, lineHeight: 1.55, margin: "8px 0 0" };
+  return (
+    <Panel title="Its boundaries">
+      {note.kind === "unchanged" && <p style={para}>The Boundary Commission for England kept this seat as it was. Its boundaries are the same as the seat it replaced, so the earlier results below are for the same ground.</p>}
+      {note.kind === "redrawn" && <p style={para}>The Boundary Commission for England redrew this seat for the 2024 election{note.electorate ? `, to about ${fmt(note.electorate)} voters` : ""}. The earlier results below are for an older seat of the same name, which covered different ground, so compare them with care.</p>}
+      {note.kind === "elsewhere" && <p style={para}>This seat is outside the Boundary Commission for England&apos;s review, which covers England only. Scotland, Wales and Northern Ireland each have their own commission, and this page does not yet say how they changed their seats.</p>}
+      <p style={small}>In England the commission left {note.unchanged} of {note.total} seats unchanged and redrew the rest. Source: its final recommendations for the 2023 review.</p>
+    </Panel>
+  );
+}
+
 export default function SeatElections({ record, history, parties, loading }) {
   const list = useMemo(() => electionList(history, record), [history, record]);
   const colourOf = useMemo(() => {
@@ -98,6 +118,7 @@ export default function SeatElections({ record, history, parties, loading }) {
 
   return (
     <div role="tabpanel" id="panel-elections" aria-labelledby="tab-elections" style={{ display: "flex", flexDirection: "column", gap: 16, marginTop: 20 }}>
+      <Boundaries name={record.name} />
       <Panel title="Past general elections">
         {loading ? (
           <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft }}>Loading the earlier results…</div>
