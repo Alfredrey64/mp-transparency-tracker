@@ -11,6 +11,7 @@ import LogoMark from "./LogoMark";
 import GlobalSearch from "./GlobalSearch";
 import { IconSearch, IconStar, IconMethodology, IconSettings, IconShield, IconBook, IconHistory, IconClassroom, IconAccess } from "./icons";
 import { MENU, DRAWER_FOOT, menuKeyFor, pathFor } from "../data/siteMenu";
+import { filterMenu, bestMatch, termsOf, matches, wordsOf, pageCount } from "../lib/menuFilter";
 import { hubLead } from "../data/sidebarSections";
 import { ErrorBoundary } from "./ErrorBoundary";
 
@@ -18,7 +19,8 @@ const loadAccessibility = () => import("./AccessibilityDialog");
 const AccessibilityDialog = lazy(loadAccessibility);
 
 // The site's header: the name, five menus that open into a panel of pages, search, the watchlist and the one button most people want (finding their MP).
-// On a phone or tablet the menus become a menu button that opens a full-height list. Every page entry is a real link, so it opens in a new tab,
+// On a phone or tablet the menus become a menu button that opens a full-height list with every page in it and a box that narrows the list as you type.
+// Every page entry is a real link, so it opens in a new tab,
 // shows its address on hover and works with a screen reader's list of links.
 
 const Chevron = () => (
@@ -37,6 +39,14 @@ const writeRecent = (view) => {
 
 const FOOT_ICONS = { watchlist: IconStar, methodology: IconMethodology, settings: IconSettings, privacy: IconShield, terms: IconBook, accessibility: IconAccess, teacher: IconClassroom };
 const FOOT_TILES = DRAWER_FOOT.map(([key, label]) => [key, label, FOOT_ICONS[key]]);
+// Pages that are not under any heading, so that typing finds them too: [page, name, icon, other words].
+const OTHER_PAGES = [
+  ["myMP", "Find your MP", IconSearch, "postcode"], ["start", "Take the tour", IconBook, "guided start new here"], ...FOOT_TILES,
+  ["about", "About the site", IconBook], ["funding", "Funding and independence", IconShield, "who pays money"], ["corrections", "Corrections and contact", IconMethodology, "email mistake"], ["whatsnew", "What's new", IconHistory, "updates changes"],
+];
+
+// While searching, each heading in the side menu is one slim line, so more of what was found is on screen. Set here rather than in the stylesheet, which every first visit loads.
+const SLIM = { head: { minHeight: 52, padding: "8px 14px" }, tile: { width: 32, height: 32, borderRadius: 9, transform: "none", boxShadow: "none" } };
 
 // A link that goes to a page without reloading, unless it is opened in a new tab or window.
 export function PageLink({ to, onNavigate, onAfter, children, ...rest }) {
@@ -111,7 +121,7 @@ function MegaPanel({ menu, activeView, onNavigate, onClose }) {
   );
 }
 
-function SearchLayer({ onClose: closeNow, onNavigate, onSelectPolitician }) {
+function SearchLayer({ onClose: closeNow, onNavigate, onSelectPolitician, initialQuery }) {
   const t = useT();
   const panelRef = useRef(null);
   const [closing, onClose] = useExit(closeNow);
@@ -125,6 +135,7 @@ function SearchLayer({ onClose: closeNow, onNavigate, onSelectPolitician }) {
       <div ref={panelRef} className="search-box" role="dialog" aria-modal="true" aria-label={t("Search the site")} tabIndex={-1}>
         <h2>{t("Search")}</h2>
         <GlobalSearch
+          initialQuery={initialQuery}
           onSelectPolitician={(p) => { onSelectPolitician?.(p); onClose(); }}
           onNavigate={(key) => { onNavigate(key); afterSwap(onClose); }}
         />
@@ -134,13 +145,35 @@ function SearchLayer({ onClose: closeNow, onNavigate, onSelectPolitician }) {
   );
 }
 
-function Drawer({ activeView, onNavigate, onClose: closeNow, onSearch }) {
+function Drawer({ activeView, viewHere, onNavigate, onClose: closeNow, onSearch }) {
   const t = useT();
   const panelRef = useRef(null);
   // The close button, Escape and a tap outside ease the menu away; choosing a page closes it at once, as the page itself is changing.
   const [closing, easeAway] = useExit(closeNow);
   const onClose = closeNow;
-  useDialog({ open: true, onClose: easeAway, panelRef });
+  // What is typed in the box at the top. While there is something in it, the list shows only the pages that match, with their headings open.
+  const [query, setQuery] = useState("");
+  const [shut, setShut] = useState(() => new Set());
+  // Once someone has typed, headings that come back must not play their opening movement again.
+  const [typed, setTyped] = useState(false);
+  const inputRef = useRef(null);
+  const type = (value) => { setQuery(value); setShut(new Set()); setTyped(true); };
+  const terms = termsOf(query);
+  const filtering = terms.length > 0;
+  const menus = filterMenu(terms);
+  const others = filtering ? OTHER_PAGES.filter(([, label, , also]) => matches(terms, wordsOf(label, also))) : FOOT_TILES;
+  const found = filtering ? menus.reduce((n, m) => n + pageCount(m), 0) + others.length : 0;
+  // Escape empties the box first, and closes the menu the next time.
+  useDialog({ open: true, onClose: () => { if (query) type(""); else easeAway(); }, panelRef });
+  // Enter opens the best match, or the full search when no page has that name.
+  const onEnter = (e) => {
+    e.preventDefault();
+    if (!filtering) return;
+    const to = bestMatch(terms, menus)?.key ?? others[0]?.[0];
+    if (!to) { onSearch(query.trim()); return; }
+    onNavigate(to);
+    afterSwap(onClose);
+  };
   const [openKey, setOpenKey] = useState(() => menuKeyFor(activeView));
   // A group's pages are drawn the first time it is opened (the others are not needed yet), so the menu itself opens quickly. A group that is about to open is drawn
   // closed first and opened straight after, so its pages still ease in one after another.
@@ -149,7 +182,7 @@ function Drawer({ activeView, onNavigate, onClose: closeNow, onSearch }) {
 
   // Drag the menu to the right to put it away: it follows the finger and either closes or springs back.
   const drag = useRef(null);
-  const onDown = (e) => { if (e.pointerType === "touch") drag.current = { x: e.clientX, y: e.clientY, dx: 0, on: false }; };
+  const onDown = (e) => { if (e.pointerType === "touch" && !e.target.closest("input")) drag.current = { x: e.clientX, y: e.clientY, dx: 0, on: false }; };
   const onMove = (e) => {
     const d = drag.current;
     if (!d) return;
@@ -173,7 +206,7 @@ function Drawer({ activeView, onNavigate, onClose: closeNow, onSearch }) {
   return (
     <>
       <div className="site-drawer-backdrop" data-closing={closing || undefined} onClick={easeAway} />
-      <div ref={panelRef} className="site-drawer" data-closing={closing || undefined} role="dialog" aria-modal="true" aria-label={t("Site menu")} tabIndex={-1} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+      <div ref={panelRef} className="site-drawer" data-closing={closing || undefined} data-typed={typed || undefined} role="dialog" aria-modal="true" aria-label={t("Site menu")} tabIndex={-1} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
         <div className="drawer-head">
           <div className="drawer-top">
             <PageLink to="home" onNavigate={onNavigate} onAfter={onClose} className="site-brand">
@@ -184,16 +217,33 @@ function Drawer({ activeView, onNavigate, onClose: closeNow, onSearch }) {
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
             </button>
           </div>
-          <button type="button" className="drawer-search" onClick={onSearch}>
+          <form className="drawer-search" role="search" onSubmit={onEnter}>
             <IconSearch size={18} />
-            <span>{t("Search MPs, pages and words")}</span>
-          </button>
-          <div className="drawer-quick">
-            <PageLink to="myMP" onNavigate={onNavigate} onAfter={onClose} className="btn btn-on-navy">{t("Find your MP")}</PageLink>
-            <PageLink to="start" onNavigate={onNavigate} onAfter={onClose} className="btn btn-outline-on-navy">{t("Take the tour")}</PageLink>
-          </div>
+            <input ref={inputRef} type="search" value={query} onChange={(e) => type(e.target.value)} placeholder={t("Find a page, MP or word")} aria-label={t("Find a page, MP or word")} autoComplete="off" enterKeyHint="go" />
+            {query && (
+              <button type="button" aria-label={t("Clear")} onClick={() => { type(""); inputRef.current?.focus(); }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+              </button>
+            )}
+          </form>
+          {!filtering && (
+            <div className="drawer-quick">
+              <PageLink to="myMP" onNavigate={onNavigate} onAfter={onClose} className="btn btn-on-navy">{t("Find your MP")}</PageLink>
+              <PageLink to="start" onNavigate={onNavigate} onAfter={onClose} className="btn btn-outline-on-navy">{t("Take the tour")}</PageLink>
+            </div>
+          )}
         </div>
-        {recent.length > 0 && (
+        <span className="sr-only" role="status" aria-live="polite">{filtering ? t("{n} pages found", { n: found }) : ""}</span>
+        {filtering && (
+          <div className="drawer-wider">
+            {found === 0 && <p>{t("No page has that name.")}</p>}
+            <button type="button" onClick={() => onSearch(query.trim())}>
+              <IconSearch size={17} />
+              <span>{t("Search MPs, bills and words for “{q}”", { q: query.trim() })}</span>
+            </button>
+          </div>
+        )}
+        {!filtering && recent.length > 0 && (
           <section className="drawer-recent" aria-label={t("Pages you looked at recently")}>
             <h2><IconHistory size={15} />{t("Pick up where you left off")}</h2>
             <ul>
@@ -213,26 +263,31 @@ function Drawer({ activeView, onNavigate, onClose: closeNow, onSearch }) {
           </section>
         )}
         <nav aria-label={t("Pages")} className="drawer-groups">
-          {MENU.map((menu, gi) => {
-            const open = openKey === menu.key;
-            // The box takes its icon and colour from the first of its page groups.
-            const lead = menu.groups[0];
+          {menus.map((menu, gi) => {
+            const open = filtering ? !shut.has(menu.key) : openKey === menu.key;
+            // The box takes its icon and colour from the first of its page groups, found or not.
+            const lead = MENU.find((m) => m.key === menu.key).groups[0];
             const GroupIcon = lead.icon ?? lead.items[0]?.icon;
-            const count = menu.groups.reduce((n, g) => n + g.items.length, 0);
-            // One list for the box. Where it holds more than one page group, each group's name sits above its pages.
+            const several = MENU.find((m) => m.key === menu.key).groups.length > 1;
+            // One list for the box. Where it holds more than one page group, each group's name sits above its entries.
             const rows = menu.groups.flatMap((g) => [
-              ...(menu.groups.length > 1 ? [{ key: `sub-${g.key}`, heading: g.label, accent: g.accent }] : []),
-              ...g.items.map((item) => ({ key: item.key, item, accent: g.accent })),
+              ...(several ? [{ key: `sub-${g.key}`, heading: g.label, accent: g.accent }] : []),
+              ...g.entries.map((entry) => ({ key: entry.key, entry, accent: g.accent })),
             ]);
             return (
-              <div key={menu.key} className="drawer-group" data-open={open} style={{ "--g": lead.accent, "--gi": gi }}>
+              <div key={menu.key} className="drawer-group" data-menu={menu.key} data-open={open} style={{ "--g": lead.accent, "--gi": gi }}>
                 <button
                   type="button"
                   aria-expanded={open}
                   aria-controls={`dg-${menu.key}`}
+                  style={filtering ? SLIM.head : undefined}
                   onClick={(e) => {
                     const btn = e.currentTarget;
-                    if (open) setOpenKey(null);
+                    if (filtering) {
+                      const next = new Set(shut);
+                      if (open) next.add(menu.key); else next.delete(menu.key);
+                      setShut(next);
+                    } else if (open) setOpenKey(null);
                     else if (drawn.has(menu.key)) setOpenKey(menu.key);
                     else {
                       flushSync(() => setDrawn(new Set(drawn).add(menu.key)));
@@ -241,22 +296,35 @@ function Drawer({ activeView, onNavigate, onClose: closeNow, onSearch }) {
                     }
                   }}
                 >
-                  <span className="dg-tile" style={{ background: solid(lead.accent) }} aria-hidden="true">{GroupIcon && <GroupIcon size={Math.round(20 * (lead.iconBoost ?? 1))} open={open} />}</span>
-                  <span className="dg-text">{t(menu.label)}<small>{t(menu.blurb)}</small></span>
-                  <span className="dg-count" aria-hidden="true">{count}</span>
+                  <span className="dg-tile" style={{ background: solid(lead.accent), ...(filtering ? SLIM.tile : null) }} aria-hidden="true">{GroupIcon && <GroupIcon size={Math.round(20 * (lead.iconBoost ?? 1))} open={open} />}</span>
+                  <span className="dg-text">{t(menu.label)}{!filtering && <small>{t(menu.blurb)}</small>}</span>
+                  <span className="dg-count" aria-hidden="true">{pageCount(menu)}</span>
                   <Chevron />
                 </button>
                 <div className="dg-body" id={`dg-${menu.key}`} inert={!open}>
-                  {drawn.has(menu.key) && <ul className="drawer-list">
-                    {rows.map(({ key, heading, item, accent }, n) => {
-                      if (heading) return <li key={key} className="dg-sub" style={{ "--g": accent, "--n": n }}><h3>{t(heading)}</h3></li>;
-                      const Icon = item.icon;
+                  {(filtering || drawn.has(menu.key)) && <ul className="drawer-list">
+                    {rows.map(({ key, heading, entry, accent }, n) => {
+                      const style = { "--g": accent, "--n": n };
+                      if (heading) return <li key={key} className="dg-sub" style={style}><h3>{t(heading)}</h3></li>;
+                      const Icon = entry.icon;
+                      const link = (page) => ({ to: page.key, onNavigate, onAfter: onClose, "aria-current": viewHere === page.key ? "page" : undefined });
+                      // A page on its own is one row. An entry with tabs is its name, then a link to each of its pages.
+                      if (!entry.tabbed) {
+                        return (
+                          <li key={key} style={style}>
+                            <PageLink {...link(entry.pages[0])}>
+                              <span className="ico" aria-hidden="true"><Icon size={16} /></span>
+                              <span><b>{t(entry.label)}</b>{entry.hint && <small>{t(entry.hint)}</small>}</span>
+                            </PageLink>
+                          </li>
+                        );
+                      }
                       return (
-                        <li key={key} style={{ "--g": accent, "--n": n }}>
-                          <PageLink to={item.key} onNavigate={onNavigate} onAfter={onClose} aria-current={activeView === item.key ? "page" : undefined}>
-                            <span className="ico" aria-hidden="true"><Icon size={16} /></span>
-                            <span><b>{t(item.label)}</b>{item.hint && <small>{t(item.hint)}</small>}</span>
-                          </PageLink>
+                        <li key={key} className="dg-entry" style={style}>
+                          <p><span className="ico" aria-hidden="true"><Icon size={16} /></span><b>{t(entry.label)}</b></p>
+                          <ul aria-label={t(entry.label)}>
+                            {entry.pages.map((page) => <li key={page.key}><PageLink {...link(page)}>{t(page.label)}</PageLink></li>)}
+                          </ul>
                         </li>
                       );
                     })}
@@ -266,14 +334,16 @@ function Drawer({ activeView, onNavigate, onClose: closeNow, onSearch }) {
             );
           })}
         </nav>
-        <nav className="drawer-foot" aria-label={t("About the site")}>
-          {FOOT_TILES.map(([key, label, Icon]) => (
-            <PageLink key={key} to={key} onNavigate={onNavigate} onAfter={onClose} aria-current={activeView === key ? "page" : undefined}>
-              <span className="ico" aria-hidden="true"><Icon size={17} /></span>
-              <span>{t(label)}</span>
-            </PageLink>
-          ))}
-        </nav>
+        {others.length > 0 && (
+          <nav className="drawer-foot" aria-label={t("About the site")}>
+            {others.map(([key, label, Icon]) => (
+              <PageLink key={key} to={key} onNavigate={onNavigate} onAfter={onClose} aria-current={viewHere === key ? "page" : undefined}>
+                <span className="ico" aria-hidden="true"><Icon size={17} /></span>
+                <span>{t(label)}</span>
+              </PageLink>
+            ))}
+          </nav>
+        )}
       </div>
     </>
   );
@@ -285,6 +355,7 @@ export default function SiteHeader({ activeView: viewHere, onNavigate, onSelectP
   const activeView = hubLead(viewHere);
   const [openKey, setOpenKey] = useState(null);
   const [searching, setSearching] = useState(false);
+  const [searchFor, setSearchFor] = useState("");
   const [drawer, setDrawer] = useState(false);
   const [stuck, setStuck] = useState(false);
   const headerRef = useRef(null);
@@ -430,13 +501,14 @@ export default function SiteHeader({ activeView: viewHere, onNavigate, onSelectP
 
       {searching && (
         <SearchLayer
-          onClose={() => { setSearching(false); searchButton.current?.focus(); }}
+          initialQuery={searchFor}
+          onClose={() => { setSearching(false); setSearchFor(""); searchButton.current?.focus(); }}
           onNavigate={onNavigate}
           onSelectPolitician={onSelectPolitician}
         />
       )}
       {access && <ErrorBoundary quiet><Suspense fallback={null}><AccessibilityDialog onClose={() => { setAccess(false); accessButton.current?.focus(); }} returnFocusRef={accessButton} onNavigate={onNavigate} /></Suspense></ErrorBoundary>}
-      {drawer && <Drawer activeView={activeView} onNavigate={onNavigate} onClose={() => { setDrawer(false); menuButton.current?.focus(); }} onSearch={() => { setDrawer(false); setSearching(true); }} />}
+      {drawer && <Drawer activeView={activeView} viewHere={viewHere} onNavigate={onNavigate} onClose={() => { setDrawer(false); menuButton.current?.focus(); }} onSearch={(words) => { setDrawer(false); setSearchFor(words); setSearching(true); }} />}
     </>
   );
 }

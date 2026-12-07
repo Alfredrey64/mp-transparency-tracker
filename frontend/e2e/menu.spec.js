@@ -59,8 +59,8 @@ test("below 1260px the menus fold into the menu button", async ({ page }) => {
   await expect(page.locator(".site-nav")).toBeHidden();
 });
 
-// The side menu and the top bar are one menu in two shapes: the same five headings, in the same order, with the same pages under each.
-test("the side menu has the same headings and pages as the top bar", async ({ page }) => {
+// The side menu and the top bar are one menu in two shapes: the same five headings, in the same order. The side menu also lists the pages behind each entry's tabs.
+test("the side menu has the same headings as the top bar, and every page behind them", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   const top = [];
@@ -71,10 +71,62 @@ test("the side menu has the same headings and pages as the top bar", async ({ pa
   }
   await page.setViewportSize({ width: 900, height: 900 });
   await page.getByRole("button", { name: "Open menu" }).click();
-  const side = [];
-  for (const group of await page.locator(".drawer-group").all()) {
+  const groups = await page.locator(".drawer-group").all();
+  expect(groups.length).toBe(top.length);
+  for (const [i, group] of groups.entries()) {
     await group.locator("> button").click();
-    side.push({ name: (await group.locator(".dg-text").evaluate((el) => el.firstChild.textContent)).trim(), pages: await group.locator(".drawer-list a").evaluateAll((els) => els.map((a) => a.getAttribute("href"))) });
+    expect((await group.locator(".dg-text").evaluate((el) => el.firstChild.textContent)).trim()).toBe(top[i].name);
+    const pages = await group.locator(".drawer-list a").evaluateAll((els) => els.map((a) => a.getAttribute("href")));
+    for (const href of top[i].pages) expect(pages, `${top[i].name}: ${href}`).toContain(href);
+    expect(pages.length).toBe(Number(await group.locator(".dg-count").innerText()));
   }
-  expect(side).toEqual(top);
+});
+
+const openMenu = async (page, path = "/") => {
+  await page.setViewportSize({ width: 390, height: 760 });
+  await page.goto(path);
+  await page.getByRole("button", { name: "Open menu" }).click();
+  return page.getByRole("dialog", { name: "Site menu" });
+};
+
+test("a page behind a tab is two taps away, and is marked when you are on it", async ({ page }) => {
+  const menu = await openMenu(page);
+  await menu.getByRole("button", { name: /How it works/ }).click();
+  await menu.getByRole("link", { name: "Monarchy", exact: true }).click();
+  await expect(page).toHaveURL(/\/monarchy$/);
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await expect(menu.getByRole("link", { name: "Monarchy", exact: true })).toHaveAttribute("aria-current", "page");
+  await expect(menu.locator('[aria-current="page"]')).toHaveCount(1);
+});
+
+test("typing in the side menu narrows it; Escape empties the box, then closes the menu", async ({ page }) => {
+  const menu = await openMenu(page);
+  const box = menu.getByRole("searchbox", { name: "Find a page, MP or word" });
+  await box.fill("king");
+  await expect(menu.getByRole("link", { name: "Monarchy", exact: true })).toBeVisible();
+  await expect(menu.locator(".drawer-group")).toHaveCount(1);
+  await box.fill("privacy");
+  await expect(menu.getByRole("link", { name: "Privacy", exact: true })).toBeVisible();
+  await box.press("Escape");
+  await expect(box).toHaveValue("");
+  await expect(menu.locator(".drawer-group")).toHaveCount(5);
+  await box.press("Escape");
+  await expect(menu).toBeHidden();
+});
+
+test("Enter opens the page typed, and a name that is no page goes to the full search", async ({ page }) => {
+  let menu = await openMenu(page);
+  await menu.getByRole("searchbox").fill("monarchy");
+  await menu.getByRole("searchbox").press("Enter");
+  await expect(page).toHaveURL(/\/monarchy$/);
+  await expect(menu).toBeHidden();
+  await page.getByRole("button", { name: "Open menu" }).click();
+  menu = page.getByRole("dialog", { name: "Site menu" });
+  await menu.getByRole("searchbox").fill("zzzz");
+  await expect(menu.getByText("No page has that name.")).toBeVisible();
+  await menu.getByRole("button", { name: /Search MPs, bills and words/ }).click();
+  const search = page.getByRole("dialog", { name: "Search the site" });
+  await expect(search.getByRole("searchbox")).toHaveValue("zzzz");
+  // The results are showing straight away, without another key being pressed.
+  await expect(search.getByRole("region", { name: "Search results" })).toBeVisible();
 });

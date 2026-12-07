@@ -78,7 +78,7 @@ function whereIs(key) {
 // Both tables are small enough (~650 MPs, ~100 bills) to keep entirely in
 // memory once fetched and filter client-side on every keystroke — a live
 // Supabase query per keystroke would be slower and add no real benefit here.
-export default function GlobalSearch({ onSelectPolitician, onNavigate }) {
+export default function GlobalSearch({ onSelectPolitician, onNavigate, initialQuery = "" }) {
   const t = useT();
   const [politicians, setPoliticians] = useState([]);
   const [bills, setBills] = useState([]);
@@ -102,8 +102,8 @@ export default function GlobalSearch({ onSelectPolitician, onNavigate }) {
   const [taxTools, setTaxTools] = useState(null);
   const inputRef = useRef(null);
   const dropdownRef = useRef(null);
-  const [query, setQuery] = useState("");
-  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState(initialQuery);
+  const [open, setOpen] = useState(Boolean(initialQuery));
   const containerRef = useRef(null);
 
   // Nothing is fetched until the search box is first used (focused or typed in), so a visitor who never searches never pays for the
@@ -150,6 +150,9 @@ export default function GlobalSearch({ onSelectPolitician, onNavigate }) {
     });
     Promise.allSettled([people, answers, site, elections, taxes, glossary]).then(() => setLoading(false));
   }, []);
+
+  // Opened with words already typed (from the side menu): fetch what the results need without waiting for the box to be focused.
+  useEffect(() => { if (initialQuery) startLoading(); }, [initialQuery, startLoading]);
 
   useEffect(() => {
     function handleClickOutside(e) {
