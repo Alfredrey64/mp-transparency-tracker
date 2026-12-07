@@ -3,8 +3,9 @@ import { supabase } from "../supabaseClient";
 import { MP_LIST_COLUMNS } from "../lib/mpRows";
 import { FONT_BODY } from "../theme";
 import { partyColour } from "../lib/format";
-import { IconSearch, IconGlossary, IconSettings, IconMethodology, IconShield, IconFeed, IconBook, IconAbout, IconPin } from "./icons";
-import { SECTIONS, SECTION_LABEL_BY_KEY, HUB_BY_PAGE } from "../data/sidebarSections";
+import { IconSearch, IconGlossary } from "./icons";
+import { SECTION_LABEL_BY_KEY, HUB_BY_PAGE } from "../data/sidebarSections";
+import { SEARCH_PAGES, textsOf, namesOf } from "../lib/searchPages";
 import { wantHeading } from "../lib/jumpToHeading";
 import { filtersForPhrase } from "../lib/careerFilters";
 import { navigate } from "../lib/route";
@@ -48,26 +49,8 @@ function ResultRow({ onClick, title, sub, dot, icon: Icon }) {
   );
 }
 
-// Flattened once at module load, not per render — SECTIONS doesn't change
-// at runtime, and it's already part of the eager bundle regardless (the
-// Sidebar it normally feeds is eager too), so there's no bundle cost to
-// pulling it in here as well. PAGES skips "glossary" itself: a glossary
-// TERM match already offers exactly that destination, so the page entry
-// would just be a second, redundant way to say "go to the Glossary".
-// The pages that live outside the menu (the footer's, and Settings) are searchable too.
-const EXTRA_PAGES = [
-  { key: "myMP", label: "Find your MP", hint: "Your MP, how they vote and what they have declared", icon: IconPin, aka: ["my mp", "who is my mp", "postcode", "represents me", "local mp"] },
-  { key: "watchlist", label: "My watchlist", hint: "What has changed for the MPs and bills you follow", icon: IconFeed, aka: ["follow", "following", "alerts", "bills i follow", "saved mps"] },
-  { key: "methodology", label: "Where our data comes from", hint: "Sources, how often they update, and where the matching can go wrong", icon: IconMethodology, aka: ["methodology", "sources", "data sources", "how it works", "how accurate", "api", "methods"] },
-  { key: "privacy", label: "Privacy policy", hint: "What is stored, and what is not", icon: IconShield, aka: ["privacy", "cookies", "data protection", "gdpr", "tracking", "analytics"] },
-  { key: "terms", label: "Terms and conditions", hint: "The rules for using the site", icon: IconBook, aka: ["terms", "terms of use", "legal", "conditions", "disclaimer"] },
-  { key: "accessibility", label: "Accessibility", hint: "Text size, motion, contrast and our accessibility statement", icon: IconAbout, aka: ["accessible", "screen reader", "dyslexia", "large text", "reduce motion", "contrast", "calm mode", "colour blind"] },
-  { key: "whatsnew", label: "What's new on this site", hint: "Pages and features added recently", icon: IconFeed, aka: ["changelog", "updates", "new features", "release notes", "latest additions"] },
-  { key: "settings", label: "Settings", hint: "Your choices for this site", icon: IconSettings, aka: ["preferences", "dark mode", "light mode", "theme", "text size", "options"] },
-];
-const PAGES = [...SECTIONS.flatMap((s) => s.items).filter((i) => i.key !== "glossary"), ...EXTRA_PAGES];
-const PAGE_LABEL = new Map(PAGES.map((p) => [p.key, p.label]));
-const PAGE_ICON = new Map(PAGES.map((p) => [p.key, p.icon]));
+const PAGE_LABEL = new Map(SEARCH_PAGES.map((p) => [p.key, p.label]));
+const PAGE_ICON = new Map(SEARCH_PAGES.map((p) => [p.key, p.icon]));
 // Where a page sits in the menus, shown under a result so a visitor learns where to look next time: "Understand it > How Parliament works".
 function whereIs(key) {
   const section = SECTION_LABEL_BY_KEY.get(key);
@@ -205,8 +188,8 @@ export default function GlobalSearch({ onSelectPolitician, onNavigate, initialQu
     const matchedBills = bills.filter((b) => b.short_title?.toLowerCase().includes(q)).slice(0, 5);
     // Pages match on their English name and on their name in the language being read, so a Welsh search finds Welsh page names.
     const pages = siteTools
-      ? siteTools.find.findPages(q, PAGES, (p) => [t(p.label), p.label, t(p.hint), p.hint, ...(p.aka ?? []), siteTools.guides[p.key]?.what ?? ""], 5)
-      : PAGES.filter((p) => [p.label, p.hint, t(p.label), t(p.hint), ...(p.aka ?? [])].some((w) => w?.toLowerCase().includes(q))).slice(0, 5);
+      ? siteTools.find.findPages(q, SEARCH_PAGES, textsOf(siteTools.guides, t), 5, namesOf)
+      : SEARCH_PAGES.filter((p) => [p.label, p.hint, t(p.label), t(p.hint), ...(p.aka ?? [])].some((w) => w?.toLowerCase().includes(q))).slice(0, 5);
     const sections = siteTools ? siteTools.find.findSections(q, siteTools.sections, 4) : [];
     // Apostrophes and hyphens are ignored on both sides, so "kings speech" finds the King's Speech.
     const plain = (x) => String(x).toLowerCase().replace(/[’'`-]/g, "").replace(/\s+/g, " ");

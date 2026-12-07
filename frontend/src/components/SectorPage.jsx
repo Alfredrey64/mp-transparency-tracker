@@ -119,7 +119,7 @@ const Tile = memo(function Tile({ def, item, accent, range }) {
     <a
       className="ons-tile"
       href={`#s-${def.id}`}
-      onClick={(e) => { e.preventDefault(); document.getElementById(`s-${def.id}`)?.scrollIntoView({ behavior: glide(), block: "start" }); }}
+      onClick={(e) => { e.preventDefault(); scrollToCard(def.id); }}
       style={{
         ...card, padding: "20px 22px 0", position: "relative", overflow: "hidden", textDecoration: "none", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", color: "inherit",
         background: `color-mix(in srgb, ${accent} 7%, ${COLORS.paperCard})`, borderColor: `${accent}40`,
@@ -447,7 +447,6 @@ function KeyPoints({ sector, series, accent, skip }) {
     })
     .filter(Boolean);
   if (!points.length) return null;
-  const jump = (id) => document.getElementById(`s-${id}`)?.scrollIntoView({ behavior: glide(), block: "start" });
   return (
     <section aria-labelledby="h-key-points" style={{ ...card, marginTop: 18, position: "relative", overflow: "hidden" }}>
       <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 5, background: `${accent}` }} />
@@ -460,7 +459,7 @@ function KeyPoints({ sector, series, accent, skip }) {
               <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.55, color: COLORS.ink, margin: 0 }}>
                 {p.parts.map((part, j) => (part.strong ? <strong key={j} style={{ fontWeight: 800 }}>{part.text}</strong> : <span key={j}>{part.text}</span>))}
               </p>
-              <button type="button" className="ons-linkbtn" onClick={() => jump(p.id)} style={{ color: COLORS.inkSoft }}>See the chart</button>
+              <button type="button" className="ons-linkbtn" onClick={() => scrollToCard(p.id)} style={{ color: COLORS.inkSoft }}>See the chart</button>
             </div>
           </li>
         ))}

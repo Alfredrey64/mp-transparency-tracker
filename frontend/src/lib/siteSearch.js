@@ -43,8 +43,9 @@ export function buildMeasureIndex(series, refOf) {
 }
 
 // Pages: every word typed must appear in the page's name, its one-line hint or its alternative names, so "waiting times nhs" finds the NHS page whatever the
-// order. A word on the page's name ranks above one found only in the hint. `textsOf(page)` lists the strings to search (names in the language being read as well).
-export function findPages(query, pages, textsOf, limit = 5) {
+// order. A word on the page's name ranks above one found only in the hint. `textsOf(page)` lists the strings to search (names in the language being read as well),
+// and `otherNames(page)` the short names that rank as the name does.
+export function findPages(query, pages, textsOf, limit = 5, otherNames = () => []) {
   const words = wordsOf(query);
   if (!words.length) return [];
   const phrase = words.join(" ");
@@ -53,7 +54,9 @@ export function findPages(query, pages, textsOf, limit = 5) {
       const [label, ...rest] = textsOf(page).map(norm);
       const all = [label, ...rest].join(" ");
       if (!words.every((w) => all.includes(w))) return null;
-      const score = label.startsWith(phrase) ? 0 : label.includes(phrase) ? 1 : words.every((w) => label.includes(w)) ? 2 : rest.some((r) => r.includes(phrase)) ? 3 : 4;
+      const names = [label, ...otherNames(page).map(norm)];
+      // A name typed in full comes first, then a name that starts with the words, then one that holds them.
+      const score = names.includes(phrase) ? -1 : names.some((n) => n.startsWith(phrase)) ? 0 : names.some((n) => n.includes(phrase)) ? 1 : names.some((n) => words.every((w) => n.includes(w))) ? 2 : rest.some((r) => r.includes(phrase)) ? 3 : 4;
       return { page, score, len: label.length };
     })
     .filter(Boolean)
