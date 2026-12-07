@@ -9,7 +9,7 @@ test("on a phone, opening a group in the menu does not scroll the menu", async (
   await page.getByRole("button", { name: "Open menu" }).click();
   const groups = page.locator(".drawer-group");
   const n = await groups.count();
-  expect(n).toBeGreaterThan(5);
+  expect(n).toBe(5);
   for (const i of [n - 1, 3, 0]) {
     // The click is sent from inside the page, so the test itself never scrolls the menu to reach the button.
     const before = await page.evaluate(() => document.querySelector(".site-drawer").scrollTop);
@@ -57,4 +57,24 @@ test("below 1260px the menus fold into the menu button", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".site-burger")).toBeVisible();
   await expect(page.locator(".site-nav")).toBeHidden();
+});
+
+// The side menu and the top bar are one menu in two shapes: the same five headings, in the same order, with the same pages under each.
+test("the side menu has the same headings and pages as the top bar", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const top = [];
+  for (const head of await page.locator(".site-nav-btn").all()) {
+    await head.click();
+    if ((await head.getAttribute("aria-expanded")) !== "true") await head.click();
+    top.push({ name: (await head.innerText()).trim(), pages: await page.locator(".site-mega a").evaluateAll((els) => els.map((a) => a.getAttribute("href"))) });
+  }
+  await page.setViewportSize({ width: 900, height: 900 });
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const side = [];
+  for (const group of await page.locator(".drawer-group").all()) {
+    await group.locator("> button").click();
+    side.push({ name: (await group.locator(".dg-text").evaluate((el) => el.firstChild.textContent)).trim(), pages: await group.locator(".drawer-list a").evaluateAll((els) => els.map((a) => a.getAttribute("href"))) });
+  }
+  expect(side).toEqual(top);
 });

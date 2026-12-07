@@ -141,8 +141,7 @@ function Drawer({ activeView, onNavigate, onClose: closeNow, onSearch }) {
   const [closing, easeAway] = useExit(closeNow);
   const onClose = closeNow;
   useDialog({ open: true, onClose: easeAway, panelRef });
-  const groups = MENU.flatMap((m) => m.groups);
-  const [openKey, setOpenKey] = useState(() => groups.find((g) => g.items.some((i) => i.key === activeView))?.key ?? null);
+  const [openKey, setOpenKey] = useState(() => menuKeyFor(activeView));
   // A group's pages are drawn the first time it is opened (the others are not needed yet), so the menu itself opens quickly. A group that is about to open is drawn
   // closed first and opened straight after, so its pages still ease in one after another.
   const [drawn, setDrawn] = useState(() => new Set(openKey ? [openKey] : []));
@@ -214,38 +213,46 @@ function Drawer({ activeView, onNavigate, onClose: closeNow, onSearch }) {
           </section>
         )}
         <nav aria-label={t("Pages")} className="drawer-groups">
-          {groups.map((group, gi) => {
-            const open = openKey === group.key;
-            const GroupIcon = group.icon ?? group.items[0]?.icon;
-            const items = group.items.filter((i) => i.key !== "start");
+          {MENU.map((menu, gi) => {
+            const open = openKey === menu.key;
+            // The box takes its icon and colour from the first of its page groups.
+            const lead = menu.groups[0];
+            const GroupIcon = lead.icon ?? lead.items[0]?.icon;
+            const count = menu.groups.reduce((n, g) => n + g.items.length, 0);
+            // One list for the box. Where it holds more than one page group, each group's name sits above its pages.
+            const rows = menu.groups.flatMap((g) => [
+              ...(menu.groups.length > 1 ? [{ key: `sub-${g.key}`, heading: g.label, accent: g.accent }] : []),
+              ...g.items.map((item) => ({ key: item.key, item, accent: g.accent })),
+            ]);
             return (
-              <div key={group.key} className="drawer-group" data-open={open} style={{ "--g": group.accent, "--gi": gi }}>
+              <div key={menu.key} className="drawer-group" data-open={open} style={{ "--g": lead.accent, "--gi": gi }}>
                 <button
                   type="button"
                   aria-expanded={open}
-                  aria-controls={`dg-${group.key}`}
+                  aria-controls={`dg-${menu.key}`}
                   onClick={(e) => {
                     const btn = e.currentTarget;
                     if (open) setOpenKey(null);
-                    else if (drawn.has(group.key)) setOpenKey(group.key);
+                    else if (drawn.has(menu.key)) setOpenKey(menu.key);
                     else {
-                      flushSync(() => setDrawn(new Set(drawn).add(group.key)));
+                      flushSync(() => setDrawn(new Set(drawn).add(menu.key)));
                       btn.closest(".drawer-group")?.getBoundingClientRect();
-                      setOpenKey(group.key);
+                      setOpenKey(menu.key);
                     }
                   }}
                 >
-                  <span className="dg-tile" style={{ background: solid(group.accent) }} aria-hidden="true">{GroupIcon && <GroupIcon size={Math.round(20 * (group.iconBoost ?? 1))} open={open} />}</span>
-                  <span className="dg-text">{t(group.label)}<small>{t(group.blurb)}</small></span>
-                  <span className="dg-count" aria-hidden="true">{items.length}</span>
+                  <span className="dg-tile" style={{ background: solid(lead.accent) }} aria-hidden="true">{GroupIcon && <GroupIcon size={Math.round(20 * (lead.iconBoost ?? 1))} open={open} />}</span>
+                  <span className="dg-text">{t(menu.label)}<small>{t(menu.blurb)}</small></span>
+                  <span className="dg-count" aria-hidden="true">{count}</span>
                   <Chevron />
                 </button>
-                <div className="dg-body" id={`dg-${group.key}`} inert={!open}>
-                  {drawn.has(group.key) && <ul className="drawer-list">
-                    {items.map((item, n) => {
+                <div className="dg-body" id={`dg-${menu.key}`} inert={!open}>
+                  {drawn.has(menu.key) && <ul className="drawer-list">
+                    {rows.map(({ key, heading, item, accent }, n) => {
+                      if (heading) return <li key={key} className="dg-sub" style={{ "--g": accent, "--n": n }}><h3>{t(heading)}</h3></li>;
                       const Icon = item.icon;
                       return (
-                        <li key={item.key} style={{ "--n": n }}>
+                        <li key={key} style={{ "--g": accent, "--n": n }}>
                           <PageLink to={item.key} onNavigate={onNavigate} onAfter={onClose} aria-current={activeView === item.key ? "page" : undefined}>
                             <span className="ico" aria-hidden="true"><Icon size={16} /></span>
                             <span><b>{t(item.label)}</b>{item.hint && <small>{t(item.hint)}</small>}</span>
