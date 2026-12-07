@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { SECTIONS, HUBS, HUB_BY_PAGE, hubLead, collapseItems } from "./sidebarSections";
-import { MENU } from "./siteMenu";
+import { SECTIONS, SECTION_LABEL_BY_KEY, HUBS, HUB_BY_PAGE, hubLead, collapseItems } from "./sidebarSections";
+import { MENU, MENU_GROUPS } from "./siteMenu";
 
 const sectionOf = (key) => SECTIONS.find((s) => s.items.some((i) => i.key === key));
 
@@ -71,3 +71,15 @@ describe("the five headings of the top menu", () => {
     expect(headingOf("economy")).toBe("numbers");
   });
 });
+
+describe("the label above each page", () => {
+  it("is the name of the menu heading the page sits under", () => {
+    for (const g of MENU_GROUPS) {
+      for (const section of SECTIONS.filter((x) => g.sections.includes(x.key))) {
+        // Teacher mode has its own tile at the foot of the menu, so it keeps its own label.
+        for (const item of section.items.filter((i) => !i.standalone)) expect(SECTION_LABEL_BY_KEY.get(item.key), item.key).toBe(g.label);
+      }
+    }
+  });
+});
+

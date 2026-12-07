@@ -10,7 +10,7 @@ import { CivilRelay } from "../story/FlowArt";
 const PAGE = {
   look: "vivid",
   icon: IconCivilService,
-  kicker: "Understand it",
+  kicker: "How it works",
   title: "The Civil Service",
   subtitle: "Ministers set the direction. The people who run the departments, write the advice and deliver the services are civil servants, and they stay when governments change. This page explains who they are, what they must not do, and how special advisers differ.",
   lead: <Hero

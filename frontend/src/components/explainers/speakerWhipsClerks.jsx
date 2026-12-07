@@ -20,7 +20,7 @@ const PAGE = {
   look: "vivid",
   narrow: true,
   icon: IconGavel,
-  kicker: "Understand it",
+  kicker: "How it works",
   title: "The Speaker, whips and clerks",
   subtitle: "Three groups of people keep the House of Commons running without being ministers. The Speaker keeps order and has jobs written into Acts of Parliament. Whips organise each party's MPs. The Clerk and the clerks are permanent officials, not MPs. This page says what each does, from Parliament's own pages and the law.",
   lead: <Hero

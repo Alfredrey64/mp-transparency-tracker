@@ -22,7 +22,7 @@ export default function TaxAbout() {
         <h3 style={h3}>Your pay</h3>
         <p style={para}>The Your pay tab works out income tax and employee National Insurance for one job on a chosen salary, using each year's published rates and bands. It leaves out pensions, other income, benefits and every tax on spending, so it is for comparing years, not for working out a real bill.</p>
         <h3 style={h3}>What the page does not say</h3>
-        <p style={para}>It does not say whether a change was a good idea. A tax change can be a choice made for its own sake, a way to pay for something else, a reaction to a crisis, or a rise that followed from inflation or a decision to freeze a threshold. The number of changes a government made says little about how much it taxed. For that, the Britain in numbers page on taxes and spending shows what the government collected.</p>
+        <p style={para}>It does not say whether a change was a good idea. A tax change can be a choice made for its own sake, a way to pay for something else, a reaction to a crisis, or a rise that followed from inflation or a decision to freeze a threshold. The number of changes a government made says little about how much it taxed. For that, the Numbers page on taxes and spending shows what the government collected.</p>
         <h3 style={h3}>Where the figures come from</h3>
         <p style={para}>Wherever HMRC publishes a historic table of rates, we use it. Older rates come from Hansard and from the Acts of Parliament. A few recent changes come from the government's own policy papers. Every tax lists its sources at the bottom. Where sources disagreed, we followed the official table and say so in the notes. We have not guessed at any rate we could not find.</p>
       </Reveal>

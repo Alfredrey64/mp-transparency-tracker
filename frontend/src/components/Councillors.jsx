@@ -167,7 +167,7 @@ export default function Councillors({ param }) {
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: PAGE_PADDING }}>
       <PageHeader
         icon={IconCouncillor}
-        kicker="Your area & your say"
+        kicker="Your area"
         title="Your councillors"
         subtitle="Search every councillor in the UK by name, ward or council. See who runs their council, who they sit alongside, and who has changed party."
       />

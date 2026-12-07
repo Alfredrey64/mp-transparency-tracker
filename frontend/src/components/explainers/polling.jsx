@@ -8,7 +8,7 @@ import VoteSeatGap from "../story/VoteSeatGap";
 const PAGE = {
   look: "vivid",
   icon: IconPoll,
-  kicker: "Elections",
+  kicker: "How it works",
   title: "How to read an opinion poll",
   subtitle: "Opinion polls shape the news long before an election. This page does not report the latest poll, because they change weekly. It explains what a poll measures, why a poll of votes is not a forecast of seats, and how the polls did at the last election.",
   lead: <Hero

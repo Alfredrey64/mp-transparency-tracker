@@ -397,7 +397,7 @@ export default function Defence({ param }) {
   }
   return (
     <div style={{ maxWidth: 1240, margin: "0 auto", padding: PAGE_PADDING }}>
-      <PageHeader icon={IconDefence} kicker="Britain in numbers" title="Defence" subtitle="How much the UK spends on defence, how that compares with the past and with other countries, what has been promised, and the arguments about it." />
+      <PageHeader icon={IconDefence} kicker="Numbers" title="Defence" subtitle="How much the UK spends on defence, how that compares with the past and with other countries, what has been promised, and the arguments about it." />
       <div ref={ref} style={{ scrollMarginTop: 12 }}>
         <PageToggles tabs={TABS} current={tab} onPick={go} label="What to look at" idPrefix="def" />
       </div>

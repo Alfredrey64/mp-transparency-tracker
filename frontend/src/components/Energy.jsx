@@ -197,7 +197,7 @@ export default function Energy({ param }) {
   }
   return (
     <div style={{ maxWidth: 1240, margin: "0 auto", padding: PAGE_PADDING }}>
-      <PageHeader icon={IconBolt} kicker="Britain in numbers" title="Net zero and energy bills" subtitle="How much the UK releases and whether it is on course, where its electricity comes from, what households pay for energy and why, where it is dearest, and the arguments." scene={<EnergyScene />} />
+      <PageHeader icon={IconBolt} kicker="Numbers" title="Net zero and energy bills" subtitle="How much the UK releases and whether it is on course, where its electricity comes from, what households pay for energy and why, where it is dearest, and the arguments." scene={<EnergyScene />} />
       <div ref={ref} style={{ scrollMarginTop: 12 }}>
         <PageToggles tabs={TABS} current={tab} onPick={go} label="What to look at" idPrefix="ne" />
       </div>

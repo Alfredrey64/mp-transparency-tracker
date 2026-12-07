@@ -172,7 +172,7 @@ const LINKS = [
 const PAGE = {
   look: "vivid",
   icon: IconBook,
-  kicker: "Understand it",
+  kicker: "How it works",
   title: "How broadcast impartiality works",
   subtitle: "This site doesn't rate broadcasters for bias, because that is a judgement call rather than a matter of public record. Instead, this page explains how UK broadcast regulation works, what it requires, who owns what, and cases where it has been tested.",
   lead: <Hero

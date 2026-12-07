@@ -12,7 +12,7 @@ const TILES = [
 
 const PAGE = {
   icon: IconContract,
-  kicker: "Money & influence",
+  kicker: "Money",
   title: "Who wins government contracts?",
   subtitle: "Departments, councils and the NHS buy goods and services from private companies. This page shows how a contract is meant to be won, fairly and in the open, and what the official audit found when the pandemic made speed matter more than process.",
   lead: <div style={{ marginTop: 22 }}><ContractRoute /></div>,

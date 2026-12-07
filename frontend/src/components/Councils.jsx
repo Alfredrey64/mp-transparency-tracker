@@ -50,7 +50,7 @@ export default function Councils({ param }) {
       {data ? (
         <Hero
           index={data.index}
-          kicker="Your area & your say"
+          kicker="Your area"
           title="Your council and your councillors"
           subtitle="Councils run bin collections, planning, housing, roads and care. See who runs yours, who your councillors are, who is changing sides, and when you next get a vote."
         />

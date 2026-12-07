@@ -8,7 +8,7 @@ import { Hero } from "../story/Vivid";
 const PAGE = {
   look: "vivid",
   icon: IconCourt,
-  kicker: "Understand it",
+  kicker: "How it works",
   title: "Courts and the constitution",
   subtitle: "The United Kingdom has no single written constitution. What stands in for one is a set of Acts, court decisions and conventions. This page covers what judges can and cannot do to an Act of Parliament, and the rules that protect them from pressure.",
   lead: <Hero

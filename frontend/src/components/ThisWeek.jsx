@@ -90,7 +90,7 @@ export default function ThisWeek({ param = null }) {
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: PAGE_PADDING }}>
       <PageHeader
         icon={IconFeed}
-        kicker="Understand it"
+        kicker="How it works"
         title="What changed this week"
         subtitle="What Parliament has done, what it is doing today and what is coming up: new votes, bills that moved and money declared, then who is sitting today, then the next four weeks of business."
       />

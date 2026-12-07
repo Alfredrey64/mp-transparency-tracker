@@ -303,7 +303,7 @@ export default function LordsVotes() {
     <div style={{ maxWidth: 1240, margin: "0 auto", padding: PAGE_PADDING }}>
       <PageHeader
         icon={IconLordsVote}
-        kicker="Who's in charge"
+        kicker="How it works"
         title="How peers vote"
         subtitle="How the House of Lords votes: how often the government loses, how loyal peers are to their party, and who turns up. The last 12 months, from Parliament's own records."
       />

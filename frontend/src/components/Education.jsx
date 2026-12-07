@@ -397,7 +397,7 @@ export default function Education({ param }) {
   }
   return (
     <div style={{ maxWidth: 1240, margin: "0 auto", padding: PAGE_PADDING }}>
-      <PageHeader icon={IconMortarboard} kicker="Britain in numbers" title="Education" scene={<EducationScene />} subtitle="How schools in England are doing, the gap between richer and poorer pupils, special needs support, university fees and loans, and the arguments about each." />
+      <PageHeader icon={IconMortarboard} kicker="Numbers" title="Education" scene={<EducationScene />} subtitle="How schools in England are doing, the gap between richer and poorer pupils, special needs support, university fees and loans, and the arguments about each." />
       <div ref={ref} style={{ scrollMarginTop: 12 }}>
         <PageToggles tabs={TABS} current={tab} onPick={go} label="What to look at" idPrefix="edu" />
       </div>

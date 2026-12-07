@@ -95,7 +95,7 @@ export default function TaxRates({ param }) {
     <div style={{ maxWidth: 1240, margin: "0 auto", padding: PAGE_PADDING }}>
       <PageHeader
         icon={IconTaxes}
-        kicker="Britain in numbers"
+        kicker="Numbers"
         title="Taxes"
         subtitle="What the government collects and spends, how each tax rate has changed since 1945, and which government decided each change."
         share={() => taxShareSpec(nav, window.location.href)}

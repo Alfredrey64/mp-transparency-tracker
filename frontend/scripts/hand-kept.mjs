@@ -55,7 +55,7 @@ export const AUTOMATIC = [
 export const FIXED = [
   /^(ageing|care|defence|education|health|inequality|transport|trust|brexit|devolution|energy)\.js$/, // the page's own CHECKED date is watched (45 days); inequality.js is also a row above
   /^(generalElection2024|spending2024|electionHistory|boundaryChanges|electionMargins|electionSeatNames|electionsHistory|seatHexes|seatHexes2019|regionMap|regionalProfile)\.(js|json)$/,
-  /^(glossary\w*|pageGuides|siteMenu|sidebarSections|siteUpdates|explainerKeys|hubs|relatedPages|voteSteps|governmentTiers|compareStories|answers|landmarkExplainers|teacherExtras|teacherMode|partyMatchQuiz|partyMatchEvidence)\.js$/,
+  /^(glossary\w*|pageGuides|siteMenu|menuGroups|sidebarSections|siteUpdates|explainerKeys|hubs|relatedPages|voteSteps|governmentTiers|compareStories|answers|landmarkExplainers|teacherExtras|teacherMode|partyMatchQuiz|partyMatchEvidence)\.js$/,
   /^(ons[A-Z]\w+|regionMetrics)\.js$/, // series wiring and plain-English notes; the sector's CHECKED date is watched
   /^(taxEvents)\.js$/, // NEXT_BUDGET is watched by the weekly check (a Budget that has passed)
 ];

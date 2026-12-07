@@ -27,7 +27,7 @@ test("a word from a section heading finds that section, and the result opens the
 test("words can be typed in any order, and a result says where the page lives", async ({ page }) => {
   await search(page, "times waiting");
   const hit = page.getByRole("button", { name: /The NHS/ }).first();
-  await expect(hit).toContainText("Britain in numbers");
+  await expect(hit).toContainText("Numbers ›");
 });
 
 test("pages outside the menus, such as Privacy, can be found", async ({ page }) => {

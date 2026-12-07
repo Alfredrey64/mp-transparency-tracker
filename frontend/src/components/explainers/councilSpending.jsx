@@ -6,7 +6,7 @@ import SpendPie from "../story/SpendPie";
 const PAGE = {
   look: "field",
   icon: IconCouncilBudget,
-  kicker: "Your area & your say",
+  kicker: "Your area",
   title: "Where council money goes",
   subtitle: "English councils plan to spend about £149 billion on services in 2026 to 2027. This page shows the largest items, why social care dominates, and what happens when a council cannot balance its books.",
   why: { colour: "#5A7FA6", text: "Council tax is only part of the money, and two services take much of it. Knowing the split explains why councils talk about cutting libraries while their total budget grows." },

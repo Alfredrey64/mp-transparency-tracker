@@ -1,10 +1,11 @@
-import { SECTIONS, collapseItems, hubLead } from "../data/sidebarSections";
+import { SECTIONS, SECTION_LABEL_BY_KEY, hubLead } from "../data/sidebarSections";
+import { MENU } from "../data/siteMenu";
 import { RELATED } from "../data/relatedPages";
 import { PageLink } from "./SiteHeader";
 import { useT } from "../lib/useLang";
 import "../sectionnav.css";
 
-// Under every page that belongs to a menu group: where to go next. The page before and after in the group, then the pages nearest to it, each in its
+// Under every page that is in the menu: where to go next. The page before and after under the same heading, then the pages nearest to it, each in its
 // group's colour, so moving about a section never needs the menu. Pages that are not in a group (the tour, the legal pages) show nothing.
 const SHOWN = 8;
 
@@ -14,7 +15,7 @@ function relatedTo(view) {
   for (const key of RELATED.get(view) ?? []) {
     for (const section of SECTIONS) {
       const item = section.items.find((i) => i.key === key);
-      if (item) { out.push({ item, accent: section.accent, section: section.label }); break; }
+      if (item) { out.push({ item, accent: section.accent, section: SECTION_LABEL_BY_KEY.get(key) }); break; }
     }
   }
   return out;
@@ -23,11 +24,12 @@ function relatedTo(view) {
 export default function SectionNav({ view, onNavigate }) {
   const t = useT();
   const related = relatedTo(view);
+  // Every page under this page's menu heading, in menu order, each with the colour of the group it comes from.
   const found = (() => {
-    for (const section of SECTIONS) {
-      const items = collapseItems(section.items.filter((i) => i.key !== "start" && !i.standalone));
+    for (const menu of MENU) {
+      const items = menu.groups.flatMap((g) => g.items.map((i) => ({ ...i, accent: g.accent })));
       const at = items.findIndex((i) => i.key === hubLead(view));
-      if (at >= 0) return { section, items, at };
+      if (at >= 0) return { menu, items, at };
     }
     return null;
   })();
@@ -48,7 +50,8 @@ export default function SectionNav({ view, onNavigate }) {
     </nav>
   );
   if (!found || found.items.length < 2) return relatedNav || null;
-  const { section, items, at } = found;
+  const { menu, items, at } = found;
+  const here = items[at].accent;
   const prev = items[(at - 1 + items.length) % items.length];
   const next = items[(at + 1) % items.length];
   // The pages nearest this one, alternating after and before it.
@@ -66,7 +69,7 @@ export default function SectionNav({ view, onNavigate }) {
   const card = (i, extra) => {
     const Icon = i.icon;
     return (
-      <PageLink key={i.key} to={i.key} onNavigate={onNavigate} className="sn-card" style={{ "--sc": section.accent }} {...extra}>
+      <PageLink key={i.key} to={i.key} onNavigate={onNavigate} className="sn-card" style={{ "--sc": i.accent }} {...extra}>
         <span className="sn-icon" aria-hidden="true">{Icon && <Icon size={20} />}</span>
         <span className="sn-text"><b>{t(i.label)}</b>{i.hint && <small>{t(i.hint)}</small>}</span>
       </PageLink>
@@ -74,11 +77,11 @@ export default function SectionNav({ view, onNavigate }) {
   };
   return (
     <>
-    <nav className="sn" aria-label={t("More in {name}", { name: t(section.label) })} style={{ "--sc": section.accent }}>
+    <nav className="sn" aria-label={t("More in {name}", { name: t(menu.label) })} style={{ "--sc": here }}>
       <div className="sn-head">
         <span className="sn-dot" aria-hidden="true" />
-        <h2>{t("More in {name}", { name: t(section.label) })}</h2>
-        {section.blurb && <p>{t(section.blurb)}</p>}
+        <h2>{t("More in {name}", { name: t(menu.label) })}</h2>
+        <p>{t(menu.blurb)}</p>
       </div>
       {/* With only one other page, "previous" and "next" would be the same link twice, so the one page is shown below instead. */}
       {items.length > 2 && <div className="sn-pn">

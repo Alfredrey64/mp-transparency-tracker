@@ -5,7 +5,7 @@ import { IconPlanning } from "../newIcons";
 const PAGE = {
   look: "field",
   icon: IconPlanning,
-  kicker: "Your area & your say",
+  kicker: "Your area",
   title: "Planning: who decides what gets built",
   subtitle: "Almost anything built in England needs permission from a local council. This page explains who decides, how often the answer is yes, and what a new law passed in December 2025 changes.",
   tiles: [

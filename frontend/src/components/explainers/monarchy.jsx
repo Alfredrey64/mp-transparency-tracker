@@ -9,7 +9,7 @@ import { GrantPipe } from "../story/FlowArt";
 const PAGE = {
   look: "vivid",
   icon: IconCrown,
-  kicker: "Understand it",
+  kicker: "How it works",
   title: "The monarchy: role and money",
   subtitle: "The King is head of state but does not decide policy. The public money he receives for official duties is set by a formula in law, linked to the profits of the Crown Estate. This page sets out the formula, the amounts, and a cut that has been proposed.",
   lead: <Hero

@@ -8,7 +8,7 @@ import { Figures } from "../story/Vivid";
 const PAGE = {
   look: "ledger",
   icon: IconMayor,
-  kicker: "Your area & your say",
+  kicker: "Your area",
   title: "Mayors and regional authorities",
   subtitle: "Between your council and Parliament there is now a third layer in much of England: a regional authority, often led by a directly elected mayor. This page explains what the law says they are for and where to check whether your area has one.",
   lead: <>

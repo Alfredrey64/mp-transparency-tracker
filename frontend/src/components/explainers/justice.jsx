@@ -12,7 +12,7 @@ const grew = (a, b) => (Math.round(((b - a) / a) * 1000) / 10).toFixed(1);
 
 const PAGE = {
   icon: IconJustice,
-  kicker: "Britain in numbers",
+  kicker: "Numbers",
   title: "Courts, police and prisons",
   subtitle: "The justice system in England and Wales has three parts that each depend on the others: police catch and charge, courts decide, and prisons hold. This page shows where the latest official figures say the pressure is.",
   lead: <JusticeChain />,

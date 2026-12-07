@@ -17,7 +17,7 @@ const asOf = new Date(`${REG.checked}T12:00:00Z`).toLocaleDateString("en-GB", { 
 const PAGE = {
   look: "vivid",
   icon: IconForeignAgent,
-  kicker: "Money & influence",
+  kicker: "Money",
   title: "The register of foreign influence",
   subtitle: "Since 1 July 2025, anyone acting in the UK on the instructions of a foreign government has to tell the Home Office. This page explains what has to be registered, what the public can see on the register, what can be held back, and what it means for MPs.",
   lead: <InfluenceDesk

@@ -36,7 +36,7 @@ const whatParties = [
 const PAGE = {
   look: "vivid",
   icon: IconElectionSpend,
-  kicker: "Money & influence",
+  kicker: "Money",
   title: "What election campaigns can spend",
   subtitle: "Donations are only half of campaign money. The other half is what parties and candidates are allowed to spend, and what they say they did spend. Set the limits yourself below, then see what was spent at the 2024 general election, what it bought, and why the rules may change.",
   lead: <SpendReceipt

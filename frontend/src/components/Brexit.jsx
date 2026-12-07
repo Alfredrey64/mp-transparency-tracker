@@ -43,7 +43,7 @@ export default function Brexit({ param }) {
     <div style={{ maxWidth: 1240, margin: "0 auto", padding: PAGE_PADDING }}>
       <PageHeader
         icon={IconEuStars}
-        kicker="Britain in numbers"
+        kicker="Numbers"
         title="Brexit"
         subtitle="Ten years after the vote: what experts say it has done to the economy, trade, people and politics, where they disagree, and the case for and against."
       />

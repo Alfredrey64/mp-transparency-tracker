@@ -11,6 +11,7 @@ import {
   IconContract, IconPeerage, IconElectionSpend, IconForeignAgent, IconMayor, IconCouncilBudget, IconPolice, IconPlanning, IconCivilService, IconCourt, IconCrown, IconAudit,
   IconJustice, IconWater, IconPoll, IconAid, IconWheat, IconFlood, IconSignal, IconBudget, IconSignpost, IconInquiry, IconDepartments, IconConsultation,
 } from "../components/newIcons";
+import { HEADING_BY_SECTION } from "./menuGroups";
 
 // Lives outside both Sidebar.jsx and shared.jsx specifically so neither has
 // to import the other to share this data: Sidebar renders these groups,
@@ -251,12 +252,12 @@ export const SECTION_ACCENT_BY_ICON = new Map(
   SECTIONS.flatMap((section) => section.items.map((item) => [item.icon, section.accent]))
 );
 
-// The small label above each page's title is the name of the sidebar section the
-// page lives in, so a page and its menu group always read the same way. Pages
-// that sit outside every section get a plain label of their own.
+// The small label above each page's title is the name of the menu heading the
+// page sits under, so a page and the menu always read the same way. Pages that
+// sit outside the menu get a plain label of their own.
 const OUTSIDE_SECTIONS = {
-  myMP: "Your area & your say",
-  watchlist: "Your area & your say",
+  myMP: "Your area",
+  watchlist: "Your area",
   methodology: "About this site",
   settings: "About this site",
   privacy: "About this site",
@@ -276,7 +277,7 @@ export const OUTSIDE_ACCENT = {
   trust: "#7B5BD6", care: "#D4577A", transport: "#2C7DA0", union: "#D9453B", taxRates: "#2E86C1", publicFinances: "#2F9E6E",
 };
 export const SECTION_LABEL_BY_KEY = new Map([
-  ...SECTIONS.flatMap((section) => section.items.map((item) => [item.key, section.label])),
+  ...SECTIONS.flatMap((section) => section.items.map((item) => [item.key, HEADING_BY_SECTION.get(section.key) ?? section.label])),
   ...Object.entries(OUTSIDE_SECTIONS),
 ]);
 

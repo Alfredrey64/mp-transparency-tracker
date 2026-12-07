@@ -91,7 +91,7 @@ export default function ByElections() {
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: PAGE_PADDING }}>
       <PageHeader
         icon={IconByElection}
-        kicker="Elections"
+        kicker="How it works"
         title="By-elections"
         subtitle={
           <>

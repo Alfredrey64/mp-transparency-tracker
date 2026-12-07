@@ -20,7 +20,7 @@ const gap = (name, colour) => { const s = share(name); return { name, colour, vo
 const PAGE = {
   look: "vivid",
   icon: IconBallot,
-  kicker: "Elections",
+  kicker: "How it works",
   title: "How elections work",
   subtitle: "Every general election is 650 separate contests. This page follows one vote from the ballot box to the declaration: who wins a seat, why that can leave a party with far fewer seats than votes, what makes a ballot paper count or not, and what happens when a result is close or exactly level.",
   lead: <Hero

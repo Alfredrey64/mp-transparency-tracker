@@ -266,7 +266,7 @@ export default function Calculators({ param, onNavigate }) {
       <PageHeader
         icon={IconCalculator}
         accent={ACCENT}
-        kicker="Britain in numbers"
+        kicker="Numbers"
         title="Money calculators"
         subtitle="What is left of your pay after tax, and what stamp duty a home costs, worked out from the official rates. Nothing you type is sent anywhere."
       />

@@ -260,7 +260,7 @@ export default function MyArea({ param = null }) {
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: PAGE_PADDING }}>
       <PageHeader
         icon={IconPinHome}
-        kicker="Your area & your say"
+        kicker="Your area"
         title="Your area"
         subtitle="Enter your postcode once to see your MP, your council and councillors, your next elections and how your part of the country compares, all on one page."
       />

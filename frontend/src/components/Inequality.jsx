@@ -47,7 +47,7 @@ export default function Inequality({ param }) {
     <div style={{ maxWidth: 1240, margin: "0 auto", padding: PAGE_PADDING }}>
       <PageHeader
         icon={IconScales}
-        kicker="Britain in numbers"
+        kicker="Numbers"
         title="Inequality"
         subtitle="How unevenly income and wealth are shared in the UK, who is in poverty, how it differs by place and by group, and what people argue should be done."
       />

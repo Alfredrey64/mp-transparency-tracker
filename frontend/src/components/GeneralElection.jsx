@@ -43,7 +43,7 @@ export default function GeneralElection({ param }) {
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: PAGE_PADDING }}>
       <PageHeader
         icon={IconVote}
-        kicker="Elections"
+        kicker="How it works"
         title="General elections"
         subtitle="Who won in 2024 and why, how every election since 1945 went, what the governments that followed promised and changed, and how the devolved nations vote."
         share={() => specForView(nav.tab, nav.item, window.location.href)}

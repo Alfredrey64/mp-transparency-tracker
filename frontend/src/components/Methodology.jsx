@@ -137,7 +137,7 @@ export default function Methodology({ onNavigate }) {
               name="Office for National Statistics"
               url="https://www.ons.gov.uk/"
               auth="No key required, Open Government Licence v3.0"
-              use="Time series on the economy, prices, jobs and pay (including unemployment by region), public finances (including taxes collected and public spending), business investment, population, NHS staffing, trade, energy and emissions, plus weekly deaths, with their full history. The Britain in numbers pages are built from them. They are refreshed daily and only change when the ONS publishes. Shading by prime minister uses public records of when each took office."
+              use="Time series on the economy, prices, jobs and pay (including unemployment by region), public finances (including taxes collected and public spending), business investment, population, NHS staffing, trade, energy and emissions, plus weekly deaths, with their full history. The Numbers pages are built from them. They are refreshed daily and only change when the ONS publishes. Shading by prime minister uses public records of when each took office."
             />
             <SourceRow
               name="UK House Price Index (HM Land Registry, ONS and others)"

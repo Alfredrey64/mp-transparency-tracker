@@ -286,7 +286,7 @@ export default function Glossary() {
         icon={IconGlossary}
         kicker="Glossary"
         title="Jargon buster"
-        subtitle="Every term you will meet on this site and in most UK political news, explained simply. Pick a group, search, or tap a term to open it. The statistics and economy group covers the figures on the Britain in numbers pages."
+        subtitle="Every term you will meet on this site and in most UK political news, explained simply. Pick a group, search, or tap a term to open it. The statistics and economy group covers the figures on the Numbers pages."
       />
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(420px, 100%), 1fr))", gap: 16, marginTop: 24 }}>

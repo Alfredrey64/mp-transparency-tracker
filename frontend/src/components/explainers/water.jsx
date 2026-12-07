@@ -22,7 +22,7 @@ const Stars = () => (
 const PAGE = {
   look: "water",
   icon: IconWater,
-  kicker: "Britain in numbers",
+  kicker: "Numbers",
   title: "Water and sewage",
   subtitle: "Water companies in England are private businesses that are allowed to release sewage from storm overflows when it rains. This page shows how often it happened in 2025, how the companies were rated for 2024, and what the law now requires of them.",
   tiles: [

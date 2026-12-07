@@ -14,7 +14,7 @@ import meta from "../../data/schoolsMeta.json";
 // body's own figures and says what they do and do not show; it ranks nothing.
 
 const HEAD = {
-  kicker: "Your area & your say",
+  kicker: "Your area",
   title: "Schools and A&E near you",
   subtitle: "Give a postcode and see what Ofsted last found at the schools within three miles, and how the nearest hospital trusts are doing against the four-hour A&E measure.",
   icon: IconPin,

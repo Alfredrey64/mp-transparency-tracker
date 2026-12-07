@@ -8,7 +8,7 @@ import { Hero, Dots } from "../story/Vivid";
 const PAGE = {
   look: "vivid",
   icon: IconPolice,
-  kicker: "Your area & your say",
+  kicker: "Your area",
   title: "Police and crime commissioners",
   subtitle: "Since 2012 voters in England and Wales have elected a commissioner to hold their police force to account. In November 2025 the government announced that the role will end. This page sets out what the announcement says and what has not yet been decided.",
   lead: <Hero

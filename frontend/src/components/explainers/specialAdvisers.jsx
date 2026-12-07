@@ -14,7 +14,7 @@ import { dateLong } from "../../lib/upcoming";
 // (data/specialAdvisers.json, fetch-special-advisers.js, read from GOV.UK each day). It states what the report says and nothing more: it does not say what any adviser does.
 
 const HEAD = {
-  kicker: "Who's in charge",
+  kicker: "How it works",
   title: "Special advisers",
   subtitle: "Ministers can appoint people to give them political advice, paid for by the public. The Cabinet Office publishes how many there are, what they cost and who works for whom. This page shows that report.",
   icon: IconGroup,

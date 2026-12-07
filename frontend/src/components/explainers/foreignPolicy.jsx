@@ -12,7 +12,7 @@ import { dateLong } from "../../lib/upcoming";
 const PAGE = {
   look: "field",
   icon: IconAid,
-  kicker: "Britain in numbers",
+  kicker: "Numbers",
   title: "The UK abroad: aid and treaties",
   subtitle: "Two parts of foreign policy leave a paper trail anyone can read: the overseas aid budget, which is falling on purpose, and the treaties the UK signs, which Parliament gets a chance to block. This page covers both.",
   lead: <AbroadArt />, // the aid share and the 21-day window, drawn as one panel in place of three figure tiles

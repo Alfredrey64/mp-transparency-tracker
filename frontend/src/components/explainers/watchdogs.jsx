@@ -9,7 +9,7 @@ import { WatchZones } from "../story/FlowArt";
 const PAGE = {
   look: "vivid",
   icon: IconAudit,
-  kicker: "Understand it",
+  kicker: "How it works",
   title: "Watchdogs and inquiries",
   subtitle: "Three kinds of body check what the government says and does with public money. One audits the accounts, one forecasts whether the sums add up, and a public inquiry can be set up after something has gone wrong. This page explains each and what it can and cannot do.",
   lead: <Hero
