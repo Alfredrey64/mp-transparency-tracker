@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { explainMatch } from "./quizInsights";
+import { explainMatch, compareWithParties } from "./quizInsights";
 import { QUESTIONS, QUESTION_ANSWER } from "../data/partyMatchQuiz";
 import { ANSWERS } from "../data/answers";
 
@@ -47,5 +47,29 @@ describe("quiz questions linked to answers", () => {
       expect(qIds.has(q), q).toBe(true);
       expect(aIds.has(a), a).toBe(true);
     }
+  });
+});
+
+describe("compareWithParties", () => {
+  const q = (id, positions) => ({ id, issue: id, statement: id, positions });
+  const questions = [
+    q("same", { a: 2, b: -2, c: 1 }),
+    q("weaker", { a: 1, b: 0, c: 0 }),
+    q("against", { a: -2, b: 1, c: 2 }),
+    q("neutral", { a: 0, b: 2, c: -1 }),
+    q("unsure", { a: 2, b: 2, c: 2 }),
+  ];
+  const answers = { same: 2, weaker: 2, against: 2, neutral: 2, unsure: 0 };
+  const result = compareWithParties(answers, "a", ["b", "c"], questions);
+
+  it("agrees where the party is on the same side, the closest first", () => {
+    expect(result.agree.map((r) => r.id)).toEqual(["same", "weaker"]);
+  });
+  it("differs where you are two steps or more apart, naming who is on your side, the closest first", () => {
+    expect(result.differ.map((r) => [r.id, r.closer])).toEqual([["against", ["c", "b"]], ["neutral", ["b"]]]);
+    expect(result.tally).toEqual([{ key: "b", count: 2 }, { key: "c", count: 1 }]);
+  });
+  it("leaves the rest in between", () => {
+    expect(result.between).toBe(1);
   });
 });

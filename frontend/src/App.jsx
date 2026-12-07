@@ -246,7 +246,7 @@ Object.assign(PAGE_TITLES, {
 
 // Pages whose address carries a parameter that makes a poor tab title (a peer's id, a series code, a seat or council name, a tab): they keep the page's own title.
 // Any other page with a parameter is titled with it first.
-const PLAIN_TITLE_VIEWS = new Set(["myArea", "thisWeek", "lords", "numbers", "councils", "indicators", "regions", "answers", "deprivation", "compareSeats", "compareCouncils", "parties", "generalElection", "taxRates", "inequality", "brexit", "defence", "education", "ageing", "nhs", "energy", "trust", "care", "transport", "union", "calculators", "teacher"]);
+const PLAIN_TITLE_VIEWS = new Set(["myArea", "thisWeek", "lords", "numbers", "councils", "indicators", "regions", "answers", "deprivation", "compareSeats", "compareCouncils", "parties", "generalElection", "taxRates", "inequality", "brexit", "defence", "education", "ageing", "nhs", "energy", "trust", "care", "transport", "union", "calculators", "teacher", "history"]);
 
 function titleForState(view, selected, param, tr = (x) => x) {
   const base = "Domesday Live";
@@ -621,7 +621,7 @@ export default function App() {
             {view === "donors" && <DonorsLobbying />}
             {view === "partyFinances" && <PartyFinances />}
             {view === "parties" && <PartyPolicies param={viewParam} />}
-            {view === "history" && <PoliticalHistory />}
+            {view === "history" && <PoliticalHistory initialTab={viewParam} />}
             {view === "timeline" && <Timeline />}
             {view === "devolved" && <DevolvedAdministrations />}
             {view === "tracker" && <GovernmentTracker />}

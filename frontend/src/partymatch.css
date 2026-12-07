@@ -2,3 +2,57 @@
 .pm-steps li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: color-mix(in srgb, var(--sc) 9%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--sc) 28%, var(--c-hairline)); }
 .pm-steps b { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 12px; background: var(--sc); color: #fff; font: 800 16px "Figures", "Public Sans", system-ui, sans-serif; }
 .pm-steps span { font: 600 13.5px/1.4 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+
+/* The result: your closest party as one of the "What parties promise" cards. */
+.pm-result { margin-bottom: 16px; overflow: hidden; border-radius: 22px; background: var(--c-paper-card); border: 1px solid color-mix(in srgb, var(--p) 35%, var(--c-hairline)); box-shadow: var(--shadow-2); }
+.pm-result .pm-band { padding: 22px clamp(18px, 4vw, 28px) 18px; }
+.pm-result .pb-name { margin: 0; }
+.pm-result .pb-num { font-size: 40px; }
+.pm-result .pb-bar i { animation: pbFill 1.3s var(--ease-out) 0.3s backwards; }
+.pm-result .pm-band[data-leader="1"] > .ph-arch { width: 148px; height: 188px; margin-bottom: -18px; border-radius: 74px 74px 0 0; animation: pbArchIn 0.9s cubic-bezier(0.2, 1.25, 0.4, 1) 0.2s backwards; }
+@container (max-width: 440px) { .pm-result .pm-band[data-leader="1"] > .ph-arch { width: 92px; height: 118px; border-radius: 46px 46px 0 0; } }
+.pm-leader { font: 600 13px/1.4 "Figures", "Public Sans", system-ui, sans-serif; opacity: 0.95; }
+.pm-body { padding: 18px clamp(14px, 4vw, 28px) 22px; background: linear-gradient(180deg, color-mix(in srgb, var(--p) 8%, var(--c-paper-card)), var(--c-paper-card) 220px); font-family: "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.pm-note { margin: 8px 0; font-size: 13px; line-height: 1.55; color: var(--c-ink-soft); }
+.pm-count { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pm-count li { --k: var(--c-ink-soft); padding: 10px 8px; border-radius: 14px; text-align: center; font-size: 12.5px; font-weight: 600; line-height: 1.35; background: color-mix(in srgb, var(--k) 10%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--k) 30%, var(--c-hairline)); }
+.pm-count li b { display: block; font-size: 26px; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; }
+.pm-count li[data-kind="agree"] { --k: #1f8a5b; }
+.pm-count li[data-kind="differ"] { --k: #c2410c; }
+.pm-group { margin-top: 20px; }
+.pm-group h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
+.pm-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pm-rows-rest { padding-top: 8px; }
+.pm-row { --k: #1f8a5b; border-radius: 14px; background: var(--c-paper-card); border: 1px solid color-mix(in srgb, var(--k) 30%, var(--c-hairline)); border-left: 5px solid var(--k); }
+.pm-row[data-differs="1"] { --k: #c2410c; }
+.pm-row-head { display: flex; align-items: flex-start; gap: 11px; width: 100%; min-height: 48px; padding: 11px 13px; border: 0; border-radius: inherit; background: none; color: inherit; text-align: left; font: 600 14px/1.45 "Figures", "Public Sans", system-ui, sans-serif; cursor: pointer; }
+.pm-mark { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--k); color: #fff; font-size: 13px; font-weight: 800; }
+.pm-row-text { flex: 1; min-width: 0; }
+.pm-row-text small { display: block; font-size: 12px; font-weight: 700; color: var(--c-ink-soft); }
+.pm-chev { flex: none; width: 8px; height: 8px; margin-top: 6px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); opacity: 0.55; transition: transform 0.2s var(--ease-out); }
+.pm-row-head[aria-expanded="true"] .pm-chev { transform: rotate(225deg); }
+.pm-more { padding: 0 14px 12px 48px; font-size: 13px; line-height: 1.55; color: var(--c-ink-soft); }
+.pm-more p { margin: 0 0 8px; }
+.pm-more a, .pm-links a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--c-hairline); background: var(--c-paper); color: var(--c-ink); font-size: 13px; font-weight: 700; text-decoration: none; }
+.pm-closer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 0 13px 12px 48px; font-size: 12.5px; font-weight: 600; color: var(--c-ink-soft); }
+.pm-closer ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+.pm-closer li { display: inline-flex; align-items: center; gap: 7px; padding: 3px 11px 3px 3px; border-radius: 999px; color: var(--c-ink); background: color-mix(in srgb, var(--c) 14%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--c) 55%, var(--c-hairline)); }
+.pm-face { flex: none; display: block; width: 26px; height: 26px; border-radius: 50%; overflow: hidden; background: var(--c); box-shadow: 0 0 0 2px var(--c); }
+.pm-face img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; }
+.pm-showall { margin-top: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--c-hairline); background: var(--c-paper); color: var(--c-ink); font: 700 13px "Figures", "Public Sans", system-ui, sans-serif; cursor: pointer; }
+.pm-tally { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 8px; }
+.pm-tally button { display: flex; align-items: center; gap: 11px; min-height: 52px; padding: 8px 12px; border-radius: 14px; text-align: left; color: var(--c-ink); background: color-mix(in srgb, var(--c) 10%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--c) 45%, var(--c-hairline)); font-family: "Figures", "Public Sans", system-ui, sans-serif; cursor: pointer; transition: transform 0.2s var(--ease-out); }
+.pm-tally button:hover { transform: translateY(-2px); }
+.pm-tally b { display: block; font-size: 13.5px; }
+.pm-tally small { display: block; font-size: 12px; color: var(--c-ink-soft); }
+.pm-tally .pm-face { width: 34px; height: 34px; }
+.pm-promises { margin-top: 20px; }
+.pm-promises > .party-card-cta { width: 100%; margin-top: 0; }
+.pm-promise-body { padding-top: 16px; }
+.pm-promise-body ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.pm-promise-body h4 { margin: 18px 0 8px; font-size: 14px; font-weight: 800; }
+.pm-promise-body p { margin: 16px 0 0; font-size: 12.5px; color: var(--c-ink-soft); }
+.pm-source { margin: 16px 0 0; font-size: 12px; line-height: 1.55; }
+.pm-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.pm-result button:focus-visible, .pm-result a:focus-visible { outline: 3px solid var(--c-brand); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .pm-chev, .pm-tally button { transition: none; } .pm-result .pm-band > .ph-arch, .pm-result .pb-bar i { animation: none !important; } .pm-tally button:hover { transform: none; } }

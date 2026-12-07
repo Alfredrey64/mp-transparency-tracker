@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useRef } from "react";
 import "../partymatch.css";
 import { m as motion, AnimatePresence } from "motion/react";
 import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, readable } from "../theme";
@@ -7,12 +7,15 @@ import { GlossaryTerm } from "./GlossaryTerm";
 import {
   IconCompass, IconEconomy, IconHealth, IconMigration, IconLeaf, IconHome, IconGlobe, IconGavel,
   IconGlossary, IconHeart, IconVote, IconDevolved, IconShield, IconFactory, IconInfluence, IconHardHat,
-  IconDoor, IconStar, IconPin,
+  IconDoor, IconPin,
 } from "./icons";
 import { QUESTIONS, ISSUES, ANSWER_SCALE, QUIZ_PARTIES, NATIONS, QUESTION_ANSWER, scoreQuiz } from "../data/partyMatchQuiz";
 import { EVIDENCE, MANIFESTO_SOURCES, CHECKED_ON } from "../data/partyMatchEvidence";
 import { explainMatch, STANCE, YOU } from "../lib/quizInsights";
 import { FOLD } from "../lib/foldMotion";
+import { glide } from "../lib/scrollBehavior";
+import PartyResultCard from "./PartyResultCard";
+import Unfold from "./Unfold";
 
 const MAX_PRIORITIES = 5;
 
@@ -39,30 +42,11 @@ function issueLabel(key) {
   return ISSUES.find((i) => i.key === key)?.label ?? key;
 }
 
-function useCountUp(target, active, duration = 900) {
-  const [value, setValue] = useState(0);
-  useEffect(() => {
-    if (!active) return;
-    let raf;
-    const start = performance.now();
-    function tick(now) {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      setValue(Math.round(eased * target));
-      if (t < 1) raf = requestAnimationFrame(tick);
-    }
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [target, active, duration]);
-  return value;
-}
-
 // A slowly orbiting ring of party-coloured dots around a central "you" —
 // a small decorative diagram that stands in for the abstract idea of
 // "matching" without pretending to plot anyone on a literal political
-// map. With a highlightKey, the matched party's dot brightens and the
-// rest fade, like a compass settling on an answer.
-function MatchOrbitDiagram({ highlightKey, size = 160 }) {
+// map.
+function MatchOrbitDiagram({ size = 160 }) {
   const center = size / 2;
   const radius = size * 0.36;
   return (
@@ -78,9 +62,7 @@ function MatchOrbitDiagram({ highlightKey, size = 160 }) {
           const angle = (i / QUIZ_PARTIES.length) * Math.PI * 2 - Math.PI / 2;
           const x = center + Math.cos(angle) * radius;
           const y = center + Math.sin(angle) * radius;
-          const active = p.key === highlightKey;
-          const dim = highlightKey && !active;
-          return <circle key={p.key} cx={x} cy={y} r={active ? 7.5 : 4.5} fill={p.color} opacity={dim ? 0.25 : 1} />;
+          return <circle key={p.key} cx={x} cy={y} r={4.5} fill={p.color} />;
         })}
       </motion.g>
       <motion.circle
@@ -453,7 +435,7 @@ export function Breakdown({ party, answers }) {
   return (
     <div style={{ background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, boxShadow: `var(--shadow-1), inset 0 4px 0 ${party.color}`, borderRadius: 16, padding: "20px clamp(18px, 4vw, 28px)", marginBottom: 20 }}>
       <div style={{ fontFamily: FONT_DISPLAY, fontSize: 20, fontWeight: 700, color: COLORS.ink }}>Why {party.name}?</div>
-      <p style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, lineHeight: 1.55, margin: "4px 0 10px" }}>These are the statements where you and {party.name} are closest and furthest apart. Tap another party in the ranking above to see its breakdown.</p>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, lineHeight: 1.55, margin: "4px 0 10px" }}>These are the statements where you and {party.name} are closest and furthest apart. Press another party in the ranking above to see its breakdown.</p>
       {agree.length > 0 && (<>
         <div style={{ fontFamily: FONT_BODY, fontSize: 13, fontWeight: 700, color: COLORS.ink, marginTop: 8 }}>Where you agree</div>
         <ul style={{ listStyle: "none", margin: "4px 0 0", padding: 0 }}>{agree.map((r) => <Row key={r.id} r={r} />)}</ul>
@@ -475,7 +457,12 @@ function ResultsScreen({ results, answers, nation, onRetake }) {
   const top = results[0];
   const [pickedKey, setPickedKey] = useState(null);
   const shown = results.find((r) => r.key === pickedKey) ?? top;
-  const animatedPct = useCountUp(top.pct, true);
+  const compared = useRef(null);
+  const compare = (key) => {
+    setPickedKey(key);
+    // The comparison opens further down; go to it once it has started to open.
+    setTimeout(() => compared.current?.scrollIntoView({ behavior: glide(), block: "start" }), 60);
+  };
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
       {nation === "northern-ireland" && (
@@ -487,34 +474,13 @@ function ResultsScreen({ results, answers, nation, onRetake }) {
           full picture of your options on the ballot.
         </div>
       )}
-      <div style={{ ...cardStyle, borderTopColor: top.color, marginBottom: 16, textAlign: "center" }}>
-        <div style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 11, color: COLORS.inkSoft, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 10 }}>
-          Your closest match
-        </div>
-        <div style={{ display: "flex", justifyContent: "center", marginBottom: 6 }}>
-          <MatchOrbitDiagram highlightKey={top.key} />
-        </div>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, marginBottom: 4 }}>
-          <motion.span
-            initial={{ scale: 0, rotate: -20 }}
-            animate={{ scale: 1, rotate: 0 }}
-            transition={{ type: "spring", stiffness: 400, damping: 14, delay: 0.15 }}
-            style={{ color: readable(top.color), display: "flex" }}
-          >
-            <IconStar size={20} filled />
-          </motion.span>
-          <span style={{ fontFamily: FONT_DISPLAY, fontSize: 34, color: readable(top.color) }}>{top.name}</span>
-        </div>
-        <div style={{ fontFamily: FONT_DISPLAY, fontSize: 22, color: COLORS.inkSoft, marginBottom: 4 }}>{animatedPct}%</div>
-        <p style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, lineHeight: 1.6, marginBottom: 0, maxWidth: 440, marginLeft: "auto", marginRight: "auto" }}>
-          See the Party Policies tab for {top.name}'s fuller manifesto summary, and Political History for how the party got here.
-        </p>
-      </div>
+      <PartyResultCard results={results} answers={answers} onCompare={compare} />
 
       <div style={{ background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 16, padding: "24px clamp(18px, 4vw, 32px)", marginBottom: 20 }}>
         <div style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 11, color: COLORS.inkSoft, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 16 }}>
           Full ranking
         </div>
+        <p style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, margin: "-8px 0 16px" }}>Press a party to see where you agree and differ with it.</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           {results.map((r, i) => (
             <motion.button
@@ -550,11 +516,14 @@ function ResultsScreen({ results, answers, nation, onRetake }) {
         </div>
       </div>
 
-      <Breakdown party={shown} answers={answers} />
+      {/* Your closest party's comparison is in the card at the top; any other opens here. */}
+      <div ref={compared} style={{ scrollMarginTop: "calc(var(--header-h, 64px) + 12px)" }}>
+        <Unfold open={shown.key !== top.key} settle><Breakdown party={shown} answers={answers} /></Unfold>
+      </div>
 
       <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft, lineHeight: 1.6, marginBottom: 20 }}>
         This is a simplified, independent tool, not a personalised recommendation, and not a substitute for reading
-        the parties' own manifestos yourself. Positions can and do change; see the Party Policies tab for the full
+        the parties' own manifestos yourself. Positions can and do change; see <a href="#/parties" style={{ color: readable(COLORS.accent), fontWeight: 700 }}>What parties promise</a> for the full
         picture on any party above.
       </div>
 

@@ -405,8 +405,8 @@ function seatCountFor(counts, party) {
   return total;
 }
 
-export default function PoliticalHistory() {
-  const [tab, setTab] = useState("votes");
+export default function PoliticalHistory({ initialTab }) {
+  const [tab, setTab] = useState(initialTab === "parties" ? "parties" : "votes");
   const [voteFilter, setVoteFilter] = useState("General");
   const [selectedId, setSelectedId] = useState(null);
   const [pulse, setPulse] = useState(null);
