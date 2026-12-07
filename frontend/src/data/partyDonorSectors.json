@@ -75,18 +75,18 @@
     "companyNumber": "10256879",
     "sicCode": "99999"
   },
+  "Eldridge Capital Management Services (UK) LTD": {
+    "sector": "Other / Uncategorised",
+    "source": "companies-house-crn",
+    "companyName": "ELDRIDGE CAPITAL MANAGEMENT SERVICES (UK) LIMITED",
+    "companyNumber": "15958977",
+    "sicCode": "64209"
+  },
   "HEATHROW AIRPORT HOLDINGS LIMITED": {
     "sector": "Other / Uncategorised",
     "source": "companies-house-crn",
     "companyName": "HEATHROW AIRPORT HOLDINGS LIMITED",
     "companyNumber": "05757208",
-    "sicCode": "70100"
-  },
-  "Beacon Rock Limited": {
-    "sector": "Other / Uncategorised",
-    "source": "companies-house-crn",
-    "companyName": "BEACON ROCK LIMITED",
-    "companyNumber": "10660746",
     "sicCode": "70100"
   },
   "KJ Costa Advisory Limited": {
@@ -235,5 +235,12 @@
     "companyName": "HEREFORD AND COUNTY LIBERAL CLUB COMPANY LIMITED(THE)",
     "companyNumber": "00031799",
     "sicCode": "74990"
+  },
+  "Building Societies Association": {
+    "sector": "Other / Uncategorised",
+    "source": "companies-house-crn",
+    "companyName": "BUILDING SOCIETIES TRUST LIMITED",
+    "companyNumber": "02110626",
+    "sicCode": "85590"
   }
 }

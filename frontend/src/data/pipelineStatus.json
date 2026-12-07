@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-06T12:46:58.477Z",
-  "succeededCount": 55,
-  "totalCount": 59,
+  "generatedAt": "2026-12-07T14:15:32.061Z",
+  "succeededCount": 56,
+  "totalCount": 60,
   "sources": [
     {
       "label": "Financial interests",
@@ -161,6 +161,10 @@
     },
     {
       "label": "Early day motions MPs signed",
+      "succeeded": true
+    },
+    {
+      "label": "Register of consultant lobbyists",
       "succeeded": true
     },
     {
