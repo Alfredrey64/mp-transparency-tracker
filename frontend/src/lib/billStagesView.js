@@ -1,5 +1,6 @@
 import STAGES from "../data/billStages.json";
 import AMENDMENTS from "../data/billAmendments.json";
+import { billEnd } from "./billStatus";
 
 export function stagesFor(bill) {
   return STAGES[String(bill.bill_id)] ?? null;
@@ -7,7 +8,7 @@ export function stagesFor(bill) {
 
 // Which stage is "now": the last listed stage that matches where the bill is. A bill that has become law or fallen has finished its journey, so nothing is marked as current.
 export function currentIndex(stages, bill) {
-  if (bill.is_act || bill.is_defeated) return stages.length;
+  if (billEnd(bill)) return stages.length;
   let at = -1;
   stages.forEach((s, i) => { if (s.stage === bill.current_stage && s.house === bill.current_house) at = i; });
   return at;
@@ -36,7 +37,7 @@ export function paceOf(stages, bill, today) {
   for (const s of stages ?? []) for (const d of s.dates ?? []) dated.push({ date: d, stage: s.stage, house: s.house });
   dated.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
   const sat = dated.filter((d) => d.date <= today);
-  const finished = Boolean(bill?.is_act || bill?.is_defeated);
+  const finished = Boolean(billEnd(bill));
   const next = finished ? null : (dated.find((d) => d.date > today) ?? null);
   const first = sat[0];
   const last = sat.at(-1);

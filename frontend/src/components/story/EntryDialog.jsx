@@ -13,6 +13,7 @@ import notes from "../../data/entryNotes.json";
 import "../../entries.css";
 import { SectorChip } from "./SectorKey";
 import CloseX from "../CloseX";
+import { stillListed } from "../../lib/billStatus";
 
 // The panel a row opens: what the entry is and what it is for, in plain English, with its facts and a link to Parliament's page.
 // What a bill is for, from its official long title, looked up when the panel opens.
@@ -23,8 +24,8 @@ function useBillRow(entry) {
   useEffect(() => {
     if (!wanted) return undefined;
     let alive = true;
-    supabase.from("bills").select("bill_id, short_title, long_title, current_stage, current_house, sponsoring_department, is_act, is_defeated, source_url").ilike("short_title", wanted).limit(1)
-      .then(({ data }) => { if (alive) setFound({ title: wanted, row: data?.[0] ?? null }); }, () => { if (alive) setFound({ title: wanted, row: null }); });
+    supabase.from("bills").select("bill_id, short_title, long_title, current_stage, current_house, sponsoring_department, is_act, is_defeated, source_url").ilike("short_title", wanted).limit(3)
+      .then(({ data }) => { if (alive) setFound({ title: wanted, row: stillListed(data)[0] ?? null }); }, () => { if (alive) setFound({ title: wanted, row: null }); });
     return () => { alive = false; };
   }, [wanted]);
   if (given !== undefined) return given;

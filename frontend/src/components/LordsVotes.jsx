@@ -16,6 +16,8 @@ import { lordsLine } from "../lib/voteLines";
 import { peerRows, partyUnity, mostDivided, governmentDefeats, filterPeers, longDay, monthlyOutcomes, turnoutBands, typicalTurnout, sidesOf, regulars, hexOf, findBill, outcomeOf } from "../lib/lordsVotesView";
 import "../lordsvotes.css";
 import Unfold from "./Unfold";
+import { stillListed } from "../lib/billStatus";
+import AiNote from "./AiNote";
 
 // How peers vote: how united each party is in the Lords, the votes where peers broke ranks, and a searchable list of every peer's record. All of it
 // comes from Parliament's Lords Votes API (the last 12 months), turned into data/lordsVotes.json by fetch-lords-votes.js.
@@ -170,7 +172,7 @@ function Unity({ parties, quiet }) {
 let billsPromise = null;
 const loadBills = () => {
   if (!billsPromise) {
-    billsPromise = supabase.from("bills").select("bill_id, short_title, long_title, summary, source_url, is_act, is_defeated").then(({ data, error }) => { if (error) throw error; return data ?? []; }).catch(() => { billsPromise = null; return null; });
+    billsPromise = supabase.from("bills").select("bill_id, short_title, long_title, summary, source_url, current_stage, is_act, is_defeated").then(({ data, error }) => { if (error) throw error; return stillListed(data); }).catch(() => { billsPromise = null; return null; });
   }
   return billsPromise;
 };
@@ -341,6 +343,7 @@ export default function LordsVotes() {
           <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 28, maxWidth: 780 }}>
             Source: <a href="https://lordsvotes-api.parliament.uk" target="_blank" rel="noreferrer" style={{ color: COLORS.accentText, fontWeight: 600 }}>Parliament's Lords Votes API</a>, updated {longDay(data.generatedAt)}. A party needs at least five peers voting in a division to have a line that day, and an even split has none.
           </p>
+          <AiNote style={{ marginTop: 8, maxWidth: 780 }} />
         </>
       )}
     </div>

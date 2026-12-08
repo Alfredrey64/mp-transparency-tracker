@@ -15,6 +15,7 @@ import SectorKey, { SectorChip } from "./story/SectorKey";
 import { sectorOf } from "../lib/sectors";
 import { useEntryDialog } from "./story/useEntryDialog";
 import "../thisweek.css";
+import { stillListed } from "../lib/billStatus";
 
 // The Coming up part is the whole of the old Coming up in Parliament page, loaded only when it is asked for.
 const Ahead = lazy(() => import("./explainers/upcoming"));
@@ -78,7 +79,7 @@ export default function ThisWeek({ param = null }) {
     const r = state.raw;
     if (!r) return [];
     const ahead = sinceDate(-30);
-    return buildFeed([billItems(r.bills, since), voteItems(r.votes, since), moneyItems(r.interests, r.politicians, since), petitionItems(r.petitions, since), standardsItems(r.standards, since), electionItems(r.elections, since, ahead)]);
+    return buildFeed([billItems(stillListed(r.bills), since), voteItems(r.votes, since), moneyItems(r.interests, r.politicians, since), petitionItems(r.petitions, since), standardsItems(r.standards, since), electionItems(r.elections, since, ahead)]);
   }, [state.raw, since]);
   const counts = useMemo(() => countByKind(feed), [feed]);
   const shown = kind === "all" ? collapseBills(feed) : feed.filter((i) => (kind === "other" ? OTHER.includes(i.kind) : i.kind === kind));

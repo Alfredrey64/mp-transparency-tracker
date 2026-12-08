@@ -5,6 +5,7 @@ import { fetchAllRows } from "../lib/supabasePagination";
 import { donorPolicyArea, votesInArea } from "../lib/donorVotes";
 import { sectorColor } from "../lib/donorSectors";
 import Unfold from "./Unfold";
+import { stillListed } from "../lib/billStatus";
 
 // Under a donor's result: how the MPs it gave to personally voted on bills in the matching policy area. Loaded only when opened,
 // and framed as an overlap, not a cause.
@@ -25,10 +26,10 @@ export default function DonorVotes({ donorName, mps }) {
       const ids = mps.map((m) => m.id);
       const [votes, { data: bills, error }] = await Promise.all([
         fetchAllRows(() => supabase.from("voting_records").select("politician_id, title, date, voted_aye").in("politician_id", ids)),
-        supabase.from("bills").select("short_title, sponsoring_department"),
+        supabase.from("bills").select("short_title, sponsoring_department, current_stage"),
       ]);
       if (error) throw error;
-      setState({ open: true, loading: false, failed: false, result: votesInArea({ votes, bills, mps, category: area.category }) });
+      setState({ open: true, loading: false, failed: false, result: votesInArea({ votes, bills: stillListed(bills), mps, category: area.category }) });
     } catch {
       setState({ open: true, loading: false, failed: true, result: null });
     }

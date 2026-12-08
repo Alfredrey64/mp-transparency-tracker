@@ -105,6 +105,16 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-bills.js
 
+      # Reads back every saved Commons vote and bill and compares it with Parliament's own records, so a fetch that went wrong quietly is noticed. It changes nothing; it fails
+      # when anything differs, which shows on the site's data page and, two days running, opens an issue.
+      - name: Check the saved votes and bills against Parliament's records
+        id: check_records
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" check-records.js
+
       # Google News RSS is a public feed with no API key, but it's a slow
       # per-MP crawl (~650 requests, politely rate-limited) — expect this
       # step alone to take several minutes.
@@ -176,6 +186,7 @@ jobs:
           echo "STATUS_remove_departed_mps=${{ steps.remove_departed_mps.outcome }}" >> status.env
           echo "STATUS_fetch_votes=${{ steps.fetch_votes.outcome }}" >> status.env
           echo "STATUS_fetch_bills=${{ steps.fetch_bills.outcome }}" >> status.env
+          echo "STATUS_check_records=${{ steps.check_records.outcome }}" >> status.env
           echo "STATUS_fetch_mp_news=${{ steps.fetch_mp_news.outcome }}" >> status.env
           echo "STATUS_fetch_donor_sectors=${{ steps.fetch_donor_sectors.outcome }}" >> status.env
           echo "STATUS_fetch_party_donations=${{ steps.fetch_party_donations.outcome }}" >> status.env

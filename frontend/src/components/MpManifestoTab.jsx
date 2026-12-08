@@ -12,6 +12,8 @@ import { GlossaryTerm } from "./GlossaryTerm";
 import { LoadFailedNote } from "./MpCards";
 import VoteItem from "./VoteItem";
 import Unfold from "./Unfold";
+import { stillListed } from "../lib/billStatus";
+import AiNote from "./AiNote";
 
 const card = { background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 12, padding: 16, fontFamily: FONT_BODY };
 const MARK = { kept: "✓", against: "✕", mixed: "±", none: "–" };
@@ -63,11 +65,11 @@ export function ManifestoTabContent({ politician }) {
     async function load() {
       const [{ data: v, error: ve }, { data: b, error: be }] = await Promise.all([
         supabase.from("voting_records").select("division_id, title, date, voted_aye, voted_with_party_majority, aye_count, no_count, source_url").eq("politician_id", politician.id),
-        supabase.from("bills").select("short_title, long_title, sponsoring_department"),
+        supabase.from("bills").select("short_title, long_title, sponsoring_department, current_stage"),
       ]);
       if (ve || be) { setFailed(true); return; }
       setVotes(v ?? []);
-      setBills(b ?? []);
+      setBills(stillListed(b));
     }
     load().catch(() => setFailed(true));
   }, [politician.id]);
@@ -130,6 +132,7 @@ export function ManifestoTabContent({ politician }) {
             Only votes that a promise clearly covers are counted, so most promises are not listed. A vote can have more than one reason: an MP may
             support an aim but object to how a bill goes about it.
           </p>
+          <AiNote style={{ marginTop: 6 }} />
         </div>
       )}
 

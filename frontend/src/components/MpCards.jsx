@@ -14,6 +14,8 @@ import { mpSpeaking, edms } from "../lib/dataFiles";
 import { describeSpeaking } from "../lib/mpSpeakingView";
 import { describeEdms, edmUrl } from "../lib/mpEdmsView";
 import BillMore from "./BillMore";
+import { stillListed } from "../lib/billStatus";
+import AiNote from "./AiNote";
 
 // Lazy: this file is part of the bundle every page load pays for, and the
 // explainer (a table of division-title patterns) is only needed once an MP's
@@ -245,11 +247,11 @@ export function VotingSummaryBox({ politician, onNavigate }) {
           .eq("politician_id", politician.id)
           .order("date", { ascending: false })
           .limit(4),
-        supabase.from("bills").select("short_title, long_title"),
+        supabase.from("bills").select("short_title, long_title, current_stage"),
       ]);
       setFailed(Boolean(vErr || bErr));
       setVotes(v ?? []);
-      setBills(b ?? []);
+      setBills(stillListed(b));
     }
     load();
   }, [politician.id]);
@@ -297,6 +299,7 @@ export function VotingSummaryBox({ politician, onNavigate }) {
       <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, marginBottom: 10 }}>
         Their {votes.length} most recent recorded vote{votes.length === 1 ? "" : "s"}. Tap any of these, or their full
         history below, to see every recorded vote.
+        <AiNote style={{ marginTop: 6 }} />
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {votes.map((v, i) => {

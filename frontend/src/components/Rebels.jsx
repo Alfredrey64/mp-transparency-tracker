@@ -19,6 +19,7 @@ import BarRow from "./BarRow";
 import MembersModal from "./MembersModal";
 
 import Loading from "./Loading";
+import AiNote from "./AiNote";
 // Who votes against their own party, and on what. It reuses the layout and the
 // tap-to-see-who pop-up from Parliament in Numbers. The numbers come from the
 // same voting records as the Rankings page; "against" means against the
@@ -208,6 +209,7 @@ export default function Rebels({ onNavigate }) {
                 Commons Votes service. To see every vote one MP has cast, open their profile or the{" "}
                 <button type="button" onClick={() => onNavigate?.("voting")} style={{ background: "none", border: "none", padding: 0, cursor: "pointer", font: "inherit", fontWeight: 700, color: COLORS.accentText }}>Voting Records page</button>.
               </p>
+              <AiNote style={{ marginTop: 10 }} />
             </Tile>
           </div>
         </div>

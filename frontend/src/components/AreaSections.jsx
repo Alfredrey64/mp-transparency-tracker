@@ -23,6 +23,7 @@ import { buildIcs, electionEvents, downloadIcs } from "../lib/calendar";
 import { taxYear, tenthWords, seatStory, seatHeadline } from "../lib/areaProfile";
 import { POLITICS_JUMPS } from "../lib/areaViews";
 import { useSeen } from "../lib/useSeen";
+import { billEnd, stageText, stillListed } from "../lib/billStatus";
 
 // The sections of the Your area page that come from the files saved with the site rather than from the postcode lookup. They load after the page is
 // drawn, each on its own, so a slow or missing file leaves one card saying so and nothing else.
@@ -318,8 +319,8 @@ function useBillFor(name, open) {
   useEffect(() => {
     if (!open || !name || bill !== undefined) return undefined;
     let alive = true;
-    supabase.from("bills").select("bill_id, short_title, long_title, current_stage, current_house, sponsoring_department, is_act, is_defeated, source_url").ilike("short_title", name).limit(1)
-      .then(({ data }) => { if (alive) setBill(data?.[0] ?? null); }, () => { if (alive) setBill(null); });
+    supabase.from("bills").select("bill_id, short_title, long_title, current_stage, current_house, sponsoring_department, is_act, is_defeated, source_url").ilike("short_title", name).limit(3)
+      .then(({ data }) => { if (alive) setBill(stillListed(data)[0] ?? null); }, () => { if (alive) setBill(null); });
     return () => { alive = false; };
   }, [open, name, bill]);
   return bill;
@@ -335,7 +336,7 @@ function BillBlock({ bill, heading = "What the bill is for" }) {
         <p>{sum?.summary ?? "Its official title is too general to put more simply."}</p>
         {points.length > 1 && <ul className="ma-ctx-points">{points.slice(0, 4).map((pt) => <li key={pt}>{pt}</li>)}</ul>}
       </Block>
-      {stage && <Block title={bill.is_act ? "Where it ended up" : "Where it has got to"}><p>{stage.means} {stage.next && !bill.is_act && !bill.is_defeated ? `Next: ${stage.next}` : ""}</p></Block>}
+      {stage && <Block title={billEnd(bill) ? "Where it ended up" : "Where it has got to"}><p>{stage.means} {stage.next && !billEnd(bill) ? `Next: ${stage.next}` : ""}</p></Block>}
       {sum?.context && <p className="ma-sub">{sum.context}</p>}
     </>
   );
@@ -458,7 +459,7 @@ export function MpDoing({ x, mp, i }) {
                     const id = `b${n}`;
                     return (
                       <Entry key={id} id={id} n={n} open={openId === id} onToggle={() => toggle(id)} title={b.title}
-                        chips={<span className="ma-feed-meta"><i className={b.isAct ? "aye" : b.defeated ? "no" : ""}>{b.isAct ? "Became law" : b.defeated ? "Defeated" : b.stage ?? "In progress"}</i></span>}>
+                        chips={<span className="ma-feed-meta"><i className={b.isAct ? "aye" : b.defeated ? "no" : ""}>{b.isAct ? "Became law" : b.defeated ? "Defeated" : stageText({ current_stage: b.stage }) ?? "In progress"}</i></span>}>
                         <BillBlock bill={{ bill_id: b.id, short_title: b.title, long_title: b.longTitle, current_stage: b.stage, current_house: b.house, sponsoring_department: b.department, is_act: b.isAct, is_defeated: b.defeated, source_url: b.url }} />
                         <Block title="What sponsoring means"><p>The sponsor is the member who puts a bill forward. For a government bill this is a minister. For a private member's bill it is a backbencher, and most of those do not become law.</p></Block>
                         <Source href={b.url} label="The bill on Parliament's site" />

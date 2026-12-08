@@ -1,6 +1,8 @@
 // "Explain this bill": what its stage means and what happens next, and who a bill from its department usually affects. Plain wording written from how
 // Parliament's stages work; nothing here is a prediction about a particular bill, and the "who it affects" lines are about the area, not a promise.
 
+import { END_SENTENCE, billEnd } from "./billStatus";
+
 const STAGES = [
   [/1st reading|first reading/i, { means: "The bill has just been introduced. Nothing is debated yet: this stage only reads out its title.", next: "A second reading, where the main idea is debated and voted on." }],
   [/2nd reading|second reading/i, { means: "MPs or peers are debating the main idea of the bill and voting on whether it should go any further.", next: "If it passes, a smaller group goes through it line by line at committee stage." }],
@@ -12,6 +14,8 @@ const STAGES = [
 ];
 
 export function explainStage(stage, { isAct = false, isDefeated = false } = {}) {
+  const gone = billEnd({ current_stage: stage, is_act: isAct });
+  if (gone === "withdrawn" || gone === "fell") return { means: END_SENTENCE[gone], next: "Nothing more happens to this bill. The same idea would have to be brought in again as a new one." };
   if (isDefeated) return { means: "The bill was voted down, so it will not become law in this form.", next: "The government could bring back a changed version." };
   if (isAct) return STAGES[STAGES.length - 1][1];
   const s = String(stage ?? "");

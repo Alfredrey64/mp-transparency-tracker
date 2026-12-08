@@ -393,9 +393,18 @@ export default function Methodology({ onNavigate }) {
               genuine vote on a bill, or occasionally attach an unrelated division with a similar name.
             </CaveatItem>
             <CaveatItem>
+              <strong>Plain-English summaries of votes and bills:</strong> the one-line summaries were written by an AI
+              tool from Parliament's official wording and, where that is vague, the government's factsheet on gov.uk.
+              For some votes on changes to a bill, the line is the proposer's own explanation instead. A bill's line is
+              dropped if Parliament changes the bill's official description, and a vote line that reads the wrong way
+              round is hidden. A summary can still be wrong or leave something out, so the official title is the one to
+              rely on. Each day the saved Commons votes and bills are also compared with Parliament's own records.
+            </CaveatItem>
+            <CaveatItem>
               <strong>"Did not vote":</strong> when we show an MP as not voting in a division, that's every current MP
               minus everyone recorded as voting for or against (Parliament’s words are “Aye” and “No”). Official Commons records don't distinguish between being
-              absent, paired, or deliberately abstaining, so neither can we.
+              absent, paired, or deliberately abstaining, so neither can we. An MP who votes both ways in the same
+              division has abstained on purpose, so no vote is shown for them either.
             </CaveatItem>
             <CaveatItem>
               <strong>Plain-English rewrites (Committee reports and Laws made by ministers):</strong> where a card says it

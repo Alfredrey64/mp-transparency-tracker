@@ -6,6 +6,7 @@
 import { supabase } from "../supabaseClient";
 import { getWatchlist, getLastChecked } from "./watchlist";
 import { getWatchedBills, billChange } from "./billWatch";
+import { stillListed } from "./billStatus";
 
 const DEFAULT_LOOKBACK_DAYS = 30;
 
@@ -22,7 +23,7 @@ export async function countWatchlistChanges() {
     supabase.from("mp_news").select("*", head).in("politician_id", ids).gte("published_date", sinceDate),
   ]).then(([a, b, c]) => (a.count ?? 0) + (b.count ?? 0) + (c.count ?? 0));
   const moved = bills.length === 0 ? Promise.resolve(0) : supabase.from("bills").select("bill_id, current_stage, is_act, is_defeated").in("bill_id", bills.map((b) => b.bill_id))
-    .then(({ data }) => (data ?? []).filter((row) => billChange(bills.find((b) => b.bill_id === row.bill_id), row)).length);
+    .then(({ data }) => stillListed(data).filter((row) => billChange(bills.find((b) => b.bill_id === row.bill_id), row)).length);
   const [m, b] = await Promise.all([mps, moved]);
   return { following: ids.length + bills.length, changes: m + b };
 }

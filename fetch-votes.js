@@ -9,15 +9,16 @@
 //    proxy for "followed the whip", since actual whip instructions
 //    are never published)
 // 4. Matches each voting MP against your `politicians` table and saves
-//    their vote — safely re-runnable, no duplicates
+//    their vote — safely re-runnable, no duplicates. An MP who voted both
+//    ways abstained, so no vote is kept for them (see voteRows.js)
 //
 // Run it with: node fetch-votes.js
 
 import "dotenv/config";
 import { createClient } from "@supabase/supabase-js";
 import { fetchRetry } from "./httpFetch.js";
-import { partyLine } from "./partyLine.js";
 import { recentDivisionIds } from "./divisionPages.js";
+import { voteRows } from "./voteRows.js";
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
@@ -49,44 +50,6 @@ async function fetchDivisionDetail(divisionId) {
   return res.json();
 }
 
-// ---- Step 3: turn a division's Ayes/Noes/Tellers into vote rows, with party-majority flag ----
-function buildVoteRows(division, memberIdToPolitician) {
-  const votesByMember = new Map(); // parliament_member_id -> true (aye) / false (no)
-  const partyThen = new Map(); // parliament_member_id -> party when the vote was held, so a later switch changes nothing
-  const bothWays = new Set(); // voting in both lobbies is how an MP records an abstention: it takes no side
-
-  for (const [list, aye] of [[division.Ayes, true], [division.AyeTellers, true], [division.Noes, false], [division.NoTellers, false]]) {
-    for (const m of list ?? []) {
-      if (votesByMember.has(m.MemberId) && votesByMember.get(m.MemberId) !== aye) bothWays.add(m.MemberId);
-      votesByMember.set(m.MemberId, aye);
-      partyThen.set(m.MemberId, m.Party);
-    }
-  }
-  const withParty = partyLine(
-    division.DivisionId,
-    [...votesByMember].filter(([memberId]) => !bothWays.has(memberId)).map(([memberId, aye]) => [partyThen.get(memberId), aye]),
-    [...(division.NoVoteRecorded ?? []).map((m) => m.Party), ...[...bothWays].map((memberId) => partyThen.get(memberId))]
-  );
-
-  const rows = [];
-  for (const [parliamentMemberId, votedAye] of votesByMember.entries()) {
-    const politician = memberIdToPolitician.get(parliamentMemberId);
-    if (!politician) continue; // not a current MP we track
-    rows.push({
-      politician_id: politician.id,
-      division_id: division.DivisionId,
-      title: division.Title ?? null,
-      date: division.Date ? division.Date.slice(0, 10) : null,
-      voted_aye: votedAye,
-      aye_count: division.AyeCount ?? null,
-      no_count: division.NoCount ?? null,
-      voted_with_party_majority: bothWays.has(parliamentMemberId) ? null : withParty(partyThen.get(parliamentMemberId), votedAye),
-      source_url: `https://commonsvotes-api.parliament.uk/data/division/${division.DivisionId}.json`,
-    });
-  }
-  return rows;
-}
-
 async function main() {
   // Build a lookup: parliament_member_id -> { id (our row id) }
   const { data: politicians, error } = await supabase
@@ -104,10 +67,13 @@ async function main() {
   console.log(`Found ${divisionIds.length} recent divisions.\n`);
 
   let totalVoteRows = 0;
+  let abstentions = 0;
+  const trouble = [];
   for (const [i, divisionId] of divisionIds.entries()) {
     try {
       const division = await fetchDivisionDetail(divisionId);
-      const rows = buildVoteRows(division, memberIdToPolitician);
+      const { rows, abstained, problem } = voteRows(division, memberIdToPolitician);
+      if (problem) throw new Error(`record held back because ${problem}`);
 
       if (rows.length > 0) {
         const { error: upsertError } = await supabase
@@ -116,15 +82,32 @@ async function main() {
         if (upsertError) throw upsertError;
       }
 
+      if (abstained.length > 0) {
+        const { error: deleteError } = await supabase
+          .from("voting_records")
+          .delete()
+          .eq("division_id", divisionId)
+          .in("politician_id", abstained.map((a) => a.politicianId));
+        if (deleteError) throw deleteError;
+        for (const a of abstained) console.log(`  Voted both ways (an abstention), so no vote saved: ${a.name} (${a.memberId}), division ${divisionId}`);
+        abstentions += abstained.length;
+      }
+
       totalVoteRows += rows.length;
       console.log(`[${i + 1}/${divisionIds.length}] "${division.Title}" — ${rows.length} MP votes saved`);
     } catch (err) {
+      trouble.push(divisionId);
       console.error(`  ⚠ Failed for division ${divisionId}: ${err.message}`);
     }
     await sleep(150);
   }
 
-  console.log(`\nDone. ${divisionIds.length} divisions processed, ${totalVoteRows} total vote records saved/updated.`);
+  console.log(`\nDone. ${divisionIds.length} divisions processed, ${totalVoteRows} total vote records saved/updated, ${abstentions} both-ways abstentions left out.`);
+  // Everything that could be saved has been. Ending with an error marks the step as failed, which is what raises the alarm if it keeps happening.
+  if (trouble.length) {
+    console.error(`${trouble.length} division(s) could not be saved: ${trouble.join(", ")}`);
+    process.exitCode = 1;
+  }
 }
 
 main().catch((err) => {

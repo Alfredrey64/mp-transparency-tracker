@@ -10,6 +10,7 @@ import { wantHeading } from "../lib/jumpToHeading";
 import { filtersForPhrase } from "../lib/careerFilters";
 import { navigate } from "../lib/route";
 import { useT } from "../lib/useLang";
+import { stageText, stillListed } from "../lib/billStatus";
 
 // Where a search result sends you when it isn't one of the page links.
 const goHash = (hash) => {
@@ -104,7 +105,7 @@ export default function GlobalSearch({ onSelectPolitician, onNavigate, initialQu
         supabase.from("peers").select("id, name, party, party_colour, peerage_type"),
       ]);
       setPoliticians(p ?? []);
-      setBills(b ?? []);
+      setBills(stillListed(b));
       setPeers(l ?? []);
     })().catch(() => {});
     const answers = Promise.all([import("../data/answers"), import("../lib/answerSearch")]).then(([a, s]) => setAnswerTools({ answers: a.ANSWERS, find: s.findAnswers }));
@@ -377,7 +378,7 @@ export default function GlobalSearch({ onSelectPolitician, onNavigate, initialQu
                   onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
                 >
                   <div style={{ fontFamily: FONT_BODY, fontSize: 14, color: "var(--sb-strong)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{b.short_title}</div>
-                  <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: "var(--sb-soft)" }}>{b.current_stage ?? "Bill"}</div>
+                  <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: "var(--sb-soft)" }}>{stageText(b) ?? "Bill"}</div>
                 </button>
               ))}
             </div>

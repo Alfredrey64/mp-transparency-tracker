@@ -12,6 +12,7 @@ import { matchBillForVote } from "../lib/bills";
 import { billLine } from "../lib/billLine";
 import { plainSentence } from "../lib/billPlain";
 import { formatDate, shortCategory, stripTrailingAmount } from "../lib/format";
+import { stillListed } from "../lib/billStatus";
 
 // "Your week" at the top of the My area page: what has been recorded for your MP in the last seven days (votes, and how many were against their own party, news mentions, and any
 // new entry in the register of interests in the last fourteen). It counts what the records show and does not say whether any of it is good or bad. Each part is looked up on its
@@ -30,7 +31,7 @@ function useBillTitles(wanted) {
   useEffect(() => {
     if (!wanted) return undefined;
     let alive = true;
-    titlesPromise ??= Promise.resolve(supabase.from("bills").select("bill_id, short_title, long_title, is_act, is_defeated")).then((r) => r.data ?? []).catch(() => { titlesPromise = null; return []; });
+    titlesPromise ??= Promise.resolve(supabase.from("bills").select("bill_id, short_title, long_title, current_stage, is_act, is_defeated")).then((r) => stillListed(r.data)).catch(() => { titlesPromise = null; return []; });
     titlesPromise.then((t) => { if (alive) setTitles(t); });
     return () => { alive = false; };
   }, [wanted]);

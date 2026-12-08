@@ -15,6 +15,7 @@ import { withScrollPreserved } from "../lib/preserveScroll";
 import Loading from "./Loading";
 import { keyboardActivate } from "../lib/a11y";
 import CloseX from "./CloseX";
+import { stageText, stillListed } from "../lib/billStatus";
 
 // One orchestrated reveal for the masthead (headline + ticker rail together,
 // staggered as a single moment) rather than every section fading in
@@ -139,12 +140,12 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
         supabase
           .from("bills")
           .select("*")
-          .not("next_sitting_date", "is", null)
+          .gte("next_sitting_date", new Date().toISOString().slice(0, 10))
           .order("next_sitting_date", { ascending: true })
           .limit(7),
       ]);
       setAllPoliticians(politiciansRes.data ?? []);
-      setUpcomingBills(billsRes.data ?? []);
+      setUpcomingBills(stillListed(billsRes.data));
       setLoadingExtras(false);
     }
     loadExtras();
@@ -193,10 +194,10 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
         detail: `${d.donor_name ?? d.summary}${d.value_amount ? ` · £${money(d.value_amount)}` : ""}`,
         politicianId: d.politicians?.id ?? null,
       }));
-      const billItems = (billsRes.data ?? []).map((b) => ({
+      const billItems = stillListed(billsRes.data).map((b) => ({
         type: "bill", date: b.last_updated,
         title: b.short_title,
-        detail: `${b.current_stage ?? "Stage update"}${b.sponsoring_department ? ` · ${b.sponsoring_department}` : ""}`,
+        detail: `${stageText(b) ?? "Stage update"}${b.sponsoring_department ? ` · ${b.sponsoring_department}` : ""}`,
         billId: b.bill_id,
       }));
       const giftItems = (giftsRes.data ?? []).map((g) => ({

@@ -36,6 +36,8 @@ import FollowBillButton from "./FollowBillButton";
 import DownloadCsvButton from "./DownloadCsvButton";
 import { pageShareSpec } from "../lib/shareSpecs";
 import { glide } from "../lib/scrollBehavior";
+import { END_LABEL, END_SENTENCE, billEnd, stageText, stillListed } from "../lib/billStatus";
+import AiNote from "./AiNote";
 
 // A division (Commons vote) is stored per-MP with no bill_id — divisions and
 // bills come from two separate parliamentary data sources with no shared
@@ -50,6 +52,7 @@ import { glide } from "../lib/scrollBehavior";
 // gated behind a second click — a bill with two or three divisions is a
 // handful of queries, not hundreds.
 function BillEntry({ bill, open, toggle, panelId }) {
+  const end = billEnd(bill);
   const category = categoriseBill(bill);
   const hand = billLine(bill);
   const oneLine = hand ?? plainSentence(bill.long_title);
@@ -86,9 +89,8 @@ function BillEntry({ bill, open, toggle, panelId }) {
           )}
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
             <CategoryPill label={category.label} color={category.color} />
-            <span style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft }}>{bill.current_stage ?? "Unknown stage"} · {bill.current_house}</span>
-            {bill.is_act && <StatusPill label="Now law" color="#2F6F4E" />}
-            {bill.is_defeated && <StatusPill label="Defeated" color="#9C3B3B" />}
+            <span style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft }}>{end === "withdrawn" || end === "fell" ? bill.current_house : `${bill.current_stage ?? "Unknown stage"} · ${bill.current_house}`}</span>
+            {end && <StatusPill label={END_LABEL[end]} color={end === "act" ? "#2F6F4E" : end === "defeated" ? "#9C3B3B" : "#6B6558"} />}
             {bill.next_sitting_date && (
               <>
                 <Dot />
@@ -246,7 +248,7 @@ function BillDetails({ bill, politicians, scrollIntoView }) {
           <FollowBillButton bill={bill} />
           <ShareButton
             filename={`bill-${String(bill.short_title ?? "bill").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`}
-            getSpec={() => pageShareSpec({ kicker: "A bill in Parliament", title: bill.short_title, subtitle: bill.is_act ? "It has become law." : bill.is_defeated ? "It was defeated." : `Now at ${bill.current_stage ?? "an early stage"}${bill.current_house ? ` in the ${bill.current_house === "Commons" ? "House of Commons" : "House of Lords"}` : ""}. ${stageNote?.next ?? ""}`.trim(), accent: category.color, link: window.location.href })}
+            getSpec={() => pageShareSpec({ kicker: "A bill in Parliament", title: bill.short_title, subtitle: billEnd(bill) ? END_SENTENCE[billEnd(bill)] : `Now at ${bill.current_stage ?? "an early stage"}${bill.current_house ? ` in the ${bill.current_house === "Commons" ? "House of Commons" : "House of Lords"}` : ""}. ${stageNote?.next ?? ""}`.trim(), accent: category.color, link: window.location.href })}
           />
         </div>
       </div>
@@ -320,7 +322,7 @@ function DivisionCard({ division }) {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(190px, 100%), 1fr))", gap: 10 }}>
             <VoteGroup label="Voted for" color="#2F6F4E" members={division.breakdown.ayes} />
             <VoteGroup label="Voted against" color="#9C3B3B" members={division.breakdown.noes} />
-            <VoteGroup label="Did not vote" color={COLORS.inkSoft} members={division.breakdown.didNotVote} note="Absent, paired, or abstained. Commons records don't distinguish between these." />
+            <VoteGroup label="Did not vote" color={COLORS.inkSoft} members={division.breakdown.didNotVote} note="Absent, paired or abstained (voting both ways is one way of abstaining). Commons records don't always say which." />
           </div>
         </motion.div>
       )}
@@ -536,7 +538,7 @@ export default function VotingRecords({ initialMp = null, initialBill = null, in
         supabase.from("politicians").select(MP_LIST_COLUMNS).order("name"),
       ]);
       setBillsFailed(Boolean(billsRes.error));
-      setBills(billsRes.data ?? []);
+      setBills(stillListed(billsRes.data));
       setPoliticians(politiciansRes.data ?? []);
       setLoadingBills(false);
     }
@@ -634,10 +636,11 @@ export default function VotingRecords({ initialMp = null, initialBill = null, in
       <div style={{ marginTop: 32 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, fontFamily: FONT_DISPLAY, fontSize: 20, fontWeight: 600, color: COLORS.ink }}>
           <IconBills size={18} />
-          Bills going through Parliament
+          Bills in Parliament
         </div>
         <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, marginTop: 8, marginBottom: 16, lineHeight: 1.5 }}>
           Tap any bill for its full summary, sponsor, and how MPs and parties voted on it.
+          <AiNote style={{ marginTop: 6 }} />
         </div>
 
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 18 }}>
@@ -672,7 +675,7 @@ export default function VotingRecords({ initialMp = null, initialBill = null, in
             <DownloadCsvButton
               label="Download these bills as a spreadsheet" slug="bills" rows={billsShown}
               columns={[
-                { header: "Bill", key: "short_title" }, { header: "Stage", key: "current_stage" }, { header: "House", key: "current_house" }, { header: "Department", key: "sponsoring_department" },
+                { header: "Bill", key: "short_title" }, { header: "Stage", value: stageText }, { header: "House", key: "current_house" }, { header: "Department", key: "sponsoring_department" },
                 { header: "Now law", value: (b) => (b.is_act ? "Yes" : "No") }, { header: "Defeated", value: (b) => (b.is_defeated ? "Yes" : "No") },
                 { header: "Last updated", value: (b) => String(b.last_updated ?? "").slice(0, 10) }, { header: "Link", key: "source_url" },
               ]}

@@ -11,6 +11,7 @@ import { categoriseBill, matchBillForVote } from "../lib/bills";
 import { withScrollPreserved } from "../lib/preserveScroll";
 import { CardShell } from "./MpCards";
 import { FOLD } from "../lib/foldMotion";
+import { stillListed } from "../lib/billStatus";
 
 // Loaded when first shown: it brings the written line for every vote with it.
 const VoteTitle = lazy(() => import("./VoteTitle"));
@@ -98,10 +99,10 @@ export function MoneyAndVotesBox({ politician, interests }) {
     async function load() {
       const [{ data: v }, { data: b }] = await Promise.all([
         supabase.from("voting_records").select("division_id, title, date, voted_aye").eq("politician_id", politician.id),
-        supabase.from("bills").select("short_title, sponsoring_department"),
+        supabase.from("bills").select("short_title, sponsoring_department, current_stage"),
       ]);
       setVotes(v ?? []);
-      setBills(b ?? []);
+      setBills(stillListed(b));
     }
     load();
   }, [politician.id]);

@@ -2,6 +2,7 @@ import { billLine } from "./billLine";
 import { plainSentence } from "./billPlain";
 import { isLay } from "./lay";
 import { billInShort } from "./plainFallback";
+import { END_LABEL, billEnd } from "./billStatus";
 
 // A short "what is this bill for?" line. Where a hand-written plain-English
 // description exists it's used; otherwise the bill's own official long title
@@ -38,8 +39,9 @@ export function summariseBill(bill) {
   const summary = hand ?? (auto && isLay(auto, { maxSentence: 60 }) ? auto : billInShort(bill));
 
   const context = [];
-  if (bill.is_act) context.push("Became law");
-  else if (bill.is_defeated) context.push("Defeated");
+  const end = billEnd(bill);
+  if (end === "act") context.push("Became law");
+  else if (end) context.push(END_LABEL[end]);
   else if (bill.current_stage) context.push(`Now at ${bill.current_stage}${bill.current_house ? ` in the ${bill.current_house}` : ""}`);
   if (bill.sponsoring_department) context.push(`brought by ${bill.sponsoring_department}`);
 

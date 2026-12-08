@@ -8,6 +8,7 @@ import { getWatchlist, getLastChecked, setLastChecked } from "../lib/watchlist";
 import { getWatchedBills, removeWatchedBill, billChange, markBillsSeen } from "../lib/billWatch";
 import { IconStar } from "./icons";
 import { LoadFailedNote } from "./MpCards";
+import { END_SENTENCE, billEnd, stillListed } from "../lib/billStatus";
 
 // Loaded when first shown: it brings the written line for every vote with it.
 const VoteTitle = lazy(() => import("./VoteTitle"));
@@ -104,7 +105,7 @@ function BillWatchCard({ row, onSelectBill, onRemove }) {
         <span style={{ fontFamily: FONT_DISPLAY, fontSize: 17, color: COLORS.ink }}>{title}</span>
       </button>
       <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: change ? COLORS.ink : COLORS.inkSoft, lineHeight: 1.5 }}>
-        {!current ? "This bill is no longer listed." : change?.becameLaw ? "It has become law." : change?.defeated ? "It was defeated." : change ? <>Moved from <b>{change.from ?? "an earlier stage"}</b> to <b>{change.to ?? "a new stage"}</b>{change.updated ? <> · {formatDate(change.updated)}</> : null}.</> : <>No change since you last looked. It is at <b>{current.current_stage ?? "an unknown stage"}</b>.</>}
+        {!current ? "This bill is no longer listed." : billEnd(current) ? END_SENTENCE[billEnd(current)] : change ? <>Moved from <b>{change.from ?? "an earlier stage"}</b> to <b>{change.to ?? "a new stage"}</b>{change.updated ? <> · {formatDate(change.updated)}</> : null}.</> : <>No change since you last looked. It is at <b>{current.current_stage ?? "an unknown stage"}</b>.</>}
       </div>
       <button onClick={() => onRemove(entry.bill_id)} style={{ marginTop: 10, background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: FONT_BODY, fontSize: 12.5, fontWeight: 700, color: readable("#9C3B3B") }}>Stop following</button>
     </div>
@@ -124,12 +125,13 @@ export default function WatchlistDigest({ onSelectPolitician, onSelectBill }) {
         if (cancelled) return;
         // A failed request must not look like "nothing moved", and the baseline must not move, or what was missed would never be shown.
         if (error) { setBillsFailed(true); return; }
+        const found = stillListed(data);
         const rows = watched.map((entry) => {
-          const current = (data ?? []).find((c) => c.bill_id === entry.bill_id) ?? null;
+          const current = found.find((c) => c.bill_id === entry.bill_id) ?? null;
           return { entry, current, change: billChange(entry, current) };
         }).sort((a, b) => Number(!!b.change) - Number(!!a.change));
         setBillRows(rows);
-        markBillsSeen(data ?? []);
+        markBillsSeen(found);
       })
       .catch(() => { if (!cancelled) setBillsFailed(true); });
     return () => { cancelled = true; };

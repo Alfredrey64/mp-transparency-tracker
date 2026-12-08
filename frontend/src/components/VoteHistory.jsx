@@ -8,6 +8,7 @@ import { summariseBill, billSearchUrl } from "../lib/billSummary";
 import VoteItem from "./VoteItem";
 import Unfold from "./Unfold";
 import BillMore from "./BillMore";
+import AiNote from "./AiNote";
 
 // One MP's votes, grouped by bill so a bill with twenty votes is one card. The votes on the whole bill come first; votes on single changes to it
 // are folded away when there are more than a few, and votes about how debates are run are kept together at the end.
@@ -78,6 +79,7 @@ export default function VoteHistory({ votes, bills, party }) {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      <AiNote />
       {groups.map((g, i) =>
         g.billName ? (
           <BillCard key={g.key} group={g} bill={matchBillForVote(g.firstTitle, bills)} party={party} index={i} />

@@ -14,6 +14,8 @@ import { plainSentence } from "../lib/billPlain";
 import BillMore from "./BillMore";
 import "../compare.css";
 import CloseX from "./CloseX";
+import { stillListed } from "../lib/billStatus";
+import AiNote from "./AiNote";
 
 const MAX_COMPARE = 3;
 const NO_PARTY_MAJORITY_CONCEPT = ["independent", "speaker"];
@@ -454,7 +456,7 @@ export default function ComparePoliticians() {
       .from("politicians")
       .select("id, name, party, party_colour, constituency, thumbnail_url, cabinet_role, parliament_member_id, ipsa_expenses")
       .then(({ data }) => setPoliticians(data ?? []));
-    supabase.from("bills").select("bill_id, short_title, long_title, is_act, is_defeated").then(({ data }) => setBills(data ?? []));
+    supabase.from("bills").select("bill_id, short_title, long_title, current_stage, is_act, is_defeated").then(({ data }) => setBills(stillListed(data)));
     import("../data/mpCareers.json").then((m) => setCareers(m.default.mps)).catch(() => setCareers(null));
   }, []);
 
@@ -540,6 +542,7 @@ export default function ComparePoliticians() {
               {selected.length >= 2
                 ? "The most recent Commons divisions where every selected MP has a recorded vote, so you can see whether they actually agreed. Tap any row for the full detail."
                 : "Their most recent recorded Commons votes. Add a second MP above to see whether they'd have agreed."}
+              <AiNote style={{ marginTop: 6 }} />
             </div>
             {voteComparisons.length === 0 ? (
               <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, padding: "12px 0" }}>

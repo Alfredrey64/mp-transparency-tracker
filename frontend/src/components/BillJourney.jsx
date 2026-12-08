@@ -9,6 +9,7 @@ import { billLine } from "../lib/billLine";
 import "../billcap.css";
 import { watchSize } from "../lib/watchWidth";
 import { FOLD } from "../lib/foldMotion";
+import { billEnd } from "../lib/billStatus";
 
 // A real institutional fact, not a decorative choice: Commons benches are
 // green, Lords benches are red, and that colour-coding is how the two
@@ -35,13 +36,16 @@ function bucketBills(bills) {
   };
   const assent = [];
   const other = [];
+  const stopped = []; // defeated, withdrawn or out of time: not at any stage any more
   for (const b of bills) {
-    if (b.is_act) { assent.push(b); continue; }
+    const end = billEnd(b);
+    if (end === "act") { assent.push(b); continue; }
+    if (end) { stopped.push(b); continue; }
     const stage = normalizeStage(b.current_stage);
     if (!stage || (b.current_house !== "Commons" && b.current_house !== "Lords")) { other.push(b); continue; }
     tracks[b.current_house][stage].push(b);
   }
-  return { tracks, assent, other };
+  return { tracks, assent, other, stopped };
 }
 
 const revealParent = { hidden: {}, visible: { transition: { staggerChildren: 0.05 } } };
@@ -252,7 +256,7 @@ function Caption({ steps, stepIndex, route, first, started, playing, onScreen, o
 export function BillJourney({ bills }) {
   const [selected, setSelected] = useState(null); // { house, stageKey, bills }
 
-  const { tracks, assent, other } = useMemo(() => bucketBills(bills), [bills]);
+  const { tracks, assent, other, stopped } = useMemo(() => bucketBills(bills), [bills]);
 
   function handleSelect(house, stageKey, list) {
     const key = `${house}:${stageKey}`;
@@ -280,6 +284,12 @@ export function BillJourney({ bills }) {
           <span>
             <strong style={{ color: COLORS.ink, fontFamily: FONT_MONO }}>{other.length}</strong> between Houses or at a
             procedural stage
+          </span>
+        )}
+        {stopped.length > 0 && (
+          <span>
+            <strong style={{ color: COLORS.ink, fontFamily: FONT_MONO }}>{stopped.length}</strong> {stopped.length === 1 ? "has" : "have"} stopped: withdrawn,
+            defeated or out of time
           </span>
         )}
       </div>

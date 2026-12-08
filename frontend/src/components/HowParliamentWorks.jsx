@@ -10,6 +10,7 @@ import { StageDeck, Layers, Houses, MpJob } from "./HowParlParts";
 import BillRoute from "./BillRoute";
 import { usePhone } from "../lib/usePhone";
 import GovernmentTiers from "./GovernmentTiers";
+import AgendaPower from "./AgendaPower";
 import CrownArt from "./story/CrownArt";
 import { MEDIAN_SALARY } from "../data/referenceFigures";
 
@@ -509,6 +510,8 @@ export default function HowParliamentWorks() {
           color="#7A4B63"
           route
         />
+
+        <AgendaPower />
 
         <DiagramSection
           id="elections"
