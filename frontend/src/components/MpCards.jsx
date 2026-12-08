@@ -20,6 +20,7 @@ import BillMore from "./BillMore";
 // profile is open.
 
 const VoteTitle = lazy(() => import("./VoteTitle"));
+const PartyBadge = lazy(() => import("./PartyBadge"));
 
 // Used to be a bare hairline rule between sections — a dozen of them down
 // one column read as one continuous sheet rather than a stack of boxes.
@@ -234,7 +235,6 @@ export function VotingSummaryBox({ politician, onNavigate }) {
   const [votes, setVotes] = useState(null);
   const [bills, setBills] = useState(null);
   const [failed, setFailed] = useState(false);
-  const hasPartyMajorityConcept = !NO_PARTY_MAJORITY_CONCEPT.includes((politician.party ?? "").toLowerCase());
 
   useEffect(() => {
     async function load() {
@@ -300,13 +300,12 @@ export function VotingSummaryBox({ politician, onNavigate }) {
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {votes.map((v, i) => {
-          const againstParty = hasPartyMajorityConcept && v.voted_with_party_majority === false;
           const bill = billByVote?.get(v.title);
           return (
             <div
               key={i}
               style={{
-                borderLeft: `3px solid ${againstParty ? "#9C3B3B" : COLORS.hairline}`,
+                borderLeft: `3px solid ${COLORS.hairline}`,
                 paddingLeft: 10,
                 paddingBottom: i < votes.length - 1 ? 8 : 0,
                 borderBottom: i < votes.length - 1 ? `1px solid ${COLORS.hairline}` : "none",
@@ -338,17 +337,9 @@ export function VotingSummaryBox({ politician, onNavigate }) {
                   {v.voted_aye ? "Voted for" : "Voted against"}
                 </span>
                 <span style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft }}>{formatDate(v.date)}</span>
-                {againstParty && (
-                  <span
-                    style={{
-                      fontFamily: FONT_BODY, fontWeight: 700, fontSize: 12.5, textTransform: "uppercase",
-                      letterSpacing: "0.04em", padding: "2px 7px", borderRadius: 999,
-                      background: "#F3E4E2", color: readable("#9C3B3B"),
-                    }}
-                  >
-                    Against party
-                  </span>
-                )}
+                <Suspense fallback={null}>
+                  <PartyBadge vote={v} party={politician.party} />
+                </Suspense>
               </div>
             </button>
             {bill && <BillMore bill={bill} />}

@@ -191,8 +191,8 @@ export default function StartHere({ onNavigate, onNavigateForMp, onViewProfile }
 
         <Step n={3} title="See how they vote">
           <p style={body}>
-            Every recorded vote is listed, each in plain words: what voting for it would do, who proposed it and whether it passed. “Against party” means they voted against
-            the majority of their own party, which isn't the same as breaking a whip.
+            Every recorded vote is listed, each in plain words: what voting for it would do, who proposed it and whether it passed. Each also says whether they voted in line with their
+            party or, in red, against it. That compares them with most of their party's MPs, which isn't the same as breaking a whip.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
             <ActionButton disabled={!ready} onClick={() => onNavigateForMp?.("voting", mp)}>{ready ? `See ${name}'s votes` : "Pick your MP in step 1"}</ActionButton>

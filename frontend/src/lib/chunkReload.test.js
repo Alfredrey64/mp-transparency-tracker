@@ -90,3 +90,35 @@ describe("clearSavedFiles and reloadForUpdate", () => {
     await expect(clearSavedFiles({})).resolves.toBeUndefined();
   });
 });
+
+describe("with no connection", () => {
+  const storage = () => { const data = new Map(); return { getItem: (k) => data.get(k) ?? null, setItem: (k, v) => data.set(k, v) }; };
+  const saved = (extra) => {
+    const unregister = vi.fn();
+    const del = vi.fn();
+    return { unregister, del, win: { navigator: { serviceWorker: { getRegistrations: async () => [{ unregister }] } }, caches: { keys: async () => ["a"], delete: del }, location: { reload: vi.fn() }, ...extra } };
+  };
+
+  it("keeps the saved copies and does not reload when the browser says it is offline", async () => {
+    const { win, unregister, del } = saved();
+    win.navigator.onLine = false;
+    expect(reloadForUpdate(win, storage())).toBe(false);
+    await clearSavedFiles(win);
+    expect(win.location.reload).not.toHaveBeenCalled();
+    expect(unregister).not.toHaveBeenCalled();
+    expect(del).not.toHaveBeenCalled();
+  });
+
+  it("keeps the saved copies when the site cannot be reached, even if the browser thinks it is online", async () => {
+    const { win, unregister, del } = saved({ fetch: async () => { throw new TypeError("Failed to fetch"); } });
+    await clearSavedFiles(win);
+    expect(unregister).not.toHaveBeenCalled();
+    expect(del).not.toHaveBeenCalled();
+  });
+
+  it("clears them when the site answers", async () => {
+    const { win, del } = saved({ fetch: async () => ({ ok: true }) });
+    await clearSavedFiles(win);
+    expect(del).toHaveBeenCalled();
+  });
+});

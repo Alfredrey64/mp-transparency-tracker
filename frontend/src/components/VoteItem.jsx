@@ -4,13 +4,15 @@ import { useState } from "react";
 import { commonsLine, kindNote, outcome } from "../lib/voteLines";
 import { formatDate } from "../lib/format";
 import Unfold from "./Unfold";
+import PartyBadge from "./PartyBadge";
 import "../votes.css";
 
 export function ForAgainst({ aye }) {
   return <span className={`vt-way ${aye ? "vt-for" : "vt-against"}`}>{aye ? "For" : "Against"}</span>;
 }
 
-export default function VoteItem({ vote, party = false, badge = null }) {
+// `party` is the MP's party name; without it no comparison is shown.
+export default function VoteItem({ vote, party = null }) {
   const [open, setOpen] = useState(false);
   const { line, by, vague } = commonsLine(vote);
   const result = outcome(vote.aye_count, vote.no_count);
@@ -18,6 +20,7 @@ export default function VoteItem({ vote, party = false, badge = null }) {
     <div className="vt-item">
       <ForAgainst aye={vote.voted_aye} />
       <div className="vt-body">
+        {party && <PartyBadge vote={vote} party={party} />}
         <p className="vt-line">{line}</p>
         <p className="vt-meta">
           {by && <span>Proposed by {by.charAt(0) === "A" ? `a${by.slice(1)}` : by.replace(/^The /, "the ")}</span>}
@@ -26,8 +29,6 @@ export default function VoteItem({ vote, party = false, badge = null }) {
         </p>
         {vague && <p className="vt-vague">Parliament has not published a short account of what this one would change.</p>}
         <p className="vt-foot">
-          {badge}
-          {party && vote.voted_with_party_majority === false && <b className="vt-rebel">Voted against their party</b>}
           <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}>{open ? "Less" : "More about this vote"}</button>
         </p>
         <Unfold open={open}>

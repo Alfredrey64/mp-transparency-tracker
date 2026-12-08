@@ -16,7 +16,7 @@ import Unfold from "./Unfold";
 const card = { background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 12, padding: 16, fontFamily: FONT_BODY };
 const MARK = { kept: "✓", against: "✕", mixed: "±", none: "–" };
 
-function PromiseRow({ check, url }) {
+function PromiseRow({ check, url, party }) {
   return (
     <li className={`vt-promise vt-v-${check.verdict}`}>
       <p className="vt-verdict"><span aria-hidden="true">{MARK[check.verdict]}</span>{VERDICTS[check.verdict]}</p>
@@ -24,13 +24,13 @@ function PromiseRow({ check, url }) {
         {check.promise}
         {url && <a href={`${url}#page=${check.page}`} target="_blank" rel="noreferrer">manifesto p. {check.page} ↗</a>}
       </p>
-      {check.votes.map((v) => <VoteItem key={v.division_id} vote={v} />)}
+      {check.votes.map((v) => <VoteItem key={v.division_id} vote={v} party={party} />)}
     </li>
   );
 }
 
 // What the party said in one policy area, with this MP's votes on bills in that area folded underneath.
-function Area({ section }) {
+function Area({ section, party }) {
   const [open, setOpen] = useState(false);
   return (
     <div style={card}>
@@ -46,7 +46,7 @@ function Area({ section }) {
             {open ? "Hide" : "Show"} {section.votes.length} {section.votes.length === 1 ? "vote" : "votes"} on {section.category} bills
           </button>
           <Unfold open={open}>
-            <div>{section.votes.map((v) => <VoteItem key={v.division_id} vote={v} />)}</div>
+            <div>{section.votes.map((v) => <VoteItem key={v.division_id} vote={v} party={party} />)}</div>
           </Unfold>
         </>
       )}
@@ -62,7 +62,7 @@ export function ManifestoTabContent({ politician }) {
   useEffect(() => {
     async function load() {
       const [{ data: v, error: ve }, { data: b, error: be }] = await Promise.all([
-        supabase.from("voting_records").select("division_id, title, date, voted_aye, aye_count, no_count, source_url").eq("politician_id", politician.id),
+        supabase.from("voting_records").select("division_id, title, date, voted_aye, voted_with_party_majority, aye_count, no_count, source_url").eq("politician_id", politician.id),
         supabase.from("bills").select("short_title, long_title, sponsoring_department"),
       ]);
       if (ve || be) { setFailed(true); return; }
@@ -125,7 +125,7 @@ export function ManifestoTabContent({ politician }) {
               {checks.length ? `None of the promises checked here has had a vote from ${surname} yet.` : `No Commons vote has been matched to one of ${manifesto.shortName}'s promises yet.`}
             </p>
           )}
-          {checks.length > 0 && <ul className="vt-promises">{checks.map((c) => <PromiseRow key={c.promise} check={c} url={url} />)}</ul>}
+          {checks.length > 0 && <ul className="vt-promises">{checks.map((c) => <PromiseRow key={c.promise} check={c} url={url} party={politician.party} />)}</ul>}
           <p style={{ fontSize: 12, color: COLORS.inkSoft, lineHeight: 1.55, margin: "10px 0 0" }}>
             Only votes that a promise clearly covers are counted, so most promises are not listed. A vote can have more than one reason: an MP may
             support an aim but object to how a bill goes about it.
@@ -142,7 +142,7 @@ export function ManifestoTabContent({ politician }) {
         </a>
       </div>
 
-      {areas.map((section) => <Area key={section.heading} section={section} />)}
+      {areas.map((section) => <Area key={section.heading} section={section} party={politician.party} />)}
 
       {!loading && !manifesto.sections && manifesto.highlights?.length > 0 && (
         <div style={card}>

@@ -1,7 +1,7 @@
 // fetch-votes.js
 //
 // What this does, in plain terms:
-// 1. Fetches a list of the most recent Commons divisions (votes)
+// 1. Fetches the Commons divisions (votes) back to the oldest one already saved
 // 2. For each division, fetches the full result — which lists every MP
 //    and how they voted (Aye/No), including tellers
 // 3. Works out, for each MP, whether they voted with or against the
@@ -16,6 +16,8 @@
 import "dotenv/config";
 import { createClient } from "@supabase/supabase-js";
 import { fetchRetry } from "./httpFetch.js";
+import { partyLine } from "./partyLine.js";
+import { recentDivisionIds } from "./divisionPages.js";
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
@@ -24,15 +26,19 @@ const supabase = createClient(
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const DIVISIONS_TO_FETCH = 100;
-
-// ---- Step 1: get a list of the most recent division IDs ----
-async function fetchRecentDivisionIds() {
-  const url = `https://commonsvotes-api.parliament.uk/data/divisions.json/search?queryParameters.take=${DIVISIONS_TO_FETCH}`;
+// ---- Step 1: every division back to the oldest one already saved, so that all of them are worked out by the same rules ----
+async function fetchDivisionPage(skip) {
+  const url = `https://commonsvotes-api.parliament.uk/data/divisions.json/search?queryParameters.take=25&queryParameters.skip=${skip}`;
   const res = await fetchRetry(url);
   if (!res.ok) throw new Error(`Divisions list API error: ${res.status}`);
   const data = await res.json();
   return data.map((d) => d.DivisionId);
+}
+
+async function oldestSavedDivision() {
+  const { data, error } = await supabase.from("voting_records").select("division_id").order("division_id", { ascending: true }).limit(1);
+  if (error) throw error;
+  return data?.[0]?.division_id ?? null;
 }
 
 // ---- Step 2: get the full detail (including Ayes/Noes) for one division ----
@@ -46,34 +52,20 @@ async function fetchDivisionDetail(divisionId) {
 // ---- Step 3: turn a division's Ayes/Noes/Tellers into vote rows, with party-majority flag ----
 function buildVoteRows(division, memberIdToPolitician) {
   const votesByMember = new Map(); // parliament_member_id -> true (aye) / false (no)
+  const partyThen = new Map(); // parliament_member_id -> party when the vote was held, so a later switch changes nothing
 
-  for (const m of division.Ayes ?? []) votesByMember.set(m.MemberId, true);
-  for (const m of division.AyeTellers ?? []) votesByMember.set(m.MemberId, true);
-  for (const m of division.Noes ?? []) votesByMember.set(m.MemberId, false);
-  for (const m of division.NoTellers ?? []) votesByMember.set(m.MemberId, false);
-
-  // Work out each party's majority vote in this division, using only MPs we track
-  const partyTallies = new Map(); // party -> { aye: n, no: n }
-  for (const [memberId, votedAye] of votesByMember.entries()) {
-    const politician = memberIdToPolitician.get(memberId);
-    if (!politician?.party) continue;
-    const tally = partyTallies.get(politician.party) ?? { aye: 0, no: 0 };
-    votedAye ? tally.aye++ : tally.no++;
-    partyTallies.set(politician.party, tally);
+  for (const [list, aye] of [[division.Ayes, true], [division.AyeTellers, true], [division.Noes, false], [division.NoTellers, false]]) {
+    for (const m of list ?? []) {
+      votesByMember.set(m.MemberId, aye);
+      partyThen.set(m.MemberId, m.Party);
+    }
   }
-  const partyMajority = new Map(); // party -> true (aye majority) / false (no majority) / null (tie)
-  for (const [party, tally] of partyTallies.entries()) {
-    if (tally.aye === tally.no) partyMajority.set(party, null);
-    else partyMajority.set(party, tally.aye > tally.no);
-  }
+  const withParty = partyLine(division.DivisionId, [...votesByMember].map(([memberId, aye]) => [partyThen.get(memberId), aye]));
 
   const rows = [];
   for (const [parliamentMemberId, votedAye] of votesByMember.entries()) {
     const politician = memberIdToPolitician.get(parliamentMemberId);
     if (!politician) continue; // not a current MP we track
-    const majority = politician.party ? partyMajority.get(politician.party) : null;
-    const votedWithParty = majority === null || majority === undefined ? null : votedAye === majority;
-
     rows.push({
       politician_id: politician.id,
       division_id: division.DivisionId,
@@ -82,7 +74,7 @@ function buildVoteRows(division, memberIdToPolitician) {
       voted_aye: votedAye,
       aye_count: division.AyeCount ?? null,
       no_count: division.NoCount ?? null,
-      voted_with_party_majority: votedWithParty,
+      voted_with_party_majority: withParty(partyThen.get(parliamentMemberId), votedAye),
       source_url: `https://commonsvotes-api.parliament.uk/data/division/${division.DivisionId}.json`,
     });
   }
@@ -90,10 +82,10 @@ function buildVoteRows(division, memberIdToPolitician) {
 }
 
 async function main() {
-  // Build a lookup: parliament_member_id -> { id (our row id), party }
+  // Build a lookup: parliament_member_id -> { id (our row id) }
   const { data: politicians, error } = await supabase
     .from("politicians")
-    .select("id, parliament_member_id, party");
+    .select("id, parliament_member_id");
   if (error) throw error;
 
   const memberIdToPolitician = new Map(
@@ -102,7 +94,7 @@ async function main() {
   console.log(`Loaded ${politicians.length} known MPs.\n`);
 
   console.log("Fetching list of recent divisions...");
-  const divisionIds = await fetchRecentDivisionIds();
+  const divisionIds = await recentDivisionIds(fetchDivisionPage, await oldestSavedDivision());
   console.log(`Found ${divisionIds.length} recent divisions.\n`);
 
   let totalVoteRows = 0;

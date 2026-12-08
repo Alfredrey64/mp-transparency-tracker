@@ -54,7 +54,7 @@ function BillCard({ group, bill, party, index }) {
   );
 }
 
-export default function VoteHistory({ votes, bills, hasPartyMajorityConcept }) {
+export default function VoteHistory({ votes, bills, party }) {
   const { groups, procedure } = useMemo(() => {
     const order = [];
     const byKey = new Map();
@@ -80,16 +80,16 @@ export default function VoteHistory({ votes, bills, hasPartyMajorityConcept }) {
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       {groups.map((g, i) =>
         g.billName ? (
-          <BillCard key={g.key} group={g} bill={matchBillForVote(g.firstTitle, bills)} party={hasPartyMajorityConcept} index={i} />
+          <BillCard key={g.key} group={g} bill={matchBillForVote(g.firstTitle, bills)} party={party} index={i} />
         ) : (
           <motion.div key={g.key} {...rise(i)} style={{ ...card, padding: "4px 18px", fontFamily: FONT_BODY }}>
-            <VoteItem vote={g.rows[0]} party={hasPartyMajorityConcept} />
+            <VoteItem vote={g.rows[0]} party={party} />
           </motion.div>
         )
       )}
       {procedure.length > 0 && (
         <div style={{ ...card, padding: "0 18px", fontFamily: FONT_BODY }}>
-          <Fold label={`${procedure.length} ${procedure.length === 1 ? "vote" : "votes"} about how debates are run`} rows={procedure} party={hasPartyMajorityConcept} />
+          <Fold label={`${procedure.length} ${procedure.length === 1 ? "vote" : "votes"} about how debates are run`} rows={procedure} party={party} />
         </div>
       )}
     </div>

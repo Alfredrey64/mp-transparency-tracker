@@ -13,4 +13,4 @@ export function promiseChecks(partyKey, votes) {
   });
 }
 
-export const VERDICTS = { kept: "Voted in line", against: "Voted the other way", mixed: "Voted both ways", none: "No vote recorded" };
+export const VERDICTS = { kept: "Voted in line with the promise", against: "Voted against party promise", mixed: "Voted both ways", none: "No vote recorded" };

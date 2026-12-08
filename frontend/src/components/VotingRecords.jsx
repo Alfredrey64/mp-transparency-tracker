@@ -515,7 +515,7 @@ function MpVotingHistory({ politician, bills, onBack }) {
         </div>
       )}
 
-      {!loading && !failed && votes.length > 0 && <VoteHistory votes={votes} bills={bills} hasPartyMajorityConcept={hasPartyMajorityConcept} />}
+      {!loading && !failed && votes.length > 0 && <VoteHistory votes={votes} bills={bills} party={politician.party} />}
     </div>
   );
 }

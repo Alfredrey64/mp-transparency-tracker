@@ -13,7 +13,11 @@
 .vt-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 12px; margin-top: 4px !important; }
 .vt-foot button, .vt-folder { background: none; border: none; padding: 4px 0; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 700; line-height: 1.4; color: var(--vt-link); text-align: left; }
 .vt-folder { font-size: 13px; padding: 10px 0; border-top: 1px solid rgba(128, 128, 128, .22); width: 100%; }
-.vt-rebel { font-weight: 700; color: var(--vt-warn); }
+.vt-badge { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; line-height: 1.35; margin-bottom: 4px; }
+.vt-badge i { display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid currentColor; font-style: normal; font-size: 10px; line-height: 1; }
+.vt-b-with { color: var(--vt-yes); }
+.vt-b-against { color: var(--vt-warn); }
+.vt-b-none { color: var(--c-ink-soft); }
 .vt-more { font-size: 12px; line-height: 1.55; padding-top: 4px; opacity: .85; }
 .vt-more p + p { margin-top: 4px; }
 .vt-more a { white-space: nowrap; }

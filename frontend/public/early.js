@@ -58,6 +58,8 @@
     el.textContent = "Trying again\u2026";
     var done = false;
     function go() { if (done) return; done = true; location.reload(); }
+    // With no connection the saved copy is all there is, so it is kept.
+    if (navigator.onLine === false) { go(); return; }
     setTimeout(go, 1500);
     try {
       var work = [];
