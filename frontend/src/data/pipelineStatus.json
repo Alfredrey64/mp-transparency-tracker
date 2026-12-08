@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-07T14:15:32.061Z",
-  "succeededCount": 56,
-  "totalCount": 60,
+  "generatedAt": "2026-12-08T15:11:24.509Z",
+  "succeededCount": 58,
+  "totalCount": 62,
   "sources": [
     {
       "label": "Financial interests",
@@ -17,6 +17,10 @@
     },
     {
       "label": "Bills",
+      "succeeded": true
+    },
+    {
+      "label": "Votes and bills checked against Parliament's own records",
       "succeeded": true
     },
     {
@@ -125,6 +129,10 @@
     },
     {
       "label": "Lords votes (how every peer voted)",
+      "succeeded": true
+    },
+    {
+      "label": "What each vote on a change to a bill was for (Bills API)",
       "succeeded": true
     },
     {

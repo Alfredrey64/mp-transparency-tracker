@@ -29,9 +29,12 @@
     "companyNumber": "11326052",
     "sicCode": "94990"
   },
-  "Communication Workers Union (CWU)": {
-    "sector": "Trade Unions",
-    "source": "donor-status"
+  "Renewable Energy Partnerships Ltd": {
+    "sector": "Construction & Property",
+    "source": "companies-house-crn",
+    "companyName": "RENEWABLE ENERGY PARTNERSHIPS LIMITED",
+    "companyNumber": "04599328",
+    "sicCode": "42220"
   },
   "Dalglen (No 1811) Limited": {
     "sector": "Construction & Property",
@@ -40,12 +43,9 @@
     "companyNumber": "SC559988",
     "sicCode": "68209"
   },
-  "Renewable Energy Partnerships Ltd": {
-    "sector": "Construction & Property",
-    "source": "companies-house-crn",
-    "companyName": "RENEWABLE ENERGY PARTNERSHIPS LIMITED",
-    "companyNumber": "04599328",
-    "sicCode": "42220"
+  "Communication Workers Union (CWU)": {
+    "sector": "Trade Unions",
+    "source": "donor-status"
   },
   "Investors In Private Capital Ltd": {
     "sector": "Other / Uncategorised",
@@ -124,13 +124,6 @@
     "companyNumber": "00791113",
     "sicCode": "46230"
   },
-  "Playscan Limited": {
-    "sector": "Construction & Property",
-    "source": "companies-house-crn",
-    "companyName": "PLAYSCAN LIMITED",
-    "companyNumber": "01966393",
-    "sicCode": "41100"
-  },
   "Jersey House (Developments) Ltd": {
     "sector": "Finance & Banking",
     "source": "companies-house-crn",
@@ -166,19 +159,19 @@
     "companyNumber": "13453522",
     "sicCode": "70229"
   },
+  "HEREFORD AND COUNTY LIBERAL CLUB COMPANY LIMITED(THE)": {
+    "sector": "Legal & Professional Services",
+    "source": "companies-house-crn",
+    "companyName": "HEREFORD AND COUNTY LIBERAL CLUB COMPANY LIMITED(THE)",
+    "companyNumber": "00031799",
+    "sicCode": "74990"
+  },
   "Rocktel Services Limited": {
     "sector": "Construction & Property",
     "source": "companies-house-crn",
     "companyName": "ROCKTEL SERVICES LIMITED",
     "companyNumber": "04120606",
     "sicCode": "68209"
-  },
-  "INTERNATIONAL CENTRE OF JUSTICE FOR PALESTINIANS": {
-    "sector": "Other / Uncategorised",
-    "source": "companies-house-crn",
-    "companyName": "INTERNATIONAL CENTRE OF JUSTICE FOR PALESTINIANS",
-    "companyNumber": "13054048",
-    "sicCode": "94920"
   },
   "A.C. WORLDWIDE GROUP LTD": {
     "sector": "Other / Uncategorised",
@@ -229,18 +222,18 @@
     "companyNumber": "03955434",
     "sicCode": "70100"
   },
-  "HEREFORD AND COUNTY LIBERAL CLUB COMPANY LIMITED(THE)": {
-    "sector": "Legal & Professional Services",
-    "source": "companies-house-crn",
-    "companyName": "HEREFORD AND COUNTY LIBERAL CLUB COMPANY LIMITED(THE)",
-    "companyNumber": "00031799",
-    "sicCode": "74990"
-  },
   "Building Societies Association": {
     "sector": "Other / Uncategorised",
     "source": "companies-house-crn",
     "companyName": "BUILDING SOCIETIES TRUST LIMITED",
     "companyNumber": "02110626",
     "sicCode": "85590"
+  },
+  "BRASSMILL PROPERTY COMPANY LIMITED": {
+    "sector": "Construction & Property",
+    "source": "companies-house-crn",
+    "companyName": "BRASSMILL PROPERTY COMPANY LIMITED",
+    "companyNumber": "12405496",
+    "sicCode": "68209"
   }
 }
