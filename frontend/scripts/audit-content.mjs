@@ -12,7 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseLongDate, staleExplainers, staleData, staleCheckedConstants, handKeptDue, dueDates, capBehind, tradeHeadlineBehind, brokenLinks, donorsWithoutProfile, report } from "./audit-content-lib.mjs";
 import { DUE } from "./content-ledger.mjs";
-import { normaliseIndividualDonorName } from "../src/lib/donorNames.js";
+import { readName } from "../src/lib/donorNameRules.js";
 import { HAND_KEPT } from "./hand-kept.mjs";
 import { yearlyOnsEditions, pinnedOnsFiles, newestOnsEdition, hbaiEndYear, pinnedHbaiSlug, newestHbaiSlug, pinnedSipriYear, newestSipriYear, editionFinding } from "./source-editions-lib.mjs";
 
@@ -180,7 +180,7 @@ async function donorGaps() {
       rows.push(...page);
       if (page.length < 1000) break;
     }
-    return donorsWithoutProfile(rows, JSON.parse(read("donorProfiles.json")), normaliseIndividualDonorName);
+    return donorsWithoutProfile(rows, JSON.parse(read("donorProfiles.json")), (name) => readName(name, { person: true }).short);
   } catch (e) { return [{ name: "Donor profiles", problem: `could not be checked (${e.message}).` }]; }
 }
 const donorGapList = process.argv.includes("--no-links") ? [] : await donorGaps();

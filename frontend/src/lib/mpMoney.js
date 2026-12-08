@@ -1,24 +1,21 @@
 // A quick money picture for one MP, worked out from their declared interests: who the money came from, how concentrated it is, and
 // which industries it sits in. Only entries with both a named source and a value count.
 
-import { getDonorSector, normalizeDonorKey } from "./donorSectors";
+import { getDonorSector } from "./donorSectors";
+import { groupByDonor, isDonorName } from "./donorIdentity";
+
+// A payment whose payer has not been filled in yet still counts towards the total, under this heading.
+export const UNNAMED_PAYER = "Paid work, payer not yet recorded";
+const nameOf = (item) => {
+  const name = item.donor_name?.trim();
+  if (!name || isDonorName(name)) return name || null;
+  return /^(payment|agreement)/i.test(name) ? UNNAMED_PAYER : null;
+};
 
 export function topSources(interests, limit = 5) {
-  const groups = new Map();
-  for (const item of interests ?? []) {
-    const name = item.donor_name?.trim();
-    const value = Number(item.value_amount);
-    if (!name || !(value > 0)) continue;
-    const key = normalizeDonorKey(name) || name.toLowerCase();
-    const g = groups.get(key) ?? { key, name, total: 0, count: 0, best: 0 };
-    g.total += value;
-    g.count += 1;
-    // Show the spelling of the biggest single entry.
-    if (value > g.best) { g.best = value; g.name = name; }
-    groups.set(key, g);
-  }
-  return [...groups.values()]
-    .map((g) => ({ key: g.key, name: g.name, total: g.total, count: g.count, sector: getDonorSector(g.name)?.sector ?? null }))
+  const counted = (interests ?? []).filter((item) => nameOf(item) && Number(item.value_amount) > 0);
+  return groupByDonor(counted, nameOf)
+    .map(({ key, name, rows }) => ({ key, name, total: rows.reduce((n, r) => n + Number(r.value_amount), 0), count: rows.length, sector: getDonorSector(name)?.sector ?? null }))
     .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name))
     .slice(0, limit);
 }
@@ -47,6 +44,7 @@ export function concentrationPhrase(profile) {
   if (!profile) return "";
   if (profile.sources === 1) return "All of it came from a single source.";
   const lead = profile.top[0];
+  if (lead.name === UNNAMED_PAYER && lead.share >= 0.5) return "Most of it is pay for work, and who paid it has not been recorded here yet.";
   if (lead.share >= 0.6) return `Most of it (${Math.round(lead.share * 100)}%) came from one source, ${lead.name}.`;
   if (profile.topThreeShare >= 0.8 && profile.sources > 3) return `Its three biggest sources account for ${Math.round(profile.topThreeShare * 100)}% of it.`;
   if (profile.sources >= 8) return `It is spread across ${profile.sources} different sources.`;

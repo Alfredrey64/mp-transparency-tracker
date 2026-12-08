@@ -1,4 +1,5 @@
 // The rules behind the weekly content check (scripts/audit-content.mjs), kept apart so they can be tested without a network or a file system.
+import { bestSpelling } from "../src/lib/donorNameRules.js";
 
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 
@@ -130,11 +131,16 @@ export function donorsWithoutProfile(rows, profiles, group, threshold = 100000) 
   const totals = new Map();
   for (const r of rows) {
     if (r.donor_status !== "Individual" || !r.donor_name || !Number.isFinite(r.value)) continue;
-    const name = group(r.donor_name);
-    totals.set(name, (totals.get(name) ?? 0) + r.value);
+    const key = group(r.donor_name);
+    const entry = totals.get(key) ?? { total: 0, spellings: [] };
+    entry.total += r.value;
+    entry.spellings.push(r.donor_name);
+    totals.set(key, entry);
   }
+  const described = new Set(Object.keys(profiles).map(group));
   return [...totals]
-    .filter(([name, total]) => total >= threshold && !profiles[name])
+    .filter(([key, { total }]) => total >= threshold && !described.has(key))
+    .map(([, { total, spellings }]) => [bestSpelling(spellings), total])
     .sort((a, b) => b[1] - a[1])
     .map(([name, total]) => ({ name, problem: `has given £${Math.round(total).toLocaleString("en-GB")} and has no profile in src/data/donorProfiles.json. Search for who they are, and add a line only if a page you read names them (leave it out otherwise), with that page as sourceUrl.` }));
 }

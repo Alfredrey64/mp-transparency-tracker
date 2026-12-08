@@ -12,6 +12,7 @@ import { fetchAllRows } from "../lib/supabasePagination";
 import { interestColumns, mpColumns } from "../lib/exportColumns";
 import DownloadCsvButton from "./DownloadCsvButton";
 import { CAREER_FILTERS, SORTS, applyCareerFilters, sortMps, careerLine } from "../lib/careerFilters";
+import { uniqueEntries } from "../lib/registerRows";
 
 const FIRST_CARDS = 48;
 const CARD_STEP = 80;
@@ -262,7 +263,7 @@ export default function PoliticianList({ onSelect, initialCareer = null }) {
             label="Download every declared interest, all MPs (CSV)"
             slug="declared-interests-all-mps"
             columns={interestColumns((i) => mpById.get(i.politician_id))}
-            loadRows={() => fetchAllRows(() => supabase.from("financial_interests").select("*").order("id"))}
+            loadRows={async () => uniqueEntries(await fetchAllRows(() => supabase.from("financial_interests").select("*").order("id")))}
           />
         </div>
       )}

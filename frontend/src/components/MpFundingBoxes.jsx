@@ -5,6 +5,7 @@ import { supabase } from "../supabaseClient";
 import { COLORS, FONT_BODY, readable } from "../theme";
 import { formatDate, ONGOING_ROLE_CATEGORIES } from "../lib/format";
 import { getDonorSector, sectorColor } from "../lib/donorSectors";
+import { sameBody } from "../lib/donorIdentity";
 import { sectorToBillCategory } from "../lib/sectorBillMapping";
 import { sectorToCommittee } from "../lib/sectorCommitteeMapping";
 import { categoriseBill, matchBillForVote } from "../lib/bills";
@@ -237,25 +238,6 @@ export function CommitteeConflictsBox({ interests, myCommittees }) {
 // "Trust", "Limited" and the like appear in hundreds of unrelated
 // organisation names, so two entries sharing only one of these wouldn't be
 // a meaningful overlap.
-const ORG_STOPWORDS = new Set([
-  "the", "ltd", "limited", "plc", "group", "llp", "inc", "co", "and", "of",
-  "committee", "association", "foundation", "trust", "international",
-  "company", "corporation", "holdings", "services", "uk",
-]);
-
-function significantWords(name) {
-  return (name ?? "")
-    .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, " ")
-    .split(/\s+/)
-    .filter((w) => w.length >= 4 && !ORG_STOPWORDS.has(w));
-}
-
-function namesOverlap(a, b) {
-  const wordsA = new Set(significantWords(a));
-  return significantWords(b).some((w) => wordsA.has(w));
-}
-
 // Cross-references two registers that never otherwise touch: an MP's own
 // declared financial interests, and the separate Cabinet Office register of
 // ministerial gifts and hospitality (only populated for MPs who hold a
@@ -270,7 +252,7 @@ export function CrossRegisterBox({ interests, gifts }) {
     for (const g of gifts) {
       if (!g.counterparty) continue;
       for (const d of donors) {
-        if (namesOverlap(d.donor_name, g.counterparty)) found.push({ donor: d, gift: g });
+        if (sameBody(d.donor_name, g.counterparty)) found.push({ donor: d, gift: g });
       }
     }
     return found;

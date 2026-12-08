@@ -11,6 +11,8 @@
 import "dotenv/config";
 import { createClient } from "@supabase/supabase-js";
 import { fetchRetry, mapLimit, tooManyFailed } from "./httpFetch.js";
+import { memberInterests, oneInterest } from "./interestsApi.js";
+import { entryRow, entryDonor, spareCopies, namesToMend } from "./interestRows.js";
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
@@ -169,48 +171,60 @@ async function saveBiographyContactAndCabinet(politicianRowId, memberId) {
   if (error) throw error;
 }
 
-// ---- Step 6: parse the "Name - £Amount" style summary text ----
-function parseSummary(summary) {
-  if (!summary) return { donorName: null, valueAmount: null };
-  const match = summary.match(/^(.*?)\s*-\s*£\s*([\d,]+(?:\.\d{1,2})?)/);
-  if (!match) return { donorName: null, valueAmount: null };
-  return {
-    donorName: match[1].trim(),
-    valueAmount: parseFloat(match[2].replace(/,/g, "")),
-  };
-}
-
 // ---- Step 7: fetch and save one MP's financial interests ----
 async function fetchAndSaveInterests(politicianRowId, memberId) {
-  const url = `https://interests-api.parliament.uk/api/v1/Interests?MemberId=${memberId}&Take=50`;
-  const res = await fetchRetry(url);
-  if (!res.ok) throw new Error(`Interests API error for member ${memberId}: ${res.status}`);
-  const data = await res.json();
-
-  const items = data.items ?? [];
+  const items = await memberInterests(memberId);
   if (items.length === 0) return 0;
 
-  const rows = items.map((item) => {
-    const v = item.value ?? item;
-    const summaryText = v.summary ?? v.interestSummary ?? null;
-    const { donorName, valueAmount } = parseSummary(summaryText);
-    return {
-      parliament_interest_id: v.id ?? null,
-      politician_id: politicianRowId,
-      category: v.category?.name ?? v.categoryName ?? null,
-      summary: summaryText,
-      donor_name: donorName,
-      value_amount: valueAmount,
-      date_registered: v.registrationDate ?? v.publishedDate ?? null,
-      source_url: v.id ? `https://interests-api.parliament.uk/api/v1/Interests/${v.id}` : null,
-    };
-  });
+  // A payment for work takes the payer's name from the job it belongs to, which may have left the published register.
+  const byId = new Map(items.map((item) => [item.id, item]));
+  for (const item of items) {
+    if (item.parentInterestId && !byId.has(item.parentInterestId)) byId.set(item.parentInterestId, await oneInterest(item.parentInterestId));
+  }
+  const rows = items.map((item) => entryRow(item, politicianRowId, byId.get(item.parentInterestId)));
 
   const { error } = await supabase
     .from("financial_interests")
     .upsert(rows, { onConflict: "parliament_interest_id" });
   if (error) throw error;
   return rows.length;
+}
+
+// ---- Step 8: put right what an earlier version saved ----
+// Entries no longer in the published register are not fetched above, but each can still be read by its number.
+async function mendSavedRows() {
+  const saved = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await supabase
+      .from("financial_interests")
+      .select("id, parliament_interest_id, donor_name, value_amount, source_url")
+      .order("id")
+      .range(from, from + 999);
+    if (error) throw error;
+    saved.push(...data);
+    if (data.length < 1000) break;
+  }
+
+  const spare = spareCopies(saved);
+  if (spare.length) {
+    const { error } = await supabase.from("financial_interests").delete().in("id", spare);
+    if (error) throw error;
+  }
+
+  let mended = 0;
+  const parents = new Map();
+  await mapLimit(namesToMend(saved), 3, async (row) => {
+    const item = await oneInterest(row.parliament_interest_id);
+    if (!item) return;
+    const parentId = item.parentInterestId;
+    if (parentId && !parents.has(parentId)) parents.set(parentId, await oneInterest(parentId));
+    const donor = entryDonor(item, parents.get(parentId));
+    const { error } = await supabase.from("financial_interests").update({ donor_name: donor }).eq("id", row.id);
+    if (error) throw error;
+    mended += 1;
+  }, { pauseMs: 100 });
+
+  console.log(`Removed ${spare.length} second copies and corrected ${mended} donor names on older entries.`);
 }
 
 // ---- Run everything ----
@@ -237,6 +251,7 @@ async function main() {
   }, { pauseMs: 100 });
 
   console.log(`\nDone. ${members.length} MPs processed, ${totalInterests} interests saved/updated, ${failed} failed.`);
+  await mendSavedRows();
   if (tooManyFailed(failed, members.length)) throw new Error(`${failed} of ${members.length} MPs failed`);
 }
 

@@ -7,8 +7,10 @@ import { everydayShort } from "../lib/everyday";
 import { m as motion, AnimatePresence } from "motion/react";
 import { supabase } from "../supabaseClient";
 import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING } from "../theme";
-import { getDonorSector, sectorColor, normalizeDonorKey, donorSectorMetadata } from "../lib/donorSectors";
+import { getDonorSector, sectorColor, donorSectorMetadata } from "../lib/donorSectors";
 import { partyColour, formatDate } from "../lib/format";
+import { donorKey, bestSpelling } from "../lib/donorIdentity";
+import { uniqueEntries } from "../lib/registerRows";
 import { PageHeader } from "./shared";
 import { GlossaryTerm } from "./GlossaryTerm";
 import { IconInfluence } from "./icons";
@@ -25,12 +27,6 @@ import Loading from "./Loading";
 const UNTAGGED_COLOR = COLORS.inkSoft;
 const UNTAGGED_LABEL = "Individuals and unclassified donors";
 
-// Some declared entries have no real donor name in the source data — just a
-// parsed fragment like "Agreement starting 08 July 2025" (usually outside
-// employment income, not a donation). The value still counts toward totals,
-// it just can't be attributed to a named donor.
-const NOT_A_REAL_DONOR = /^(agreement( starting.*)?|payment received.*|undisclosed|n\/a)$/i;
-
 export default function DonorsLobbying() {
   const [rows, setRows] = useState(null);
   const [failed, setFailed] = useState(false);
@@ -42,12 +38,12 @@ export default function DonorsLobbying() {
       const data = await fetchAllRows(() =>
         supabase
           .from("financial_interests")
-          .select("donor_name, value_amount, date_registered, politicians(id, name, party, party_colour)")
+          .select("donor_name, value_amount, date_registered, source_url, politicians(id, name, party, party_colour)")
           .not("value_amount", "is", null)
           .not("donor_name", "is", null)
           .order("id", { ascending: true })
       );
-      setRows(data);
+      setRows(uniqueEntries(data));
     }
     load().catch(() => setFailed(true));
   }, []);
@@ -86,14 +82,13 @@ export default function DonorsLobbying() {
         sectorDetail.get(sector).push({ donor: row.donor_name.trim(), mpName, partyColor: mpPartyColor, amount });
       }
 
-      const donorKey = row.donor_name.trim();
-      if (NOT_A_REAL_DONOR.test(donorKey)) continue;
-      const normKey = normalizeDonorKey(donorKey) || donorKey.toLowerCase();
-      if (!donorTotals.has(normKey)) donorTotals.set(normKey, { displayName: donorKey, total: 0, tag: null, mps: new Set() });
+      const normKey = donorKey(row.donor_name);
+      if (!normKey) continue;
+      if (!donorTotals.has(normKey)) donorTotals.set(normKey, { spellings: [], total: 0, tag: null, mps: new Set() });
       const d = donorTotals.get(normKey);
       d.total += amount;
       if (tag) d.tag = tag;
-      if (donorKey.length > d.displayName.length) d.displayName = donorKey;
+      d.spellings.push(row.donor_name);
       if (mpName) d.mps.add(mpName);
 
       if (!donorMpDetail.has(normKey)) donorMpDetail.set(normKey, []);
@@ -110,7 +105,7 @@ export default function DonorsLobbying() {
     const topDonors = [...donorTotals.entries()]
       .map(([normKey, d]) => ({
         key: normKey,
-        name: d.displayName,
+        name: bestSpelling(d.spellings),
         total: d.total,
         tag: d.tag,
         mpCount: d.mps.size,

@@ -29,6 +29,8 @@ const SCRIPTS = [
   { id: "fetch_donor_sectors", label: "Donor sector tagging" },
   { id: "fetch_party_donations", label: "Party donations" },
   { id: "fetch_party_donor_sectors", label: "Party donor sector tagging" },
+  { id: "build_donor_links", label: "Which donor spellings are the same donor" },
+  { id: "check_donors", label: "Donations checked against Parliament's register" },
   { id: "fetch_former_mps", label: "Former MPs" },
   { id: "fetch_by_elections", label: "By-elections" },
   { id: "fetch_on_this_day", label: "On this day" },

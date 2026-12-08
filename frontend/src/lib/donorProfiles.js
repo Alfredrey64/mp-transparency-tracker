@@ -1,4 +1,5 @@
 import donorProfileData from "../data/donorProfiles.json";
+import { donorKey } from "./donorIdentity";
 
 // Hand-researched, sourced descriptions for the largest named-individual
 // donors to each party — who they are, in their own public words or
@@ -6,9 +7,12 @@ import donorProfileData from "../data/donorProfiles.json";
 // small and manually curated (unlike the Companies House sector tagging,
 // there's no reliable API for "who is this person") — most donors simply
 // won't have an entry, and that's left blank rather than guessed at.
+// By the donor rather than the exact spelling, so a profile still shows when the register types the name another way.
+const byDonor = new Map(Object.entries(donorProfileData).map(([name, profile]) => [donorKey(name), profile]));
+
 export function getDonorProfile(donorName) {
   if (!donorName) return null;
-  return donorProfileData[donorName.trim()] ?? null;
+  return donorProfileData[donorName.trim()] ?? byDonor.get(donorKey(donorName)) ?? null;
 }
 
 // Several of the largest "donors" to parties aren't donors at all — they're

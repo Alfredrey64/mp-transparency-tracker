@@ -1,7 +1,7 @@
 // The pieces of the site-wide search that are not about MPs: statistics, councils and donors. Each works on a small list built once,
 // so it can run on every keystroke.
 
-import { normalizeDonorKey } from "./donorSectors";
+import { donorKey } from "./donorIdentity";
 
 const norm = (s) => String(s ?? "").toLowerCase().replace(/[^a-z0-9£%& ]/g, " ").replace(/\s+/g, " ").trim();
 const wordsOf = (q) => norm(q).split(" ").filter(Boolean);
@@ -97,7 +97,7 @@ export function buildDonorIndex(...nameLists) {
   const seen = new Map();
   for (const list of nameLists) {
     for (const name of list) {
-      const key = normalizeDonorKey(name);
+      const key = donorKey(name);
       if (!key || seen.has(key)) continue;
       seen.set(key, { name, text: norm(name) });
     }

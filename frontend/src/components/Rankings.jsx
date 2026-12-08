@@ -13,6 +13,7 @@ import { IconRankings, IconSearch } from "./icons";
 import { withScrollPreserved } from "../lib/preserveScroll";
 import Loading from "./Loading";
 import CountUp from "./CountUp";
+import { uniqueEntries } from "../lib/registerRows";
 import "../rankings.css";
 
 // Independents and the Speaker don't sit under a party whip, so "voted
@@ -348,11 +349,11 @@ export default function Rankings({ onSelectPolitician, onNavigate }) {
       const [p, v, i] = await Promise.all([
         fetchAllRows(() => supabase.from("politicians").select("id, name, party, party_colour, constituency, thumbnail_url, ipsa_expenses")),
         fetchAllRows(() => supabase.from("voting_records").select("politician_id, division_id, voted_with_party_majority")),
-        fetchAllRows(() => supabase.from("financial_interests").select("politician_id, category, value_amount")),
+        fetchAllRows(() => supabase.from("financial_interests").select("politician_id, category, value_amount, source_url").order("id")),
       ]);
       setPoliticians(p);
       setVotingRows(v);
-      setInterestRows(i);
+      setInterestRows(uniqueEntries(i));
     }
     load().catch(() => setFailed(true));
   }, []);

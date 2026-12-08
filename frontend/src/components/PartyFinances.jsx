@@ -8,7 +8,7 @@ import { supabase } from "../supabaseClient";
 import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, readable } from "../theme";
 import { getPartyDonorSector, sectorColor, partyDonorSectorMetadata } from "../lib/donorSectors";
 import { getDonorProfile, publicFundDescription } from "../lib/donorProfiles";
-import { normaliseIndividualDonorName, donorGroupingKey, preferDisplayName } from "../lib/donorNames";
+import { donorKey, bestSpelling } from "../lib/donorIdentity";
 import { fetchAllRows } from "../lib/supabasePagination";
 import { LoadFailedNote } from "./MpCards";
 import { PageHeader } from "./shared";
@@ -46,8 +46,6 @@ function ecPartyColor(name) {
   if (/traditional unionist|\btuv\b/i.test(name)) return "#4A3A8A";
   return COLORS.inkSoft;
 }
-
-const NOT_A_REAL_DONOR = /^(agreement( starting.*)?|payment received.*|undisclosed|n\/a)$/i;
 
 // A fixed hex, not COLORS.inkSoft — that resolves through a CSS var, which
 // breaks the `${color}1a` alpha-suffix trick used for the status pill's
@@ -202,20 +200,15 @@ export default function PartyFinances() {
     const partyDonors = new Map(); // party -> Map(donorKey -> {name, total})
     const sectorTotals = new Map();
     const givingBy = new Map(); // donorKey -> Map(party -> total)
+    const spellings = new Map(); // donorKey -> every spelling the register used
 
     for (const row of rows) {
       const value = row.value ?? 0;
       const rawName = row.donor_name.trim();
-      if (NOT_A_REAL_DONOR.test(rawName)) continue;
-      // The register itself is inconsistent about how a donor's name is
-      // spelled between donations — an individual with or without a title,
-      // a company with or without punctuation, sometimes in ALL CAPS.
-      // donorGroupingKey merges those into one donor instead of splitting
-      // their giving across several look-alike entries; preferDisplayName
-      // then picks the more readable of the spellings actually seen to show
-      // the reader, rather than displaying the aggressive grouping key.
-      const donorGroupKey = donorGroupingKey(rawName, row.donor_status);
-      const displayName = row.donor_status === "Individual" ? normaliseIndividualDonorName(rawName) : rawName;
+      const donorGroupKey = donorKey(rawName);
+      if (!donorGroupKey) continue;
+      if (!spellings.has(donorGroupKey)) spellings.set(donorGroupKey, []);
+      spellings.get(donorGroupKey).push(rawName);
 
       totalValue += value;
       partyTotals.set(row.party_name, (partyTotals.get(row.party_name) ?? 0) + value);
@@ -225,7 +218,6 @@ export default function PartyFinances() {
       const existing = donorMap.get(donorGroupKey);
       donorMap.set(donorGroupKey, {
         key: donorGroupKey,
-        name: preferDisplayName(existing?.name, displayName),
         total: (existing?.total ?? 0) + value,
         status: row.donor_status,
         facts: addFact(existing?.facts, row),
@@ -235,7 +227,7 @@ export default function PartyFinances() {
       given.set(row.party_name, (given.get(row.party_name) ?? 0) + value);
       givingBy.set(donorGroupKey, given);
 
-      const tag = getPartyDonorSector(displayName);
+      const tag = getPartyDonorSector(rawName);
       if (tag) {
         taggedValue += value;
         sectorTotals.set(tag.sector, (sectorTotals.get(tag.sector) ?? 0) + value);
@@ -248,7 +240,7 @@ export default function PartyFinances() {
         total,
         color: ecPartyColor(name),
         donors: [...partyDonors.get(name).values()]
-          .map((d) => ({ ...d, others: [...(givingBy.get(d.key) ?? [])].filter(([party]) => party !== name).sort((a, b) => b[1] - a[1]) }))
+          .map((d) => ({ ...d, name: bestSpelling(spellings.get(d.key)), others: [...(givingBy.get(d.key) ?? [])].filter(([party]) => party !== name).sort((a, b) => b[1] - a[1]) }))
           .sort((a, b) => b.total - a.total),
       }))
       .sort((a, b) => b.total - a.total);

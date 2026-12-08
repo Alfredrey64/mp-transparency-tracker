@@ -10,7 +10,7 @@ import { m as motion, AnimatePresence } from "motion/react";
 import { supabase } from "../supabaseClient";
 import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, readable } from "../theme";
 import { HeroBand } from "./shared";
-import { partyColour, timeInOffice, shortCategory, formatDate, initials, ONGOING_ROLE_CATEGORIES, stripTrailingAmount } from "../lib/format";
+import { partyColour, timeInOffice, shortCategory, formatDate, initials, ONGOING_ROLE_CATEGORIES, stripTrailingAmount, exactPounds } from "../lib/format";
 import { isWatched, toggleWatch } from "../lib/watchlist";
 import { withScrollPreserved } from "../lib/preserveScroll";
 
@@ -20,6 +20,7 @@ const CareerTab = lazy(() => import("./CareerTab"));
 import MpSummary from "./MpSummary";
 import MpMoneyProfile from "./MpMoneyProfile";
 import { topSources } from "../lib/mpMoney";
+import { uniqueEntries } from "../lib/registerRows";
 import DownloadCsvButton from "./DownloadCsvButton";
 import { fetchAllRows } from "../lib/supabasePagination";
 import { interestColumns, voteColumns } from "../lib/exportColumns";
@@ -98,7 +99,7 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
         .eq("politician_id", politician.id)
         .order("date_registered", { ascending: false });
       setInterestsFailed(Boolean(error));
-      setInterests(data ?? []);
+      setInterests(uniqueEntries(data));
       setLoading(false);
     }
     load();
@@ -354,7 +355,7 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
                             </div>
                             {item.value_amount && (
                               <div className="contrib-amount" style={{ color: readable(meta.color) }}>
-                                £{Number(item.value_amount).toLocaleString()}
+                                {exactPounds(item.value_amount)}
                               </div>
                             )}
                           </motion.div>

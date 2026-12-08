@@ -1,7 +1,7 @@
 // The Claims and Gifts tabs on an MP's page.
 import { ExpensesMeaning } from "./MpMeaning";
 import { COLORS, FONT_DISPLAY, FONT_BODY, FONT_MONO } from "../theme";
-import { formatDate, financialYearLabel } from "../lib/format";
+import { formatDate, financialYearLabel, exactPounds } from "../lib/format";
 import { GlossaryTerm } from "./GlossaryTerm";
 import { LoadFailedNote } from "./MpCards";
 import Loading from "./Loading";
@@ -144,7 +144,7 @@ export function GiftsTabContent({ gifts, failed }) {
             </div>
             <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, marginTop: 4 }}>
               {g.date_or_period}
-              {g.value_amount != null && ` · £${g.value_amount.toLocaleString()}`}
+              {g.value_amount != null && ` · ${exactPounds(g.value_amount)}`}
               {g.outcome && g.outcome !== "N/A" ? ` · ${g.outcome}` : ""}
             </div>
           </div>

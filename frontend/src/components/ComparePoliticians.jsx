@@ -16,6 +16,7 @@ import "../compare.css";
 import CloseX from "./CloseX";
 import { stillListed } from "../lib/billStatus";
 import AiNote from "./AiNote";
+import { uniqueEntries } from "../lib/registerRows";
 
 const MAX_COMPARE = 3;
 const NO_PARTY_MAJORITY_CONCEPT = ["independent", "speaker"];
@@ -71,7 +72,7 @@ function useComparisonData(politicianIds) {
       const entries = await Promise.all(
         politicianIds.map(async (id) => {
           const [interestsRes, votesRes] = await Promise.all([
-            supabase.from("financial_interests").select("donor_name, value_amount").eq("politician_id", id).not("value_amount", "is", null),
+            supabase.from("financial_interests").select("donor_name, value_amount, source_url").eq("politician_id", id).not("value_amount", "is", null),
             supabase
               .from("voting_records")
               .select("division_id, title, date, voted_aye, voted_with_party_majority, source_url, aye_count, no_count")
@@ -79,7 +80,7 @@ function useComparisonData(politicianIds) {
               .order("date", { ascending: false })
               .limit(80),
           ]);
-          const interests = interestsRes.data ?? [];
+          const interests = uniqueEntries(interestsRes.data);
           const totalDonations = interests.reduce((sum, r) => sum + (r.value_amount ?? 0), 0);
 
           const bySector = new Map();

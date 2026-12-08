@@ -15,7 +15,7 @@ describe("topSources", () => {
     const s = topSources(rows);
     expect(s.map((x) => x.total)).toEqual([4000, 500]);
     expect(s[0].count).toBe(2);
-    expect(s[0].name).toBe("ACME Limited");
+    expect(s[0].name).toBe("Acme Ltd");
   });
   it("ignores entries with no source or no value", () => {
     expect(topSources([{ donor_name: "", value_amount: 5 }, { donor_name: "X" }])).toEqual([]);
@@ -38,7 +38,7 @@ describe("moneyProfile", () => {
 
 describe("concentrationPhrase", () => {
   it("says so when one source dominates", () => {
-    expect(concentrationPhrase(moneyProfile(rows))).toMatch(/^Most of it \(89%\) came from one source, ACME Limited/);
+    expect(concentrationPhrase(moneyProfile(rows))).toMatch(/^Most of it \(89%\) came from one source, Acme Ltd/);
   });
   it("handles a single source and many sources", () => {
     expect(concentrationPhrase(moneyProfile([{ donor_name: "A", value_amount: 5 }]))).toBe("All of it came from a single source.");

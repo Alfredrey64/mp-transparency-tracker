@@ -378,6 +378,12 @@ export default function Methodology({ onNavigate }) {
           </p>
           <ul style={{ margin: 0, padding: 0, listStyle: "none" }}>
             <CaveatItem>
+              <strong>Who gave the money:</strong> both registers type donors' names by hand. The site treats spellings as one donor when they differ
+              only in a title, a middle name or initial, punctuation or a company ending, when the registers give them the same company number, or when
+              a typing mistake has been checked by hand. Two different people with the same name cannot be told apart, because the registers do not
+              publish enough to do it, and a few spellings of one donor may still be listed separately.
+            </CaveatItem>
+            <CaveatItem>
               <strong>Donor industry tagging (Donors & Lobbying, Companies House):</strong> a declared donor's name is
               matched against Companies House by name similarity. Names with a personal title (Mr, Dr, Lord…) are
               excluded outright as individuals; everything else only counts as a match if the company is currently

@@ -1,3 +1,10 @@
+// An amount as the register gives it: whole pounds as £1,338, anything else with both pence figures (£41.40, not £41.4).
+export function exactPounds(amount) {
+  const n = Number(amount);
+  const places = Number.isInteger(n) ? 0 : 2;
+  return `£${n.toLocaleString("en-GB", { minimumFractionDigits: places, maximumFractionDigits: places })}`;
+}
+
 export function formatDate(dateStr) {
   if (!dateStr) return null;
   const d = new Date(dateStr);

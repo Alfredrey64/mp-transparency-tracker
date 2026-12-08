@@ -51,7 +51,7 @@ describe("page groups in the menus", () => {
 describe("the five headings of the top menu", () => {
   const headingOf = (page) => MENU.find((m) => m.groups.some((g) => g.items.some((i) => i.key === hubLead(page))))?.key;
   it("are named for what a visitor wants to do", () => {
-    expect(MENU.map((m) => m.label)).toEqual(["Your area", "How MPs behave", "Money", "How it works", "Numbers"]);
+    expect(MENU.map((m) => m.label)).toEqual(["How it works", "Your area", "How MPs behave", "Money", "Numbers"]);
   });
   it("hold every page of the menus once, whichever heading it sits under", () => {
     const all = SECTIONS.flatMap((s) => s.items).filter((i) => i.key !== "start" && !i.standalone).map((i) => hubLead(i.key));

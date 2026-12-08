@@ -12,6 +12,7 @@ import { historyRows } from "./councils";
 import { policeFor, mayorFor, devolvedFor, holyroodSeatAt } from "./areaReps";
 import { seatProfile, councilTaxProfile, neighbourhoodRank, censusFacts, placeFacts, whoDoesWhat, responsibilities, nextContests, seatMapProfile, councilYears, ageProfile, homesAndCrime } from "./areaProfile";
 import { stillListed } from "./billStatus";
+import { uniqueEntries } from "./registerRows";
 
 const soft = (p) => Promise.resolve(p).catch(() => null);
 
@@ -91,7 +92,7 @@ export function useAreaExtras(data) {
         soft(supabase.from("bills").select("bill_id, short_title, long_title, current_stage, current_house, sponsoring_department, is_act, is_defeated, source_url, last_updated").eq("sponsor_member_id", mp.parliament_member_id).order("last_updated", { ascending: false }).limit(5)),
         soft(supabase.from("committees").select("id, name, members")),
       ]).then(([votes, bills, committees]) => put({ doing: doingFromRows({ mp, votes: votes?.data, bills: stillListed(bills?.data), committees: committees?.data }) }));
-      soft(supabase.from("financial_interests").select("category, donor_name, value_amount, date_registered").eq("politician_id", mp.id)).then((res) => put({ interests: res?.error ? null : res?.data ?? null }));
+      soft(supabase.from("financial_interests").select("category, donor_name, value_amount, date_registered, source_url").eq("politician_id", mp.id)).then((res) => put({ interests: res?.error ? null : res?.data ? uniqueEntries(res.data) : null }));
     } else put({ doing: null, interests: null });
     return () => { alive = false; };
   }, [r, council, county, mp]);

@@ -9,6 +9,7 @@ import { withScrollPreserved } from "../lib/preserveScroll";
 import Loading from "./Loading";
 import { LoadFailedNote } from "./MpCards";
 import { FOLD } from "../lib/foldMotion";
+import { uniqueEntries } from "../lib/registerRows";
 
 // This is a company-first view of the same underlying data shown elsewhere
 // on this page donor-first (grouped by MP and by industry sector). Here we
@@ -28,14 +29,14 @@ function useDonorCompanies() {
       const data = await fetchAllRows(() =>
         supabase
           .from("financial_interests")
-          .select("donor_name, value_amount, date_registered, politicians(name, party, party_colour)")
+          .select("donor_name, value_amount, date_registered, source_url, politicians(name, party, party_colour)")
           .not("value_amount", "is", null)
           .not("donor_name", "is", null)
           .order("id", { ascending: true })
       );
 
       const byCompany = new Map(); // companyNumber -> aggregate
-      for (const row of data ?? []) {
+      for (const row of uniqueEntries(data)) {
         const tag = getDonorSector(row.donor_name);
         if (!tag || tag.source !== "companies-house") continue;
 

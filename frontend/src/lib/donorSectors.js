@@ -3,6 +3,7 @@ import donorSectorMeta from "../data/donorSectorsMeta.json";
 import partyDonorSectorData from "../data/partyDonorSectors.json";
 import partyDonorSectorMeta from "../data/partyDonorSectorsMeta.json";
 import { COLORS } from "../theme";
+import { donorKey } from "./donorIdentity";
 
 export const SECTOR_COLORS = {
   "Energy & Oil/Gas": "#B5533C",
@@ -30,24 +31,11 @@ export function sectorColor(sector) {
 
 export const donorSectorMetadata = donorSectorMeta;
 
-// Same normalisation as fetch-donor-sectors.js, so name variants like
-// "Silverstone" and "Silverstone Circuits Ltd" resolve to the same identity
-// even though the tagging script only ever saw one exact string.
-export function normalizeDonorKey(name) {
-  if (!name) return "";
-  return name
-    .toLowerCase()
-    .replace(/\b(ltd|limited|plc|llp|the|company|co)\b/g, "")
-    .replace(/[^a-z0-9 ]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-// Built once: normalised donor name -> tag, so a name variant that wasn't the
-// exact string processed by the script can still resolve to the same tag.
+// Built once: donor -> tag, so a spelling the tagging script never saw still
+// gets its donor's tag.
 const normalizedLookup = new Map();
 for (const [name, tag] of Object.entries(donorSectorData)) {
-  const key = normalizeDonorKey(name);
+  const key = donorKey(name);
   if (key && !normalizedLookup.has(key)) normalizedLookup.set(key, tag);
 }
 
@@ -55,7 +43,7 @@ export function getDonorSector(donorName) {
   if (!donorName) return null;
   const trimmed = donorName.trim();
   if (donorSectorData[trimmed]) return donorSectorData[trimmed];
-  return normalizedLookup.get(normalizeDonorKey(trimmed)) ?? null;
+  return normalizedLookup.get(donorKey(trimmed)) ?? null;
 }
 
 export const partyDonorSectorMetadata = partyDonorSectorMeta;
@@ -65,7 +53,7 @@ export const partyDonorSectorMetadata = partyDonorSectorMeta;
 // kept as its own file since it's a different donor universe.
 const partyNormalizedLookup = new Map();
 for (const [name, tag] of Object.entries(partyDonorSectorData)) {
-  const key = normalizeDonorKey(name);
+  const key = donorKey(name);
   if (key && !partyNormalizedLookup.has(key)) partyNormalizedLookup.set(key, tag);
 }
 
@@ -73,6 +61,6 @@ export function getPartyDonorSector(donorName) {
   if (!donorName) return null;
   const trimmed = donorName.trim();
   if (partyDonorSectorData[trimmed]) return partyDonorSectorData[trimmed];
-  return partyNormalizedLookup.get(normalizeDonorKey(trimmed)) ?? null;
+  return partyNormalizedLookup.get(donorKey(trimmed)) ?? null;
 }
 

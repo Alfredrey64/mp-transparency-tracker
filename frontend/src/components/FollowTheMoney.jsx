@@ -1,13 +1,12 @@
 import { useState, useEffect, useMemo } from "react";
 import { m as motion, AnimatePresence } from "motion/react";
-import { supabase } from "../supabaseClient";
 import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, numeric, readable } from "../theme";
 import { PageHeader } from "./shared";
 import { LoadFailedNote } from "./MpCards";
 import { partyColour, initials, formatDate } from "../lib/format";
 import { mpGiftKind, partyGiftKind, declaredAs } from "../lib/giftPurpose";
 import { partyColourByName } from "../lib/careerTimeline";
-import { normalizeDonorKey } from "../lib/donorSectors";
+import { findDonorResults } from "../lib/donorSearch";
 import { IconSearch } from "./icons";
 import DonorVotes from "./DonorVotes";
 import Unfold from "./Unfold";
@@ -15,48 +14,6 @@ import { FOLD } from "../lib/foldMotion";
 
 const MIN_QUERY_LENGTH = 3;
 const RESULT_CAP = 25;
-
-// Placeholder "donor" text that shows up in the party donations register in
-// place of a real name — never worth grouping or displaying as if it were
-// an actual donor, the same filter PartyFinances.jsx applies.
-const NOT_A_REAL_DONOR = /^(agreement( starting.*)?|payment received.*|undisclosed|n\/a)$/i;
-
-// Merges matches from two registers that never otherwise touch — MPs'
-// personal financial interests and the Electoral Commission's record of
-// party donations — into one donor identity per search result. Grouped by
-// normalizeDonorKey (same normalisation DonorsLobbying.jsx already uses for
-// this exact problem) so "Acme Ltd" and "ACME LIMITED" count as one donor
-// rather than two, with the longest/most complete spelling seen kept as the
-// display name.
-function groupDonors(interestRows, donationRows) {
-  const map = new Map();
-
-  function entryFor(rawName) {
-    const key = normalizeDonorKey(rawName);
-    if (!key) return null;
-    if (!map.has(key)) map.set(key, { key, displayName: rawName, mpRows: [], partyRows: [] });
-    const entry = map.get(key);
-    if (rawName.length > entry.displayName.length) entry.displayName = rawName;
-    return entry;
-  }
-
-  for (const r of interestRows) {
-    if (!r.politicians) continue;
-    entryFor(r.donor_name)?.mpRows.push(r);
-  }
-  for (const r of donationRows) {
-    if (NOT_A_REAL_DONOR.test(r.donor_name.trim())) continue;
-    entryFor(r.donor_name)?.partyRows.push(r);
-  }
-
-  return [...map.values()]
-    .map((e) => {
-      const mpTotal = e.mpRows.reduce((s, r) => s + (r.value_amount ?? 0), 0);
-      const partyTotal = e.partyRows.reduce((s, r) => s + (r.value ?? 0), 0);
-      return { ...e, mpTotal, partyTotal, grandTotal: mpTotal + partyTotal };
-    })
-    .sort((a, b) => b.grandTotal - a.grandTotal);
-}
 
 function aggregateByPolitician(rows) {
   const map = new Map();
@@ -298,23 +255,9 @@ export default function FollowTheMoney({ onSelectPolitician, initialQuery = null
     async function run() {
       setLoading(true);
       setFailed(false);
-      const [interestsRes, donationsRes] = await Promise.all([
-        supabase
-          .from("financial_interests")
-          .select("donor_name, value_amount, date_registered, category, politicians(id, name, party, party_colour, constituency)")
-          .ilike("donor_name", `%${debounced}%`)
-          .not("value_amount", "is", null)
-          .limit(500),
-        supabase
-          .from("party_donations")
-          .select("donor_name, value, party_name, company_registration_number, accepted_date, donation_type")
-          .ilike("donor_name", `%${debounced}%`)
-          .not("value", "is", null)
-          .limit(500),
-      ]);
+      const found = await findDonorResults(debounced);
       if (cancelled) return;
-      if (interestsRes.error || donationsRes.error) { setFailed(true); setLoading(false); return; }
-      setResults(groupDonors(interestsRes.data ?? [], donationsRes.data ?? []));
+      setResults(found);
       setLoading(false);
     }
     run().catch(() => { if (!cancelled) { setFailed(true); setLoading(false); } });
