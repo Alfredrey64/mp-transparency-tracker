@@ -22,14 +22,16 @@ const headers = { "User-Agent": "Mozilla/5.0 domesday-live" };
 async function newestCsv() {
   const now = new Date();
   const year = now.getUTCMonth() >= 3 ? now.getUTCFullYear() : now.getUTCFullYear() - 1;
+  const answered = [];
   for (const y of [year, year - 1]) {
     const res = await fetchRetry(PAGE(y), { headers });
+    answered.push(res.status);
     if (!res.ok) continue;
     const html = await res.text();
     const links = [...html.matchAll(/href="([^"]+\.csv)"[^>]*>([^<]*)</gi)].filter((m) => /Monthly A&amp;E|Monthly A&E/i.test(m[2]));
     if (links.length) return { url: new URL(links[0][1], PAGE(y)).href, page: PAGE(y), label: links[0][2].replace(/&amp;/g, "&").trim() };
   }
-  throw new Error("NHS England's monthly A&E file was not found");
+  throw new Error(`NHS England's monthly A&E file was not found (its pages answered ${answered.join(", ")})`);
 }
 
 async function pool(list, fn, size = 8) {

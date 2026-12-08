@@ -2,7 +2,7 @@
 //
 // What this does, in plain terms:
 // 1. Looks for the newest "Appointments in General Practice" page on NHS England's digital site (this month, then up to four months back) that carries the regional CSV zip.
-// 2. If the file we already have is for that same month, stops (the zip is about 4 MB and the CSVs inside add up to a quarter of a gigabyte, so it is only read when there is a new month).
+// 2. If the file we already have is for that same month, notes that it was looked at today and stops (the zip is about 4 MB and the CSVs inside add up to a quarter of a gigabyte, so it is only read when there is a new month).
 // 3. Otherwise downloads the zip, adds up every board's rows (see gpAppointments.js) and writes frontend/src/data/gpAppointments.json.
 //    If too few boards come back, or the totals look wrong, the existing file is left alone and the script fails.
 //
@@ -18,13 +18,15 @@ const MIN_BOARDS = 35;
 const headers = { "User-Agent": "Mozilla/5.0 domesday-live" };
 
 async function newestEdition() {
+  const answered = [];
   for (const c of candidatePages(new Date())) {
     const res = await fetchRetry(c.url, { headers });
+    answered.push(res.status);
     if (!res.ok) continue;
     const zip = regionalZip(await res.text());
     if (zip) return { ...c, zip };
   }
-  throw new Error("No Appointments in General Practice edition with a regional CSV file was found");
+  throw new Error(`No Appointments in General Practice edition with a regional CSV file was found (the pages answered ${answered.join(", ")})`);
 }
 
 async function main() {
@@ -32,7 +34,12 @@ async function main() {
   console.log(`Newest edition: ${edition.key} (${edition.url})`);
   if (existsSync(OUTPUT)) {
     const have = JSON.parse(readFileSync(OUTPUT, "utf8"));
-    if (have.page === edition.url && have.latest) { console.log(`${OUTPUT} already holds ${have.latest}, so nothing was downloaded.`); return; }
+    if (have.page === edition.url && have.latest) {
+      // The date still moves on, so the weekly check can tell "nothing newer" from "nobody has looked".
+      writeFileSync(OUTPUT, `${JSON.stringify({ ...have, fetchedAt: new Date().toISOString().slice(0, 10) })}\n`);
+      console.log(`${OUTPUT} already holds ${have.latest}, so nothing was downloaded.`);
+      return;
+    }
   }
   const res = await fetchRetry(edition.zip, { headers }, { timeoutMs: 180_000 });
   if (!res.ok) throw new Error(`${edition.zip} answered ${res.status}`);

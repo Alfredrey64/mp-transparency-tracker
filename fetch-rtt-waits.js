@@ -20,15 +20,17 @@ const headers = { "User-Agent": "Mozilla/5.0 domesday-live" };
 async function newestWorkbook() {
   const now = new Date();
   const year = now.getUTCMonth() >= 3 ? now.getUTCFullYear() : now.getUTCFullYear() - 1;
+  const answered = [];
   for (const y of [year, year - 1]) {
     const res = await fetchRetry(PAGE(y), { headers });
+    answered.push(res.status);
     if (!res.ok) continue;
     const html = await res.text();
     // The page lists newest first; the provider workbook for incomplete pathways has "Incomplete-Provider" in its file name.
     const link = [...html.matchAll(/href="([^"]*Incomplete-Provider[^"]*\.xlsx)"/gi)][0]?.[1];
     if (link) return { url: new URL(link, PAGE(y)).href, page: PAGE(y) };
   }
-  throw new Error("NHS England's RTT incomplete-pathways workbook was not found");
+  throw new Error(`NHS England's RTT incomplete-pathways workbook was not found (its pages answered ${answered.join(", ")})`);
 }
 
 async function main() {
