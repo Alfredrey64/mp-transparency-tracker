@@ -1,0 +1,9 @@
+/* What a party has changed since its manifesto (components/SinceThen.jsx). */
+.since-note { display: block; margin-top: 8px; padding: 9px 12px; border-left: 3px solid #E8A33D; border-radius: 4px 10px 10px 4px; background: color-mix(in srgb, #E8A33D 10%, var(--c-paper-card)); font: 500 13px/1.55 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.since-note a, .since-list a { font-weight: 700; color: var(--c-brand-deep, var(--c-brand)); white-space: nowrap; }
+.since-list { margin-top: 22px; padding: 14px 16px; border: 1px solid color-mix(in srgb, #E8A33D 45%, var(--c-hairline)); border-radius: 14px; background: color-mix(in srgb, #E8A33D 8%, var(--c-paper-card)); font: 500 13.5px/1.55 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.since-list > b { font: 700 16px/1.3 "Figures", "Newsreader", Georgia, serif; }
+.since-list ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.since-list li { padding: 9px 0; border-top: 1px solid color-mix(in srgb, #E8A33D 28%, var(--c-hairline)); }
+.since-list small { display: block; font-weight: 700; font-size: 12px; color: var(--c-ink-soft); }
+.since-list p { margin: 8px 0 0; font-size: 12px; color: var(--c-ink-soft); }

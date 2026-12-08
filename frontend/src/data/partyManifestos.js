@@ -102,6 +102,7 @@ export const PARTY_MANIFESTOS = [
           "Abolish the main rate of National Insurance for the self-employed by the end of the parliament",
           "Triple Lock Plus, so the state pension is not dragged into Income Tax",
           "Abolish stamp duty for first-time buyers on homes up to £425,000, with a new Help to Buy scheme",
+          "Deliver 1.6 million new homes in England in the next parliament",
           "Raise at least a further £6 billion a year by tackling tax avoidance and evasion by the end of the parliament",
         ],
       },

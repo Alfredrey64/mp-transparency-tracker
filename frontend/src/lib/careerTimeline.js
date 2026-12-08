@@ -119,6 +119,36 @@ export function buildLanes(detail, now = Date.now()) {
     });
 }
 
+// A lane as the stretches it was filled, for the phone chart: overlapping posts become one band. The seat and party lanes keep each spell apart, so a
+// change of seat or party can be seen.
+export function bandsOf(lane) {
+  const sorted = [...lane.items].sort((a, b) => a.from - b.from || a.to - b.to);
+  if (lane.key === "seat" || lane.key === "party") return sorted.map(({ from, to, label }) => ({ from, to, label }));
+  const out = [];
+  for (const { from, to } of sorted) {
+    const last = out[out.length - 1];
+    if (last && from <= last.to) last.to = Math.max(last.to, to);
+    else out.push({ from, to });
+  }
+  return out;
+}
+
+const COUNTED = { gov: ["post", "posts"], opp: ["post", "posts"], other: ["post", "posts"], committee: ["committee place", "committee places"] };
+
+// The words beside a lane on the phone chart: "9 posts, 2004 to 2010", "since 2004", or the names of the seats or parties.
+export function laneCaption(lane) {
+  const first = new Date(Math.min(...lane.items.map((i) => i.from))).getUTCFullYear();
+  const ongoing = lane.items.some((i) => i.ongoing);
+  const last = new Date(Math.max(...lane.items.map((i) => i.to))).getUTCFullYear();
+  const years = ongoing ? `since ${first}` : first === last ? `${first}` : `${first} to ${last}`;
+  if (lane.key === "seat" || lane.key === "party") {
+    const names = [...lane.items].sort((a, b) => a.from - b.from).map((i) => i.label);
+    return `${names.filter((n, i) => n !== names[i - 1]).join(", then ")}, ${years}`;
+  }
+  const count = COUNTED[lane.key];
+  return count ? `${lane.items.length} ${count[lane.items.length === 1 ? 0 : 1]}, ${years}` : years;
+}
+
 // Left and right edge of the chart: from a round year before the first thing
 // that happened to now.
 export function chartRange(lanes, now = Date.now()) {

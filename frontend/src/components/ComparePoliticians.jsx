@@ -7,7 +7,7 @@ import { GlossaryTerm } from "./GlossaryTerm";
 import { partyColour, formatDate } from "../lib/format";
 import { getDonorSector, sectorColor } from "../lib/donorSectors";
 import { IconCompare, IconSearch, IconCoin, IconVote, IconBriefcase } from "./icons";
-import VoteExplainer from "./VoteExplainer";
+import { commonsLine, kindNote } from "../lib/voteLines";
 import { matchBillForVote } from "../lib/bills";
 import { getBillDescription } from "../lib/billDescriptions";
 import { plainSentence } from "../lib/billPlain";
@@ -339,8 +339,8 @@ function VoteCompareRow({ vote, selected, bills }) {
       >
         <span style={{ flexShrink: 0, fontFamily: FONT_BODY, fontSize: 11, color: COLORS.inkSoft, width: 76 }}>{formatDate(vote.date)}</span>
         <span style={{ flex: 1, minWidth: 0 }}>
-          <span style={{ display: "block", fontFamily: FONT_BODY, fontSize: 15, fontWeight: 700, color: COLORS.ink, lineHeight: 1.35 }}>{vote.title}</span>
-          <VoteExplainer title={vote.title} inline />
+          <span style={{ display: "block", fontFamily: FONT_BODY, fontSize: 15, fontWeight: 700, color: COLORS.ink, lineHeight: 1.35 }}>{commonsLine({ division_id: vote.divisionId, title: vote.title }).line}</span>
+          <span style={{ display: "block", fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, lineHeight: 1.5, marginTop: 3 }}>{kindNote(vote.title)}</span>
           {aboutBill && <span style={{ display: "block", fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft, lineHeight: 1.45, marginTop: 3 }}><strong style={{ color: COLORS.ink }}>The bill:</strong> {aboutBill}</span>}
         </span>
         <span style={{ display: "flex", gap: 6, flexShrink: 0 }}>
@@ -354,7 +354,7 @@ function VoteCompareRow({ vote, selected, bills }) {
                 boxShadow: `inset 0 0 0 1.5px ${colorFor(selected[i], i)}`,
               }}
             >
-              {v.voted_aye ? "Aye" : "No"}
+              {v.voted_aye ? "For" : "Against"}
             </span>
           ))}
         </span>
@@ -376,7 +376,7 @@ function VoteCompareRow({ vote, selected, bills }) {
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2 }} style={{ overflow: "hidden" }}>
             <div style={{ padding: "0 16px 16px", borderTop: `1px solid ${COLORS.hairline}`, marginTop: -1 }}>
               <div style={{ paddingTop: 12, display: "flex", flexDirection: "column", gap: 8 }}>
-                <VoteExplainer title={vote.title} />
+                <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft, lineHeight: 1.5 }}>Official title: {vote.title}</div>
                 {bill && <BillMore bill={bill} bare />}
                 {selected.map((p, i) => {
                   const v = vote.perMp[i];
@@ -385,7 +385,7 @@ function VoteCompareRow({ vote, selected, bills }) {
                     <div key={p.id} style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", fontFamily: FONT_BODY, fontSize: 12.5 }}>
                       <span style={{ width: 8, height: 8, borderRadius: "50%", background: colorFor(p, i), flexShrink: 0 }} />
                       <span style={{ color: COLORS.ink, fontWeight: 600 }}>{p.name}</span>
-                      <span style={{ color: v.voted_aye ? readable("#2F6F4E") : readable("#9C3B3B"), fontWeight: 700 }}>{v.voted_aye ? "Voted Aye" : "Voted No"}</span>
+                      <span style={{ color: v.voted_aye ? readable("#2F6F4E") : readable("#9C3B3B"), fontWeight: 700 }}>{v.voted_aye ? "Voted for" : "Voted against"}</span>
                       {hasPartyConcept && v.voted_with_party_majority === false && (
                         <span style={{ color: readable("#9C3B3B"), fontSize: 11 }}>(against their own party)</span>
                       )}
@@ -393,7 +393,7 @@ function VoteCompareRow({ vote, selected, bills }) {
                   );
                 })}
                 <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, marginTop: 4, lineHeight: 1.5 }}>
-                  Full Commons result: {vote.aye_count} Aye · {vote.no_count} No
+                  Full Commons result: {vote.aye_count} for · {vote.no_count} against
                   {vote.source_url && (
                     <>
                       {" · "}

@@ -1,5 +1,5 @@
 // The money boxes on an MP's page: who funds them, how that lines up with their votes and committees, and their outside roles.
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, lazy, Suspense } from "react";
 import { m as motion, AnimatePresence } from "motion/react";
 import { supabase } from "../supabaseClient";
 import { COLORS, FONT_BODY, readable } from "../theme";
@@ -11,6 +11,9 @@ import { categoriseBill, matchBillForVote } from "../lib/bills";
 import { withScrollPreserved } from "../lib/preserveScroll";
 import { CardShell } from "./MpCards";
 import { FOLD } from "../lib/foldMotion";
+
+// Loaded when first shown: it brings the written line for every vote with it.
+const VoteTitle = lazy(() => import("./VoteTitle"));
 
 function groupInterestsBySector(interests) {
   const bySector = new Map();
@@ -94,7 +97,7 @@ export function MoneyAndVotesBox({ politician, interests }) {
   useEffect(() => {
     async function load() {
       const [{ data: v }, { data: b }] = await Promise.all([
-        supabase.from("voting_records").select("title, date, voted_aye").eq("politician_id", politician.id),
+        supabase.from("voting_records").select("division_id, title, date, voted_aye").eq("politician_id", politician.id),
         supabase.from("bills").select("short_title, sponsoring_department"),
       ]);
       setVotes(v ?? []);
@@ -146,14 +149,14 @@ export function MoneyAndVotesBox({ politician, interests }) {
             <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
               {link.votes.map((v, i) => (
                 <div key={i} style={{ display: "flex", justifyContent: "space-between", gap: 10, fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft }}>
-                  <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{v.title}</span>
+                  <span style={{ minWidth: 0, lineHeight: 1.45 }}><Suspense fallback={v.title}><VoteTitle vote={v} /></Suspense></span>
                   <span
                     style={{
-                      flexShrink: 0, fontWeight: 700, fontSize: 11, textTransform: "uppercase", padding: "1px 7px", borderRadius: 999,
+                      flexShrink: 0, alignSelf: "flex-start", fontWeight: 700, fontSize: 11, textTransform: "uppercase", padding: "1px 7px", borderRadius: 999,
                       color: v.voted_aye ? readable("#2F6F4E") : readable("#9C3B3B"), background: v.voted_aye ? "#E4EEE7" : "#F3E4E2",
                     }}
                   >
-                    {v.voted_aye ? "Aye" : "No"}
+                    {v.voted_aye ? "For" : "Against"}
                   </span>
                 </div>
               ))}

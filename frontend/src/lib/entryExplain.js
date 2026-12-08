@@ -123,12 +123,13 @@ const FEED = {
     };
   },
   vote: (e) => {
-    const x = explainDivision(e.title);
+    // The entry is titled in plain words (lib/thisWeek.js); the kind of vote is read from Parliament's own title.
+    const x = explainDivision(e.official ?? e.title);
     return {
       label: "Vote in the Commons",
-      doesTitle: "What Aye and No meant",
-      what: x ? `${x.plain}` : "A recorded vote in the House of Commons, called a division. MPs walk through one of two lobbies, Aye or No, and are counted.",
-      does: x ? `Aye: ${x.ayeMeans} No: ${x.noMeans}` : "If more MPs vote Aye than No, the question is agreed. The title does not say more than that, so the page for the vote on Parliament's site has the detail.",
+      doesTitle: "What for and against meant",
+      what: x ? `${x.plain}` : "A recorded vote in the House of Commons, called a division. MPs walk through one of two lobbies, for or against, and are counted.",
+      does: x ? `For: ${x.ayeMeans} Against: ${x.noMeans}` : "If more MPs vote for than against, the question is agreed. The title does not say more than that, so the page for the vote on Parliament's site has the detail.",
     };
   },
   money: () => ({

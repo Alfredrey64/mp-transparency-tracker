@@ -17,6 +17,7 @@ import CountValue from "./CountValue";
 import { Chamber, Footprint, FootprintStrip } from "./story/ManifestoArt";
 import { useGo } from "./story/useGo";
 import BulletLine from "./BulletLine";
+import { SinceList } from "./SinceThen";
 import { leaderOf } from "../lib/partyLeader";
 import LeaderPortrait from "./LeaderPortrait";
 import CloseX from "./CloseX";
@@ -236,6 +237,7 @@ export default function PartyPolicies({ param }) {
                 <PartyBand party={expanded} manifesto={expandedManifesto} dotLayoutId={`party-dot-${expanded.name}`} large />
                 {expandedManifesto ? (
                   <>
+                    <SinceList partyKey={expandedManifesto.key} />
                     <ul style={{ margin: "24px 0 0", padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 11 }}>
                       {expandedManifesto.highlights.map((h, i) => (
                         <BulletLine key={i} color={expanded.color}>{h}</BulletLine>

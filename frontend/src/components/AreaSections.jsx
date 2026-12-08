@@ -4,7 +4,8 @@ import { supabase } from "../supabaseClient";
 import CountUp from "./CountUp";
 import { firstTab } from "../lib/mpDoing";
 import { debateKind, contributionWords, departmentInfo, questionStatus, connections, NO_WHY } from "../lib/mpContext";
-import { explainDivision, describeVote } from "../lib/divisionExplainer";
+import { explainDivision } from "../lib/divisionExplainer";
+import { commonsLine, kindNote, outcome } from "../lib/voteLines";
 import { summariseBill, billSearchUrl } from "../lib/billSummary";
 import { plainPoints } from "../lib/billPlain";
 import { explainStage } from "../lib/billExplain";
@@ -342,16 +343,13 @@ function BillBlock({ bill, heading = "What the bill is for" }) {
 
 function VoteBody({ v, mp, links }) {
   const exp = useMemo(() => explainDivision(v.title), [v.title]);
-  const theirs = exp ? describeVote(exp, v.aye) : null;
+  const { line, by } = commonsLine(v);
+  const result = outcome(v.aye_count, v.no_count);
   return (
     <>
-      {exp ? (
-        <>
-          <Block title="What was being voted on"><p>{exp.plain}</p></Block>
-          <div className="ma-ayeno"><span className="aye"><b>Aye</b>{exp.ayeMeans}</span><span className="no"><b>No</b>{exp.noMeans}</span></div>
-          <Block title="How they voted"><p>{mp?.name ?? "They"} voted <strong>{v.aye ? "Aye" : "No"}</strong>.{theirs ? ` ${theirs}` : ""}{v.withParty === true ? " That was the same way as most of their party." : v.withParty === false ? " That was against most of their own party." : ""}</p></Block>
-        </>
-      ) : <Block title="What was being voted on"><p>Parliament gives this vote only the title above, so we cannot say more than that. They voted {v.aye ? "Aye" : "No"}.</p></Block>}
+      <Block title="What was being voted on"><p><strong>{line}.</strong> {kindNote(v.title)}{by && ` Proposed by ${by.replace(/^(A|The) /, (m) => m.toLowerCase())}.`}{result && ` ${result}.`}</p></Block>
+      <Block title="How they voted"><p>{mp?.name ?? "They"} voted <strong>{v.aye ? "for" : "against"}</strong> this.{v.withParty === true ? " That was the same way as most of their party." : v.withParty === false ? " That was against most of their own party." : ""}</p></Block>
+      <p className="ma-sub">Official title: {v.title}</p>
       {exp?.billName && <BillFromVote name={exp.billName} />}
       <Links list={links} />
       <p className="ma-sub">{NO_WHY}</p>
@@ -444,8 +442,8 @@ export function MpDoing({ x, mp, i }) {
                 <ul>{d.votes.map((v, n) => {
                   const id = `v${n}`;
                   return (
-                    <Entry key={id} id={id} n={n} open={openId === id} onToggle={() => toggle(id)} date={fmt(v.date)} title={v.title}
-                      chips={<span className="ma-feed-meta"><i className={v.aye ? "aye" : "no"}>{v.aye ? "Voted aye" : "Voted no"}</i>{v.withParty === false ? <i className="against">Against their party</i> : null}</span>}>
+                    <Entry key={id} id={id} n={n} open={openId === id} onToggle={() => toggle(id)} date={fmt(v.date)} title={commonsLine(v).line}
+                      chips={<span className="ma-feed-meta"><i className={v.aye ? "aye" : "no"}>{v.aye ? "Voted for" : "Voted against"}</i>{v.withParty === false ? <i className="against">Against their party</i> : null}</span>}>
                       {openId === id && <VoteBody v={v} mp={mp} links={connections({ ...ctx, text: v.title })} />}
                     </Entry>
                   );

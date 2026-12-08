@@ -7,8 +7,6 @@ import { supabase } from "../supabaseClient";
 import { stripHtml, formatDate, partyColour } from "../lib/format";
 import "../activity.css";
 import { matchBillForVote } from "../lib/bills";
-import { getBillDescription } from "../lib/billDescriptions";
-import { plainSentence } from "../lib/billPlain";
 import { withScrollPreserved } from "../lib/preserveScroll";
 import Loading from "./Loading";
 import { useDataFile } from "../lib/useDataFile";
@@ -20,7 +18,6 @@ import BillMore from "./BillMore";
 // Lazy: this file is part of the bundle every page load pays for, and the
 // explainer (a table of division-title patterns) is only needed once an MP's
 // profile is open.
-const VoteExplainer = lazy(() => import("./VoteExplainer"));
 
 const VoteTitle = lazy(() => import("./VoteTitle"));
 
@@ -244,7 +241,7 @@ export function VotingSummaryBox({ politician, onNavigate }) {
       const [{ data: v, error: vErr }, { data: b, error: bErr }] = await Promise.all([
         supabase
           .from("voting_records")
-          .select("title, date, voted_aye, voted_with_party_majority, source_url")
+          .select("division_id, title, date, voted_aye, voted_with_party_majority, source_url")
           .eq("politician_id", politician.id)
           .order("date", { ascending: false })
           .limit(4),
@@ -257,18 +254,14 @@ export function VotingSummaryBox({ politician, onNavigate }) {
     load();
   }, [politician.id]);
 
-  // Each vote's own title (e.g. "Finance Bill: New Clause 4") rarely says
-  // what the bill actually does — matching it back to the bill it belongs
-  // to gets a real, plain-English description onto the row, using the same
-  // hand-written-or-fall-back-to-official-title approach as the Manifesto
-  // tab, rather than inventing summary text this site can't stand behind.
+  // The line on each row says what the vote was for; the bill it belongs to is named underneath, with its main points behind a button.
   const billByVote = useMemo(() => {
     if (!bills) return null;
     const map = new Map();
     for (const v of votes ?? []) {
       if (map.has(v.title)) continue;
       const bill = matchBillForVote(v.title, bills);
-      if (bill) map.set(v.title, { description: getBillDescription(bill.short_title, plainSentence(bill.long_title) ?? bill.long_title), bill });
+      if (bill) map.set(v.title, bill);
     }
     return map;
   }, [votes, bills]);
@@ -308,8 +301,7 @@ export function VotingSummaryBox({ politician, onNavigate }) {
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {votes.map((v, i) => {
           const againstParty = hasPartyMajorityConcept && v.voted_with_party_majority === false;
-          const found = billByVote?.get(v.title);
-          const description = found?.description;
+          const bill = billByVote?.get(v.title);
           return (
             <div
               key={i}
@@ -326,17 +318,14 @@ export function VotingSummaryBox({ politician, onNavigate }) {
             >
               <div style={{ fontFamily: FONT_BODY, fontSize: 14.5, fontWeight: 600, color: COLORS.ink, lineHeight: 1.4 }}>
                 <Suspense fallback={v.title}>
-                  <VoteTitle title={v.title} />
+                  <VoteTitle vote={v} />
                 </Suspense>
               </div>
-              {description && (
+              {bill && (
                 <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, lineHeight: 1.5, marginTop: 3 }}>
-                  {description}
+                  On the {bill.short_title}
                 </div>
               )}
-              <Suspense fallback={null}>
-                <VoteExplainer title={v.title} votedAye={v.voted_aye} inline />
-              </Suspense>
               <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", marginTop: 4 }}>
                 <span
                   style={{
@@ -346,7 +335,7 @@ export function VotingSummaryBox({ politician, onNavigate }) {
                     color: v.voted_aye ? readable("#2F6F4E") : readable("#9C3B3B"),
                   }}
                 >
-                  {v.voted_aye ? "Aye" : "No"}
+                  {v.voted_aye ? "Voted for" : "Voted against"}
                 </span>
                 <span style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft }}>{formatDate(v.date)}</span>
                 {againstParty && (
@@ -362,7 +351,7 @@ export function VotingSummaryBox({ politician, onNavigate }) {
                 )}
               </div>
             </button>
-            {found && <BillMore bill={found.bill} />}
+            {bill && <BillMore bill={bill} />}
             </div>
           );
         })}

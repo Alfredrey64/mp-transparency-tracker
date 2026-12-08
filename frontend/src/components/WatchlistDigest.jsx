@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { m as motion } from "motion/react";
 import { supabase } from "../supabaseClient";
 import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, readable } from "../theme";
@@ -8,6 +8,9 @@ import { getWatchlist, getLastChecked, setLastChecked } from "../lib/watchlist";
 import { getWatchedBills, removeWatchedBill, billChange, markBillsSeen } from "../lib/billWatch";
 import { IconStar } from "./icons";
 import { LoadFailedNote } from "./MpCards";
+
+// Loaded when first shown: it brings the written line for every vote with it.
+const VoteTitle = lazy(() => import("./VoteTitle"));
 
 // First-ever visit has no "last checked" timestamp to compare against, so
 // it falls back to a fixed lookback window rather than showing either
@@ -61,7 +64,7 @@ function WatchlistEntryCard({ entry, onSelectPolitician }) {
               </div>
               {rebellions.map((v, i) => (
                 <div key={i} style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.ink, marginBottom: 4, lineHeight: 1.5 }}>
-                  {v.title} <span style={{ color: COLORS.inkSoft, fontSize: 11.5 }}>· {formatDate(v.date)}</span>
+                  Voted {v.voted_aye ? "for" : "against"}: <Suspense fallback={v.title}><VoteTitle vote={v} /></Suspense> <span style={{ color: COLORS.inkSoft, fontSize: 11.5 }}>· {formatDate(v.date)}</span>
                 </div>
               ))}
             </div>
@@ -155,7 +158,7 @@ export default function WatchlistDigest({ onSelectPolitician, onSelectBill }) {
           .gte("date_registered", sinceDate),
         supabase
           .from("voting_records")
-          .select("politician_id, title, date, voted_with_party_majority")
+          .select("politician_id, division_id, title, date, voted_aye, voted_with_party_majority")
           .in("politician_id", ids)
           .eq("voted_with_party_majority", false)
           .gte("date", sinceDate),

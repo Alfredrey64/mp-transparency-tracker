@@ -191,7 +191,7 @@ export default function StartHere({ onNavigate, onNavigateForMp, onViewProfile }
 
         <Step n={3} title="See how they vote">
           <p style={body}>
-            Every recorded vote is listed, each with a note on what it actually was and what voting Aye or No meant. “Against party” means they voted against
+            Every recorded vote is listed, each in plain words: what voting for it would do, who proposed it and whether it passed. “Against party” means they voted against
             the majority of their own party, which isn't the same as breaking a whip.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>

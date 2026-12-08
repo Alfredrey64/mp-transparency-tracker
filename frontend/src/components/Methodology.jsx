@@ -263,7 +263,7 @@ export default function Methodology({ onNavigate }) {
               name="UK Parliament Commons Votes API"
               url="https://commonsvotes-api.parliament.uk/"
               auth="No key required"
-              use="Commons divisions (recorded votes), how each MP voted, and the official Aye/No totals for each division."
+              use="Commons divisions (recorded votes), how each MP voted, and the official totals for and against in each division."
             />
             <SourceRow
               name="UK Parliament Bills API"
@@ -394,7 +394,7 @@ export default function Methodology({ onNavigate }) {
             </CaveatItem>
             <CaveatItem>
               <strong>"Did not vote":</strong> when we show an MP as not voting in a division, that's every current MP
-              minus everyone recorded as voting Aye or No. Official Commons records don't distinguish between being
+              minus everyone recorded as voting for or against (Parliament’s words are “Aye” and “No”). Official Commons records don't distinguish between being
               absent, paired, or deliberately abstaining, so neither can we.
             </CaveatItem>
             <CaveatItem>

@@ -1,97 +1,59 @@
-// The Manifesto tab on an MP's page: what their party promised, set beside how they voted.
+// The Manifesto tab on an MP's page: where a promise their party made has come to a Commons vote, how they voted, in plain words.
 import { useState, useEffect, useMemo } from "react";
 import { supabase } from "../supabaseClient";
-import { COLORS, FONT_BODY, FONT_MONO, readable } from "../theme";
-import { formatDate } from "../lib/format";
+import { COLORS, FONT_BODY, FONT_DISPLAY } from "../theme";
 import { categoriseBill, matchBillForVote } from "../lib/bills";
 import { findManifesto } from "../data/partyManifestos";
+import { MANIFESTO_SOURCES } from "../data/partyMatchEvidence";
 import { manifestoSectionToBillCategory } from "../lib/manifestoBillMapping";
-import { getBillDescription } from "../lib/billDescriptions";
-import { plainSentence } from "../lib/billPlain";
+import { promiseChecks, VERDICTS } from "../lib/promiseChecks";
+import { voteSize } from "../lib/voteLines";
 import { GlossaryTerm } from "./GlossaryTerm";
-import BillMore from "./BillMore";
 import { LoadFailedNote } from "./MpCards";
-import { explainDivision } from "../lib/divisionExplainer";
+import VoteItem from "./VoteItem";
+import Unfold from "./Unfold";
 
-// One manifesto policy area, its actual promises, and — where the heading
-// maps onto a trackable bill category — how this MP voted on legislation
-// touching that same area. Matched by title against Commons divisions, the
-// same imperfect-but-reasonable heuristic VotingRecords.jsx and
-// MoneyAndVotesBox already use elsewhere on this site.
-function ManifestoSectionCard({ section }) {
-  const hasCategory = Boolean(section.targetCategory);
-  const hasVotes = section.relatedBills.length > 0;
+const card = { background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 12, padding: 16, fontFamily: FONT_BODY };
+const MARK = { kept: "✓", against: "✕", mixed: "±", none: "–" };
 
+function PromiseRow({ check, url }) {
   return (
-    <div style={{ background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 12, padding: 16 }}>
-      <div style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 14, color: COLORS.ink, marginBottom: 8 }}>{section.heading}</div>
-      <ul style={{ margin: "0 0 10px", paddingLeft: 18 }}>
+    <li className={`vt-promise vt-v-${check.verdict}`}>
+      <p className="vt-verdict"><span aria-hidden="true">{MARK[check.verdict]}</span>{VERDICTS[check.verdict]}</p>
+      <p className="vt-said">
+        {check.promise}
+        {url && <a href={`${url}#page=${check.page}`} target="_blank" rel="noreferrer">manifesto p. {check.page} ↗</a>}
+      </p>
+      {check.votes.map((v) => <VoteItem key={v.division_id} vote={v} />)}
+    </li>
+  );
+}
+
+// What the party said in one policy area, with this MP's votes on bills in that area folded underneath.
+function Area({ section }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div style={card}>
+      <div style={{ fontWeight: 700, fontSize: 14, color: COLORS.ink, marginBottom: 8 }}>{section.heading}</div>
+      <ul style={{ margin: 0, paddingLeft: 18 }}>
         {section.points.map((p, i) => (
-          <li key={i} style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, marginBottom: 4, lineHeight: 1.5 }}>{p}</li>
+          <li key={i} style={{ fontSize: 13, color: COLORS.inkSoft, marginBottom: 4, lineHeight: 1.5 }}>{p}</li>
         ))}
       </ul>
-      {!hasCategory ? (
-        <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, fontStyle: "italic" }}>
-          No single legislation category maps cleanly onto this policy area.
-        </div>
-      ) : !hasVotes ? (
-        <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft }}>
-          No recorded {section.targetCategory} votes for this MP in the tracked period yet.
-        </div>
-      ) : (
-        <div style={{ borderTop: `1px solid ${COLORS.hairline}`, paddingTop: 10 }}>
-          <div style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 11, color: COLORS.inkSoft, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 10 }}>
-            How they voted on {section.targetCategory} legislation
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-            {section.relatedBills.map((bill) => (
-              <div key={bill.short_title}>
-                <div style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 12.5, color: COLORS.ink, marginBottom: 2 }}>
-                  {bill.short_title}
-                </div>
-                {bill.description && (
-                  <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 7, lineHeight: 1.5 }}>
-                    {bill.description}
-                  </div>
-                )}
-                <BillMore bill={bill} />
-                <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
-                  {bill.votes.map((v, i) => {
-                    const stageLabel = explainDivision(v.title)?.label ?? v.title;
-                    return (
-                      <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", paddingLeft: 10 }}>
-                        <span style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                          {stageLabel}
-                        </span>
-                        <span style={{ flexShrink: 0, display: "flex", alignItems: "center", gap: 6 }}>
-                          <span
-                            style={{
-                              fontFamily: FONT_MONO, fontSize: 11, fontWeight: 700, textTransform: "uppercase", padding: "1px 7px", borderRadius: 999,
-                              background: v.voted_aye ? "#E4EEE7" : "#F3E4E2", color: v.voted_aye ? readable("#2F6F4E") : readable("#9C3B3B"),
-                            }}
-                          >
-                            {v.voted_aye ? "Aye" : "No"}
-                          </span>
-                          <span style={{ fontFamily: FONT_BODY, fontSize: 11, color: COLORS.inkSoft }}>{formatDate(v.date)}</span>
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+      {section.votes.length > 0 && (
+        <>
+          <button type="button" className="vt-folder" style={{ marginTop: 8 }} onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+            {open ? "Hide" : "Show"} {section.votes.length} {section.votes.length === 1 ? "vote" : "votes"} on {section.category} bills
+          </button>
+          <Unfold open={open}>
+            <div>{section.votes.map((v) => <VoteItem key={v.division_id} vote={v} />)}</div>
+          </Unfold>
+        </>
       )}
     </div>
   );
 }
 
-// The "Manifesto" tab: this MP's own party's 2024 manifesto, section by
-// section, next to their actual votes on legislation in the same policy
-// area. Deliberately doesn't try to score a pledge as "kept" or "broken" —
-// manifesto text is too broad for that to be defensible — it just puts the
-// promise and the voting record side by side and lets the reader judge.
 export function ManifestoTabContent({ politician }) {
   const [votes, setVotes] = useState(null);
   const [bills, setBills] = useState(null);
@@ -100,7 +62,7 @@ export function ManifestoTabContent({ politician }) {
   useEffect(() => {
     async function load() {
       const [{ data: v, error: ve }, { data: b, error: be }] = await Promise.all([
-        supabase.from("voting_records").select("title, date, voted_aye").eq("politician_id", politician.id),
+        supabase.from("voting_records").select("division_id, title, date, voted_aye, aye_count, no_count, source_url").eq("politician_id", politician.id),
         supabase.from("bills").select("short_title, long_title, sponsoring_department"),
       ]);
       if (ve || be) { setFailed(true); return; }
@@ -113,39 +75,26 @@ export function ManifestoTabContent({ politician }) {
   const manifesto = useMemo(() => findManifesto(politician.party), [politician.party]);
   const loading = !failed && (votes === null || bills === null);
 
-  const sections = useMemo(() => {
-    if (!manifesto?.sections || loading) return null;
-    const categorisedBills = bills.map((b) => ({ ...b, category: categoriseBill(b) }));
+  // Promises that came to a vote lead; those this MP never voted on follow.
+  const checks = useMemo(() => {
+    if (!manifesto || loading || failed) return [];
+    const order = { against: 0, mixed: 1, kept: 2, none: 3 };
+    return promiseChecks(manifesto.key, votes).sort((a, b) => order[a.verdict] - order[b.verdict]);
+  }, [manifesto, votes, loading, failed]);
+
+  const areas = useMemo(() => {
+    if (!manifesto?.sections || loading || failed) return [];
+    const categorised = bills.map((b) => ({ ...b, category: categoriseBill(b) }));
     return manifesto.sections.map((section) => {
-      const targetCategory = manifestoSectionToBillCategory(section.heading);
-      const relatedVotes = targetCategory
+      const category = manifestoSectionToBillCategory(section.heading);
+      const related = category
         ? votes
-            .map((v) => ({ ...v, bill: matchBillForVote(v.title, categorisedBills) }))
-            .filter((v) => v.bill?.category.label === targetCategory)
-            .sort((a, b) => new Date(b.date) - new Date(a.date))
+            .filter((v) => voteSize(v.title) !== "procedure" && matchBillForVote(v.title, categorised)?.category.label === category)
+            .sort((a, b) => (voteSize(a.title) === "main" ? 0 : 1) - (voteSize(b.title) === "main" ? 0 : 1) || String(b.date).localeCompare(String(a.date)))
         : [];
-
-      // Grouped by bill rather than shown as one long flat list of
-      // near-identically-named clause/amendment votes — a real description
-      // once per bill (see lib/billDescriptions.js — falling back to the
-      // official long_title, which is usually generic boilerplate) does
-      // far more to make "New Clause 142" legible than the vote title
-      // alone ever could.
-      const relatedBills = [];
-      const billIndex = new Map();
-      for (const v of relatedVotes) {
-        const key = v.bill.short_title;
-        if (!billIndex.has(key)) {
-          const entry = { short_title: v.bill.short_title, long_title: v.bill.long_title, description: getBillDescription(v.bill.short_title, plainSentence(v.bill.long_title) ?? v.bill.long_title), votes: [] };
-          billIndex.set(key, entry);
-          relatedBills.push(entry);
-        }
-        billIndex.get(key).votes.push(v);
-      }
-
-      return { ...section, targetCategory, relatedBills };
+      return { ...section, category, votes: related };
     });
-  }, [manifesto, votes, bills, loading]);
+  }, [manifesto, votes, bills, loading, failed]);
 
   if (!manifesto) {
     return (
@@ -155,46 +104,54 @@ export function ManifestoTabContent({ politician }) {
     );
   }
 
+  const surname = politician.name.split(" ").slice(-1)[0];
+  const counts = ["kept", "against", "mixed"].map((k) => [k, checks.filter((c) => c.verdict === k).length]).filter(([, n]) => n > 0);
+  const url = MANIFESTO_SOURCES[manifesto.key];
+
   return (
-    <div>
-      <div style={{ background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, boxShadow: `var(--shadow-1), inset 0 3px 0 ${COLORS.accent}`, borderRadius: 12, padding: 16, marginBottom: 14 }}>
-        <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft, lineHeight: 1.55 }}>
-          {manifesto.shortName}'s {manifesto.manifestoYear} <GlossaryTerm term="Manifesto">manifesto</GlossaryTerm>, <em>{manifesto.manifestoTitle}</em>, summarised
-          independently rather than reproduced (manifestos are copyrighted), matched below against{" "}
-          {politician.name.split(" ").slice(-1)[0]}'s actual Commons votes in the same policy area. Votes are matched
-          by title against official divisions, which can occasionally miss one or pick up an unrelated vote with a
-          similar name; a policy area with none listed just means no matching bill has come to a vote yet, not that
-          nothing has happened.
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      {loading && <div style={{ fontFamily: FONT_BODY, color: COLORS.inkSoft, textAlign: "center", padding: "20px 0" }}>Checking voting history…</div>}
+      {failed && <LoadFailedNote item="their voting history" />}
+
+      {!loading && !failed && (
+        <div style={{ ...card, boxShadow: `var(--shadow-1), inset 0 3px 0 ${COLORS.accent}` }}>
+          <h3 style={{ margin: 0, fontFamily: FONT_DISPLAY, fontSize: 19, color: COLORS.ink }}>Did {surname} vote the way {manifesto.shortName} promised?</h3>
+          {counts.length > 0 ? (
+            <p className="vt-tally">
+              {counts.map(([k, n]) => <span key={k} className={`vt-v-${k}`}><b>{n}</b> {VERDICTS[k].toLowerCase()}</span>)}
+            </p>
+          ) : (
+            <p style={{ fontSize: 13, color: COLORS.inkSoft, lineHeight: 1.55, margin: "8px 0 0" }}>
+              {checks.length ? `None of the promises checked here has had a vote from ${surname} yet.` : `No Commons vote has been matched to one of ${manifesto.shortName}'s promises yet.`}
+            </p>
+          )}
+          {checks.length > 0 && <ul className="vt-promises">{checks.map((c) => <PromiseRow key={c.promise} check={c} url={url} />)}</ul>}
+          <p style={{ fontSize: 12, color: COLORS.inkSoft, lineHeight: 1.55, margin: "10px 0 0" }}>
+            Only votes that a promise clearly covers are counted, so most promises are not listed. A vote can have more than one reason: an MP may
+            support an aim but object to how a bill goes about it.
+          </p>
         </div>
-        <a href={manifesto.manifestoUrl} target="_blank" rel="noreferrer" style={{ display: "inline-block", marginTop: 8, fontFamily: FONT_BODY, fontWeight: 600, fontSize: 12.5, color: COLORS.accentText }}>
+      )}
+
+      <div style={card}>
+        <div style={{ fontSize: 12.5, color: COLORS.inkSoft, lineHeight: 1.55 }}>
+          {manifesto.shortName}'s {manifesto.manifestoYear} <GlossaryTerm term="Manifesto">manifesto</GlossaryTerm>, <em>{manifesto.manifestoTitle}</em>, summarised in our own words.
+        </div>
+        <a href={manifesto.manifestoUrl} target="_blank" rel="noreferrer" style={{ display: "inline-block", marginTop: 8, fontWeight: 600, fontSize: 12.5, color: COLORS.accentText }}>
           Read {manifesto.shortName}'s full manifesto ↗
         </a>
       </div>
 
-      {loading && <div style={{ fontFamily: FONT_BODY, color: COLORS.inkSoft, textAlign: "center", padding: "20px 0" }}>Checking voting history…</div>}
+      {areas.map((section) => <Area key={section.heading} section={section} />)}
 
-      {failed && <LoadFailedNote item="their voting history" />}
-
-      {!loading && !failed && sections && (
-        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          {sections.map((section) => (
-            <ManifestoSectionCard key={section.heading} section={section} />
-          ))}
-        </div>
-      )}
-
-      {!loading && !sections && manifesto.highlights?.length > 0 && (
-        <div style={{ background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 12, padding: 16 }}>
-          <div style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 12, color: COLORS.ink, marginBottom: 10 }}>Key manifesto commitments</div>
+      {!loading && !manifesto.sections && manifesto.highlights?.length > 0 && (
+        <div style={card}>
+          <div style={{ fontWeight: 700, fontSize: 12, color: COLORS.ink, marginBottom: 10 }}>Key manifesto commitments</div>
           <ul style={{ margin: 0, paddingLeft: 18 }}>
             {manifesto.highlights.map((h, i) => (
-              <li key={i} style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.ink, marginBottom: 6, lineHeight: 1.5 }}>{h}</li>
+              <li key={i} style={{ fontSize: 13, color: COLORS.ink, marginBottom: 6, lineHeight: 1.5 }}>{h}</li>
             ))}
           </ul>
-          <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, marginTop: 10, lineHeight: 1.5 }}>
-            This party's manifesto isn't broken into the policy-area sections used elsewhere on this site, so votes
-            can't be matched to a specific pledge here.
-          </div>
         </div>
       )}
     </div>

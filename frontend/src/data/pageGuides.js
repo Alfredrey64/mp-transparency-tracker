@@ -207,7 +207,7 @@ export const PAGE_GUIDES = {
     notShown: "Whether Parliament will act. A debate is not a decision, and many petitions get no change.",
   },
   partymatch: {
-    what: "A short quiz that compares your views with each party's published manifesto.",
+    what: "A short quiz that compares your views with where each party stands: its manifesto, updated where it has since changed course.",
     why: "It helps you find out which party's stated plans fit what you actually think, whatever you assumed.",
     notShown: "How a party will behave in power. It's a guide for thinking, not advice on how to vote.",
   },

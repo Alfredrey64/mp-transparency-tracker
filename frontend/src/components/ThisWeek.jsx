@@ -118,7 +118,7 @@ export default function ThisWeek({ param = null }) {
           <ChangeTiles
             total={feed.length} windows={WINDOWS} days={days} onDays={setDays} active={kind} onPick={setKind}
             tiles={[
-              { key: "vote", value: fmt(counts.vote), label: counts.vote === 1 ? "vote held" : "votes held", plain: "Moments when MPs lined up to say aye or no to a proposal.", colour: KINDS.vote.colour, icon: IconVote, share: counts.vote / Math.max(1, feed.length) },
+              { key: "vote", value: fmt(counts.vote), label: counts.vote === 1 ? "vote held" : "votes held", plain: "Moments when MPs lined up to vote for or against a proposal.", colour: KINDS.vote.colour, icon: IconVote, share: counts.vote / Math.max(1, feed.length) },
               { key: "bill", value: fmt(counts.bill), label: counts.bill === 1 ? "bill moved" : "bills moved", plain: "Proposed new laws that reached a new stage or were changed.", colour: KINDS.bill.colour, icon: IconBills, share: counts.bill / Math.max(1, feed.length) },
               { key: "money", value: fmt(counts.money), label: counts.money === 1 ? "new declared interest" : "new declared interests", plain: "Gifts, donations and earnings MPs have added to the public register. The biggest are shown.", colour: KINDS.money.colour, icon: IconDarkMoney, share: counts.money / Math.max(1, feed.length) },
               { key: "other", value: fmt(otherCount), label: otherCount === 1 ? "other change" : "other changes", plain: "Petitions answered, conduct reports and by-elections.", colour: KINDS.petition.colour, icon: IconPetition, share: otherCount / Math.max(1, feed.length) },
@@ -130,7 +130,7 @@ export default function ThisWeek({ param = null }) {
             </div>
           )}
           {state.failed.length > 0 && <div className="tw-note">Some changes are missing because we couldn't load: {state.failed.join(", ")}.</div>}
-          {groups.length > 0 && <SectorKey entries={shown.filter((i) => i.kind === "bill" || i.kind === "vote")} label="Bills and votes are coloured by subject" />}
+          {groups.length > 0 && <SectorKey entries={shown.filter((i) => i.kind === "bill" || i.kind === "vote").map((i) => (i.official ? { ...i, title: i.official } : i))} label="Bills and votes are coloured by subject" />}
           {groups.length === 0 ? (
             <div className="tw-empty">Nothing new in this window. Parliament may be in recess, or try a longer window.</div>
           ) : (
@@ -142,10 +142,12 @@ export default function ThisWeek({ param = null }) {
                     {g.items.map((i) => {
                       const k = KINDS[i.kind];
                       // Bills and votes take the colour of their subject, and say it in words; the other kinds keep the colour of their kind.
-                      const sec = i.kind === "bill" || i.kind === "vote" ? sectorOf(i) : null;
+                      // A vote is shown in plain words; its subject is still read from the official title.
+                      const named = i.official ? { ...i, title: i.official } : i;
+                      const sec = i.kind === "bill" || i.kind === "vote" ? sectorOf(named) : null;
                       const kc = sec && sec.key !== "other" ? sec.colour : (i.colour ?? k.colour);
                       const stageMeans = i.kind === "bill" && i.bill ? explainStage(i.stage, { isAct: i.bill.is_act, isDefeated: i.bill.is_defeated })?.means : null;
-                      const body = (<><span className="tw-kind">{k.verb}{sec && sec.key !== "other" && <SectorChip entry={i} />}</span><b>{i.title}</b>{i.detail && <span className="tw-detail">{i.detail}</span>}{stageMeans && <span className="tw-plain"><em>In plain English</em>{stageMeans}</span>}</>);
+                      const body = (<><span className="tw-kind">{k.verb}{sec && sec.key !== "other" && <SectorChip entry={named} />}</span><b>{i.title}</b>{i.detail && <span className="tw-detail">{i.detail}</span>}{stageMeans && <span className="tw-plain"><em>In plain English</em>{stageMeans}</span>}{i.official && <span className="tw-detail">Official title: {i.official}</span>}</>);
                       return (
                         <li key={i.id}>
                           {i.id.startsWith("bills-more-")

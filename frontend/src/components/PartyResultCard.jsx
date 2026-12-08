@@ -10,6 +10,7 @@ import { leaderOf } from "../lib/partyLeader";
 import { PARTY_MANIFESTOS } from "../data/partyManifestos";
 import { QUESTIONS, ISSUES, QUESTION_ANSWER } from "../data/partyMatchQuiz";
 import { EVIDENCE, MANIFESTO_SOURCES, CHECKED_ON } from "../data/partyMatchEvidence";
+import { SinceNote, SinceList } from "./SinceThen";
 import { compareWithParties, STANCE, YOU } from "../lib/quizInsights";
 
 const FIRST_ROWS = 4;
@@ -59,6 +60,7 @@ function Statement({ row, party, others, differs }) {
         <div className="pm-more">
           <p>You {YOU[row.user]}. {party.name} {STANCE[row.party]}.</p>
           {EVIDENCE[row.id]?.[party.key] && <p>What its manifesto says: {EVIDENCE[row.id][party.key]}</p>}
+          <SinceNote id={row.id} partyKey={party.key} />
           {QUESTION_ANSWER[row.id] && (
             <a href={`#/answers/${QUESTION_ANSWER[row.id]}`} target="_blank" rel="noreferrer">What the parties said<span className="sr-only"> (opens in a new tab)</span></a>
           )}
@@ -110,6 +112,7 @@ function Promises({ party, manifesto }) {
       </button>
       <Unfold open={open}>
         <div className="pm-promise-body">
+          <SinceList partyKey={party.key} />
           <ul>{manifesto.highlights.map((h) => <BulletLine key={h} color={party.color}>{h}</BulletLine>)}</ul>
           {manifesto.sections?.map((s) => (
             <section key={s.heading}>
@@ -183,7 +186,7 @@ export default function PartyResultCard({ results, answers, onCompare }) {
         )}
         <Promises party={top} manifesto={manifesto} />
         <p className="pm-source" style={{ fontFamily: FONT_BODY, color: COLORS.inkSoft }}>
-          Agreement is judged on the quiz statements only. Positions were checked against the 2024 manifestos on {CHECKED_ON}.{" "}
+          Agreement is judged on the quiz statements only. Positions come from the 2024 manifestos, updated where a party has since changed course, and were last checked on {CHECKED_ON}.{" "}
           {MANIFESTO_SOURCES[top.key] && <a href={MANIFESTO_SOURCES[top.key]} target="_blank" rel="noreferrer" style={{ color: readable(COLORS.accent), fontWeight: 700 }}>Read the manifesto PDF<span className="sr-only"> (opens in a new tab)</span></a>}
         </p>
         <p className="pm-links">

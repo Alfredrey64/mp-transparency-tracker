@@ -56,7 +56,7 @@ test("each vote and register entry in Your week opens to a plain explanation", a
   await expect(button).toHaveAttribute("aria-expanded", "false");
   await button.click();
   await expect(button).toHaveAttribute("aria-expanded", "true");
-  await expect(vote.getByText("What this vote was.")).toBeVisible();
+  await expect(vote.getByText("What sort of vote.")).toBeVisible();
   await expect(vote.getByText("They voted against the way most of their own party voted.")).toBeVisible();
   await expect(vote.getByRole("link", { name: /official record of this vote/ })).toHaveAttribute("href", "https://example.org/division/1");
 

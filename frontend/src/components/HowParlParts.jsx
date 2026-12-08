@@ -6,6 +6,7 @@ import { IconLords } from "./icons";
 import { withScrollPreserved } from "../lib/preserveScroll";
 import { lowData } from "../lib/lowData";
 import { useGo } from "./story/useGo";
+import { useGlideHeight } from "../lib/useGlideHeight";
 import "../howparl.css";
 
 // The pieces of the How Parliament works page that used to be rows of drop-downs: a stepper that shows one stage at a time (with a track you can press, the arrow keys, a swipe
@@ -28,6 +29,7 @@ export function StageDeck({ stages, color, name }) {
   const n = stages.length;
   const stage = stages[i];
   const id = useId();
+  const glide = useGlideHeight(i, calm);
 
   function go(next, byHand = true) {
     const k = Math.max(0, Math.min(n - 1, next));
@@ -88,11 +90,13 @@ export function StageDeck({ stages, color, name }) {
         ))}
       </div>
 
+      <div ref={glide} style={{ minWidth: 0 }}>
       <div className="hwk-panel" id={`${id}-p`} role="tabpanel" aria-labelledby={`${id}-t${i}`} key={stage.key} data-dir={dir} data-vis={stage.visual ? "1" : undefined} onTouchStart={swipeStart} onTouchEnd={swipeEnd}>
         <p className="hwk-count">Stage {i + 1} of {n}</p>
         <h3 className="hwk-title">{plain(stage.label)}</h3>
         <p className="hwk-desc">{stage.desc}</p>
         {stage.visual && <div className="hwk-visual">{stage.visual}</div>}
+      </div>
       </div>
 
       <div className="hwk-controls">

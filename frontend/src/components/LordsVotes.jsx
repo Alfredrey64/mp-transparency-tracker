@@ -12,6 +12,7 @@ import Loading from "./Loading";
 import { supabase } from "../supabaseClient";
 import { getBillDescription } from "../lib/billDescriptions";
 import { plainPoints } from "../lib/billPlain";
+import { lordsLine } from "../lib/voteLines";
 import { peerRows, partyUnity, mostDivided, governmentDefeats, filterPeers, longDay, monthlyOutcomes, turnoutBands, typicalTurnout, sidesOf, regulars, hexOf, findBill, outcomeOf } from "../lib/lordsVotesView";
 import "../lordsvotes.css";
 import Unfold from "./Unfold";
@@ -36,7 +37,7 @@ function Explainer({ latest }) {
       <p style={lede}>Before a bill becomes law, the House of Lords reads it and can change it. When peers disagree, they vote. This page counts those votes and shows who voted which way.</p>
       <ol className="lv-steps">
         <li style={{ "--i": 0 }}><span aria-hidden="true">1</span><b>A peer proposes something</b><p>Usually a change to a bill that the Commons has passed, or a rule the government wants approved.</p></li>
-        <li style={{ "--i": 1 }}><span aria-hidden="true">2</span><b>Peers vote Content or Not content</b><p>Content means yes. Not content means no. Peers walk through one of two lobbies so they can be counted.</p></li>
+        <li style={{ "--i": 1 }}><span aria-hidden="true">2</span><b>Peers vote for or against</b><p>They walk through one of two lobbies so they can be counted. The Lords’ own words for the two sides are “Content” (for) and “Not content” (against).</p></li>
         <li style={{ "--i": 2 }}><span aria-hidden="true">3</span><b>The bigger side wins</b><p>If the side the government backed comes second, that is a government defeat. The bill then usually goes back to the Commons.</p></li>
       </ol>
       <div className="lv-eg">
@@ -134,9 +135,9 @@ function Sides({ d, colours }) {
   return (
     <figure ref={ref} className="lv-sides" data-go={go}>
       <figcaption><strong>How a defeat adds up.</strong> {longDay(d.date)}: {d.title}. The government lost, {fmt(d.content)} to {fmt(d.notContent)}.</figcaption>
-      <div className="lv-vs" role="img" aria-label={`Content ${d.content}: ${yes.map((s) => `${s.party} ${s.n}`).join(", ")}. Not content ${d.notContent}: ${no.map((s) => `${s.party} ${s.n}`).join(", ")}.`}>
-        <span className="lv-side" style={{ flexGrow: d.content }}><b>Content (yes) {fmt(d.content)}</b><span className="lv-bar-line">{seg(yes)}</span></span>
-        <span className="lv-side" style={{ flexGrow: d.notContent }}><b>Not content (no) {fmt(d.notContent)}</b><span className="lv-bar-line">{seg(no)}</span></span>
+      <div className="lv-vs" role="img" aria-label={`For ${d.content}: ${yes.map((s) => `${s.party} ${s.n}`).join(", ")}. Against ${d.notContent}: ${no.map((s) => `${s.party} ${s.n}`).join(", ")}.`}>
+        <span className="lv-side" style={{ flexGrow: d.content }}><b>For {fmt(d.content)}</b><span className="lv-bar-line">{seg(yes)}</span></span>
+        <span className="lv-side" style={{ flexGrow: d.notContent }}><b>Against {fmt(d.notContent)}</b><span className="lv-bar-line">{seg(no)}</span></span>
       </div>
       <p className="lv-key" aria-hidden="true">{names.map((n) => <span key={n}><i style={{ background: colourOf(n) }} />{n}</span>)}</p>
     </figure>
@@ -185,6 +186,7 @@ function Division({ d, colours }) {
   };
   const plain = bill ? (getBillDescription(bill.short_title, null) ? [getBillDescription(bill.short_title, null)] : plainPoints(bill.long_title)) : [];
   const agreed = outcomeOf(d) === "Agreed";
+  const said = lordsLine(d);
   return (
     <li className="lv-div" data-open={open ? "1" : "0"}>
       <button type="button" className="lv-div-btn" onClick={toggle} aria-expanded={open}>
@@ -192,7 +194,7 @@ function Division({ d, colours }) {
           <b>{d.title}</b>
           <span className="lv-div-date">{longDay(d.date)}</span>
         </span>
-        {d.note && <span className="lv-div-note">{brief(d.note)}</span>}
+        {said ? <span className="lv-div-plain"><em>The proposal</em>{said.line}</span> : d.note && <span className="lv-div-note">{brief(d.note)}</span>}
         <Tally content={d.content} notContent={d.notContent} total={total} />
         <span className="lv-div-meta">
           <span className="lv-pill" data-tone={agreed ? "ok" : "no"}>{agreed ? "Proposal passed" : "Proposal failed"}</span>
@@ -203,7 +205,8 @@ function Division({ d, colours }) {
       </button>
       <Unfold open={open}>
         <div className="lv-detail">
-          {d.note && <section><h4>What was voted on</h4><p>{d.note.replace(/\s*The House divided:?\s*$/i, "")}</p></section>}
+          {said?.by && <section><h4>Who proposed it</h4><p>{said.by}.</p></section>}
+          {d.note && <section><h4>The official wording</h4><p>{d.note.replace(/\s*The House divided:?\s*$/i, "")}</p></section>}
           <section>
             <h4>What the bill does, in plain English</h4>
             {bill === undefined && <p>Looking it up…</p>}
@@ -219,8 +222,8 @@ function Division({ d, colours }) {
                 {d.splits.map(([party, c, n]) => (
                   <span key={party} className="lv-split" style={{ "--pc": colours[party] ?? "#8A94A6" }}>
                     <b><i />{party}</b>
-                    <span className="lv-mini" role="img" aria-label={`${party}: ${c} yes, ${n} no`}><i style={{ flexGrow: c }} /><u style={{ flexGrow: n }} /></span>
-                    <small>{c} yes, {n} no</small>
+                    <span className="lv-mini" role="img" aria-label={`${party}: ${c} for, ${n} against`}><i style={{ flexGrow: c }} /><u style={{ flexGrow: n }} /></span>
+                    <small>{c} for, {n} against</small>
                   </span>
                 ))}
               </div>
@@ -276,13 +279,13 @@ function Peers({ rows, parties, divisions }) {
 function Tally({ content, notContent, total }) {
   return (
     <span className="lv-tally-wrap">
-      <span className="lv-tally" role="img" aria-label={`${content} content, ${notContent} not content`}>
+      <span className="lv-tally" role="img" aria-label={`${content} for, ${notContent} against`}>
         <i className="lv-tally-c" style={{ width: `${(content / total) * 100}%` }} />
         <i className="lv-tally-n" style={{ width: `${(notContent / total) * 100}%` }} />
       </span>
       <span className="lv-tally-keys" aria-hidden="true">
-        <span className="lv-key-c"><b>{fmt(content)}</b> Content</span>
-        <span className="lv-key-n"><b>{fmt(notContent)}</b> Not content</span>
+        <span className="lv-key-c"><b>{fmt(content)}</b> For</span>
+        <span className="lv-key-n"><b>{fmt(notContent)}</b> Against</span>
       </span>
     </span>
   );

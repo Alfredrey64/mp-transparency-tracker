@@ -47,7 +47,7 @@ export async function loadWeek(db, mpId, today) {
     }
   };
   const [votes, interests, news] = await Promise.all([
-    mpId ? run("votes", db.from("voting_records").select("title, date, voted_aye, voted_with_party_majority, source_url").eq("politician_id", mpId).gte("date", week)) : [],
+    mpId ? run("votes", db.from("voting_records").select("division_id, title, date, voted_aye, voted_with_party_majority, source_url").eq("politician_id", mpId).gte("date", week)) : [],
     mpId ? run("interests", db.from("financial_interests").select("donor_name, value_amount, date_registered, category, summary, source_url").eq("politician_id", mpId).gte("date_registered", fortnight)) : [],
     mpId ? run("news", db.from("mp_news").select("headline, url, published_date").eq("politician_id", mpId).gte("published_date", week)) : [],
   ]);

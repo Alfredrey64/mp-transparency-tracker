@@ -122,3 +122,5 @@
 @media (max-width: 760px) { .lv-steps { grid-template-columns: minmax(0, 1fr); } .lv-findings { grid-template-columns: minmax(0, 1fr); } .lv-card-wide { grid-template-columns: minmax(0, 1fr); } .lv-grid { grid-template-columns: repeat(40, minmax(0, 1fr)); } .lv-how { padding: 18px 16px 16px; } .lv-vs { flex-direction: column; } .lv-vs .lv-side { flex-grow: 0 !important; } .lv-side:last-child b { text-align: left; } .lv-bar-line { height: 26px; } }
 @media (prefers-reduced-motion: reduce) { .lv-steps li, .lv-stack, .lv-hist i, .lv-grid i, .lv-bar-line, .lv-eg .lv-tally > i { transition: none; opacity: 1; transform: none; } .lv-bars .lv-track > i { transition: none; transform: none; } }
 .lv-div-note { font: 400 13.5px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.lv-div-plain { display: block; font: 600 15px/1.45 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.lv-div-plain em { display: block; font-style: normal; font-weight: 700; font-size: 12px; color: var(--c-ink-soft); }

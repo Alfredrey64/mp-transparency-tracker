@@ -12,6 +12,8 @@
 // news coverage, not guessed. Written once, only for the bills that need
 // it; a bill with no entry here just falls back to its own long_title.
 const BILL_DESCRIPTIONS = {
+  "Finance Bill":
+    "The yearly bill that puts the Budget's tax changes into law.",
   "Health Bill":
     "Restructures NHS oversight in England, folding NHS England's functions back into the Department of Health and Social Care directly, changing how Integrated Care Boards and foundation trusts operate, and updating patient safety, pharmacy regulation and medical device licensing rules.",
   "Immigration and Asylum Bill":

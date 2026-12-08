@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { QUESTIONS, QUIZ_PARTIES, ISSUES, scoreQuiz } from "./partyMatchQuiz";
-import { EVIDENCE, MANIFESTO_SOURCES } from "./partyMatchEvidence";
+import { EVIDENCE, MANIFESTO_SOURCES, SINCE } from "./partyMatchEvidence";
 import { PARTY_MANIFESTOS } from "./partyManifestos";
 
 const KEYS = QUIZ_PARTIES.map((p) => p.key);
@@ -22,9 +22,25 @@ describe("the quiz data", () => {
         expect(note, `${q.id} ${k}`).toBeTruthy();
         const silent = /silent|no position|no stated|says nothing|does not (propose|address)|no overall/i.test(note);
         // Where a manifesto says nothing, the score may only lean (1 at most).
-        if (silent) expect(Math.abs(q.positions[k]), `${q.id} ${k} is scored ${q.positions[k]} but its manifesto is silent`).toBeLessThanOrEqual(1);
+        const changed = SINCE[q.id]?.[k];
+        if (silent && !changed) expect(Math.abs(q.positions[k]), `${q.id} ${k} is scored ${q.positions[k]} but its manifesto is silent`).toBeLessThanOrEqual(1);
         // A strong score (2 either way) must point to the page it comes from, except Plaid Cymru whose PDF could not be read.
-        if (Math.abs(q.positions[k]) === 2 && k !== "plaid-cymru") expect(note, `${q.id} ${k}`).toMatch(/\(p\. \d+/);
+        if (Math.abs(q.positions[k]) === 2 && k !== "plaid-cymru" && !changed) expect(note, `${q.id} ${k}`).toMatch(/\(p\. \d+/);
+      }
+    }
+  });
+
+  it("dates and sources every change made since the manifestos, and only lists real changes", () => {
+    for (const [id, parties] of Object.entries(SINCE)) {
+      const question = QUESTIONS.find((q) => q.id === id);
+      expect(question, id).toBeTruthy();
+      for (const [k, c] of Object.entries(parties)) {
+        expect(KEYS, `${id} ${k}`).toContain(k);
+        expect(c.was, `${id} ${k} lists a change but the score has not moved`).not.toBe(question.positions[k]);
+        expect(c.when, `${id} ${k}`).toMatch(/20\d\d/);
+        expect(c.note.length, `${id} ${k}`).toBeGreaterThan(30);
+        expect(c.source, `${id} ${k}`).toMatch(/^https:\/\//);
+        expect(c.sourceName, `${id} ${k}`).toBeTruthy();
       }
     }
   });

@@ -25,7 +25,7 @@ describe("this week", () => {
     ];
     const items = voteItems(rows, "2026-10-19");
     expect(items).toHaveLength(1);
-    expect(items[0].detail).toBe("2 MPs voted aye and 1 voted no. It passed.");
+    expect(items[0].detail).toBe("2 MPs voted for this and 1 against. It passed.");
   });
   it("lists the biggest new declarations first, named", () => {
     const items = moneyItems([

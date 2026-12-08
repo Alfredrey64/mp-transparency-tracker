@@ -8,9 +8,8 @@ import { categoriseBill } from "../lib/bills";
 import { PageHeader } from "./shared";
 import { LoadFailedNote } from "./MpCards";
 import { GlossaryTerm } from "./GlossaryTerm";
-import VoteExplainer from "./VoteExplainer";
 import VoteHistory from "./VoteHistory";
-import { explainDivision } from "../lib/divisionExplainer";
+import { commonsLine, kindNote, outcome } from "../lib/voteLines";
 import { BillJourney } from "./BillJourney";
 
 import { withScrollPreserved } from "../lib/preserveScroll";
@@ -298,18 +297,19 @@ function DivisionCard({ division }) {
 
   return (
     <div style={{ border: `1px solid ${COLORS.hairline}`, borderRadius: 12, padding: "14px 16px", background: COLORS.paper }}>
-      <div style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: COLORS.ink, lineHeight: 1.4, marginBottom: 3 }}>{explainDivision(division.title)?.label ?? division.title}</div>
-      <div style={{ fontFamily: FONT_BODY, fontSize: 11, color: COLORS.inkSoft, marginBottom: 6 }}>Official title: {division.title}</div>
-      <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 8 }}>{formatDate(division.date)}</div>
-      <VoteExplainer title={division.title} />
+      <div style={{ fontFamily: FONT_BODY, fontSize: 15, fontWeight: 600, color: COLORS.ink, lineHeight: 1.4, marginBottom: 4 }}>{commonsLine(division).line}</div>
+      <div style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft, lineHeight: 1.55, marginBottom: 4 }}>{kindNote(division.title)}</div>
+      <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, lineHeight: 1.5, marginBottom: 10 }}>
+        {formatDate(division.date)}{outcome(division.aye_count, division.no_count) && `. ${outcome(division.aye_count, division.no_count)}`}. Official title: {division.title}
+      </div>
 
       <div style={{ display: "flex", height: 9, borderRadius: 999, overflow: "hidden", marginBottom: 6 }}>
         <div style={{ width: `${ayePct}%`, background: "#2F6F4E" }} />
         <div style={{ width: `${100 - ayePct}%`, background: "#9C3B3B" }} />
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", fontFamily: FONT_BODY, fontSize: 11.5, fontWeight: 700, marginBottom: 12 }}>
-        <span style={{ color: readable("#2F6F4E") }}>Aye {division.aye_count}</span>
-        <span style={{ color: readable("#9C3B3B") }}>No {division.no_count}</span>
+        <span style={{ color: readable("#2F6F4E") }}>For {division.aye_count}</span>
+        <span style={{ color: readable("#9C3B3B") }}>Against {division.no_count}</span>
       </div>
 
       {!division.breakdown ? (
@@ -318,8 +318,8 @@ function DivisionCard({ division }) {
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: "easeOut" }}>
           <PartyBreakdownTable breakdown={division.breakdown} />
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(190px, 100%), 1fr))", gap: 10 }}>
-            <VoteGroup label="Voted Aye" color="#2F6F4E" members={division.breakdown.ayes} />
-            <VoteGroup label="Voted No" color="#9C3B3B" members={division.breakdown.noes} />
+            <VoteGroup label="Voted for" color="#2F6F4E" members={division.breakdown.ayes} />
+            <VoteGroup label="Voted against" color="#9C3B3B" members={division.breakdown.noes} />
             <VoteGroup label="Did not vote" color={COLORS.inkSoft} members={division.breakdown.didNotVote} note="Absent, paired, or abstained. Commons records don't distinguish between these." />
           </div>
         </motion.div>
@@ -337,8 +337,6 @@ function DivisionCard({ division }) {
 // line up — independent per-row grids size their "auto" columns from that
 // row's own content only, so they drift out of alignment as soon as one
 // party's numbers are wider than another's.
-const PARTY_TABLE_COLUMNS = "minmax(0,1fr) 52px 52px 60px";
-
 function PartyBreakdownTable({ breakdown }) {
   const rows = useMemo(() => {
     const map = new Map();
@@ -356,20 +354,20 @@ function PartyBreakdownTable({ breakdown }) {
   }, [breakdown]);
 
   return (
-    <div style={{ marginBottom: 18, background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 10, padding: "12px 14px" }}>
+    <div className="vt-pt-box" style={{ marginBottom: 18, background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 10, padding: "12px 14px" }}>
       <div style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 12, color: COLORS.ink, marginBottom: 10, textTransform: "uppercase", letterSpacing: "0.04em" }}>
         By party
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: PARTY_TABLE_COLUMNS, columnGap: 10, rowGap: 0, alignItems: "center" }}>
-        <span style={{ fontFamily: FONT_BODY, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.03em", color: COLORS.inkSoft, paddingBottom: 6, borderBottom: `1px solid ${COLORS.hairline}` }}>
+      <div className="vt-pt">
+        <span className="vt-pt-corner" style={{ fontFamily: FONT_BODY, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.03em", color: COLORS.inkSoft, paddingBottom: 6, borderBottom: `1px solid ${COLORS.hairline}` }}>
           Party
         </span>
         <span style={{ fontFamily: FONT_BODY, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.03em", color: readable("#2F6F4E"), textAlign: "center", paddingBottom: 6, borderBottom: `1px solid ${COLORS.hairline}` }}>
-          Aye
+          For
         </span>
         <span style={{ fontFamily: FONT_BODY, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.03em", color: readable("#9C3B3B"), textAlign: "center", paddingBottom: 6, borderBottom: `1px solid ${COLORS.hairline}` }}>
-          No
+          Against
         </span>
         <span style={{ fontFamily: FONT_BODY, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.03em", color: COLORS.inkSoft, textAlign: "center", paddingBottom: 6, borderBottom: `1px solid ${COLORS.hairline}` }}>
           Absent
@@ -389,7 +387,7 @@ function PartyBreakdownTable({ breakdown }) {
               transition={{ duration: 0.25, delay }}
               style={{ display: "grid", gridTemplateColumns: "subgrid", gridColumn: "1 / -1", alignItems: "center", paddingTop: 9 }}
             >
-              <span style={{ display: "flex", alignItems: "center", gap: 6, overflow: "hidden", minWidth: 0 }}>
+              <span className="vt-pt-name" style={{ display: "flex", alignItems: "center", gap: 6, overflow: "hidden", minWidth: 0 }}>
                 <span style={{ width: 7, height: 7, borderRadius: "50%", background: r.color, flexShrink: 0 }} />
                 <span style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.party}</span>
               </span>

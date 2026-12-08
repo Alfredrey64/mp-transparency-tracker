@@ -7,7 +7,7 @@ import CountUp from "./CountUp";
 import Unfold from "./Unfold";
 import BillMore from "./BillMore";
 import { loadWeek, WEEK_DAYS, INTEREST_DAYS } from "../lib/yourWeek";
-import { explainDivision, describeVote } from "../lib/divisionExplainer";
+import { commonsLine, kindNote } from "../lib/voteLines";
 import { matchBillForVote } from "../lib/bills";
 import { getBillDescription } from "../lib/billDescriptions";
 import { plainSentence } from "../lib/billPlain";
@@ -21,12 +21,6 @@ const money = (n) => `£${Math.round(n).toLocaleString("en-GB")}`;
 const plural = (n, one, many = `${one}s`) => `${n.toLocaleString("en-GB")} ${n === 1 ? one : many}`;
 const today = () => new Date().toISOString().slice(0, 10);
 const Skel = () => <div className="ma-skel" aria-hidden="true">{[92, 78, 64].map((w) => <i key={w} style={{ width: `${w}%` }} />)}</div>;
-// "Housing Bill: Final Commons vote on the bill": the bill's name first, since the plain label alone does not say which bill.
-function voteName(title) {
-  const e = explainDivision(title);
-  if (!e?.label) return title;
-  return e.billName ? `${e.billName}: ${e.label}` : e.label;
-}
 const Down = ({ what }) => <p className="ma-sub">We could not load {what} just now. Try again in a little while.</p>;
 
 // Every bill's short and long title, fetched once the first time a vote is opened, so a vote can be matched back to the bill it was on and say what that bill proposes.
@@ -58,14 +52,12 @@ function Entry({ title, note, pill, pillOn, children, open, onToggle, i = 0 }) {
 }
 
 function VoteEntry({ v, i, open, onToggle, titles }) {
-  const e = explainDivision(v.title);
+  const { line, by } = commonsLine(v);
   const bill = titles && matchBillForVote(v.title, titles);
-  const said = e && describeVote(e, v.voted_aye);
   const blurb = bill ? getBillDescription(bill.short_title, plainSentence(bill.long_title) ?? bill.long_title) : null;
   return (
-    <Entry i={i} open={open} onToggle={onToggle} title={voteName(v.title)} note={`${formatDate(v.date)}${v.voted_with_party_majority === false ? ", against their party" : ""}`} pill={v.voted_aye ? "Aye" : "No"} pillOn={v.voted_aye}>
-      {e && <p><b>What this vote was.</b> {e.plain}</p>}
-      {said && <p><b>{v.voted_aye ? "Aye means" : "No means"}.</b> {said}</p>}
+    <Entry i={i} open={open} onToggle={onToggle} title={line} note={`${formatDate(v.date)}${v.voted_with_party_majority === false ? ", against their party" : ""}`} pill={v.voted_aye ? "For" : "Against"} pillOn={v.voted_aye}>
+      <p><b>What sort of vote.</b> {kindNote(v.title)}{by && ` Proposed by ${by.replace(/^(A|The) /, (m) => m.toLowerCase())}.`}</p>
       {blurb && <p><b>What the bill is for.</b> {blurb}</p>}
       {bill && <BillMore bill={bill} bare />}
       {open && !titles && <p className="ma-sub">Looking up the bill…</p>}
@@ -87,7 +79,7 @@ function InterestEntry({ it, mp, i, open, onToggle }) {
   );
 }
 
-// How the week's votes went, one dot each, oldest first: green Aye, red No, and a ring round the ones cast against the MP's own party.
+// How the week's votes went, one dot each, oldest first: green for, red against, and a ring round the ones cast against the MP's own party.
 function VoteDots({ dots }) {
   if (!dots?.length) return null;
   return (
@@ -126,7 +118,7 @@ function MpWeek({ mp, w, failed }) {
     <>
       <div className="ma-wk-figs">
         <Fig n={0} label={`Votes in the last ${WEEK_DAYS} days`} value={voteFail ? "Unknown" : <CountUp value={v.count} />}
-          note={voteFail ? "The votes could not be loaded." : v.count === 0 ? "None recorded. The Commons does not sit every day." : `${v.ayes} Aye, ${noes} No. ${v.against === 0 ? "All with the majority of their own party." : `${plural(v.against, "was", "were")} against the majority of their own party.`}`}>
+          note={voteFail ? "The votes could not be loaded." : v.count === 0 ? "None recorded. The Commons does not sit every day." : `${v.ayes} for, ${noes} against. ${v.against === 0 ? "All with the majority of their own party." : `${plural(v.against, "was", "were")} against the majority of their own party.`}`}>
           {!voteFail && <VoteDots dots={v.dots} />}
         </Fig>
         <Fig n={1} label="New in the register of interests" value={intFail ? "Unknown" : <CountUp value={w.interests.length} />}

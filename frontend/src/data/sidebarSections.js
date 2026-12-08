@@ -1,6 +1,6 @@
 import {
   IconFlow, IconCoin, IconVote, IconGroup, IconInfluence, IconManifesto, IconTracker,
-  IconGlossary, IconHistory, IconDevolved, IconFormerMP, IconCabinet, IconScales, IconEuStars, IconDefence, IconMortarboard, IconClassroom, IconElder, IconPulse, IconBolt, IconHeart, IconTransport, IconTimeline,
+  IconGlossary, IconHistory, IconDevolved, IconFormerMP, IconCabinet, IconScales, IconEuStars, IconDefence, IconMortarboard, IconClassroom, IconElder, IconBolt, IconHeart, IconTransport, IconTimeline,
   IconPartyFinance, IconByElection, IconLords, IconPetition, IconCompass, IconCommittee, IconCompare, IconMeeting,
   IconQuestion, IconGavel, IconRankings, IconDarkMoney, IconCurtain, IconThinkTank, IconDoor, IconRegister,
   IconSearch, IconBook, IconChartBars, IconTopic, IconRoute, IconSplit, IconHexMap, IconCouncil,
@@ -8,7 +8,7 @@ import {
   IconBills, IconMethodology, IconComplaint, IconPin,
 } from "../components/icons";
 import {
-  IconContract, IconPeerage, IconElectionSpend, IconForeignAgent, IconMayor, IconCouncilBudget, IconPolice, IconPlanning, IconCivilService, IconCourt, IconCrown, IconAudit,
+  IconContract, IconHospital, IconPeerage, IconElectionSpend, IconForeignAgent, IconMayor, IconCouncilBudget, IconPolice, IconPlanning, IconCivilService, IconCourt, IconCrown, IconAudit,
   IconJustice, IconWater, IconPoll, IconAid, IconWheat, IconFlood, IconSignal, IconBudget, IconSignpost, IconInquiry, IconDepartments, IconConsultation,
 } from "../components/newIcons";
 import { HEADING_BY_SECTION } from "./menuGroups";
@@ -144,7 +144,7 @@ export const SECTIONS = [
       { key: "housing", label: "Housing", icon: IconHouse, hint: "House prices, rents and bills", essential: true, aka: ["rent", "renters", "house prices", "mortgage", "property", "energy", "leasehold", "renters rights", "landlords", "first time buyer"] },
       { key: "rates", label: "Interest rates", icon: IconRates, hint: "Mortgages, savings and the pound", essential: true, aka: ["bank rate", "mortgage", "mortgages", "savings", "exchange rate", "pound", "dollar", "gilt", "base rate"] },
       { key: "calculators", label: "Money calculators", icon: IconCalculator, hint: "Take-home pay and stamp duty", essential: true, aka: ["calculator", "take home pay", "salary", "after tax", "net pay", "stamp duty", "sdlt", "house buying", "first time buyer", "second home", "buy to let", "wage", "payslip"] },
-      { key: "nhs", label: "The NHS", icon: IconPulse, hint: "Waiting times by region, A&E, staff, funding and how the UK compares", essential: true, aka: ["nhs", "waiting list", "waiting lists", "a&e", "ambulance", "cancer waiting", "hospital", "health service", "nhs funding", "doctors", "nurses", "18 weeks", "rtt", "gp", "healthcare", "dentist", "dentists", "nhs dentist", "gp appointments", "ambulance"] },
+      { key: "nhs", label: "The NHS", icon: IconHospital, hint: "Waiting times by region, A&E, staff, funding and how the UK compares", essential: true, aka: ["nhs", "waiting list", "waiting lists", "a&e", "ambulance", "cancer waiting", "hospital", "health service", "nhs funding", "doctors", "nurses", "18 weeks", "rtt", "gp", "healthcare", "dentist", "dentists", "nhs dentist", "gp appointments", "ambulance"] },
       { key: "health", label: "Health", icon: IconHeartbeat, hint: "NHS staff, sickness and deaths", aka: ["nhs", "deaths", "sickness", "healthcare"] },
       { key: "care", label: "Social care and childcare", icon: IconHeart, hint: "Care spending, carers and care workers, and funded childcare", essential: true, aka: ["social care", "adult social care", "care homes", "carers", "unpaid carers", "care workers", "home care", "childcare", "free childcare", "30 hours", "nursery", "early years", "funded hours", "childminders", "care costs", "dementia care", "care funding", "elderly care"] },
       { key: "ageing", label: "Ageing and pensions", icon: IconElder, hint: "The State Pension, the triple lock, the pension age and the cost", essential: true, aka: ["pensions", "state pension", "triple lock", "pension age", "retirement", "ageing", "older people", "elderly", "pensioners", "old age", "dependency ratio", "national insurance", "life expectancy"] },

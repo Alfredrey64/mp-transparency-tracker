@@ -563,11 +563,6 @@
 .ma-ctx p, .ma-ctx li { margin: 0; font: 400 14px/1.6 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .ma-ctx q { display: block; margin-top: 4px; font: 400 13.5px/1.55 "Figures", "Newsreader", Georgia, serif; font-style: italic; color: var(--c-ink); quotes: "\201C" "\201D"; }
 .ma-ctx-points, .ma-ctx-links { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; }
-.ma-ayeno { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.ma-ayeno span { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; font: 400 13.5px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
-.ma-ayeno b { font: 800 12px "Figures", "Public Sans", system-ui, sans-serif; }
-.ma-ayeno .aye { background: color-mix(in srgb, #2F9E6E 12%, var(--c-paper)); } .ma-ayeno .aye b { color: color-mix(in srgb, #2F9E6E 75%, var(--c-ink)); }
-.ma-ayeno .no { background: color-mix(in srgb, #D9453B 11%, var(--c-paper)); } .ma-ayeno .no b { color: color-mix(in srgb, #D9453B 70%, var(--c-ink)); }
 .ma-src { justify-self: start; display: inline-flex; align-items: center; min-height: 40px; font: 700 13.5px "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--mc) 75%, var(--c-ink)); }
 @container ma (max-width: 560px) { .ma-ayeno { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .ma-entry-body, .ma-entry-inner, .ma-entry-more { transition: none; } }

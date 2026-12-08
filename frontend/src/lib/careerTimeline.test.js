@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { monthYear, duration, unionYears, mergeSeats, packRows, buildLanes, chartRange, axisTicks, buildEvents, summarise, careerStory, partyColourByName } from "./careerTimeline";
+import { monthYear, duration, unionYears, mergeSeats, packRows, buildLanes, chartRange, axisTicks, buildEvents, summarise, careerStory, partyColourByName, bandsOf, laneCaption } from "./careerTimeline";
 
 const NOW = Date.parse("2026-10-01");
 const detail = {
@@ -115,5 +115,23 @@ describe("party colours", () => {
   it("knows the main parties and gives others a steady colour", () => {
     expect(partyColourByName("Labour")).toBe("#d50000");
     expect(partyColourByName("Some Old Party")).toBe(partyColourByName("Some Old Party"));
+  });
+});
+
+describe("the phone chart", () => {
+  const at = (y) => Date.parse(`${y}-01-01`);
+  const posts = { key: "gov", items: [{ from: at(2012), to: at(2014), label: "A" }, { from: at(2013), to: at(2015), label: "B" }, { from: at(2018), to: at(2019), label: "C" }] };
+
+  it("joins posts that overlap into one band", () => {
+    expect(bandsOf(posts)).toEqual([{ from: at(2012), to: at(2015) }, { from: at(2018), to: at(2019) }]);
+  });
+  it("keeps each seat apart, with its name", () => {
+    const seat = { key: "seat", items: [{ from: at(2010), to: at(2024), label: "Seat B" }, { from: at(1997), to: at(2005), label: "Seat A" }] };
+    expect(bandsOf(seat).map((b) => b.label)).toEqual(["Seat A", "Seat B"]);
+    expect(laneCaption(seat)).toBe("Seat A, then Seat B, 1997 to 2024");
+  });
+  it("says how many posts and over which years", () => {
+    expect(laneCaption(posts)).toBe("3 posts, 2012 to 2019");
+    expect(laneCaption({ key: "committee", items: [{ from: at(2011), to: at(2026), ongoing: true }] })).toBe("1 committee place, since 2011");
   });
 });

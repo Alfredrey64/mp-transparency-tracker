@@ -16,7 +16,7 @@ export function doingFromRows({ mp, votes, bills, committees }) {
     text: q.questionText ?? null, answer: q.answerText ?? null,
     url: q.uin && day(q.dateTabled) ? `https://questions-statements.parliament.uk/written-questions/detail/${day(q.dateTabled)}/${q.uin}` : null,
   }));
-  const recentVotes = (votes ?? []).slice(0, 6).map((v) => ({ title: v.title, date: day(v.date), aye: v.voted_aye === true, withParty: v.voted_with_party_majority ?? null, url: v.source_url ?? null }));
+  const recentVotes = (votes ?? []).slice(0, 6).map((v) => ({ division_id: v.division_id, title: v.title, aye_count: v.aye_count, no_count: v.no_count, date: day(v.date), aye: v.voted_aye === true, withParty: v.voted_with_party_majority ?? null, url: v.source_url ?? null }));
   const sponsored = (bills ?? []).slice(0, 5).map((b) => ({ id: b.bill_id, title: b.short_title, stage: b.current_stage ?? null, isAct: b.is_act === true, defeated: b.is_defeated === true, url: b.source_url ?? null, longTitle: b.long_title ?? null, department: b.sponsoring_department ?? null, house: b.current_house ?? null, row: b }));
   const sits = (committees ?? []).filter((c) => (c.members ?? []).some((m) => Number(m.parliament_member_id) === Number(mp?.parliament_member_id))).map((c) => c.name);
   const counted = recentVotes.filter((v) => v.withParty !== null);

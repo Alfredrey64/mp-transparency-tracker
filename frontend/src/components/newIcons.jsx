@@ -3,7 +3,16 @@
 export function IconContract({ size = 17 }) {
   return (
     <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M7 3h7l4 4v14H7z" /><path d="M14 3v4h4" /><path d="M10 12h5M10 15.5h5" /><path d="M11.2 19.2c.4.5 1 .8 1.8.8 1 0 1.7-.5 1.7-1.2 0-1.8-3.4-.8-3.4-2.6 0-.7.7-1.2 1.7-1.2.7 0 1.3.3 1.6.7" transform="translate(-1.2 -3.5) scale(.9)" />
+      <path d="M5 3h9l5 5v13H5z" /><path d="M14 3v5h5" /><path d="M14.4 12c-.3-1-1.1-1.6-2.100-1.6-1.300 0-2.200.9-2.200 2.300v5.6" /><path d="M8.600 14.400h4.600M8.600 18.300h6.200" />
+    </svg>
+  );
+}
+
+// A hospital, for the NHS page. The NHS logo is a registered trade mark kept for NHS bodies, so this is our own drawing: not the blue lettered box.
+export function IconHospital({ size = 17 }) {
+  return (
+    <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M6 21V4h12v17" /><path d="M6 11H3v10h18V11h-3" /><path d="M10 7v5M14 7v5M10 9.500h4" /><path d="M10 21v-5h4v5" />
     </svg>
   );
 }

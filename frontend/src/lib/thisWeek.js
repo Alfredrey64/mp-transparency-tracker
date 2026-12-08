@@ -2,6 +2,8 @@
 // builder takes the rows the page fetched from the database and returns items { id, kind, date (ISO day), title, detail, href, external, colour }.
 // Pure, so it can be tested without a database.
 
+import { commonsLine } from "./voteLines";
+
 export const KINDS = {
   bill: { label: "Bills", colour: "#7A5AF0", verb: "Bill moved" },
   vote: { label: "Votes", colour: "#1E4FB8", verb: "Vote held" },
@@ -36,11 +38,11 @@ export function voteItems(rows, since) {
   for (const r of rows ?? []) {
     if (dayOf(r.date) < since || !r.title) continue;
     const key = r.division_id ?? `${r.date}|${r.title}`;
-    const d = by.get(key) ?? { id: `vote-${key}`, kind: "vote", date: dayOf(r.date), title: r.title, aye: 0, no: 0, href: "#/voting", external: false };
+    const d = by.get(key) ?? { id: `vote-${key}`, kind: "vote", date: dayOf(r.date), divisionId: r.division_id, title: r.title, aye: 0, no: 0, href: "#/voting", external: false };
     if (r.voted_aye) d.aye += 1; else d.no += 1;
     by.set(key, d);
   }
-  return [...by.values()].map((d) => ({ ...d, detail: `${d.aye.toLocaleString("en-GB")} MPs voted aye and ${d.no.toLocaleString("en-GB")} voted no.${d.aye > d.no ? " It passed." : d.aye < d.no ? " It fell." : ""}` }));
+  return [...by.values()].map((d) => ({ ...d, title: commonsLine({ division_id: d.divisionId, title: d.title }).line, official: d.title, detail: `${d.aye.toLocaleString("en-GB")} MPs voted for this and ${d.no.toLocaleString("en-GB")} against.${d.aye > d.no ? " It passed." : d.aye < d.no ? " It fell." : ""}` }));
 }
 
 export function moneyItems(rows, politicians, since, limit = 12) {

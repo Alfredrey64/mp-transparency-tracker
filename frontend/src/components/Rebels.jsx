@@ -9,7 +9,7 @@ import { fetchAllRows } from "../lib/supabasePagination";
 import { COLORS, FONT_BODY, PAGE_PADDING, numeric, readable } from "../theme";
 import { partyColour, formatDate } from "../lib/format";
 import { computeRebels, MIN_VOTES } from "../lib/rebels";
-import { explainDivision } from "../lib/divisionExplainer";
+import { commonsLine } from "../lib/voteLines";
 import { fmt, pct1, byName, goMp } from "../lib/numbersFormat";
 import { PageHeader } from "./shared";
 import { LoadFailedNote } from "./MpCards";
@@ -161,8 +161,7 @@ export default function Rebels({ onNavigate }) {
 
             <Tile span="s7" edge="people" title="The biggest rebellions" delay={0.05} note="The votes where the most MPs went against their own party. A split across several parties is usually a free vote, where MPs choose for themselves. Tap one to see who.">
               {divisions.map((d, i) => {
-                const ex = explainDivision(d.title);
-                const name = ex?.headline ?? d.title;
+                const name = commonsLine({ division_id: d.id, title: d.title }).line;
                 return (
                   <button
                     key={d.id}
@@ -172,9 +171,9 @@ export default function Rebels({ onNavigate }) {
                       show(
                         e,
                         name,
-                        `${formatDate(d.date)} · ${d.ayes} Aye, ${d.noes} No`,
+                        `${formatDate(d.date)} · ${d.ayes} for, ${d.noes} against`,
                         d.rebels.map((x) => toMember(x.politician, { aye: x.votedAye })).sort(byName),
-                        (m) => `Voted ${m.aye ? "Aye" : "No"}`
+                        (m) => `Voted ${m.aye ? "for" : "against"}`
                       )
                     }
                     style={{ display: "grid", gridTemplateColumns: "28px minmax(0, 1fr) auto", gap: 10, alignItems: "center", width: "100%", textAlign: "left", background: "none", border: "none", borderTop: i === 0 ? "none" : `1px solid ${COLORS.hairline}`, borderRadius: 0, padding: "10px 4px", color: "inherit" }}
@@ -182,9 +181,7 @@ export default function Rebels({ onNavigate }) {
                     <span style={{ ...numeric, fontSize: 12, color: COLORS.inkSoft }}>{i + 1}</span>
                     <span style={{ minWidth: 0 }}>
                       <span style={{ display: "block", fontFamily: FONT_BODY, fontSize: 13.5, fontWeight: 600, color: COLORS.ink, lineHeight: 1.35 }}>{name}</span>
-                      {ex?.headline && ex.headline !== d.title && (
-                        <span style={{ display: "block", fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, marginTop: 2, lineHeight: 1.4 }}>{d.title}</span>
-                      )}
+                      <span style={{ display: "block", fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, marginTop: 2, lineHeight: 1.4 }}>{d.title}</span>
                       <span style={{ display: "block", fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft, marginTop: 2 }}>
                         {formatDate(d.date)} · {d.parties.map((p) => `${p.count} ${p.party}`).join(", ")}
                       </span>

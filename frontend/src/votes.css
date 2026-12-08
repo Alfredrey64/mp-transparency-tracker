@@ -1,0 +1,46 @@
+/* A vote in plain words (components/VoteItem.jsx), and the promise checks on an MP's Manifesto tab. */
+:root { --vt-link: #1e4fb8; --vt-yes: #17492f; --vt-warn: #7d2424; }
+[data-theme="dark"] { --vt-link: #93b4ff; --vt-yes: #9fe0bb; --vt-warn: #ffb0b0; }
+.vt-item { color: var(--c-ink); display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid var(--vt-rule, rgba(128, 128, 128, .22)); }
+.vt-item:first-child { border-top: none; }
+.vt-way { display: block; text-align: center; font-size: 12px; font-weight: 700; line-height: 1; padding: 6px 0; border-radius: 999px; margin-top: 1px; }
+.vt-for { background: color-mix(in srgb, #2f8f5e 18%, transparent); color: var(--vt-yes); }
+.vt-against { background: color-mix(in srgb, #c04040 18%, transparent); color: var(--vt-warn); }
+.vt-body p { margin: 0; }
+.vt-line { font-size: 14.5px; font-weight: 600; line-height: 1.4; }
+.vt-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; line-height: 1.5; margin-top: 4px !important; opacity: .78; }
+.vt-vague { font-size: 12px; line-height: 1.5; font-style: italic; margin-top: 3px !important; opacity: .78; }
+.vt-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 12px; margin-top: 4px !important; }
+.vt-foot button, .vt-folder { background: none; border: none; padding: 4px 0; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 700; line-height: 1.4; color: var(--vt-link); text-align: left; }
+.vt-folder { font-size: 13px; padding: 10px 0; border-top: 1px solid rgba(128, 128, 128, .22); width: 100%; }
+.vt-rebel { font-weight: 700; color: var(--vt-warn); }
+.vt-more { font-size: 12px; line-height: 1.55; padding-top: 4px; opacity: .85; }
+.vt-more p + p { margin-top: 4px; }
+.vt-more a { white-space: nowrap; }
+@media (max-width: 420px) { .vt-item { grid-template-columns: 62px minmax(0, 1fr); gap: 10px; } }
+
+/* Promise checks (components/MpManifestoTab.jsx). */
+.vt-tally { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; font-size: 13px; }
+.vt-tally span { padding: 5px 11px; border-radius: 999px; border: 1px solid currentColor; }
+.vt-tally b { font-size: 15px; }
+.vt-promises { list-style: none; margin: 6px 0 0; padding: 0; }
+.vt-promise { padding: 14px 0 4px; border-top: 1px solid rgba(128, 128, 128, .28); }
+.vt-promise p { margin: 0; }
+.vt-promise .vt-item { padding: 10px 0; border-top: none; }
+.vt-verdict { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; }
+.vt-verdict span { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid currentColor; font-size: 11px; line-height: 1; }
+.vt-said { color: var(--c-ink); font-size: 15px; font-weight: 700; line-height: 1.4; margin-top: 5px !important; }
+.vt-said a { margin-left: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; color: var(--vt-link); }
+.vt-v-kept .vt-verdict, .vt-tally .vt-v-kept { color: var(--vt-yes); }
+.vt-v-against .vt-verdict, .vt-tally .vt-v-against { color: var(--vt-warn); }
+.vt-v-mixed .vt-verdict, .vt-tally .vt-v-mixed, .vt-v-none .vt-verdict { color: var(--c-ink-soft); }
+.vt-v-none { padding-bottom: 12px; }
+
+/* How each party voted: four columns, or on a narrow card the party's name on its own line with the three counts under their headings. */
+.vt-pt-box { container-type: inline-size; }
+.vt-pt { display: grid; grid-template-columns: minmax(0, 1fr) 52px 64px 60px; column-gap: 10px; align-items: center; }
+@container (max-width: 340px) {
+  .vt-pt { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vt-pt .vt-pt-corner { display: none; }
+  .vt-pt .vt-pt-name { grid-column: 1 / -1; padding-bottom: 3px; }
+}

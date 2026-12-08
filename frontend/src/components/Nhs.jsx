@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING } from "../theme";
 import { pillStyle } from "../lib/onsStyles";
 import { PageHeader } from "./shared";
-import { IconPulse } from "./icons";
+import { IconHospital } from "./newIcons";
 import { BarRows, Caution, PageToggles, PairBars, Panel, Stats, Takeaways, TrendExplorer } from "./insight";
 import RegionMetricMap from "./RegionMetricMap";
 import GpWaits from "./GpWaits";
@@ -350,7 +350,7 @@ export default function Nhs({ param }) {
   }
   return (
     <div style={{ maxWidth: 1240, margin: "0 auto", padding: PAGE_PADDING }}>
-      <PageHeader icon={IconPulse} kicker="Numbers" title="The NHS" subtitle="How long people wait for hospital treatment, emergency and cancer care, where waits are longest, who works in the NHS and what the country spends, how the UK compares, and the arguments about it." />
+      <PageHeader icon={IconHospital} kicker="Numbers" title="The NHS" subtitle="How long people wait for hospital treatment, emergency and cancer care, where waits are longest, who works in the NHS and what the country spends, how the UK compares, and the arguments about it." />
       <div ref={ref} style={{ scrollMarginTop: 12 }}>
         <PageToggles tabs={TABS} current={tab} onPick={go} label="What to look at" idPrefix="hl" />
       </div>

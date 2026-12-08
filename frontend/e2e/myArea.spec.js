@@ -257,10 +257,10 @@ test("Your week counts what was recorded for the MP, and says when a part cannot
   await expect(week).toContainText("Votes in the last 7 days");
   await expect(week.locator(".ma-wk-figs").first()).toContainText("2");
   await expect(week).toContainText("1 was against the majority of their own party");
-  await expect(week).toContainText("Housing Bill: Final Commons vote on the bill");
+  await expect(week).toContainText("Pass the Housing Bill");
   await expect(week).toContainText("Example Ltd, £2,500");
   await expect(week).toContainText("Test Member visits a school");
-  await expect(week).toContainText("1 Aye, 1 No");
+  await expect(week).toContainText("1 for, 1 against");
   await expect(week.locator(".ma-wk-dots i")).toHaveCount(2);
   // Bills have nothing to do with where you live, so this section no longer shows them.
   await expect(week).not.toContainText("Bills on the move");

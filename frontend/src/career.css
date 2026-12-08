@@ -67,3 +67,28 @@
 .cl-tip-len { font: 500 12.5px/1.35 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 @media (prefers-reduced-motion: reduce) { .cl-tip { transition: none; transform: none; } }
 html[data-calm] .cl-tip { transition: none; transform: none; }
+
+/* The phone version of the career chart (components/CareerBands.jsx): full-width strips, no sideways scrolling. The wide chart takes over above 640px. */
+.cbd { display: none; padding: 12px 14px 10px; border-radius: 14px; }
+.cl-say-phone { display: none; }
+.cbd ul { list-style: none; margin: 0; padding: 0; }
+.cbd li { padding: 10px 0 8px; border-top: 1px solid var(--c-hairline); }
+.cbd p { display: grid; gap: 1px; margin: 0 0 6px; font: 500 12.5px/1.4 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.cbd p b { font-weight: 700; font-size: 13px; color: var(--c-ink); }
+.cbd-years { position: relative; height: 20px; font: 600 11.5px/18px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.cbd-years span { position: absolute; top: 0; }
+.cbd-track { position: relative; display: block; height: 14px; overflow: hidden; border-radius: 4px; background: color-mix(in srgb, var(--c-ink-soft) 9%, transparent); }
+.cbd-track i { position: absolute; top: 0; bottom: 0; border-radius: 3px; box-shadow: 1px 0 0 var(--c-paper-card); transform-origin: left; }
+.cbd-track u { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--c-hairline); }
+.cbd-track.cbd-lost { overflow: visible; background: none; }
+.cbd-lost s { position: absolute; top: 2px; width: 10px; height: 10px; margin-left: -5px; border-radius: 2px; background: #C2415D; transform: rotate(45deg); }
+.cbd[data-go="0"] .cbd-track i { transform: scaleX(0); }
+.cbd[data-go="1"] .cbd-track i { animation: cbGrow 0.6s var(--ease-out) var(--d) backwards; }
+@keyframes cbGrow { from { transform: scaleX(0); } }
+@media (max-width: 640px) {
+  .cbd { display: block; }
+  .cl { display: none; }
+  .cl-say-wide { display: none; }
+  .cl-say-phone { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) { .cbd .cbd-track i { transform: none !important; animation: none !important; } }

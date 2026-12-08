@@ -2,27 +2,22 @@ import { IconNorthernIreland } from "../components/icons";
 
 // Data behind the "Find Your Party" quiz.
 //
-// How this works, in plain terms: each statement below is scored -2 to +2
-// for how closely each party's actual 2024 manifesto commitments (and,
-// where a manifesto was silent, their clearly and consistently stated
-// public position since) align with it — the same scale a user's own
-// answer is recorded on. A user's match score with a party is how close
-// their answers sit to that party's positions across all statements,
-// weighted double for whichever issues the user marked as mattering most
-// to them.
+// How this works, in plain terms: each statement below is scored -2 to +2 for where each party stands NOW, the same scale a user's own answer is
+// recorded on. A user's match score with a party is how close their answers sit to that party's positions across all statements, weighted double
+// for whichever issues the user marked as mattering most to them.
 //
-// Checked again on 26 October 2026 against the text of each party's 2024 manifesto (the official PDFs; for Plaid Cymru the PDF could not be downloaded, so its
-// scores rest on the summary on this site and are capped at +/-1 unless that summary is explicit). Every score has a note and a page reference in
-// partyMatchEvidence.js. 2024 is still the latest UK general election manifesto for every party here. A score is
-// +/-2 where the manifesto commits to it or against it clearly, +/-1 for a lean, and 0 where the party is silent or mixed. Where a manifesto
-// says nothing, the score follows the party's long-standing public position, and is kept to +/-1 at most.
+// Where a score comes from: the party's 2024 general election manifesto (a note and page reference for each is in partyMatchEvidence.js), unless the
+// party or the government it leads has since changed course. Every such change is listed in SINCE in partyMatchEvidence.js with the old score, the
+// date and a source, and the quiz shows it beside the manifesto note. Last checked 8 December 2026 against the text of six manifestos; Plaid
+// Cymru's server refuses the PDF, so its scores rest on the summary on this site and are capped at +/-1 unless that summary is explicit.
+//
+// A score is +/-2 where the party commits to it or against it clearly, +/-1 for a lean, and 0 where it is silent or mixed.
 //
 // This is inevitably a simplification — a single number can't fully
 // capture a party's position on a complex issue, and manifestos get
 // reinterpreted or partly abandoned in office. Scores here are our own,
-// independent, good-faith reading of publicly available material (mainly
-// each party's 2024 general election manifesto — see the Party Policies
-// tab for fuller summaries of those), not an official or endorsed rating
+// independent, good-faith reading of publicly available material (see the
+// Party Policies tab for fuller summaries of the manifestos), not an official or endorsed rating
 // by any party. Treat the result as a conversation-starter, not a verdict.
 //
 // Deliberately scoped to the parties with a comparable UK-wide or
@@ -107,7 +102,7 @@ export const QUESTIONS = [
     issue: "economy",
     statement: "The wealthiest people should pay more tax than they do now.",
     explainer: "This can mean different things: a higher top rate of income tax, taxing capital gains (the profit from selling assets) at the same rates as earnings, or a tax on very large fortunes. Parties disagree about which of these, if any, would raise money without driving wealth abroad.",
-    positions: { labour: 0, conservative: -2, "liberal-democrat": 1, "reform-uk": -2, green: 2, snp: 1, "plaid-cymru": 2 },
+    positions: { labour: 1, conservative: -2, "liberal-democrat": 1, "reform-uk": -2, green: 2, snp: 1, "plaid-cymru": 2 },
   },
   {
     id: "nhs",
@@ -128,14 +123,14 @@ export const QUESTIONS = [
     issue: "climate",
     statement: "The UK should speed up its transition to net zero, even if it means higher costs in the short term.",
     explainer: "\"Net zero\" is the UK's legal target, set in 2019, to cut greenhouse gas emissions to (near) zero by 2050. Speeding it up usually means a faster rollout of renewables, home insulation and electric vehicles, often with higher upfront costs for consumers or taxpayers.",
-    positions: { labour: 1, conservative: -1, "liberal-democrat": 2, "reform-uk": -2, green: 2, snp: 1, "plaid-cymru": 1 },
+    positions: { labour: 1, conservative: -2, "liberal-democrat": 2, "reform-uk": -2, green: 2, snp: 1, "plaid-cymru": 1 },
   },
   {
     id: "housing",
     issue: "housing",
     statement: "The government should set a much higher target for new homes each year.",
     explainer: "England has built fewer homes than the 300,000 a year that governments have aimed for in recent years. Parties disagree about how many to aim for, where to build them, and who should build them: private developers, councils or housing associations.",
-    positions: { labour: 2, conservative: 0, "liberal-democrat": 2, "reform-uk": 0, green: 1, snp: 0, "plaid-cymru": 0 },
+    positions: { labour: 2, conservative: 1, "liberal-democrat": 2, "reform-uk": 0, green: 1, snp: 0, "plaid-cymru": 0 },
   },
   {
     id: "europe",
@@ -170,7 +165,7 @@ export const QUESTIONS = [
     issue: "voting",
     statement: "Westminster elections should switch from First Past the Post to a proportional system.",
     explainer: "First Past the Post elects one MP per constituency by simple plurality, which can turn a minority of the national vote into a large majority of seats. Proportional systems allocate seats closer to each party's share of the vote, but tend to produce more coalitions.",
-    positions: { labour: -1, conservative: -2, "liberal-democrat": 2, "reform-uk": 1, green: 2, snp: 2, "plaid-cymru": 1 },
+    positions: { labour: 1, conservative: -2, "liberal-democrat": 2, "reform-uk": 0, green: 2, snp: 2, "plaid-cymru": 1 },
   },
   {
     id: "devolution",
@@ -184,7 +179,7 @@ export const QUESTIONS = [
     issue: "defence",
     statement: "UK defence spending should be increased significantly.",
     explainer: "Defence spending is usually measured as a share of national income. NATO members have agreed targets above the old 2% line, and the larger parties all promised increases in 2024. The debate is about how fast, how far, and what is cut or taxed elsewhere to pay for it.",
-    positions: { labour: 1, conservative: 1, "liberal-democrat": 1, "reform-uk": 2, green: -1, snp: -1, "plaid-cymru": 0 },
+    positions: { labour: 2, conservative: 2, "liberal-democrat": 2, "reform-uk": 2, green: -1, snp: -1, "plaid-cymru": 0 },
   },
   {
     id: "ownership",
@@ -198,14 +193,14 @@ export const QUESTIONS = [
     issue: "aid",
     statement: "The UK should increase its foreign aid budget back to 0.7% of national income.",
     explainer: "The UK spent 0.7% of national income on aid for years until 2021, when it was cut to 0.5%. In 2025 the government announced a further cut, to 0.3% by 2027, and part of the aid budget goes on supporting refugees in the UK.",
-    positions: { labour: 1, conservative: 1, "liberal-democrat": 2, "reform-uk": -2, green: 2, snp: 2, "plaid-cymru": 2 },
+    positions: { labour: -1, conservative: -2, "liberal-democrat": 2, "reform-uk": -2, green: 2, snp: 2, "plaid-cymru": 2 },
   },
   {
     id: "workers",
     issue: "workers",
     statement: "Workers should get stronger employment rights, such as protection from unfair dismissal from day one of a new job.",
     explainer: "Most employees have needed two years' service before they can claim unfair dismissal. A law passed in 2025 cuts this to six months from 1 January 2027. A \"day one\" right would remove the qualifying period altogether, which businesses argue could make hiring feel riskier and unions argue is overdue.",
-    positions: { labour: 2, conservative: -1, "liberal-democrat": 1, "reform-uk": -1, green: 2, snp: 1, "plaid-cymru": 0 },
+    positions: { labour: 1, conservative: -1, "liberal-democrat": 1, "reform-uk": -1, green: 2, snp: 1, "plaid-cymru": 0 },
   },
   {
     id: "asylum",

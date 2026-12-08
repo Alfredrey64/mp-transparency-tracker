@@ -11,6 +11,7 @@ import {
 } from "./icons";
 import { QUESTIONS, ISSUES, ANSWER_SCALE, QUIZ_PARTIES, NATIONS, QUESTION_ANSWER, scoreQuiz } from "../data/partyMatchQuiz";
 import { EVIDENCE, MANIFESTO_SOURCES, CHECKED_ON } from "../data/partyMatchEvidence";
+import { SinceNote } from "./SinceThen";
 import { explainMatch, STANCE, YOU } from "../lib/quizInsights";
 import { FOLD } from "../lib/foldMotion";
 import { glide } from "../lib/scrollBehavior";
@@ -121,9 +122,8 @@ function IntroScreen({ onStart }) {
         </ol>
         <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, color: COLORS.ink, lineHeight: 1.7, marginTop: 0 }}>
           Pick which issues matter most to you, then say how much you agree or disagree with {QUESTIONS.length} policy
-          statements. We'll match your answers against each major party's actual 2024 manifesto commitments (and,
-          where a manifesto was silent, their clearly and consistently stated public position since) to see who lines
-          up with you best.
+          statements. We'll match your answers against where each major party stands now: its 2024 manifesto, updated where it
+          has changed course since, with the date and source of every change, to see who lines up with you best.
         </p>
         <div style={{ background: COLORS.paper, border: `1px solid ${COLORS.hairline}`, borderRadius: 10, padding: "14px 16px", margin: "18px 0", fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft, lineHeight: 1.6 }}>
           <strong style={{ color: COLORS.ink }}>Before you start:</strong> this is a simplification by nature. A single number can't fully capture a party's position on a complex issue, and stated
@@ -426,6 +426,7 @@ export function Breakdown({ party, answers }) {
       <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, marginTop: 8, lineHeight: 1.55 }}>
         You {YOU[r.user]}. {party.name} {STANCE[r.party]}.
         {EVIDENCE[r.id]?.[party.key] && <span style={{ display: "block", marginTop: 8 }}>What its manifesto says: {EVIDENCE[r.id][party.key]}</span>}
+        <SinceNote id={r.id} partyKey={party.key} />
       </div>
       {QUESTION_ANSWER[r.id] && (
         <a href={`#/answers/${QUESTION_ANSWER[r.id]}`} target="_blank" rel="noreferrer" style={{ display: "inline-flex", alignItems: "center", minHeight: 36, marginTop: 12, padding: "0 14px", borderRadius: 999, background: `${COLORS.accent}12`, border: `1px solid ${COLORS.accent}40`, fontFamily: FONT_BODY, fontSize: 13, color: readable(COLORS.accent), fontWeight: 700, textDecoration: "none" }}>What the parties said<span className="sr-only"> (opens in a new tab)</span></a>
@@ -445,7 +446,7 @@ export function Breakdown({ party, answers }) {
         <ul style={{ listStyle: "none", margin: "4px 0 0", padding: 0 }}>{differ.map((r) => <Row key={r.id} r={r} />)}</ul>
       </>)}
       <p style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft, lineHeight: 1.55, margin: "14px 0 0" }}>
-        Page numbers are those of the party's 2024 general election manifesto PDF, which is still its latest UK-wide manifesto. Scores were checked against it on {CHECKED_ON}.{" "}
+        Page numbers are those of the party's 2024 general election manifesto PDF, which is still its latest UK-wide manifesto. Scores are updated where the party has since changed course, and were last checked on {CHECKED_ON}.{" "}
         {MANIFESTO_SOURCES[party.key] && <a href={MANIFESTO_SOURCES[party.key]} target="_blank" rel="noreferrer" style={{ color: readable(COLORS.accent), fontWeight: 700 }}>Read it yourself<span className="sr-only"> (opens in a new tab)</span></a>}
       </p>
       {agree.length === 0 && differ.length === 0 && <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft, margin: "6px 0 0" }}>Your answers sit somewhere in the middle, with no strong agreements or clear disagreements.</p>}
@@ -578,7 +579,7 @@ export default function PartyMatch() {
         subtitle={
           <>
             Answer a short set of policy questions and see which party's stated positions line up closest with your
-            own. It is based on their 2024 <GlossaryTerm term="Manifesto">manifestos</GlossaryTerm>, not our opinions.
+            own. It is based on their 2024 <GlossaryTerm term="Manifesto">manifestos</GlossaryTerm> and what they have changed since, not our opinions.
           </>
         }
       />

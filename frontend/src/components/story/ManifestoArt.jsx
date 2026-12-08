@@ -17,6 +17,8 @@ import CloseX from "../CloseX";
 const FOOTPRINT = manifestoFootprint();
 const PARTY = Object.fromEntries(QUIZ_PARTIES.map((p) => [p.key, p]));
 const SHORT = { labour: "Labour", conservative: "Conservative", "liberal-democrat": "Lib Dem", "reform-uk": "Reform", green: "Green", snp: "SNP", "plaid-cymru": "Plaid" };
+// The column headings on a phone, where all seven parties have to fit side by side.
+const TINY = { labour: "Lab", conservative: "Con", "liberal-democrat": "LD", "reform-uk": "Ref", green: "Grn", snp: "SNP", "plaid-cymru": "PC" };
 
 // The Commons as a dome of seats, one for each member, with the parties to pick from underneath.
 export function Chamber({ politicians, onSelectParty }) {
@@ -125,7 +127,7 @@ export function Footprint({ onOpenParty }) {
               <td />
               {keys.map((k) => (
                 <th key={k} scope="col" data-dim={hot && hot !== k ? "1" : undefined} style={{ "--c": PARTY[k].color, "--t": readable(PARTY[k].color) }} onMouseEnter={() => setHot(k)} onMouseLeave={() => setHot(null)}>
-                  <span>{SHORT[k]}</span>
+                  <span><b className="mf-full">{SHORT[k]}</b><b className="mf-tiny" aria-hidden="true">{TINY[k]}</b></span>
                   {ONE_NATION_PARTIES[k] && <small>{ONE_NATION_PARTIES[k]} only</small>}
                 </th>
               ))}
@@ -157,7 +159,7 @@ export function Footprint({ onOpenParty }) {
           </tbody>
           <tfoot>
             <tr>
-              <th scope="row">Questions answered</th>
+              <th scope="row">Questions answered<span className="mf-of"> of {f.questions}</span></th>
               {f.totals.map((t) => (
                 <td key={t.key} data-dim={hot && hot !== t.key ? "1" : undefined} style={{ "--c": PARTY[t.key].color, "--t": readable(PARTY[t.key].color), "--w": t.n / f.questions }}>
                   <b>{t.n}</b><small>of {f.questions}</small><span className="mf-bar"><i /></span>
@@ -167,7 +169,7 @@ export function Footprint({ onOpenParty }) {
           </tfoot>
         </table>
       </div>
-      <p className="mf-hint" aria-hidden="true">Slide the grid sideways to see every party.</p>
+      <p className="mf-hint" aria-hidden="true">{keys.map((k) => <span key={k} style={{ "--c": PARTY[k].color }}><b>{TINY[k]}</b> {TINY[k] === PARTY[k].name ? "" : PARTY[k].name}</span>)}</p>
       <p className="mf-say">A small grey dot means no clear promise in our summary, which does not mean the party has no view.</p>
       <AnimatePresence>
         {pick && <PromisePopup key="pop" pick={pick} onPick={setPick} onClose={close} openerRef={openerRef} onOpenParty={onOpenParty ? (k) => { close(); onOpenParty(k, openerRef.current); } : null} />}
