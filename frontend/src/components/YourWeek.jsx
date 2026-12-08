@@ -9,7 +9,7 @@ import BillMore from "./BillMore";
 import { loadWeek, WEEK_DAYS, INTEREST_DAYS } from "../lib/yourWeek";
 import { commonsLine, kindNote } from "../lib/voteLines";
 import { matchBillForVote } from "../lib/bills";
-import { getBillDescription } from "../lib/billDescriptions";
+import { billLine } from "../lib/billLine";
 import { plainSentence } from "../lib/billPlain";
 import { formatDate, shortCategory, stripTrailingAmount } from "../lib/format";
 
@@ -30,7 +30,7 @@ function useBillTitles(wanted) {
   useEffect(() => {
     if (!wanted) return undefined;
     let alive = true;
-    titlesPromise ??= Promise.resolve(supabase.from("bills").select("short_title, long_title")).then((r) => r.data ?? []).catch(() => { titlesPromise = null; return []; });
+    titlesPromise ??= Promise.resolve(supabase.from("bills").select("bill_id, short_title, long_title, is_act, is_defeated")).then((r) => r.data ?? []).catch(() => { titlesPromise = null; return []; });
     titlesPromise.then((t) => { if (alive) setTitles(t); });
     return () => { alive = false; };
   }, [wanted]);
@@ -54,7 +54,7 @@ function Entry({ title, note, pill, pillOn, children, open, onToggle, i = 0 }) {
 function VoteEntry({ v, i, open, onToggle, titles }) {
   const { line, by } = commonsLine(v);
   const bill = titles && matchBillForVote(v.title, titles);
-  const blurb = bill ? getBillDescription(bill.short_title, plainSentence(bill.long_title) ?? bill.long_title) : null;
+  const blurb = bill ? (billLine(bill) ?? plainSentence(bill.long_title) ?? bill.long_title) : null;
   return (
     <Entry i={i} open={open} onToggle={onToggle} title={line} note={`${formatDate(v.date)}${v.voted_with_party_majority === false ? ", against their party" : ""}`} pill={v.voted_aye ? "For" : "Against"} pillOn={v.voted_aye}>
       <p><b>What sort of vote.</b> {kindNote(v.title)}{by && ` Proposed by ${by.replace(/^(A|The) /, (m) => m.toLowerCase())}.`}</p>

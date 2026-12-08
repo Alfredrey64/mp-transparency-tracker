@@ -30,9 +30,9 @@ for (const [label, viewport] of [["phone", { width: 390, height: 844 }], ["deskt
     // Both bills sit at the same stage: open that stage.
     await page.getByRole("group", { name: "Bill stages in the House of Commons" }).getByRole("button", { name: /^2 Committee/ }).click();
     await expect(page.getByText(/2 bills at .* in the House of Commons/)).toBeVisible();
-    // The bill with several clauses has a button; the one with a single clause does not, as it would only repeat the line above it.
+    // Each listed bill has the button, so the line above it can always be checked against the official wording.
     const buttons = page.getByRole("button", { name: /What it proposes/ });
-    await expect(buttons).toHaveCount(1);
+    await expect(buttons).toHaveCount(2);
     await expect(buttons.first()).toHaveAttribute("aria-expanded", "false");
     await expect(page.getByText("What it proposes, point by point")).toHaveCount(0);
     await buttons.first().click();
@@ -65,7 +65,11 @@ test("an MP's recent votes can open the points of the bill voted on", async ({ b
     let body = [];
     if (url.includes("/politicians")) body = wantsOne ? mp : [mp];
     else if (url.includes("/voting_records")) body = votes;
-    else if (url.includes("/bills")) body = BILLS;
+    // As the database does, send only the columns asked for: this card does not ask for bill_id, as it shows no summary line to check.
+    else if (url.includes("/bills")) {
+      const columns = new URL(url).searchParams.get("select")?.split(",").map((c) => c.trim());
+      body = columns && columns[0] !== "*" ? BILLS.map((b) => Object.fromEntries(columns.map((c) => [c, b[c]]))) : BILLS;
+    }
     return r.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(body) });
   });
   await page.goto("/mp/1");

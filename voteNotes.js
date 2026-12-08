@@ -28,13 +28,14 @@ const strip = (html) => String(html ?? "").replace(/<[^>]+>/g, " ").replace(/&nb
 const VERBS = {
   requires: "require", ensures: "ensure", places: "place", removes: "remove", creates: "create", extends: "extend", links: "link", inserts: "insert",
   implements: "implement", provides: "provide", allows: "allow", prevents: "prevent", amends: "amend", sets: "set", gives: "give", makes: "make",
-  adds: "add", enables: "enable", ties: "tie", disapplies: "disapply", introduces: "introduce", limits: "limit", imposes: "impose", establishes: "establish", clarifies: "clarify", seeks: "seek",
+  adds: "add", reinstates: "reinstate", enables: "enable", ties: "tie", disapplies: "disapply", introduces: "introduce", limits: "limit", imposes: "impose", establishes: "establish", clarifies: "clarify", seeks: "seek",
 };
 const BASE = new Set(Object.values(VERBS).concat(["stop", "ban", "change", "reduce", "increase", "restore", "protect", "move", "keep", "apply", "exempt", "include", "exclude", "delay", "repeal", "retain", "replace", "bring", "put", "define"]));
-const MAX = 200;
+// Long enough for a statement that lists several changes: cutting one off would drop some of them.
+const MAX = 360;
 
-// The first sentence of a statement, turned to read after "Voted for": "This amendment would remove X." -> "Remove X". A statement that only says the change
-// is technical, or that depends on another one, tells a reader nothing, so it gives "".
+// The first sentence of a statement, turned to read after "Voted for": "This amendment would remove X." -> "Remove X". A next sentence that adds a second
+// change ("It also…") is kept. A statement that only says the change is technical, or that depends on another one, tells a reader nothing, so it gives "".
 export function plainStatement(html) {
   const text = strip(html);
   if (!text || /\b(consequential|drafting (change|amendment)|paving amendment)\b/i.test(text)) return "";
@@ -45,9 +46,11 @@ export function plainStatement(html) {
   if (m) {
     const word = m[1].toLowerCase();
     const verb = VERBS[word] ?? (BASE.has(word) ? word : null);
-    if (verb) first = `${verb[0].toUpperCase()}${verb.slice(1)}${m[2]}`.replace(/^Seek to (\w)/, (_, c) => c.toUpperCase());
+    if (verb) first = `${verb[0].toUpperCase()}${verb.slice(1)}${m[2]}`.replace(/^Seek to (\w)/, (_, c) => c.toUpperCase()).replace(/ and sets out /, " and set out ");
   }
   first = first.replace(/[.\s]+$/, "");
+  const more = text.slice((text.match(/^.*?[.!?](?=\s+[A-Z]|$)/)?.[0] ?? text).length).trim().match(/^((?:It|They) (?:would )?also\b.*?)[.!?](?=\s+[A-Z]|$)/)?.[1];
+  if (more) first = `${first}; ${more[0].toLowerCase()}${more.slice(1)}`;
   if (first.length <= MAX) return first;
   return `${first.slice(0, first.lastIndexOf(" ", MAX)).replace(/[,;:]+$/, "")}…`;
 }

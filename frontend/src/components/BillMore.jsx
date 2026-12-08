@@ -9,10 +9,14 @@ import Unfold from "./Unfold";
 export function BillPointsList({ more, size = 13 }) {
   return (
     <div style={{ padding: "8px 12px", borderRadius: 10, background: COLORS.paper, borderLeft: `3px solid ${COLORS.accent}` }}>
-      <div style={{ fontFamily: FONT_BODY, fontSize: 12, fontWeight: 700, color: COLORS.inkSoft, marginBottom: 4 }}>What it proposes, point by point</div>
-      <ul style={{ margin: 0, paddingLeft: 18, display: "flex", flexDirection: "column", gap: 3 }}>
-        {more.points.map((pt, i) => <li key={i} style={{ fontFamily: FONT_BODY, fontSize: size, color: COLORS.ink, lineHeight: 1.5 }}>{pt}</li>)}
-      </ul>
+      {more.points.length > 0 && (
+        <>
+          <div style={{ fontFamily: FONT_BODY, fontSize: 12, fontWeight: 700, color: COLORS.inkSoft, marginBottom: 4 }}>What it proposes, point by point</div>
+          <ul style={{ margin: 0, paddingLeft: 18, display: "flex", flexDirection: "column", gap: 3 }}>
+            {more.points.map((pt, i) => <li key={i} style={{ fontFamily: FONT_BODY, fontSize: size, color: COLORS.ink, lineHeight: 1.5 }}>{pt}</li>)}
+          </ul>
+        </>
+      )}
       {more.extra > 0 && <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft, marginTop: 3 }}>and {more.extra} more {more.extra === 1 ? "point" : "points"}. See the official wording below.</div>}
       <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft, lineHeight: 1.5, marginTop: 6 }}>Official wording: {more.official}</div>
     </div>

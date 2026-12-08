@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { commonsLine, lordsLine, voteSize, outcome } from "./voteLines";
+import { backwards } from "./lineDirection";
 import { COMMONS_LINES, LORDS_LINES } from "../data/voteHeadlines";
 import { VOTE_PLEDGES } from "../data/votePledges";
 import { PARTY_MANIFESTOS } from "../data/partyManifestos";
@@ -17,6 +18,12 @@ describe("a vote in plain words", () => {
     expect(lordsLine({ id: 1, note: "Lord X moved that this House regrets that the Rules remove visits." }).line).toBe("Record regret that the Rules remove visits");
     expect(lordsLine({ id: 1, note: "Lord X moved amendment 2, to leave out clause 9. The House divided:" }).line).toBe("Take section 9 out of the bill");
     expect(lordsLine({ id: 1, note: "Lord X moved Motion A1." })).toBeNull();
+  });
+  it("will not show a line that reads the wrong way round", () => {
+    expect(backwards("Water Bill: Second Reading", "Block the water bill")).toBe(true);
+    expect(backwards("Water Bill: Reasoned Amendment to Second Reading", "Back the water bill")).toBe(true);
+    expect(backwards("Water Bill: Reasoned Amendment to Second Reading", "Block the water bill")).toBe(false);
+    expect(commonsLine({ division_id: 2519, title: "European Partnership Bill: Reasoned Amendment to Second Reading" }).line).toBe("Stop the European Partnership Bill going ahead");
   });
   it("sorts decisions by size", () => {
     expect(voteSize("Finance Bill: Second Reading")).toBe("main");
@@ -37,7 +44,7 @@ describe("the written lines", () => {
   it("are short, start with a capital and use no procedure words", () => {
     for (const [by, line] of all) {
       expect(by).toBeTruthy();
-      expect(line.length, line).toBeLessThanOrEqual(95);
+      expect(line.length, line).toBeLessThanOrEqual(170);
       expect(line).toMatch(/^[A-Z]/);
       expect(line, line).not.toMatch(/\b(clause|stand part|reasoned amendment|second reading|third reading|new schedule|lobby|division)\b/i);
       expect(line).not.toMatch(/\.$/);

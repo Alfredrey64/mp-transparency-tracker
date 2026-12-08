@@ -28,7 +28,7 @@ function CategoryIcon({ label, size }) {
 import Loading from "./Loading";
 import { plainPoints, plainSentence } from "../lib/billPlain";
 import { explainStage, whoItAffects } from "../lib/billExplain";
-import { getBillDescription } from "../lib/billDescriptions";
+import { billLine } from "../lib/billLine";
 import ExpandGrid from "./ExpandGrid";
 import BillStages from "./BillStages";
 import ShareButton from "./ShareButton";
@@ -51,7 +51,7 @@ import { glide } from "../lib/scrollBehavior";
 // handful of queries, not hundreds.
 function BillEntry({ bill, open, toggle, panelId }) {
   const category = categoriseBill(bill);
-  const hand = getBillDescription(bill.short_title, null);
+  const hand = billLine(bill);
   const oneLine = hand ?? plainSentence(bill.long_title);
 
   return (
@@ -82,7 +82,7 @@ function BillEntry({ bill, open, toggle, panelId }) {
         <div style={{ minWidth: 0, flex: 1 }}>
           <div style={{ fontFamily: FONT_BODY, fontSize: 15.5, fontWeight: 600, color: COLORS.ink, marginBottom: oneLine ? 3 : 5, lineHeight: 1.35 }}>{bill.short_title}</div>
           {oneLine && (
-            <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, lineHeight: 1.45, marginBottom: 6, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{oneLine}</div>
+            <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, lineHeight: 1.45, marginBottom: 6, ...(hand ? null : { display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }) }}>{oneLine}</div>
           )}
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
             <CategoryPill label={category.label} color={category.color} />
@@ -108,7 +108,7 @@ function BillDetails({ bill, politicians, scrollIntoView }) {
   const [divisions, setDivisions] = useState(null);
   const category = categoriseBill(bill);
   const ref = useRef(null);
-  const hand = getBillDescription(bill.short_title, null);
+  const hand = billLine(bill);
   const stageNote = explainStage(bill.current_stage, { isAct: bill.is_act, isDefeated: bill.is_defeated });
   const plain = useMemo(() => plainPoints(bill.long_title), [bill.long_title]);
 

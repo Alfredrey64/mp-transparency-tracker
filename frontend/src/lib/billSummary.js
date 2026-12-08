@@ -1,4 +1,4 @@
-import { getBillDescription } from "./billDescriptions";
+import { billLine } from "./billLine";
 import { plainSentence } from "./billPlain";
 import { isLay } from "./lay";
 import { billInShort } from "./plainFallback";
@@ -32,7 +32,7 @@ export function purposeFromLongTitle(longTitle) {
 // bill: a row from the bills table.
 export function summariseBill(bill) {
   if (!bill) return null;
-  const hand = getBillDescription(bill.short_title, null);
+  const hand = billLine(bill);
   // A hand-written line is trusted. Otherwise the rule-based wording is used only if it reads as everyday English; if not, a plain statement of what the bill is and where the full text is.
   const auto = plainSentence(bill.long_title) ?? purposeFromLongTitle(bill.long_title);
   const summary = hand ?? (auto && isLay(auto, { maxSentence: 60 }) ? auto : billInShort(bill));

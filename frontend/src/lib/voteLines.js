@@ -4,6 +4,7 @@
 import { COMMONS_LINES, LORDS_LINES } from "../data/voteHeadlines";
 import NOTES from "../data/voteNotes.json";
 import { explainDivision } from "./divisionExplainer";
+import { backwards } from "./lineDirection";
 
 // How big a decision: the whole of a bill or motion, one change within it, or how the House runs its day.
 const MAIN = new Set(["second-reading", "third-reading", "reasoned-amendment", "opposition-day", "statutory-instrument", "draft-code", "estimates", "humble-address"]);
@@ -50,7 +51,8 @@ function fallback(title) {
 
 // { line, by, vague } for a Commons vote ({ division_id, title }).
 export function commonsLine(vote) {
-  const hit = COMMONS_LINES[vote?.division_id] ?? NOTES.commons?.[vote?.division_id];
+  const written = COMMONS_LINES[vote?.division_id];
+  const hit = written && !backwards(vote?.title, written[1]) ? written : NOTES.commons?.[vote?.division_id];
   if (hit) return { by: hit[0], line: hit[1], vague: false };
   const [line, vague] = fallback(vote?.title);
   return { by: "", line, vague };

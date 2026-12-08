@@ -29,7 +29,7 @@ describe("summariseBill", () => {
     expect(s.handWritten).toBe(false);
   });
   it("prefers a hand-written description when one exists", () => {
-    const s = summariseBill({ ...bill, short_title: "Health Bill" });
+    const s = summariseBill({ ...bill, short_title: "Health Bill", bill_id: 4124, long_title: "A Bill to make provision about health and social care." });
     expect(s.handWritten).toBe(true);
     expect(s.summary).toMatch(/NHS/);
   });

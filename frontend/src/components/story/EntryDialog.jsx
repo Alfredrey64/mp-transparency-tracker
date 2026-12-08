@@ -23,7 +23,7 @@ function useBillRow(entry) {
   useEffect(() => {
     if (!wanted) return undefined;
     let alive = true;
-    supabase.from("bills").select("short_title, long_title, current_stage, current_house, sponsoring_department, is_act, is_defeated, source_url").ilike("short_title", wanted).limit(1)
+    supabase.from("bills").select("bill_id, short_title, long_title, current_stage, current_house, sponsoring_department, is_act, is_defeated, source_url").ilike("short_title", wanted).limit(1)
       .then(({ data }) => { if (alive) setFound({ title: wanted, row: data?.[0] ?? null }); }, () => { if (alive) setFound({ title: wanted, row: null }); });
     return () => { alive = false; };
   }, [wanted]);

@@ -20,7 +20,7 @@ describe("which amendment a vote was on", () => {
 describe("a statement in plain words", () => {
   it("starts with what the change would do", () => {
     expect(plainStatement("<p>This new clause requires the Secretary of State to make a statement.</p>")).toBe("Require the Secretary of State to make a statement");
-    expect(plainStatement("This amendment would extend the scheme to shared chargers. It also does more.")).toBe("Extend the scheme to shared chargers");
+    expect(plainStatement("This amendment would extend the scheme to shared chargers. It also caps the fee. Ministers said no.")).toBe("Extend the scheme to shared chargers; it also caps the fee");
   });
   it("drops the list of other amendments before the verb", () => {
     expect(plainStatement("This amendment, and others in the name of Lord Addington, would remove the requirement.")).toBe("Remove the requirement");

@@ -10,7 +10,7 @@ import CountUp from "./CountUp";
 import { LoadFailedNote } from "./MpCards";
 import Loading from "./Loading";
 import { supabase } from "../supabaseClient";
-import { getBillDescription } from "../lib/billDescriptions";
+import { billLine } from "../lib/billLine";
 import { plainPoints } from "../lib/billPlain";
 import { lordsLine } from "../lib/voteLines";
 import { peerRows, partyUnity, mostDivided, governmentDefeats, filterPeers, longDay, monthlyOutcomes, turnoutBands, typicalTurnout, sidesOf, regulars, hexOf, findBill, outcomeOf } from "../lib/lordsVotesView";
@@ -170,7 +170,7 @@ function Unity({ parties, quiet }) {
 let billsPromise = null;
 const loadBills = () => {
   if (!billsPromise) {
-    billsPromise = supabase.from("bills").select("short_title, long_title, summary, source_url").then(({ data, error }) => { if (error) throw error; return data ?? []; }).catch(() => { billsPromise = null; return null; });
+    billsPromise = supabase.from("bills").select("bill_id, short_title, long_title, summary, source_url, is_act, is_defeated").then(({ data, error }) => { if (error) throw error; return data ?? []; }).catch(() => { billsPromise = null; return null; });
   }
   return billsPromise;
 };
@@ -184,7 +184,8 @@ function Division({ d, colours }) {
     setOpen((v) => !v);
     if (bill === undefined) loadBills().then((rows) => setBill(rows ? findBill(d.title, rows) : null));
   };
-  const plain = bill ? (getBillDescription(bill.short_title, null) ? [getBillDescription(bill.short_title, null)] : plainPoints(bill.long_title)) : [];
+  const written = bill ? billLine(bill) : null;
+  const plain = written ? [written] : bill ? plainPoints(bill.long_title) : [];
   const agreed = outcomeOf(d) === "Agreed";
   const said = lordsLine(d);
   return (
@@ -211,7 +212,8 @@ function Division({ d, colours }) {
             <h4>What the bill does, in plain English</h4>
             {bill === undefined && <p>Looking it up…</p>}
             {bill === null && <p>We couldn't match this vote to a bill we hold. Parliament's page for it has the full text.</p>}
-            {bill && plain.length > 0 && <ul>{plain.slice(0, 5).map((pt, i) => <li key={i}>{pt}</li>)}</ul>}
+            {written && <p>{written}</p>}
+            {!written && bill && plain.length > 0 && <ul>{plain.slice(0, 5).map((pt, i) => <li key={i}>{pt}</li>)}</ul>}
             {bill && plain.length === 0 && <p>{bill.long_title ?? bill.short_title}</p>}
             {bill?.source_url && <p><a href={bill.source_url} target="_blank" rel="noreferrer">Read the bill on Parliament's site</a></p>}
           </section>

@@ -318,7 +318,7 @@ function useBillFor(name, open) {
   useEffect(() => {
     if (!open || !name || bill !== undefined) return undefined;
     let alive = true;
-    supabase.from("bills").select("short_title, long_title, current_stage, current_house, sponsoring_department, is_act, is_defeated, source_url").ilike("short_title", name).limit(1)
+    supabase.from("bills").select("bill_id, short_title, long_title, current_stage, current_house, sponsoring_department, is_act, is_defeated, source_url").ilike("short_title", name).limit(1)
       .then(({ data }) => { if (alive) setBill(data?.[0] ?? null); }, () => { if (alive) setBill(null); });
     return () => { alive = false; };
   }, [open, name, bill]);
@@ -459,7 +459,7 @@ export function MpDoing({ x, mp, i }) {
                     return (
                       <Entry key={id} id={id} n={n} open={openId === id} onToggle={() => toggle(id)} title={b.title}
                         chips={<span className="ma-feed-meta"><i className={b.isAct ? "aye" : b.defeated ? "no" : ""}>{b.isAct ? "Became law" : b.defeated ? "Defeated" : b.stage ?? "In progress"}</i></span>}>
-                        <BillBlock bill={{ short_title: b.title, long_title: b.longTitle, current_stage: b.stage, current_house: b.house, sponsoring_department: b.department, is_act: b.isAct, is_defeated: b.defeated, source_url: b.url }} />
+                        <BillBlock bill={{ bill_id: b.id, short_title: b.title, long_title: b.longTitle, current_stage: b.stage, current_house: b.house, sponsoring_department: b.department, is_act: b.isAct, is_defeated: b.defeated, source_url: b.url }} />
                         <Block title="What sponsoring means"><p>The sponsor is the member who puts a bill forward. For a government bill this is a minister. For a private member's bill it is a backbencher, and most of those do not become law.</p></Block>
                         <Source href={b.url} label="The bill on Parliament's site" />
                       </Entry>

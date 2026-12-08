@@ -1,8 +1,17 @@
 // Commons votes with no party side to be for or against, so nobody is marked as voting against their party on them. Parliament does not
-// publish whips' instructions: add a vote here only when it was plainly a free vote, or the party was visibly split.
-// divisionId: null for every party, or the party keys (lib/partyBadge.js) it applies to.
+// publish whips' instructions: add a vote here only when the record says it was a free vote (search Hansard for "free vote" that day), or
+// the party was visibly split.
+// divisionId: { free: "all" or the party keys (lib/partyKey.js) given a free vote } or { split: [party keys] }.
 export const NO_PARTY_LINE = {
-  2427: null, // assisted dying: motion to end the debate, 11 September 2026
-  2428: null, // assisted dying: second reading, 11 September 2026
-  2505: ["labour"], // Heathrow third runway: ten minute rule motion
+  2427: { free: "all" }, // assisted dying: motion to end the debate, 11 September 2026
+  2428: { free: "all" }, // assisted dying: second reading, "there is no party line on either side"
+  2498: { free: ["conservative"] }, // restoring Parliament's buildings: "on the Opposition Benches, it is subject to a free vote"
+  2505: { split: ["labour"] }, // Heathrow third runway: ten minute rule motion
 };
+
+// "free", "split" or null for one party in one division.
+export function noPartySide(divisionId, partyKey) {
+  const entry = NO_PARTY_LINE[divisionId];
+  if (entry?.free && (entry.free === "all" || entry.free.includes(partyKey))) return "free";
+  return entry?.split?.includes(partyKey) ? "split" : null;
+}

@@ -9,7 +9,7 @@ import { getDonorSector, sectorColor } from "../lib/donorSectors";
 import { IconCompare, IconSearch, IconCoin, IconVote, IconBriefcase } from "./icons";
 import { commonsLine, kindNote } from "../lib/voteLines";
 import { matchBillForVote } from "../lib/bills";
-import { getBillDescription } from "../lib/billDescriptions";
+import { billLine } from "../lib/billLine";
 import { plainSentence } from "../lib/billPlain";
 import BillMore from "./BillMore";
 import "../compare.css";
@@ -325,7 +325,7 @@ function SectorBreakdown({ politician, color, sectors }) {
 
 function VoteCompareRow({ vote, selected, bills }) {
   const bill = bills ? matchBillForVote(vote.title, bills) : null;
-  const aboutBill = bill ? (getBillDescription(bill.short_title, null) ?? plainSentence(bill.long_title)) : null;
+  const aboutBill = bill ? (billLine(bill) ?? plainSentence(bill.long_title)) : null;
   const [open, setOpen] = useState(false);
   const ayeStates = vote.perMp.map((v) => v.voted_aye);
   const agreed = selected.length > 1 && ayeStates.every((a) => a === ayeStates[0]);
@@ -454,7 +454,7 @@ export default function ComparePoliticians() {
       .from("politicians")
       .select("id, name, party, party_colour, constituency, thumbnail_url, cabinet_role, parliament_member_id, ipsa_expenses")
       .then(({ data }) => setPoliticians(data ?? []));
-    supabase.from("bills").select("short_title, long_title").then(({ data }) => setBills(data ?? []));
+    supabase.from("bills").select("bill_id, short_title, long_title, is_act, is_defeated").then(({ data }) => setBills(data ?? []));
     import("../data/mpCareers.json").then((m) => setCareers(m.default.mps)).catch(() => setCareers(null));
   }, []);
 

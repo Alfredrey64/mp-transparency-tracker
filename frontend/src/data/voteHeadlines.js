@@ -6,6 +6,10 @@
 //   2. Say what a FOR vote supported. For "disagree with a Lords change", a FOR vote removes the change.
 //   3. Say only what the official text says. No judgement about whether it is a good idea, and none of the proposer's slogans.
 //   4. No procedure words (clause, stand part, reasoned amendment, second reading).
+//   5. A bill or motion with several parts names its main parts, never only one of them. Read the government's factsheet (gov.uk), the bill's
+//      long title, or the motion's wording in Hansard.
+//   6. A vote to stop a whole bill starts "Block", "Stop" or "Reject"; a vote for a whole bill starts "Back", "Pass" or "Let". The site
+//      checks this (lib/voteLines.js) and will not show a line that reads the wrong way round.
 // New votes appear with the official explanation until a line is added here; the Monday data task adds them (scripts/hand-kept.mjs).
 //
 // Format: divisionId: [who proposed it, the line]
@@ -15,12 +19,12 @@ const LD = "Liberal Democrats";
 const MP = "A backbench MP";
 
 export const COMMONS_LINES = {
-  2519: [GOV, "Back a law to put new deals with the EU into UK law"],
-  2518: [CON, "Stop that EU law, saying it hands control back to the EU"],
-  2517: [GOV, "Back the energy bill, which ends new North Sea oil and gas exploration licences"],
-  2516: [CON, "Stop the energy bill because it blocks new North Sea drilling licences"],
+  2519: [GOV, "Back the EU deals bill: ending routine border checks on food and farm goods, and linking UK and EU carbon trading"],
+  2518: [CON, "Stop the EU deals bill (food checks and carbon trading), saying it hands control back to the EU"],
+  2517: [GOV, "Back the energy bill: no new oil and gas exploration or coal mining, a stronger energy regulator, warmer rented homes and local benefits from power projects"],
+  2516: [CON, "Stop the energy bill for ending new North Sea licences, and call for Rosebank oil and an end to a green power subsidy"],
   2515: [LD, "Criticise the cut to protected maternity safety money and demand every unit is rated good"],
-  2514: [LD, "Seek a customs union and single market membership with the EU, and cut income tax"],
+  2514: [LD, "Seek a customs union, single market membership and a defence pact with the EU, then use the gains to cut income tax"],
   2511: [LD, "Order a report on how the new charge on £2m+ homes affects farms"],
   2510: [CON, "Put off valuing homes for the new £2m+ charge until at least 2030"],
   2509: [CON, "Ignore owners’ home improvements when £2m+ homes are revalued"],
@@ -34,18 +38,18 @@ export const COMMONS_LINES = {
   2501: [GOV, "Double the extra tax on bank profits to 6% for 15 months"],
   2500: [CON, "Order a report on how higher tax on savings affects savers"],
   2499: [GOV, "Add 2p in the pound to tax on rent and savings income from April 2027"],
-  2498: [CON, "Reject the costly plan to restore the Houses of Parliament and do the work for less"],
+  2498: [CON, "Object to the cost of the plan to restore Parliament’s buildings, and question moving MPs and peers out"],
   2497: [CON, "Reword a change about AI so it covers any system acting on its own"],
   2496: [GOV, "Drop the Lords’ demand for a register of foreign powers that pose cyber threats"],
   2495: [GOV, "Overturn the Lords and make the reserves and cadets organisation one public body"],
   2494: [GOV, "Drop the Lords’ minimum standard for service personnel’s single housing"],
-  2493: [GOV, "Back the bill that puts the Budget’s tax changes into law"],
-  2492: [CON, "Block the Budget tax bill, saying taxes and borrowing are too high"],
+  2493: [GOV, "Back the Budget tax bill, including a yearly charge on £2m+ homes, higher tax on rent and savings, and a bigger bank surcharge"],
+  2492: [CON, "Block the Budget tax bill, saying taxes and borrowing are too high, and call for tax cuts instead"],
   2490: [GOV, "Replace a call to approve the Rosebank oil field with: decide it by the legal process"],
   2489: [CON, "Approve the Rosebank oil field as soon as practicable"],
-  2488: [CON, "Insist that the UK, not the EU, decides taxes, product and food standards and migration"],
+  2488: [CON, "Insist the UK, not the EU, sets taxes, standards and migration, with no more money to the EU or help with EU students’ fees"],
   2487: [GOV, "Update other laws now unfair dismissal payouts have no upper limit"],
-  2486: [GOV, "Pass the immigration and asylum bill"],
+  2486: [GOV, "Pass the immigration bill: a new appeals body, limits on human rights and modern slavery claims, one refugee status and repaying asylum support"],
   2485: ["A Labour backbencher", "Stop settlement rules getting harder for people already on skilled worker visas"],
   2484: [CON, "Make people wait 10 years before they can settle permanently"],
   2483: [CON, "Bar people who came without permission from becoming British citizens"],
@@ -72,7 +76,7 @@ export const COMMONS_LINES = {
   2461: [GOV, "Change how Northern Ireland’s post-Brexit arrangements are run"],
   2460: [GOV, "Approve the conduct rules for votes on recognising a union at work"],
   2459: [GOV, "Update Northern Ireland’s technical rules for railways to match EU ones"],
-  2458: [GOV, "Pass the new system for dealing with Northern Ireland Troubles cases"],
+  2458: [GOV, "Pass the Troubles bill: a new Legacy Commission to investigate deaths, in place of the 2023 Legacy Act, with protections for veterans"],
   2457: [LD, "Require a published plan to promote reconciliation in Northern Ireland"],
   2456: [CON, "Have someone independent check the law’s effect on armed forces recruitment"],
   2455: ["The DUP", "Add extra protection for veterans and former police officers over old inquests"],
@@ -85,7 +89,7 @@ export const COMMONS_LINES = {
   2448: [GOV, "Set the timetable for debating the Troubles bill"],
   2447: [MP, "End the debate and make a decision straight away"],
   2446: [MP, "Close the sitting to the public (a tactic that checks how many MPs are there)"],
-  2445: [CON, "Block the road tolls bill, doubting the Lower Thames Crossing will be on budget"],
+  2445: [CON, "Block a bill letting tolls pay for work on major English roads, doubting the Lower Thames Crossing will be on budget"],
   2444: [CON, "Cut spending to scrap inheritance tax on family homes, farms and businesses"],
   2443: [CON, "Oppose housing migrants at MoD Bicester and leave the European human rights convention"],
   2442: [GOV, "Set how the new carbon tax on imports is worked out"],
@@ -93,13 +97,13 @@ export const COMMONS_LINES = {
   2440: [GOV, "Approve the guidance on unions getting into workplaces"],
   2439: [GOV, "Approve updated guidance on time off work for union duties"],
   2438: [GOV, "Give the Troubles bill more time to get through Parliament"],
-  2437: [GOV, "Pass the courts bill, which limits the right to a jury trial"],
+  2437: [GOV, "Pass the courts bill: fewer jury trials, longer sentences from magistrates, changes to appeals, and no presumption that both parents stay involved with a child"],
   2436: [LD, "Give Crown Court level legal aid to anyone facing more than a year in prison"],
   2435: [CON, "Keep defendants’ right to choose a trial by jury"],
   2434: [CON, "End the limits on jury trials once the court backlog is cleared"],
   2428: [MP, "Let terminally ill adults ask for help to end their lives, with safeguards"],
   2427: [MP, "End the assisted dying debate and vote"],
-  2425: [CON, "Block the social housing bill because it would in effect end Right to Buy"],
+  2425: [CON, "Block the social housing bill (limits on Right to Buy, protection for abuse victims), saying it would in effect end Right to Buy"],
   2424: [GOV, "Update Northern Ireland’s plant and seed rules after Brexit"],
   2423: [CON, "Keep the patient safety investigator separate from the care regulator"],
   2422: [CON, "Require single-sex facilities for NHS staff and patients"],
@@ -108,7 +112,7 @@ export const COMMONS_LINES = {
   2419: [CON, "Make ministers answer the report on harm from valproate and pelvic mesh within 30 days"],
   2418: [LD, "Require every maternity unit to be rated good or outstanding"],
   2417: [MP, "Close the sitting to the public (a tactic that checks how many MPs are there)"],
-  2416: [GOV, "Pass the elections bill, which gives 16 and 17 year olds the vote"],
+  2416: [GOV, "Pass the elections bill: votes at 16, changes to voter registration and how elections are run, and new rules on political donations and spending"],
   2415: [LD, "Plan a Royal Commission on capping political donations"],
   2414: [CON, "Ban party election material in foreign languages"],
   2413: [CON, "Review how to get more Britons living abroad to vote"],
@@ -117,8 +121,8 @@ export const COMMONS_LINES = {
   2409: [CON, "Require the Attorney General’s consent to prosecute anyone for misleading the public"],
   2408: [CON, "Require a spy or military chief’s consent before secret information goes to inquiries"],
   2407: [LD, "Make public bodies show staff can safely give information to inquiries"],
-  2406: [GOV, "Back the immigration and asylum bill"],
-  2405: [CON, "Block the immigration bill, saying it will not deport all who are here illegally"],
+  2406: [GOV, "Back the immigration bill: a new appeals body, limits on human rights and modern slavery claims, one refugee status and repaying asylum support"],
+  2405: [CON, "Block the immigration bill, saying it will not deport everyone here illegally or stop them getting asylum or citizenship"],
   2404: [GOV, "Have council officers, not councillors, decide certain planning applications"],
   2403: [GOV, "Update safety rules for machinery"],
   2402: [GOV, "Update other laws to fit new rules for opening schools"],
@@ -135,7 +139,7 @@ export const COMMONS_LINES = {
   2391: [GOV, "Raise the import tax on some steel products to 50%"],
   2390: [CON, "Stop the clinical trial of puberty blockers"],
   2389: [GOV, "Replace a call for 3% defence spending with backing for the government’s plan"],
-  2388: [CON, "Spend 3% of national income on defence by the end of this Parliament"],
+  2388: [CON, "Spend 3% of national income on defence by the end of this Parliament, or at least find £28bn, mainly by cutting welfare"],
   2387: [CON, "Show the military housing budget in the defence investment plan"],
 };
 

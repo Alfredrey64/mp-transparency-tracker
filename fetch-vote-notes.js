@@ -69,7 +69,8 @@ async function main() {
   const todo = [
     ...commons.filter((d) => !COMMONS_LINES[d.DivisionId]).map((d) => ({ house: "Commons", key: "commons", id: d.DivisionId, date: String(d.Date).slice(0, 10), on: commonsAmendment(d.Title) })),
     ...lords.map((d) => ({ house: "Lords", key: "lords", id: d.id, date: d.date, on: lordsAmendment(d.title, d.note) })),
-  ].filter((t) => t.on && !before[t.key]?.[t.id]);
+  // A note that was cut off is asked for again, so that none of what it would change is left out.
+  ].filter((t) => t.on && (!before[t.key]?.[t.id] || before[t.key][t.id][1].endsWith("…")));
 
   const out = { commons: { ...before.commons }, lords: { ...before.lords } };
   let found = 0;

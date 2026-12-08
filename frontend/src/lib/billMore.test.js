@@ -16,8 +16,8 @@ describe("billMore", () => {
   it("offers nothing when a single clause would only repeat the summary", () => {
     expect(billMore({ short_title: "Rail Bill", long_title: "A Bill to make provision about railways; and for connected purposes" })).toBeNull();
   });
-  it("still offers the official wording when a hand-written description replaces the summary", () => {
-    const more = billMore({ short_title: "Health Bill", long_title: "A Bill to make provision about health" });
+  it("still offers the official wording for a listed bill, which has a written line above it", () => {
+    const more = billMore({ bill_id: 4124, short_title: "Health Bill", long_title: "A Bill to make provision about health" });
     expect(more.points).toEqual(["Sets rules on health"]);
     expect(more.official).toBe("A Bill to make provision about health");
   });
