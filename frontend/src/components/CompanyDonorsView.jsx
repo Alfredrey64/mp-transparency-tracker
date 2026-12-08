@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { m as motion, AnimatePresence } from "motion/react";
 import { supabase } from "../supabaseClient";
 import { COLORS, FONT_BODY, readable } from "../theme";
-import { getDonorSector, sectorColor } from "../lib/donorSectors";
+import { getDonorSector, sectorColor, fromCompaniesHouse } from "../lib/donorSectors";
 import { partyColour, formatDate } from "../lib/format";
 import { fetchAllRows } from "../lib/supabasePagination";
 import { withScrollPreserved } from "../lib/preserveScroll";
@@ -39,7 +39,7 @@ function useDonorCompanies() {
       const byCompany = new Map(); // companyNumber -> aggregate
       for (const row of uniqueEntries(data).filter(isFunding)) {
         const tag = getDonorSector(row.donor_name);
-        if (!tag || tag.source !== "companies-house") continue;
+        if (!fromCompaniesHouse(tag)) continue;
 
         const key = tag.companyNumber;
         if (!byCompany.has(key)) {

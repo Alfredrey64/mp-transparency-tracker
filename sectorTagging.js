@@ -162,7 +162,7 @@ export function industryOfCompany(profile) {
 
 // May a label saved earlier be kept when today's lookup failed? Only if it passes today's rules as far as they can be read from it.
 export function stillAllowed(tag) {
-  if (!tag?.source?.startsWith("companies-house")) return true;
+  if (!tag?.source?.startsWith("companies-house") || tag.sector === NO_INDUSTRY) return true;
   const codes = tag.sicCodes ?? (tag.sicCode ? [tag.sicCode] : []);
   return !BY_GUARANTEE.test(tag.companyType ?? "") && industryFromCodes(codes) === tag.sector;
 }
@@ -230,14 +230,16 @@ export async function labelDonor(name, { statuses = [], numbers = [] } = {}, fin
   const match = await find(name, numbers);
   if (!match) return { skip: "no certain Companies House match" };
   const industry = industryOfCompany(match.profile);
-  if (!industry.sector) return industry;
+  if (match.profile.company_status && match.profile.company_status !== "active") return industry;
+  // A company found but with no one industry is still saved, as that: the list of company donors shows it.
+  const sector = industry.sector ?? NO_INDUSTRY;
   return {
     tag: {
-      sector: industry.sector,
+      sector,
       source: match.byNumber ? "companies-house-crn" : "companies-house",
       companyName: match.title,
       companyNumber: match.number,
-      sicCode: (match.profile.sic_codes ?? []).find((c) => sicToSector(c) === industry.sector),
+      sicCode: (match.profile.sic_codes ?? []).find((c) => sicToSector(c) === sector) ?? match.profile.sic_codes?.[0],
       sicCodes: match.profile.sic_codes,
       companyType: match.profile.type,
     },

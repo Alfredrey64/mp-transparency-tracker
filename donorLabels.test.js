@@ -59,6 +59,12 @@ describe("one donor's label", () => {
     expect((await labelDonor("Robert James Latham", {}, never)).skip).toMatch(/person/);
   });
 
+  it("keeps a company it found but cannot place, so the list of company donors still shows it", async () => {
+    const { tag } = await labelDonor("The Campaign Ltd", { statuses: ["Company"] }, finds(company(["62020"], { type: "private-limited-guarant-nsc" })));
+    expect(tag).toMatchObject({ sector: "Other / Uncategorised", companyNumber: "01234567" });
+    expect((await labelDonor("Old Ltd", { statuses: ["Company"] }, finds(company(["62020"], { company_status: "dissolved" })))).tag).toBeUndefined();
+  });
+
   it("keeps the evidence it was decided on", async () => {
     const { tag } = await labelDonor("The Company Ltd", { statuses: ["Company"] }, finds(company(["82990", "41100"])));
     expect(tag).toMatchObject({ sector: "Construction & Property", sicCode: "41100", sicCodes: ["82990", "41100"], companyType: "ltd" });

@@ -7,7 +7,7 @@ import { everydayShort } from "../lib/everyday";
 import { m as motion, AnimatePresence } from "motion/react";
 import { supabase } from "../supabaseClient";
 import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING } from "../theme";
-import { getDonorSector, sectorColor, donorSectorMetadata } from "../lib/donorSectors";
+import { getDonorSector, sectorColor, donorSectorMetadata, industryOf, fromCompaniesHouse } from "../lib/donorSectors";
 import { partyColour, formatDate } from "../lib/format";
 import { donorKey, bestSpelling } from "../lib/donorIdentity";
 import { uniqueEntries } from "../lib/registerRows";
@@ -66,7 +66,7 @@ export default function DonorsLobbying() {
       const amount = row.value_amount ?? 0;
       totalValue += amount;
       const tag = getDonorSector(row.donor_name);
-      const sector = tag?.sector ?? null;
+      const sector = industryOf(tag);
       const mpName = row.politicians?.name ?? "Unknown MP";
       const mpPartyColor = partyColour(row.politicians?.party_colour, COLORS.inkSoft);
 
@@ -301,7 +301,7 @@ export default function DonorsLobbying() {
                       background: "none", border: "none", padding: 0, cursor: "pointer", textAlign: "left",
                     }}
                     title={
-                      d.tag?.source === "companies-house"
+                      fromCompaniesHouse(d.tag)
                         ? `Matched to ${d.tag.companyName} (Companies House ${d.tag.companyNumber}), SIC ${d.tag.sicCode}`
                         : d.tag?.source === "known-union-list"
                         ? "Identified from a manually curated list of known UK trade unions"

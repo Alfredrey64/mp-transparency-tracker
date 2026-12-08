@@ -25,6 +25,10 @@ export const SECTOR_COLORS = {
   "Other / Uncategorised": COLORS.inkSoft,
 };
 
+// "Other / Uncategorised" marks a company that was found but whose industry cannot be told. It is not an industry, so nothing counts it as one.
+export const industryOf = (tag) => (tag && tag.sector !== "Other / Uncategorised" ? tag.sector : null);
+export const fromCompaniesHouse = (tag) => Boolean(tag?.source?.startsWith("companies-house"));
+
 export function sectorColor(sector) {
   return SECTOR_COLORS[sector] ?? COLORS.inkSoft;
 }

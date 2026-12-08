@@ -5,7 +5,7 @@ import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, readable, chip, numeric 
 import { PageHeader } from "./shared";
 import { GlossaryTerm } from "./GlossaryTerm";
 import { partyColour, formatDate } from "../lib/format";
-import { getDonorSector, sectorColor } from "../lib/donorSectors";
+import { getDonorSector, sectorColor, industryOf } from "../lib/donorSectors";
 import { IconCompare, IconSearch, IconCoin, IconVote, IconBriefcase } from "./icons";
 import { commonsLine, kindNote } from "../lib/voteLines";
 import { matchBillForVote } from "../lib/bills";
@@ -87,9 +87,9 @@ function useComparisonData(politicianIds) {
 
           const bySector = new Map();
           for (const r of interests.filter(inTotals)) {
-            const tag = getDonorSector(r.donor_name);
-            if (!tag) continue;
-            bySector.set(tag.sector, (bySector.get(tag.sector) ?? 0) + r.value_amount);
+            const sector = industryOf(getDonorSector(r.donor_name));
+            if (!sector) continue;
+            bySector.set(sector, (bySector.get(sector) ?? 0) + r.value_amount);
           }
           const sectors = [...bySector.entries()]
             .map(([sector, total]) => ({ sector, total }))

@@ -16,7 +16,8 @@ test("an instrument card opens to show what it does and closes again", async ({ 
   await expect(card.getByRole("button", { expanded: true })).toBeVisible();
   await expect(card.getByRole("heading", { name: "What it does" })).toBeVisible();
   await expect(card.getByRole("heading", { name: "How it goes through Parliament" })).toBeVisible();
-  await expect(card.getByRole("link", { name: /Read the full text on legislation.gov.uk/ })).toBeVisible();
+  // The newest instrument may have been laid so recently that there is no text to link to; the card then says so.
+  await expect(card.locator(".ib-link")).toHaveText(/Read the full text on legislation\.gov\.uk|no link to the full text yet/);
 
   await card.getByRole("button", { expanded: true }).click();
   await expect.poll(height).toBe(0);

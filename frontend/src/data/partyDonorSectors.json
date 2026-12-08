@@ -61,6 +61,13 @@
     "companyNumber": "16359847",
     "sicCode": "94920"
   },
+  "Access Industries (UK) Ltd": {
+    "sector": "Other / Uncategorised",
+    "source": "companies-house-crn",
+    "companyName": "ACCESS INDUSTRIES (UK) LIMITED",
+    "companyNumber": "05035508",
+    "sicCode": "74909"
+  },
   "Eldridge Capital Management Services (UK) LTD": {
     "sector": "Other / Uncategorised",
     "source": "companies-house-crn",
@@ -144,6 +151,13 @@
     "companyName": "ADAM MANAGEMENT HOLDINGS LTD",
     "companyNumber": "13453522",
     "sicCode": "70229"
+  },
+  "HEREFORD AND COUNTY LIBERAL CLUB COMPANY LIMITED(THE)": {
+    "sector": "Other / Uncategorised",
+    "source": "companies-house-crn",
+    "companyName": "HEREFORD AND COUNTY LIBERAL CLUB COMPANY LIMITED(THE)",
+    "companyNumber": "00031799",
+    "sicCode": "74990"
   },
   "Rocktel Services Limited": {
     "sector": "Construction & Property",

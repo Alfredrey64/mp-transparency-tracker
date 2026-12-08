@@ -6,7 +6,7 @@ import { partyConcentrationMeaning } from "../lib/moneyMeaning";
 import { m as motion, AnimatePresence } from "motion/react";
 import { supabase } from "../supabaseClient";
 import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, readable } from "../theme";
-import { getPartyDonorSector, sectorColor, partyDonorSectorMetadata } from "../lib/donorSectors";
+import { getPartyDonorSector, sectorColor, partyDonorSectorMetadata, industryOf } from "../lib/donorSectors";
 import { getDonorProfile, publicFundDescription } from "../lib/donorProfiles";
 import { donorKey, bestSpelling } from "../lib/donorIdentity";
 import { fetchAllRows } from "../lib/supabasePagination";
@@ -245,10 +245,10 @@ export default function PartyFinances() {
       given.set(row.party_name, (given.get(row.party_name) ?? 0) + value);
       givingBy.set(donorGroupKey, given);
 
-      const tag = getPartyDonorSector(rawName);
-      if (tag) {
+      const sector = industryOf(getPartyDonorSector(rawName));
+      if (sector) {
         taggedValue += value;
-        sectorTotals.set(tag.sector, (sectorTotals.get(tag.sector) ?? 0) + value);
+        sectorTotals.set(sector, (sectorTotals.get(sector) ?? 0) + value);
       }
     }
 

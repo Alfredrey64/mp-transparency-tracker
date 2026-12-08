@@ -79,7 +79,7 @@ async function main() {
       const { tag, skip } = await labelDonor(donor.name, evidence);
       if (tag) {
         result[donor.name] = tag;
-        tagged++;
+        if (tag.sector !== "Other / Uncategorised") tagged++;
         console.log(`${at} → ${tag.sector} (${tag.companyName ?? tag.source})`);
       } else {
         if (/person/.test(skip)) skippedIndividuals++;
@@ -91,7 +91,7 @@ async function main() {
       failed++;
       if (previous[donor.name] && stillAllowed(previous[donor.name])) {
         result[donor.name] = previous[donor.name];
-        tagged++;
+        if (previous[donor.name].sector !== "Other / Uncategorised") tagged++;
       }
     }
     await sleep(200);

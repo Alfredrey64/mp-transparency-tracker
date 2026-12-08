@@ -4,7 +4,7 @@ import { m as motion, AnimatePresence } from "motion/react";
 import { supabase } from "../supabaseClient";
 import { COLORS, FONT_BODY, readable } from "../theme";
 import { formatDate, ONGOING_ROLE_CATEGORIES } from "../lib/format";
-import { getDonorSector, sectorColor } from "../lib/donorSectors";
+import { getDonorSector, sectorColor, industryOf } from "../lib/donorSectors";
 import { sameBody } from "../lib/donorIdentity";
 import { inTotals } from "../lib/moneyKinds";
 import { rate } from "../lib/registerRows";
@@ -23,10 +23,10 @@ function groupInterestsBySector(interests) {
   const bySector = new Map();
   for (const item of interests) {
     if (!inTotals(item)) continue;
-    const tag = getDonorSector(item.donor_name);
-    if (!tag) continue;
-    if (!bySector.has(tag.sector)) bySector.set(tag.sector, { sector: tag.sector, color: sectorColor(tag.sector), total: 0, donations: [] });
-    const entry = bySector.get(tag.sector);
+    const sector = industryOf(getDonorSector(item.donor_name));
+    if (!sector) continue;
+    if (!bySector.has(sector)) bySector.set(sector, { sector, color: sectorColor(sector), total: 0, donations: [] });
+    const entry = bySector.get(sector);
     entry.total += item.value_amount;
     entry.donations.push({ donor: item.donor_name, amount: item.value_amount, date: item.date_registered });
   }

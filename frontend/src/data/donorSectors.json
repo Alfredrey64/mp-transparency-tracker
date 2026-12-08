@@ -6,6 +6,13 @@
     "companyNumber": "15999252",
     "sicCode": "64305"
   },
+  "Best for Britain Ltd": {
+    "sector": "Other / Uncategorised",
+    "source": "companies-house",
+    "companyName": "BEST FOR BRITAIN LIMITED",
+    "companyNumber": "10436078",
+    "sicCode": "63990"
+  },
   "Public and Commercial Services Union (PCS)": {
     "sector": "Trade Unions",
     "source": "known-union-list"
@@ -502,6 +509,13 @@
     "companyName": "BRITISH FASHION COUNCIL",
     "companyNumber": "02050620",
     "sicCode": "96090"
+  },
+  "All England Lawn Tennis Club": {
+    "sector": "Other / Uncategorised",
+    "source": "companies-house",
+    "companyName": "ALL ENGLAND LAWN TENNIS CLUB (WIMBLEDON) LIMITED(THE)",
+    "companyNumber": "01429062",
+    "sicCode": "69109"
   },
   "Chestnut Nursery Schools Limited": {
     "sector": "Other / Uncategorised",

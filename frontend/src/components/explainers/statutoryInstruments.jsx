@@ -173,7 +173,7 @@ function build(data) {
     },
     {
       title: "What you can do",
-      lede: "If an instrument affects something you care about, you can read it in full on legislation.gov.uk (every entry above links there) and tell your MP what you think.",
+      lede: "If an instrument affects something you care about, you can read it in full on legislation.gov.uk (entries above link there once the text is published) and tell your MP what you think.",
       colour: "#3F7D5C",
       blocks: [{ node: <p className="st-note"><a href="#/myMP">Find your MP</a></p> }],
     },

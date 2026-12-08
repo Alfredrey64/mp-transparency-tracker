@@ -73,6 +73,7 @@ function Card({ data, r, index }) {
               {r.inForce && <div><dt>{d.force === "comes into force on" ? "Comes into force" : "Came into force"}</dt><dd>{dateLong(r.inForce)}</dd></div>}
             </dl>
             {r.link && <p className="ib-link"><a href={r.link} target="_blank" rel="noreferrer">Read the full text on legislation.gov.uk<span className="sr-only"> (opens in a new tab)</span></a></p>}
+            {!r.link && <p className="ib-link">There is no link to the full text yet. A newly laid instrument can take a little while to appear.</p>}
           </div>
         </div>
       </div>
