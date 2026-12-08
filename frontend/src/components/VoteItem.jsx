@@ -5,6 +5,7 @@ import { commonsLine, kindNote, outcome } from "../lib/voteLines";
 import { formatDate } from "../lib/format";
 import Unfold from "./Unfold";
 import PartyBadge from "./PartyBadge";
+import { voteBadge } from "../lib/partyBadge";
 import "../votes.css";
 
 export function ForAgainst({ aye }) {
@@ -34,6 +35,9 @@ export default function VoteItem({ vote, party = null }) {
         <Unfold open={open}>
           <div className="vt-more">
             <p>{kindNote(vote.title)}</p>
+            {party && voteBadge(vote, party)?.text === "No clear party side" && (
+              <p>No clear party side: their party was split, most of its MPs did not vote, or too few voted to tell.</p>
+            )}
             <p>
               Official title: {vote.title}
               {vote.source_url && <> <a href={vote.source_url} target="_blank" rel="noreferrer">Parliament’s record ↗</a></>}

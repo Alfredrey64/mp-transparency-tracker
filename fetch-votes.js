@@ -53,14 +53,20 @@ async function fetchDivisionDetail(divisionId) {
 function buildVoteRows(division, memberIdToPolitician) {
   const votesByMember = new Map(); // parliament_member_id -> true (aye) / false (no)
   const partyThen = new Map(); // parliament_member_id -> party when the vote was held, so a later switch changes nothing
+  const bothWays = new Set(); // voting in both lobbies is how an MP records an abstention: it takes no side
 
   for (const [list, aye] of [[division.Ayes, true], [division.AyeTellers, true], [division.Noes, false], [division.NoTellers, false]]) {
     for (const m of list ?? []) {
+      if (votesByMember.has(m.MemberId) && votesByMember.get(m.MemberId) !== aye) bothWays.add(m.MemberId);
       votesByMember.set(m.MemberId, aye);
       partyThen.set(m.MemberId, m.Party);
     }
   }
-  const withParty = partyLine(division.DivisionId, [...votesByMember].map(([memberId, aye]) => [partyThen.get(memberId), aye]));
+  const withParty = partyLine(
+    division.DivisionId,
+    [...votesByMember].filter(([memberId]) => !bothWays.has(memberId)).map(([memberId, aye]) => [partyThen.get(memberId), aye]),
+    [...(division.NoVoteRecorded ?? []).map((m) => m.Party), ...[...bothWays].map((memberId) => partyThen.get(memberId))]
+  );
 
   const rows = [];
   for (const [parliamentMemberId, votedAye] of votesByMember.entries()) {
@@ -74,7 +80,7 @@ function buildVoteRows(division, memberIdToPolitician) {
       voted_aye: votedAye,
       aye_count: division.AyeCount ?? null,
       no_count: division.NoCount ?? null,
-      voted_with_party_majority: withParty(partyThen.get(parliamentMemberId), votedAye),
+      voted_with_party_majority: bothWays.has(parliamentMemberId) ? null : withParty(partyThen.get(parliamentMemberId), votedAye),
       source_url: `https://commonsvotes-api.parliament.uk/data/division/${division.DivisionId}.json`,
     });
   }
