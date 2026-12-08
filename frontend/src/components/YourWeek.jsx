@@ -13,6 +13,7 @@ import { billLine } from "../lib/billLine";
 import { plainSentence } from "../lib/billPlain";
 import { formatDate, shortCategory, stripTrailingAmount } from "../lib/format";
 import { stillListed } from "../lib/billStatus";
+import { rate, caveats } from "../lib/registerRows";
 
 // "Your week" at the top of the My area page: what has been recorded for your MP in the last seven days (votes, and how many were against their own party, news mentions, and any
 // new entry in the register of interests in the last fourteen). It counts what the records show and does not say whether any of it is good or bad. Each part is looked up on its
@@ -72,9 +73,10 @@ const REGISTER = "https://www.parliament.uk/mps-lords-and-offices/standards-and-
 function InterestEntry({ it, mp, i, open, onToggle }) {
   const what = stripTrailingAmount(it.summary ?? "");
   return (
-    <Entry i={i} open={open} onToggle={onToggle} title={`${it.donor_name ?? "An entry with no donor named"}${it.value_amount ? `, ${money(it.value_amount)}` : ""}`} note={`Registered ${formatDate(it.date_registered)}`} pill={it.category ? shortCategory(it.category) : null}>
+    <Entry i={i} open={open} onToggle={onToggle} title={`${it.donor_name ?? "An entry with no donor named"}${it.value_amount ? `, ${money(it.value_amount)}${rate(it)}` : ""}`} note={`Registered ${formatDate(it.date_registered)}`} pill={it.category ? shortCategory(it.category) : null}>
       <p><b>What this is.</b> An entry in the Register of Members' Financial Interests, where MPs must declare gifts, jobs, donations and other outside income. It records that something was declared, not that anything was wrong.</p>
       {what && <p><b>As entered in the register.</b> {what}</p>}
+      {caveats(it).length > 0 && <p><b>Note.</b> The register says this was {caveats(it).join(", and ")}.</p>}
       <a className="ma-wk-src" href={mp?.parliament_member_id ? `https://members.parliament.uk/member/${mp.parliament_member_id}/registeredinterests` : REGISTER} target="_blank" rel="noreferrer">{mp?.parliament_member_id ? "Their full register on Parliament's site" : "The register on Parliament's site"}<span className="sr-only"> (opens in a new tab)</span></a>
     </Entry>
   );

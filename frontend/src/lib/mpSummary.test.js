@@ -36,13 +36,13 @@ describe("buildMpSummary", () => {
 
   it("summarises declared interests with counts and amounts only", () => {
     const interests = [
-      { category: "Employment and earnings", summary: "Consultant. - £5,000.00", value_amount: 5000, donor_name: "Acme Ltd", date_registered: "2026-06-01" },
+      { category: "Employment and earnings - Ad hoc payments", summary: "Consultant. - £5,000.00", value_amount: 5000, donor_name: "Acme Ltd", date_registered: "2026-06-01" },
       { category: "Employment and earnings - Ongoing paid employment", summary: "Adviser to a firm", value_amount: null, date_registered: "2020-01-01" },
       { category: "Visits outside the UK", summary: "Visit to Italy", value_amount: null, date_registered: "2019-01-01" },
     ];
     const text = byKey(buildMpSummary({ politician: mp, interests, now: NOW }), "money");
     expect(text).toContain("3 entries on the Register of Members' Financial Interests");
-    expect(text).toContain("1 carries a declared value, £5,000 in all; the largest is £5,000 (from Acme Ltd).");
+    expect(text).toContain("The money in them (donations, gifts, visits abroad and one-off pay) comes to £5,000; the largest sum is £5,000 (from Acme Ltd).");
     expect(text).toContain("1 was registered in the last 12 months.");
     expect(text).not.toMatch(/\b(large|significant|substantial|high|huge)\b/i);
   });

@@ -1,12 +1,15 @@
 // The donor search: both registers, one result for each donor.
 import { supabase } from "../supabaseClient";
-import { donorKey, bestSpelling, searchWord, otherSearchWords } from "./donorIdentity";
-import { uniqueEntries } from "./registerRows";
+import { donorKey, bestSpelling, sameDonor, searchWord, otherSearchWords } from "./donorIdentity";
+import { uniqueEntries, listedDonations, registerFacts } from "./registerRows";
+import { totalOf, isRegularPay, alreadyInPartyRecords } from "./moneyKinds";
 
 // Merges matches from two registers that never otherwise touch — MPs'
 // personal financial interests and the Electoral Commission's record of
-// party donations — into one result for each donor (lib/donorIdentity.js).
-function groupDonors(interestRows, donationRows) {
+// party donations — into one result for each donor (lib/donorIdentity.js). A gift
+// to a local party for an MP is in both, so it is counted once. A rate of pay
+// ("£5,000 a month") is listed but not added up (lib/moneyKinds.js).
+export function groupDonors(interestRows, donationRows) {
   const map = new Map();
 
   function entryFor(rawName) {
@@ -26,9 +29,11 @@ function groupDonors(interestRows, donationRows) {
 
   return [...map.values()]
     .map((e) => {
-      const mpTotal = e.mpRows.reduce((s, r) => s + (r.value_amount ?? 0), 0);
+      const twice = alreadyInPartyRecords(e.mpRows, e.partyRows, { facts: registerFacts, sameDonor, partyOf: (r) => r.politicians?.party });
+      const mpTotal = totalOf(e.mpRows);
       const partyTotal = e.partyRows.reduce((s, r) => s + (r.value ?? 0), 0);
-      return { ...e, displayName: bestSpelling(e.spellings), mpTotal, partyTotal, grandTotal: mpTotal + partyTotal };
+      const bothTotal = totalOf([...twice]);
+      return { ...e, displayName: bestSpelling(e.spellings), twice, regular: e.mpRows.filter(isRegularPay), mpTotal, partyTotal, bothTotal, grandTotal: mpTotal + partyTotal - bothTotal };
     })
     .sort((a, b) => b.grandTotal - a.grandTotal);
 }
@@ -40,7 +45,7 @@ async function searchRegisters(filter) {
     filter(supabase.from("party_donations").select("id, donor_name, value, party_name, company_registration_number, accepted_date, donation_type").not("value", "is", null)).limit(1000),
   ]);
   if (interests.error || donations.error) throw new Error("search failed");
-  return { interests: interests.data ?? [], donations: donations.data ?? [] };
+  return { interests: interests.data ?? [], donations: listedDonations(donations.data) };
 }
 
 // Every word typed has to be somewhere in the donor's name, in any of its spellings: "Heather Craven" finds "Ms Heather J Craven".

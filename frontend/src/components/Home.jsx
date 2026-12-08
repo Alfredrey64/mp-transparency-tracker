@@ -17,6 +17,9 @@ import { keyboardActivate } from "../lib/a11y";
 import CloseX from "./CloseX";
 import { stageText, stillListed } from "../lib/billStatus";
 
+// Loaded with the first request for money entries rather than with the page, to keep the first visit small.
+const moneyRules = () => Promise.all([import("../lib/registerRows"), import("../lib/moneyKinds")]).then(([rows, kinds]) => ({ uniqueEntries: rows.uniqueEntries, FUNDING_CATEGORIES: kinds.FUNDING_CATEGORIES }));
+
 // One orchestrated reveal for the masthead (headline + ticker rail together,
 // staggered as a single moment) rather than every section fading in
 // independently as it scrolls into view — the latter is the generic default
@@ -108,14 +111,16 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
 
   useEffect(() => {
     async function loadRecent() {
+      const { uniqueEntries, FUNDING_CATEGORIES } = await moneyRules();
       const [donationsRes, rolesRes] = await Promise.all([
         supabase
           .from("financial_interests")
-          .select("id, summary, value_amount, date_registered, donor_name, category, politicians(id, name, party, party_colour)")
+          .select("id, summary, value_amount, date_registered, donor_name, category, source_url, politicians(id, name, party, party_colour)")
           .not("value_amount", "is", null)
+          .in("category", FUNDING_CATEGORIES)
           .order("date_registered", { ascending: false })
           .order("id", { ascending: false })
-          .limit(7),
+          .limit(12),
         supabase
           .from("financial_interests")
           .select("id, summary, date_registered, category, politicians(id, name, party, party_colour)")
@@ -126,7 +131,7 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
           .limit(7),
       ]);
       setRecentFailed(Boolean(donationsRes.error || rolesRes.error));
-      setDonations(donationsRes.data ?? []);
+      setDonations(uniqueEntries(donationsRes.data).slice(0, 7));
       setRoles(rolesRes.data ?? []);
       setLoading(false);
     }
@@ -161,14 +166,16 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
 
   useEffect(() => {
     async function loadRecentChanges() {
+      const { uniqueEntries, FUNDING_CATEGORIES } = await moneyRules();
       const [donationsRes, billsRes, giftsRes, petitionsRes] = await Promise.all([
         supabase
           .from("financial_interests")
-          .select("id, summary, value_amount, date_registered, donor_name, politicians(id, name)")
+          .select("id, summary, value_amount, date_registered, donor_name, source_url, politicians(id, name)")
           .not("value_amount", "is", null)
+          .in("category", FUNDING_CATEGORIES)
           .order("date_registered", { ascending: false })
           .order("id", { ascending: false })
-          .limit(4),
+          .limit(8),
         supabase
           .from("bills")
           .select("bill_id, short_title, current_stage, last_updated, sponsoring_department")
@@ -188,7 +195,7 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
           .limit(3),
       ]);
 
-      const donationItems = (donationsRes.data ?? []).map((d) => ({
+      const donationItems = uniqueEntries(donationsRes.data).slice(0, 4).map((d) => ({
         type: "donation", date: d.date_registered,
         title: d.politicians?.name ?? "Unknown MP",
         detail: `${d.donor_name ?? d.summary}${d.value_amount ? ` · £${money(d.value_amount)}` : ""}`,
@@ -345,7 +352,7 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
           <section aria-labelledby="h-interests" style={panel}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, marginBottom: 6 }}>
               <h2 id="h-interests" style={panelTitle}>Latest declared interests</h2>
-              {switcher([{ key: "donations", label: "Donations" }, { key: "roles", label: "Roles" }], activeTab, setActiveTab)}
+              {switcher([{ key: "donations", label: "Gifts and donations" }, { key: "roles", label: "Roles" }], activeTab, setActiveTab)}
             </div>
 
             {activeTab === "donations" && !loading && donations.length > 0 && (

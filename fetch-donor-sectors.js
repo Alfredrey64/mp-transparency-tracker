@@ -9,9 +9,9 @@
 //    e.g. "David Sainsbury" is not "Sainsbury's".
 // 3. Checks a small manual list of well-known UK trade unions first, since
 //    they're major donors and worth tagging reliably.
-// 4. For everything else, looks the name up in Companies House, and if a
-//    confident match is found, maps its SIC (industry) code to a broad,
-//    human-readable sector.
+// 4. For everything else, finds the company on Companies House (by the number
+//    the registers give, else by the same name) and maps its SIC (industry)
+//    code to a broad, human-readable sector.
 // 5. Writes the result to frontend/src/data/donorSectors.json — a static,
 //    checked-in file the app reads directly. Nothing is written back to
 //    Supabase; this is reference data, not live data.
@@ -29,10 +29,12 @@ import {
   matchesKnownUnion,
   matchesManualOverride,
   sicToSector,
-  searchCompany,
-  getCompanyProfile,
-  MIN_MATCH_SCORE,
+  findCompany,
 } from "./sectorTagging.js";
+import { allInterests } from "./interestsApi.js";
+import { donorRecords } from "./interestRows.js";
+import { donorKeyWith } from "./donorLinks.js";
+import { allRows } from "./allRows.js";
 import fs from "fs";
 
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
@@ -45,11 +47,7 @@ const JUNK_NAME = /^(agreement( starting.*)?|payment received.*|undisclosed|n\/a
 
 // ---- Step 1: aggregate donors by total declared value ----
 async function loadTopDonors() {
-  const { data, error } = await supabase
-    .from("financial_interests")
-    .select("donor_name, value_amount")
-    .not("donor_name", "is", null);
-  if (error) throw error;
+  const data = await allRows(() => supabase.from("financial_interests").select("donor_name, value_amount").not("donor_name", "is", null));
 
   const totals = new Map();
   for (const row of data) {
@@ -64,13 +62,32 @@ async function loadTopDonors() {
     .slice(0, TOP_N_DONORS);
 }
 
+// The company numbers both registers give for each donor, so a company is looked up by number where it can be.
+async function loadCompanyNumbers(keyOf) {
+  const numbers = new Map();
+  const add = (name, number) => {
+    const key = name && number ? keyOf(name) : "";
+    if (!key) return;
+    if (!numbers.has(key)) numbers.set(key, new Set());
+    numbers.get(key).add(number);
+  };
+  for (const item of await allInterests()) for (const r of donorRecords(item)) add(r.name, r.companyNumber);
+  const data = await allRows(() => supabase.from("party_donations").select("donor_name, company_registration_number").not("company_registration_number", "is", null));
+  for (const row of data) add(row.donor_name, row.company_registration_number);
+  return numbers;
+}
+
 // ---- Run everything ----
 async function main() {
   console.log("Loading top donors by declared value...");
   const donors = await loadTopDonors();
   console.log(`Processing ${donors.length} donors.\n`);
+  const keyOf = donorKeyWith(JSON.parse(fs.readFileSync("frontend/src/data/donorLinks.json", "utf8")));
+  const numbers = await loadCompanyNumbers(keyOf);
 
   const result = {};
+  const previous = fs.existsSync(OUTPUT_PATH) ? JSON.parse(fs.readFileSync(OUTPUT_PATH, "utf8")) : {};
+  let failed = 0;
   let tagged = 0;
   let skippedIndividuals = 0;
 
@@ -97,18 +114,13 @@ async function main() {
     }
 
     try {
-      const match = await searchCompany(donor.name);
+      const match = await findCompany(donor.name, [...(numbers.get(keyOf(donor.name)) ?? [])]);
       if (!match) {
-        console.log(`[${i + 1}/${donors.length}] "${donor.name}" — no confident Companies House match`);
+        console.log(`[${i + 1}/${donors.length}] "${donor.name}" — no certain Companies House match`);
         await sleep(200);
         continue;
       }
-      const profile = await getCompanyProfile(match.company_number);
-      if (!profile) {
-        console.log(`[${i + 1}/${donors.length}] "${donor.name}" — matched "${match.title}" but couldn't load its profile`);
-        await sleep(200);
-        continue;
-      }
+      const { profile } = match;
       // Dissolved/liquidated companies are a common source of stale or
       // coincidental name matches — only trust ones still on the register.
       if (profile.company_status && profile.company_status !== "active") {
@@ -123,7 +135,7 @@ async function main() {
           sector,
           source: "companies-house",
           companyName: match.title,
-          companyNumber: match.company_number,
+          companyNumber: match.number,
           sicCode,
         };
         tagged++;
@@ -133,6 +145,12 @@ async function main() {
       }
     } catch (err) {
       console.error(`[${i + 1}/${donors.length}] "${donor.name}" — error: ${err.message}`);
+      // Not looked up today, so the label it had stays.
+      failed++;
+      if (previous[donor.name]) {
+        result[donor.name] = previous[donor.name];
+        tagged++;
+      }
     }
     await sleep(200);
   }
@@ -153,6 +171,7 @@ async function main() {
     }
   }
 
+  if (failed > donors.length / 10) throw new Error(`${failed} of ${donors.length} lookups failed, so ${OUTPUT_PATH} was left as it is.`);
   fs.writeFileSync(OUTPUT_PATH, JSON.stringify(result, null, 2));
 
   const meta = {
@@ -161,7 +180,7 @@ async function main() {
     donorsTagged: tagged,
     individualsSkipped: skippedIndividuals,
     uncategorised: donors.length - tagged - skippedIndividuals,
-    minMatchConfidence: MIN_MATCH_SCORE,
+    matching: "company number from the registers, else the same name",
     flaggedForReview: flaggedForReview.length,
   };
   fs.writeFileSync(META_PATH, JSON.stringify(meta, null, 2));

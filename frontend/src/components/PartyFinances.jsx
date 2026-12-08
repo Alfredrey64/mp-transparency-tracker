@@ -10,6 +10,9 @@ import { getPartyDonorSector, sectorColor, partyDonorSectorMetadata } from "../l
 import { getDonorProfile, publicFundDescription } from "../lib/donorProfiles";
 import { donorKey, bestSpelling } from "../lib/donorIdentity";
 import { fetchAllRows } from "../lib/supabasePagination";
+import { listedDonations } from "../lib/registerRows";
+import { isPublicMoney, latestTwelveMonths } from "../lib/moneyKinds";
+import { formatDate } from "../lib/format";
 import { LoadFailedNote } from "./MpCards";
 import { PageHeader } from "./shared";
 import { withScrollPreserved } from "../lib/preserveScroll";
@@ -123,7 +126,7 @@ function PartyCard({ p, i, isOpen, onToggle }) {
               <span className="pf-meta">{p.donors.length} donor{p.donors.length === 1 ? "" : "s"}</span>
               {leader && <span className="pf-led">{leader.role === "President" ? "President" : "Leader"} <b>{leader.name}</b></span>}
             </span>
-            <span className="pf-total"><span className="pf-sum"><small>Received</small><b>{shortMoney(p.total)}</b><em>£{Math.round(p.total).toLocaleString()}</em></span><i className="pf-chev" aria-hidden="true" /></span>
+            <span className="pf-total"><span className="pf-sum"><small>From donors</small><b>{shortMoney(p.total)}</b><em>£{Math.round(p.total).toLocaleString()}</em></span><i className="pf-chev" aria-hidden="true" /></span>
           </button>
         </h3>
         {leader && <LeaderPortrait leader={leader} />}
@@ -131,7 +134,7 @@ function PartyCard({ p, i, isOpen, onToggle }) {
       <AnimatePresence initial={false}>
         {isOpen && (
           <motion.div id={panelId} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={FOLD} style={{ overflow: "hidden" }}>
-            <ol className="pf-donors">
+            {p.donors.length > 0 && <ol className="pf-donors">
               {p.donors.map((d, idx) => {
                 const tag = getPartyDonorSector(d.name);
                 const profile = getDonorProfile(d.name);
@@ -163,7 +166,12 @@ function PartyCard({ p, i, isOpen, onToggle }) {
                   </li>
                 );
               })}
-            </ol>
+            </ol>}
+            {p.publicMoney.length > 0 && (
+              <p className="pf-public">
+                <b>Public money, not counted above:</b> {p.publicMoney.map((x) => `£${Math.round(x.total).toLocaleString()} from ${x.name}`).join(", ")}. This is paid to parties out of public funds to support their work, so it is not a donation.
+              </p>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
@@ -181,18 +189,20 @@ export default function PartyFinances() {
       const data = await fetchAllRows(() =>
         supabase
           .from("party_donations")
-          .select("party_name, donor_name, donor_status, value, donation_type, accepted_date, received_date, ec_ref, company_registration_number")
+          .select("id, party_name, donor_name, donor_status, value, donation_type, accepted_date, received_date, ec_ref, company_registration_number")
           .not("value", "is", null)
           .not("donor_name", "is", null)
           .order("id", { ascending: true })
       );
-      setRows(data);
+      setRows(listedDonations(data));
     }
     load().catch(() => setFailed(true));
   }, []);
 
   const stats = useMemo(() => {
     if (!rows) return null;
+    const year = latestTwelveMonths(rows);
+    const publicTotals = new Map(); // party -> Map(who paid -> total)
 
     let totalValue = 0;
     let taggedValue = 0;
@@ -202,13 +212,20 @@ export default function PartyFinances() {
     const givingBy = new Map(); // donorKey -> Map(party -> total)
     const spellings = new Map(); // donorKey -> every spelling the register used
 
-    for (const row of rows) {
+    for (const row of year.rows) {
       const value = row.value ?? 0;
       const rawName = row.donor_name.trim();
       const donorGroupKey = donorKey(rawName);
       if (!donorGroupKey) continue;
       if (!spellings.has(donorGroupKey)) spellings.set(donorGroupKey, []);
       spellings.get(donorGroupKey).push(rawName);
+
+      if (isPublicMoney(row)) {
+        const paid = publicTotals.get(row.party_name) ?? new Map();
+        paid.set(donorGroupKey, (paid.get(donorGroupKey) ?? 0) + value);
+        publicTotals.set(row.party_name, paid);
+        continue;
+      }
 
       totalValue += value;
       partyTotals.set(row.party_name, (partyTotals.get(row.party_name) ?? 0) + value);
@@ -234,12 +251,13 @@ export default function PartyFinances() {
       }
     }
 
-    const parties = [...partyTotals.entries()]
-      .map(([name, total]) => ({
+    const parties = [...new Set([...partyTotals.keys(), ...publicTotals.keys()])]
+      .map((name) => ({
         name,
-        total,
+        total: partyTotals.get(name) ?? 0,
+        publicMoney: [...(publicTotals.get(name) ?? [])].map(([key, total]) => ({ name: bestSpelling(spellings.get(key)), total })).sort((a, b) => b.total - a.total),
         color: ecPartyColor(name),
-        donors: [...partyDonors.get(name).values()]
+        donors: [...(partyDonors.get(name)?.values() ?? [])]
           .map((d) => ({ ...d, name: bestSpelling(spellings.get(d.key)), others: [...(givingBy.get(d.key) ?? [])].filter(([party]) => party !== name).sort((a, b) => b[1] - a[1]) }))
           .sort((a, b) => b.total - a.total),
       }))
@@ -249,13 +267,14 @@ export default function PartyFinances() {
       .map(([sector, total]) => ({ sector, total, color: sectorColor(sector) }))
       .sort((a, b) => b.total - a.total);
 
-    return { totalValue, taggedValue, parties, sectorBars };
+    const publicValue = parties.reduce((n, p) => n + p.publicMoney.reduce((m, x) => m + x.total, 0), 0);
+    return { totalValue, publicValue, taggedValue, parties, sectorBars, to: year.to };
   }, [rows]);
 
   if (!stats) {
     return (
       <div className="editorial" style={{ padding: PAGE_PADDING }}>
-        <PageHeader icon={IconPartyFinance} title="Who funds the parties" subtitle="Donations made directly to political parties over the last 12 months. This is a separate system from MPs' own declared interests, regulated and published by the Electoral Commission rather than Parliament." />
+        <PageHeader icon={IconPartyFinance} title="Who funds the parties" subtitle="Donations made directly to political parties over the latest 12 months on record. This is a separate system from MPs' own declared interests, regulated and published by the Electoral Commission rather than Parliament." />
         {failed ? <LoadFailedNote item="the party donation figures" /> : <Loading />}
       </div>
     );
@@ -270,7 +289,7 @@ export default function PartyFinances() {
       <PageHeader
         icon={IconPartyFinance}
         title="Who funds the parties"
-        subtitle="Donations made directly to political parties over the last 12 months. This is a separate system from MPs' own declared interests, regulated and published by the Electoral Commission rather than Parliament."
+        subtitle="Donations made directly to political parties over the latest 12 months on record. This is a separate system from MPs' own declared interests, regulated and published by the Electoral Commission rather than Parliament."
         maxWidth={900}
       />
 
@@ -278,9 +297,9 @@ export default function PartyFinances() {
 
       <PageLead
         colour="#E8741A"
-        figure={{ value: shortMoney(stats.totalValue), label: "given to parties", sub: "in the last 12 months" }}
+        figure={{ value: shortMoney(stats.totalValue), label: "given by donors", sub: stats.to ? `in the 12 months to ${formatDate(stats.to)}` : "in 12 months" }}
         facts={[
-          { value: String(stats.parties.length), label: "parties received money", sub: "from registered donors" },
+          { value: String(stats.parties.filter((p) => p.total > 0).length), label: "parties received money", sub: "from registered donors" },
           { value: shortMoney(stats.parties[0]?.total), label: `went to ${stats.parties[0]?.name?.replace(/ and Unionist Party/, "")}`, sub: `${Math.round(((stats.parties[0]?.total ?? 0) / Math.max(1, stats.totalValue)) * 100)}% of the total`, share: (stats.parties[0]?.total ?? 0) / Math.max(1, stats.totalValue) },
           { value: `${taggedPct}%`, label: "traced to an industry", sub: "the rest is individuals or unmatched", share: taggedPct / 100 },
         ]}
@@ -298,11 +317,11 @@ export default function PartyFinances() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", gap: 24, marginTop: 24, marginBottom: 20 }}>
         <div style={{ background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 14, padding: 20 }}>
           <div style={{ fontFamily: FONT_BODY, fontWeight: 600, fontSize: 15, color: COLORS.ink, marginBottom: 14 }}>
-            Total Declared by Party
+            Given by Donors, by Party
           </div>
           <WhatThisMeans result={partyConcentrationMeaning({ parties: stats.parties })} style={{ marginTop: 0, marginBottom: 14 }} />
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            {stats.parties.map((p, i) => (
+            {stats.parties.filter((p) => p.total > 0).map((p, i) => (
               <motion.div
                 key={p.name}
                 initial={{ opacity: 0, x: -8 }}
@@ -377,6 +396,7 @@ export default function PartyFinances() {
           marginBottom: 32, maxWidth: "none", fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.55, color: COLORS.inkSoft,
         }}
       >
+        {stats.publicValue > 0 && <>These totals leave out <strong style={{ color: COLORS.ink }}>£{Math.round(stats.publicValue).toLocaleString()}</strong> of public money paid to parties in the same period, which is shown inside each party&apos;s box. </>}
         <strong style={{ color: COLORS.ink }}>Missing a donation you saw in the news?</strong> Parties file quarterly,
         with up to 20 working days after the quarter ends, so recent press reports can lag the official register by
         a few months. That's a gap in the reporting timeline, not in this site's data; it's picked up automatically

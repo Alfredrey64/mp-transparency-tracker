@@ -12,7 +12,7 @@ import "dotenv/config";
 import { createClient } from "@supabase/supabase-js";
 import { fetchRetry, mapLimit, tooManyFailed } from "./httpFetch.js";
 import { memberInterests, oneInterest } from "./interestsApi.js";
-import { entryRow, entryDonor, spareCopies, namesToMend } from "./interestRows.js";
+import { entryRows, entryDonor, extraRowId, spareCopies, namesToMend } from "./interestRows.js";
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
@@ -171,6 +171,17 @@ async function saveBiographyContactAndCabinet(politicianRowId, memberId) {
   if (error) throw error;
 }
 
+// Each entry's own row first, then the rows for a visit's other funders, so trouble with the second can never lose the first.
+// (The daily check fails if any are missing.)
+async function saveRows(rows) {
+  for (const own of [true, false]) {
+    const batch = rows.filter((r) => (r.parliament_interest_id > 0) === own);
+    if (!batch.length) continue;
+    const { error } = await supabase.from("financial_interests").upsert(batch, { onConflict: "parliament_interest_id" });
+    if (error) throw error;
+  }
+}
+
 // ---- Step 7: fetch and save one MP's financial interests ----
 async function fetchAndSaveInterests(politicianRowId, memberId) {
   const items = await memberInterests(memberId);
@@ -181,13 +192,21 @@ async function fetchAndSaveInterests(politicianRowId, memberId) {
   for (const item of items) {
     if (item.parentInterestId && !byId.has(item.parentInterestId)) byId.set(item.parentInterestId, await oneInterest(item.parentInterestId));
   }
-  const rows = items.map((item) => entryRow(item, politicianRowId, byId.get(item.parentInterestId)));
+  const rows = items.flatMap((item) => entryRows(item, politicianRowId, byId.get(item.parentInterestId)));
 
-  const { error } = await supabase
-    .from("financial_interests")
-    .upsert(rows, { onConflict: "parliament_interest_id" });
-  if (error) throw error;
-  return rows.length;
+  await saveRows(rows);
+
+  // A visit corrected to list fewer funders must not keep the rows for the ones taken out.
+  const kept = new Set(rows.map((r) => r.parliament_interest_id));
+  const gone = items
+    .filter((item) => item.fields?.some((f) => f.name === "Donors"))
+    .flatMap((item) => Array.from({ length: 11 }, (_, i) => extraRowId(item.id, i + 2)))
+    .filter((id) => !kept.has(id));
+  if (gone.length) {
+    const removed = await supabase.from("financial_interests").delete().in("parliament_interest_id", gone);
+    if (removed.error) throw removed.error;
+  }
+  return items.length;
 }
 
 // ---- Step 8: put right what an earlier version saved ----
@@ -197,7 +216,7 @@ async function mendSavedRows() {
   for (let from = 0; ; from += 1000) {
     const { data, error } = await supabase
       .from("financial_interests")
-      .select("id, parliament_interest_id, donor_name, value_amount, source_url")
+      .select("id, politician_id, parliament_interest_id, category, donor_name, value_amount, source_url")
       .order("id")
       .range(from, from + 999);
     if (error) throw error;
@@ -224,7 +243,19 @@ async function mendSavedRows() {
     mended += 1;
   }, { pauseMs: 100 });
 
-  console.log(`Removed ${spare.length} second copies and corrected ${mended} donor names on older entries.`);
+  // Visits that left the register before their funding was collected.
+  let visits = 0;
+  const unpriced = saved.filter((r) => r.category === "Visits outside the UK" && r.value_amount == null && r.parliament_interest_id > 0 && !spare.includes(r.id));
+  await mapLimit(unpriced, 3, async (row) => {
+    const item = await oneInterest(row.parliament_interest_id);
+    if (!item) return;
+    const rows = entryRows(item, row.politician_id);
+    if (rows.every((r) => r.value_amount == null)) return;
+    await saveRows(rows);
+    visits += 1;
+  }, { pauseMs: 100 });
+
+  console.log(`Removed ${spare.length} second copies, corrected ${mended} donor names and added the funding of ${visits} older visits.`);
 }
 
 // ---- Run everything ----

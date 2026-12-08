@@ -49,7 +49,7 @@ export function ClaimsTabContent({ politician, claims }) {
         <div style={{ marginTop: 10, fontSize: 11.5, color: COLORS.inkSoft, lineHeight: 1.5 }}>
           Business costs (staffing, travel, accommodation, office running costs) claimed through{" "}
           <GlossaryTerm term="IPSA">IPSA, the Independent Parliamentary Standards Authority</GlossaryTerm>, separate
-          from their salary and from the donations shown under the Donations tab.{" "}
+          from their salary and from the donations shown under the Money tab.{" "}
           <a
             href="https://www.theipsa.org.uk/mp-staffing-business-costs/your-mp"
             target="_blank"
@@ -119,7 +119,7 @@ export function GiftsTabContent({ gifts, failed }) {
     <div>
       <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 12, lineHeight: 1.5 }}>
         Declared under the Cabinet Office's monthly Register of Ministers' Gifts and Hospitality, covers this
-        ministerial role, not their personal financial interests shown under Donations.
+        ministerial role, not their personal financial interests shown under Money.
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         {gifts.map((g, i) => (

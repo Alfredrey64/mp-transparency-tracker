@@ -10,6 +10,7 @@ import Loading from "./Loading";
 import { LoadFailedNote } from "./MpCards";
 import { FOLD } from "../lib/foldMotion";
 import { uniqueEntries } from "../lib/registerRows";
+import { isFunding } from "../lib/moneyKinds";
 
 // This is a company-first view of the same underlying data shown elsewhere
 // on this page donor-first (grouped by MP and by industry sector). Here we
@@ -29,14 +30,14 @@ function useDonorCompanies() {
       const data = await fetchAllRows(() =>
         supabase
           .from("financial_interests")
-          .select("donor_name, value_amount, date_registered, source_url, politicians(name, party, party_colour)")
+          .select("donor_name, value_amount, date_registered, source_url, category, politicians(name, party, party_colour)")
           .not("value_amount", "is", null)
           .not("donor_name", "is", null)
           .order("id", { ascending: true })
       );
 
       const byCompany = new Map(); // companyNumber -> aggregate
-      for (const row of uniqueEntries(data)) {
+      for (const row of uniqueEntries(data).filter(isFunding)) {
         const tag = getDonorSector(row.donor_name);
         if (!tag || tag.source !== "companies-house") continue;
 
@@ -210,7 +211,7 @@ function CompanyRow({ company, isOpen, onToggle }) {
           <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={FOLD} style={{ overflow: "hidden" }}>
             <div style={{ marginTop: 14, paddingTop: 14, borderTop: `1px solid ${COLORS.hairline}` }}>
               <div style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 11, color: COLORS.inkSoft, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>
-                Donations to MPs from this company
+                Given to MPs by this company
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 14 }}>
                 {company.recipients.map((r, i) => (

@@ -9,6 +9,7 @@ import { getWatchedBills, removeWatchedBill, billChange, markBillsSeen } from ".
 import { IconStar } from "./icons";
 import { LoadFailedNote } from "./MpCards";
 import { END_SENTENCE, billEnd, stillListed } from "../lib/billStatus";
+import { uniqueEntries, rate } from "../lib/registerRows";
 
 // Loaded when first shown: it brings the written line for every vote with it.
 const VoteTitle = lazy(() => import("./VoteTitle"));
@@ -51,7 +52,7 @@ function WatchlistEntryCard({ entry, onSelectPolitician }) {
               {interests.map((it, i) => (
                 <div key={i} style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.ink, marginBottom: 4, lineHeight: 1.5 }}>
                   {it.donor_name}
-                  {it.value_amount ? <>, £{Math.round(it.value_amount).toLocaleString()}</> : ""}
+                  {it.value_amount ? <>, £{Math.round(it.value_amount).toLocaleString()}{rate(it)}</> : ""}
                   <span style={{ color: COLORS.inkSoft, fontSize: 11.5 }}> · {formatDate(it.date_registered)}</span>
                 </div>
               ))}
@@ -154,7 +155,7 @@ export default function WatchlistDigest({ onSelectPolitician, onSelectBill }) {
       const [interestsRes, votesRes, newsRes] = await Promise.all([
         supabase
           .from("financial_interests")
-          .select("politician_id, donor_name, value_amount, date_registered")
+          .select("politician_id, donor_name, value_amount, date_registered, category, source_url")
           .in("politician_id", ids)
           .not("value_amount", "is", null)
           .gte("date_registered", sinceDate),
@@ -175,7 +176,7 @@ export default function WatchlistDigest({ onSelectPolitician, onSelectBill }) {
       if (interestsRes.error || votesRes.error || newsRes.error) { setFailed(true); return; }
 
       const byId = new Map(watchlist.map((p) => [p.id, { politician: p, interests: [], rebellions: [], news: [] }]));
-      for (const r of interestsRes.data ?? []) byId.get(r.politician_id)?.interests.push(r);
+      for (const r of uniqueEntries(interestsRes.data)) byId.get(r.politician_id)?.interests.push(r);
       for (const r of votesRes.data ?? []) byId.get(r.politician_id)?.rebellions.push(r);
       for (const r of newsRes.data ?? []) byId.get(r.politician_id)?.news.push(r);
 

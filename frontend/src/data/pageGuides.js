@@ -147,7 +147,7 @@ export const PAGE_GUIDES = {
     notShown: "Donations that aren't declared, or why anyone gave. A donation isn't evidence of wrongdoing, and most are routine and lawful.",
   },
   partyFinances: {
-    what: "Donations to political parties over the last 12 months, from the Electoral Commission, with who gave and how much.",
+    what: "Donations to political parties over the latest 12 months on record, from the Electoral Commission, with who gave and how much. Public money paid to parties is shown separately.",
     why: "Parties write the policies and choose the people who run the country, and their funding shows who is backing them.",
     notShown: "Money below the reporting limits, donations to individual MPs (see Donors), and spending. It's donations only.",
   },

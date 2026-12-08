@@ -20,7 +20,8 @@ const CareerTab = lazy(() => import("./CareerTab"));
 import MpSummary from "./MpSummary";
 import MpMoneyProfile from "./MpMoneyProfile";
 import { topSources } from "../lib/mpMoney";
-import { uniqueEntries } from "../lib/registerRows";
+import { uniqueEntries, rate, caveats } from "../lib/registerRows";
+import { totalOf } from "../lib/moneyKinds";
 import DownloadCsvButton from "./DownloadCsvButton";
 import { fetchAllRows } from "../lib/supabasePagination";
 import { interestColumns, voteColumns } from "../lib/exportColumns";
@@ -35,7 +36,7 @@ import { navigate } from "../lib/route";
 
 const DETAIL_TABS = [
   { key: "all", label: "All" },
-  { key: "donations", label: "Donations" },
+  { key: "donations", label: "Money" },
   { key: "claims", label: "Claims" },
   { key: "gifts", label: "Gifts" },
   { key: "roles", label: "Roles" },
@@ -126,10 +127,7 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
     return interests;
   }, [interests, activeTab]);
 
-  const totalDeclaredValue = useMemo(
-    () => interests.reduce((sum, item) => sum + (item.value_amount ?? 0), 0),
-    [interests]
-  );
+  const totalDeclaredValue = useMemo(() => totalOf(interests), [interests]);
 
   const office = timeInOffice(politician.membership_start_date);
   const color = partyColour(politician.party_colour, COLORS.inkSoft);
@@ -205,7 +203,7 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
               {totalDeclaredValue > 0 && (
                 <div className="mp-stat">
                   <b>£{Math.round(totalDeclaredValue).toLocaleString()}</b>
-                  <span>total declared value</span>
+                  <span>declared money</span>
                 </div>
               )}
             </div>
@@ -345,6 +343,7 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
                               </div>
                               <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8, marginTop: 8, fontSize: 13.5, color: COLORS.inkSoft }}>
                                 {item.date_registered && <span style={{ fontFamily: FONT_BODY }}>{formatDate(item.date_registered)}</span>}
+                                {caveats(item).map((c) => <span key={c} style={{ fontFamily: FONT_BODY }}>({c})</span>)}
                                 {item.date_registered && item.source_url && <span aria-hidden="true">·</span>}
                                 {item.source_url && (
                                   <a href={item.source_url} target="_blank" rel="noreferrer" style={{ color: COLORS.inkSoft, fontFamily: FONT_BODY, textDecoration: "underline", textUnderlineOffset: 3 }}>
@@ -355,7 +354,7 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
                             </div>
                             {item.value_amount && (
                               <div className="contrib-amount" style={{ color: readable(meta.color) }}>
-                                {exactPounds(item.value_amount)}
+                                {exactPounds(item.value_amount)}{rate(item)}
                               </div>
                             )}
                           </motion.div>

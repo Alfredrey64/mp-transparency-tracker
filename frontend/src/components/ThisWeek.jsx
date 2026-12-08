@@ -63,7 +63,7 @@ export default function ThisWeek({ param = null }) {
       const [bills, votes, interests, politicians, petitions, standards, elections] = await Promise.all([
         attempt("bills", async () => ok(await supabase.from("bills").select("*").gte("last_updated", since).order("last_updated", { ascending: false }).limit(200)), failures),
         attempt("votes", () => fetchAllRows(() => supabase.from("voting_records").select("division_id, title, date, voted_aye").gte("date", since)), failures),
-        attempt("declared money", () => fetchAllRows(() => supabase.from("financial_interests").select("id, politician_id, donor_name, value_amount, category, date_registered").gte("date_registered", since)), failures),
+        attempt("declared money", () => fetchAllRows(() => supabase.from("financial_interests").select("id, politician_id, donor_name, value_amount, category, date_registered, source_url").gte("date_registered", since)), failures),
         attempt("MP names", () => fetchAllRows(() => supabase.from("politicians").select("id, name, party, party_colour")), failures),
         attempt("petitions", async () => ok(await supabase.from("petitions").select("*")), failures),
         attempt("conduct reports", async () => ok(await supabase.from("standards_reports").select("*").gte("publication_date", since)), failures),

@@ -378,17 +378,24 @@ export default function Methodology({ onNavigate }) {
           </p>
           <ul style={{ margin: 0, padding: 0, listStyle: "none" }}>
             <CaveatItem>
+              <strong>What is added up:</strong> a total for an MP is donations and support, gifts and hospitality, visits abroad paid for by others, and
+              one-off pay. Regular pay is declared as a rate (so much a month or a year), so it is shown beside the total and not added to it. Money that was
+              expected but not yet paid, or that the MP passed on, is still counted and is marked. A gift received by a local party for an MP is in both
+              registers and is counted once where the donor, sum, party and dates match; a pair the two records describe differently can still be counted
+              twice. Public money paid to parties is shown apart from donations. A record a register has since withdrawn is left out.
+            </CaveatItem>
+            <CaveatItem>
               <strong>Who gave the money:</strong> both registers type donors' names by hand. The site treats spellings as one donor when they differ
               only in a title, a middle name or initial, punctuation or a company ending, when the registers give them the same company number, or when
               a typing mistake has been checked by hand. Two different people with the same name cannot be told apart, because the registers do not
               publish enough to do it, and a few spellings of one donor may still be listed separately.
             </CaveatItem>
             <CaveatItem>
-              <strong>Donor industry tagging (Donors & Lobbying, Companies House):</strong> a declared donor's name is
-              matched against Companies House by name similarity. Names with a personal title (Mr, Dr, Lord…) are
-              excluded outright as individuals; everything else only counts as a match if the company is currently
-              active and the name overlaps closely enough, loose matches are rejected rather than guessed at, and a
-              second automated pass re-checks every match for anything that still looks like a person. Only the
+              <strong>Donor industry tagging (Donors & Lobbying, Companies House):</strong> a donor is matched to a company
+              by the company number the registers give, if the names agree, and otherwise only if the name is the same.
+              Names with a personal title (Mr, Dr, Lord…) are excluded outright as individuals, only companies still
+              active count, anything uncertain is left without an industry, and a few well-known bodies are set by hand.
+              Only the
               largest donors by value have been processed so far, and a company's registered industry code can be a
               poor proxy for what a specific donation was actually for.
             </CaveatItem>

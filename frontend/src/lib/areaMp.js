@@ -4,6 +4,7 @@
 
 import { ONGOING_ROLE_CATEGORIES } from "./format";
 import { percentileOf, bandFor } from "./interpret";
+import { inTotals, isRegularPay, totalOf, oneRowPerEntry } from "./moneyKinds";
 
 const GROUPS = [
   { key: "jobs", label: "Outside jobs and payments", test: (c) => /^Employment and earnings/i.test(c) },
@@ -21,13 +22,13 @@ const groupOf = (category) => GROUPS.find((g) => g.test(category ?? "")) ?? { ke
 export function interestGroups(interests) {
   const rows = interests ?? [];
   const map = new Map();
-  for (const i of rows) {
-    const g = groupOf(i.category);
-    const e = map.get(g.key) ?? { key: g.key, label: g.label, count: 0, value: 0 };
-    e.count += 1;
-    e.value += Number(i.value_amount) > 0 ? Number(i.value_amount) : 0;
-    map.set(g.key, e);
-  }
+  const group = (row) => {
+    const g = groupOf(row.category);
+    if (!map.has(g.key)) map.set(g.key, { key: g.key, label: g.label, count: 0, value: 0 });
+    return map.get(g.key);
+  };
+  for (const row of oneRowPerEntry(rows)) group(row).count += 1;
+  for (const row of rows.filter(inTotals)) group(row).value += Number(row.value_amount);
   const order = [...GROUPS.map((g) => g.key), "other"];
   return [...map.values()].sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
 }
@@ -35,21 +36,23 @@ export function interestGroups(interests) {
 // The money picture for one MP. `expenses` is the ipsa_expenses summary on the politician row (or null).
 export function mpMoney({ interests, expenses, declaredSorted, declared, expensesSorted }) {
   const rows = interests ?? [];
-  const valued = rows.filter((i) => Number(i.value_amount) > 0);
-  const total = valued.reduce((n, i) => n + Number(i.value_amount), 0);
+  const valued = rows.filter(inTotals);
+  const total = totalOf(valued);
   const largest = valued.reduce((a, b) => (!a || Number(b.value_amount) > Number(a.value_amount) ? b : a), null);
-  const ongoing = rows.filter((i) => ONGOING_ROLE_CATEGORIES.includes(i.category)).length;
+  const entries = oneRowPerEntry(rows);
+  const ongoing = entries.filter((i) => ONGOING_ROLE_CATEGORIES.includes(i.category)).length;
   const cutoff = new Date();
   cutoff.setFullYear(cutoff.getFullYear() - 1);
-  const recent = rows.filter((i) => i.date_registered && new Date(i.date_registered) >= cutoff).length;
+  const recent = entries.filter((i) => i.date_registered && new Date(i.date_registered) >= cutoff).length;
   const claimed = expenses?.total != null ? Number(expenses.total) : null;
   const top = expenses?.byCategory?.[0] ?? null;
   const share = (list, v) => (list?.length && v != null ? { pct: percentileOf(list, v), band: bandFor(percentileOf(list, v)) } : null);
   return {
-    entries: rows.length,
+    entries: entries.length,
     groups: interestGroups(rows),
     total,
-    valuedCount: valued.length,
+    valuedCount: oneRowPerEntry(valued).length,
+    regular: rows.filter(isRegularPay),
     largest: largest ? { value: Number(largest.value_amount), from: largest.donor_name ?? null, category: largest.category } : null,
     ongoing,
     recent,

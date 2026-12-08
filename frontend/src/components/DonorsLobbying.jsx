@@ -11,6 +11,7 @@ import { getDonorSector, sectorColor, donorSectorMetadata } from "../lib/donorSe
 import { partyColour, formatDate } from "../lib/format";
 import { donorKey, bestSpelling } from "../lib/donorIdentity";
 import { uniqueEntries } from "../lib/registerRows";
+import { isFunding, oneRowPerEntry } from "../lib/moneyKinds";
 import { PageHeader } from "./shared";
 import { GlossaryTerm } from "./GlossaryTerm";
 import { IconInfluence } from "./icons";
@@ -38,12 +39,12 @@ export default function DonorsLobbying() {
       const data = await fetchAllRows(() =>
         supabase
           .from("financial_interests")
-          .select("donor_name, value_amount, date_registered, source_url, politicians(id, name, party, party_colour)")
+          .select("donor_name, value_amount, date_registered, source_url, category, politicians(id, name, party, party_colour)")
           .not("value_amount", "is", null)
           .not("donor_name", "is", null)
           .order("id", { ascending: true })
       );
-      setRows(uniqueEntries(data));
+      setRows(uniqueEntries(data).filter(isFunding));
     }
     load().catch(() => setFailed(true));
   }, []);
@@ -168,9 +169,9 @@ export default function DonorsLobbying() {
 
       <PageLead
         colour="#E8741A"
-        figure={{ value: shortMoney(stats.totalValue), label: "declared by MPs", sub: "gifts, donations and sponsorship in the register" }}
+        figure={{ value: shortMoney(stats.totalValue), label: "declared by MPs", sub: "donations, gifts and visits abroad in the register. Pay for work is not counted here" }}
         facts={[
-          { value: rows.length.toLocaleString("en-GB"), label: "declarations counted" },
+          { value: oneRowPerEntry(rows).length.toLocaleString("en-GB"), label: "declarations counted" },
           { value: shortMoney(stats.topDonors[0]?.total), label: "from the biggest donor", sub: stats.topDonors[0]?.name, share: (stats.topDonors[0]?.total ?? 0) / Math.max(1, stats.totalValue) },
           { value: `${taggedPct}%`, label: "matched to an industry", sub: "the rest is individuals or could not be matched", share: taggedPct / 100 },
         ]}
@@ -372,7 +373,7 @@ export default function DonorsLobbying() {
         itemKey={(s) => s.sector}
         min={370}
         gap={16}
-        label={(s) => `${s.sector}: every declared donation`}
+        label={(s) => `${s.sector}: every gift and donation declared`}
         card={(s, { open, toggle, panelId }) => {
           const lead = s.topMps[0]?.total || 1;
           return (
@@ -381,7 +382,7 @@ export default function DonorsLobbying() {
                 <span className="dn-card-ico" aria-hidden="true"><SectorIcon sector={s.sector} size={26} /></span>
                 <div className="dn-card-t">
                   <h3>{s.sector}</h3>
-                  <p>{s.allDonations.length} {s.allDonations.length === 1 ? "donation" : "donations"} declared</p>
+                  <p>{s.allDonations.length} {s.allDonations.length === 1 ? "gift or donation" : "gifts and donations"}</p>
                 </div>
                 <span className="dn-card-sum"><small>Total</small><b>{shortMoney(s.total)}</b><em>£{Math.round(s.total).toLocaleString()}</em></span>
               </header>
@@ -403,7 +404,7 @@ export default function DonorsLobbying() {
                 })}
               </ol>
               <button type="button" className="dn-more" aria-expanded={open} aria-controls={panelId} onClick={toggle}>
-                <span>{open ? "Hide the full list" : `See all ${s.allDonations.length} donations`}</span>
+                <span>{open ? "Hide the full list" : `See all ${s.allDonations.length}`}</span>
                 <i className="dn-chev" aria-hidden="true" />
               </button>
             </article>
@@ -411,7 +412,7 @@ export default function DonorsLobbying() {
         }}
         panel={(s) => (
           <div className="dn-card dn-panel" style={{ "--sc": s.color }}>
-            <h3 className="dn-panel-title"><span className="dn-card-ico" aria-hidden="true"><SectorIcon sector={s.sector} size={20} /></span>{s.sector}: every declared donation</h3>
+            <h3 className="dn-panel-title"><span className="dn-card-ico" aria-hidden="true"><SectorIcon sector={s.sector} size={20} /></span>{s.sector}: every gift and donation declared</h3>
             <div className="dn-all">
               {s.allDonations.slice(0, 40).map((don, di) => (
                 <div key={di} className="dn-row" style={{ "--pc": don.partyColor }}>
@@ -450,9 +451,9 @@ export default function DonorsLobbying() {
           <ul style={{ margin: "0 0 12px", paddingLeft: 20 }}>
             <li style={{ marginBottom: 8 }}>
               <strong style={{ color: COLORS.ink }}>Names with a title (Mr, Dr, Lord, Baroness…) are excluded outright</strong>.
-              That's a reliable signal it's a person, not a company. Everyone else is still checked against Companies
-              House, but a match only counts if the company is currently active and its name overlaps closely enough
-              with the donor's, loose or partial matches are rejected rather than guessed at.
+              That's a reliable signal it's a person, not a company. Everyone else is checked against Companies
+              House by the company number the registers give, or else by the same name. The company must still be active,
+              and anything uncertain is left without an industry rather than guessed at.
             </li>
             <li style={{ marginBottom: 8 }}>
               <strong style={{ color: COLORS.ink }}>Only the largest ~300 donors by value have been processed</strong>{" "}
@@ -529,8 +530,11 @@ function EducationSection() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))", gap: 16 }}>
         <EducationCard title={'What counts as a "donation"?'}>
           <Bullet>
-            Covers cash to fund an MP's work, gifts, hospitality (meals, tickets, travel), shareholdings, property,
-            and paid outside jobs: all declared in the public{" "}
+            This page counts money and support for an MP's work, gifts and hospitality, and visits abroad paid for by others.
+            Pay for work is shown on each MP's own page instead.
+          </Bullet>
+          <Bullet>
+            All of these, with paid jobs, shareholdings and property, are declared in the public{" "}
             <a href="https://www.parliament.uk/mps-lords-and-offices/standards-and-financial-interests/parliamentary-commissioner-for-standards/registers-of-interests/register-of-members-financial-interests/" target="_blank" rel="noreferrer" style={{ color: COLORS.ink, fontWeight: 600 }}>
               Register of Members' Financial Interests
             </a>.

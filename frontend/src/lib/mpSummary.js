@@ -1,4 +1,5 @@
 import { shortCategory, ONGOING_ROLE_CATEGORIES, stripTrailingAmount, financialYearLabel } from "./format";
+import { inTotals, totalOf, oneRowPerEntry } from "./moneyKinds";
 
 // Turns an MP's official records into a short plain-English summary. Every
 // sentence is built from a count, an amount or a name that exists in the
@@ -49,30 +50,31 @@ function interestsLine(interests, now) {
   if (interests.length === 0) {
     return "Nothing is currently listed against their name in the Register of Members' Financial Interests.";
   }
-  const parts = [`${interests.length} ${plural(interests.length, "entry", "entries")} on the Register of Members' Financial Interests`];
+  const entries = oneRowPerEntry(interests);
+  const parts = [`${entries.length} ${plural(entries.length, "entry", "entries")} on the Register of Members' Financial Interests`];
 
   const counts = new Map();
-  for (const i of interests) counts.set(i.category, (counts.get(i.category) ?? 0) + 1);
+  for (const i of entries) counts.set(categoryPhrase(i.category), (counts.get(categoryPhrase(i.category)) ?? 0) + 1);
   const top = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
-  const listed = joinList(top.map(([c, n]) => `${categoryPhrase(c)} (${n})`));
-  if (counts.size === 1) parts.push(`all about ${categoryPhrase(top[0][0])}`);
+  const listed = joinList(top.map(([c, n]) => `${c} (${n})`));
+  if (counts.size === 1) parts.push(`all about ${top[0][0]}`);
   // "Mostly" only when one category really is most of them.
-  else if (top[0][1] > interests.length / 2) parts.push(`mostly ${listed}`);
+  else if (top[0][1] > entries.length / 2) parts.push(`mostly ${listed}`);
   else parts.push(`spread across ${listed}`);
 
   let text = `${parts[0]}, ${parts[1]}.`;
 
-  const valued = interests.filter((i) => i.value_amount != null && Number(i.value_amount) > 0);
+  const valued = interests.filter(inTotals);
   if (valued.length > 0) {
-    const total = valued.reduce((sum, i) => sum + Number(i.value_amount), 0);
+    const total = totalOf(valued);
     const largest = valued.reduce((a, b) => (Number(b.value_amount) > Number(a.value_amount) ? b : a));
     const source = largest.donor_name ? `from ${largest.donor_name}` : categoryPhrase(largest.category);
-    text += ` ${valued.length} ${plural(valued.length, "carries", "carry")} a declared value, ${pounds(total)} in all; the largest is ${pounds(largest.value_amount)} (${source}).`;
+    text += ` The money in them (donations, gifts, visits abroad and one-off pay) comes to ${pounds(total)}; the largest sum is ${pounds(largest.value_amount)} (${source}).`;
   }
 
   const cutoff = new Date(now);
   cutoff.setFullYear(cutoff.getFullYear() - 1);
-  const recent = interests.filter((i) => i.date_registered && new Date(i.date_registered) >= cutoff).length;
+  const recent = entries.filter((i) => i.date_registered && new Date(i.date_registered) >= cutoff).length;
   if (recent > 0) text += ` ${recent} ${plural(recent, "was", "were")} registered in the last 12 months.`;
   return text;
 }

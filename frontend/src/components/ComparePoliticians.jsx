@@ -17,6 +17,7 @@ import CloseX from "./CloseX";
 import { stillListed } from "../lib/billStatus";
 import AiNote from "./AiNote";
 import { uniqueEntries } from "../lib/registerRows";
+import { inTotals, isFunding, kindOf, totalOf, oneRowPerEntry } from "../lib/moneyKinds";
 
 const MAX_COMPARE = 3;
 const NO_PARTY_MAJORITY_CONCEPT = ["independent", "speaker"];
@@ -72,7 +73,7 @@ function useComparisonData(politicianIds) {
       const entries = await Promise.all(
         politicianIds.map(async (id) => {
           const [interestsRes, votesRes] = await Promise.all([
-            supabase.from("financial_interests").select("donor_name, value_amount, source_url").eq("politician_id", id).not("value_amount", "is", null),
+            supabase.from("financial_interests").select("donor_name, value_amount, source_url, category").eq("politician_id", id).not("value_amount", "is", null),
             supabase
               .from("voting_records")
               .select("division_id, title, date, voted_aye, voted_with_party_majority, source_url, aye_count, no_count")
@@ -81,10 +82,11 @@ function useComparisonData(politicianIds) {
               .limit(80),
           ]);
           const interests = uniqueEntries(interestsRes.data);
-          const totalDonations = interests.reduce((sum, r) => sum + (r.value_amount ?? 0), 0);
+          const funding = totalOf(interests.filter(isFunding));
+          const pay = totalOf(interests.filter((r) => kindOf(r.category) === "pay"));
 
           const bySector = new Map();
-          for (const r of interests) {
+          for (const r of interests.filter(inTotals)) {
             const tag = getDonorSector(r.donor_name);
             if (!tag) continue;
             bySector.set(tag.sector, (bySector.get(tag.sector) ?? 0) + r.value_amount);
@@ -93,7 +95,7 @@ function useComparisonData(politicianIds) {
             .map(([sector, total]) => ({ sector, total }))
             .sort((a, b) => b.total - a.total);
 
-          return [id, { donationCount: interests.length, totalDonations, sectors, votes: votesRes.data ?? [] }];
+          return [id, { entryCount: oneRowPerEntry(interests.filter(inTotals)).length, funding, pay, sectors, votes: votesRes.data ?? [] }];
         })
       );
       if (!cancelled) setData(Object.fromEntries(entries));
@@ -298,7 +300,7 @@ function SectorBreakdown({ politician, color, sectors }) {
         {politician.name}, funding by sector
       </div>
       {sectors.length === 0 ? (
-        <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft }}>No sector-matched donations found.</div>
+        <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft }}>No sector-matched money found.</div>
       ) : (
         <>
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
@@ -480,7 +482,7 @@ export default function ComparePoliticians() {
         icon={IconCompare}
         kicker="Compare MPs"
         title="Compare MPs side by side"
-        subtitle={`Pick up to ${MAX_COMPARE} MPs to compare their careers, what they have declared in money (donations and IPSA business costs) and how they voted on the same issues in the Commons.`}
+        subtitle={`Pick up to ${MAX_COMPARE} MPs to compare their careers, what they have declared in money (donations, gifts, pay and IPSA business costs) and how they voted on the same issues in the Commons.`}
       />
 
       <div style={{ marginTop: 24, marginBottom: 24 }}>
@@ -507,23 +509,31 @@ export default function ComparePoliticians() {
             <SectionTitle icon={IconCoin} color={COLORS.accent}>Money</SectionTitle>
 
             <MoneyMetricGroup
-              title="Total declared donations"
-              description="Every financial interest with a declared monetary value, from the Register of Members' Financial Interests."
+              title="Donations, gifts and visits"
+              description="Money and support given for their work as an MP, gifts and hospitality, and visits abroad paid for by others, from the Register of Members' Financial Interests."
               rows={selected.map((p, i) => ({
-                name: p.name, color: colorFor(p, i), value: data[p.id]?.totalDonations ?? 0,
-                formatted: `£${Math.round(data[p.id]?.totalDonations ?? 0).toLocaleString()}`,
+                name: p.name, color: colorFor(p, i), value: data[p.id]?.funding ?? 0,
+                formatted: `£${Math.round(data[p.id]?.funding ?? 0).toLocaleString()}`,
               }))}
             />
             <MoneyMetricGroup
-              title="Number of declared donations"
+              title="One-off pay for outside work"
+              description="Fees for single pieces of work, such as a speech or an article. Regular wages are declared as a rate, so they are not added up here."
               rows={selected.map((p, i) => ({
-                name: p.name, color: colorFor(p, i), value: data[p.id]?.donationCount ?? 0,
-                formatted: `${data[p.id]?.donationCount ?? 0}`,
+                name: p.name, color: colorFor(p, i), value: data[p.id]?.pay ?? 0,
+                formatted: `£${Math.round(data[p.id]?.pay ?? 0).toLocaleString()}`,
+              }))}
+            />
+            <MoneyMetricGroup
+              title="Number of entries with money"
+              rows={selected.map((p, i) => ({
+                name: p.name, color: colorFor(p, i), value: data[p.id]?.entryCount ?? 0,
+                formatted: `${data[p.id]?.entryCount ?? 0}`,
               }))}
             />
             <MoneyMetricGroup
               title={<><GlossaryTerm term="IPSA">IPSA</GlossaryTerm> business costs claimed</>}
-              description="Staffing, travel, accommodation and office running costs claimed through IPSA, separate from personal donations, in the most recent reported year for each MP."
+              description="Staffing, travel, accommodation and office running costs claimed through IPSA, separate from donations and pay, in the most recent reported year for each MP."
               rows={selected.map((p, i) => ({
                 name: p.name, color: colorFor(p, i), value: p.ipsa_expenses?.total ?? 0,
                 formatted: `£${Math.round(p.ipsa_expenses?.total ?? 0).toLocaleString()}`,

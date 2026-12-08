@@ -9,8 +9,9 @@ const politicians = [
 ];
 const interests = [
   { politician_id: 1, category: "Employment and earnings - Ad hoc payments", value_amount: 500 },
-  { politician_id: 1, category: "Gifts, benefits and hospitality", value_amount: 250.4 },
-  { politician_id: 2, category: "Employment and earnings", value_amount: 10000 },
+  { politician_id: 1, category: "Gifts, benefits and hospitality from UK sources", value_amount: 250.4 },
+  { politician_id: 2, category: "Employment and earnings - Ad hoc payments", value_amount: 10000 },
+  { politician_id: 2, category: "Employment and earnings - Ongoing paid employment", value_amount: 5000 },
   { politician_id: 2, category: "Employment and earnings", value_amount: null },
 ];
 const votes = [];
@@ -23,7 +24,7 @@ const careers = { 11: [2019], 12: [1997] };
 
 describe("computeBenchmarks", () => {
   const b = computeBenchmarks({ politicians, interests, votes, careers, now });
-  it("totals declared value and outside earnings per MP, counting every MP", () => {
+  it("totals money declared and one-off earnings per MP, never a rate of pay, counting every MP", () => {
     expect(b.byMp[1]).toMatchObject({ declared: 750, earnings: 500 });
     expect(b.byMp[2]).toMatchObject({ declared: 10000, earnings: 10000 });
     expect(b.byMp[3]).toMatchObject({ declared: 0, earnings: 0 });

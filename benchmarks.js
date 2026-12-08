@@ -6,11 +6,7 @@
 // "distribution") and each MP's own value. The site finds an MP's place by
 // looking their value up in the distribution.
 
-export const EARNINGS_CATEGORIES = [
-  "Employment and earnings",
-  "Employment and earnings - Ad hoc payments",
-  "Employment and earnings - Ongoing paid employment",
-];
+import { inTotals, kindOf } from "./frontend/src/lib/moneyKinds.js";
 
 // Independents and the Speaker sit under no party whip, so "voted against the
 // party majority" means nothing for them.
@@ -28,9 +24,10 @@ export function computeBenchmarks({ politicians, interests, votes, careers, now 
   const declared = new Map();
   const earnings = new Map();
   for (const i of interests) {
-    if (!i.value_amount) continue;
+    // The same rules as the pages: money paid once, never a rate of pay (frontend/src/lib/moneyKinds.js).
+    if (!inTotals(i)) continue;
     declared.set(i.politician_id, (declared.get(i.politician_id) ?? 0) + i.value_amount);
-    if (EARNINGS_CATEGORIES.includes(i.category)) earnings.set(i.politician_id, (earnings.get(i.politician_id) ?? 0) + i.value_amount);
+    if (kindOf(i.category) === "pay") earnings.set(i.politician_id, (earnings.get(i.politician_id) ?? 0) + i.value_amount);
   }
 
   const divisions = new Set(votes.map((v) => v.division_id));

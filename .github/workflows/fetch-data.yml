@@ -161,6 +161,16 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: node --import "$GITHUB_WORKSPACE/ci-notes.js" build-donor-links.js
 
+      # What the saved rows cannot say: how often regular pay is paid, which gifts a party received for an MP, and which saved records the two registers have since
+      # withdrawn, so the site stops counting them. Fails on a kind of entry it does not know, or if the two sources and the database have drifted apart.
+      - name: Work out what to count from the two money registers
+        id: build_register_facts
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" build-register-facts.js
+
       # Reads back the saved register of MPs' interests and compares every entry's donor and amount with Parliament's own. It changes nothing.
       - name: Check the saved donations against Parliament's register
         id: check_donors
@@ -210,6 +220,7 @@ jobs:
           echo "STATUS_fetch_party_donations=${{ steps.fetch_party_donations.outcome }}" >> status.env
           echo "STATUS_fetch_party_donor_sectors=${{ steps.fetch_party_donor_sectors.outcome }}" >> status.env
           echo "STATUS_build_donor_links=${{ steps.build_donor_links.outcome }}" >> status.env
+          echo "STATUS_build_register_facts=${{ steps.build_register_facts.outcome }}" >> status.env
           echo "STATUS_check_donors=${{ steps.check_donors.outcome }}" >> status.env
           echo "STATUS_fetch_former_mps=${{ steps.fetch_former_mps.outcome }}" >> status.env
           echo "STATUS_fetch_by_elections=${{ steps.fetch_by_elections.outcome }}" >> status.env
@@ -219,7 +230,7 @@ jobs:
         if: always()
         run: |
           existing=""
-          for p in frontend/src/data/donorSectors.json frontend/src/data/donorSectorsMeta.json frontend/src/data/partyDonorSectors.json frontend/src/data/partyDonorSectorsMeta.json frontend/src/data/donorLinks.json; do [ -e "$p" ] && existing="$existing $p"; done
+          for p in frontend/src/data/donorSectors.json frontend/src/data/donorSectorsMeta.json frontend/src/data/partyDonorSectors.json frontend/src/data/partyDonorSectorsMeta.json frontend/src/data/donorLinks.json frontend/src/data/registerFacts.json; do [ -e "$p" ] && existing="$existing $p"; done
           tar -cf data.tar status.env $existing
 
       - name: Upload them for the last job
@@ -1010,7 +1021,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add frontend/src/data/constituencies.json frontend/src/data/constituencySummary.json frontend/src/data/constituencyHistory.json frontend/src/data/mpCareers.json frontend/src/data/careerDetail frontend/src/data/lordsCareers.json frontend/src/data/benchmarks.json frontend/src/data/representatives.json frontend/src/data/councilsIndex.json frontend/src/data/councilDetail frontend/src/data/ons frontend/src/data/regionalBreakdowns.json frontend/src/data/lordsCareerDetail frontend/src/data/donorSectors.json frontend/src/data/donorSectorsMeta.json frontend/src/data/partyDonorSectors.json frontend/src/data/partyDonorSectorsMeta.json frontend/src/data/donorLinks.json frontend/src/data/pipelineStatus.json frontend/src/data/lordsVotes.json frontend/src/data/voteNotes.json frontend/src/data/parliamentCalendar.json frontend/public/calendar frontend/src/data/entryNotes.json frontend/src/data/committeeReports.json frontend/src/data/backbench.json frontend/src/data/auditReports.json frontend/src/data/billAmendments.json frontend/src/data/mpSpeaking.json frontend/src/data/edms.json frontend/src/data/consultantLobbyists.json frontend/src/data/mpCosts.json frontend/src/data/secondJobs.json frontend/src/data/thinkTankCharities.json frontend/src/data/treaties.json frontend/src/data/specialAdvisers.json frontend/src/data/aeNearYou.json frontend/src/data/consultations.json frontend/src/data/rttWaits.json frontend/src/data/bathingWater.json frontend/src/data/localEconomy.json frontend/src/data/housePrices.json frontend/src/data/roadCasualties.json frontend/src/data/acts.json frontend/src/data/gpAppointments.json frontend/src/data/statutoryInstruments.json frontend/src/data/plainEnglish.json frontend/src/data/standardsReportAuto.json frontend/src/data/billStages.json frontend/src/data/lawExample.json frontend/src/data/fullFactPledges.json frontend/src/data/partyLeaders.json frontend/public/data/councillors.json
+          git add frontend/src/data/constituencies.json frontend/src/data/constituencySummary.json frontend/src/data/constituencyHistory.json frontend/src/data/mpCareers.json frontend/src/data/careerDetail frontend/src/data/lordsCareers.json frontend/src/data/benchmarks.json frontend/src/data/representatives.json frontend/src/data/councilsIndex.json frontend/src/data/councilDetail frontend/src/data/ons frontend/src/data/regionalBreakdowns.json frontend/src/data/lordsCareerDetail frontend/src/data/donorSectors.json frontend/src/data/donorSectorsMeta.json frontend/src/data/partyDonorSectors.json frontend/src/data/partyDonorSectorsMeta.json frontend/src/data/donorLinks.json frontend/src/data/registerFacts.json frontend/src/data/pipelineStatus.json frontend/src/data/lordsVotes.json frontend/src/data/voteNotes.json frontend/src/data/parliamentCalendar.json frontend/public/calendar frontend/src/data/entryNotes.json frontend/src/data/committeeReports.json frontend/src/data/backbench.json frontend/src/data/auditReports.json frontend/src/data/billAmendments.json frontend/src/data/mpSpeaking.json frontend/src/data/edms.json frontend/src/data/consultantLobbyists.json frontend/src/data/mpCosts.json frontend/src/data/secondJobs.json frontend/src/data/thinkTankCharities.json frontend/src/data/treaties.json frontend/src/data/specialAdvisers.json frontend/src/data/aeNearYou.json frontend/src/data/consultations.json frontend/src/data/rttWaits.json frontend/src/data/bathingWater.json frontend/src/data/localEconomy.json frontend/src/data/housePrices.json frontend/src/data/roadCasualties.json frontend/src/data/acts.json frontend/src/data/gpAppointments.json frontend/src/data/statutoryInstruments.json frontend/src/data/plainEnglish.json frontend/src/data/standardsReportAuto.json frontend/src/data/billStages.json frontend/src/data/lawExample.json frontend/src/data/fullFactPledges.json frontend/src/data/partyLeaders.json frontend/public/data/councillors.json
           git diff --staged --quiet || git commit -m "chore: daily data refresh"
           # Someone may have pushed while the crawl ran (or while the pull below was running): sit this commit on top of theirs rather than being refused, and try again a few
           # times if another push gets in first. If a file was edited on both sides, today's rebuilt copy wins (`-X theirs` means the commit being replayed in a rebase).

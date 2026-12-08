@@ -44,6 +44,27 @@ export function entryRow(item, politicianId, parent) {
   };
 }
 
+// The rows for one entry. A visit abroad lists everyone who paid towards it, each with their own sum, so it is one row for
+// each of them: the first under the entry's own number, any others under numbers of their own (below zero, so they cannot
+// clash with a real entry).
+export function entryRows(item, politicianId, parent) {
+  const base = entryRow(item, politicianId, parent);
+  const donors = item.fields?.find((f) => f.name === "Donors")?.values ?? [];
+  if (!donors.length) return [base];
+  return donors.map((donor, n) => {
+    const get = (name) => donor.find((f) => f.name === name)?.value ?? null;
+    const value = get("Value") !== null && get("Value") !== "" && !Number.isNaN(Number(get("Value"))) ? Number(get("Value")) : null;
+    return {
+      ...base,
+      parliament_interest_id: n === 0 ? item.id : extraRowId(item.id, n + 1),
+      source_url: n === 0 ? base.source_url : `${base.source_url}#donor-${n + 1}`,
+      donor_name: value === null ? null : text(get("Name")),
+      value_amount: value,
+    };
+  });
+}
+export const extraRowId = (entryId, n) => -(entryId * 100 + n);
+
 // Every name in one entry, with what the register says about it, for working out which spellings are one donor.
 export function donorRecords(item) {
   const out = [];

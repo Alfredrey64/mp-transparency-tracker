@@ -4,7 +4,9 @@ import {
   matchesKnownUnion,
   matchesManualOverride,
   sicToSector,
-  matchScore,
+  sameCompanyName,
+  companyNumberOf,
+  findCompany,
 } from "./sectorTagging.js";
 
 describe("looksLikeIndividual", () => {
@@ -81,26 +83,34 @@ describe("sicToSector", () => {
   });
 });
 
-describe("matchScore", () => {
-  it("scores an exact match at 1", () => {
-    expect(matchScore("Green Man Festival", "Green Man Festival Ltd")).toBeGreaterThan(0.5);
+describe("sameCompanyName", () => {
+  it("looks past a company ending, 'the' and punctuation", () => {
+    expect(sameCompanyName("The Green Man Festival", "GREEN MAN FESTIVAL LTD")).toBe(true);
   });
-
-  // The actual bug this project shipped and fixed: a plain "appears
-  // anywhere" substring check matched "The Football Association" against
-  // "THE ARMY FOOTBALL ASSOCIATION" (a different organisation), since
-  // "football association" is a substring of the army one's name too.
-  // Requiring prefix containment instead of anywhere-containment rejects
-  // that while still matching genuine suffix variants like "... Group Ltd".
-  it("rejects a name that only shares a trailing phrase, not a prefix", () => {
-    expect(matchScore("The Football Association", "THE ARMY FOOTBALL ASSOCIATION")).toBe(0);
+  // Each of these was once shown on the site under the wrong company's industry.
+  it("does not accept a name that merely starts the same", () => {
+    expect(sameCompanyName("Channel 4", "CHANNEL 44 LIMITED")).toBe(false);
+    expect(sameCompanyName("Carlton Club", "CARLTON CLUBS LIMITED")).toBe(false);
+    expect(sameCompanyName("The Football League Ltd", "THE FOOTBALL LEAGUE STORE LIMITED")).toBe(false);
+    expect(sameCompanyName("The Football Association", "THE ARMY FOOTBALL ASSOCIATION")).toBe(false);
   });
+});
 
-  it("still matches a genuine suffix variant of the same company", () => {
-    expect(matchScore("Acme Widgets", "Acme Widgets Group Holdings Ltd")).toBeGreaterThan(0);
+describe("findCompany", () => {
+  const profiles = { "01835199": { company_name: "INFORMA CONNECT HOLDINGS LIMITED" }, "00000042": { company_name: "SOMETHING ELSE ENTIRELY PLC" }, SC095000: { company_name: "NEW NAME PLC", previous_company_names: [{ name: "OLD NAME LTD" }] } };
+  const profileOf = async (number) => profiles[number] ?? null;
+  const search = async () => null;
+
+  it("uses the register's company number when the names agree, including a former name", async () => {
+    expect(await findCompany("Informa Connect Holdings Ltd", ["1835199"], { profileOf, search })).toMatchObject({ number: "01835199", byNumber: true });
+    expect(await findCompany("Old Name", ["SC95000"], { profileOf, search })).toMatchObject({ number: "SC095000" });
   });
-
-  it("returns 0 for names under the minimum length floor", () => {
-    expect(matchScore("BP", "BP PLC")).toBe(0);
+  it("does not trust a number that belongs to a different name", async () => {
+    expect(await findCompany("Informa Connect", ["42"], { profileOf, search })).toBeNull();
+  });
+  it("writes numbers the way Companies House does", () => {
+    expect(companyNumberOf("1835199")).toBe("01835199");
+    expect(companyNumberOf("sc 95000")).toBe("SC095000");
+    expect(companyNumberOf("charity no. 5")).toBeNull();
   });
 });

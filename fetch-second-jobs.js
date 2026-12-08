@@ -11,7 +11,8 @@
 
 import "dotenv/config";
 import { createClient } from "@supabase/supabase-js";
-import { writeFileSync } from "fs";
+import { readFileSync, writeFileSync } from "fs";
+import { currentRows } from "./frontend/src/lib/moneyKinds.js";
 import { buildSecondJobs, windowTo } from "./secondJobs.js";
 
 const OUTPUT = "frontend/src/data/secondJobs.json";
@@ -32,9 +33,10 @@ async function main() {
   const today = new Date().toISOString().slice(0, 10);
   const mps = await all(() => supabase.from("politicians").select("id, name, party, party_colour, constituency, thumbnail_url").order("id"));
   if (mps.length < MIN_MPS) throw new Error(`Only ${mps.length} MPs came back, so ${OUTPUT} was left as it is.`);
-  const interests = await all(() => supabase.from("financial_interests").select("id, politician_id, category, summary, value_amount").like("category", "Employment and earnings%").order("id"));
+  const interests = await all(() => supabase.from("financial_interests").select("id, politician_id, category, summary, value_amount, source_url").like("category", "Employment and earnings%").order("id"));
   if (interests.length < 100) throw new Error(`Only ${interests.length} employment entries came back, so ${OUTPUT} was left as it is.`);
-  const out = buildSecondJobs(mps, interests, windowTo(today));
+  const facts = JSON.parse(readFileSync("frontend/src/data/registerFacts.json", "utf8"));
+  const out = buildSecondJobs(mps, currentRows(interests, facts), windowTo(today));
   writeFileSync(OUTPUT, `${JSON.stringify(out)}\n`);
   console.log(`Wrote ${OUTPUT}: ${out.adHoc.mps} MPs with one-off payments (£${Math.round(out.adHoc.total).toLocaleString("en-GB")}), ${out.ongoing.mps} with ongoing paid work.`);
 }

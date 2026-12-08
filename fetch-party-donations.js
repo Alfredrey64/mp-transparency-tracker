@@ -17,53 +17,19 @@
 
 import "dotenv/config";
 import { createClient } from "@supabase/supabase-js";
-import { fetchRetry } from "./httpFetch.js";
+import { ecDate, partyDonations } from "./ecApi.js";
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
   process.env.SUPABASE_SERVICE_KEY
 );
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-const PAGE_SIZE = 50; // the API ignores a larger `rows` and always returns 50
 const WINDOW_DAYS = 365;
-
-function ecDate(msTimestamp) {
-  // The API returns dates as ASP.NET-style "/Date(1234567890000)/" strings.
-  const match = /\/Date\((\d+)\)\//.exec(msTimestamp ?? "");
-  if (!match) return null;
-  return new Date(Number(match[1])).toISOString().slice(0, 10);
-}
-
-async function fetchAllPartyDonations() {
-  const to = new Date();
-  const from = new Date(to.getTime() - WINDOW_DAYS * 24 * 60 * 60 * 1000);
-  const fromStr = from.toISOString().slice(0, 10);
-  const toStr = to.toISOString().slice(0, 10);
-
-  const all = [];
-  let start = 0;
-  while (true) {
-    const url =
-      `https://search.electoralcommission.org.uk/api/search/Donations` +
-      `?rows=${PAGE_SIZE}&start=${start}&sort=AcceptedDate&order=desc` +
-      `&et=pp&date=Accepted&from=${fromStr}&to=${toStr}`;
-    const res = await fetchRetry(url, { headers: { Accept: "application/json" } });
-    if (!res.ok) throw new Error(`Electoral Commission API error: ${res.status}`);
-    const data = await res.json();
-    const items = data.Result ?? [];
-    all.push(...items);
-    if (items.length < PAGE_SIZE || all.length >= data.Total) break;
-    start += PAGE_SIZE;
-    await sleep(150);
-  }
-  return all;
-}
 
 async function main() {
   console.log("Fetching party donations from the Electoral Commission (last 365 days)...");
-  const donations = await fetchAllPartyDonations();
+  const day = (ms) => new Date(ms).toISOString().slice(0, 10);
+  const donations = await partyDonations(day(Date.now() - WINDOW_DAYS * 86400000), day(Date.now()));
   console.log(`Found ${donations.length} party donations on record.\n`);
 
   const rows = donations.map((d) => ({

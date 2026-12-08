@@ -18,6 +18,7 @@ import "dotenv/config";
 import { createClient } from "@supabase/supabase-js";
 import { readFileSync, writeFileSync } from "fs";
 import { computeBenchmarks } from "./benchmarks.js";
+import { currentRows } from "./frontend/src/lib/moneyKinds.js";
 
 const OUTPUT = "frontend/src/data/benchmarks.json";
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
@@ -35,12 +36,13 @@ async function all(table, columns) {
 
 const [politicians, interests, votes] = await Promise.all([
   all("politicians", "id, party, parliament_member_id, ipsa_expenses"),
-  all("financial_interests", "id, politician_id, category, value_amount"),
+  all("financial_interests", "id, politician_id, category, value_amount, source_url"),
   all("voting_records", "id, politician_id, division_id, voted_with_party_majority"),
 ]);
 const careers = JSON.parse(readFileSync("frontend/src/data/mpCareers.json", "utf8")).mps;
 
-const result = computeBenchmarks({ politicians, interests, votes, careers });
+const facts = JSON.parse(readFileSync("frontend/src/data/registerFacts.json", "utf8"));
+const result = computeBenchmarks({ politicians, interests: currentRows(interests, facts), votes, careers });
 if (politicians.length < 600 || result.distributions.rebelPct.length < 300) {
   throw new Error(`Too little data (${politicians.length} MPs, ${result.distributions.rebelPct.length} rebellion rates) — leaving ${OUTPUT} unchanged.`);
 }

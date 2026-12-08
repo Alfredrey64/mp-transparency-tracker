@@ -7,6 +7,8 @@ import { partyColour, initials, formatDate } from "../lib/format";
 import { mpGiftKind, partyGiftKind, declaredAs } from "../lib/giftPurpose";
 import { partyColourByName } from "../lib/careerTimeline";
 import { findDonorResults } from "../lib/donorSearch";
+import { inTotals, isRegularPay } from "../lib/moneyKinds";
+import { rate } from "../lib/registerRows";
 import { IconSearch } from "./icons";
 import DonorVotes from "./DonorVotes";
 import Unfold from "./Unfold";
@@ -21,9 +23,9 @@ function aggregateByPolitician(rows) {
     const pol = r.politicians;
     if (!map.has(pol.id)) map.set(pol.id, { politician: pol, total: 0, count: 0, gifts: [] });
     const e = map.get(pol.id);
-    e.total += r.value_amount ?? 0;
+    if (inTotals(r)) e.total += r.value_amount;
     e.count += 1;
-    e.gifts.push({ date: r.date_registered, amount: r.value_amount, note: mpGiftKind(r.category).short });
+    e.gifts.push({ date: r.date_registered, amount: r.value_amount, rate: rate(r), note: isRegularPay(r) ? "Regular pay, not added to the total" : mpGiftKind(r.category).short });
   }
   return [...map.values()].sort((a, b) => b.total - a.total);
 }
@@ -43,25 +45,28 @@ function aggregateByParty(rows) {
 const money = (n) => `£${Math.round(n).toLocaleString("en-GB")}`;
 const EXAMPLES = ["Unite", "GMB", "Co-operative", "Ltd"];
 
-// A thin bar split in two: how much of a donor's money went to MPs and how much to parties.
-function SplitBar({ mp, party }) {
-  const total = mp + party || 1;
+// A thin bar showing which register each pound is in: MPs' declarations, parties' reports, or both.
+function SplitBar({ mp, party, both }) {
+  const total = mp + party - both || 1;
+  const dot = (colour) => <span aria-hidden="true" style={{ display: "inline-block", width: 9, height: 9, borderRadius: 3, background: colour, marginRight: 6 }} />;
   return (
     <div>
-      <div role="img" aria-label={`${money(mp)} to MPs personally and ${money(party)} to parties`} style={{ display: "flex", height: 10, borderRadius: 5, overflow: "hidden", gap: 2, background: COLORS.hairline }}>
-        {mp > 0 && <span style={{ flex: mp / total, background: "#1E4FB8" }} />}
-        {party > 0 && <span style={{ flex: party / total, background: "#E0367A" }} />}
+      <div role="img" aria-label={`${money(mp)} declared by MPs and ${money(party)} reported by parties${both > 0 ? `, of which ${money(both)} is in both` : ""}`} style={{ display: "flex", height: 10, borderRadius: 5, overflow: "hidden", gap: 2, background: COLORS.hairline }}>
+        {mp - both > 0 && <span style={{ flex: (mp - both) / total, background: "#1E4FB8" }} />}
+        {both > 0 && <span style={{ flex: both / total, background: "#7B4FD0" }} />}
+        {party - both > 0 && <span style={{ flex: (party - both) / total, background: "#E0367A" }} />}
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "2px 16px", marginTop: 7, fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft }}>
-        <span><span aria-hidden="true" style={{ display: "inline-block", width: 9, height: 9, borderRadius: 3, background: "#1E4FB8", marginRight: 6 }} />To MPs personally <strong style={{ color: COLORS.ink }}>{money(mp)}</strong></span>
-        <span><span aria-hidden="true" style={{ display: "inline-block", width: 9, height: 9, borderRadius: 3, background: "#E0367A", marginRight: 6 }} />To parties <strong style={{ color: COLORS.ink }}>{money(party)}</strong></span>
+        <span>{dot("#1E4FB8")}Declared by MPs <strong style={{ color: COLORS.ink }}>{money(mp)}</strong></span>
+        <span>{dot("#E0367A")}Reported by parties <strong style={{ color: COLORS.ink }}>{money(party)}</strong></span>
+        {both > 0 && <span>{dot("#7B4FD0")}<strong style={{ color: COLORS.ink }}>{money(both)}</strong> is the same money in both registers, counted once</span>}
       </div>
     </div>
   );
 }
 
 // One list of recipients with a bar behind each row, so the biggest stands out. Tap a row to see each gift.
-function Recipients({ title, total, accent, rows }) {
+function Recipients({ title, total, accent, rows, words }) {
   const max = Math.max(...rows.map((r) => r.total), 1);
   const [openKey, setOpenKey] = useState(null);
   return (
@@ -75,7 +80,7 @@ function Recipients({ title, total, accent, rows }) {
           const open = openKey === r.key;
           return (
             <li key={r.key}>
-              <button type="button" onClick={() => setOpenKey(open ? null : r.key)} aria-expanded={open} className="nclick" style={{ ...rowStyle, cursor: "pointer" }}>{rowBody(r, max, open)}</button>
+              <button type="button" onClick={() => setOpenKey(open ? null : r.key)} aria-expanded={open} className="nclick" style={{ ...rowStyle, cursor: "pointer" }}>{rowBody(r, max, open, words)}</button>
               <Unfold open={open}>
                 <div style={{ margin: "2px 0 8px 3px", padding: "8px 12px", borderLeft: `3px solid ${r.colour}`, background: `${r.colour}0f`, borderRadius: "0 10px 10px 0" }}>
                   <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 6 }}>
@@ -85,7 +90,7 @@ function Recipients({ title, total, accent, rows }) {
                           {g.date ? formatDate(g.date) : "Date not given"}
                           {g.note && <span style={{ color: COLORS.inkSoft }}> · {g.note}</span>}
                         </span>
-                        <span style={{ ...numeric, flexShrink: 0, fontWeight: 600 }}>{g.amount != null ? money(g.amount) : "No value"}</span>
+                        <span style={{ ...numeric, flexShrink: 0, fontWeight: 600 }}>{g.amount != null ? `${money(g.amount)}${g.rate ?? ""}` : "No value"}</span>
                       </li>
                     ))}
                   </ul>
@@ -102,7 +107,7 @@ function Recipients({ title, total, accent, rows }) {
   );
 }
 const rowStyle = { position: "relative", display: "block", width: "100%", textAlign: "left", background: "none", border: "none", padding: "9px 8px", borderRadius: 10, overflow: "hidden", font: "inherit", color: "inherit" };
-function rowBody(r, max, open) {
+function rowBody(r, max, open, words) {
   return (
     <>
       <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${Math.max(4, (r.total / max) * 100)}%`, background: `${r.colour}1f`, borderLeft: `3px solid ${r.colour}` }} />
@@ -114,7 +119,7 @@ function rowBody(r, max, open) {
         <span style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
           <span style={{ ...numeric, fontSize: 14, fontWeight: 600, color: COLORS.ink, textAlign: "right" }}>
             {money(r.total)}
-            <span style={{ display: "block", fontFamily: FONT_BODY, fontWeight: 400, fontSize: 11.5, color: COLORS.inkSoft }}>{r.count} {r.count === 1 ? "gift" : "gifts"}</span>
+            <span style={{ display: "block", fontFamily: FONT_BODY, fontWeight: 400, fontSize: 11.5, color: COLORS.inkSoft }}>{r.count} {words[r.count === 1 ? 0 : 1]}</span>
           </span>
           <span aria-hidden="true" style={{ fontSize: 16, color: COLORS.inkSoft, transform: open ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}>⌄</span>
         </span>
@@ -130,9 +135,11 @@ function DonorResultCard({ result, index, onSelectPolitician }) {
     () => [...new Set(result.partyRows.map((r) => r.company_registration_number).filter(Boolean))],
     [result]
   );
-  const gifts = result.mpRows.length + result.partyRows.length;
+  const records = result.mpRows.length + result.partyRows.length - result.twice.size;
   const [open, setOpen] = useState(true);
-  const declared = useMemo(() => declaredAs(result.mpRows, result.partyRows), [result]);
+  const declared = useMemo(() => declaredAs(result.mpRows.filter((r) => inTotals(r) && !result.twice.has(r)), result.partyRows), [result]);
+  // A donor whose only payments are a regular wage has no total to show.
+  const wage = result.grandTotal === 0 ? result.regular[0] : null;
 
   return (
     <motion.article
@@ -150,18 +157,18 @@ function DonorResultCard({ result, index, onSelectPolitician }) {
         <div style={{ flex: "1 1 220px", minWidth: 0 }}>
           <h3 style={{ margin: 0, fontFamily: FONT_DISPLAY, fontSize: "clamp(19px, 2.6vw, 24px)", fontWeight: 700, color: COLORS.ink, lineHeight: 1.2, overflowWrap: "anywhere" }}>{result.displayName}</h3>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 8px", marginTop: 6 }}>
-            <span style={{ fontFamily: FONT_BODY, fontSize: 12, fontWeight: 600, color: COLORS.inkSoft, border: `1px solid ${COLORS.hairline}`, borderRadius: 999, padding: "2px 10px" }}>{gifts} declared {gifts === 1 ? "gift" : "gifts"}</span>
+            <span style={{ fontFamily: FONT_BODY, fontSize: 12, fontWeight: 600, color: COLORS.inkSoft, border: `1px solid ${COLORS.hairline}`, borderRadius: 999, padding: "2px 10px" }}>{records} {records === 1 ? "record" : "records"}</span>
             {companyNumbers.length > 0 && <span style={{ fontFamily: FONT_BODY, fontSize: 12, fontWeight: 600, color: COLORS.inkSoft, border: `1px solid ${COLORS.hairline}`, borderRadius: 999, padding: "2px 10px" }}>Companies House {companyNumbers.join(", ")}</span>}
           </div>
         </div>
         <div style={{ textAlign: "right", flexShrink: 0 }}>
-          <div style={{ ...numeric, fontSize: "clamp(26px, 4vw, 34px)", fontWeight: 700, letterSpacing: "-0.03em", color: COLORS.ink, lineHeight: 1 }}>{money(result.grandTotal)}</div>
-          <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft, marginTop: 3 }}>given in total</div>
+          <div style={{ ...numeric, fontSize: "clamp(26px, 4vw, 34px)", fontWeight: 700, letterSpacing: "-0.03em", color: COLORS.ink, lineHeight: 1 }}>{money(wage ? wage.value_amount : result.grandTotal)}</div>
+          <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft, marginTop: 3 }}>{wage ? `paid${rate(wage)}` : "in total"}</div>
         </div>
         <span aria-hidden="true" style={{ fontSize: 20, color: COLORS.inkSoft, transform: open ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}>⌄</span>
       </div>
 
-      <div style={{ marginTop: 18 }}><SplitBar mp={result.mpTotal} party={result.partyTotal} /></div>
+      <div style={{ marginTop: 18 }}><SplitBar mp={result.mpTotal} party={result.partyTotal} both={result.bothTotal} /></div>
 
       <AnimatePresence initial={false}>
       {open && (
@@ -170,7 +177,7 @@ function DonorResultCard({ result, index, onSelectPolitician }) {
         transition={FOLD} style={{ overflow: "hidden" }}
       >
       <div style={{ marginTop: 20 }}>
-        <div style={{ fontFamily: FONT_BODY, fontSize: 13, fontWeight: 700, color: COLORS.ink }}>How these gifts were declared</div>
+        <div style={{ fontFamily: FONT_BODY, fontSize: 13, fontWeight: 700, color: COLORS.ink }}>How this money was declared</div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8 }}>
           {declared.map((d) => (
             <span key={d.key} style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.ink, border: `1px solid ${COLORS.hairline}`, background: COLORS.paper, borderRadius: 999, padding: "5px 12px" }}>
@@ -185,13 +192,13 @@ function DonorResultCard({ result, index, onSelectPolitician }) {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "22px 28px", marginTop: 22 }}>
         {mpAgg.length > 0 && (
           <Recipients
-            title="Given to MPs personally" total={result.mpTotal} accent="#1E4FB8"
+            title="Declared by MPs" total={result.mpTotal} accent="#1E4FB8" words={["entry", "entries"]}
             rows={mpAgg.map((m) => ({ key: m.politician.id, label: m.politician.name, sub: m.politician.party, colour: partyColour(m.politician.party_colour, COLORS.inkSoft), total: m.total, count: m.count, gifts: m.gifts, onClick: () => onSelectPolitician?.(m.politician) }))}
           />
         )}
         {partyAgg.length > 0 && (
           <Recipients
-            title="Given to political parties" total={result.partyTotal} accent="#E0367A"
+            title="Reported by political parties" total={result.partyTotal} accent="#E0367A" words={["donation", "donations"]}
             rows={partyAgg.map((p) => ({ key: p.party, label: p.party, colour: partyColourByName(p.party), total: p.total, count: p.count, gifts: p.gifts }))}
           />
         )}
@@ -341,7 +348,7 @@ export default function FollowTheMoney({ onSelectPolitician, initialQuery = null
               </div>
             )}
             <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft, lineHeight: 1.55, maxWidth: 680, margin: 0 }}>
-              Results only include donor names containing &ldquo;{debounced}&rdquo; exactly: a differently punctuated spelling of the same name (for example &ldquo;K.G.L&rdquo; and &ldquo;KGL&rdquo;) may sit under a separate result. Where a Companies House number is shown, that is the most reliable way to confirm it is really the same donor.
+              Spellings of one donor are put together where the registers show they are the same. A name typed very differently may still appear on its own. Where a Companies House number is shown, that is the surest way to check who it is. A regular wage is listed but not added to a total, because the register gives the rate, not the amount paid so far.
             </p>
           </div>
         )}

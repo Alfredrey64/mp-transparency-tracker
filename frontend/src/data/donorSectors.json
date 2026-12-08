@@ -310,13 +310,6 @@
     "companyNumber": "03443510",
     "sicCode": "01500"
   },
-  "Duolingo": {
-    "sector": "Other / Uncategorised",
-    "source": "companies-house",
-    "companyName": "DUOLINGO UK LIMITED",
-    "companyNumber": "16394151",
-    "sicCode": "85520"
-  },
   "Country Land and Business Association Limited": {
     "sector": "Other / Uncategorised",
     "source": "companies-house",
@@ -358,13 +351,6 @@
     "companyName": "INDIA LEGAL SERVICES LIMITED",
     "companyNumber": "04868952",
     "sicCode": "69102"
-  },
-  "Channel 4": {
-    "sector": "Media & Publishing",
-    "source": "companies-house",
-    "companyName": "CHANNEL 44 LIMITED",
-    "companyNumber": "12336485",
-    "sicCode": "59113"
   },
   "Countryside Alliance": {
     "sector": "Other / Uncategorised",
@@ -603,23 +589,9 @@
     "companyNumber": "SC095000",
     "sicCode": "64205"
   },
-  "The Football League Ltd": {
-    "sector": "Retail & Consumer",
-    "source": "companies-house",
-    "companyName": "THE FOOTBALL LEAGUE STORE LIMITED",
-    "companyNumber": "14411628",
-    "sicCode": "47710"
-  },
   "GMB Trade Union": {
     "sector": "Trade Unions",
     "source": "known-union-list"
-  },
-  "University of Plymouth": {
-    "sector": "Other / Uncategorised",
-    "source": "companies-house",
-    "companyName": "UNIVERSITY OF PLYMOUTH SERVICES LIMITED",
-    "companyNumber": "12458890",
-    "sicCode": "82990"
   },
   "Mace Consult Limited": {
     "sector": "Legal & Professional Services",
@@ -641,13 +613,6 @@
     "companyName": "THE FOOTBALL ASSOCIATION PREMIER LEAGUE LIMITED",
     "companyNumber": "02719699",
     "sicCode": "93199"
-  },
-  "Carlton Club": {
-    "sector": "Alcohol & Gambling",
-    "source": "companies-house",
-    "companyName": "CARLTON CLUBS LIMITED",
-    "companyNumber": "SC123870",
-    "sicCode": "92000"
   },
   "Tottenham Hotspur Limited": {
     "sector": "Other / Uncategorised",
@@ -690,5 +655,13 @@
     "companyName": "GLOBAL MEDIA IP LIMITED",
     "companyNumber": "12002350",
     "sicCode": "82990"
+  },
+  "Channel 4": {
+    "sector": "Media & Publishing",
+    "source": "manual-override"
+  },
+  "Carlton Club": {
+    "sector": "Other / Uncategorised",
+    "source": "manual-override"
   }
 }

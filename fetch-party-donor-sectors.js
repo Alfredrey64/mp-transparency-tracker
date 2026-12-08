@@ -27,10 +27,9 @@ import {
   looksLikeIndividual,
   matchesManualOverride,
   sicToSector,
-  searchCompany,
-  getCompanyProfile,
-  MIN_MATCH_SCORE,
+  findCompany,
 } from "./sectorTagging.js";
+import { allRows } from "./allRows.js";
 import fs from "fs";
 
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
@@ -41,11 +40,7 @@ const TOP_N_DONORS = 150;
 
 // ---- Step 1: aggregate donors by total declared value ----
 async function loadTopDonors() {
-  const { data, error } = await supabase
-    .from("party_donations")
-    .select("donor_name, donor_status, company_registration_number, value")
-    .not("donor_name", "is", null);
-  if (error) throw error;
+  const data = await allRows(() => supabase.from("party_donations").select("donor_name, donor_status, company_registration_number, value").not("donor_name", "is", null));
 
   const totals = new Map();
   for (const row of data) {
@@ -72,6 +67,8 @@ async function main() {
   console.log(`Processing ${donors.length} donors.\n`);
 
   const result = {};
+  const previous = fs.existsSync(OUTPUT_PATH) ? JSON.parse(fs.readFileSync(OUTPUT_PATH, "utf8")) : {};
+  let failed = 0;
   let tagged = 0;
   let skippedIndividuals = 0;
   let skippedOther = 0;
@@ -111,29 +108,13 @@ async function main() {
     }
 
     try {
-      let match = null;
-      let profile = null;
-
-      if (donor.companyRegistrationNumber) {
-        profile = await getCompanyProfile(donor.companyRegistrationNumber);
-        if (profile) match = { title: profile.company_name, company_number: donor.companyRegistrationNumber };
-      }
-
-      if (!profile) {
-        match = await searchCompany(donor.name);
-        if (!match) {
-          console.log(`[${i + 1}/${donors.length}] "${donor.name}" — no confident Companies House match`);
-          await sleep(200);
-          continue;
-        }
-        profile = await getCompanyProfile(match.company_number);
-      }
-
-      if (!profile) {
-        console.log(`[${i + 1}/${donors.length}] "${donor.name}" — matched "${match.title}" but couldn't load its profile`);
+      const match = await findCompany(donor.name, donor.companyRegistrationNumber ? [donor.companyRegistrationNumber] : []);
+      if (!match) {
+        console.log(`[${i + 1}/${donors.length}] "${donor.name}" — no certain Companies House match`);
         await sleep(200);
         continue;
       }
+      const { profile } = match;
       // Dissolved/liquidated companies are a common source of stale or
       // coincidental name matches — only trust ones still on the register.
       if (profile.company_status && profile.company_status !== "active") {
@@ -146,9 +127,9 @@ async function main() {
       if (sector) {
         result[donor.name] = {
           sector,
-          source: donor.companyRegistrationNumber ? "companies-house-crn" : "companies-house",
+          source: match.byNumber ? "companies-house-crn" : "companies-house",
           companyName: match.title,
-          companyNumber: match.company_number,
+          companyNumber: match.number,
           sicCode,
         };
         tagged++;
@@ -158,6 +139,12 @@ async function main() {
       }
     } catch (err) {
       console.error(`[${i + 1}/${donors.length}] "${donor.name}" — error: ${err.message}`);
+      // Not looked up today, so the label it had stays.
+      failed++;
+      if (previous[donor.name]) {
+        result[donor.name] = previous[donor.name];
+        tagged++;
+      }
     }
     await sleep(200);
   }
@@ -174,6 +161,7 @@ async function main() {
     }
   }
 
+  if (failed > donors.length / 10) throw new Error(`${failed} of ${donors.length} lookups failed, so ${OUTPUT_PATH} was left as it is.`);
   fs.writeFileSync(OUTPUT_PATH, JSON.stringify(result, null, 2));
 
   const meta = {
@@ -183,7 +171,7 @@ async function main() {
     individualsSkipped: skippedIndividuals,
     publicFundingSkipped: skippedOther,
     uncategorised: donors.length - tagged - skippedIndividuals - skippedOther,
-    minMatchConfidence: MIN_MATCH_SCORE,
+    matching: "company number from the registers, else the same name",
     flaggedForReview: flaggedForReview.length,
   };
   fs.writeFileSync(META_PATH, JSON.stringify(meta, null, 2));

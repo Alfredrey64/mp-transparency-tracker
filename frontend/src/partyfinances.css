@@ -95,3 +95,5 @@
   .pf-d-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { .pf-card, .pf-chev { transition: none; } }
+.pf-public { margin: 0; padding: 12px 20px 16px; border-top: 1px solid var(--c-hairline); background: color-mix(in srgb, var(--c) 6%, var(--c-paper-sunk, #eef1f6)); color: var(--c-ink-soft); font-size: 12.5px; line-height: 1.55; }
+.pf-public b { color: var(--c-ink); }

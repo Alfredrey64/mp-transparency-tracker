@@ -1,5 +1,6 @@
 // "Your week" on the My area page: what your MP and Parliament have been doing lately, from the same database as the rest of the site. Nothing here is a judgement; it counts
 // what was recorded in the last few days and says where it came from.
+import { uniqueEntries } from "./registerRows";
 export const WEEK_DAYS = 7;
 // The Register of Members' Financial Interests is updated about every two weeks, so a week would often show nothing.
 export const INTEREST_DAYS = 14;
@@ -25,7 +26,7 @@ export function summariseWeek({ votes, interests, news }) {
       // One entry per vote, oldest first, for the row of dots: how they voted, and whether it was against their own party.
       dots: byDate.slice(0, 60).reverse().map((v) => ({ aye: !!v.voted_aye, rebel: v.voted_with_party_majority === false })),
     },
-    interests: interests && [...interests].sort(byDateDesc("date_registered")),
+    interests: interests && uniqueEntries(interests).sort(byDateDesc("date_registered")),
     news: news && { count: news.length, latest: [...news].sort(byDateDesc("published_date")).slice(0, 4) },
   };
 }

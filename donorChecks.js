@@ -1,6 +1,6 @@
 // Compares the saved rows with Parliament's register, for the daily check. Pure, so it can be tested.
 
-import { entryRow } from "./interestRows.js";
+import { entryRows } from "./interestRows.js";
 
 // Entries published while the run was going are not a fault.
 export const MOST_MISSING = 15;
@@ -20,13 +20,16 @@ export function donorProblems(saved, register, mps) {
 
   const wrong = [];
   for (const item of register) {
-    const row = savedById.get(item.id);
-    if (!row) continue;
-    const want = entryRow(item, row.politician_id, byId.get(item.parentInterestId));
-    if (want.value_amount !== row.value_amount && Math.abs((want.value_amount ?? 0) - (row.value_amount ?? 0)) > 0.005) wrong.push(`${item.id}: £${row.value_amount} saved, £${want.value_amount} in the register`);
-    // The payer's name can be on a job that has left the published register; the collector reads it by number, this check does not.
-    else if (item.parentInterestId && !byId.has(item.parentInterestId)) continue;
-    else if (want.donor_name !== row.donor_name) wrong.push(`${item.id}: "${row.donor_name}" saved, "${want.donor_name}" in the register`);
+    const first = savedById.get(item.id);
+    if (!first) continue;
+    for (const want of entryRows(item, first.politician_id, byId.get(item.parentInterestId))) {
+      const row = savedById.get(want.parliament_interest_id);
+      if (!row) wrong.push(`${item.id}: no row for the £${want.value_amount} from "${want.donor_name}"`);
+      else if (Math.abs((want.value_amount ?? 0) - (row.value_amount ?? 0)) > 0.005) wrong.push(`${item.id}: £${row.value_amount} saved, £${want.value_amount} in the register`);
+      // The payer's name can be on a job that has left the published register; the collector reads it by number, this check does not.
+      else if (item.parentInterestId && !byId.has(item.parentInterestId)) continue;
+      else if (want.donor_name !== row.donor_name) wrong.push(`${item.id}: "${row.donor_name}" saved, "${want.donor_name}" in the register`);
+    }
   }
   if (wrong.length) problems.push(`${wrong.length} entries differ from the register: ${wrong.slice(0, 5).join("; ")}`);
 

@@ -5,6 +5,15 @@
 // fetch-party-donor-sectors.js (donations made directly to parties).
 // Kept in one place so the matching rules — and any future fix to them —
 // apply identically to both.
+//
+// A donor is matched to a company by the company number the registers give,
+// provided the names agree, and otherwise only by the same name. A name that
+// merely starts the same is not enough: that once made "Channel 4" the firm
+// "Channel 44" and the Carlton Club a bar company.
+
+import { readName } from "./frontend/src/lib/donorNameRules.js";
+import { alike } from "./donorLinks.js";
+import { fetchRetry } from "./httpFetch.js";
 
 
 const CH_KEY = process.env.COMPANIES_HOUSE_API_KEY;
@@ -55,6 +64,9 @@ export function matchesKnownUnion(name) {
 // coincidentally similar name, etc). Checked before any API call.
 const MANUAL_OVERRIDES = [
   { match: /^the financial times$/i, sector: "Media & Publishing" },
+  { match: /^channel (4|four)( television( corporation)?)?$/i, sector: "Media & Publishing" },
+  { match: /^(the )?carlton club$/i, sector: "Other / Uncategorised" }, // a members' club
+  { match: /^(the )?trades union congress$/i, sector: "Trade Unions" },
 ];
 
 export function matchesManualOverride(name) {
@@ -108,49 +120,49 @@ function normalise(name) {
     .trim();
 }
 
-// Returns a 0-1 score (length-ratio of the shorter to the longer normalised
-// name) when one contains the other, or 0 if they don't match at all. A
-// higher score means a closer, more literal match — "The Financial Times" to
-// "FINANCIAL TIMES LIMITED" scores much higher than to "THE FINANCIAL TIMES
-// (BULGARIA) LIMITED", so among several candidates we can prefer the tightest
-// match instead of just the first one over the confidence bar.
-export function matchScore(donorName, companyTitle) {
+export function sameCompanyName(donorName, companyTitle) {
   const a = normalise(donorName);
-  const b = normalise(companyTitle);
-  if (!a || !b) return 0;
-  if (a.length < 5 || b.length < 5) return 0;
-  // Containment has to be a *prefix*, not "appears anywhere" — a plain
-  // substring check let "The Football Association" match "THE ARMY
-  // FOOTBALL ASSOCIATION" (an entirely different organisation whose name
-  // just happens to end the same way), since "football association" is a
-  // substring of "army football association". Genuine name variants for
-  // the same real company almost always extend at the end (adding "Group",
-  // "Holdings", "(UK)", "Limited"), so requiring the shorter name to be a
-  // prefix of the longer one keeps those matches while rejecting a
-  // different organisation that merely shares a trailing phrase.
-  if (!a.startsWith(b) && !b.startsWith(a)) return 0;
-  const shorter = Math.min(a.length, b.length);
-  const longer = Math.max(a.length, b.length);
-  return shorter / longer;
+  return a.length > 0 && a === normalise(companyTitle);
 }
 
-export const MIN_MATCH_SCORE = 0.55;
+// As Companies House writes it: eight characters, "SC" and six digits for a Scottish company. null if it is not one.
+export function companyNumberOf(value) {
+  const match = /^([A-Z]{2})?(\d{1,8})$/.exec(String(value ?? "").toUpperCase().replace(/\s+/g, ""));
+  if (!match) return null;
+  return match[1] ? match[1] + match[2].padStart(6, "0") : match[2].padStart(8, "0");
+}
 
-export async function searchCompany(name) {
-  const url = `https://api.company-information.service.gov.uk/search/companies?q=${encodeURIComponent(name)}&items_per_page=5`;
-  const res = await fetch(url, { headers: { Authorization: CH_AUTH } });
-  if (!res.ok) return null;
+// A lookup that fails (busy, or the key refused) throws, so it is never mistaken for "there is no such company".
+export async function searchCompany(name, fetcher = fetchRetry) {
+  const url = `https://api.company-information.service.gov.uk/search/companies?q=${encodeURIComponent(name)}&items_per_page=10`;
+  const res = await fetcher(url, { headers: { Authorization: CH_AUTH } });
+  if (!res.ok) throw new Error(`Companies House search error: ${res.status}`);
   const data = await res.json();
-  const scored = (data.items ?? [])
-    .map((item) => ({ item, score: matchScore(name, item.title) }))
-    .filter((s) => s.score >= MIN_MATCH_SCORE)
-    .sort((a, b) => b.score - a.score);
-  return scored[0]?.item ?? null;
+  const same = (data.items ?? []).filter((item) => sameCompanyName(name, item.title));
+  return same.find((item) => item.company_status === "active") ?? same[0] ?? null;
 }
 
-export async function getCompanyProfile(companyNumber) {
+// The company a donor is, or null. `numbers` are the company numbers the registers give for this donor: the registers
+// sometimes hold a wrong one, so a number counts only if the company's name (or a former name) agrees with the donor's.
+export async function findCompany(name, numbers = [], { profileOf = getCompanyProfile, search = searchCompany } = {}) {
+  for (const number of [...new Set(numbers.map(companyNumberOf).filter(Boolean))]) {
+    const profile = await profileOf(number);
+    if (!profile) continue;
+    const names = [profile.company_name, ...(profile.previous_company_names ?? []).map((n) => n.name)].filter(Boolean);
+    if (names.some((other) => sameCompanyName(name, other) || alike(readName(name).full, readName(other).full))) {
+      return { title: profile.company_name, number, profile, byNumber: true };
+    }
+  }
+  const match = await search(name);
+  if (!match) return null;
+  const profile = await profileOf(match.company_number);
+  return profile ? { title: match.title, number: match.company_number, profile, byNumber: false } : null;
+}
+
+export async function getCompanyProfile(companyNumber, fetcher = fetchRetry) {
   const url = `https://api.company-information.service.gov.uk/company/${companyNumber}`;
-  const res = await fetch(url, { headers: { Authorization: CH_AUTH } });
-  if (!res.ok) return null;
+  const res = await fetcher(url, { headers: { Authorization: CH_AUTH } });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`Companies House error: ${res.status}`);
   return res.json();
 }

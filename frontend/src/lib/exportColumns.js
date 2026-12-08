@@ -1,4 +1,5 @@
 import { stripHtml } from "./format";
+import { rate, caveats } from "./registerRows";
 
 // Column layouts for each downloadable table. Headers are written for
 // someone opening the file cold in a spreadsheet, not for this app.
@@ -29,6 +30,8 @@ export const interestColumns = (mpOf) => [
   { header: "Summary", key: "summary" },
   { header: "Donor or source", key: "donor_name" },
   { header: "Declared value (GBP)", key: "value_amount" },
+  { header: "Paid how often", value: (i) => rate(i).trim() },
+  { header: "Note", value: (i) => caveats(i).join("; ") },
   { header: "Date registered", key: "date_registered" },
   { header: "Source record", key: "source_url" },
 ];

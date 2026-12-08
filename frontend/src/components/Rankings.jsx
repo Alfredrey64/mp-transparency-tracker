@@ -14,6 +14,7 @@ import { withScrollPreserved } from "../lib/preserveScroll";
 import Loading from "./Loading";
 import CountUp from "./CountUp";
 import { uniqueEntries } from "../lib/registerRows";
+import { isRegularPay, kindOf } from "../lib/moneyKinds";
 import "../rankings.css";
 
 // Independents and the Speaker don't sit under a party whip, so "voted
@@ -26,12 +27,6 @@ const NO_PARTY_MAJORITY_CONCEPT = ["independent", "speaker"];
 // this is the same kind of floor the site already uses elsewhere (e.g. only
 // the largest donors get sector-tagged) to keep a ranking meaningful.
 const MIN_VOTES_FOR_REBELLION_RANKING = 10;
-
-const EARNINGS_CATEGORIES = [
-  "Employment and earnings",
-  "Employment and earnings - Ad hoc payments",
-  "Employment and earnings - Ongoing paid employment",
-];
 
 const TOP_N = 30;
 
@@ -284,7 +279,7 @@ function RaceRow({ entry, index, maxValue, color, valueLabel, onSelectPolitician
         <span className="rk-top">
           <span style={{ minWidth: 0 }}>
             <span className="rk-who">{p.name}</span>
-            <span className="rk-who rk-sub">{p.party ?? "No party"} · {p.constituency ?? "No constituency"}</span>
+            <span className="rk-who rk-sub">{p.party ?? "No party"} · {p.constituency ?? "No constituency"}{entry.extra ? ` · ${entry.extra}` : ""}</span>
           </span>
           <span className="rk-val rk-num">{valueLabel}</span>
         </span>
@@ -377,12 +372,14 @@ export default function Rankings({ onSelectPolitician, onNavigate }) {
   const earningsRanking = useMemo(() => {
     if (!politicians || !interestRows) return null;
     const totals = new Map();
+    // A regular wage is declared as a rate, so it cannot be added to fees paid once.
+    const waged = new Set(interestRows.filter(isRegularPay).map((r) => r.politician_id));
     for (const row of interestRows) {
-      if (!EARNINGS_CATEGORIES.includes(row.category) || !row.value_amount) continue;
+      if (kindOf(row.category) !== "pay" || !(row.value_amount > 0)) continue;
       totals.set(row.politician_id, (totals.get(row.politician_id) ?? 0) + row.value_amount);
     }
     return [...totals.entries()]
-      .map(([politicianId, value]) => ({ politician: politicianById.get(politicianId), value }))
+      .map(([politicianId, value]) => ({ politician: politicianById.get(politicianId), value, extra: waged.has(politicianId) ? "also has a regular wage" : null }))
       .filter((e) => e.politician)
       .sort((a, b) => b.value - a.value)
       .map((e, i) => ({ ...e, rank: i + 1 }));
@@ -454,12 +451,12 @@ export default function Rankings({ onSelectPolitician, onNavigate }) {
       },
       {
         key: "earnings",
-        label: "Outside Earnings",
+        label: "One-off Earnings",
         color: "#1E8E85",
         data: earningsRanking,
         formatValue: (e) => `£${Math.round(e.value).toLocaleString()}`,
         gap: (d) => `£${Math.round(d).toLocaleString()} behind 1st`,
-        intro: "Total declared outside earnings (ongoing paid roles and one-off payments such as speeches, articles, or consultancy) from the Register of Members' Financial Interests.",
+        intro: "Payments for single pieces of outside work, such as speeches, articles or consultancy, added up from the Register of Members' Financial Interests. Regular wages are declared as a rate (so much a month or year), so they are not added in: an MP who has one is marked, and the rate is on their page.",
         caveat: "Declaring outside earnings isn't a breach of any rule. It's what the register is for. MPs with no entries here simply haven't declared any outside income, not necessarily none at all if something is below the registration threshold.",
       },
       {
@@ -570,7 +567,7 @@ export default function Rankings({ onSelectPolitician, onNavigate }) {
         icon={IconRankings}
         kicker="Rankings"
         title="MP league tables"
-        subtitle="Four measures, each built from data tracked elsewhere on this site: business expenses, outside earnings, rebellion rate and voting attendance. None is a verdict on an individual MP. Read the note under each table for what it can and can't tell you."
+        subtitle="Four measures, each built from data tracked elsewhere on this site: business expenses, one-off outside earnings, rebellion rate and voting attendance. None is a verdict on an individual MP. Read the note under each table for what it can and can't tell you."
       />
 
       <div style={{ display: "inline-flex", flexWrap: "wrap", gap: 6, background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 999, padding: 4, marginTop: 24, marginBottom: 20 }}>

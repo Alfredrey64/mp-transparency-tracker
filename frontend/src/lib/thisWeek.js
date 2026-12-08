@@ -4,6 +4,8 @@
 
 import { END_SENTENCE, billEnd } from "./billStatus";
 import { commonsLine } from "./voteLines";
+import { uniqueEntries, rate } from "./registerRows";
+import { isDonorName } from "./donorNameRules";
 
 export const KINDS = {
   bill: { label: "Bills", colour: "#7A5AF0", verb: "Bill moved" },
@@ -48,11 +50,11 @@ export function voteItems(rows, since) {
 
 export function moneyItems(rows, politicians, since, limit = 12) {
   const who = new Map((politicians ?? []).map((p) => [p.id, p]));
-  return (rows ?? []).filter((r) => dayOf(r.date_registered) >= since && r.value_amount > 0 && r.donor_name)
+  return uniqueEntries(rows).filter((r) => dayOf(r.date_registered) >= since && r.value_amount > 0 && isDonorName(r.donor_name))
     .sort((a, b) => b.value_amount - a.value_amount).slice(0, limit).map((r, i) => {
       const p = who.get(r.politician_id);
       return {
-        id: `money-${r.id ?? i}`, kind: "money", date: dayOf(r.date_registered), title: `${p?.name ?? "An MP"} declared ${money(r.value_amount)} from ${r.donor_name}`,
+        id: `money-${r.id ?? i}`, kind: "money", date: dayOf(r.date_registered), title: `${p?.name ?? "An MP"} declared ${money(r.value_amount)}${rate(r)} from ${r.donor_name}`,
         detail: [r.category, p?.party].filter(Boolean).join(", "), href: `#/followTheMoney/${encodeURIComponent(r.donor_name)}`, external: false, colour: p?.party_colour ?? null,
       };
     });

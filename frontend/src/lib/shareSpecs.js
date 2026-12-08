@@ -2,6 +2,7 @@
 // shareCard.js; keeping the content here means it can be tested without a
 // canvas. A card is 1200 x 630 and holds a kicker, a title, a subtitle, up to
 // four big figures, up to six bars and/or a hexagon map, and a footer.
+import { inTotals, totalOf, oneRowPerEntry } from "./moneyKinds.js";
 
 const colour = (c, fallback = "#8A8FA8") => (c ? (String(c).startsWith("#") ? c : `#${c}`) : fallback);
 const pct1 = (n) => `${(Math.round(n * 10) / 10).toFixed(1)}%`;
@@ -42,9 +43,10 @@ export function mpReportSpec({ politician, career, votes, interests = [], expens
     if (votes.hasParty !== false) stats.push({ value: `${Math.round((votes.withParty / votes.cast) * 100)}%`, label: "of votes with their party" });
     stats.push({ value: fmt(votes.cast), label: "votes recorded" });
   }
-  const valued = interests.filter((i) => Number(i.value_amount) > 0);
-  const total = valued.reduce((t, i) => t + Number(i.value_amount), 0);
-  if (interests.length > 0) stats.push({ value: total > 0 ? `£${fmt(total)}` : String(interests.length), label: total > 0 ? `declared, in ${plural(valued.length, "entry", "entries")}` : interests.length === 1 ? "declared interest" : "declared interests" });
+  const valued = oneRowPerEntry(interests.filter(inTotals));
+  const total = totalOf(interests);
+  const entries = oneRowPerEntry(interests).length;
+  if (entries > 0) stats.push({ value: total > 0 ? `£${fmt(total)}` : String(entries), label: total > 0 ? `declared, in ${plural(valued.length, "entry", "entries")}` : entries === 1 ? "declared interest" : "declared interests" });
   if (questions > 0) stats.push({ value: fmt(questions), label: "written questions asked" });
   if (stats.length < 4 && committees.length > 0) stats.push({ value: String(committees.length), label: committees.length === 1 ? "committee" : "committees" });
 

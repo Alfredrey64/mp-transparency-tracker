@@ -2,8 +2,9 @@ import { describe, it, expect } from "vitest";
 import { interestGroups, mpMoney, yearLabel, independence, dotAt, spread } from "./areaMp";
 
 const rows = [
-  { category: "Employment and earnings", donor_name: "Acme Ltd", value_amount: 12000, date_registered: "2020-01-01" },
-  { category: "Employment and earnings - Ad hoc payments", donor_name: "BBC", value_amount: 300, date_registered: "2020-02-01" },
+  { category: "Employment and earnings", donor_name: null, value_amount: null, date_registered: "2020-01-01" },
+  { category: "Employment and earnings - Ad hoc payments", donor_name: "Acme Ltd", value_amount: 12000, date_registered: "2020-02-01" },
+  { category: "Employment and earnings - Ongoing paid employment", donor_name: "BBC", value_amount: 300, date_registered: "2020-02-01" },
   { category: "Gifts, benefits and hospitality from UK sources", donor_name: "Club", value_amount: 90, date_registered: "2020-03-01" },
   { category: "Visits outside the UK", donor_name: null, value_amount: null, date_registered: "2020-04-01" },
   { category: "Miscellaneous", donor_name: null, value_amount: null, date_registered: "2020-05-01" },
@@ -14,21 +15,22 @@ describe("interestGroups", () => {
   it("groups register categories into plain headings, in a fixed order, with counts and values", () => {
     const g = interestGroups(rows);
     expect(g.map((x) => x.key)).toEqual(["jobs", "gifts", "visits", "misc", "other"]);
-    expect(g[0]).toMatchObject({ count: 2, value: 12300 });
+    expect(g[0]).toMatchObject({ count: 3, value: 12000 });
     expect(g[2]).toMatchObject({ count: 1, value: 0 });
   });
   it("copes with no rows", () => { expect(interestGroups(null)).toEqual([]); });
 });
 
 describe("mpMoney", () => {
-  it("totals what has a value, finds the largest, and counts ongoing jobs", () => {
+  it("totals money paid once, keeps regular pay apart, and counts ongoing jobs", () => {
     const m = mpMoney({ interests: rows });
-    expect(m).toMatchObject({ entries: 6, total: 12395, valuedCount: 4, ongoing: 1 });
-    expect(m.largest).toEqual({ value: 12000, from: "Acme Ltd", category: "Employment and earnings" });
+    expect(m).toMatchObject({ entries: 7, total: 12090, valuedCount: 2, ongoing: 2 });
+    expect(m.regular.map((r) => r.value_amount)).toEqual([300]);
+    expect(m.largest).toEqual({ value: 12000, from: "Acme Ltd", category: "Employment and earnings - Ad hoc payments" });
     expect(m.expenses).toBeNull();
   });
   it("says where the totals sit among all MPs when it has the lists", () => {
-    const m = mpMoney({ interests: rows, expenses: { total: 90000, year: "26_27", byCategory: [{ category: "Staffing", amount: 70000 }], previousYear: { year: "25_26", total: 120000 } }, expensesSorted: [10, 20, 90000], declared: 12395, declaredSorted: [0, 0, 12395] });
+    const m = mpMoney({ interests: rows, expenses: { total: 90000, year: "26_27", byCategory: [{ category: "Staffing", amount: 70000 }], previousYear: { year: "25_26", total: 120000 } }, expensesSorted: [10, 20, 90000], declared: 12090, declaredSorted: [0, 0, 12090] });
     expect(m.expenses).toMatchObject({ total: 90000, previous: 120000, topCategory: { category: "Staffing", amount: 70000 } });
     expect(m.expenses.place.band.tone).toBe("high");
     expect(m.declaredPlace.pct).toBeGreaterThan(50);

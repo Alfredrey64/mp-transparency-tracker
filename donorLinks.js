@@ -35,6 +35,12 @@ const compatible = (a, b) => {
   return true;
 };
 
+// The key a name is grouped by, given the saved links (the pages do the same in frontend/src/lib/donorIdentity.js).
+export const donorKeyWith = (links) => (name) => {
+  const { full, short } = readName(name);
+  return links[full] ?? links[short] ?? short;
+};
+
 // records: [{ name, individual, companyNumber }], one for every time a name appears. Returns { [key]: groupKey }.
 export function buildDonorLinks(records) {
   const reads = new Map(); // name -> { read, individual, numbers, count }

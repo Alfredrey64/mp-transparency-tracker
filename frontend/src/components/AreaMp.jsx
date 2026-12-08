@@ -13,6 +13,8 @@ import { areaShareSpec } from "../lib/shareSpecs";
 import { daysUntil } from "../lib/localElections";
 import { navigate } from "../lib/route";
 import { IconSeatCompare } from "./icons";
+import { rate } from "../lib/registerRows";
+import { isDonorName } from "../lib/donorNameRules";
 
 // Two cards about the MP that need only records the site already holds: what they have declared and claimed, and how often they vote against their own
 // party. Both say where the figure sits among all MPs and never whether that is good or bad.
@@ -35,7 +37,7 @@ export function MpMoneyCard({ x, mp, i }) {
       {!mp ? <p className="ma-sub">We could not match this seat to a current MP.</p> : x?.interests === undefined ? <Skel /> : x.interests === null ? <p className="ma-sub">We could not reach the Register of Members' Financial Interests just now. <a href={`#/mp/${mp.id}`}>Their page</a> may have it.</p> : (
         <>
           <div className="ma-money-figs">
-            <div><span>Declared in the register</span><b><CountUp value={m.total} format={money} /></b><small>{m.entries === 0 ? "Nothing is listed against their name." : `${m.entries} ${m.entries === 1 ? "entry" : "entries"}, ${m.valuedCount} with a value.`}</small></div>
+            <div><span>Money declared in the register</span><b><CountUp value={m.total} format={money} /></b><small>{m.entries === 0 ? "Nothing is listed against their name." : `${m.entries} ${m.entries === 1 ? "entry" : "entries"}, ${m.valuedCount} with a value.`}</small></div>
             <div><span>Claimed in business costs</span><b>{e ? <CountUp value={e.total} format={money} /> : "None yet"}</b><small>{e ? `${yearLabel(e.year) ? `So far in ${yearLabel(e.year)}.` : ""}${e.previous != null ? ` ${money(e.previous)} the year before.` : ""}` : "Nothing is published for this financial year yet."}</small></div>
           </div>
           {m.groups.length > 0 && (
@@ -50,7 +52,8 @@ export function MpMoneyCard({ x, mp, i }) {
           )}
           <ul className="ma-money-notes">
             {m.ongoing > 0 && <li>{m.ongoing === 1 ? "One ongoing paid job or role is" : `${m.ongoing} ongoing paid jobs or roles are`} declared.</li>}
-            {m.largest && <li>The largest single entry is {money(m.largest.value)}{m.largest.from ? `, from ${m.largest.from}` : ""}.</li>}
+            {m.regular.map((r) => <li key={r.source_url}>Regular pay, not in the figure above: {money(r.value_amount)}{rate(r)}{isDonorName(r.donor_name) ? ` from ${r.donor_name}` : ""}.</li>)}
+            {m.largest && <li>The largest single sum is {money(m.largest.value)}{m.largest.from ? `, from ${m.largest.from}` : ""}.</li>}
             {m.recent > 0 && <li>{m.recent} {m.recent === 1 ? "entry was" : "entries were"} registered in the last 12 months.</li>}
             {m.declaredPlace && m.total > 0 && <li>Among all MPs, the amount declared is <b>{m.declaredPlace.band.label.toLowerCase()}</b>.</li>}
             {e?.place && <li>Among all MPs, the business costs claimed so far this year are <b>{e.place.band.label.toLowerCase()}</b>.</li>}

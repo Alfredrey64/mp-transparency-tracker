@@ -6,6 +6,8 @@ import { COLORS, FONT_BODY, readable } from "../theme";
 import { formatDate, ONGOING_ROLE_CATEGORIES } from "../lib/format";
 import { getDonorSector, sectorColor } from "../lib/donorSectors";
 import { sameBody } from "../lib/donorIdentity";
+import { inTotals } from "../lib/moneyKinds";
+import { rate } from "../lib/registerRows";
 import { sectorToBillCategory } from "../lib/sectorBillMapping";
 import { sectorToCommittee } from "../lib/sectorCommitteeMapping";
 import { categoriseBill, matchBillForVote } from "../lib/bills";
@@ -20,7 +22,7 @@ const VoteTitle = lazy(() => import("./VoteTitle"));
 function groupInterestsBySector(interests) {
   const bySector = new Map();
   for (const item of interests) {
-    if (!item.value_amount) continue;
+    if (!inTotals(item)) continue;
     const tag = getDonorSector(item.donor_name);
     if (!tag) continue;
     if (!bySector.has(tag.sector)) bySector.set(tag.sector, { sector: tag.sector, color: sectorColor(tag.sector), total: 0, donations: [] });
@@ -42,8 +44,8 @@ export function FundingBySectorBox({ interests }) {
   return (
     <CardShell title="Funding by Sector">
       <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft, marginBottom: 10, lineHeight: 1.5 }}>
-        Declared donors matched to an industry, where confidently identifiable, not the MP's own stated position.
-        Tap a sector to see which donations make it up.
+        Who gave or paid this MP money, matched to an industry where confidently identifiable, not the MP's own
+        stated position. Tap a sector to see what makes it up.
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
         {bySector.map((s) => {
@@ -133,16 +135,16 @@ export function MoneyAndVotesBox({ politician, interests }) {
   return (
     <CardShell title="Money & Votes">
       <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft, marginBottom: 12, lineHeight: 1.55 }}>
-        Where this MP's declared donors' industry overlaps with a bill's policy area, and they voted on it. This is
+        Where the industry of someone who gave or paid this MP money overlaps with a bill's policy area, and they voted on it. This is
         a factual overlap, not evidence the donation influenced the vote: most MPs vote with their party regardless
-        of who has donated to them, and a shared policy area doesn't establish a connection between the two.
+        of who has given them money, and a shared policy area doesn't establish a connection between the two.
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         {links.map((link) => (
           <div key={link.sector} style={{ background: `${link.color}0c`, border: `1px solid ${link.color}33`, borderRadius: 10, padding: "10px 13px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, marginBottom: 8, flexWrap: "wrap" }}>
               <div style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.ink }}>
-                <strong>£{Math.round(link.sectorTotal).toLocaleString()}</strong> from {link.sector} donors
+                <strong>£{Math.round(link.sectorTotal).toLocaleString()}</strong> from {link.sector} sources
               </div>
               <div style={{ fontFamily: FONT_BODY, fontSize: 11, fontWeight: 700, color: readable(link.color), textTransform: "uppercase", letterSpacing: "0.04em" }}>
                 {link.category} · {link.votes.length} vote{link.votes.length === 1 ? "" : "s"}
@@ -199,16 +201,16 @@ export function CommitteeConflictsBox({ interests, myCommittees }) {
   return (
     <CardShell title="Committee & Donor Overlap">
       <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft, marginBottom: 12, lineHeight: 1.55 }}>
-        Where this MP sits on a select committee that scrutinises the same industry as one of their declared donors.
+        Where this MP sits on a select committee that scrutinises the same industry as someone who gave or paid them money.
         This is a factual overlap, not evidence of undue influence, committee places reflect an MP's background and
-        interests, which is very often exactly why it lines up with their donors' industry.
+        interests, which is very often exactly why it lines up with that industry.
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {conflicts.map((c) => (
           <div key={c.sector} style={{ background: `${c.color}0c`, border: `1px solid ${c.color}33`, borderRadius: 10, padding: "10px 13px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
               <div style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.ink }}>
-                <strong>£{Math.round(c.sectorTotal).toLocaleString()}</strong> from {c.sector} donors
+                <strong>£{Math.round(c.sectorTotal).toLocaleString()}</strong> from {c.sector} sources
               </div>
               <div style={{ fontFamily: FONT_BODY, fontSize: 11, fontWeight: 700, color: readable(c.color), textTransform: "uppercase", letterSpacing: "0.04em" }}>
                 Sits on: {c.committeeName}
@@ -223,7 +225,7 @@ export function CommitteeConflictsBox({ interests, myCommittees }) {
               ))}
               {c.donations.length > 5 && (
                 <div style={{ fontFamily: FONT_BODY, fontSize: 11, color: COLORS.inkSoft, fontStyle: "italic" }}>
-                  + {c.donations.length - 5} more. See the Donations tab above.
+                  + {c.donations.length - 5} more. See the Money tab above.
                 </div>
               )}
             </div>
@@ -307,6 +309,7 @@ export function CurrentRolesBox({ interests }) {
         {roles.map((r, i) => (
           <div key={r.id} style={{ paddingBottom: i < roles.length - 1 ? 10 : 0, borderBottom: i < roles.length - 1 ? `1px solid ${COLORS.hairline}` : "none" }}>
             <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.ink, lineHeight: 1.5 }}>{r.summary}</div>
+            {rate(r) && r.value_amount > 0 && <div style={{ fontFamily: FONT_BODY, fontSize: 12.5, fontWeight: 700, color: COLORS.ink, marginTop: 2 }}>£{Math.round(r.value_amount).toLocaleString()}{rate(r)}</div>}
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 4, fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft }}>
               {r.date_registered && <span>Registered {formatDate(r.date_registered)}</span>}
               {r.source_url && (

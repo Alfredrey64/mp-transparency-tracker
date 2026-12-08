@@ -95,7 +95,8 @@ describe("wrapLines", () => {
 
 describe("mpReportSpec", () => {
   const politician = { name: "Ann Smith", party: "Labour", constituency: "Seat", party_colour: "d50000", cabinet_role: "Minister for Rail" };
-  const interests = [{ value_amount: 9000 }, { value_amount: 3500 }, { value_amount: null }];
+  const gift = "Gifts, benefits and hospitality from UK sources";
+  const interests = [{ category: gift, value_amount: 9000 }, { category: gift, value_amount: 3500 }, { category: gift, value_amount: null }];
   const topSources = [{ name: "Acme Ltd", total: 9000 }, { name: "Big Co", total: 3500 }];
   it("says specific things about this MP: their money, their votes and their claims", () => {
     const s = mpReportSpec({
