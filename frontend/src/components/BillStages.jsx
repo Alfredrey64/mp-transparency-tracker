@@ -8,10 +8,16 @@ import { GlossaryTerm } from "./GlossaryTerm";
 // law"; this is this bill's own.
 const HOUSE = { Commons: COLORS.commonsGreen, Lords: COLORS.garnet };
 
-const when = (dates) => {
+const span = (dates) => (dates.length === 1 ? formatDate(dates[0]) : `${formatDate(dates[0])} to ${formatDate(dates.at(-1))}, ${dates.length} days`);
+
+// A stage's days, keeping those it has sat on apart from those it is only scheduled for.
+const when = (dates, today) => {
   if (!dates.length) return null;
-  if (dates.length === 1) return formatDate(dates[0]);
-  return `${formatDate(dates[0])} to ${formatDate(dates.at(-1))}, ${dates.length} days`;
+  const sat = dates.filter((d) => d <= today);
+  const later = dates.filter((d) => d > today);
+  if (!later.length) return span(sat);
+  if (!sat.length) return `Scheduled for ${span(later)}`;
+  return `${span(sat)}. Still scheduled: ${span(later)}`;
 };
 
 // Under a committee or report stage: how many amendments were proposed and how each was decided, with the party of whoever led each one on request. Counts from Parliament's Bills API.
@@ -38,7 +44,8 @@ export default function BillStages({ bill }) {
   const stages = stagesFor(bill);
   if (!stages || !stages.length) return null;
   const now = currentIndex(stages, bill);
-  const pace = paceOf(stages, bill, new Date().toISOString().slice(0, 10));
+  const today = new Date().toISOString().slice(0, 10);
+  const pace = paceOf(stages, bill, today);
   return (
     <div style={{ marginBottom: 12, padding: "12px 14px", borderRadius: 12, background: COLORS.paper, border: `1px solid ${COLORS.hairline}` }}>
       <div style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 11, color: COLORS.inkSoft, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: pace ? 4 : 8 }}>Its journey so far</div>
@@ -46,14 +53,17 @@ export default function BillStages({ bill }) {
         <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, lineHeight: 1.5, marginBottom: 10 }}>
           {pace.finished
             ? <>From {formatDate(pace.start)} to {formatDate(pace.last.date)}: <b style={{ color: COLORS.ink }}>{pace.days} {pace.days === 1 ? "day" : "days"}</b>.</>
-            : <>First recorded {formatDate(pace.start)}, <b style={{ color: COLORS.ink }}>{pace.days} {pace.days === 1 ? "day" : "days"} ago</b>. Latest recorded day: {pace.last.stage}, {formatDate(pace.last.date)}.</>}
+            : pace.start
+              ? <>First recorded {formatDate(pace.start)}, <b style={{ color: COLORS.ink }}>{pace.days} {pace.days === 1 ? "day" : "days"} ago</b>. Latest recorded day: {pace.last.stage}, {formatDate(pace.last.date)}.</>
+              : <>It has not had a sitting yet.</>}
+          {pace.next && <> Next scheduled day: {pace.next.stage}, {formatDate(pace.next.date)}.</>}
         </div>
       )}
       <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 0 }}>
         {stages.map((s, i) => {
           const state = now < 0 ? "done" : i < now ? "done" : i === now ? "now" : "next";
           const colour = HOUSE[s.house] ?? COLORS.inkSoft;
-          const text = when(s.dates);
+          const text = when(s.dates, today);
           return (
             <li key={`${s.house}-${s.stage}-${i}`} aria-current={state === "now" ? "step" : undefined} style={{ display: "grid", gridTemplateColumns: "20px minmax(0, 1fr)", gap: 10, position: "relative", paddingBottom: i === stages.length - 1 ? 0 : 10 }}>
               <span aria-hidden="true" style={{ display: "grid", justifyItems: "center", position: "relative" }}>

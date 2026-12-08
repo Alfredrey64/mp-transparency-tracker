@@ -38,6 +38,26 @@ describe("paceOf", () => {
     expect(p.days).toBe(51);
     expect(p.finished).toBe(true);
   });
+  it("never counts a day after today as having happened: it is the next one scheduled", () => {
+    const p = paceOf(stages, {}, "2026-02-15");
+    expect(p.last).toMatchObject({ stage: "2nd reading", date: "2026-02-01" });
+    expect(p.next).toMatchObject({ stage: "Committee stage", date: "2026-03-01" });
+    expect(p.sinceLast).toBe(14);
+  });
+  it("counts today as a day that has sat", () => {
+    const p = paceOf(stages, {}, "2026-03-01");
+    expect(p.last.date).toBe("2026-03-01");
+    expect(p.next.date).toBe("2026-03-02");
+  });
+  it("gives only the next day for a bill that has not sat yet", () => {
+    const p = paceOf(stages, {}, "2026-01-01");
+    expect(p).toMatchObject({ start: null, last: null, days: null });
+    expect(p.next).toMatchObject({ stage: "1st reading", date: "2026-01-10" });
+  });
+  it("schedules nothing for a finished bill", () => {
+    expect(paceOf(stages, { is_defeated: true }, "2026-02-15").next).toBeNull();
+    expect(paceOf(stages, { is_defeated: true }, "2026-01-01")).toBeNull();
+  });
   it("says nothing when no day is recorded", () => {
     expect(paceOf([{ house: "Commons", stage: "1st reading", dates: [] }], {}, "2026-01-01")).toBeNull();
     expect(paceOf(null, {}, "2026-01-01")).toBeNull();

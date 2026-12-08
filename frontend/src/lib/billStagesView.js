@@ -27,19 +27,22 @@ export function stageTerm(stage) {
 const DAY = 86400000;
 const dayCount = (a, b) => Math.round((new Date(`${b}T12:00:00Z`) - new Date(`${a}T12:00:00Z`)) / DAY);
 
-// How long a bill has been going, from the days Parliament recorded: when its first recorded day was, how many days that is, and the latest day recorded. Everything here is a
-// count of days between two recorded dates; nothing says how long a bill "should" take, as this site has no way to know that. A bill that has become law or fallen is counted
-// to its last recorded day rather than to today. `today` is a "YYYY-MM-DD" day.
+// How long a bill has been going, from the days Parliament lists: when its first sitting day was, how many days ago that is, the latest day it has sat and the next one scheduled.
+// Parliament lists days that have not happened yet alongside those that have, so a day after `today` only ever counts as scheduled. Everything here is a count of days between two
+// listed dates; nothing says how long a bill "should" take, as this site has no way to know that. A bill that has become law or fallen is counted to its last sitting day rather
+// than to today, and has nothing scheduled. `today` is a "YYYY-MM-DD" day. A bill that has not sat yet has no start, days or latest day.
 export function paceOf(stages, bill, today) {
   const dated = [];
   for (const s of stages ?? []) for (const d of s.dates ?? []) dated.push({ date: d, stage: s.stage, house: s.house });
-  if (!dated.length) return null;
   dated.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
-  const first = dated[0];
-  const last = dated.at(-1);
+  const sat = dated.filter((d) => d.date <= today);
   const finished = Boolean(bill?.is_act || bill?.is_defeated);
+  const next = finished ? null : (dated.find((d) => d.date > today) ?? null);
+  const first = sat[0];
+  const last = sat.at(-1);
+  if (!first) return next ? { start: null, last: null, days: null, sinceLast: null, next, finished } : null;
   const end = finished ? last.date : today;
-  return { start: first.date, last, days: Math.max(0, dayCount(first.date, end)), sinceLast: Math.max(0, dayCount(last.date, today)), finished };
+  return { start: first.date, last, days: dayCount(first.date, end), sinceLast: dayCount(last.date, today), next, finished };
 }
 
 // The amendment counts for one stage of a bill (data/billAmendments.json, built by fetch-bill-amendments.js), found by the same three facts the file is keyed on: House, stage name and

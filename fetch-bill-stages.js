@@ -1,19 +1,21 @@
 // fetch-bill-stages.js
 //
 // What this does, in plain terms:
-// 1. Takes the most recently updated bills (the same list fetch-bills.js keeps in Supabase).
+// 1. Takes every bill the Bills page lists (see billList.js): the most recently updated ones and all those kept in Supabase.
 // 2. For each, asks the Bills API for the stages it has been through and the days each was sat on.
 // 3. Writes them to frontend/src/data/billStages.json, keyed by bill id, so a bill card can show its real journey.
 //
 // It also picks one recent Act with a full journey (see lawExample.js) and writes it to frontend/src/data/lawExample.json, for the "How a law is made" page.
 //
-// A bill whose stages cannot be fetched this time keeps what it had; a bill that has dropped out of the list is removed. If nothing can be fetched the file is kept as it is.
+// A bill whose stages cannot be fetched this time keeps what it had; an older bill stays in the file, because it stays on the page. If nothing can be fetched the file is kept as it is.
 //
 // Run it with: node fetch-bill-stages.js
 
+import "dotenv/config";
 import { readFileSync, writeFileSync, existsSync } from "fs";
 import { fetchRetry } from "./httpFetch.js";
 import { shapeStages } from "./billStages.js";
+import { billIdsToCover } from "./billList.js";
 import { pickLawExample } from "./lawExample.js";
 
 const API = "https://bills-api.parliament.uk/api/v1";
@@ -27,7 +29,7 @@ async function main() {
   const before = existsSync(OUTPUT) ? JSON.parse(readFileSync(OUTPUT, "utf8")) : {};
   const listRes = await fetchRetry(`${API}/Bills?SortOrder=DateUpdatedDescending&Take=${BILLS_TO_FETCH}`);
   if (!listRes.ok) throw new Error(`Bills list API error: ${listRes.status}`);
-  const ids = ((await listRes.json()).items ?? []).map((b) => b.billId);
+  const ids = await billIdsToCover(((await listRes.json()).items ?? []).map((b) => b.billId), before);
   const out = {};
   let failed = 0;
   for (const id of ids) {

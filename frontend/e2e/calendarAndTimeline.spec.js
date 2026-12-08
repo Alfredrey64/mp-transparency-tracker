@@ -1,7 +1,23 @@
 import { test, expect } from "@playwright/test";
+import fs from "node:fs";
 
 // The calendar files on the Coming up page, and a bill's own timeline with its pace line and glossary terms on the stage names. Data requests are answered by the test.
 const cors = { "access-control-allow-origin": "*", "access-control-expose-headers": "content-range" };
+
+// The stages file is rebuilt every day, so no one bill's dates can be relied on to stay as they are. This takes whichever bill in it has dated first and second
+// readings and a single stage on its latest day, and reads from the file what the page should say about that bill.
+function billWithAJourney() {
+  const all = JSON.parse(fs.readFileSync(new URL("../src/data/billStages.json", import.meta.url), "utf8"));
+  for (const [id, stages] of Object.entries(all)) {
+    const dated = stages.flatMap((s) => s.dates.map((date) => ({ date, stage: s.stage, house: s.house }))).sort((a, b) => a.date.localeCompare(b.date));
+    const has = (reading) => stages.some((s) => s.stage === reading && s.dates.length);
+    if (!has("1st reading") || !has("2nd reading")) continue;
+    const last = dated.at(-1);
+    if (dated.filter((d) => d.date === last.date).length === 1 && dated[0].date < last.date) return { id: Number(id), first: dated[0].date, last };
+  }
+  throw new Error("No bill in billStages.json has dated first and second readings");
+}
+const longDate = (day) => new Date(`${day}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 test("Coming up offers three calendar files to subscribe to, with the ways in", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -50,7 +66,12 @@ test("the calendar section fits a phone and Copy link says it copied", async ({ 
 
 test("a bill's timeline says how long it has been going and explains its stage names", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 1000 });
-  const bill = { bill_id: 3896, short_title: "Test Private Bill", long_title: "A Bill to do two things; to do another", current_stage: "Committee stage", current_house: "Commons", sponsoring_department: "Test", is_act: false, is_defeated: false, last_updated: "2026-06-24T00:00:00Z", source_url: "https://bills.parliament.uk/bills/3896" };
+  const { id, first, last } = billWithAJourney();
+  const bill = { bill_id: id, short_title: "Test Private Bill", long_title: "A Bill to do two things; to do another", current_stage: last.stage, current_house: last.house, sponsoring_department: "Test", is_act: false, is_defeated: false, last_updated: `${last.date}T00:00:00Z`, source_url: `https://bills.parliament.uk/bills/${id}` };
+  // The page counts up to today, so today is set here: 100 days after the latest recorded day.
+  const today = new Date(Date.parse(`${last.date}T12:00:00Z`) + 100 * 86400000);
+  const days = Math.round((today - Date.parse(`${first}T12:00:00Z`)) / 86400000);
+  await page.clock.setFixedTime(today);
   await page.route("**/127.0.0.1:54321/**", (r) => {
     const req = r.request();
     if (req.method() === "OPTIONS") return r.fulfill({ status: 204, headers: { ...cors, "access-control-allow-headers": "*", "access-control-allow-methods": "*" } });
@@ -61,10 +82,9 @@ test("a bill's timeline says how long it has been going and explains its stage n
   const journey = page.getByText("Its journey so far");
   await expect(journey).toBeVisible({ timeout: 20000 });
   const box = journey.locator("xpath=..");
-  // From the first recorded day in the file (27 November 2024) to today.
-  await expect(box).toContainText("First recorded 27 November 2024");
-  await expect(box).toContainText("days ago");
-  await expect(box).toContainText("Latest recorded day: Committee stage, 24 June 2026");
+  // From the first recorded day in the file to today.
+  await expect(box).toContainText(`First recorded ${longDate(first)}, ${days} days ago.`);
+  await expect(box).toContainText(`Latest recorded day: ${last.stage}, ${longDate(last.date)}.`);
   // The stage names are explained: "1st reading" and "2nd reading" are the glossary's First and Second Reading.
   await expect(box.locator("[data-gloss-term]").first()).toBeVisible();
   const terms = await box.locator("[data-gloss-term]").evaluateAll((els) => els.map((e) => e.dataset.glossTerm));

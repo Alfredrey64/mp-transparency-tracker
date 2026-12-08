@@ -1,19 +1,21 @@
 // fetch-bill-amendments.js
 //
 // What this does, in plain terms:
-// 1. Takes the most recently updated bills (the same list fetch-bill-stages.js uses).
+// 1. Takes every bill the Bills page lists (the same list fetch-bill-stages.js uses, see billList.js).
 // 2. For each, asks the Bills API for its stages and picks the committee and report stages that have already sat.
 // 3. For each of those, reads every amendment proposed (up to 500 per request) and counts how they were decided and which party's MP led each one (see billAmendments.js).
 // 4. Writes the counts to frontend/src/data/billAmendments.json, keyed by bill id, so a bill card can show them under the stage.
 //
-// A stage that sat more than 60 days ago is settled, so its last answer is kept instead of being asked for again; a stage that cannot be read this time keeps what it had; a bill that has dropped
-// out of the list is removed. If nothing at all can be read the file is kept as it is.
+// A stage that sat more than 60 days ago is settled, so its last answer is kept instead of being asked for again; a stage that cannot be read this time keeps what it had. If nothing at all can be read the
+// file is kept as it is.
 //
 // Run it with: node fetch-bill-amendments.js
 
+import "dotenv/config";
 import { readFileSync, writeFileSync, existsSync } from "fs";
 import { fetchRetry } from "./httpFetch.js";
 import { isSettled, stageKey, stagesToAsk, summariseAmendments } from "./billAmendments.js";
+import { billIdsToCover } from "./billList.js";
 
 const API = "https://bills-api.parliament.uk/api/v1";
 const OUTPUT = "frontend/src/data/billAmendments.json";
@@ -29,7 +31,8 @@ async function getJson(url) {
 async function main() {
   const today = new Date().toISOString().slice(0, 10);
   const before = existsSync(OUTPUT) ? JSON.parse(readFileSync(OUTPUT, "utf8")) : {};
-  const ids = ((await getJson(`${API}/Bills?SortOrder=DateUpdatedDescending&Take=${BILLS_TO_FETCH}`)).items ?? []).map((b) => b.billId);
+  const recent = ((await getJson(`${API}/Bills?SortOrder=DateUpdatedDescending&Take=${BILLS_TO_FETCH}`)).items ?? []).map((b) => b.billId);
+  const ids = await billIdsToCover(recent, before);
   const out = {};
   let asked = 0;
   let failed = 0;

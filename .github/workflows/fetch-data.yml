@@ -383,6 +383,9 @@ jobs:
       - name: Run the bill amendments fetch script
         id: fetch_bill_amendments
         continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-bill-amendments.js
 
       # Treaties laid before Parliament and the steps Parliament recorded, for The UK abroad page
@@ -579,6 +582,9 @@ jobs:
       - name: Run the bill stages fetch script
         id: fetch_bill_stages
         continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-bill-stages.js
 
       - name: Note how each step went
