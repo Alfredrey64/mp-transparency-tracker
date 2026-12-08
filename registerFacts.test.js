@@ -92,3 +92,11 @@ describe("the Electoral Commission list", () => {
     await expect(partyDonations("a", "b", async () => page(10, 60), 0)).rejects.toThrow(/stopped at 10 of 60/);
   });
 });
+
+describe("a type of donor the site does not know", () => {
+  it("is reported, from either register", () => {
+    const donation = { id: "A", accepted_date: "2026-01-02", donor_status: "Moonbeam Society" };
+    const { problems } = buildFacts({ register: [], saved: [], savedDonations: [donation], commissionIds: ["A"], commissionFrom: "2026-01-01", today: "2026-12-08" });
+    expect(problems.join(" ")).toContain("Moonbeam Society");
+  });
+});

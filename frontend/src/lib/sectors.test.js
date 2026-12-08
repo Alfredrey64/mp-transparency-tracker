@@ -38,3 +38,21 @@ describe("subject groups", () => {
     expect(rows.map((r) => `${r.key}:${r.n}`)).toEqual(["health:2", "economy:1", "other:1"]);
   });
 });
+
+// Real titles from Parliament, each of which was once sorted wrongly or not at all. Add any new mistake here.
+describe("real titles", () => {
+  const CASES = {
+    economy: ["Hospitality (Value Added Tax) Bill", "Non-Domestic Rating (Retail, Hospitality and Leisure) Bill", "Domestic Energy (Value Added Tax) Bill", "Co-operative Capital Bill", "Electronic Commerce Agreement"],
+    learning: ["Artificial Intelligence (Consent and Misuse) Bill", "Safety of Nurseries (CCTV) Bill", "Pressure on school SEND budgets.", "University international student sponsor licences", "School Accountability", "Student Finance (Review) Bill", "4G and 5G licences and mobile service quality", "Multi-Academy Trusts (Governance) Bill"],
+    justice: ["Child-like Sexual Abuse Dolls (Offences) Bill", "Members of Parliament (Prohibition of Second Jobs) (Motion) Bill", "Removal of Peerages Bill", "Anonymity of Suspects Bill"],
+    environment: ["Chalk Streams (UNESCO Natural World Heritage Site) Bill", "Chalk Streams (Sewerage Investment) Bill", "Heritage Trees Bill", "Dangerous Dogs Act 1991 (Amendment) Bill", "Wet Wipes (Labelling, Sale and Marketing) Bill"],
+    transport: ["Rural Public Transport Bill", "Highways (Financing) Bill", "E-Scooters (Safety and Sale) Bill", "Short-term Let Accommodation Bill"],
+    health: ["Registration of Stillbirths (England and Wales) Bill", "Terminally Ill Adults (End of Life) Bill", "Management of Basildon University Hospital"],
+    defence: ["Genocide Determination Bill", "British Sovereignty Protection (Chagos Islands) Bill"],
+  };
+  for (const [key, titles] of Object.entries(CASES)) {
+    it.each(titles)(`sorts "%s" as ${key}`, (title) => {
+      expect(sectorOf({ title }).key).toBe(key);
+    });
+  }
+});

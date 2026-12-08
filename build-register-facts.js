@@ -30,7 +30,7 @@ const register = await allInterests();
 if (register.length < 1000) throw new Error(`The register returned only ${register.length} entries, so nothing was written.`);
 
 const saved = await all("financial_interests", "id, politician_id, category, value_amount, date_registered, source_url");
-const savedDonations = await all("party_donations", "id, accepted_date");
+const savedDonations = await all("party_donations", "id, accepted_date, donor_status");
 
 const looked = [];
 await mapLimit(entriesToLookUp(saved, register, previous), 3, async (id) => looked.push(await oneInterest(id)), { pauseMs: 100 });

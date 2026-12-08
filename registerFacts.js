@@ -4,6 +4,7 @@
 
 import { field } from "./interestRows.js";
 import { CATEGORY_KINDS, TOTAL_KINDS, entryIdOf, kindOf } from "./frontend/src/lib/moneyKinds.js";
+import { typeOfStatus } from "./frontend/src/lib/donorTypes.js";
 
 // One-off entries leave the published register after twelve months. Anything gone sooner was taken out or replaced.
 export const RECENT_DAYS = 330;
@@ -60,6 +61,9 @@ export function buildFacts({ register, saved, looked = [], savedDonations = [], 
   if (unknown.length) problems.push(`The register has a kind of entry the site does not know: ${unknown.join(", ")}`);
   const noRate = register.filter((item) => kindOf(item.category?.name) === "regularPay" && !factsOf(item).per);
   if (noRate.length) problems.push(`${noRate.length} regular payments do not say how often they are paid, for example entry ${noRate[0].id}`);
+
+  const newTypes = [...new Set([...register.map((item) => field(item, "DonorStatus")), ...savedDonations.map((r) => r.donor_status)].filter((s) => s && !typeOfStatus(s)))];
+  if (newTypes.length) problems.push(`The registers use a type of donor the site does not know: ${newTypes.join(", ")}. Add it to frontend/src/lib/donorTypes.js`);
 
   // Gone from the register before their time. An MP with nothing left published has left Parliament, which is not a correction.
   const stillThere = new Set(saved.filter((r) => published.has(entryIdOf(r))).map((r) => r.politician_id));

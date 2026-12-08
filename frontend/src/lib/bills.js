@@ -9,7 +9,7 @@ const GENERAL_COLOR = "#6B7280";
 export const BILL_CATEGORIES = [
   { match: ["health and social care"], label: "Health", color: "#B5533C" },
   { match: ["defence"], label: "Defence", color: "#3A6EA5" },
-  { match: ["treasury"], label: "Economy & Finance", color: "#8A7A3D" },
+  { match: ["treasury", "business and trade"], label: "Economy & Finance", color: "#8A7A3D" },
   { match: ["transport"], label: "Transport", color: "#4C7A6B" },
   { match: ["science, innovation", "digital, culture", "technology"], label: "Science & Tech", color: "#5B4E8A" },
   { match: ["justice", "home office", "home department"], label: "Justice & Home Affairs", color: "#7A4B4B" },

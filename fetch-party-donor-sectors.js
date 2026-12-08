@@ -4,16 +4,12 @@
 // 1. Pulls every donation from party_donations (donations made directly to
 //    political parties), aggregates total value per donor, and focuses on
 //    the top donors by value.
-// 2. The Electoral Commission already records each donor's status
-//    (Individual, Company, Trade Union, Public Fund, Unincorporated
-//    Association, Trust) directly — unlike the MP-donations pipeline, this
-//    dataset doesn't need to guess "is this a person?" from the name alone.
-//    Individuals and public funds are left uncategorised; trade unions are
-//    tagged directly.
-// 3. For companies, the Electoral Commission often already gives a company
-//    registration number — when it does, that's looked up directly rather
-//    than fuzzy-matched by name; when it doesn't, it falls back to the same
-//    Companies House name search used for MP donors.
+// 2. Decides each label by the rules in sectorTagging.js (labelDonor): the
+//    type the Electoral Commission records for the donor comes first (people,
+//    clubs and public money get no industry; unions are tagged directly).
+// 3. A company is found by the registration number the Commission gives, else
+//    by the same name, and labelled only where its industry codes point to one
+//    industry.
 // 4. Writes the result to frontend/src/data/partyDonorSectors.json — a
 //    static, checked-in file the app reads directly, same pattern as
 //    donorSectors.json.
@@ -22,13 +18,7 @@
 
 import "dotenv/config";
 import { createClient } from "@supabase/supabase-js";
-import {
-  sleep,
-  looksLikeIndividual,
-  matchesManualOverride,
-  sicToSector,
-  findCompany,
-} from "./sectorTagging.js";
+import { sleep, labelDonor, stillAllowed } from "./sectorTagging.js";
 import { allRows } from "./allRows.js";
 import fs from "fs";
 
@@ -49,8 +39,8 @@ async function loadTopDonors() {
     const existing = totals.get(name);
     totals.set(name, {
       total: (existing?.total ?? 0) + (row.value ?? 0),
-      donorStatus: existing?.donorStatus ?? row.donor_status,
-      companyRegistrationNumber: existing?.companyRegistrationNumber ?? row.company_registration_number,
+      statuses: [...(existing?.statuses ?? []), row.donor_status].filter(Boolean),
+      numbers: [...new Set([...(existing?.numbers ?? []), row.company_registration_number].filter(Boolean))],
     });
   }
 
@@ -74,91 +64,28 @@ async function main() {
   let skippedOther = 0;
 
   for (const [i, donor] of donors.entries()) {
-    const override = matchesManualOverride(donor.name);
-    if (override) {
-      result[donor.name] = { sector: override.sector, source: "manual-override" };
-      tagged++;
-      console.log(`[${i + 1}/${donors.length}] "${donor.name}" → ${override.sector} (manual override)`);
-      continue;
-    }
-
-    if (donor.donorStatus === "Trade Union") {
-      result[donor.name] = { sector: "Trade Unions", source: "donor-status" };
-      tagged++;
-      console.log(`[${i + 1}/${donors.length}] "${donor.name}" → Trade Unions (Electoral Commission donor status)`);
-      continue;
-    }
-
-    if (donor.donorStatus === "Individual") {
-      skippedIndividuals++;
-      console.log(`[${i + 1}/${donors.length}] "${donor.name}" — recorded as an individual, skipped`);
-      continue;
-    }
-
-    if (donor.donorStatus === "Public Fund") {
-      skippedOther++;
-      console.log(`[${i + 1}/${donors.length}] "${donor.name}" — public funding (e.g. Short Money), not an industry donor`);
-      continue;
-    }
-
-    if (looksLikeIndividual(donor.name)) {
-      skippedIndividuals++;
-      console.log(`[${i + 1}/${donors.length}] "${donor.name}" — looks like an individual, skipped`);
-      continue;
-    }
-
+    const at = `[${i + 1}/${donors.length}] "${donor.name}"`;
     try {
-      const match = await findCompany(donor.name, donor.companyRegistrationNumber ? [donor.companyRegistrationNumber] : []);
-      if (!match) {
-        console.log(`[${i + 1}/${donors.length}] "${donor.name}" — no certain Companies House match`);
-        await sleep(200);
-        continue;
-      }
-      const { profile } = match;
-      // Dissolved/liquidated companies are a common source of stale or
-      // coincidental name matches — only trust ones still on the register.
-      if (profile.company_status && profile.company_status !== "active") {
-        console.log(`[${i + 1}/${donors.length}] "${donor.name}" — matched "${match.title}" but it's ${profile.company_status}, skipped`);
-        await sleep(200);
-        continue;
-      }
-      const sicCode = (profile.sic_codes ?? [])[0];
-      const sector = sicToSector(sicCode);
-      if (sector) {
-        result[donor.name] = {
-          sector,
-          source: match.byNumber ? "companies-house-crn" : "companies-house",
-          companyName: match.title,
-          companyNumber: match.number,
-          sicCode,
-        };
+      const { tag, skip } = await labelDonor(donor.name, { statuses: donor.statuses, numbers: donor.numbers });
+      if (tag) {
+        result[donor.name] = tag;
         tagged++;
-        console.log(`[${i + 1}/${donors.length}] "${donor.name}" → ${sector} (via "${match.title}", SIC ${sicCode})`);
+        console.log(`${at} → ${tag.sector} (${tag.companyName ?? tag.source})`);
       } else {
-        console.log(`[${i + 1}/${donors.length}] "${donor.name}" — matched "${match.title}" but no usable SIC code`);
+        if (/person/.test(skip)) skippedIndividuals++;
+        else if (/public money/.test(skip)) skippedOther++;
+        console.log(`${at}: ${skip}`);
       }
     } catch (err) {
-      console.error(`[${i + 1}/${donors.length}] "${donor.name}" — error: ${err.message}`);
-      // Not looked up today, so the label it had stays.
+      console.error(`${at}: error: ${err.message}`);
+      // Not looked up today, so the label it had stays, if it passes today's rules.
       failed++;
-      if (previous[donor.name]) {
+      if (previous[donor.name] && stillAllowed(previous[donor.name])) {
         result[donor.name] = previous[donor.name];
         tagged++;
       }
     }
     await sleep(200);
-  }
-
-  // Second safety net: re-check the final tagged set for names that still
-  // look personal despite matching a company (see fetch-donor-sectors.js).
-  const flaggedForReview = [];
-  for (const name of Object.keys(result)) {
-    if (!result[name].source?.startsWith("companies-house")) continue;
-    if (looksLikeIndividual(name)) {
-      flaggedForReview.push({ name, ...result[name] });
-      delete result[name];
-      tagged--;
-    }
   }
 
   if (failed > donors.length / 10) throw new Error(`${failed} of ${donors.length} lookups failed, so ${OUTPUT_PATH} was left as it is.`);
@@ -172,14 +99,8 @@ async function main() {
     publicFundingSkipped: skippedOther,
     uncategorised: donors.length - tagged - skippedIndividuals - skippedOther,
     matching: "company number from the registers, else the same name",
-    flaggedForReview: flaggedForReview.length,
   };
   fs.writeFileSync(META_PATH, JSON.stringify(meta, null, 2));
-
-  if (flaggedForReview.length > 0) {
-    console.log(`\n⚠ ${flaggedForReview.length} match(es) removed by the safety net — name looked personal despite matching a company:`);
-    for (const f of flaggedForReview) console.log(`   "${f.name}" was going to be ${f.sector} (via "${f.companyName}")`);
-  }
 
   console.log(`\nDone. ${tagged} donors tagged, ${skippedIndividuals} individuals skipped, ${skippedOther} public funding skipped, ${donors.length - tagged - skippedIndividuals - skippedOther} left uncategorised.`);
   console.log(`Written to ${OUTPUT_PATH} and ${META_PATH}`);

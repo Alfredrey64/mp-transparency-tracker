@@ -450,10 +450,11 @@ export default function DonorsLobbying() {
           </p>
           <ul style={{ margin: "0 0 12px", paddingLeft: 20 }}>
             <li style={{ marginBottom: 8 }}>
-              <strong style={{ color: COLORS.ink }}>Names with a title (Mr, Dr, Lord, Baroness…) are excluded outright</strong>.
-              That's a reliable signal it's a person, not a company. Everyone else is checked against Companies
-              House by the company number the registers give, or else by the same name. The company must still be active,
-              and anything uncertain is left without an industry rather than guessed at.
+              <strong style={{ color: COLORS.ink }}>People, clubs and associations are never given an industry</strong>,
+              going by the type of donor the registers record. A business is checked against Companies House by the
+              company number the registers give, or else by the same name. It is labelled only if it is still active, is
+              not limited by guarantee, and its industry codes all point the same way. Anything uncertain is left without
+              an industry rather than guessed at.
             </li>
             <li style={{ marginBottom: 8 }}>
               <strong style={{ color: COLORS.ink }}>Only the largest ~300 donors by value have been processed</strong>{" "}

@@ -27,6 +27,7 @@ import { canonicalParty } from "../lib/donorParty";
 import { addFact, dateSpan, typeSummary, ecRecordUrl, companiesHouseUrl } from "../lib/donorFacts";
 import LEADERS from "../data/partyLeaders.json";
 import "../partyfinances.css";
+import { byDonorType } from "../lib/donorTypes";
 
 // The Electoral Commission's own party names don't always match the short
 // forms used elsewhere on this site (party_colour on politicians comes from
@@ -268,7 +269,8 @@ export default function PartyFinances() {
       .sort((a, b) => b.total - a.total);
 
     const publicValue = parties.reduce((n, p) => n + p.publicMoney.reduce((m, x) => m + x.total, 0), 0);
-    return { totalValue, publicValue, taggedValue, parties, sectorBars, to: year.to };
+    const types = byDonorType(year.rows.filter((row) => !isPublicMoney(row) && donorKey(row.donor_name.trim())));
+    return { totalValue, publicValue, taggedValue, parties, sectorBars, types, to: year.to };
   }, [rows]);
 
   if (!stats) {
@@ -283,6 +285,7 @@ export default function PartyFinances() {
   const maxPartyBar = Math.max(1, ...stats.parties.map((p) => p.total));
   const maxSectorBar = Math.max(1, ...stats.sectorBars.map((s) => s.total));
   const taggedPct = stats.totalValue > 0 ? Math.round((stats.taggedValue / stats.totalValue) * 100) : 0;
+  const people = stats.types.find((t) => t.type === "person")?.share ?? 0;
 
   return (
     <div style={{ maxWidth: 1240, margin: "0 auto", padding: PAGE_PADDING }}>
@@ -301,11 +304,11 @@ export default function PartyFinances() {
         facts={[
           { value: String(stats.parties.filter((p) => p.total > 0).length), label: "parties received money", sub: "from registered donors" },
           { value: shortMoney(stats.parties[0]?.total), label: `went to ${stats.parties[0]?.name?.replace(/ and Unionist Party/, "")}`, sub: `${Math.round(((stats.parties[0]?.total ?? 0) / Math.max(1, stats.totalValue)) * 100)}% of the total`, share: (stats.parties[0]?.total ?? 0) / Math.max(1, stats.totalValue) },
-          { value: `${taggedPct}%`, label: "traced to an industry", sub: "the rest is individuals or unmatched", share: taggedPct / 100 },
+          { value: `${Math.round(people * 100)}%`, label: "came from individual people", sub: "rather than companies, unions or clubs", share: people },
         ]}
         steps={[
           { title: "Start with the totals", text: "The bars show how much each party was given. Longer means more money." },
-          { title: "See where it came from", text: "The industry panel groups donors by the kind of business they work in, where that can be shown with confidence." },
+          { title: "See who gave it", text: "People, companies, unions or clubs, as the register records each donor. Below it, businesses are grouped by industry where that can be shown with confidence." },
           { title: "Open a party", text: "The list further down opens to name that party's biggest donors, with what is known about each." },
         ]}
       />
@@ -350,13 +353,28 @@ export default function PartyFinances() {
           </div>
         </div>
 
+        <div className="pf-side">
+        <div style={{ background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 14, padding: 20 }}>
+          <h2 className="pf-types-h">Who the money came from</h2>
+          <p className="pf-types-note">The type of donor the Electoral Commission records. Nothing is guessed from a name.</p>
+          <ul className="pf-types">
+            {stats.types.map((t) => (
+              <li key={t.type}>
+                <span>{t.label}</span>
+                <span className="pf-types-sum"><strong>£{Math.round(t.total).toLocaleString()}</strong> {t.share < 0.005 ? "under 1%" : `${Math.round(t.share * 100)}%`}</span>
+                <span className="pf-types-track" aria-hidden="true"><span style={{ width: `${Math.max(0.5, t.share * 100)}%` }} /></span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         <div style={{ background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 14, padding: 20 }}>
           <div style={{ fontFamily: FONT_BODY, fontWeight: 600, fontSize: 15, color: COLORS.ink, marginBottom: 4 }}>
             Money by Industry
           </div>
           <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 12 }}>
             {stats.totalValue > 0
-              ? `£${Math.round(stats.taggedValue).toLocaleString()} of £${Math.round(stats.totalValue).toLocaleString()} confidently matched to an industry (${taggedPct}%): the rest is named individuals or unidentifiable donors.`
+              ? `£${Math.round(stats.taggedValue).toLocaleString()} of £${Math.round(stats.totalValue).toLocaleString()} confidently matched to an industry (${taggedPct}%): the rest is people, clubs, and businesses whose industry cannot be told for certain.`
               : "Across all parties, where confidently identifiable"}
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -387,6 +405,7 @@ export default function PartyFinances() {
               <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft }}>No sector-tagged donations yet.</div>
             )}
           </div>
+        </div>
         </div>
       </div>
 

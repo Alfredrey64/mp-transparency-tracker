@@ -391,13 +391,14 @@ export default function Methodology({ onNavigate }) {
               publish enough to do it, and a few spellings of one donor may still be listed separately.
             </CaveatItem>
             <CaveatItem>
-              <strong>Donor industry tagging (Donors & Lobbying, Companies House):</strong> a donor is matched to a company
-              by the company number the registers give, if the names agree, and otherwise only if the name is the same.
-              Names with a personal title (Mr, Dr, Lord…) are excluded outright as individuals, only companies still
-              active count, anything uncertain is left without an industry, and a few well-known bodies are set by hand.
-              Only the
-              largest donors by value have been processed so far, and a company's registered industry code can be a
-              poor proxy for what a specific donation was actually for.
+              <strong>Donor industry tagging (Donors & Lobbying, Companies House):</strong> the type of donor the
+              registers record comes first, so a person, a club or an association is never given an industry. A business
+              is matched to a company by the company number the registers give, if the names agree, and otherwise only if
+              the name is the same. It is labelled only if it is still active, is not a company limited by guarantee (as
+              clubs and campaigns usually are), and its industry codes all point the same way, ignoring vague ones such as
+              "other services". Anything else is left without an industry, and a few well-known bodies are set by hand.
+              Only the largest donors by value have been processed so far, and a company's registered industry code can
+              be a poor proxy for what a specific donation was actually for.
             </CaveatItem>
             <CaveatItem>
               <strong>Bill-to-vote matching (Voting Records & Bills):</strong> bills and Commons divisions come from

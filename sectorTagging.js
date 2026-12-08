@@ -10,9 +10,17 @@
 // provided the names agree, and otherwise only by the same name. A name that
 // merely starts the same is not enough: that once made "Channel 4" the firm
 // "Channel 44" and the Carlton Club a bar company.
+//
+// A match is not yet an industry. It is only given when the registers do not
+// say the donor is something other than a business, the company is not one
+// limited by guarantee (clubs, campaigns and membership bodies mostly are),
+// and every industry code it files that says anything points the same way.
+// Otherwise the donor is left without one, which is honest: a wrong label
+// feeds the pages that set a donor's industry beside how MPs voted.
 
 import { readName } from "./frontend/src/lib/donorNameRules.js";
 import { alike } from "./donorLinks.js";
+import { mainType } from "./frontend/src/lib/donorTypes.js";
 import { fetchRetry } from "./httpFetch.js";
 
 
@@ -39,10 +47,10 @@ export function looksLikeIndividual(name) {
 
 // ---- Known UK trade unions — checked before Companies House ----
 const KNOWN_UNIONS = [
-  "unite", "unison", "gmb", "usdaw", "aslef", "cwu", "nasuwt", "neu",
+  "unison", "gmb", "usdaw", "aslef", "cwu", "nasuwt", "neu",
   "national education union", "rmt", "fbu", "community union", "tssa",
-  "prospect", "bfawu", "poa", "napo", "pcs", "fda", "eis", "naht",
-  "musicians union", "nautilus", "police federation",
+  "bfawu", "poa", "napo", "pcs", "fda", "eis", "naht",
+  "musicians union", "nautilus",
   "public and commercial services", "university and college union", "ucu",
   "national union of journalists", "unite the union",
 ];
@@ -53,9 +61,15 @@ const KNOWN_UNIONS = [
 // exactly how a donor called "Neural Voice AI" ended up tagged as a trade
 // union. Matching on a word boundary instead means the abbreviation has to
 // actually appear as its own word, not just as a run of the same letters.
+// "Unite" and "Prospect" are ordinary words too, so they count only as the whole name, with at most a region or branch.
+const PLAIN_WORD_UNIONS = /^(unite|prospect)( the union| trade union| union)?( [a-z ]*(region|branch))?$/;
+const A_BUSINESS = /\b(ltd|limited|plc|llp|group|students?|properties|developments)\b/;
+
 export function matchesKnownUnion(name) {
-  const lower = name.toLowerCase();
-  return KNOWN_UNIONS.some((u) => new RegExp(`\\b${u.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(lower));
+  const lower = name.toLowerCase().replace(/\([^)]*\)/g, " ").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  if (A_BUSINESS.test(lower)) return false;
+  if (PLAIN_WORD_UNIONS.test(lower)) return true;
+  return KNOWN_UNIONS.some((u) => new RegExp(`\\b${u}\\b`).test(lower));
 }
 
 // ---- Manually verified overrides ----
@@ -67,6 +81,9 @@ const MANUAL_OVERRIDES = [
   { match: /^channel (4|four)( television( corporation)?)?$/i, sector: "Media & Publishing" },
   { match: /^(the )?carlton club$/i, sector: "Other / Uncategorised" }, // a members' club
   { match: /^(the )?trades union congress$/i, sector: "Trade Unions" },
+  // Some register entries call these two trade unions. Police officers may not join one, and the NFU represents farm businesses.
+  { match: /^(the )?police federation( of england and wales)?$/i, sector: "Other / Uncategorised" },
+  { match: /^(the )?national farmers['’]? ?union( \(nfu\))?$/i, sector: "Agriculture & Food" },
 ];
 
 export function matchesManualOverride(name) {
@@ -82,12 +99,16 @@ export function matchesManualOverride(name) {
 // management-consultancy codes. A company registered under one of these
 // could be the parent of a business in any industry, so guessing a sector
 // from the code alone would be worse than not guessing at all.
-const SHELL_ENTITY_CODES = new Set(["64200", "64209", "70100"]);
+const SHELL_ENTITY_CODES = ["64200", "64209", "70100"];
+// "Not elsewhere classified", non-trading and dormant: campaign groups and clubs often file these, and they name no industry.
+const SAYS_NOTHING = ["63990", "69109", "74909", "74990", "82990", "94990", "96090", "98000", "99999"];
+export const VAGUE_CODES = new Set([...SHELL_ENTITY_CODES, ...SAYS_NOTHING]);
+const NO_INDUSTRY = "Other / Uncategorised";
 
 export function sicToSector(sic) {
   if (!sic) return null;
   const code = sic.trim();
-  if (SHELL_ENTITY_CODES.has(code)) return "Other / Uncategorised";
+  if (VAGUE_CODES.has(code)) return NO_INDUSTRY;
   const div = parseInt(code.slice(0, 2), 10);
 
   if (code === "25400" || code === "30400") return "Defence & Arms";
@@ -108,6 +129,42 @@ export function sicToSector(sic) {
   if (div >= 69 && div <= 75) return "Legal & Professional Services";
   if (div >= 13 && div <= 33) return "Chemicals & Manufacturing";
   return "Other / Uncategorised";
+}
+
+// The one industry a company's codes point to, or null. Vague codes are passed over; the rest must all agree.
+export function industryFromCodes(codes) {
+  const found = new Set((codes ?? []).map((c) => String(c).trim()).filter((c) => c && !VAGUE_CODES.has(c)).map(sicToSector));
+  const [only] = found;
+  return found.size === 1 && only !== NO_INDUSTRY ? only : null;
+}
+
+// Companies with no shares, limited by guarantee: mostly clubs, campaigns, charities and membership bodies.
+const BY_GUARANTEE = /^private-limited-guarant/;
+
+// What the registers' own donor types allow. `statuses`: every type recorded for this donor.
+//   { sector } to use as it is, { skip: why } to leave unlabelled, or null to go on and look for the company.
+export function fromDeclaredType(statuses) {
+  const type = mainType(statuses);
+  if (type === "union") return { sector: "Trade Unions" };
+  if (type === "person") return { skip: "recorded as a person" };
+  if (type === "association") return { skip: "recorded as a club or association, not a business" };
+  if (type === "public") return { skip: "public money, not an industry donor" };
+  return null;
+}
+
+// The industry of a matched company: { sector } or { skip: why }.
+export function industryOfCompany(profile) {
+  if (profile?.company_status && profile.company_status !== "active") return { skip: `the company is ${profile.company_status}` };
+  if (BY_GUARANTEE.test(profile?.type ?? "")) return { skip: "limited by guarantee: a club, campaign or membership body rather than a business" };
+  const sector = industryFromCodes(profile?.sic_codes);
+  return sector ? { sector } : { skip: "its industry codes do not point to one industry" };
+}
+
+// May a label saved earlier be kept when today's lookup failed? Only if it passes today's rules as far as they can be read from it.
+export function stillAllowed(tag) {
+  if (!tag?.source?.startsWith("companies-house")) return true;
+  const codes = tag.sicCodes ?? (tag.sicCode ? [tag.sicCode] : []);
+  return !BY_GUARANTEE.test(tag.companyType ?? "") && industryFromCodes(codes) === tag.sector;
 }
 
 // ---- Companies House lookup ----
@@ -157,6 +214,34 @@ export async function findCompany(name, numbers = [], { profileOf = getCompanyPr
   if (!match) return null;
   const profile = await profileOf(match.company_number);
   return profile ? { title: match.title, number: match.company_number, profile, byNumber: false } : null;
+}
+
+// The label for one donor, decided the same way for both registers: { tag } to save, or { skip: why }.
+// Throws if Companies House cannot be asked, so a failed lookup is never mistaken for "no industry".
+export async function labelDonor(name, { statuses = [], numbers = [] } = {}, find = findCompany) {
+  const override = matchesManualOverride(name);
+  if (override) return { tag: { sector: override.sector, source: "manual-override" } };
+  const declared = fromDeclaredType(statuses);
+  if (declared?.sector) return { tag: { sector: declared.sector, source: "donor-status" } };
+  if (declared) return declared;
+  if (matchesKnownUnion(name)) return { tag: { sector: "Trade Unions", source: "known-union-list" } };
+  // With no type on record, a name that reads as a person's is not looked up: David Sainsbury is not Sainsbury's.
+  if (!mainType(statuses) && looksLikeIndividual(name)) return { skip: "looks like a person" };
+  const match = await find(name, numbers);
+  if (!match) return { skip: "no certain Companies House match" };
+  const industry = industryOfCompany(match.profile);
+  if (!industry.sector) return industry;
+  return {
+    tag: {
+      sector: industry.sector,
+      source: match.byNumber ? "companies-house-crn" : "companies-house",
+      companyName: match.title,
+      companyNumber: match.number,
+      sicCode: (match.profile.sic_codes ?? []).find((c) => sicToSector(c) === industry.sector),
+      sicCodes: match.profile.sic_codes,
+      companyType: match.profile.type,
+    },
+  };
 }
 
 export async function getCompanyProfile(companyNumber, fetcher = fetchRetry) {
