@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { officeSite, cleanUrl, placeOf } from "./repLinks.js";
+import { officeSite, cleanUrl, placeOf , movedSite } from "./repLinks.js";
 
 describe("officeSite", () => {
   const held = [
@@ -31,5 +31,13 @@ describe("placeOf and cleanUrl", () => {
     expect(cleanUrl("https://x.example/a?b=1#c")).toBe("https://x.example/a");
     expect(cleanUrl("javascript:alert(1)")).toBeNull();
     expect(cleanUrl("https://user:pw@x.example/")).toBeNull();
+  });
+});
+
+describe("movedSite", () => {
+  it("points an office whose website moved at its new address, and leaves every other address alone", () => {
+    expect(movedSite("https://www.hertscommissioner.org/")).toBe("https://www.herts-pcc.gov.uk/");
+    expect(movedSite("https://hertscommissioner.org/about")).toBe("https://www.herts-pcc.gov.uk/about");
+    expect(movedSite("https://www.devon-cornwall-pcc.gov.uk/")).toBe("https://www.devon-cornwall-pcc.gov.uk/");
   });
 });

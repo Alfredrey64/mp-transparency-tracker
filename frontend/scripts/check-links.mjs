@@ -17,6 +17,8 @@ for (const file of files) {
     while (url.endsWith(")") && (url.match(/\(/g) ?? []).length < (url.match(/\)/g) ?? []).length) url = url.slice(0, -1);
     // Pieces of a template (an address that ends in $ or = and has the rest filled in by the code) and the made-up example host in route.js are not links.
     if (/[$=]$/.test(url) || url.startsWith("https://site/")) continue;
+    // Starting points that code adds a path to (they answer 404 on their own).
+    if (["https://api.ratings.food.gov.uk/Establishments", "https://data.police.uk/api", "https://environment.data.gov.uk/flood-monitoring/id"].includes(url)) continue;
     if (/x\.test|localhost|127\.0\.0\.1|example\.|\$\{|\.supabase\.co|w3\.org|schema\.org/.test(url)) continue;
     if (!urls.has(url)) urls.set(url, file);
   }

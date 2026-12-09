@@ -26,6 +26,19 @@ export function officeSite(positions, want) {
   return null;
 }
 
+// Offices whose website moved to a new address while Wikidata still records the old one (checked 9 Dec 2026: the old name no longer exists on the internet). Add a row only after
+// reading the office's own current website.
+const MOVED = { "hertscommissioner.org": "herts-pcc.gov.uk" };
+export function movedSite(u) {
+  try {
+    const x = new URL(u);
+    const bare = x.hostname.replace(/^www\./, "");
+    if (!MOVED[bare]) return u;
+    x.hostname = `www.${MOVED[bare]}`;
+    return x.toString();
+  } catch { return u; }
+}
+
 // A web address safe to show as a link: https only (an http address is upgraded when the caller says https works), no fragment, no query, no credentials.
 export function cleanUrl(u) {
   try {

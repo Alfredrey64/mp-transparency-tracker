@@ -14,7 +14,7 @@
 import fs from "node:fs";
 import { fetchRetry, mapLimit } from "./httpFetch.js";
 import { wikiTitleFor } from "./repPortraits.js";
-import { officeSite, cleanUrl } from "./repLinks.js";
+import { officeSite, cleanUrl, movedSite } from "./repLinks.js";
 import { repKey } from "./frontend/src/lib/repPortrait.js";
 
 const REPS = "frontend/src/data/representatives.json";
@@ -40,7 +40,7 @@ async function alive(url) {
     if (res.status < 400) return { ok: true, url: sameSite(url, res.url) ? cleanUrl(res.url) : cleanUrl(url) };
     if (res.status === 403 || res.status === 429) return { ok: true, url: cleanUrl(url) };
     return { ok: false, gone: res.status === 404 || res.status === 410 };
-  } catch { return { ok: false, gone: false }; }
+  } catch (e) { return { ok: false, gone: e.cause?.code === "ENOTFOUND" }; } // a name that no longer exists is gone for good; a timeout may pass
 }
 
 
@@ -134,7 +134,7 @@ async function main() {
     const q = itemOf.get(titles.get(key));
     const found = officeSite((positionsOf.get(q) ?? []).map((id) => position.get(id)).filter(Boolean), { kind: o.kind, place: o.place });
     const viaAuthority = !found && o.kind === "mayor" ? authSite.get(authorityOf.get(key)) : null;
-    const raw = found ? cleanUrl(found) : viaAuthority ? cleanUrl(viaAuthority.url) : null;
+    const raw = found ? cleanUrl(movedSite(found)) : viaAuthority ? cleanUrl(viaAuthority.url) : null;
     if (!raw) { noMatch.push(o.name); if (process.env.DEBUG) console.log(`  ${o.name} [${o.place}]: ${(positionsOf.get(q) ?? []).map((id) => position.get(id)).filter(Boolean).map((p) => `${p.label} => ${p.url ?? "no site"}`).join(" ; ") || "no positions on Wikidata"}`); return; }
     const a = await alive(raw);
     if (a.ok) { links[key] = { url: a.url, office: viaAuthority ? viaAuthority.office : (positionsOf.get(q) ?? []).map((id) => position.get(id)).find((p) => p?.url === found)?.label }; return; }
