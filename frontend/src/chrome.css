@@ -139,7 +139,7 @@
 @keyframes cu-spark { 0% { opacity: 0; transform: scale(0) rotate(0); } 40% { opacity: 1; transform: scale(1) rotate(45deg); } 100% { opacity: 0; transform: scale(0) rotate(90deg); } }
 .nav-pill { position: absolute; left: 0; top: 50%; height: 44px; width: var(--pw, 0px); border-radius: var(--radius-s); background: var(--sb-active); transform: translate(var(--px, 0px), -50%); opacity: 0.9; pointer-events: none; transition: transform 0.35s var(--ease-out), width 0.35s var(--ease-out); }
 .site-nav-btn {
-  position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: none; background: none; cursor: pointer;
+  position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border: none; background: none; cursor: pointer;
   border-radius: var(--radius-s); color: var(--c-ink); font: 600 15px/1 "Figures", "Public Sans", system-ui, sans-serif; white-space: nowrap;
   transition: background-color 0.15s var(--ease-out), color 0.15s var(--ease-out);
 }
@@ -147,7 +147,7 @@
 .site-nav-btn svg { transition: transform 0.2s var(--ease-out); }
 .site-nav-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
 .site-nav-btn::after {
-  content: ""; position: absolute; left: 14px; right: 14px; bottom: 2px; height: 2px; border-radius: 2px; background: var(--c-brand);
+  content: ""; position: absolute; left: 10px; right: 10px; bottom: 2px; height: 2px; border-radius: 2px; background: var(--c-brand);
   transform: scaleX(0); transform-origin: left; transition: transform 0.25s var(--ease-out);
 }
 .site-nav-btn[data-active="true"]::after { transform: scaleX(1); }
@@ -334,11 +334,11 @@ dialog[open]::backdrop { animation: fade-in 0.15s ease both; }
 .drawer-foot a:nth-child(odd):last-child { grid-column: 1 / -1; }
 .site-drawer { touch-action: pan-y; }
 
-/* The five menus, the search box and the buttons need about 1330px side by side (more on Linux, which sets the words wider; the full search box left only 4px at 1341px on a Mac and none on Linux, and ran 7px over at 1381px and at 1421px on Linux with a scrollbar, so it is the icon up to 1470px). Down to 1260px the search shrinks to its icon to make the room; below that
-   the menus fold into the menu button. 1260 and not 1230 because a Windows or Linux scrollbar takes about 15px of the width, which at 1231px left the last menu under the search box. (Before this, the last menu ran underneath the search box between about 1100 and 1320px.) */
-@media (max-width: 1470px) {
-  /* Tighter menus down here: Linux sets the words about 20px wider than a Mac does, and at 1261px that left the last menu 5px under the search box (CI measures on Linux). */
-  .site-nav-btn { padding: 0 10px; }
+/* The bar stops growing at 1360px, so the menus, search box and buttons must fit inside that however wide the screen is. Linux sets the words wider than a Mac does (CI measures there):
+   with 14px of padding on each menu the full search box ran 7px over at every width, so the padding is 10px, which leaves about 30px spare. Below 1400px the bar is narrower than
+   that, so the search shrinks to its icon; below 1260px the menus fold into the menu button. 1260 and not 1230 because a Windows or Linux scrollbar takes about 15px of the width,
+   which at 1231px left the last menu under the search box. */
+@media (max-width: 1400px) {
   .site-search-btn { width: 44px; padding: 0; justify-content: center; }
   .site-search-btn span, .site-search-btn kbd { display: none; }
 }
