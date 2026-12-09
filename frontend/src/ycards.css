@@ -11,3 +11,14 @@ button.ystat { cursor: pointer; }
 .ystat { display: grid; grid-template-rows: auto auto auto 1fr; align-content: start; align-items: start; }
 .ystat > :first-child { margin-bottom: 14px; }
 .ystat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 14px; }
+
+/* A bar with its label and figure in one row. On a phone there is no room for the bar between them (it came out 0px wide at 375px, leaving only its 3px minimum), so the bar drops under the label and figure. */
+.cb-row { display: grid; grid-template-columns: minmax(90px, var(--lw)) minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 5px 0; }
+.cb-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-value { min-width: 96px; }
+@media (max-width: 560px) {
+  .cb-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 6px 0; }
+  .cb-row > :nth-child(1) { grid-column: 1; grid-row: 1; }
+  .cb-row > :nth-child(3) { grid-column: 2; grid-row: 1; min-width: 0; }
+  .cb-row > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+}

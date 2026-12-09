@@ -86,10 +86,10 @@ export function Bar({ label, colour, fraction, value, delta, labelWidth = 170, c
     );
   }
   return (
-    <div style={{ display: "grid", gridTemplateColumns: `minmax(90px, ${labelWidth}px) minmax(0, 1fr) auto`, gap: 12, alignItems: "center", padding: "5px 0" }}>
-      <span style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{label}</span>
+    <div className="cb-row" style={{ "--lw": `${labelWidth}px` }}>
+      <span className="cb-label" style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.ink }}>{label}</span>
       {track}
-      <span style={{ ...numeric, fontSize: 14.5, fontWeight: 700, color: COLORS.ink, textAlign: "right", whiteSpace: "nowrap", minWidth: 96 }}>{value}{change}</span>
+      <span className="cb-value" style={{ ...numeric, fontSize: 14.5, fontWeight: 700, color: COLORS.ink, textAlign: "right", whiteSpace: "nowrap" }}>{value}{change}</span>
     </div>
   );
 }
