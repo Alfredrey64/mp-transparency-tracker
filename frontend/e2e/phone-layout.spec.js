@@ -37,6 +37,8 @@ for (const width of WIDTHS) {
         // Nothing may be cut off inside a card or pushed past the edge of the screen (the page-level check above cannot see a box that simply hides what spills out of it).
         // Draw everything that appears on scrolling first. A visually hidden label parked far off to the side (over 5000px) is not on screen.
         await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); } window.scrollTo(0, 0); });
+        // Rows that slide in as they scroll into view (a 0.55s slide from 18px to the right, staggered) are still moving a moment later on a slow machine: wait for them.
+        await page.waitForTimeout(900);
         const clipped = (await page.evaluate(findClipped)).filter((c) => c.over < 5000).map((c) => `${c.kind} by ${c.by}: ${c.el} "${c.text}" (${c.over}px)`);
         expect(clipped, "content cut off or off screen").toEqual([]);
         expect(m.scrollY, "page should open at the top").toBe(0);
