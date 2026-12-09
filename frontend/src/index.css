@@ -265,9 +265,10 @@ select:focus-visible { outline: 3px solid var(--focus-ring) !important; outline-
 @media (pointer: coarse) {
   /* Only a button placed by its own inline style is left alone. Matching on the bare word "position" is not safe: Safari writes `font: inherit` into the style attribute
      as `font-variant-position: inherit`, so those buttons were skipped, and their ::after then covered the whole page and swallowed taps meant for the buttons beside them. */
-  /* The rule is wrapped in :where() so it has no weight of its own: a button that a stylesheet class places (position: absolute, as the dots on the Acts chart are) keeps its place.
-     Without it this rule outranked the class and moved such buttons on a real phone only; the phone-data audit looks for that. */
-  :where(button:not([style*="position: absolute"]):not([style*="position: fixed"]):not([style*="position: sticky"]):not(.gloss-term):not(.tier-slab):not(.mf-pop-x):not(.skip-link)) { position: relative; }
+  /* A button that a stylesheet class places (the dots on the Acts chart are position: absolute) must be listed here, or this rule moves it on a real phone only: list it in :not() below.
+     Wrapping the rule in :where() instead looked neater, but then every button whose own class says position: static lost its tap area's anchor and the area spread over its neighbours.
+     The phone-data audit reports any class-placed button this rule still forces to relative. */
+  button:not([style*="position: absolute"]):not([style*="position: fixed"]):not([style*="position: sticky"]):not(.gloss-term):not(.tier-slab):not(.mf-pop-x):not(.skip-link):not(.acp-dot) { position: relative; }
   button:not(.gloss-term):not(.skip-link):not(.acp-dot)::after { content: ""; position: absolute; inset: -8px -6px; }
 }
 
