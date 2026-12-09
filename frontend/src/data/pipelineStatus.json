@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-08T15:11:24.509Z",
-  "succeededCount": 58,
-  "totalCount": 62,
+  "generatedAt": "2026-12-09T17:59:02.254Z",
+  "succeededCount": 60,
+  "totalCount": 60,
   "sources": [
     {
       "label": "Financial interests",
@@ -36,7 +36,15 @@
       "succeeded": true
     },
     {
-      "label": "Party donor sector tagging",
+      "label": "Which donor spellings are the same donor",
+      "succeeded": true
+    },
+    {
+      "label": "Which money records to count, and how",
+      "succeeded": true
+    },
+    {
+      "label": "Donations checked against Parliament's register",
       "succeeded": true
     },
     {
@@ -200,14 +208,6 @@
       "succeeded": true
     },
     {
-      "label": "NHS waiting lists by trust",
-      "succeeded": false
-    },
-    {
-      "label": "Bathing water ratings",
-      "succeeded": false
-    },
-    {
       "label": "Constituency jobs and pay (Nomis)",
       "succeeded": true
     },
@@ -222,14 +222,6 @@
     {
       "label": "Acts of Parliament made law this year (legislation.gov.uk)",
       "succeeded": true
-    },
-    {
-      "label": "GP appointments by NHS area (NHS England)",
-      "succeeded": false
-    },
-    {
-      "label": "A&E performance by NHS trust",
-      "succeeded": false
     },
     {
       "label": "Plain-English rewrites of committee reports and statutory instruments (AI, from the official wording)",

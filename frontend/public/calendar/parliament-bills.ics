@@ -12,61 +12,11 @@ X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:d2ba6cd1d44207ed@domesdaylive.co.uk
-DTSTAMP:20261208T000000Z
-DTSTART:20261208T092500Z
-DTEND:20261208T102500Z
-SUMMARY:Visitor Levy (England) Bill
-LOCATION:Commons\, General Committee
-DESCRIPTION:A committee going through a bill line by line.\nParliament list
- s a start time but not an end time\, so this is shown as one hour.\nMore o
- n Domesday Live: https://domesdaylive.co.uk/thisWeek/ahead
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:77e56a943f9662b1@domesdaylive.co.uk
-DTSTAMP:20261208T000000Z
-DTSTART:20261208T140000Z
-DTEND:20261208T150000Z
-SUMMARY:Visitor Levy (England) Bill
-LOCATION:Commons\, General Committee
-DESCRIPTION:A committee going through a bill line by line.\nParliament list
- s a start time but not an end time\, so this is shown as one hour.\nMore o
- n Domesday Live: https://domesdaylive.co.uk/thisWeek/ahead
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:7022046c5d63e21a@domesdaylive.co.uk
-DTSTAMP:20261208T000000Z
-DTSTART;VALUE=DATE:20261208
-DTEND;VALUE=DATE:20261209
-SUMMARY:Health Bill: committee day (day 8)
-LOCATION:Lords
-DESCRIPTION:A stage of a bill in this House.\nBill page: https://bills.parl
- iament.uk/Bills/4124\nMore on Domesday Live: https://domesdaylive.co.uk/th
- isWeek/ahead
-TRANSP:TRANSPARENT
-URL:https://bills.parliament.uk/Bills/4124
-END:VEVENT
-BEGIN:VEVENT
-UID:3ccfd98f49c0fb4d@domesdaylive.co.uk
-DTSTAMP:20261208T000000Z
-DTSTART;VALUE=DATE:20261208
-DTEND;VALUE=DATE:20261209
-SUMMARY:Railways Bill: report stage (day 2)
-LOCATION:Lords
-DESCRIPTION:A stage of a bill in this House.\nBill page: https://bills.parl
- iament.uk/Bills/4030\nMore on Domesday Live: https://domesdaylive.co.uk/th
- isWeek/ahead
-TRANSP:TRANSPARENT
-URL:https://bills.parliament.uk/Bills/4030
-END:VEVENT
-BEGIN:VEVENT
-UID:19791692751405fc@domesdaylive.co.uk
-DTSTAMP:20261208T000000Z
+UID:e798ef1672c76d34@domesdaylive.co.uk
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
-SUMMARY:Representation of the People Bill: committee (day 5)
+SUMMARY:Representation of the People Bill: committee (day 5) (part one)
 LOCATION:Lords
 DESCRIPTION:A stage of a bill in this House.\nBill page: https://bills.parl
  iament.uk/Bills/4080\nMore on Domesday Live: https://domesdaylive.co.uk/th
@@ -75,32 +25,21 @@ TRANSP:TRANSPARENT
 URL:https://bills.parliament.uk/Bills/4080
 END:VEVENT
 BEGIN:VEVENT
-UID:612b6ad0a24b6155@domesdaylive.co.uk
-DTSTAMP:20261208T000000Z
-DTSTART:20261210T113000Z
-DTEND:20261210T123000Z
-SUMMARY:Visitor Levy (England) Bill
-LOCATION:Commons\, General Committee
-DESCRIPTION:A committee going through a bill line by line.\nParliament list
- s a start time but not an end time\, so this is shown as one hour.\nMore o
- n Domesday Live: https://domesdaylive.co.uk/thisWeek/ahead
+UID:2c436572239beae6@domesdaylive.co.uk
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:Representation of the People Bill: committee (day 5) (part two)
+LOCATION:Lords
+DESCRIPTION:A stage of a bill in this House.\nBill page: https://bills.parl
+ iament.uk/Bills/4080\nMore on Domesday Live: https://domesdaylive.co.uk/th
+ isWeek/ahead
 TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:ab39436b7cc41aaa@domesdaylive.co.uk
-DTSTAMP:20261208T000000Z
-DTSTART:20261210T140000Z
-DTEND:20261210T150000Z
-SUMMARY:Visitor Levy (England) Bill
-LOCATION:Commons\, General Committee
-DESCRIPTION:A committee going through a bill line by line.\nParliament list
- s a start time but not an end time\, so this is shown as one hour.\nMore o
- n Domesday Live: https://domesdaylive.co.uk/thisWeek/ahead
-TRANSP:TRANSPARENT
+URL:https://bills.parliament.uk/Bills/4080
 END:VEVENT
 BEGIN:VEVENT
 UID:434303158328fee5@domesdaylive.co.uk
-DTSTAMP:20261208T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART:20261211T100000Z
 DTEND:20261211T110000Z
 SUMMARY:Youth Justice Board for England and Wales (Restoration of Powers an
@@ -115,7 +54,7 @@ URL:https://bills.parliament.uk/Bills/4145
 END:VEVENT
 BEGIN:VEVENT
 UID:648f354fc411a8be@domesdaylive.co.uk
-DTSTAMP:20261208T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Health and Disability Benefits Reform Bill [HL]: second reading
@@ -128,7 +67,7 @@ URL:https://bills.parliament.uk/Bills/4150
 END:VEVENT
 BEGIN:VEVENT
 UID:9d7a0da7787b31b7@domesdaylive.co.uk
-DTSTAMP:20261208T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Mental Health Support (Sentence of Detention and Imprisonment for P
@@ -142,7 +81,7 @@ URL:https://bills.parliament.uk/Bills/4149
 END:VEVENT
 BEGIN:VEVENT
 UID:f30b24c4ef084891@domesdaylive.co.uk
-DTSTAMP:20261208T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Regulated Professions (Freedom of Speech) Bill [HL]: second reading
@@ -155,7 +94,7 @@ URL:https://bills.parliament.uk/Bills/4148
 END:VEVENT
 BEGIN:VEVENT
 UID:b629ccf1df8c9e4e@domesdaylive.co.uk
-DTSTAMP:20261208T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Highways (Financing) Bill: Remaining stages
@@ -167,21 +106,8 @@ TRANSP:TRANSPARENT
 URL:https://bills.parliament.uk/Bills/4290
 END:VEVENT
 BEGIN:VEVENT
-UID:2f5569125982147d@domesdaylive.co.uk
-DTSTAMP:20261208T000000Z
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261215
-SUMMARY:Railways Bill: third reading
-LOCATION:Lords
-DESCRIPTION:A stage of a bill in this House.\nBill page: https://bills.parl
- iament.uk/Bills/4030\nMore on Domesday Live: https://domesdaylive.co.uk/th
- isWeek/ahead
-TRANSP:TRANSPARENT
-URL:https://bills.parliament.uk/Bills/4030
-END:VEVENT
-BEGIN:VEVENT
 UID:e8bfc51ff85d2e43@domesdaylive.co.uk
-DTSTAMP:20261208T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Representation of the People Bill: committee (day 6)
@@ -194,7 +120,7 @@ URL:https://bills.parliament.uk/Bills/4080
 END:VEVENT
 BEGIN:VEVENT
 UID:1afe9407483dd082@domesdaylive.co.uk
-DTSTAMP:20261208T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Commonhold and Leasehold Reform Bill: Second reading
@@ -207,7 +133,7 @@ URL:https://bills.parliament.uk/Bills/4331
 END:VEVENT
 BEGIN:VEVENT
 UID:1287c1dff7e9915e@domesdaylive.co.uk
-DTSTAMP:20261208T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Corporate Waste Responsibility Bill [HL]: committee stage
@@ -220,7 +146,7 @@ URL:https://bills.parliament.uk/Bills/4136
 END:VEVENT
 BEGIN:VEVENT
 UID:3758ed6e5e7f3472@domesdaylive.co.uk
-DTSTAMP:20261208T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Health Bill: committee stage (day 9)
@@ -232,8 +158,21 @@ TRANSP:TRANSPARENT
 URL:https://bills.parliament.uk/Bills/4124
 END:VEVENT
 BEGIN:VEVENT
+UID:39cb1460c52e445f@domesdaylive.co.uk
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Railways Bill: third reading
+LOCATION:Lords
+DESCRIPTION:A stage of a bill in this House.\nBill page: https://bills.parl
+ iament.uk/Bills/4030\nMore on Domesday Live: https://domesdaylive.co.uk/th
+ isWeek/ahead
+TRANSP:TRANSPARENT
+URL:https://bills.parliament.uk/Bills/4030
+END:VEVENT
+BEGIN:VEVENT
 UID:77a6a323e0731f8f@domesdaylive.co.uk
-DTSTAMP:20261208T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Civil Aviation (Consumer Protection and Regulatory Reform) Bill [HL
@@ -247,7 +186,7 @@ URL:https://bills.parliament.uk/Bills/4125
 END:VEVENT
 BEGIN:VEVENT
 UID:a43a331f96b078cc@domesdaylive.co.uk
-DTSTAMP:20261208T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Representation of the People Bill: committee stage (day 7)

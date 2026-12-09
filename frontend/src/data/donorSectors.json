@@ -60,6 +60,20 @@
     "source": "register-description",
     "described": "Banking Group Legal Department"
   },
+  "Abiflo Ltd": {
+    "sector": "Business & Professional Services",
+    "source": "companies-house",
+    "companyName": "ABIFLO LTD",
+    "companyNumber": "14537339",
+    "sicCode": "70229",
+    "sicCodes": [
+      "70229",
+      "73110",
+      "82301",
+      "82302"
+    ],
+    "companyType": "ltd"
+  },
   "AC Properties (Acton) Ltd": {
     "sector": "Other / Uncategorised",
     "source": "companies-house-crn",
@@ -163,6 +177,14 @@
       "70100"
     ],
     "companyType": "ltd"
+  },
+  "Allen Overy Shearman Sterling LLP": {
+    "sector": "Other / Uncategorised",
+    "source": "companies-house",
+    "companyName": "ALLEN OVERY SHEARMAN STERLING LLP",
+    "companyNumber": "OC306763",
+    "sicCodes": [],
+    "companyType": "llp"
   },
   "Allwyn Entertainment Ltd": {
     "sector": "Other / Uncategorised",
@@ -1355,6 +1377,17 @@
     "sicCodes": [],
     "companyType": "registered-society-non-jurisdictional"
   },
+  "Coca-Cola Europacific Partners plc": {
+    "sector": "Agriculture & Food",
+    "source": "companies-house",
+    "companyName": "COCA-COLA EUROPACIFIC PARTNERS PLC",
+    "companyNumber": "09717350",
+    "sicCode": "11070",
+    "sicCodes": [
+      "11070"
+    ],
+    "companyType": "plc"
+  },
   "Coex Partners": {
     "sector": "Finance & Banking",
     "source": "register-description",
@@ -2314,6 +2347,18 @@
     ],
     "companyType": "ltd"
   },
+  "Friedrich-Ebert-Stiftung London Limited": {
+    "sector": "Other / Uncategorised",
+    "source": "companies-house",
+    "companyName": "FRIEDRICH-EBERT-STIFTUNG LONDON LIMITED",
+    "companyNumber": "14134966",
+    "sicCode": "84210",
+    "sicCodes": [
+      "84210",
+      "94920"
+    ],
+    "companyType": "private-limited-guarant-nsc"
+  },
   "Fulham FC": {
     "sector": "Hospitality, Arts & Sport",
     "source": "companies-house-crn",
@@ -2742,17 +2787,6 @@
     "source": "register-description",
     "described": "Publishing company in Poland that have agreed to publish Yuan's book."
   },
-  "Guardian News & Media Limited": {
-    "sector": "Media & Publishing",
-    "source": "companies-house",
-    "companyName": "GUARDIAN NEWS & MEDIA LIMITED",
-    "companyNumber": "00908396",
-    "sicCode": "58130",
-    "sicCodes": [
-      "58130"
-    ],
-    "companyType": "ltd"
-  },
   "Hachette UK": {
     "sector": "Media & Publishing",
     "source": "register-description",
@@ -3053,6 +3087,17 @@
     ],
     "companyType": "ltd"
   },
+  "Informa Connect Ltd": {
+    "sector": "Business & Professional Services",
+    "source": "companies-house",
+    "companyName": "INFORMA CONNECT LIMITED",
+    "companyNumber": "01835199",
+    "sicCode": "82301",
+    "sicCodes": [
+      "82301"
+    ],
+    "companyType": "ltd"
+  },
   "Informa Plc": {
     "sector": "Other / Uncategorised",
     "source": "companies-house",
@@ -3199,7 +3244,7 @@
     ],
     "companyType": "ltd"
   },
-  "ITV STUDIOS LIMITED": {
+  "ITV Studios Limited": {
     "sector": "Media & Publishing",
     "source": "companies-house-crn",
     "companyName": "ITV STUDIOS LIMITED",
@@ -3434,6 +3479,17 @@
     ],
     "companyType": "ltd"
   },
+  "L Bennett and Son Ltd": {
+    "sector": "Retail & Wholesale",
+    "source": "companies-house",
+    "companyName": "L. BENNETT & SON LIMITED",
+    "companyNumber": "01030722",
+    "sicCode": "45310",
+    "sicCodes": [
+      "45310"
+    ],
+    "companyType": "ltd"
+  },
   "Labour Asians Society Ltd": {
     "sector": "Other / Uncategorised",
     "source": "companies-house",
@@ -3593,6 +3649,17 @@
     "sicCode": "70100",
     "sicCodes": [
       "70100"
+    ],
+    "companyType": "ltd"
+  },
+  "LKQ Group (UK) Limited": {
+    "sector": "Retail & Wholesale",
+    "source": "companies-house",
+    "companyName": "LKQ GROUP (UK) LIMITED",
+    "companyNumber": "02680212",
+    "sicCode": "45320",
+    "sicCodes": [
+      "45320"
     ],
     "companyType": "ltd"
   },
@@ -3959,6 +4026,17 @@
     "sicCode": "82990",
     "sicCodes": [
       "82990"
+    ],
+    "companyType": "ltd"
+  },
+  "Minster Law Limited": {
+    "sector": "Legal Services",
+    "source": "companies-house",
+    "companyName": "MINSTER LAW LIMITED",
+    "companyNumber": "04659625",
+    "sicCode": "69102",
+    "sicCodes": [
+      "69102"
     ],
     "companyType": "ltd"
   },
@@ -4409,6 +4487,17 @@
     ],
     "companyType": "ltd"
   },
+  "Open Door Property Ltd": {
+    "sector": "Construction & Property",
+    "source": "companies-house",
+    "companyName": "OPEN DOOR PROPERTY LIMITED",
+    "companyNumber": "08145699",
+    "sicCode": "68310",
+    "sicCodes": [
+      "68310"
+    ],
+    "companyType": "ltd"
+  },
   "Optimistic Trout Productions CIC": {
     "sector": "Hospitality, Arts & Sport",
     "source": "companies-house-crn",
@@ -4846,6 +4935,14 @@
     ],
     "companyType": "private-limited-guarant-nsc-limited-exemption"
   },
+  "Prosperity Law LLP": {
+    "sector": "Other / Uncategorised",
+    "source": "companies-house",
+    "companyName": "PROSPERITY LAW LLP",
+    "companyNumber": "OC340697",
+    "sicCodes": [],
+    "companyType": "llp"
+  },
   "Providence Developments Limited": {
     "sector": "Other / Uncategorised",
     "source": "companies-house-crn",
@@ -5046,7 +5143,7 @@
     ],
     "companyType": "ltd"
   },
-  "RCW Literary Agency": {
+  "RCW literary Agency": {
     "sector": "Media & Publishing",
     "source": "register-description",
     "described": "Literary agency"
@@ -5409,6 +5506,14 @@
     ],
     "companyType": "ltd"
   },
+  "Shepherd and Wedderburn LLP": {
+    "sector": "Other / Uncategorised",
+    "source": "companies-house",
+    "companyName": "SHEPHERD AND WEDDERBURN LLP",
+    "companyNumber": "SO300895",
+    "sicCodes": [],
+    "companyType": "llp"
+  },
   "Shu Investments Ltd": {
     "sector": "Finance & Banking",
     "source": "register-description",
@@ -5571,6 +5676,17 @@
       "47789",
       "56101",
       "94910"
+    ],
+    "companyType": "ltd"
+  },
+  "Sovereign Sustainability and Development Ltd": {
+    "sector": "Business & Professional Services",
+    "source": "companies-house",
+    "companyName": "SOVEREIGN SUSTAINABILITY AND DEVELOPMENT LTD",
+    "companyNumber": "10956312",
+    "sicCode": "70229",
+    "sicCodes": [
+      "70229"
     ],
     "companyType": "ltd"
   },
@@ -5837,12 +5953,7 @@
     ],
     "companyType": "private-limited-guarant-nsc"
   },
-  "Telegraph media group": {
-    "sector": "Media & Publishing",
-    "source": "register-description",
-    "described": "Newspaper"
-  },
-  "Telegraph Media Group Holdings Limited": {
+  "Telegraph Media Group Holdings Ltd": {
     "sector": "Media & Publishing",
     "source": "companies-house",
     "companyName": "TELEGRAPH MEDIA GROUP HOLDINGS LIMITED",
@@ -5852,6 +5963,11 @@
       "58130"
     ],
     "companyType": "ltd"
+  },
+  "Telegraph Media Group Limited": {
+    "sector": "Media & Publishing",
+    "source": "register-description",
+    "described": "Newspaper"
   },
   "Telford Horsehay Steam Trust Company Limited": {
     "sector": "Other / Uncategorised",
@@ -5874,6 +5990,17 @@
       "68202"
     ],
     "companyType": "ltd"
+  },
+  "Tertulias Limited": {
+    "sector": "Other / Uncategorised",
+    "source": "companies-house",
+    "companyName": "TERTULIAS LTD",
+    "companyNumber": "17358961",
+    "sicCode": "82302",
+    "sicCodes": [
+      "82302"
+    ],
+    "companyType": "private-limited-guarant-nsc"
   },
   "Thalexena Capital Ltd": {
     "sector": "Other / Uncategorised",
@@ -5960,7 +6087,7 @@
   "The Cayzer Trust Company Ltd": {
     "sector": "Finance & Banking",
     "source": "checked-by-hand",
-    "evidence": "https://find-and-update.company-information.service.gov.uk/company/04987694",
+    "evidence": "https://www.caledonia.com/wp-content/uploads/2024/06/5.-CTC-Signed-Accounts-2022.pdf",
     "companyNumber": "04987694",
     "companyName": "The Cayzer Trust Company"
   },
@@ -6270,7 +6397,7 @@
     "sicCodes": [],
     "companyType": "oversea-company"
   },
-  "These Executive Minds (TEXEM) Limited": {
+  "These Executive Minds (TEXEM) Ltd": {
     "sector": "Business & Professional Services",
     "source": "companies-house",
     "companyName": "THESE EXECUTIVE MINDS (TEXEM) LIMITED",
@@ -6476,6 +6603,14 @@
       "68209"
     ],
     "companyType": "plc"
+  },
+  "True Solicitors LLP": {
+    "sector": "Other / Uncategorised",
+    "source": "companies-house",
+    "companyName": "TRUE SOLICITORS LLP",
+    "companyNumber": "OC372714",
+    "sicCodes": [],
+    "companyType": "llp"
   },
   "TSSA Union: The Independent Trade Union for Transport  Workers": {
     "sector": "Trade Unions",
