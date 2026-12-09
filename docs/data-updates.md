@@ -115,6 +115,7 @@ These open every page in a browser and fail the build, so a wrong picture cannot
 - `frontend/e2e/numbers-fit.audit.mjs`: every page at 320, 390, 768 and 1280 px. Fails on text cut off by the box around it (a headline figure losing its last letters) and on a chart axis that repeats a label ("£25bn" twice). Axis labels take their decimals from the gap between gridlines (`stepDigits` in `src/lib/onsFormat.js`); a new chart formatter should accept `(value, step)` rather than rounding to a fixed number of digits.
 - `frontend/e2e/motion-a11y.audit.mjs`: reduced-motion behaviour and screen-reader names for diagrams.
 - `frontend/e2e/phone-layout.spec.js`, `flash.audit`, and the WebKit touch checks.
+- `frontend/e2e/phone-data.audit.mjs` (run by hand, not in CI: it needs the live database). The push checks refuse every data request, so list pages only ever show their empty state there. This opens every page in mobile WebKit with the real data and reports sideways scroll, cut-off text, bars squeezed to nothing, class-placed buttons that the touch-screen rule in `index.css` would move, errors and failed data requests. Build with the real settings (`set -a; . frontend/.env; set +a; npx vite build --outDir <dir>`), serve that folder with `npx vite preview --outDir <dir> --port 4179`, then `node e2e/phone-data.audit.mjs 375` and again at `320`. Run it after any change to a list, chart or card layout.
 
 Run any of them locally with `npx vite preview --port 4178 --strictPort` and `node scripts/mock-data-service.mjs 54321` running (see the head of each file).
 
