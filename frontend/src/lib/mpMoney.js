@@ -2,7 +2,7 @@
 // concentrated it is, and which industries it sits in. Only entries with both a named source and a value count, and a rate of
 // pay ("£5,000 a month") is shown beside the total, never added to it (lib/moneyKinds.js).
 
-import { getDonorSector } from "./donorSectors";
+import { getDonorSector, industryOf } from "./donorSectors";
 import { groupByDonor, isDonorName } from "./donorIdentity";
 import { inTotals, isRegularPay, totalsByKind } from "./moneyKinds";
 
@@ -19,7 +19,7 @@ const countedRows = (interests) => (interests ?? []).filter((item) => nameOf(ite
 export function topSources(interests, limit = 5) {
   const counted = countedRows(interests);
   return groupByDonor(counted, nameOf)
-    .map(({ key, name, rows }) => ({ key, name, total: rows.reduce((n, r) => n + Number(r.value_amount), 0), count: rows.length, sector: getDonorSector(name)?.sector ?? null }))
+    .map(({ key, name, rows }) => ({ key, name, total: rows.reduce((n, r) => n + Number(r.value_amount), 0), count: rows.length, sector: industryOf(getDonorSector(name)) }))
     .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name))
     .slice(0, limit);
 }
@@ -32,7 +32,7 @@ export function moneyProfile(interests) {
   const top = all.slice(0, 5);
   const topThree = all.slice(0, 3).reduce((n, s) => n + s.total, 0);
   const sectorTotals = new Map();
-  for (const s of all) if (s.sector && s.sector !== "Other / Uncategorised") sectorTotals.set(s.sector, (sectorTotals.get(s.sector) ?? 0) + s.total);
+  for (const s of all) if (s.sector) sectorTotals.set(s.sector, (sectorTotals.get(s.sector) ?? 0) + s.total);
   const topSector = [...sectorTotals.entries()].sort((a, b) => b[1] - a[1])[0] ?? null;
   return {
     total,

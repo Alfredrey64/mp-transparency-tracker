@@ -24,6 +24,8 @@
 import "dotenv/config";
 import { createClient } from "@supabase/supabase-js";
 import { replaceTable } from "./replaceTable.js";
+import { everyCommittee, missingCommittees } from "./committeeList.js";
+import { COMMITTEES_NAMED } from "./frontend/src/lib/sectorCommitteeMapping.js";
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
@@ -67,10 +69,8 @@ const TARGETS = [
 ];
 
 async function fetchCommitteesFor(house, requiredType) {
-  const data = await getJson(`${API}/Committees?CategoryId=1&House=${house}&take=100`);
-  return data.items.filter(
-    (c) => c.category?.name === "Select" && c.committeeTypes?.some((t) => t.name === requiredType)
-  );
+  const all = await everyCommittee(house, getJson);
+  return all.filter((c) => c.category?.name === "Select" && c.committeeTypes?.some((t) => t.name === requiredType));
 }
 
 async function fetchPurpose(committeeId) {
@@ -157,6 +157,10 @@ async function main() {
   const saved = await replaceTable(supabase, "committees", rows, { batchSize: 25 });
 
   console.log(`\nDone. Saved ${saved} of ${rows.length} committees.`);
+
+  // The pages set a donor's industry beside these committees by name: a renamed one would silently show nothing.
+  const missing = missingCommittees(COMMITTEES_NAMED, raw);
+  if (missing.length) throw new Error(`The industry pages name committees that are not in Parliament's list: ${missing.join("; ")}. Update frontend/src/lib/sectorCommitteeMapping.js.`);
 }
 
 main()

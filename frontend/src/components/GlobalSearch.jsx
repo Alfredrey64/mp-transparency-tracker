@@ -111,8 +111,8 @@ export default function GlobalSearch({ onSelectPolitician, onNavigate, initialQu
     const answers = Promise.all([import("../data/answers"), import("../lib/answerSearch")]).then(([a, s]) => setAnswerTools({ answers: a.ANSWERS, find: s.findAnswers }));
     const site = Promise.all([
       import("../lib/siteSearch"), import("../data/onsSectors"), import("../data/councilsIndex.json"),
-      import("../data/donorSectors.json"), import("../data/partyDonorSectors.json"), import("../data/donorProfiles.json"), import("../data/pageHeadings.json"), import("../data/pageGuides"),
-    ]).then(([ss, ons, councils, donorsA, donorsB, donorsC, headings, guides]) => {
+      import("../data/donorSectors.json"), import("../data/donorProfiles.json"), import("../data/pageHeadings.json"), import("../data/pageGuides"),
+    ]).then(([ss, ons, councils, donorsA, donorsB, headings, guides]) => {
       const measures = ss.buildMeasureIndex(ons.ALL_SERIES, ons.refOf);
       // A heading that only repeats a statistic's name, or another page's name, is left to those results.
       const skip = new Set([...measures.map((m) => m.label), ...PAGE_LABEL.values()].map((l) => String(l).toLowerCase().replace(/[^a-z0-9£%& ]/g, " ").replace(/\s+/g, " ").trim()));
@@ -122,7 +122,7 @@ export default function GlobalSearch({ onSelectPolitician, onNavigate, initialQu
         guides: guides.PAGE_GUIDES,
         sections: ss.buildSectionIndex(headings.default, (k) => PAGE_LABEL.get(k), skip),
         councils: ss.buildCouncilIndex(councils.default.index),
-        donors: ss.buildDonorIndex(Object.keys(donorsA.default), Object.keys(donorsB.default), Object.keys(donorsC.default)),
+        donors: ss.buildDonorIndex(Object.keys(donorsA.default), Object.keys(donorsB.default)),
       });
     }).catch(() => {});
     const elections = Promise.all([import("../lib/electionSearch"), import("../data/electionSeatNames.json")]).then(([es, book]) => {

@@ -1,0 +1,43 @@
+// Industries checked by hand, for businesses whose Companies House codes say nothing (a holding company, a partnership that files no
+// code) or describe a side activity. Each needs a published account of what the business does, given as `evidence`; one that cannot be
+// confirmed stays blank. Keyed by company number where the registers give one, so a look-alike name cannot pick up the entry.
+// Checked 9 December 2026.
+
+const wiki = (page) => `https://en.wikipedia.org/wiki/${page}`;
+
+export const CHECKED_BY_HAND = [
+  { number: "03407696", name: "British American Tobacco", sector: "Tobacco", evidence: wiki("British_American_Tobacco") },
+  { number: "05757208", name: "Heathrow Airport Holdings", sector: "Transport & Logistics", evidence: wiki("Heathrow_Airport_Holdings") },
+  { number: "OC303525", name: "PricewaterhouseCoopers", sector: "Business & Professional Services", evidence: wiki("PwC") },
+  { name: "Ernst & Young", sector: "Business & Professional Services", evidence: wiki("Big_Four_accounting_firms") },
+  { number: "03977902", name: "Google UK", sector: "Tech & Telecoms", evidence: "https://about.google/" },
+  { number: "07042994", name: "Palantir Technologies UK", sector: "Tech & Telecoms", evidence: wiki("Palantir_Technologies") },
+  { number: "01471066", name: "Sony Music Entertainment UK", sector: "Media & Publishing", evidence: "https://www.sonymusic.co.uk/" },
+  { name: "Babcock International Group", sector: "Defence & Arms", evidence: "https://www.babcockinternational.com/" },
+  { number: "03521776", name: "Ecotricity Group", sector: "Energy & Oil/Gas", evidence: "https://ecotricity.co.uk/" },
+  { number: "01004502", name: "Trailfinders", sector: "Hospitality, Arts & Sport", evidence: "https://www.trailfinders.com/" },
+  { number: "02011009", name: "IPGL", sector: "Finance & Banking", evidence: wiki("Michael_Spencer") },
+  { number: "04987694", name: "The Cayzer Trust Company", sector: "Finance & Banking", evidence: "https://www.caledonia.com/wp-content/uploads/2024/06/5.-CTC-Signed-Accounts-2022.pdf" },
+  { number: "OC306074", name: "Fenchurch Advisory Partners", sector: "Finance & Banking", evidence: "https://fenchurchadvisory.com/" },
+  { number: "OC354497", name: "Greybull Capital", sector: "Finance & Banking", evidence: "https://mergr.com/investor/greybull-capital" },
+  { number: "OC372774", name: "Marriott Harrison", sector: "Legal Services", evidence: "https://www.sra.org.uk/consumers/register/organisation/?sraNumber=567237" },
+  { number: "03955434", name: "Centrax Industries", sector: "Chemicals & Manufacturing", evidence: "https://centraxgt.com/about-us/" },
+  { number: "00710682", name: "S Wernick & Sons (Holdings)", sector: "Construction & Property", evidence: "https://wernick.co.uk/about/" },
+  { number: "07153492", name: "Excool", sector: "Chemicals & Manufacturing", evidence: "https://new.abb.com/news/detail/134377/excool-delivers-advanced-data-center-cooling-solutions-powered-by-abb-technology" },
+  { number: "09137387", name: "Mixergy", sector: "Chemicals & Manufacturing", evidence: "https://eng.ox.ac.uk/case-studies/mixergy-paves-the-way-for-a-smarter-sustainable-energy-future" },
+  { number: "00275552", name: "Nutricia", sector: "Pharma & Healthcare", evidence: "https://www.danone.com/gb/en/brands/sn/nutricia.html" },
+  { number: "01769822", name: "Danone", sector: "Agriculture & Food", evidence: "https://www.danone.com/gb/en/group/about-us.html" },
+  { number: "00553452", name: "The Goodwood Estate", sector: "Hospitality, Arts & Sport", evidence: "https://www.goodwood.com/horseracing/about" },
+  { number: "06816897", name: "Womad Festivals", sector: "Hospitality, Arts & Sport", evidence: "https://www.britannica.com/topic/WOMAD" },
+  { name: "Hat Trick Productions", sector: "Media & Publishing", evidence: wiki("Hat_Trick_Productions") },
+  { name: "David Luxton Associates", sector: "Media & Publishing", evidence: "https://querytracker.net/agent/17461" },
+];
+
+const padded = (n) => String(n ?? "").toUpperCase().replace(/\s+/g, "").replace(/^(\d{1,7})$/, (d) => d.padStart(8, "0"));
+const plain = (name) => String(name ?? "").toLowerCase().replace(/\b(ltd|limited|plc|llp|the)\b/g, "").replace(/[^a-z0-9]/g, "");
+
+// numbers: the company numbers the registers give for this donor. By name, only the whole name will do.
+export function checkedByHand(name, numbers = []) {
+  const held = new Set(numbers.map(padded));
+  return CHECKED_BY_HAND.find((c) => (c.number && held.has(c.number)) || plain(c.name) === plain(name)) ?? null;
+}

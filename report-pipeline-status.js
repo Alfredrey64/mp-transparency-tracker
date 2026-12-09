@@ -28,7 +28,6 @@ const SCRIPTS = [
   { id: "fetch_mp_news", label: "MP news" },
   { id: "fetch_donor_sectors", label: "Donor sector tagging" },
   { id: "fetch_party_donations", label: "Party donations" },
-  { id: "fetch_party_donor_sectors", label: "Party donor sector tagging" },
   { id: "build_donor_links", label: "Which donor spellings are the same donor" },
   { id: "build_register_facts", label: "Which money records to count, and how" },
   { id: "check_donors", label: "Donations checked against Parliament's register" },

@@ -6,22 +6,27 @@
 //
 // One sector maps to at most one category — a best-fit, not an exhaustive
 // list of every plausible connection. Sectors with no sensible policy-area
-// match (e.g. "Other / Uncategorised") are left out on purpose rather than
-// forced into a category that would overstate the link.
+// match ("Other / Uncategorised", and the very mixed "Business & Professional
+// Services") are left out on purpose rather than forced into a category that
+// would overstate the link.
 const SECTOR_TO_BILL_CATEGORY = {
   "Energy & Oil/Gas": "Environment & Energy",
   "Mining & Extractives": "Environment & Energy",
+  "Water & Waste": "Environment & Energy",
   "Agriculture & Food": "Environment & Energy",
   "Tobacco": "Health",
-  "Alcohol & Gambling": "Health",
+  "Alcohol": "Health",
+  "Gambling": "Culture & Media",
   "Pharma & Healthcare": "Health",
+  "Education": "Education",
   "Construction & Property": "Housing & Communities",
-  "Retail & Consumer": "Economy & Finance",
+  "Retail & Wholesale": "Economy & Finance",
+  "Hospitality, Arts & Sport": "Culture & Media",
   "Transport & Logistics": "Transport",
   "Media & Publishing": "Culture & Media",
   "Tech & Telecoms": "Science & Tech",
   "Finance & Banking": "Economy & Finance",
-  "Legal & Professional Services": "Justice & Home Affairs",
+  "Legal Services": "Justice & Home Affairs",
   "Chemicals & Manufacturing": "Economy & Finance",
   "Defence & Arms": "Defence",
   "Trade Unions": "Work & Pensions",

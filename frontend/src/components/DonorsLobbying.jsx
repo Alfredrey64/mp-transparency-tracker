@@ -7,7 +7,7 @@ import { everydayShort } from "../lib/everyday";
 import { m as motion, AnimatePresence } from "motion/react";
 import { supabase } from "../supabaseClient";
 import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING } from "../theme";
-import { getDonorSector, sectorColor, donorSectorMetadata, industryOf, fromCompaniesHouse } from "../lib/donorSectors";
+import { getDonorSector, sectorColor, donorSectorMetadata, industryOf, labelSource } from "../lib/donorSectors";
 import { partyColour, formatDate } from "../lib/format";
 import { donorKey, bestSpelling } from "../lib/donorIdentity";
 import { uniqueEntries } from "../lib/registerRows";
@@ -242,10 +242,9 @@ export default function DonorsLobbying() {
         }}
       >
         £{Math.round(stats.taggedValue).toLocaleString()} of £{Math.round(stats.totalValue).toLocaleString()} in declared
-        donations (<strong style={{ color: COLORS.ink }}>{taggedPct}%</strong>) is confidently matched to a donor's industry
-        so far, using UK company records. The rest is made up of named individuals (deliberately not auto-matched to
-        companies, to avoid mistaking a person for an unrelated business) and donors that couldn't be confidently identified.
-        See "How this works" below for the full picture.
+        donations (<strong style={{ color: COLORS.ink }}>{taggedPct}%</strong>) is matched to a donor's industry. People are not
+        given one, and neither is a business that cannot be placed for certain. Every trade union can be placed but many companies
+        cannot, so unions look bigger beside business than they are. See "How this works" below for the full picture.
       </motion.div>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", gap: 24, marginBottom: 28 }}>
@@ -300,15 +299,7 @@ export default function DonorsLobbying() {
                       display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, width: "100%",
                       background: "none", border: "none", padding: 0, cursor: "pointer", textAlign: "left",
                     }}
-                    title={
-                      fromCompaniesHouse(d.tag)
-                        ? `Matched to ${d.tag.companyName} (Companies House ${d.tag.companyNumber}), SIC ${d.tag.sicCode}`
-                        : d.tag?.source === "known-union-list"
-                        ? "Identified from a manually curated list of known UK trade unions"
-                        : d.tag?.source === "manual-override"
-                        ? "Manually verified, automatic company matching was unreliable for this name"
-                        : "Not confidently matched to a registered company"
-                    }
+                    title={labelSource(d.tag)}
                   >
                     <div style={{ minWidth: 0 }}>
                       <div style={{ display: "flex", alignItems: "baseline", gap: 6, fontFamily: FONT_DISPLAY, fontSize: 14, color: COLORS.ink }}>
@@ -316,9 +307,9 @@ export default function DonorsLobbying() {
                         <span style={{ flexShrink: 0, color: COLORS.inkSoft, fontSize: 11 }}>{isOpen ? "▾" : "▸"}</span>
                       </div>
                       <div style={{ display: "flex", alignItems: "center", gap: 5, marginTop: 1 }}>
-                        <span style={{ width: 6, height: 6, borderRadius: "50%", background: d.tag ? sectorColor(d.tag.sector) : UNTAGGED_COLOR, flexShrink: 0 }} />
+                        <span style={{ width: 6, height: 6, borderRadius: "50%", background: industryOf(d.tag) ? sectorColor(d.tag.sector) : UNTAGGED_COLOR, flexShrink: 0 }} />
                         <span style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft }}>
-                          {d.tag?.sector ?? "Individual or unclassified"} · {d.mpCount} MP{d.mpCount === 1 ? "" : "s"}
+                          {industryOf(d.tag) ?? "Individual or unclassified"} · {d.mpCount} MP{d.mpCount === 1 ? "" : "s"}
                           {everydayShort(d.total) ? ` · ${everydayShort(d.total)}` : ""}
                         </span>
                       </div>
@@ -444,25 +435,24 @@ export default function DonorsLobbying() {
         </h2>
         <div style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft, lineHeight: 1.7 }}>
           <p style={{ marginTop: 0 }}>
-            Each declared donor is checked against UK Companies House records. If a confident match is found, the
-            company's registered industry code is mapped to one of 16 broad sectors above. This tells you what
-            industry the <em>donor</em> is in. It is not a claim about what the receiving MP believes or how they vote.
+            Every donor and payer in both money registers is looked at, and given one of about twenty broad industries only where
+            there is something solid to go on. This tells you what industry the <em>donor</em> is in. It is not a claim about what
+            the receiving MP believes or how they vote.
           </p>
           <ul style={{ margin: "0 0 12px", paddingLeft: 20 }}>
             <li style={{ marginBottom: 8 }}>
               <strong style={{ color: COLORS.ink }}>People, clubs and associations are never given an industry</strong>,
-              going by the type of donor the registers record. A business is checked against Companies House by the
-              company number the registers give, or else by the same name. It is labelled only if it is still active, is
-              not limited by guarantee, and its industry codes all point the same way. Anything uncertain is left without
-              an industry rather than guessed at.
+              going by what the registers record about them, and nor is a party&apos;s own club or premises company.
             </li>
             <li style={{ marginBottom: 8 }}>
-              <strong style={{ color: COLORS.ink }}>Only the largest ~300 donors by value have been processed</strong>{" "}
-              so far. This covers most of the money but not every entry in the register.
+              <strong style={{ color: COLORS.ink }}>A business is placed in one of three ways:</strong> the industry codes it files
+              at Companies House, if they all point the same way; what an MP wrote about a payer&apos;s business in the register;
+              or a check by hand against a published account, for firms whose codes say nothing. If two of these disagree, it is
+              left blank.
             </li>
             <li style={{ marginBottom: 8 }}>
-              <strong style={{ color: COLORS.ink }}>A company's registered industry code can be a poor proxy</strong>{" "}
-              for what a specific donation was actually for, especially for holding companies, consultancies, or PR firms.
+              <strong style={{ color: COLORS.ink }}>A company&apos;s industry can be a poor guide</strong>{" "}
+              to what a specific donation was for, especially for consultancies and investment firms.
             </li>
             <li style={{ marginBottom: 8 }}>
               Hover any donor name to see exactly which company record (or list) a tag came from.
@@ -476,8 +466,8 @@ export default function DonorsLobbying() {
 
       <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, marginTop: 14, maxWidth: "none" }}>
         As of {new Date(donorSectorMetadata.generatedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })},{" "}
-        {donorSectorMetadata.donorsTagged} of the top {donorSectorMetadata.donorsConsidered} donors have a sector tag
-        ({donorSectorMetadata.individualsSkipped} excluded as named individuals). See{" "}
+        {donorSectorMetadata.donorsTagged} of {donorSectorMetadata.donorsConsidered} donors and payers have an industry
+        ({donorSectorMetadata.individualsSkipped} are people, who are not given one). See{" "}
         <span style={{ fontWeight: 600, color: COLORS.ink }}>Data & Methodology</span> for how tagging works, and how
         often it's brought up to date.
       </div>

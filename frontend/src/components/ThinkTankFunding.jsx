@@ -9,6 +9,7 @@ import "../thinktankcards.css";
 import { useDataFile } from "../lib/useDataFile";
 import { thinkTankCharities } from "../lib/dataFiles";
 import { charityLine } from "../lib/charityView";
+import { RATINGS, RATINGS_DATED, RATINGS_URL, GRADE_MEANS, RATED, gradeOf } from "../data/thinkTankRatings";
 
 const GRADE_COLOR = {
   A: "#3F7D5C",
@@ -18,54 +19,54 @@ const GRADE_COLOR = {
   E: "#9C3B3B",
 };
 
-// A small, hand-picked sample of prominent UK think tanks with a
-// publicly available "Who Funds You?" grade — not an exhaustive or
-// systematically balanced survey. See whofundsyou.org for their full,
-// independently assessed ratings.
-const THINK_TANKS = [
+// Seven prominent think tanks looked at more closely. This site chose them; every rated think tank is listed further down.
+// `listed` is the name in the Who Funds You? table, which is where each grade comes from, so a card cannot disagree with it.
+const CASES = [
   {
     name: "Institute of Economic Affairs",
-    lean: "Free-market / right-leaning",
-    grade: "E",
-    detail: "Registered as an educational charity, which exempts it from declaring donors. Known long-term funders identified by journalists include BP (every year since 1967) and British American Tobacco; its largest known individual donor, Nigel Vinson, gave £3.7 million in 2023 alone.",
+    listed: "Institute of Economic Affairs",
+    lean: "Usually described as free-market",
+    detail: "Registered as an educational charity, which does not have to name its donors. Greenpeace's Unearthed reported that BP funded it every year from 1967 to 2018, and it has also had money from British American Tobacco. DeSmog reported that a charitable trust set up by Nigel Vinson gave it about £3.7 million in 2023.",
   },
   {
     name: "Adam Smith Institute",
-    lean: "Free-market / right-leaning",
-    grade: "E",
-    detail: "One of only four UK think tanks, out of roughly 200 assessed, that refuse to name a single donor. Rated \"highly opaque\" by the transparency watchdog Transparify.",
+    listed: "Adam Smith Institute",
+    lean: "Usually described as free-market",
+    detail: "Rated at the bottom of the scale: Who Funds You? found no information, or next to none, about who pays for its work.",
   },
   {
     name: "TaxPayers' Alliance",
-    lean: "Free-market / right-leaning",
-    grade: "E",
-    detail: "Files only abbreviated accounts at Companies House, so income and expenditure aren't disclosed in detail. Some individual UK donors have been identified (including Lord Bamford and Lord Edmiston), alongside undisclosed US funding channelled through its American fundraising arm.",
+    listed: "TaxPayers’ Alliance",
+    lean: "Usually described as free-market",
+    detail: "The accounts it filed at Companies House for 2020 to 2024 were abridged ones, which show little about its income. The Guardian reported that its American fundraising arm passed it at least $286,000 from unnamed donors between 2013 and 2016.",
   },
   {
     name: "Centre for Policy Studies",
-    lean: "Free-market / right-leaning",
-    grade: "D",
-    detail: "Rated among the least transparent UK think tanks in 2019, improving slightly to a D grade by 2023, still well below the disclosure standard of the organisations below.",
+    listed: "Centre for Policy Studies",
+    lean: "Usually described as free-market",
+    detail: "Who Funds You? moved it down from D to E in October 2026.",
   },
   {
     name: "Institute for Public Policy Research (IPPR)",
-    lean: "Progressive / left-leaning",
-    grade: "A",
+    listed: "Institute for Public Policy Research",
+    lean: "Usually described as progressive",
     detail: "Publishes a breakdown of its funders and states it never accepts money from political parties.",
   },
   {
     name: "Resolution Foundation",
-    lean: "Non-partisan (living standards focus)",
-    grade: "A",
-    detail: "Publishes its funders and describes itself as strictly non-partisan, focused on outcomes for low-to-middle income households regardless of who's in government.",
+    listed: "Resolution Foundation",
+    lean: "Describes itself as non-partisan",
+    detail: "Publishes its funders. Its work centres on households on low and middle incomes.",
   },
   {
     name: "Institute for Fiscal Studies (IFS)",
-    lean: "Non-partisan (economic analysis)",
-    grade: "A",
-    detail: "The UK's most-cited independent economic analysts. States it never accepts funding contingent on a research project reaching a particular conclusion.",
+    listed: "Institute for Fiscal Studies",
+    lean: "Describes itself as independent",
+    detail: "Widely cited for its analysis of tax and public spending. States it never accepts funding contingent on a research project reaching a particular conclusion.",
   },
 ];
+
+const THINK_TANKS = CASES.map((t) => ({ ...t, grade: gradeOf(t.listed) }));
 
 const SHORT = {"Institute of Economic Affairs": "IEA", "Adam Smith Institute": "Adam Smith Institute", "TaxPayers' Alliance": "TaxPayers' Alliance", "Centre for Policy Studies": "Centre for Policy Studies", "Institute for Public Policy Research (IPPR)": "IPPR", "Resolution Foundation": "Resolution Foundation", "Institute for Fiscal Studies (IFS)": "IFS"};
 
@@ -121,9 +122,9 @@ export default function ThinkTankFunding() {
       />
 
       <Board tiles={[
-        { label: "UK think tanks rated", value: 200, colour: "#FFB45E", sub: "by the transparency watchdog Transparify" },
-        { label: "Refuse to name a single donor", value: 4, colour: "#FF7A8A", sub: "out of those assessed" },
-        { label: "The grades they are given", value: "A to E", colour: "#6FB1FF", sub: "A is open, E is undisclosed" },
+        { label: "UK think tanks rated", value: RATED, colour: "#FFB45E", sub: `by Who Funds You?, ${RATINGS_DATED}` },
+        { label: "Name every larger funder", value: RATINGS.A.length, colour: "#6FD6A8", sub: "graded A" },
+        { label: "Name none, or next to none", value: RATINGS.E.length, colour: "#FF7A8A", sub: "graded E" },
       ]} />
 
       <Why icon={IconThinkTank} colour="#9C6B30">
@@ -136,9 +137,8 @@ export default function ThinkTankFunding() {
         <div className="st-split" data-flip="0">
           <div className="st-prose" style={{ "--tc": "#5A7FA6" }}>
             <p>
-              Think tanks research questions such as the economy, health, immigration or climate. Some are independent researchers with no fixed agenda. Others exist
-              largely to make a particular industry's or ideology's case sound like neutral expert analysis. That is why who funds one matters: it is one of the few
-              clues to which kind you are looking at.
+              Think tanks research questions such as the economy, health, immigration or climate. Some set out to answer a question. Others set out to argue a case.
+              Who funds one is among the few clues to which you are looking at, and it is worth asking of every think tank, whatever its politics.
             </p>
           </div>
           <div className="st-prose" style={{ "--tc": "#5A7FA6" }}>
@@ -161,9 +161,9 @@ export default function ThinkTankFunding() {
       <Chapter n={3} title="Who Funds You?: an independent scorecard, not ours" colour="#3F7D5C" lede="Rather than judge any organisation's transparency ourselves, every grade here is taken directly from an independent project.">
         <div className="st-prose" style={{ "--tc": "#3F7D5C" }}>
           <p>
-            <a href="https://whofundsyou.org/" target="_blank" rel="noreferrer" style={{ fontWeight: 700 }}>Who Funds You?</a> has assessed UK think tanks and campaign groups
-            on an A (fully transparent) to E (undisclosed) scale since 2011. It ran a comprehensive annual review through 2024; funding constraints mean it now runs
-            rolling, risk-based updates rather than reassessing everyone every year, so a rating here may be a couple of years old for some organisations.
+            <a href="https://whofundsyou.org/" target="_blank" rel="noreferrer" style={{ fontWeight: 700 }}>Who Funds You?</a> rates how openly UK think tanks name their
+            funders, from A (open) to E (undisclosed). From 2019 to 2024 it assessed as many as it could. It now concentrates on the most influential and on those
+            that have changed, so some ratings are older than others.
           </p>
           <p>
             A poor grade is not proof that a specific claim from that organisation is wrong, but it does mean their independence can't be checked the way a party
@@ -172,14 +172,29 @@ export default function ThinkTankFunding() {
         </div>
       </Chapter>
 
-      <Chapter n={4} title="A sample, across the spectrum" colour="#E8741A" lede="Seven prominent UK think tanks with a published Who Funds You? grade: three free-market organisations rated poorly, one left-leaning and two non-partisan organisations rated highly. A hand-picked sample to illustrate the range, not a comprehensive or systematically balanced survey.">
+      <Chapter n={4} title="Seven you may have heard from" colour="#E8741A" lede="Seven prominent think tanks, looked at more closely. This site picked them, so they are not a picture of the whole field: how well they score says nothing about their side of politics. Every rated think tank is listed next.">
         <Visual><Ladder tanks={ladder} /></Visual>
         <ul className="st-case-grid">
           {THINK_TANKS.map((t, i) => <TankCard key={t.name} t={t} i={i} charity={charities?.[t.name]} />)}
         </ul>
       </Chapter>
 
-      <Chapter n={5} title="Why this matters for what you see on the news" colour="#9C6B30" lede="A think tank fellow introduced on air as an 'independent' or 'leading' analyst is giving their institution's view a platform without the audience necessarily knowing who funds it.">
+      <Chapter n={5} title="Every rating" colour="#5A7FA6" lede={`All ${RATED} think tanks on the Who Funds You? table as of ${RATINGS_DATED}, with nothing left out. Groups of many political views appear at more than one grade.`}>
+        <ul className="tt-all">
+          {Object.entries(RATINGS).map(([grade, names]) => (
+            <li key={grade} style={{ "--tc": GRADE_COLOR[grade] }}>
+              <h3><span>{grade}</span><small>{names.length} {names.length === 1 ? "think tank" : "think tanks"}</small></h3>
+              <p>{GRADE_MEANS[grade]}.</p>
+              <ul>{names.map((name) => <li key={name}>{name}</li>)}</ul>
+            </li>
+          ))}
+        </ul>
+        <p className="tt-all-source">
+          Source: <a href={RATINGS_URL} target="_blank" rel="noreferrer">Who Funds You? ratings<span className="sr-only"> (opens in a new tab)</span></a>. A rating describes openness about money, not the quality of anyone's research.
+        </p>
+      </Chapter>
+
+      <Chapter n={6} title="Why this matters for what you see on the news" colour="#9C6B30" lede="A think tank fellow introduced on air as an 'independent' or 'leading' analyst is giving their institution's view a platform without the audience necessarily knowing who funds it.">
         <Cards items={[
           { icon: IconBroadcast, colour: "#5A7FA6", title: "The same gap as on air", text: "It sits right alongside the questions raised on the Media Literacy page about who's regulated to be impartial and who isn't." },
           { icon: IconQuestion, colour: "#9C6B30", title: "A grade is a prompt, not a verdict", text: "Knowing an organisation's transparency grade doesn't tell you whether a specific argument is right or wrong." },

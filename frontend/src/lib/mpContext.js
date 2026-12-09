@@ -39,6 +39,7 @@ const DEPARTMENTS = [
   [/environment, food/i, "Farming, food, water, flooding and the natural environment."],
   [/energy security/i, "Energy supply and bills, and the move to net zero."],
   [/business and trade/i, "Business support, trade deals and consumer rules."],
+  [/business, innovation/i, "Business support, trade deals, consumer rules, science and research."],
   [/culture, media/i, "Arts, sport, broadcasting, tourism and the digital economy."],
   [/science, innovation/i, "Science, research, technology and digital services."],
   [/defence/i, "The armed forces and the defence of the UK."],

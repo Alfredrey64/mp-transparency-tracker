@@ -281,7 +281,7 @@ export default function Methodology({ onNavigate }) {
               name="UK Companies House API"
               url="https://developer.company-information.service.gov.uk/"
               auth="Free API key"
-              use="Matches declared donor names to registered UK companies, to tag donations by industry sector and link to the official company record."
+              use="Matches donors and payers to registered UK companies, reads the industry codes each company files, and links to the official record."
             />
             <SourceRow
               name="Full Fact: Government Tracker"
@@ -391,14 +391,17 @@ export default function Methodology({ onNavigate }) {
               publish enough to do it, and a few spellings of one donor may still be listed separately.
             </CaveatItem>
             <CaveatItem>
-              <strong>Donor industry tagging (Donors & Lobbying, Companies House):</strong> the type of donor the
-              registers record comes first, so a person, a club or an association is never given an industry. A business
-              is matched to a company by the company number the registers give, if the names agree, and otherwise only if
-              the name is the same. It is labelled only if it is still active, is not a company limited by guarantee (as
-              clubs and campaigns usually are), and its industry codes all point the same way, ignoring vague ones such as
-              "other services". Anything else is left without an industry, and a few well-known bodies are set by hand.
-              Only the largest donors by value have been processed so far, and a company's registered industry code can
-              be a poor proxy for what a specific donation was actually for.
+              <strong>Donor industry tagging (Donors & Lobbying and party funding):</strong> every donor and payer in both
+              money registers is looked at. What the registers record comes first, so a person, a club or an association is
+              never given an industry. A business is matched to a company by the company number the registers give, if the
+              names agree, and otherwise only by the same name where the name or the register says it is a company. It is
+              labelled from its industry codes if they all point the same way, ignoring vague ones such as "other services",
+              and never if it is limited by guarantee (as clubs and campaigns usually are) or is a party&apos;s own club. What
+              an MP wrote about a payer&apos;s business is used where it names one industry plainly. Firms whose codes say
+              nothing are checked by hand against a published account. Where two of these disagree, or nothing is solid, the
+              donor is left without an industry. Every trade union can be placed but many companies cannot, so unions look
+              bigger beside business than they are, and a company&apos;s registered industry can be a poor guide to what a
+              particular donation was for.
             </CaveatItem>
             <CaveatItem>
               <strong>Bill-to-vote matching (Voting Records & Bills):</strong> bills and Commons divisions come from

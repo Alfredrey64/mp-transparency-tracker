@@ -35,10 +35,15 @@ const compatible = (a, b) => {
   return true;
 };
 
-// The key a name is grouped by, given the saved links (the pages do the same in frontend/src/lib/donorIdentity.js).
-export const donorKeyWith = (links) => (name) => {
-  const { full, short } = readName(name);
-  return links[full] ?? links[short] ?? short;
+// The key a name is grouped by, given the saved links and the spellings joined by hand (the pages do the same in
+// frontend/src/lib/donorIdentity.js).
+export const donorKeyWith = (links, sameDonor = []) => {
+  const own = (name) => {
+    const { full, short } = readName(name);
+    return links[full] ?? links[short] ?? short;
+  };
+  const hand = new Map(sameDonor.map(([from, to]) => [own(from), own(to)]));
+  return (name) => hand.get(own(name)) ?? own(name);
 };
 
 // records: [{ name, individual, companyNumber }], one for every time a name appears. Returns { [key]: groupKey }.

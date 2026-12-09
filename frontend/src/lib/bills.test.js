@@ -7,6 +7,12 @@ describe("categoriseBill", () => {
     expect(categoriseBill({ sponsoring_department: "HM Treasury" }).label).toBe("Economy & Finance");
   });
 
+  it("follows the departments' current names", () => {
+    expect(categoriseBill({ sponsoring_department: "Department for Business, Innovation, Science and Trade" }).label).toBe("Economy & Finance");
+    expect(categoriseBill({ sponsoring_department: "Department for Digital, Culture, Media and Sport" }).label).toBe("Culture & Media");
+    expect(categoriseBill({ sponsoring_department: "Department for Science, Innovation and Technology" }).label).toBe("Science & Tech");
+  });
+
   it("matches case-insensitively", () => {
     expect(categoriseBill({ sponsoring_department: "department of health and social care" }).label).toBe("Health");
   });

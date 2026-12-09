@@ -6,7 +6,7 @@ import { partyConcentrationMeaning } from "../lib/moneyMeaning";
 import { m as motion, AnimatePresence } from "motion/react";
 import { supabase } from "../supabaseClient";
 import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, readable } from "../theme";
-import { getPartyDonorSector, sectorColor, partyDonorSectorMetadata, industryOf } from "../lib/donorSectors";
+import { getDonorSector, sectorColor, donorSectorMetadata, industryOf } from "../lib/donorSectors";
 import { getDonorProfile, publicFundDescription } from "../lib/donorProfiles";
 import { donorKey, bestSpelling } from "../lib/donorIdentity";
 import { fetchAllRows } from "../lib/supabasePagination";
@@ -27,7 +27,7 @@ import { canonicalParty } from "../lib/donorParty";
 import { addFact, dateSpan, typeSummary, ecRecordUrl, companiesHouseUrl } from "../lib/donorFacts";
 import LEADERS from "../data/partyLeaders.json";
 import "../partyfinances.css";
-import { byDonorType } from "../lib/donorTypes";
+import { byDonorType, typeOfStatus } from "../lib/donorTypes";
 
 // The Electoral Commission's own party names don't always match the short
 // forms used elsewhere on this site (party_colour on politicians comes from
@@ -137,7 +137,7 @@ function PartyCard({ p, i, isOpen, onToggle }) {
           <motion.div id={panelId} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={FOLD} style={{ overflow: "hidden" }}>
             {p.donors.length > 0 && <ol className="pf-donors">
               {p.donors.map((d, idx) => {
-                const tag = getPartyDonorSector(d.name);
+                const tag = getDonorSector(d.name);
                 const profile = getDonorProfile(d.name);
                 const description = profile?.description ?? (d.status === "Public Fund" ? publicFundDescription(d.name) : null);
                 const badgeColor = d.status === "Public Fund" ? COLORS.accent : tag ? sectorColor(tag.sector) : NEUTRAL_TAG_COLOR;
@@ -207,6 +207,8 @@ export default function PartyFinances() {
 
     let totalValue = 0;
     let taggedValue = 0;
+    let companyValue = 0;
+    let companyTagged = 0;
     const partyTotals = new Map();
     const partyDonors = new Map(); // party -> Map(donorKey -> {name, total})
     const sectorTotals = new Map();
@@ -245,7 +247,11 @@ export default function PartyFinances() {
       given.set(row.party_name, (given.get(row.party_name) ?? 0) + value);
       givingBy.set(donorGroupKey, given);
 
-      const sector = industryOf(getPartyDonorSector(rawName));
+      const sector = industryOf(getDonorSector(rawName));
+      if (typeOfStatus(row.donor_status) === "company") {
+        companyValue += value;
+        if (sector) companyTagged += value;
+      }
       if (sector) {
         taggedValue += value;
         sectorTotals.set(sector, (sectorTotals.get(sector) ?? 0) + value);
@@ -270,7 +276,7 @@ export default function PartyFinances() {
 
     const publicValue = parties.reduce((n, p) => n + p.publicMoney.reduce((m, x) => m + x.total, 0), 0);
     const types = byDonorType(year.rows.filter((row) => !isPublicMoney(row) && donorKey(row.donor_name.trim())));
-    return { totalValue, publicValue, taggedValue, parties, sectorBars, types, to: year.to };
+    return { totalValue, publicValue, taggedValue, companyValue, companyTagged, parties, sectorBars, types, to: year.to };
   }, [rows]);
 
   if (!stats) {
@@ -374,7 +380,7 @@ export default function PartyFinances() {
           </div>
           <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 12 }}>
             {stats.totalValue > 0
-              ? `£${Math.round(stats.taggedValue).toLocaleString()} of £${Math.round(stats.totalValue).toLocaleString()} confidently matched to an industry (${taggedPct}%): the rest is people, clubs, and businesses whose industry cannot be told for certain.`
+              ? `£${Math.round(stats.taggedValue).toLocaleString()} of £${Math.round(stats.totalValue).toLocaleString()} matched to an industry (${taggedPct}%): the rest is people, clubs, and businesses whose industry cannot be told for certain. Every trade union can be placed but only ${Math.round((stats.companyTagged / Math.max(1, stats.companyValue)) * 100)}% of the money from companies can, so unions look bigger here beside business than they are.`
               : "Across all parties, where confidently identifiable"}
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -435,11 +441,10 @@ export default function PartyFinances() {
         {stats.parties.map((p, i) => <PartyCard key={p.name} p={p} i={i} isOpen={expandedParty === p.name} onToggle={() => withScrollPreserved(() => setExpandedParty(expandedParty === p.name ? null : p.name))} />)}
       </div>
 
-      {partyDonorSectorMetadata.generatedAt && (
+      {donorSectorMetadata.generatedAt && (
         <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, marginTop: 14, maxWidth: "none" }}>
-          Sector tags generated {new Date(partyDonorSectorMetadata.generatedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} ·{" "}
-          {partyDonorSectorMetadata.donorsTagged} of {partyDonorSectorMetadata.donorsConsidered} top donors tagged.
-          This is a snapshot, not a live feed.
+          Industries last checked {new Date(donorSectorMetadata.generatedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}.
+          A donor has the same industry wherever it appears on the site.
         </div>
       )}
       </div>
