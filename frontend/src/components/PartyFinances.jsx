@@ -19,6 +19,7 @@ import { withScrollPreserved } from "../lib/preserveScroll";
 import { IconPartyFinance } from "./icons";
 import Loading from "./Loading";
 import { FOLD } from "../lib/foldMotion";
+import { useProgressiveRows } from "../lib/useProgressiveRows";
 import PartyFlag from "./PartyFlag";
 import LeaderPortrait from "./LeaderPortrait";
 import { FLAG_OF } from "../lib/partyFlags";
@@ -106,6 +107,9 @@ function PartyCard({ p, i, isOpen, onToggle }) {
   const brand = /^#[0-9a-f]{6}$/i.test(p.color) ? p.color : "#5B6577";
   const b = bannerColours(brand);
   const panelId = `pf-${i}`;
+  // A party with hundreds of donors draws the first few as the card opens and the rest once it has finished opening (see useProgressiveRows).
+  const [settled, setSettled] = useState(false);
+  const [shown, resetShown] = useProgressiveRows(p.donors.length, { ready: isOpen && settled });
   return (
     <motion.article
       layout="position"
@@ -132,11 +136,11 @@ function PartyCard({ p, i, isOpen, onToggle }) {
         </h3>
         {leader && <LeaderPortrait leader={leader} />}
       </header>
-      <AnimatePresence initial={false}>
+      <AnimatePresence initial={false} onExitComplete={() => { setSettled(false); resetShown(); }}>
         {isOpen && (
-          <motion.div id={panelId} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={FOLD} style={{ overflow: "hidden" }}>
+          <motion.div id={panelId} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={FOLD} style={{ overflow: "hidden" }} onAnimationComplete={() => setSettled(true)}>
             {p.donors.length > 0 && <ol className="pf-donors">
-              {p.donors.map((d, idx) => {
+              {p.donors.slice(0, shown).map((d, idx) => {
                 const tag = getDonorSector(d.name);
                 const profile = getDonorProfile(d.name);
                 const description = profile?.description ?? (d.status === "Public Fund" ? publicFundDescription(d.name) : null);
