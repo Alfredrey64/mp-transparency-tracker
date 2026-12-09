@@ -33,6 +33,8 @@
 .as-tile small { font: 500 12px/1.4 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .as-parties { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .as-parties li { display: grid; grid-template-columns: 12px minmax(80px, 150px) minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 4px; }
+/* Narrow phones: the name and the count share the first line and the bar runs under them, instead of being squeezed to nothing between them. */
+@media (max-width: 480px) { .as-parties li { grid-template-columns: 12px minmax(0, 1fr) auto; } .as-track { grid-column: 2 / -1; order: 4; } }
 .as-dot { width: 12px; height: 12px; border-radius: 4px; background: var(--pc); }
 .as-parties b { font: 700 13.5px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .as-track { height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--pc) 14%, var(--c-paper)); overflow: hidden; }

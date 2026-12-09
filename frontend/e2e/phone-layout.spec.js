@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { LOADERS } from "../src/pageLoaders.js";
-import { findClipped } from "./clipCheck.js";
+import { findClipped, findCollapsedBars } from "./clipCheck.js";
 
 // Every page the site can show, plus the home page and the two that are not lazy-loaded.
 const PAGES = ["home", "list", "partymatch", ...Object.keys(LOADERS)].filter((p, i, all) => all.indexOf(p) === i);
@@ -41,6 +41,7 @@ for (const width of WIDTHS) {
         await page.waitForTimeout(900);
         const clipped = (await page.evaluate(findClipped)).filter((c) => c.over < 5000).map((c) => `${c.kind} by ${c.by}: ${c.el} "${c.text}" (${c.over}px)`);
         expect(clipped, "content cut off or off screen").toEqual([]);
+        expect(await page.evaluate(findCollapsedBars), "a bar squeezed to nothing").toEqual([]);
         expect(m.scrollY, "page should open at the top").toBe(0);
         expect(m.h1s, "each page has one main heading").toBe(1);
         expect(errors, "no uncaught errors").toEqual([]);

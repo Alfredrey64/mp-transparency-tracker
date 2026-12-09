@@ -48,3 +48,20 @@ export function findClipped(reportScroll = false) {
   }
   return found;
 }
+
+// Runs inside the page too (one self-contained function). Finds a bar, track or meter that has been squeezed to nothing inside a box that is plainly wide enough: the fault that
+// left the party bars on the Councils page, the area summary and the council complaints chart invisible on a phone. Reports up to five.
+export function findCollapsedBars() {
+  const out = [];
+  const tag = (el) => `${el.tagName.toLowerCase()}${typeof el.className === "string" && el.className ? "." + el.className.trim().split(/\s+/).slice(0, 2).join(".") : ""}`;
+  for (const el of document.querySelectorAll("[class*='bar'], [class*='track'], [class*='meter']")) {
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 || r.height < 3) continue; // a zero-width element that is taller than 3px and has a visible parent track
+    const p = el.parentElement;
+    if (!p) continue;
+    const pr = p.getBoundingClientRect();
+    if (pr.width < 40 || getComputedStyle(el).display === "none" || el.closest("[aria-hidden='true'], [hidden]")) continue;
+    out.push(`${tag(el)} is 0px wide inside ${tag(p)} (${Math.round(pr.width)}px)`);
+  }
+  return out.slice(0, 5);
+}

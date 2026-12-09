@@ -180,13 +180,14 @@
 .st-sources li { display: grid; gap: 2px; padding: 12px 16px; border-radius: 16px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); }
 .st-sources a { font: 700 15px/1.4 "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, #1E4FB8 85%, var(--c-ink)); overflow-wrap: anywhere; }
 .st-sources span { font: 400 14px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-@media (max-width: 760px) { .st-bars li { grid-template-columns: minmax(0, 1fr) auto; } .st-bars-track { grid-column: 1 / -1; order: 3; } .st-compare { grid-template-columns: minmax(0, 1fr); } }
+/* On a phone the value column may take at most 55% of the row and wrap, so a long value ("19.3 per 100,000 (similar: 10.2)") cannot squeeze the name to nothing and print over it. */
+@media (max-width: 760px) { .st-bars li { grid-template-columns: minmax(0, 1fr) fit-content(55%); } .st-bars li > b { white-space: normal; } .st-bars-track { grid-column: 1 / -1; order: 3; } .st-compare { grid-template-columns: minmax(0, 1fr); } }
 /* Every row of a bar chart shares one set of columns, so the bars all start and end in the same place: with a column of its own per row, a two-figure value ("54") left a shorter track than a one-figure one ("8"). */
 @supports (grid-template-columns: subgrid) {
   .st-bars { grid-template-columns: minmax(120px, 230px) minmax(0, 1fr) auto; column-gap: 16px; }
   .st-bars li { grid-template-columns: subgrid; grid-column: 1 / -1; }
   .st-bars li > b { justify-self: end; text-align: right; }
-  @media (max-width: 760px) { .st-bars { grid-template-columns: minmax(0, 1fr) auto; } }
+  @media (max-width: 760px) { .st-bars { grid-template-columns: minmax(0, 1fr) fit-content(55%); } }
 }
 .st-chips-fig { margin: 0; padding: clamp(14px, 2.4vw, 22px); border-radius: 22px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1); }
 .st-chips { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 10px; }

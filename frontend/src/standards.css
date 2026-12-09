@@ -19,6 +19,6 @@
 
 @media (max-width: 560px) {
   /* The outcome tag is a clear pill on the same left edge as the name, and a face with no photo gets a soft circle. */
-  .sr-who > span { background: color-mix(in srgb, currentColor 12%, var(--c-paper-card)) !important; border-color: color-mix(in srgb, currentColor 40%, transparent) !important; margin-left: 0; }
+  .sr-who > span { max-width: 100%; white-space: normal !important; overflow-wrap: anywhere; background: color-mix(in srgb, currentColor 12%, var(--c-paper-card)) !important; border-color: color-mix(in srgb, currentColor 40%, transparent) !important; margin-left: 0; }
   div.sr-avatar { background: color-mix(in srgb, var(--c-ink-soft) 16%, var(--c-paper-card)) !important; }
 }
