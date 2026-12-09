@@ -13,35 +13,17 @@ import Loading from "./Loading";
 import DownloadCsvButton from "./DownloadCsvButton";
 import { GlanceCard, YearColumns } from "./Glance";
 import "../standards.css";
+import { outcomeFor } from "../lib/standardsOutcome";
 
 // A hand-written entry wins; otherwise the wording read out of the report itself by fetch-standards-details.js.
 const detailFor = (id) => MANUAL_DETAILS[String(id)] ?? AUTO_DETAILS[String(id)] ?? null;
 
+// The words come from lib/standardsOutcome; only the colour is decided here.
+const OUTCOME_COLOUR = { suspension: "#B5533C", apology: "#8A6D1F", "pass-revoked": "#9C3B3B", censured: "#8A6D1F", "no-action": "#4C7A6B", "no-sanction-possible": "#8A6D1F", "no-breach": "#4C7A6B" };
+
 function classifyOutcome(detail) {
-  if (!detail) return null;
-  const s = detail.sanction.toLowerCase();
-  if (s.includes("resigned") || s.includes("stood down") || s.includes("by-election")) {
-    return { label: "Resigned / Stood Down", color: readable("#9C3B3B") };
-  }
-  if (s.includes("recall petition") && s.includes("lost his seat")) {
-    return { label: "Recalled", color: readable("#9C3B3B") };
-  }
-  if (s.includes("recall petition") && s.includes("succeeded")) {
-    return { label: "Recalled", color: readable("#9C3B3B") };
-  }
-  if (s.includes("revoked")) {
-    return { label: "Pass Revoked", color: readable("#9C3B3B") };
-  }
-  if (s.includes("suspen")) {
-    return { label: "Suspended", color: readable("#B5533C") };
-  }
-  if (s.includes("no sanction") || s.includes("no further sanction") || s.includes("no further action")) {
-    return { label: "No Sanction", color: readable("#4C7A6B") };
-  }
-  if (s.includes("apolog") || s.includes("briefing")) {
-    return { label: "Apology Required", color: readable("#8A6D1F") };
-  }
-  return { label: "Committee Finding", color: COLORS.inkSoft };
+  const outcome = outcomeFor(detail);
+  return outcome && { ...outcome, color: readable(outcome.after ? "#9C3B3B" : OUTCOME_COLOUR[outcome.key]) };
 }
 
 function OutcomeBadge({ outcome }) {
@@ -244,8 +226,8 @@ export default function StandardsReports({ onSelectPolitician }) {
     reports.forEach((r) => {
       const detail = detailFor(r.id);
       const outcome = classifyOutcome(detail);
-      if (outcome?.label === "Suspended") suspended += 1;
-      if (outcome?.label === "Resigned / Stood Down" || outcome?.label === "Recalled") resigned += 1;
+      if (outcome?.key === "suspension") suspended += 1;
+      if (outcome?.after) resigned += 1;
     });
     return { total: reports.length, suspended, resigned };
   }, [reports]);
@@ -295,8 +277,8 @@ export default function StandardsReports({ onSelectPolitician }) {
       {(stats || pending) && (
         <div className="box-row" style={{ "--n": 3, "--min": "100px", "--gap": "12px", marginTop: 24, marginBottom: 20, visibility: pending ? "hidden" : undefined }}>
           <StatCard value={(stats ?? NO_STATS).total} label="Reports on record" color={COLORS.accent} index={0} />
-          <StatCard value={(stats ?? NO_STATS).suspended} label="Ended in suspension" color="#B5533C" index={1} />
-          <StatCard value={(stats ?? NO_STATS).resigned} label="Resigned or recalled" color="#9C3B3B" index={2} />
+          <StatCard value={(stats ?? NO_STATS).suspended} label="Suspension recommended" color="#B5533C" index={1} />
+          <StatCard value={(stats ?? NO_STATS).resigned} label="Then left the Commons" color="#9C3B3B" index={2} />
         </div>
       )}
 
@@ -315,7 +297,8 @@ export default function StandardsReports({ onSelectPolitician }) {
         This isn't every allegation or every investigation: most complaints to the Parliamentary Commissioner for
         Standards are resolved informally and never become a public report. This is specifically the committee's
         formal, published findings, which only happen for the more serious cases. A report appearing here is a
-        matter of public record, not an accusation from this site.
+        matter of public record, not an accusation from this site. A report does not always find that a rule was
+        broken, so read the outcome on each one. Where a card has no summary, open the report itself.
       </div>
 
       <div style={{ display: "flex", gap: 14, flexWrap: "wrap", alignItems: "center", marginBottom: 24 }}>

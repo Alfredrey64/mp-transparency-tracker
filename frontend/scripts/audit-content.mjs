@@ -1,7 +1,8 @@
-// A weekly check on whether what the site says is still sound. It looks for four things a person would otherwise have to notice by chance:
+// A weekly check on whether what the site says is still sound. It looks for things a person would otherwise have to notice by chance:
 //   - pages of facts (components/explainers) whose figures were last checked against their sources more than 60 days ago,
 //   - saved data (src/data) that has stopped being rebuilt,
 //   - source links on those pages that have disappeared,
+//   - bills, standards reports, votes, committees and offices the site has sorted or labelled that nobody has checked (scripts/sorting-checks.mjs),
 //   - newer editions of the few sources a build script reads from a fixed address (a script that names one year's file would otherwise report "no change" forever).
 // It prints a report and exits with 1 if there is anything to look at. The weekly workflow (.github/workflows/content-check.yml) opens an issue from it.
 //
@@ -14,6 +15,7 @@ import { parseLongDate, staleExplainers, staleData, staleCheckedConstants, handK
 import { DUE } from "./content-ledger.mjs";
 import { readName } from "../src/lib/donorNameRules.js";
 import { HAND_KEPT } from "./hand-kept.mjs";
+import { sortingFindings } from "./sorting-checks.mjs";
 import { fromHereDue } from "./from-here.mjs";
 import { yearlyOnsEditions, pinnedOnsFiles, newestOnsEdition, hbaiEndYear, pinnedHbaiSlug, newestHbaiSlug, pinnedSipriYear, newestSipriYear, editionFinding } from "./source-editions-lib.mjs";
 
@@ -167,24 +169,75 @@ async function newEditions() {
   }
   return out;
 }
-// Individuals who have given £100,000 or more but have no profile yet. Needs the data service's address and a read key in the environment (the weekly workflow
-// supplies them); without them the section says so instead of quietly passing.
+// The data service's address and a read key: the weekly workflow supplies them, and on this computer the site's own public ones in .env will do.
+function database() {
+  let url = process.env.SUPABASE_URL, key = process.env.SUPABASE_KEY;
+  if (!url || !key) {
+    try {
+      const env = fs.readFileSync(path.join(here, "../.env"), "utf8");
+      const value = (name) => new RegExp(`^${name}=["']?([^"'\\r\\n]+)`, "m").exec(env)?.[1];
+      url = value("VITE_SUPABASE_URL");
+      key = value("VITE_SUPABASE_ANON_KEY");
+    } catch { /* no .env here */ }
+  }
+  return url && key ? { url, key } : null;
+}
+async function rowsFrom({ url, key }, query) {
+  const rows = [];
+  for (let from = 0; ; from += 1000) {
+    const res = await fetch(`${url}/rest/v1/${query}`, { headers: { apikey: key, Authorization: `Bearer ${key}`, Range: `${from}-${from + 999}`, "Range-Unit": "items" } });
+    if (!res.ok) throw new Error(`answered ${res.status}`);
+    const page = await res.json();
+    rows.push(...page);
+    if (page.length < 1000) return rows;
+  }
+}
+
+// The titles of Commons votes held in the last 45 days, from Parliament's votes service.
+async function recentDivisions() {
+  const since = new Date(now - 45 * 86400000).toISOString().slice(0, 10);
+  const titles = [];
+  for (let skip = 0; ; skip += 25) {
+    const got = await ask(`https://commonsvotes-api.parliament.uk/data/divisions.json/search?queryParameters.startDate=${since}&queryParameters.take=25&queryParameters.skip=${skip}`);
+    if (got.failed) throw new Error(`the votes service ${got.failed}`);
+    titles.push(...got.body.map((d) => d.Title));
+    if (got.body.length < 25) return titles;
+  }
+}
+
+// Everything the site labels by rule, checked against what is there now (scripts/sorting-checks.mjs).
+async function sorting() {
+  const db = database();
+  if (!db) return [{ name: "Labels and categories", problem: "could not be checked because there is no data service address and key here." }];
+  const json = (f) => JSON.parse(fs.readFileSync(path.join(here, f), "utf8"));
+  const out = [];
+  const input = { reviewedBills: json("reviewed-bills.json"), reviewed: json("reviewed-sorting.json"), standardsEntries: json("../src/data/standardsReportDetails.json") };
+  const sources = {
+    bills: () => rowsFrom(db, "bills?select=short_title,sponsoring_department&order=id.asc"),
+    standards: () => rowsFrom(db, "standards_reports?select=id,extracted_name,publication_date&order=id.asc"),
+    committees: async () => (await rowsFrom(db, "committees?select=name&order=name.asc")).map((r) => r.name),
+    offices: async () => (await rowsFrom(db, "politicians?select=cabinet_role&cabinet_role=not.is.null&order=id.asc")).map((r) => r.cabinet_role),
+    categories: async () => (await rowsFrom(db, "financial_interests?select=category&order=id.asc")).map((r) => r.category),
+    donationTypes: async () => (await rowsFrom(db, "party_donations?select=donation_type&order=id.asc")).map((r) => r.donation_type),
+    divisions: recentDivisions,
+  };
+  for (const [name, load] of Object.entries(sources)) {
+    try { input[name] = await load(); } catch (e) { out.push({ name: `Labels: ${name}`, problem: `could not be checked (${e.message}).` }); }
+  }
+  return [...out, ...sortingFindings(input)];
+}
+
+// Individuals who have given £100,000 or more but have no profile yet. Without the data service the section says so instead of quietly passing.
 async function donorGaps() {
-  const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_KEY;
-  if (!url || !key) return [{ name: "Donor profiles", problem: "could not be checked because SUPABASE_URL and SUPABASE_KEY are not set here." }];
+  const db = database();
+  if (!db) return [{ name: "Donor profiles", problem: "could not be checked because there is no data service address and key here." }];
   try {
-    const rows = [];
-    for (let from = 0; ; from += 1000) {
-      const res = await fetch(`${url}/rest/v1/party_donations?select=donor_name,donor_status,value&donor_status=eq.Individual&order=id.asc`, { headers: { apikey: key, Authorization: `Bearer ${key}`, Range: `${from}-${from + 999}`, "Range-Unit": "items" } });
-      if (!res.ok) throw new Error(`answered ${res.status}`);
-      const page = await res.json();
-      rows.push(...page);
-      if (page.length < 1000) break;
-    }
+    const rows = await rowsFrom(db, "party_donations?select=donor_name,donor_status,value&donor_status=eq.Individual&order=id.asc");
     return donorsWithoutProfile(rows, JSON.parse(read("donorProfiles.json")), (name) => readName(name, { person: true }).short);
   } catch (e) { return [{ name: "Donor profiles", problem: `could not be checked (${e.message}).` }]; }
 }
 const donorGapList = process.argv.includes("--no-links") ? [] : await donorGaps();
+const sortingList = process.argv.includes("--no-links") ? [] : await sorting();
 const editions = process.argv.includes("--no-links") ? [] : await newEditions();
 
 const { text, total } = report([
@@ -195,6 +248,7 @@ const { text, total } = report([
   ["Facts with a built-in end date", [...moving, ...dueDates(DUE, now)]],
   ["Newer editions the site is not reading yet", editions],
   ["Big individual donors with no profile yet", donorGapList],
+  ["Labels and categories to check", sortingList],
   ["Source links that have gone", brokenLinks(links)],
 ]);
 console.log(text);

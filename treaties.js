@@ -14,9 +14,14 @@ const day = (iso) => (iso ? String(iso).slice(0, 10) : null);
 export const STATUS = { NotConcluded: "open", CanRatify: "clear", CantRatify: "withdrawn" };
 
 // "Agreement, done at Paris on 13 November 2025, between ..." -> "Agreement". "Exchange of Notes ..." and "Memorandum of Understanding ..." likewise.
+// The sort of document, from the first such word in its official name: "Comprehensive Economic and Trade Agreement" is an agreement, "Protocol amending
+// the Convention" a protocol. So the count by kind does not split one kind into many names.
+const KINDS = [[/exchange of letters/i, "Exchange of Letters"], [/exchange of notes/i, "Exchange of Notes"], [/memorandum/i, "Memorandum"], [/\bdecision\b/i, "Decision"], [/\bamendments?\b/i, "Amendment"], [/\bprotocol\b/i, "Protocol"], [/\bconvention\b/i, "Convention"], [/\bagreement\b/i, "Agreement"], [/\bconstitution\b/i, "Constitution"], [/\bcharter\b/i, "Charter"]];
+
 export function kindOf(name) {
-  const first = String(name ?? "").split(/,|\bdone at\b/i)[0].trim();
-  return first && first.length <= 60 ? first : "Treaty";
+  const first = String(name ?? "").split(/,|\bdone at\b/i)[0];
+  const found = KINDS.map(([re, kind]) => [first.search(re), kind]).filter(([at]) => at >= 0).sort((a, b) => a[0] - b[0]);
+  return found[0]?.[1] ?? "Treaty";
 }
 
 const STEP_LABELS = [

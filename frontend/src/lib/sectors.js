@@ -7,6 +7,7 @@
 // words as well. Real titles that were once sorted wrongly are kept in sectors.test.js: add any new mistake there.
 
 import { SUBJECT_COLOUR as C } from "./subjectColours";
+import { categoriseBill } from "./bills";
 
 export const SECTORS = [
   { key: "health", label: "Health and care", colour: C.health, re: /\b(health|nhs|hospitals?\b|hospice\w*|medical|medicine|patients?|mental|autism|adhd|cancers?|breast|dementia|stroke|pulmonary|lung|nurs(?:es?|ing)\b|doctors?|disease|diagnos\w*|social care|care home|carers?|dental|gp\b|pharmac\w*|ambulance|maternity|screening|vaccin\w*|obesity|public health|folic|abortions?|terminally ill|assisted dying|born alive|stillbirths?)/i },
@@ -34,6 +35,21 @@ export const NO_SECTOR = { key: "other", label: "Not sorted", colour: C.other };
 
 const byKey = Object.fromEntries(SECTORS.map((s) => [s.key, s]));
 
+// A bill is sorted once, by lib/bills.js, so it has the same subject on the bills page and on the calendar. This says which of the broader
+// groups each bill subject belongs to.
+const BILL_GROUP = {
+  Health: "health", Defence: "defence", "Foreign Affairs": "defence", "Justice & Home Affairs": "justice", "Politics & Government": "justice",
+  "Environment & Energy": "environment", Transport: "transport", "Housing & Communities": "transport", "Economy & Finance": "economy",
+  Education: "learning", "Work & Pensions": "learning", "Culture & Media": "learning", "Science & Tech": "learning",
+};
+const BILL_TITLE = /^(.*?\b(?:Bill|Act(?: \d{4})?)(?: \[HL\])?)\s*(?::.*)?$/;
+
+function billGroup(e) {
+  const title = e?.bill?.short_title ?? BILL_TITLE.exec(typeof e?.title === "string" ? e.title : "")?.[1];
+  if (!title) return null;
+  return byKey[BILL_GROUP[categoriseBill({ short_title: title, sponsoring_department: e?.bill?.sponsoring_department }).label]] ?? null;
+}
+
 // Words that look like a subject but are about how the House works, so they must not sort an item.
 const HOUSEKEEPING = /backbench business|business of the house|business questions|business statement|delegated legislation committee/gi;
 
@@ -45,6 +61,8 @@ export function sectorOf(e) {
   const title = clean(e?.title);
   const rest = [clean(e?.about), clean(e?.bill?.sponsoring_department)].filter(Boolean).join(" ");
   if (!title && !rest) return NO_SECTOR;
+  const bill = billGroup(e);
+  if (bill) return bill;
   const settled = DECIDERS.find(([re]) => re.test(title));
   if (settled) return byKey[settled[1]];
   // The title wins over the inquiry text: read the title alone first, then everything.

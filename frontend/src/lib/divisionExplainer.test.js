@@ -94,3 +94,43 @@ describe("friendly names", () => {
     expect(h("Something completely unrecognised")).toBe("Something completely unrecognised");
   });
 });
+
+describe("which way round Aye points", () => {
+  const aye = (t) => explainDivision(t).ayeMeans;
+
+  it("reverses for a motion to disagree with the Lords", () => {
+    expect(aye("Armed Forces Bill: Motion to disagree with Lords Amendment 2")).toBe("Rejected the Lords' change.");
+    expect(aye("Armed Forces Bill: Motion to disagree with Lords Amendments 11 and 25 and to propose amendments to the words so restored to the Bill")).toBe("Rejected the Lords' change.");
+    expect(aye("National Security (State Threats) Bill: motion to agree to Lords Amendment 1")).toBe("Accepted the Lords' change.");
+    expect(aye("Cyber Security and Resilience (Network and Information Systems): Amendment (a) to Lords Amendment 33 ")).toMatch(/different wording/);
+    expect(aye("Some Bill: Lords Amendment 4")).toBe("In favour of the motion put to the House about it.");
+  });
+
+  it("does not call the government's amendment support for the opposition", () => {
+    for (const t of ["Opposition Day Motion: Defence spending and readiness - Prime Minister's Amendment", "Government Amendment to Opposition day debate on Welfare", "Government Amendment to Opposition day debate on Rosebank oil field"]) {
+      expect(kind(t), t).toBe("government-amendment");
+      expect(aye(t), t).toBe("Supported the government's wording.");
+    }
+    expect(explainDivision("Opposition Day Motion: Defence spending and readiness - Prime Minister's Amendment").topic).toBe("Defence spending and readiness");
+  });
+
+  it("names the topic of an opposition motion without the procedure words", () => {
+    expect(explainDivision("Opposition Day motion: Inheritance Tax").topic).toBe("Inheritance Tax");
+    expect(explainDivision("Opposition Day: Rosebank oilfield: Opposition motion").topic).toBe("Rosebank oilfield");
+  });
+
+  it("knows the other kinds of vote Parliament holds", () => {
+    expect(kind("Budget Resolution No.7: Increase in rate of banking surcharge for temporary period")).toBe("budget-resolution");
+    expect(kind("Heathrow Airport (third runway): 10 Minute Rule Motion")).toBe("ten-minute-rule");
+    expect(kind("Finance Bill Committee: Clause 83 Stand part")).toBe("clause-stand-part");
+    expect(kind("Northern Ireland Troubles Bill: Carry-over extension motion")).toBe("carry-over");
+    expect(kind("Railways Bill: Carry-over extension (Motion)")).toBe("carry-over");
+  });
+
+  it("explains a plain motion and a change to one", () => {
+    expect(kind("Restoration and Renewal of the Palace of Westminster Programme (Motion)")).toBe("motion");
+    const e = explainDivision("Restoration and Renewal of the Palace of Westminster Programme (Motion): Amendment (b)");
+    expect(e.kind).toBe("motion-amendment");
+    expect(e.ayeMeans).toBe("In favour of making the change.");
+  });
+});

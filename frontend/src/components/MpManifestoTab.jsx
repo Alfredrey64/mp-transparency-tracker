@@ -2,7 +2,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { supabase } from "../supabaseClient";
 import { COLORS, FONT_BODY, FONT_DISPLAY } from "../theme";
-import { categoriseBill, matchBillForVote } from "../lib/bills";
+import { categoriseBill, isGovernmentBill, matchBillForVote } from "../lib/bills";
 import { findManifesto } from "../data/partyManifestos";
 import { MANIFESTO_SOURCES } from "../data/partyMatchEvidence";
 import { manifestoSectionToBillCategory } from "../lib/manifestoBillMapping";
@@ -86,7 +86,7 @@ export function ManifestoTabContent({ politician }) {
 
   const areas = useMemo(() => {
     if (!manifesto?.sections || loading || failed) return [];
-    const categorised = bills.map((b) => ({ ...b, category: categoriseBill(b) }));
+    const categorised = bills.filter(isGovernmentBill).map((b) => ({ ...b, category: categoriseBill(b) }));
     return manifesto.sections.map((section) => {
       const category = manifestoSectionToBillCategory(section.heading);
       const related = category

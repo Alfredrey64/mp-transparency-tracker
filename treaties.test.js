@@ -13,6 +13,11 @@ describe("kindOf", () => {
     expect(kindOf("Agreement, done at Paris on 13 November 2025, between")).toBe("Agreement");
     expect(kindOf("Exchange of Letters, done at London and Ankara")).toBe("Exchange of Letters");
     expect(kindOf("")).toBe("Treaty");
+    expect(kindOf("Comprehensive Economic and Trade Agreement, done at Brussels")).toBe("Agreement");
+    expect(kindOf("2022 Headquarters Agreement, done at London")).toBe("Agreement");
+    expect(kindOf("Third Additional Protocol, done at Strasbourg")).toBe("Protocol");
+    expect(kindOf("Protocol amending the Convention, done at Paris")).toBe("Protocol");
+    expect(kindOf("Hong Kong International Convention, done at Hong Kong")).toBe("Convention");
   });
 });
 

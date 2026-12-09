@@ -110,6 +110,7 @@ describe("kindOf", () => {
     expect(kindOf("The Control of Asbestos (Amendment etc.) Regulations 2026")).toBe("Changes existing rules");
     expect(kindOf("The Planning (Fees) Regulations 2026")).toBe("Sets fees");
     expect(kindOf("The Bus Franchising Regulations 2026")).toBeNull();
+    expect(kindOf("The Libya (Sanctions) (EU Exit) (Amendment) Regulations 2026")).toBe("Sets or changes sanctions");
   });
   it("is carried with the summary on the newest instruments", () => {
     const out = summariseInstruments([si({ id: "a", name: "The Widgets (Amendment) Regulations 2026" })], {}, { from: "2025-11-04", generated: "2026-11-04", notes: { a: ["It changes widgets."] } });

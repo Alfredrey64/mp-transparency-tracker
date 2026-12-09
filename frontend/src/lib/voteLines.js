@@ -7,14 +7,14 @@ import { explainDivision } from "./divisionExplainer";
 import { backwards } from "./lineDirection";
 
 // How big a decision: the whole of a bill or motion, one change within it, or how the House runs its day.
-const MAIN = new Set(["second-reading", "third-reading", "reasoned-amendment", "opposition-day", "statutory-instrument", "draft-code", "estimates", "humble-address"]);
-const PROCEDURE = new Set(["programme", "closure", "private-sitting", "adjournment", "business"]);
+const MAIN = new Set(["second-reading", "third-reading", "reasoned-amendment", "opposition-day", "government-amendment", "budget-resolution", "ten-minute-rule", "motion", "statutory-instrument", "draft-code", "estimates", "humble-address"]);
+const PROCEDURE = new Set(["programme", "carry-over", "closure", "private-sitting", "adjournment", "business"]);
 
 export function voteSize(title) {
   const t = String(title ?? "");
   const e = explainDivision(t);
-  if (/carry-over|closure motion|sit in private/i.test(t) || PROCEDURE.has(e?.kind)) return "procedure";
-  if (MAIN.has(e?.kind) || /budget resolution|10 minute rule|government amendment/i.test(t)) return "main";
+  if (PROCEDURE.has(e?.kind)) return "procedure";
+  if (MAIN.has(e?.kind)) return "main";
   return "detail";
 }
 
@@ -22,13 +22,6 @@ function fallback(title) {
   const t = String(title ?? "").replace(/\s+/g, " ").trim();
   const e = explainDivision(t);
   const bill = e?.billName ? `the ${e.billName}` : "the bill";
-  const clause = t.match(/clause (\d+\w*) stand part/i)?.[1];
-  if (clause) return [`Keep section ${clause} in ${bill}`, true];
-  if (/carry-over/i.test(t)) return [`Give ${bill} more time to get through Parliament`, false];
-  if (/10 minute rule/i.test(t)) return [`Allow a bill to be brought in: ${t.split(":")[0]}`, false];
-  if (/^government amendment/i.test(t)) return ["Replace an opposition motion with the government’s wording", true];
-  const budget = t.match(/^budget resolution[^:]*:\s*(.+)$/i)?.[1];
-  if (budget) return [`Approve a Budget tax measure: ${budget.charAt(0).toLowerCase()}${budget.slice(1)}`, false];
   switch (e?.kind) {
     case "second-reading": return [`Let ${bill} go ahead`, false];
     case "third-reading": return [`Pass ${bill}`, false];
@@ -36,7 +29,15 @@ function fallback(title) {
     case "new-clause":
     case "new-schedule": return [`Add a new section to ${bill}`, true];
     case "amendment": return [`Make a change to ${bill}`, true];
-    case "lords-amendment": return [`${/disagree/i.test(t) ? "Reject" : "Accept"} a change the Lords made to ${bill}`, true];
+    case "lords-amendment": return [{ agree: "Accept a change the Lords made to", disagree: "Reject a change the Lords made to", alternative: "Back different wording to a Lords change to" }[e.stance]?.concat(` ${bill}`) ?? `Back the motion about a Lords change to ${bill}`, true];
+    case "clause-stand-part": return [`Keep section ${e.number} in ${bill}`, true];
+    case "carry-over": return [`Give ${bill} more time to get through Parliament`, false];
+    case "ten-minute-rule": return [`Allow a bill to be brought in: ${e.subject}`, false];
+    case "budget-resolution": return [`Approve a Budget tax measure: ${e.subject.charAt(0).toLowerCase()}${e.subject.slice(1)}`, false];
+    case "government-amendment": return [e.topic ? `Replace an opposition motion on ${e.topic} with the government’s wording` : "Replace an opposition motion with the government’s wording", true];
+    case "opposition-amendment": return ["Change the wording of an opposition motion", true];
+    case "motion": return [`Agree the motion: ${e.subject}`, true];
+    case "motion-amendment": return [`Change the motion: ${e.subject}`, true];
     case "programme": return [`Set the timetable for debating ${bill}`, false];
     case "money-resolution": return [`Allow the spending in ${bill}`, false];
     case "closure": return ["End the debate and make a decision straight away", false];
@@ -88,16 +89,17 @@ const KIND_NOTES = {
   amendment: "A vote on one change to a bill, not on the bill as a whole.",
   "lords-amendment": "Both Houses must agree a bill’s wording. This was about a change the Lords had made.",
   "opposition-day": "A motion chosen by an opposition party. It shows where MPs stand but does not change the law.",
+  "government-amendment": "The government rewrote an opposition party’s motion. Motions do not change the law.",
+  "opposition-amendment": "A change to the wording of an opposition party’s motion. Motions do not change the law.",
+  "clause-stand-part": "A vote on whether one section stays in the bill.",
+  "budget-resolution": "A Budget vote that lets a tax change go ahead while the full tax bill is debated.",
+  "ten-minute-rule": "Asks permission to bring in a bill. Winning does not make it law.",
   "statutory-instrument": "Detailed rules made by ministers under an earlier law. This vote decides whether they stand.",
   "draft-code": "Official guidance that needs MPs’ approval before it applies.",
 };
 
 export function kindNote(title) {
   const t = String(title ?? "");
-  if (/stand part/i.test(t)) return "A vote on whether one section stays in the bill.";
-  if (/budget resolution/i.test(t)) return "A Budget vote that lets a tax change go ahead while the full tax bill is debated.";
-  if (/10 minute rule/i.test(t)) return "Asks permission to bring in a bill. Winning does not make it law.";
-  if (/^government amendment/i.test(t)) return "The government rewrote an opposition party’s motion. Motions do not change the law.";
   if (voteSize(t) === "procedure") return "About how the debate is run, not about the policy itself.";
   return KIND_NOTES[explainDivision(t)?.kind] ?? "A recorded vote in the House of Commons.";
 }

@@ -4,7 +4,7 @@
 
 import { getDonorSector } from "./donorSectors";
 import { sectorToBillCategory } from "./sectorBillMapping";
-import { categoriseBill, matchBillForVote } from "./bills";
+import { categoriseBill, isGovernmentBill, matchBillForVote } from "./bills";
 
 // The industry and policy area for a donor, or null where it cannot be placed with confidence.
 export function donorPolicyArea(donorName) {
@@ -17,7 +17,7 @@ export function donorPolicyArea(donorName) {
 // votes: rows of { politician_id, title, date, voted_aye } for the MPs concerned; bills: rows of { short_title, sponsoring_department }.
 // mps: [{ id, name }] in the order to show them. Returns who voted which way on bills in the policy area, bill by bill.
 export function votesInArea({ votes, bills, mps, category }) {
-  const categorised = (bills ?? []).map((b) => ({ ...b, category: categoriseBill(b) }));
+  const categorised = (bills ?? []).filter(isGovernmentBill).map((b) => ({ ...b, category: categoriseBill(b) }));
   const byBill = new Map();
   const byMp = new Map(mps.map((m) => [m.id, { id: m.id, name: m.name, aye: 0, no: 0 }]));
   for (const v of votes ?? []) {

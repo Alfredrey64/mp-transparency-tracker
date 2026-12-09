@@ -96,6 +96,8 @@ export function kindOf(name) {
   if (/Commencement/i.test(t)) return "Brings part of an Act into force";
   if (/Electoral Changes/i.test(t)) return "Redraws a council\u2019s wards";
   if (/\bFees?\b/.test(t) && !/Amendment/i.test(t)) return "Sets fees";
+  // Sanctions rules still carry "(EU Exit)" in their names, but a change to them now is about the sanctions, not Brexit.
+  if (/\(Sanctions\)/i.test(t)) return "Sets or changes sanctions";
   if (/\(EU Exit\)/i.test(t)) return "Part of the post-Brexit tidy-up of the law";
   if (/Amendment|Amendments/i.test(t)) return "Changes existing rules";
   return null;

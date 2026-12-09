@@ -25,6 +25,8 @@ const PARTY_KINDS = {
   "Non Cash": { key: "party-goods", label: "Goods or services given to the party", short: "Goods or services to a party" },
   "Public Funds": { key: "party-public", label: "Public money paid to the party, not a private gift", short: "Public money to a party" },
   "Exempt Trust": { key: "party-trust", label: "Gift from a trust", short: "Gift from a trust" },
+  "Permissible Donor Exempt Trust": { key: "party-trust", label: "Gift from a trust", short: "Gift from a trust" },
+  Visit: { key: "party-visit", label: "Trip paid for by someone else", short: "Paid trip" },
 };
 
 export function partyGiftKind(type) {

@@ -1,5 +1,6 @@
+import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
-import { categoriseBill, matchBillForVote, BILL_CATEGORIES } from "./bills.js";
+import { categoriseBill, isGovernmentBill, matchBillForVote, BILL_CATEGORIES } from "./bills.js";
 
 describe("categoriseBill", () => {
   it("maps a known sponsoring department to its category", () => {
@@ -46,5 +47,40 @@ describe("matchBillForVote", () => {
 
   it("returns null when no bill's short title prefixes the vote title", () => {
     expect(matchBillForVote("Unrelated Motion", bills)).toBeNull();
+  });
+});
+
+describe("every bill checked by hand", () => {
+  const reviewed = Object.entries(JSON.parse(readFileSync("scripts/reviewed-bills.json", "utf8")));
+
+  it("is still sorted as it was checked, from its title alone", () => {
+    const moved = reviewed.filter(([title, label]) => categoriseBill({ short_title: `${title} Bill` }).label !== label)
+      .map(([title, label]) => `${title}: ${categoriseBill({ short_title: title }).label}, checked as ${label}`);
+    expect(moved).toEqual([]);
+  });
+
+  it("uses only subjects the pages can draw", () => {
+    const known = [...BILL_CATEGORIES.map((c) => c.label), "General"];
+    expect(reviewed.filter(([, label]) => !known.includes(label))).toEqual([]);
+    const icons = readFileSync("src/components/VotingRecords.jsx", "utf8");
+    for (const label of known) expect(icons, label).toMatch(new RegExp(`["{ ]${label.replace(/&/g, "&")}"?: Icon`));
+  });
+});
+
+describe("a bill through its life", () => {
+  it("keeps one subject when it is renamed an Act, numbered or sent to the Lords", () => {
+    for (const title of ["Royal Albert Hall Bill [HL]", "Royal Albert Hall Act 2027", "Royal Albert Hall Bill (No. 2)"]) {
+      expect(categoriseBill({ short_title: title }).label, title).toBe("Culture & Media");
+    }
+  });
+  it("goes by what it is about when the department that brings it deals with something else", () => {
+    expect(categoriseBill({ short_title: "Representation of the People Bill", sponsoring_department: "Ministry of Housing, Communities and Local Government" }).label).toBe("Politics & Government");
+  });
+  it("is left General when nothing in it says", () => {
+    expect(categoriseBill({ short_title: "Fireworks Bill" }).label).toBe("General");
+  });
+  it("counts as a government bill only with a department", () => {
+    expect(isGovernmentBill({ sponsoring_department: "HM Treasury" })).toBe(true);
+    expect(isGovernmentBill({ sponsoring_department: null })).toBe(false);
   });
 });

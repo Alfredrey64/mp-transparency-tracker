@@ -47,11 +47,34 @@ Sources that publish a new edition under a new address (GOV.UK, NHS England, ONS
 - **hand-typed data on a cadence** (`frontend/scripts/hand-kept.mjs`): each file a person types (inequality gaps, the foreign influence register, inquiries, spending plans, ministerial meetings, party positions, tax wording, pledges, the courts, police, prisons and crime-outcome figures in `justiceFigures.js`, and so on) has a row with how often it is re-read (30 to 180 days), the source to read and the files to change; an overdue row appears in the weekly issue. A new file in `src/data` has to be a row, or marked as rewritten by a scheduled job or as fixed, or `hand-kept.test.js` fails;
 - **newer editions** of sources the site reads from a fixed address: ONS dataset files, DWP Households Below Average Income, SIPRI, and every yearly ONS page the site quotes (`.../bulletins/<name>/2026`, `1997to2024`, `financialyearending2025`, `mid2025`, `2024based`). For the yearly pages it asks whether the next year's address exists;
 - the hand-typed Brexit headline (`TRADE_LATEST`) when the held series moves a quarter ahead;
+- **labels and categories** nobody has checked yet (section 2a);
 - source links that have gone.
 
 A data source that has failed on two daily runs in a row opens a `Data sources are failing` issue (`failingSources.js` at the repository root).
 
 A page whose data file has not refreshed for more than three days says so itself (`frontend/src/lib/staleNotice.js`; used on the statutory instruments page). Add `notice={staleNotice(data.generated, now, { source: "..." })}` to an explainer page to give it the same.
+
+## 2a. Labels and categories: how they are kept right
+
+The site works out several labels by rule. Each has one place where the rule lives, tests built from real records, and a line in the weekly issue (`frontend/scripts/sorting-checks.mjs`) when something new appears that nobody has looked at.
+
+| Label | Rule | What has been checked | The weekly issue lists |
+|---|---|---|---|
+| A bill's subject (bills page, calendar colours, donor and manifesto comparisons) | `src/lib/bills.js` | `scripts/reviewed-bills.json`; a test fails if a rule change moves one | new bills |
+| A standards report's outcome | `src/data/standardsReportDetails.json` (typed, never guessed) | the same file | reports with no entry |
+| What a Commons vote was, and what Aye meant | `src/lib/divisionExplainer.js` | its tests | votes it cannot explain |
+| A committee's colour | `src/lib/committeeColour.js` | its tests | committees with no subject |
+| A minister's department | `src/lib/cabinetArea.js` | its tests | offices with no department |
+| Kind of register entry or donation | `src/lib/giftPurpose.js` | its tests | kinds it has not seen |
+| A donor's industry | `sectorTagging.js`, `donorIndustriesChecked.js` | tests and the hand-checked list | (daily `check-donors.js`) |
+
+Rules for whoever clears an item:
+
+1. **Read the official text first** (a bill's long title, a report's own findings). Never decide from the name alone, and never from memory.
+2. **Standards entries are about a named person.** Say only what the Committee itself found, not what was alleged or what the Commissioner thought if the Committee disagreed. If you cannot read the report, add no entry. `publications.parliament.uk` refuses scripts; `fetch-standards-details.js` reads reports through the Committees API. Reports before 2020 are not held there, so entries for them say `"checked": "published accounts"`.
+3. **Check which way round "Aye" points.** "Motion to disagree" and a government amendment to an opposition motion reverse it.
+4. When a rule was wrong, add the real title to that rule's test so it cannot come back.
+5. Where no one subject fits, say so (`General`, or a line in `scripts/reviewed-sorting.json`) rather than force one.
 
 ## 3. What a person does
 

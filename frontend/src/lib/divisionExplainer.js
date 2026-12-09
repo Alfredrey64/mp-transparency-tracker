@@ -27,6 +27,85 @@ const STAGE_TEXT = {
   committee: "at Committee Stage, the line-by-line examination of the bill",
 };
 
+// "Motion to disagree with Lords Amendment 2" asks the opposite question from "motion to agree", so Aye is only explained when the title says which was put.
+function lordsStance(title) {
+  const t = lower(title);
+  // "Not to insist" turns the question round again, so it is left unexplained rather than guessed.
+  if (/\bnot (to )?insist/.test(t)) return null;
+  if (/amendments?\s*(\([a-z]+\)\s*)?(to|in lieu of) lords amendment|amendments? in lieu/.test(t) && !/disagree/.test(t)) return "alternative";
+  if (/\bdisagree/.test(t)) return "disagree";
+  if (/\bagree/.test(t)) return "agree";
+  return null;
+}
+
+const LORDS_MEANS = {
+  agree: ["Accepted the Lords' change.", "Rejected the Lords' change."],
+  disagree: ["Rejected the Lords' change.", "Wanted to keep the Lords' change."],
+  alternative: ["In favour of the different wording proposed in the Commons.", "Against that wording."],
+};
+
+function lordsChange(name, rest, subject) {
+  const n = lower(rest).match(/lords amendments?\s*(\d+\w*)/)?.[1];
+  const stance = lordsStance(rest);
+  const change = n ? `Lords Amendment ${n}` : "a change the Lords made";
+  const asked = {
+    agree: `whether to accept ${change}`,
+    disagree: `a motion to reject ${change}`,
+    alternative: `different wording in response to ${change}`,
+  }[stance] ?? `what to do about ${change}`;
+  const [aye, no] = LORDS_MEANS[stance] ?? ["In favour of the motion put to the House about it.", "Against that motion."];
+  return result(
+    "lords-amendment",
+    `The House of Lords changed the ${name}, and the Commons voted on ${asked}. If the two Houses disagree, the bill goes back and forth between them.`,
+    aye,
+    no,
+    { ...subject, number: n ?? null, stance }
+  );
+}
+
+// "Opposition Day Motion: Defence spending - Prime Minister's Amendment" and "Government Amendment to Opposition day debate on Welfare" are votes on the
+// government's rewrite, so Aye is the opposite of backing the opposition.
+const tidyTopic = (topic) =>
+  topic
+    .replace(/\s*[-–:]?\s*\(?(?:the )?(?:prime minister[’']?s|government[’']?s?) amendment(?: [^)]*)?\)?\s*$/i, "")
+    .replace(/\s*[-–:]\s*(?:opposition )?(?:motion|amendment(?: \([a-z]+\))?)\s*$/i, "")
+    .replace(/^(?:motion|debate)(?: on)?\s*[:\-–]?\s*/i, "")
+    .trim();
+
+function oppositionVote(title) {
+  const government = title.match(/^(?:government|prime minister[’']?s) amendment (?:to|on) (?:the )?opposition day(?: debate| motion)?(?: on)?\s*[:\-–]?\s*(.*)$/i);
+  const day = title.match(/^Opposition Day(?: debate| motion)?\s*[:\-–]?\s*(.*)$/i);
+  if (!government && !day) return null;
+  const rest = (government ?? day)[1].trim();
+  const topic = tidyTopic(rest);
+  const on = topic ? ` on “${topic}”` : "";
+  if (government || /(prime minister[’']?s|government[’']?s?) amendment/i.test(rest)) {
+    return result(
+      "government-amendment",
+      `A vote on the government's amendment to an opposition motion${on}. It replaces the opposition's wording with the government's own.`,
+      "Supported the government's wording.",
+      "Opposed the government's wording.",
+      { topic }
+    );
+  }
+  if (/\bamendment\b/i.test(rest)) {
+    return result(
+      "opposition-amendment",
+      `A vote on a proposed change to the wording of an opposition motion${on}.`,
+      "In favour of the change.",
+      "Against the change.",
+      { topic }
+    );
+  }
+  return result(
+    "opposition-day",
+    `An Opposition Day debate${on}: on these days the opposition parties choose the topic. The vote was on their motion. It usually isn't legally binding, but it shows where MPs stand.`,
+    "Supported the opposition's motion.",
+    "Opposed the opposition's motion.",
+    { topic }
+  );
+}
+
 function billVote(billName, billPart, rest) {
   const r = lower(rest);
   const stage = stageFrom(billPart, rest);
@@ -62,14 +141,24 @@ function billVote(billName, billPart, rest) {
       subject
     );
   }
-  if (/lords amendment/.test(r) || /consideration of lords/.test(r)) {
-    const n = r.match(/lords amendment\s*(\d+\w*)/)?.[1];
+  if (/lords amendment/.test(r) || /consideration of lords/.test(r)) return lordsChange(name, rest, subject);
+  const standPart = r.match(/\bclause\s*(\d+\w*)\s+(?:to\s+)?stand part/);
+  if (standPart) {
     return result(
-      "lords-amendment",
-      `The House of Lords changed the ${name}, and the Commons voted on whether to accept ${n ? `Lords Amendment ${n}` : "that change"}. If the two Houses disagree, the bill goes back and forth between them.`,
-      "Accepted the Lords' change.",
-      "Rejected the Lords' change and sent it back.",
-      { ...subject, number: n ?? null }
+      "clause-stand-part",
+      `A vote on whether Clause ${standPart[1]} should stay in the ${name}${where}.`,
+      "In favour of keeping that section in the bill.",
+      "Against keeping it.",
+      { ...subject, number: standPart[1] }
+    );
+  }
+  if (/carry-?over/.test(r)) {
+    return result(
+      "carry-over",
+      `A vote on giving the ${name} more time. A bill held over from an earlier session of Parliament falls if it is not passed in time, and this motion extends that.`,
+      "In favour of giving it more time.",
+      "Against giving it more time.",
+      subject
     );
   }
   const clause = r.match(/new clause\s*(\d+\w*)/);
@@ -143,15 +232,28 @@ function classify(rawTitle) {
     );
   }
 
-  const opp = title.match(/^Opposition Day\s*[:\-–]?\s*(.*)$/i);
-  if (opp) {
-    const topic = opp[1].trim();
+  const opposition = oppositionVote(title);
+  if (opposition) return opposition;
+
+  const budget = title.match(/^budget resolution[^:]*:\s*(.+)$/i);
+  if (budget) {
     return result(
-      "opposition-day",
-      `An Opposition Day debate${topic ? ` on “${topic}”` : ""}: on these days the opposition parties choose the topic. The vote was on their motion. It usually isn't legally binding, but it shows where MPs stand.`,
-      "Supported the opposition's motion.",
-      "Opposed the opposition's motion.",
-      { topic }
+      "budget-resolution",
+      `One of the votes that follow the Budget, on a single tax or charge: ${budget[1]}. It lets the change go ahead while the full tax bill is debated.`,
+      "In favour of the measure.",
+      "Against the measure.",
+      { subject: budget[1] }
+    );
+  }
+
+  const tenMinute = title.match(/^(.*?)\s*:\s*(?:10|ten)[- ]minute rule/i);
+  if (tenMinute) {
+    return result(
+      "ten-minute-rule",
+      `A vote on whether an MP may bring in a bill after a short speech for it, under the Ten Minute Rule: ${tenMinute[1]}. Winning does not make it law.`,
+      "In favour of letting the bill be brought in.",
+      "Against letting it be brought in.",
+      { subject: tenMinute[1] }
     );
   }
 
@@ -223,6 +325,21 @@ function classify(rawTitle) {
   const bill = title.match(/^(.*?\bBill(?:\s*\[Lords\])?)(?:\s*:\s*|\s+)?(.*)$/i);
   if (bill) return billVote(bill[1].trim(), bill[1].trim(), bill[2].trim());
 
+  // Some titles leave the word "Bill" out: "Cyber Security and Resilience: Amendment (a) to Lords Amendment 33".
+  const lordsOnly = title.match(/^([^:]+):\s*(.*lords amendment.*)$/i);
+  if (lordsOnly) {
+    const name = `${lordsOnly[1].trim()} Bill`;
+    return lordsChange(name, lordsOnly[2], { billName: name, fromLords: false, stage: null });
+  }
+
+  const motion = title.match(/^(.*?)\s*\(motion\)(?:\s*:\s*amendment\s*\(([a-z]+)\))?$/i);
+  if (motion) {
+    const [, about, letter] = motion;
+    return letter
+      ? result("motion-amendment", `A vote on a proposed change (amendment ${letter}) to a motion: ${about}.`, "In favour of making the change.", "Against making the change.", { subject: about, number: letter })
+      : result("motion", `A vote on a motion: ${about}. A motion is a proposal put to the House for it to agree or reject.`, "In favour of the motion.", "Against the motion.", { subject: about });
+  }
+
   return result(
     "other",
     "A recorded vote (a “division”) in the House of Commons, where MPs walk through the Aye or No lobby to be counted. The title doesn't say what sort of motion it was.",
@@ -258,6 +375,14 @@ function labelFor(e, title) {
     case "bill-other": return e.stage ? `Vote at ${STAGE_NAME[e.stage]}` : "Vote on the bill";
     case "closure": return "Vote to end a debate";
     case "opposition-day": return e.topic ? `Opposition Day debate: ${e.topic}` : "Opposition Day debate";
+    case "government-amendment": return e.topic ? `Government's rewrite of an opposition motion: ${e.topic}` : "Government's rewrite of an opposition motion";
+    case "opposition-amendment": return e.topic ? `Change to an opposition motion: ${e.topic}` : "Change to an opposition motion";
+    case "budget-resolution": return `Budget measure: ${e.subject}`;
+    case "ten-minute-rule": return `Permission to bring in a bill: ${e.subject}`;
+    case "clause-stand-part": return `Keeping a section in the bill (clause ${e.number})`;
+    case "carry-over": return "More time for the bill";
+    case "motion": return `Motion: ${e.subject}`;
+    case "motion-amendment": return `Change to a motion (${e.number}): ${e.subject}`;
     case "statutory-instrument": return e.subject ? `New rules: ${e.subject}` : "New rules (secondary legislation)";
     case "draft-code": return "Official code of practice";
     case "business": return "How the House organises its time";

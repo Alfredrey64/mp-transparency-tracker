@@ -18,6 +18,7 @@ import Loading from "./Loading";
 import "../cabinet.css";
 import { watchWidth } from "../lib/watchWidth";
 import { glide } from "../lib/scrollBehavior";
+import { inferArea } from "../lib/cabinetArea";
 
 // Cabinet roles don't carry a clean "department" field of their own — we
 // infer one from the role title itself (most already name their department
@@ -25,24 +26,6 @@ import { glide } from "../lib/scrollBehavior";
 // Care)"). Checked in order, most specific/unusual titles first, so an
 // oddity like "Parliamentary Secretary to the Treasury" (the formal name
 // for the Government Chief Whip) lands in Whips Office, not Treasury.
-const AREA_RULES = [
-  { area: "Whips Office", test: /whip|treasurer of hm household|vice-chamberlain|lord[s]? in waiting|parliamentary secretary to the treasury/i },
-  { area: "Prime Minister & Cabinet Office", test: /prime minister|cabinet office|duchy of lancaster/i },
-  { area: "Treasury & Economy", test: /treasury|exchequer/i },
-  { area: "Foreign, Commonwealth & Defence", test: /foreign|defence|commonwealth|development office|fcdo/i },
-  { area: "Home Office & Justice", test: /home office|home secretary|justice|attorney general|solicitor general|lord chancellor/i },
-  { area: "Leader of the House", test: /leader of the house/i },
-  { area: "Health & Social Care", test: /health|social care/i },
-  { area: "Education", test: /education|skills/i },
-  { area: "Business, Trade & Energy", test: /business|trade|energy|net zero|industrial strategy/i },
-  { area: "Housing & Local Government", test: /housing|communities|local government|levelling up/i },
-  { area: "Transport", test: /transport/i },
-  { area: "Environment, Food & Rural Affairs", test: /environment|rural affairs|\bfood\b|defra/i },
-  { area: "Culture, Media, Digital & Sport", test: /culture|media|digital|sport|dcms/i },
-  { area: "Work & Pensions", test: /work and pensions|\bpensions\b/i },
-  { area: "Science, Innovation & Technology", test: /science|technology|innovation/i },
-  { area: "Scotland, Wales & Northern Ireland", test: /scotland|wales|northern ireland/i },
-];
 
 const AREA_DISPLAY_ORDER = [
   "Prime Minister & Cabinet Office",
@@ -144,12 +127,6 @@ const ROLE_DESCRIPTIONS = [
   { test: /secretary of state for wales/i, text: "Represents Wales's interests in the UK government, and the UK government's interests in Wales." },
   { test: /secretary of state for northern ireland/i, text: "Represents Northern Ireland's interests in the UK government, and oversees the UK government's role in the devolved settlement there." },
 ];
-
-function inferArea(role) {
-  if (!role) return "Other Cabinet Roles";
-  const hit = AREA_RULES.find((rule) => rule.test.test(role));
-  return hit ? hit.area : "Other Cabinet Roles";
-}
 
 function roleDescriptionFor(role, area) {
   const specific = ROLE_DESCRIPTIONS.find((r) => r.test.test(role ?? ""));

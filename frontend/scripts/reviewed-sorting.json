@@ -1,0 +1,9 @@
+{
+  "_comment": "Items a person has looked at and agreed should stay unsorted. Anything else the site cannot sort is listed by the weekly check. See docs/data-updates.md.",
+  "standardsWithoutSummary": {
+    "_why": "Reports published before 2020 that Parliament's data service holds no copy of. Their cards link to the report and show no badge.",
+    "ids": [11014, 11353, 12406, 13166, 13595, 14444, 15334, 20763, 21390]
+  },
+  "committeesWithoutSubject": ["Liaison Committee", "Petitions Committee", "National Resilience Committee", "Committee of Selection", "Backbench Business Committee", "Procedure Committee"],
+  "officesWithoutDepartment": ["Minister for Women and Equalities"]
+}

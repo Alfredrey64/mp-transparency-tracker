@@ -418,6 +418,14 @@ export default function Methodology({ onNavigate }) {
               rely on. Each day the saved Commons votes and bills are also compared with Parliament's own records.
             </CaveatItem>
             <CaveatItem>
+              <strong>Subjects, kinds of vote and standards outcomes:</strong> a bill&apos;s subject comes from its
+              title and the department behind it, and is checked against its official long title. Many bills touch more
+              than one subject but are given one, and a bill that fits none is shown as General. What a vote was, and
+              what voting For meant, is read from Parliament&apos;s title for it. Each standards outcome is typed in
+              from the report, or from published accounts for some older ones, and a report that has not been read has
+              no summary or badge. A weekly check lists any new bill, report or kind of vote still to be looked at.
+            </CaveatItem>
+            <CaveatItem>
               <strong>"Did not vote":</strong> when we show an MP as not voting in a division, that's every current MP
               minus everyone recorded as voting for or against (Parliament’s words are “Aye” and “No”). Official Commons records don't distinguish between being
               absent, paired, or deliberately abstaining, so neither can we. An MP who votes both ways in the same

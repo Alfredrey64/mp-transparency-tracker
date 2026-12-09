@@ -10,7 +10,7 @@ import { inTotals } from "../lib/moneyKinds";
 import { rate } from "../lib/registerRows";
 import { sectorToBillCategory } from "../lib/sectorBillMapping";
 import { sectorToCommittee } from "../lib/sectorCommitteeMapping";
-import { categoriseBill, matchBillForVote } from "../lib/bills";
+import { categoriseBill, isGovernmentBill, matchBillForVote } from "../lib/bills";
 import { withScrollPreserved } from "../lib/preserveScroll";
 import { CardShell } from "./MpCards";
 import { FOLD } from "../lib/foldMotion";
@@ -112,7 +112,7 @@ export function MoneyAndVotesBox({ politician, interests }) {
 
   const links = useMemo(() => {
     if (!votes || !bills) return null;
-    const categorisedBills = bills.map((b) => ({ ...b, category: categoriseBill(b) }));
+    const categorisedBills = bills.filter(isGovernmentBill).map((b) => ({ ...b, category: categoriseBill(b) }));
     const bySector = groupInterestsBySector(interests);
 
     return bySector

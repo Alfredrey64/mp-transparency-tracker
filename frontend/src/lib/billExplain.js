@@ -36,6 +36,7 @@ const AFFECTS = {
   "Housing & Communities": "Renters, homeowners, councils and people looking for a home.",
   "Foreign Affairs": "People and organisations dealing with other countries, such as travellers and exporters.",
   "Culture & Media": "Broadcasters, sport and the arts, and the people who use them.",
+  "Politics & Government": "Voters, MPs, peers, parties and the public bodies that answer to them.",
 };
 
 export const whoItAffects = (categoryLabel) => AFFECTS[categoryLabel] ?? "It depends on the detail. The plain-English points above say who the rules apply to.";
