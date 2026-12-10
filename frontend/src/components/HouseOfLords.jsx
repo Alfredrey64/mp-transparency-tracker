@@ -12,6 +12,7 @@ import PersonCard from "./PersonCard";
 import { CardShell, LoadFailedNote } from "./MpCards";
 import { PartyHemicycleSection } from "./PartyHemicycle";
 import { IconLords } from "./icons";
+import { PeerInterestCards } from "./HoldingsBox";
 import { withScrollPreserved, swapView } from "../lib/preserveScroll";
 
 // The Career tab loads its chart and career data only when opened.
@@ -37,15 +38,15 @@ function DataScopeNote() {
       }}
     >
 This covers <em>who</em> sits in the House of Lords, their recent debates and written questions, and how they have
-      voted (see <a href="#/lordsVotes" style={{ color: COLORS.ink, fontWeight: 600 }}>How peers vote</a>). The shares and investments
-      peers have declared are on the <a href="#/shareholdings" style={{ color: COLORS.ink, fontWeight: 600 }}>Shares and investments</a> page,
-      next to the MPs'. The rest of what peers declare (paid jobs, property, gifts, visits) is not summarised here: the Lords register is
-      published as one line of text per entry, rarely with a declared £ figure, and there is no attendance percentage either. Every
-      peer's profile below links straight to their own entry on the{" "}
+      voted (see <a href="#/lordsVotes" style={{ color: COLORS.ink, fontWeight: 600 }}>How peers vote</a>). Each peer's profile also lists what they
+      have declared on the Register of Lords' Interests: their shares and investments, then paid work and directorships, property, sponsorship,
+      gifts and visits, in the register's own words. The register is one line of text per entry and gives no amounts, so none are shown. Peers' shares
+      are also on the <a href="#/shareholdings" style={{ color: COLORS.ink, fontWeight: 600 }}>Shares and investments</a> page, next to the MPs'. Every
+      profile links to the peer's own entry on the{" "}
       <a href="https://www.parliament.uk/mps-lords-and-offices/standards-and-financial-interests/register-of-lords-interests/" target="_blank" rel="noreferrer" style={{ color: COLORS.ink, fontWeight: 600 }}>
         official Register of Lords' Interests
       </a>
-      .
+      . There is no attendance percentage.
     </div>
   );
 }
@@ -70,39 +71,6 @@ function Avatar({ peer, color, size = 40 }) {
     <div style={{ width: size, height: size, borderRadius: "50%", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT_DISPLAY, fontSize: size * 0.35, fontWeight: 600, ...chip(color) }}>
       {initials(peer.name)}
     </div>
-  );
-}
-
-// Not scraped data — a peer's registered interests are free-text prose
-// entries with no consistent structure or declared £ figure (unlike the
-// Commons register), so rather than half-represent them here, this links
-// straight to the peer's own entry on Parliament's site. Unlike the
-// `politicians` table, `peers.id` IS the Parliament member id directly
-// (visible in its own thumbnail_url, e.g. ".../Members/1467/Thumbnail") —
-// there's no separate parliament_member_id column here to look up instead.
-function LordsInterestsLink({ peer }) {
-  if (!peer.id) return null;
-  return (
-    <a
-      href={`https://members.parliament.uk/member/${peer.id}/registeredinterests`}
-      target="_blank"
-      rel="noreferrer"
-      style={{
-        display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14,
-        background: `${COLORS.accent}0c`, border: `1px solid ${COLORS.accent}33`, borderRadius: 12,
-        padding: "14px 18px", marginBottom: 16, textDecoration: "none",
-      }}
-    >
-      <div style={{ minWidth: 0 }}>
-        <div style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 13.5, color: COLORS.ink, marginBottom: 2 }}>
-          View {peer.name}'s registered interests
-        </div>
-        <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft }}>
-          Straight to their entry on the official Register of Lords' Interests
-        </div>
-      </div>
-      <span style={{ flexShrink: 0, fontFamily: FONT_BODY, fontWeight: 700, fontSize: 15, color: COLORS.accentText }}>↗</span>
-    </a>
   );
 }
 
@@ -182,7 +150,7 @@ function PeerDetail({ peer, onBack, formerMp }) {
         )}
 
         <div style={{ paddingTop: 24, display: tab === "career" ? "none" : "flex", flexDirection: "column", gap: 16 }}>
-          <LordsInterestsLink peer={peer} />
+          <PeerInterestCards peer={peer} />
 
           <CardShell title="Biography">
             {peer.wikipedia_bio ? (

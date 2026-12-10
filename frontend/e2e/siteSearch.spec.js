@@ -43,3 +43,20 @@ test("a page links to related pages in other sections", async ({ page }) => {
   await expect(related).toBeAttached();
   await expect(related.getByRole("link", { name: /Spending by department/ })).toBeAttached();
 });
+
+test("a headline figure is answered in the results: the minimum wage, then zero-hours contracts", async ({ page }) => {
+  await search(page, "minimum wage");
+  const wage = page.getByRole("button", { name: /National Living Wage, the adult minimum wage/ });
+  await expect(wage).toContainText("£12.71 an hour");
+  await wage.click();
+  await expect(page).toHaveURL(/\/payWork$/);
+  await search(page, "zero hours");
+  await expect(page.getByRole("button", { name: /People on zero-hours contracts/ }).first()).toContainText("of everyone in work");
+});
+
+test("a statistic's result carries its latest figure in a sentence", async ({ page }) => {
+  await search(page, "unemployment rate");
+  const row = page.getByRole("button", { name: /Unemployment rate/ }).first();
+  await expect(row).toContainText(/\d(\.\d)?%/, { timeout: 15000 });
+  await expect(row).not.toContainText("see how it has changed");
+});

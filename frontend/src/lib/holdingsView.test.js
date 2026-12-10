@@ -75,3 +75,32 @@ describe("partiesIn, mostHeld and totals", () => {
     expect(totals(data)).toEqual({ mps: 2, peers: 2, current: 4, ended: 2, companies: 2 });
   });
 });
+
+describe("diagram helpers", () => {
+  const people = [{ house: "C" }, { house: "L" }, { house: "L" }];
+  const mk = (p, kind, ended = "") => ({ p, kind, ended, company: "x", key: "x" });
+  const view = { people, rows: [mk(0, "15"), mk(0, "70"), mk(1, "a"), mk(1, "b"), mk(1, "b"), mk(1, "b", "2025-01-01"), ...Array.from({ length: 30 }, () => mk(2, "b"))] };
+
+  it("counts the reasons for each House, leaving out ended holdings", async () => {
+    const { kindCounts } = await import("./holdingsView");
+    expect(Object.fromEntries(kindCounts(view, "C"))).toEqual({ 15: 1, 70: 1 });
+    expect(Object.fromEntries(kindCounts(view, "L"))).toEqual({ a: 1, b: 32 });
+  });
+
+  it("buckets how many holdings each member declares", async () => {
+    const { spread } = await import("./holdingsView");
+    const s = spread(view);
+    expect(s.members).toBe(3);
+    expect(s.longest).toBe(30);
+    expect(s.buckets.find((b) => b.label === "2").C).toBe(1);
+    expect(s.buckets.find((b) => b.label === "3 to 5").L).toBe(1);
+    expect(s.buckets.find((b) => b.label === "More than 25").L).toBe(1);
+  });
+
+  it("gives a company the same badge colour every time", async () => {
+    const { badgeHue } = await import("./holdingsView");
+    expect(badgeHue("barclays")).toBe(badgeHue("barclays"));
+    expect(badgeHue("barclays")).not.toBe(badgeHue("tesco"));
+    expect(badgeHue("tesco")).toBeLessThan(360);
+  });
+});

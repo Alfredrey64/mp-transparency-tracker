@@ -55,7 +55,7 @@ export const HAND_KEPT = [
 export const AUTOMATIC = [
   /^(ageing|care|defence|education|health|inequality|transport|trust|brexit|devolution|energy)Data\.json$/, /^(inequalityAbroad|inequalityPlace)\.json$/, /^ons\//,
   /^(acts|gpAppointments|aeNearYou|auditReports|backbench|bathingWater|consultations|localEconomy|housePrices|roadCasualties|rttWaits|benchmarks|billAmendments|shareholdings|payWork|billStages|committeeReports|constituencies|constituencyHistory|constituencySummary|councilsIndex|donorLinks|donorSectors|donorSectorsMeta|edms|mpCosts|secondJobs|entryNotes|fullFactPledges|lawExample|lordsCareers|lordsVotes|voteNotes|mpCareers|parliamentCalendar|registerFacts|partyLeaders|pipelineStatus|plainEnglish|regionalBreakdowns|representatives|standardsReportAuto|mpSpeaking|specialAdvisers|thinkTankCharities|standardsReportDetails|statutoryInstruments|taxSeries|treaties)\.json$/,
-  /^(careerDetail|councilDetail|lordsCareerDetail)\//, /^(devolvedLeaders|pmPortraits|repPortraits|repLinks|consultantLobbyists)\.json$/,
+  /^(careerDetail|councilDetail|lordsCareerDetail|lordsInterests)\//, /^(devolvedLeaders|pmPortraits|repPortraits|repLinks|consultantLobbyists)\.json$/,
 ];
 
 // Files that are history, structure or wording that cannot go stale, or that carry their own date in CHECKED / `checked:` (the weekly check reads those separately).

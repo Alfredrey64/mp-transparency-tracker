@@ -91,3 +91,16 @@ test("pay and insecure work: minimum wage rates, zero-hours figures and the char
   await expect(page.locator("main svg[role='img']").first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+test("shares and investments: a company bar fills the search below, and the pictures are drawn", async ({ page }) => {
+  await page.goto("/shareholdings");
+  await expect(page.locator(".hxa-houses")).toBeVisible({ timeout: 20000 });
+  await expect(page.locator(".hxa-houses .hxa-dots i.on").first()).toBeAttached();
+  await expect(page.locator(".hxa-gates")).toBeAttached();
+  await expect(page.locator(".hxa-spread li")).toHaveCount(6);
+  const bar = page.locator(".hxa-race button").first();
+  await bar.scrollIntoViewIfNeeded();
+  await bar.click();
+  await expect(page.getByRole("searchbox", { name: "Search companies" })).not.toHaveValue("");
+  await expect(page.locator(".hx-row").first()).toBeVisible();
+});

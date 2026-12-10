@@ -98,3 +98,38 @@ export function totals({ rows, people }) {
   const members = (house) => new Set(now.filter((r) => people[r.p].house === house).map((r) => r.p)).size;
   return { mps: members("C"), peers: members("L"), current: now.length, ended: rows.length - now.length, companies: new Set(now.map((r) => r.key)).size };
 }
+
+// How the current holdings split by the reason each had to be declared, one count per kind, for a House.
+export function kindCounts({ rows, people }, house) {
+  const out = new Map();
+  for (const r of rows) {
+    if (r.ended || people[r.p].house !== house) continue;
+    const k = r.kind || "other";
+    out.set(k, (out.get(k) ?? 0) + 1);
+  }
+  return out;
+}
+
+// How many members declare 1, 2, 3 to 5, ... holdings (current ones only), by House. Buckets are { label, from, to } and each count is the number of members.
+export const SPREAD_BUCKETS = [
+  { label: "1", from: 1, to: 1 }, { label: "2", from: 2, to: 2 }, { label: "3 to 5", from: 3, to: 5 }, { label: "6 to 10", from: 6, to: 10 }, { label: "11 to 25", from: 11, to: 25 }, { label: "More than 25", from: 26, to: Infinity },
+];
+export function spread({ rows, people }) {
+  const per = new Map();
+  for (const r of rows) if (!r.ended) per.set(r.p, (per.get(r.p) ?? 0) + 1);
+  const buckets = SPREAD_BUCKETS.map((b) => ({ ...b, C: 0, L: 0 }));
+  let longest = 0;
+  for (const [p, n] of per) {
+    longest = Math.max(longest, n);
+    const b = buckets.find((x) => n >= x.from && n <= x.to);
+    b[people[p].house] += 1;
+  }
+  return { buckets, longest, members: per.size };
+}
+
+// A colour for a company's badge, the same every time for the same company.
+export function badgeHue(key) {
+  let h = 0;
+  for (const ch of String(key)) h = (h * 31 + ch.charCodeAt(0)) % 360;
+  return h;
+}

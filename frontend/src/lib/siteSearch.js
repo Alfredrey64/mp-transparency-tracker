@@ -20,7 +20,7 @@ function rank(query, items, textOf, limit) {
       return { item, score, len: title.length };
     })
     .filter(Boolean)
-    .sort((a, b) => a.score - b.score || a.len - b.len)
+    .sort((a, b) => a.score - b.score || (a.item.order ?? 0) - (b.item.order ?? 0) || a.len - b.len)
     .slice(0, limit)
     .map((r) => r.item);
 }
@@ -86,6 +86,9 @@ export function buildSectionIndex(headings, labelOf, skipLabels = new Set()) {
 export const findSections = (query, index, limit = 4) => rank(query, index, (h) => h.text, limit);
 
 export const findMeasures = (query, index, limit = 4) => rank(query, index, (m) => m.text, limit);
+
+// Headline figures built in lib/keyFigures.js (the minimum wage, zero-hours contracts).
+export const findKeyFigures = (query, index, limit = 3) => rank(query, index, (k) => k.text, limit);
 
 export function buildCouncilIndex(councils) {
   return councils.map((c) => ({ id: c.id, name: c.name, control: c.control, text: norm(c.name) }));

@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "../../supabaseClient";
 import { Batches } from "../Unfold";
-import { expand, visibleRows, byCompany, byPerson, partiesIn, KIND_SHORT } from "../../lib/holdingsView";
+import { expand, visibleRows, byCompany, byPerson, partiesIn, badgeHue, KIND_SHORT } from "../../lib/holdingsView";
 import "../../accountability.css";
 import "../../holdings.css";
 
@@ -47,8 +47,14 @@ function CompanyRow({ g, people, mpIds }) {
   return (
     <li className="hx-row" data-open={open || undefined}>
       <button type="button" className="hx-head" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span className="hx-main"><b>{g.name}</b>{g.description && <small>{g.description}</small>}</span>
-        <span className="hx-count"><b>{g.holders}</b><small>{parts}</small></span>
+        <span className="hx-lead">
+          <span className="hx-badge" aria-hidden="true" style={{ "--h": badgeHue(g.key) }}>{g.name.trim().charAt(0).toUpperCase()}</span>
+          <span className="hx-main"><b>{g.name}</b>{g.description && <small>{g.description}</small>}</span>
+        </span>
+        <span className="hx-count">
+          <b>{g.holders}</b><small>{parts}</small>
+          <span className="hx-mix" aria-hidden="true"><i className="m" style={{ width: `${(g.mps / g.holders) * 100}%` }} /><i className="p" style={{ width: `${(g.peers / g.holders) * 100}%` }} /></span>
+        </span>
       </button>
       {open && (
         <ul className="hx-people">
@@ -93,6 +99,12 @@ export default function HoldingsExplorer({ file }) {
   const [ended, setEnded] = useState(false);
   const [shown, setShown] = useState(PAGE);
   const mpIds = useMpPages(true);
+  // A bar in the picture above asks for its company to be looked up here (see searchFor in HoldingsArt).
+  useEffect(() => {
+    const onSearch = (e) => { setMode("company"); setQ(String(e.detail ?? "")); setHouse("all"); setParty("all"); setShown(PAGE); };
+    window.addEventListener("holdings-search", onSearch);
+    return () => window.removeEventListener("holdings-search", onSearch);
+  }, []);
   const parties = useMemo(() => partiesIn(data, house), [data, house]);
   const rows = useMemo(() => visibleRows(data, { house, party, ended }), [data, house, party, ended]);
   const list = useMemo(() => (mode === "company" ? byCompany(rows, data.people, q) : byPerson(rows, data.people, q)), [mode, rows, data.people, q]);
@@ -101,7 +113,7 @@ export default function HoldingsExplorer({ file }) {
   const noun = mode === "company" ? (one ? "company" : "companies") : (one ? "person" : "people");
   const tally = `${list.length.toLocaleString("en-GB")} ${noun}${q.trim() ? (one ? " matches" : " match") : ""}`;
   return (
-    <div className="hx">
+    <div className="hx" id="holdings-list">
       <div className="ac-tools" role="group" aria-label="Look up by">
         <button type="button" aria-pressed={mode === "company"} onClick={() => { setMode("company"); reset(); }}>By company</button>
         <button type="button" aria-pressed={mode === "person"} onClick={() => { setMode("person"); reset(); }}>By person</button>

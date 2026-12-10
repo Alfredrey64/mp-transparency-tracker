@@ -31,7 +31,7 @@ function ResultGroup({ label, children }) {
   );
 }
 
-function ResultRow({ onClick, title, sub, dot, icon: Icon }) {
+function ResultRow({ onClick, title, sub, dot, icon: Icon, wrapSub = false }) {
   return (
     <button
       type="button"
@@ -44,10 +44,29 @@ function ResultRow({ onClick, title, sub, dot, icon: Icon }) {
       {Icon && <span style={{ display: "flex", color: "var(--sb-soft)", flexShrink: 0 }}><Icon size={13} /></span>}
       <span style={{ minWidth: 0 }}>
         <div style={{ fontFamily: FONT_BODY, fontSize: 14, color: "var(--sb-strong)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{title}</div>
-        {sub && <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: "var(--sb-soft)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{sub}</div>}
+        {sub && <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: "var(--sb-soft)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: wrapSub ? "normal" : "nowrap" }}>{sub}</div>}
       </span>
     </button>
   );
+}
+
+// A statistic's result: its name, and underneath the latest figure in one plain sentence ("Unemployment rate was 5.1% in the three months to August 2026, ..."),
+// read from the same saved file the statistic's own page uses. Until that file arrives (or if it cannot be read) the line says where the statistic lives.
+function MeasureRow({ m, onOpen }) {
+  const [line, setLine] = useState({ ref: null, text: null });
+  useEffect(() => {
+    let live = true;
+    const dot = m.ref.indexOf(".");
+    Promise.all([import("../lib/onsData"), import("../lib/onsFormat")])
+      .then(([data, fmt]) => data.loadSector(m.ref.slice(0, dot)).then((sector) => {
+        const item = sector.series[m.ref.slice(dot + 1)];
+        if (live && item) setLine({ ref: m.ref, text: fmt.sentenceFor(item.def, item.points) });
+      }))
+      .catch(() => {});
+    return () => { live = false; };
+  }, [m.ref]);
+  const text = line.ref === m.ref ? line.text : null;
+  return <ResultRow onClick={onOpen} title={m.label} sub={text || `${m.sectorLabel}: see how it has changed`} wrapSub={Boolean(text)} />;
 }
 
 const PAGE_LABEL = new Map(SEARCH_PAGES.map((p) => [p.key, p.label]));
@@ -111,14 +130,15 @@ export default function GlobalSearch({ onSelectPolitician, onNavigate, initialQu
     const answers = Promise.all([import("../data/answers"), import("../lib/answerSearch")]).then(([a, s]) => setAnswerTools({ answers: a.ANSWERS, find: s.findAnswers }));
     const site = Promise.all([
       import("../lib/siteSearch"), import("../data/onsSectors"), import("../data/councilsIndex.json"),
-      import("../data/donorSectors.json"), import("../data/donorProfiles.json"), import("../data/pageHeadings.json"), import("../data/pageGuides"),
-    ]).then(([ss, ons, councils, donorsA, donorsB, headings, guides]) => {
+      import("../data/donorSectors.json"), import("../data/donorProfiles.json"), import("../data/pageHeadings.json"), import("../data/pageGuides"), import("../data/payWork.json"), import("../lib/keyFigures"),
+    ]).then(([ss, ons, councils, donorsA, donorsB, headings, guides, pay, kf]) => {
       const measures = ss.buildMeasureIndex(ons.ALL_SERIES, ons.refOf);
       // A heading that only repeats a statistic's name, or another page's name, is left to those results.
       const skip = new Set([...measures.map((m) => m.label), ...PAGE_LABEL.values()].map((l) => String(l).toLowerCase().replace(/[^a-z0-9£%& ]/g, " ").replace(/\s+/g, " ").trim()));
       setSiteTools({
         find: ss,
         measures,
+        keyFigures: kf.buildKeyFigures(pay.default),
         guides: guides.PAGE_GUIDES,
         sections: ss.buildSectionIndex(headings.default, (k) => PAGE_LABEL.get(k), skip),
         councils: ss.buildCouncilIndex(councils.default.index),
@@ -180,7 +200,7 @@ export default function GlobalSearch({ onSelectPolitician, onNavigate, initialQu
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (q.length < 2) return { mps: [], peers: [], seats: [], careers: [], offices: false, bills: [], pages: [], sections: [], glossary: [], answers: [], measures: [], councils: [], donors: [], elections: [], taxes: [], trace: false };
+    if (q.length < 2) return { mps: [], peers: [], seats: [], careers: [], offices: false, bills: [], pages: [], sections: [], glossary: [], answers: [], measures: [], keyFigures: [], councils: [], donors: [], elections: [], taxes: [], trace: false };
     // A question, or at least a couple of words, rather than a name.
     const answers = answerTools && q.length >= 4 ? answerTools.find(q, answerTools.answers, 3) : [];
     const mps = politicians
@@ -201,14 +221,15 @@ export default function GlobalSearch({ onSelectPolitician, onNavigate, initialQu
     const seats = [...new Set(politicians.map((p) => p.constituency).filter(Boolean))].filter((c) => c.toLowerCase().includes(q)).slice(0, 3);
     const careers = filtersForPhrase(q).slice(0, 3);
     const measures = siteTools ? siteTools.find.findMeasures(q, siteTools.measures, 4) : [];
+    const keyFigures = siteTools ? siteTools.find.findKeyFigures(q, siteTools.keyFigures, 3) : [];
     const councils = siteTools ? siteTools.find.findCouncils(q, siteTools.councils, 3) : [];
     const donors = siteTools ? siteTools.find.findDonors(q, siteTools.donors, 3) : [];
     const elections = electionTools ? electionTools.find(q, electionTools.index, 5) : [];
     const taxes = taxTools ? taxTools.find(q, taxTools.index, 4) : [];
-    return { mps, peers: matchedPeers, seats, careers, offices: OFFICE_WORDS.test(q) && q.length >= 4, bills: matchedBills, pages, sections, glossary, answers, measures, councils, donors, elections, taxes, trace: q.length >= 3 };
+    return { mps, peers: matchedPeers, seats, careers, offices: OFFICE_WORDS.test(q) && q.length >= 4, bills: matchedBills, pages, sections, glossary, answers, measures, keyFigures, councils, donors, elections, taxes, trace: q.length >= 3 };
   }, [politicians, peers, bills, glossaryEntries, answerTools, siteTools, electionTools, taxTools, query, t]);
 
-  const hasResults = results.mps.length > 0 || results.peers.length > 0 || results.seats.length > 0 || results.careers.length > 0 || results.offices || results.bills.length > 0 || results.pages.length > 0 || results.sections.length > 0 || results.glossary.length > 0 || results.answers.length > 0 || results.measures.length > 0 || results.councils.length > 0 || results.donors.length > 0 || results.elections.length > 0 || results.taxes.length > 0 || results.trace;
+  const hasResults = results.mps.length > 0 || results.peers.length > 0 || results.seats.length > 0 || results.careers.length > 0 || results.offices || results.bills.length > 0 || results.pages.length > 0 || results.sections.length > 0 || results.glossary.length > 0 || results.answers.length > 0 || results.measures.length > 0 || results.keyFigures.length > 0 || results.councils.length > 0 || results.donors.length > 0 || results.elections.length > 0 || results.taxes.length > 0 || results.trace;
 
   // Said aloud by a screen reader as the results change, since the list appears without the focus moving to it.
   const resultCount = Object.values(results).reduce((n, v) => n + (Array.isArray(v) ? v.length : v ? 1 : 0), 0);
@@ -301,6 +322,14 @@ export default function GlobalSearch({ onSelectPolitician, onNavigate, initialQu
             <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: "var(--sb-soft)", padding: "8px 6px" }}>
               {loading ? t("Getting ready…") : t("No matches.")}
             </div>
+          )}
+
+          {results.keyFigures.length > 0 && (
+            <ResultGroup label={t("Key figures")}>
+              {results.keyFigures.map((k) => (
+                <ResultRow key={k.id} onClick={() => openHash(k.hash)} title={k.label} sub={k.sub} wrapSub />
+              ))}
+            </ResultGroup>
           )}
 
           {results.answers.length > 0 && (
@@ -403,7 +432,7 @@ export default function GlobalSearch({ onSelectPolitician, onNavigate, initialQu
           {results.measures.length > 0 && (
             <ResultGroup label={t("Statistics")}>
               {results.measures.map((m) => (
-                <ResultRow key={m.ref} onClick={() => openHash(`#/indicators/${m.ref}`)} title={m.label} sub={`${m.sectorLabel}: see how it has changed`} />
+                <MeasureRow key={m.ref} m={m} onOpen={() => openHash(`#/indicators/${m.ref}`)} />
               ))}
             </ResultGroup>
           )}

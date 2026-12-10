@@ -3,10 +3,12 @@ import ExplainerPage from "../story/ExplainerPage";
 import Loading from "../Loading";
 import { LoadFailedNote } from "../MpCards";
 import HoldingsExplorer from "../story/HoldingsExplorer";
+import DonutShare from "../story/DonutShare";
+import { HouseDots, RuleGates, CompanyRace, SpreadColumns } from "../story/HoldingsArt";
 import { IconEconomy } from "../icons";
 import { useDataFile } from "../../lib/useDataFile";
 import { shareholdings } from "../../lib/dataFiles";
-import { expand, mostHeld, totals } from "../../lib/holdingsView";
+import { expand, mostHeld, totals, kindCounts, spread } from "../../lib/holdingsView";
 
 // Shares and investments that MPs and peers declare. Each House keeps a register of members' financial interests, and each has a category for shareholdings, with its own threshold:
 // the Commons register's category 7 (over 15% of a company, or other holdings worth over £70,000) and the Lords register's category 2 (a controlling interest, or a holding worth over
@@ -26,9 +28,32 @@ const HEAD = {
 const n = (v) => Number(v ?? 0).toLocaleString("en-GB");
 const dateLong = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
 
+// Why each holding had to be declared, in each register's own words (the Commons threshold text is the Interests API's; the Lords sub-letters are the Guide to the Code's).
+const COMMONS_WHY = [
+  { key: "15", label: "Over 15% of the company", about: "A shareholding of more than 15% of a company's issued share capital.", colour: "#2C7DA0" },
+  { key: "70", label: "Worth over £70,000", about: "Any other shareholding worth more than £70,000.", colour: "#6FB1FF" },
+];
+const LORDS_WHY = [
+  { key: "a", letter: "a", label: "Controlling interest", about: "A shareholding that gives a controlling interest in a company.", colour: "#B7791F" },
+  { key: "b", letter: "b", label: "Worth over £100,000", about: "A shareholding worth more than £100,000 that is not controlling.", colour: "#E0A02B" },
+  { key: "c", letter: "c", label: "Private equity", about: "A private equity investment worth more than £100,000, or more than 10% of the fund.", colour: "#9C6B30" },
+  { key: "d", letter: "d", label: "Company bond or debt", about: "A corporate debt security, such as a company bond, worth more than £100,000.", colour: "#D9B26B" },
+];
+const LORDS_RULES = [
+  { letter: "a", text: "A shareholding that gives a controlling interest" },
+  { letter: "b", text: "A shareholding worth more than £100,000, not controlling" },
+  { letter: "c", text: "Private equity worth more than £100,000, or more than 10% of the fund" },
+  { letter: "d", text: "A company bond or other debt worth more than £100,000" },
+];
+const donutItems = (defs, counts) => defs.map((d) => ({ ...d, value: counts.get(d.key) ?? 0 })).filter((d) => d.value > 0);
+
 function build(view, file) {
   const t = totals(view);
-  const top = mostHeld(view, 10);
+  const top = mostHeld(view, 12);
+  const spreadOf = spread(view);
+  const fewShare = spreadOf.members ? Math.round(((spreadOf.buckets[0].C + spreadOf.buckets[0].L + spreadOf.buckets[1].C + spreadOf.buckets[1].L) / spreadOf.members) * 100) : 0;
+  const commonsDonut = donutItems(COMMONS_WHY, kindCounts(view, "C"));
+  const lordsDonut = donutItems(LORDS_WHY, kindCounts(view, "L"));
   const commons = file.members?.C;
   const lords = file.members?.L;
   const chapters = [
@@ -37,6 +62,7 @@ function build(view, file) {
       lede: "Each House has its own rule for how big a holding has to be before it must be declared. The two rules are not the same, so a number for one House cannot be set against the other's.",
       colour: "#B7791F",
       blocks: [
+        { node: <RuleGates lordsKinds={LORDS_RULES} /> },
         { cards: [
           { title: "MPs: the Commons register", text: "An MP must register a shareholding of more than 15% of a company's issued share capital, and any other shareholding worth more than £70,000. The register records which of the two applies to each entry. An MP may also have to declare a holding of a partner or dependent child.", colour: "#2C7DA0" },
           { title: "Peers: the Lords register", text: "A peer must register a shareholding that gives a controlling interest, or one that does not but is worth more than £100,000. They must also register private equity worth more than £100,000 or more than 10% of the fund, and a company bond or other debt worth more than £100,000. Holdings of a spouse, partner or dependent child count, as do share options and some trusts.", colour: "#7B5BD6" },
@@ -46,12 +72,35 @@ function build(view, file) {
       ],
     },
     {
+      title: "Why each holding had to be declared",
+      lede: "Every entry passed one of the registers' tests. This shows which, for the holdings declared today.",
+      colour: "#B7791F",
+      blocks: [
+        { node: (
+          <div className="hxa-donuts">
+            {commonsDonut.length > 0 && <DonutShare title="MPs" items={commonsDonut} format={n} centre="Current holdings" aria="How the current MPs' declared holdings split by the reason they had to be declared" />}
+            {lordsDonut.length > 0 && <DonutShare title="Peers" items={lordsDonut} format={n} centre="Current holdings" aria="How the current peers' declared holdings split by the reason they had to be declared" />}
+          </div>
+        ) },
+        { note: "Each slice counts holdings, one for each line on the register, not members or amounts of money." },
+      ],
+    },
+    {
       title: "The companies most often declared",
-      lede: `The ten companies that the most members of either House currently declare. ${top[0] ? `${top[0].name} is declared by ${n(top[0].holders)}.` : ""}`,
+      lede: `The twelve companies that the most members of either House currently declare. ${top[0] ? `${top[0].name} is declared by ${n(top[0].holders)}.` : ""}`,
       colour: "#2C7DA0",
       blocks: [
-        { bars: { items: top.map((g) => ({ label: g.name, value: g.holders, text: `${n(g.holders)}`, colour: "#2C7DA0" })), max: top[0]?.holders, note: "Members with a current declared holding in the company, both Houses together. Spellings of one company are counted as one (Barclays and Barclays plc, for example)." } },
-        { note: "An entry is counted under the name the member gave it, so a long entry that describes a whole portfolio run by a manager counts once, as one line." },
+        { node: <CompanyRace items={top} /> },
+        { note: "Spellings of one company are counted as one (Barclays and Barclays plc, for example). An entry is counted under the name the member gave it, so a long entry that describes a whole portfolio run by a manager counts once, as one line." },
+      ],
+    },
+    {
+      title: "How many holdings each member declares",
+      lede: spreadOf.members ? `Of the ${n(spreadOf.members)} members who declare a holding today, ${fewShare}% declare one or two. The longest single list is ${n(spreadOf.longest)} holdings.` : "",
+      colour: "#7B5BD6",
+      blocks: [
+        { node: <SpreadColumns buckets={spreadOf.buckets} /> },
+        { note: "A long list is not by itself a sign of anything: some entries are one fund, or one family's investment vehicles, split into many lines on the register." },
       ],
     },
     {
@@ -68,7 +117,7 @@ function build(view, file) {
       lede: "Shares are one of several kinds of interest members must declare.",
       colour: "#9C6B30",
       blocks: [
-        { text: [<>For gifts, jobs, trips and donations declared by MPs, see <a href="#/list">Gifts, jobs and donations</a> and <a href="#/donors">Who funds MPs</a>. For the peers themselves, see <a href="#/lords">the House of Lords</a>, and for what MPs cost and earn, <a href="#/mpMoney">What MPs cost and earn</a>.</>] },
+        { text: [<>Every MP's and peer's own page now has a Shares and investments section, and the peers' pages list everything else on their register: paid work and directorships, property, sponsorship, gifts and trips.</>, <>For gifts, jobs, trips and donations declared by MPs, see <a href="#/list">Gifts, jobs and donations</a> and <a href="#/donors">Who funds MPs</a>. For the peers themselves, see <a href="#/lords">the House of Lords</a>, and for what MPs cost and earn, <a href="#/mpMoney">What MPs cost and earn</a>.</>] },
       ],
     },
   ];
@@ -84,11 +133,12 @@ export default function Shareholdings() {
     <ExplainerPage
       {...HEAD}
       tiles={[
-        { label: "MPs declaring shares", value: n(t.mps), colour: "#6FB1FF", sub: commons ? `Of ${n(commons)} MPs, over the Commons threshold` : "Over the Commons threshold" },
-        { label: "Peers declaring shares", value: n(t.peers), colour: "#E3B04B", sub: lords ? `Of ${n(lords)} peers, over the Lords threshold` : "Over the Lords threshold" },
-        { label: "Holdings on the registers", value: n(t.current), colour: "#8FD1A8", sub: `In ${n(t.companies)} companies and funds. ${n(t.ended)} more have ended` },
+        { label: "MPs declaring shares", value: t.mps, colour: "#6FB1FF", sub: commons ? `Of ${n(commons)} MPs, over the Commons threshold` : "Over the Commons threshold" },
+        { label: "Peers declaring shares", value: t.peers, colour: "#E3B04B", sub: lords ? `Of ${n(lords)} peers, over the Lords threshold` : "Over the Lords threshold" },
+        { label: "Holdings on the registers", value: t.current, colour: "#8FD1A8", sub: `In ${n(t.companies)} companies and funds. ${n(t.ended)} more have ended` },
       ]}
       why={{ colour: "#B7791F", text: "MPs and peers vote on laws that affect companies and whole industries. The registers are how the public can see whether a member has a stake in one. Put together, they let you look a company up and see everyone who has declared it." }}
+      lead={<HouseDots commons={{ total: commons ?? 0, declaring: t.mps }} lords={{ total: lords ?? 0, declaring: t.peers }} />}
       chapters={chapters}
       sources={[
         { label: "Register of Members' Financial Interests (Commons), category 7: Shareholdings", url: "https://www.parliament.uk/mps-lords-and-offices/standards-and-financial-interests/parliamentary-commissioner-for-standards/registers-of-interests/register-of-members-financial-interests/", note: "The Commons register. The site reads its entries from the Interests API each day." },

@@ -21,3 +21,101 @@
 .hx-link { margin: 0; padding: 0 16px 14px; font: 500 14px/1.4 "Public Sans", system-ui, sans-serif; }
 @media (max-width: 480px) { .hx-head { padding: 12px; } .hx-people { padding: 0 12px 12px; } .hx-link { padding: 0 12px 14px; } .hx-count { max-width: 38%; } }
 @media print { .hx-row .hx-people { display: grid; } }
+
+/* The pictures on the page (components/story/HoldingsArt.jsx). Each plays once, when it scrolls into view. */
+.hxa { margin: 0; font-family: "Public Sans", system-ui, sans-serif; --pale: color-mix(in srgb, var(--c-ink-soft) 22%, transparent); }
+.hxa figcaption { margin: 12px 2px 0; font: 500 13px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hxa-key { display: flex; gap: 14px; margin: 0 0 10px; font: 700 12.5px/1 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hxa-key span { display: inline-flex; align-items: center; gap: 6px; }
+.hxa-key span::before { content: ""; width: 12px; height: 12px; border-radius: 4px; background: var(--c); }
+
+/* One dot for every member. */
+.hxa-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.hxa-house { border: 1px solid var(--c-hairline); border-top: 4px solid var(--c); border-radius: 16px; background: var(--c-paper-card); padding: 16px 16px 18px; min-width: 0; }
+.hxa-house header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+.hxa-house header b { font: 800 44px/1 "Public Sans", system-ui, sans-serif; color: var(--c); font-variant-numeric: lining-nums; letter-spacing: -0.02em; }
+.hxa-house header span { font: 500 14px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); flex: 1 1 150px; }
+.hxa-house header strong { color: var(--c-ink); font-weight: 800; }
+.hxa-dots { display: grid; grid-template-columns: repeat(auto-fill, 8px); gap: 3px; justify-content: start; }
+.hxa-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--pale); transition: transform 1.1s cubic-bezier(0.2, 0.85, 0.25, 1), opacity 0.6s ease, background-color 0.5s ease; transition-delay: calc(var(--k) * 1.4ms), calc(var(--k) * 1.4ms), 0s; }
+.hxa-dots i.on { background-color: var(--c); transition-delay: calc(var(--k) * 1.4ms), calc(var(--k) * 1.4ms), calc(1.5s + var(--k) * 9ms); }
+.hxa-houses[data-go="0"] .hxa-dots i { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3); }
+.hxa-houses[data-go="0"] .hxa-dots i.on { background-color: var(--pale); }
+.hxa-houses[data-go="1"] .hxa-dots i.on { animation: hxaPop 0.6s ease calc(1.5s + var(--k) * 9ms); }
+@keyframes hxaPop { 40% { transform: scale(1.8); } }
+
+/* The two rules. */
+.hxa-gates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; margin-bottom: 14px; }
+.hxa-gate { border: 1px solid var(--c-hairline); border-left: 5px solid var(--c); border-radius: 16px; background: var(--c-paper-card); padding: 16px 18px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.hxa-gate h3 { margin: 0; font: 800 17px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.hxa-gate p { margin: 0; font: 500 15px/1.45 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hxa-gate strong { color: var(--c-ink); font-weight: 800; }
+.hxa-gate-row { display: flex; align-items: center; gap: 14px; }
+.hxa-gate-or { font: 700 12px/1 "Public Sans", system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-ink-soft); display: flex; align-items: center; gap: 10px; }
+.hxa-gate-or::before, .hxa-gate-or::after { content: ""; flex: 1; height: 1px; background: var(--c-hairline); }
+.hxa-ring, .hxa-coins { width: 88px; height: 88px; flex: none; }
+.hxa-ring-text { font: 800 20px "Public Sans", system-ui, sans-serif; fill: var(--c-ink); font-variant-numeric: lining-nums; }
+.hxa-slice { transition: stroke-dasharray 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s; }
+.hxa-gates[data-go="0"] .hxa-slice { stroke-dasharray: 0 100; }
+.hxa-coin { fill: var(--c); stroke: var(--c-paper-card); stroke-width: 2; transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.4s ease; transition-delay: calc(0.3s + var(--k) * 110ms); }
+.hxa-gates[data-go="0"] .hxa-coin { opacity: 0; transform: translateY(-14px); }
+.hxa-kinds { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.hxa-kinds li { display: flex; gap: 12px; align-items: flex-start; font: 500 14.5px/1.45 "Public Sans", system-ui, sans-serif; color: var(--c-ink); transition: opacity 0.5s ease, transform 0.5s ease; transition-delay: calc(0.25s + var(--i) * 120ms); }
+.hxa-kinds b { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--c); color: #fff; font: 800 14px/1 "Public Sans", system-ui, sans-serif; text-transform: uppercase; }
+.hxa-gates[data-go="0"] .hxa-kinds li { opacity: 0; transform: translateX(-10px); }
+
+/* The companies most often declared. */
+.hxa-race ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.hxa-race button { display: grid; grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1.7fr) 108px; gap: 12px; align-items: center; width: 100%; padding: 8px 12px 8px 8px; border: 1px solid var(--c-hairline); border-radius: 14px; background: var(--c-paper-card); color: inherit; font: inherit; text-align: left; cursor: pointer; min-height: 52px; transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
+.hxa-race button:hover { border-color: var(--c-ink-soft); transform: translateX(3px); box-shadow: 0 6px 18px -12px rgba(20, 30, 50, 0.4); }
+.hxa-badge { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; font: 800 16px/1 "Public Sans", system-ui, sans-serif; color: hsl(var(--h) 55% 28%); background: hsl(var(--h) 70% 88%); }
+.hxa-name { font: 700 15px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); overflow-wrap: anywhere; }
+.hxa-bar { display: flex; height: 16px; border-radius: 8px; background: color-mix(in srgb, var(--c-ink-soft) 12%, transparent); overflow: hidden; }
+.hxa-bar i { display: block; height: 100%; width: var(--w); transform-origin: left; transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: calc(0.15s + var(--i, 0) * 70ms); }
+.hxa-bar .m { background: #2C7DA0; }
+.hxa-bar .p { background: #B7791F; }
+.hxa-race[data-go="0"] .hxa-bar i { transform: scaleX(0); }
+.hxa-num { display: grid; justify-items: end; text-align: right; }
+.hxa-num b { font: 800 19px/1.1 "Public Sans", system-ui, sans-serif; color: var(--c-ink); font-variant-numeric: lining-nums; }
+.hxa-num small { font: 500 11.5px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); white-space: nowrap; }
+@media (max-width: 560px) {
+  .hxa-race button { grid-template-columns: 34px minmax(0, 1fr) auto; grid-template-areas: "badge name num" "bar bar bar"; row-gap: 8px; }
+  .hxa-race .hxa-badge { grid-area: badge; } .hxa-race .hxa-name { grid-area: name; } .hxa-race .hxa-num { grid-area: num; } .hxa-race .hxa-bar { grid-area: bar; }
+}
+
+/* How many holdings each member declares. */
+.hxa-spread ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; align-items: end; }
+.hxa-spread li { display: grid; justify-items: center; gap: 3px; text-align: center; min-width: 0; }
+.hxa-col { display: flex; align-items: flex-end; width: 100%; height: 170px; }
+.hxa-stack { display: flex; flex-direction: column; width: 100%; height: var(--h); min-height: 4px; border-radius: 10px 10px 4px 4px; overflow: hidden; transform-origin: bottom; transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: calc(0.1s + var(--i) * 90ms); }
+.hxa-stack i { display: block; flex-basis: 0; min-height: 0; }
+.hxa-stack .m { background: #2C7DA0; }
+.hxa-stack .p { background: #B7791F; }
+.hxa-spread[data-go="0"] .hxa-stack { transform: scaleY(0); }
+.hxa-spread li b { font: 800 17px/1.1 "Public Sans", system-ui, sans-serif; color: var(--c-ink); font-variant-numeric: lining-nums; }
+.hxa-spread li small { font: 600 12px/1.25 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+
+/* The list: a badge for each company, and a bar splitting its holders into MPs and peers. */
+.hx-badge { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 11px; font: 800 17px/1 "Public Sans", system-ui, sans-serif; color: hsl(var(--h) 55% 28%); background: hsl(var(--h) 70% 88%); }
+.hx-head { transition: background-color 0.2s ease; }
+.hx-head:hover { background: color-mix(in srgb, var(--c-ink-soft) 7%, transparent); }
+.hx-lead { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+.hx-mix { display: flex; width: 64px; height: 6px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, var(--c-ink-soft) 14%, transparent); margin-top: 5px; }
+.hx-mix i { display: block; height: 100%; }
+.hx-mix .m { background: #2C7DA0; }
+.hx-mix .p { background: #B7791F; }
+.hx-row { transition: border-color 0.2s ease, box-shadow 0.25s ease; }
+.hx-row[data-open] { box-shadow: 0 10px 28px -20px rgba(20, 30, 50, 0.55); }
+.hx-people { animation: hxOpen 0.28s ease; }
+@keyframes hxOpen { from { opacity: 0; transform: translateY(-6px); } }
+.hxa-spread li, .hx-row { scroll-margin-top: 90px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hxa-dots i, .hxa-slice, .hxa-coin, .hxa-kinds li, .hxa-bar i, .hxa-stack, .hxa-race button, .hx-head, .hx-row { transition: none; }
+  .hxa-houses .hxa-dots i.on, .hx-people { animation: none !important; }
+}
+html[data-calm] :is(.hxa-dots i, .hxa-slice, .hxa-coin, .hxa-kinds li, .hxa-bar i, .hxa-stack, .hxa-race button, .hx-head, .hx-row) { transition: none; }
+html[data-calm] :is(.hxa-houses .hxa-dots i.on, .hx-people) { animation: none !important; }
+
+/* The two rings side by side, one for each House. */
+.hxa-donuts { display: grid; gap: 22px; }

@@ -31,6 +31,7 @@ import ProfileGrid from "./ProfileGrid";
 import { BiographyBox, ContactBox, CabinetRoleBox, VotingSummaryBox, RebellionRateBox, RecentActivityBox, StandardsBox, NewsBox, LoadFailedNote } from "./MpCards";
 import { FundingBySectorBox, MoneyAndVotesBox, CommitteeConflictsBox, CrossRegisterBox, CurrentRolesBox } from "./MpFundingBoxes";
 import { ClaimsTabContent, GiftsTabContent } from "./MpRegisterTabs";
+import { MpSharesBox } from "./HoldingsBox";
 import { ManifestoTabContent } from "./MpManifestoTab";
 import { navigate } from "../lib/route";
 
@@ -369,6 +370,7 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
           )}
           cards={[
             <MpMoneyProfile key="MpMoneyProfile" interests={interests} loading={loading} />,
+            <MpSharesBox key="MpSharesBox" politician={politician} />,
             <BiographyBox key="BiographyBox" politician={politician} />,
             <CurrentRolesBox key="CurrentRolesBox" interests={interests} />,
             <FundingBySectorBox key="FundingBySectorBox" interests={interests} />,

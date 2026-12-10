@@ -26,17 +26,22 @@ export function isoFromLong(text) {
   return `${m[3]}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 }
 
-// One Lords line: "Havisham Associates Limited (formerly Huntswood Associates Limited) (holding company) (interest ceased 28 February 2026)".
-// The last bracket that is not the "ceased" note is taken as the description of the business; everything before it is the name. A line with no brackets is only a name.
-export function parseLordsLine(raw) {
+// "... (interest ceased 28 February 2026)" -> { text: "...", ended: "2026-02-28" }. A note whose date cannot be read gives ended "unknown", so the entry is still treated as over.
+export function splitCeased(raw) {
   let text = String(raw ?? "").replace(/\s+/g, " ").trim();
   let ended = null;
   const ceased = /\s*\((?:interest\s+)?ceased(?:\s+on)?\s+([^)]*)\)\s*$/i.exec(text);
   if (ceased) {
-    ended = isoFromLong(ceased[1]);
+    ended = isoFromLong(ceased[1]) ?? "unknown";
     text = text.slice(0, ceased.index).trim();
-    if (!ended) ended = "unknown";
   }
+  return { text, ended };
+}
+
+// One Lords line: "Havisham Associates Limited (formerly Huntswood Associates Limited) (holding company) (interest ceased 28 February 2026)".
+// The last bracket that is not the "ceased" note is taken as the description of the business; everything before it is the name. A line with no brackets is only a name.
+export function parseLordsLine(raw) {
+  const { text, ended } = splitCeased(raw);
   let name = text;
   let description = null;
   if (text.endsWith(")")) {
