@@ -342,6 +342,14 @@ export default function App() {
     const id = setTimeout(run, 1500);
     return () => clearTimeout(id);
   }, [view]);
+  // Once the page has settled, a link that is touched, rested on or focused fetches its page ahead of the press (lib/intentPrefetch.js, a separate file so it is not part of the first visit).
+  useEffect(() => {
+    let off = null;
+    let gone = false;
+    const start = () => import("./lib/intentPrefetch").then((m) => { if (!gone) off = m.installIntentPrefetch(); }).catch(() => {});
+    const id = window.requestIdleCallback ? window.requestIdleCallback(start, { timeout: 3000 }) : setTimeout(start, 1500);
+    return () => { gone = true; off?.(); if (window.requestIdleCallback) window.cancelIdleCallback(id); else clearTimeout(id); };
+  }, []);
   useEffect(() => startGlossDedupe(document.getElementById("root")), []);
   useEffect(() => installGlow(), []);
   useEffect(() => installScrollReveal(document.getElementById("main-content")?.parentElement), []);
