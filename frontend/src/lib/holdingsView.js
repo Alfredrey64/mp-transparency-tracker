@@ -156,3 +156,10 @@ export function displayName(name) {
   const cut = text.slice(0, 56).replace(/\s+\S*$/, "");
   return { title: `${cut}\u2026`, full: text };
 }
+
+// The holdings one member currently declares: [{ company, description, key }] for the person with Parliament's id in that House ("C" or "L"), none that the register marks as ended.
+export function holdingsOf({ rows, people }, house, parliamentId) {
+  const at = people.findIndex((p) => p.house === house && Number(p.id) === Number(parliamentId));
+  if (at < 0) return [];
+  return rows.filter((r) => r.p === at && !r.ended).map((r) => ({ company: r.company, description: r.description, key: r.key }));
+}

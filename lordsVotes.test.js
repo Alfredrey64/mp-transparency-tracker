@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { summariseLordsVotes, partyLines, hasWhip, votersOf, plainNote, MIN_VOTERS } from "./lordsVotes.js";
+import { summariseLordsVotes, peerVoteStrings, partyLines, hasWhip, votersOf, plainNote, MIN_VOTERS } from "./lordsVotes.js";
 
 const m = (id, party, extra = {}) => ({ memberId: id, name: `Lord ${id}`, party, partyColour: "ff0000", memberFrom: "Life peer", ...extra });
 const many = (start, n, party) => Array.from({ length: n }, (_, i) => m(start + i, party));
@@ -45,5 +45,18 @@ describe("Lords votes", () => {
     expect(plainNote(null)).toBeNull();
     expect(plainNote("<p>  </p>")).toBeNull();
     expect(plainNote("word ".repeat(200), 50).length).toBeLessThanOrEqual(50);
+  });
+});
+
+describe("peerVoteStrings", () => {
+  it("gives each peer one mark per division, newest division first, in the order of the votes file", () => {
+    const divs = [
+      { divisionId: 1, date: "2026-01-01", contents: [m(1, "Labour")], notContents: [m(2, "Conservative")] },
+      { divisionId: 2, date: "2026-02-01", contents: [m(2, "Conservative")], notContents: [] },
+    ];
+    const out = peerVoteStrings(divs);
+    expect(out.ids).toEqual([2, 1]);
+    expect(out.v).toEqual({ 1: ".c", 2: "cn" });
+    expect(out.ids).toEqual(summariseLordsVotes(divs).list.map((r) => r.id));
   });
 });

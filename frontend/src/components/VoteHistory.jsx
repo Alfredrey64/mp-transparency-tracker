@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { m as motion } from "motion/react";
 import { COLORS, FONT_BODY, FONT_DISPLAY } from "../theme";
-import { matchBillForVote } from "../lib/bills";
+import { matchBillForVote, categoriseBill, isGovernmentBill } from "../lib/bills";
 import { explainDivision } from "../lib/divisionExplainer";
 import { voteSize } from "../lib/voteLines";
 import { summariseBill, billSearchUrl } from "../lib/billSummary";
@@ -9,6 +9,8 @@ import VoteItem from "./VoteItem";
 import Unfold from "./Unfold";
 import BillMore from "./BillMore";
 import AiNote from "./AiNote";
+import { InterestFlag, InterestSummary } from "./InterestFlag";
+import { reasonsFor } from "../lib/interestFlags";
 
 // One MP's votes, grouped by bill so a bill with twenty votes is one card. The votes on the whole bill come first; votes on single changes to it
 // are folded away when there are more than a few, and votes about how debates are run are kept together at the end.
@@ -30,7 +32,9 @@ function Fold({ label, rows, party }) {
 const card = { background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 14 };
 const rise = (index) => ({ initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.25, delay: Math.min(index, 8) * 0.03 } });
 
-function BillCard({ group, bill, party, index }) {
+function BillCard({ group, bill, party, index, areas }) {
+  const area = bill && areas && isGovernmentBill(bill) ? categoriseBill(bill).label : null;
+  const reasons = reasonsFor(areas, area);
   const info = bill ? summariseBill(bill) : null;
   const main = group.rows.filter((v) => voteSize(v.title) === "main");
   const rest = group.rows.filter((v) => voteSize(v.title) !== "main");
@@ -43,6 +47,7 @@ function BillCard({ group, bill, party, index }) {
       <div style={{ fontFamily: FONT_DISPLAY, fontSize: 18, color: COLORS.ink, lineHeight: 1.3 }}>{group.billName}</div>
       {info?.summary && <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.ink, lineHeight: 1.6, marginTop: 5 }}>{info.summary}</div>}
       {info?.context && <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft, marginTop: 4 }}>{info.context}</div>}
+      {reasons.length > 0 && <InterestFlag reasons={reasons} area={area} />}
       {bill && <BillMore bill={bill} />}
       <a href={info?.url ?? billSearchUrl(group.billName)} target="_blank" rel="noreferrer" style={{ display: "inline-block", marginTop: 6, marginBottom: 6, fontFamily: FONT_BODY, fontSize: 12, fontWeight: 700, color: COLORS.accentText }}>
         {info ? "Read about this bill ↗" : "Find this bill on Parliament's site ↗"}
@@ -55,7 +60,7 @@ function BillCard({ group, bill, party, index }) {
   );
 }
 
-export default function VoteHistory({ votes, bills, party }) {
+export default function VoteHistory({ votes, bills, party, areas = null }) {
   const { groups, procedure } = useMemo(() => {
     const order = [];
     const byKey = new Map();
@@ -77,12 +82,20 @@ export default function VoteHistory({ votes, bills, party }) {
     return { groups: order, procedure };
   }, [votes]);
 
+  // Bills on the list that sit in an area where the member declares something.
+  const flagged = useMemo(() => {
+    if (!areas?.size) return { n: 0, areas: [] };
+    const hit = groups.filter((g) => g.billName).map((g) => matchBillForVote(g.firstTitle, bills)).filter((b) => b && isGovernmentBill(b) && reasonsFor(areas, categoriseBill(b).label).length > 0);
+    return { n: hit.length, areas: [...new Set(hit.map((b) => categoriseBill(b).label))] };
+  }, [groups, bills, areas]);
+
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       <AiNote />
+      <InterestSummary flagged={flagged.n} total={groups.filter((g) => g.billName).length} areas={flagged.areas} />
       {groups.map((g, i) =>
         g.billName ? (
-          <BillCard key={g.key} group={g} bill={matchBillForVote(g.firstTitle, bills)} party={party} index={i} />
+          <BillCard key={g.key} group={g} bill={matchBillForVote(g.firstTitle, bills)} party={party} index={i} areas={areas} />
         ) : (
           <motion.div key={g.key} {...rise(i)} style={{ ...card, padding: "4px 18px", fontFamily: FONT_BODY }}>
             <VoteItem vote={g.rows[0]} party={party} />

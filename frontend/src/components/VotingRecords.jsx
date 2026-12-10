@@ -38,6 +38,11 @@ import { pageShareSpec } from "../lib/shareSpecs";
 import { glide } from "../lib/scrollBehavior";
 import { END_LABEL, END_SENTENCE, billEnd, stageText, stillListed } from "../lib/billStatus";
 import AiNote from "./AiNote";
+import { useDataFile } from "../lib/useDataFile";
+import { shareholdings } from "../lib/dataFiles";
+import { expand, holdingsOf } from "../lib/holdingsView";
+import { memberAreas } from "../lib/interestFlags";
+import { uniqueEntries } from "../lib/registerRows";
 
 // A division (Commons vote) is stored per-MP with no bill_id — divisions and
 // bills come from two separate parliamentary data sources with no shared
@@ -450,6 +455,8 @@ function VoteGroup({ label, color, members, note }) {
 }
 
 function MpVotingHistory({ politician, bills, onBack }) {
+  const { data: holdingsFile } = useDataFile(shareholdings);
+  const [interests, setInterests] = useState([]);
   const [votes, setVotes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
@@ -468,6 +475,18 @@ function MpVotingHistory({ politician, bills, onBack }) {
     }
     load();
   }, [politician.id]);
+
+  // What this MP declares (the Commons register's entries, and the shares from the shareholdings file), placed in the policy areas of bills it touches.
+  useEffect(() => {
+    let live = true;
+    supabase.from("financial_interests").select("category, donor_name, summary, date_registered, source_url").eq("politician_id", politician.id).then(({ data }) => { if (live) setInterests(uniqueEntries(data ?? [])); });
+    return () => { live = false; };
+  }, [politician.id]);
+  const areas = useMemo(() => {
+    const holdings = holdingsFile ? holdingsOf(expand(holdingsFile), "C", politician.parliament_member_id) : [];
+    const made = memberAreas({ holdings, interests });
+    return made.size ? made : null;
+  }, [holdingsFile, interests, politician.parliament_member_id]);
 
   const hasPartyMajorityConcept = !["independent", "speaker"].includes((politician.party ?? "").toLowerCase());
   const withPartyCount = votes.filter((v) => v.voted_with_party_majority === true).length;
@@ -517,7 +536,7 @@ function MpVotingHistory({ politician, bills, onBack }) {
         </div>
       )}
 
-      {!loading && !failed && votes.length > 0 && <VoteHistory votes={votes} bills={bills} party={politician.party} />}
+      {!loading && !failed && votes.length > 0 && <VoteHistory votes={votes} bills={bills} party={politician.party} areas={areas} />}
     </div>
   );
 }

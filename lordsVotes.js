@@ -98,3 +98,17 @@ export function summariseLordsVotes(divisions, { since = null, now = new Date() 
     list: rows,
   };
 }
+
+// Which way each peer voted in each division, kept small: the divisions' ids (newest first, the same order as `list` in lordsVotes.json) and, for every peer, one
+// character per division: "c" Content, "n" Not content, "." did not vote. The votes page flags a vote in an area where a peer declares an interest from this.
+export function peerVoteStrings(divisions) {
+  const sorted = [...divisions].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const votes = new Map();
+  sorted.forEach((d, at) => {
+    for (const v of votersOf(d)) {
+      if (!votes.has(v.id)) votes.set(v.id, Array(sorted.length).fill("."));
+      votes.get(v.id)[at] = v.side;
+    }
+  });
+  return { ids: sorted.map((d) => d.divisionId), v: Object.fromEntries([...votes].map(([id, marks]) => [id, marks.join("")])) };
+}

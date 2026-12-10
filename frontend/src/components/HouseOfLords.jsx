@@ -13,6 +13,7 @@ import { CardShell, LoadFailedNote } from "./MpCards";
 import { PartyHemicycleSection } from "./PartyHemicycle";
 import { IconLords } from "./icons";
 import { PeerInterestCards } from "./HoldingsBox";
+import PeerInterestVotes from "./PeerInterestVotes";
 import { withScrollPreserved, swapView } from "../lib/preserveScroll";
 
 // The Career tab loads its chart and career data only when opened.
@@ -263,6 +264,7 @@ function PeerDetail({ peer, onBack, formerMp }) {
           )}
 
           <PeerVotes peerId={peer.id} />
+          <PeerInterestVotes peer={peer} />
 
           {(peer.recent_activity?.contributions?.length > 0 || peer.recent_activity?.writtenQuestions?.length > 0) && (
             <CardShell title="Recent Parliamentary Activity">

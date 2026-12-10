@@ -48,3 +48,37 @@
   .vt-pt .vt-pt-corner { display: none; }
   .vt-pt .vt-pt-name { grid-column: 1 / -1; padding-bottom: 3px; }
 }
+
+/* A vote on a bill in an area where the member declares an interest (components/InterestFlag.jsx). */
+.vf-flag { margin: 8px 0 4px; border: 1px solid color-mix(in srgb, #B7791F 45%, transparent); border-left: 5px solid #B7791F; border-radius: 12px; background: linear-gradient(100deg, color-mix(in srgb, #B7791F 13%, var(--c-paper-card)), var(--c-paper-card) 75%); overflow: hidden; }
+.vf-head { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; min-height: 48px; }
+.vf-mark { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: #8A5A12; color: #fff; font: 800 15px/1 "Public Sans", system-ui, sans-serif; }
+.vf-text { display: grid; gap: 1px; min-width: 0; flex: 1; }
+.vf-text b { font: 700 14px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.vf-text small { font: 500 12.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.vf-more { flex: none; font: 700 12.5px/1 "Public Sans", system-ui, sans-serif; color: #8A5A12; }
+.vf-body { padding: 2px 14px 14px; }
+.vf-body ul { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
+.vf-body li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: baseline; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--c-ink-soft) 7%, var(--c-paper-card)); }
+.vf-kind { grid-row: 1 / span 2; padding: 2px 9px; border-radius: 999px; background: #8A5A12; color: #fff; font: 700 11.5px/1.5 "Public Sans", system-ui, sans-serif; white-space: nowrap; }
+.vf-line { font: 600 13.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink); overflow-wrap: anywhere; }
+.vf-ind { font: 500 12px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.vf-body p { margin: 0; font: 500 12.5px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.vf-summary { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 14px; padding: 12px 14px; border: 1px solid color-mix(in srgb, #B7791F 45%, transparent); border-left: 5px solid #B7791F; border-radius: 12px; background: linear-gradient(100deg, color-mix(in srgb, #B7791F 13%, var(--c-paper-card)), var(--c-paper-card) 75%); }
+.vf-summary p { margin: 0; font: 500 14px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.vf-summary small { display: block; margin-top: 2px; font: 500 12.5px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+@media (max-width: 480px) { .vf-body li { grid-template-columns: minmax(0, 1fr); } .vf-kind { grid-row: auto; justify-self: start; } }
+@media (prefers-reduced-motion: reduce) { .vf-flag * { transition: none !important; } }
+
+/* The peer profile list of flagged bills (components/PeerInterestVotes.jsx). */
+.vf-bill { padding: 12px 14px; border: 1px solid var(--c-hairline); border-radius: 12px; background: var(--c-paper-card); }
+.vf-bill-title { margin: 0 0 6px; font: 700 15px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.vf-votes { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.vf-votes li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: baseline; font: 500 13px/1.45 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.vf-side { padding: 2px 9px; border-radius: 999px; font: 700 11.5px/1.5 "Public Sans", system-ui, sans-serif; white-space: nowrap; }
+.vf-side-c { background: color-mix(in srgb, #2f8f5e 18%, transparent); color: var(--vt-yes); }
+.vf-side-n { background: color-mix(in srgb, #c04040 18%, transparent); color: var(--vt-warn); }
+@media (max-width: 480px) { .vf-votes li { grid-template-columns: minmax(0, 1fr); } .vf-side { justify-self: start; } }
+.vf-body .vf-rest { margin: -2px 0 10px; font-style: italic; }
+[data-theme="dark"] .vf-more { color: #E7B866; }
+[data-theme="dark"] .vf-flag, [data-theme="dark"] .vf-summary { background: linear-gradient(100deg, color-mix(in srgb, #B7791F 22%, var(--c-paper-card)), var(--c-paper-card) 75%); }

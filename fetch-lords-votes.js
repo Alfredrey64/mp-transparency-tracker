@@ -4,7 +4,8 @@
 // 1. Lists every House of Lords division from the last 12 months from Parliament's Lords Votes API.
 // 2. Fetches how each peer voted in every one of them.
 // 3. Boils that down (see lordsVotes.js) to how often each peer voted and how often they voted against the way most of their party voted, and
-//    writes frontend/src/data/lordsVotes.json for the Lords votes page.
+//    writes frontend/src/data/lordsVotes.json for the Lords votes page, and frontend/src/data/lordsPeerVotes.json (which way each peer voted in each division)
+//    for the flag on a peer's profile where a vote was on a subject they declare an interest in.
 //
 // If too few divisions come back (an upstream outage) the existing file is left alone.
 //
@@ -12,9 +13,10 @@
 
 import { writeFileSync } from "fs";
 import { fetchRetry } from "./httpFetch.js";
-import { summariseLordsVotes } from "./lordsVotes.js";
+import { summariseLordsVotes, peerVoteStrings } from "./lordsVotes.js";
 
 const OUTPUT = "frontend/src/data/lordsVotes.json";
+const PEER_OUTPUT = "frontend/src/data/lordsPeerVotes.json";
 const API = "https://lordsvotes-api.parliament.uk/data/Divisions";
 const MIN_DIVISIONS = 40;
 const MAX_MISSING = 0.03;
@@ -78,6 +80,7 @@ async function main() {
   if (missing.length) console.warn(`  ${missing.length} divisions could not be fetched and are left out: ${missing.join(", ")}`);
   const out = summariseLordsVotes(divisions, { since });
   writeFileSync(OUTPUT, `${JSON.stringify(out)}\n`);
+  writeFileSync(PEER_OUTPUT, `${JSON.stringify(peerVoteStrings(divisions))}\n`);
   console.log(`Wrote ${OUTPUT}: ${out.divisions} divisions, ${Object.keys(out.peers).length} peers.`);
 }
 
