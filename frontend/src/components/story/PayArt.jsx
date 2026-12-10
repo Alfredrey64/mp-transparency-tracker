@@ -88,7 +88,7 @@ export function PayBoard({ wage, zero, young }) {
         <p className="pw-label">On zero-hours contracts</p>
         <People count={28} perRow={14} at={many ? 8 : -1} />
         <b className="pw-big">
-          {million ? <><CountUp value={zero.people} format={(v) => (Math.round(v / 1e4) / 100).toFixed(2).replace(/0$/, "")} duration={1.4} /><span className="pw-unit"> million</span></> : peopleText(zero.people)}
+          {million ? <><CountUp value={zero.people} format={(v) => (Math.round(v / 1e4) / 100).toFixed(2).replace(/0$/, "")} reserve={(Math.round(zero.people / 1e4) / 100).toFixed(2).replace(/0$/, "").replace(/\d/g, "8")} duration={1.4} /><span className="pw-unit"> million</span></> : peopleText(zero.people)}
         </b>
         <span className="pw-sub">{pctText(zero.pct)} of people in work, {zero.period}{many ? `. About 1 worker in ${many}` : ""}</span>
       </article>
