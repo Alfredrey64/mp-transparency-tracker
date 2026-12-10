@@ -29,10 +29,21 @@ describe("industryOf", () => {
     expect(of("Diageo plc", "drinks", "diageo")).toBe("Alcohol");
   });
 
+  it("places the companies whose descriptions the first rules missed, without over-reaching", () => {
+    expect(of("Babylon Bars Ltd", "Hospitality", "babylon bars")).toBe("Hospitality, Arts & Sport");
+    expect(of("Balfour Beatty plc", "infrastructure group", "balfour beatty")).toBe("Construction & Property");
+    expect(of("Amsair Aircraft Ltd", "aircraft chartering", "amsair aircraft")).toBe("Transport & Logistics");
+    expect(of("Battenhall Limited", "public relations", "battenhall")).toBe("Business & Professional Services");
+    expect(of("Pantheon Infrastructure Inv Tst", "infrastructure assets", "pantheon")).toBe(OTHER);
+    expect(of("Unum", "aircraft seating", "unum")).toBe(OTHER);
+    expect(of("Suffolk Ventures Limited", "marketing and rental income associated with property", "suffolk ventures")).toBe("Construction & Property");
+  });
+
   it("falls back to the name, then to a known company, and otherwise guesses nothing", () => {
     expect(of("ANZ Banking Group Ltd", "")).toBe("Finance & Banking");
     expect(of("Alphabet Inc", "", "alphabet")).toBe("Tech & Telecoms");
-    expect(of("Berkshire Hathaway", "holding company", "berkshire hathaway")).toBe(OTHER);
+    expect(of("Amsprop Ltd", "intermediate holding company", "amsprop")).toBe(OTHER);
+    expect(of("Berkshire Hathaway", "holding company", "berkshire hathaway")).toBe("Finance & Banking");
     expect(of("Piercontent Limited", "dormant")).toBe(OTHER);
     expect(of("Nisa Global Foundation", "women led grant-making international charity")).toBe(OTHER);
     expect(industryOf("X", "", "x").why).toBeNull();

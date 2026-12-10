@@ -22,23 +22,24 @@ const RULES = [
   ["Water & Waste", /\bwaste\b|\bwater (utility|company|supply)\b|\bsewage\b|\brecycling\b/],
   ["Pharma & Healthcare", /\bnhs\b|\bpharma\w*\b|\bmedicines?\b|\bmedical\b|\bhealth ?care\b|\bhealth\b|\bbiotech\w*\b|\bbiolog\w*\b|\bdiagnostics?\b|\bsurgical\b|\btherap\w*\b|\blife sciences?\b|\bclinical\b|\bdrugs?\b|\bhospitals?\b|\bdental\b|\bcare homes?\b|\blongevity\b|\bcardiovascular\b|\bbiomarker\b|\bveterinary\b|\bmedtech\b|\bdna\b|\bsequencing\b|\bgenom\w*\b|\bregistered care\b|\bsupported living\b|\bsocial care\b/],
   ["Education", /\beducation\w*\b|\bacadem(?:y|ies)\b|\blearning\b|\bschools?\b|\buniversit\w*\b|\btraining\b|\be-learning\b/],
-  ["Construction & Property", /\bproperty\b|\bproperties\b|\breal estate\b|\breits?\b|\bhousebuild\w*\b|\bconstruction\b|\bbuilding\b|\bhomes\b|\bland (ownership|and property)\b|\bdevelopers?\b/],
+  ["Construction & Property", /\bproperty\b|\bproperties\b|\breal estate\b|\breits?\b|\bhousebuild\w*\b|\bconstruction\b|\bbuilding\b|\bhomes\b|\bland (ownership|and property)\b|\bdevelopers?\b|\binfrastructure (group|solutions|contractors?)\b|\barchitect\w*\b|\btown planners?\b/],
   ["Finance & Banking", /\bbank(s|ing)?\b|\bfinancial\b|\bfinance\b|\binsurance\b|\binsurer\b|\bassurance\b|\bpayments?\b|\bfintech\b|\basset management\b|\bfund management\b|\binvestment management\b|\bwealth\b|\bbroker\w*\b|\bmortgages?\b|\blending\b|\bstockbrok\w*\b|\bcredit\b|\bcapital markets\b|\bexchange\b|\binvestment advis\w+\b|\bfinancing\b/],
   ["Tech & Telecoms", /\btech\b|\btechnolog\w*\b|\bsoftware\b|\bsemiconductors?\b|\bchips?\b|\btelecom\w*\b|\binternet\b|\bsocial media\b|\bdata\b|\bartificial intelligence\b|\bai\b|\bcyber\w*\b|\bcloud\b|\bcomputing\b|\bdigital\b|\belectronics?\b|\bapps?\b|\bplatform\b|\bcommunications\b|\bartifi\w+ intelligence\b|\bit services\b|\binformation technology\b/],
-  ["Transport & Logistics", /\btransport\w*\b|\blogistics\b|\bairlines?\b|\baviation\b|\bshipping\b|\brailways?\b|\bbus (services|operator)\b|\bfreight\b|\bcourier\b|\bparcels?\b/],
-  ["Hospitality, Arts & Sport", /\bhotels?\b|\brestaurants?\b|\bpubs?\b|\bleisure\b|\btravel\b|\bholidays?\b|\bentertainment\b|\bsports?\b|\bfootball\b|\bmusic\b|\bfilm\b|\btheatre\b|\bgaming\b|\bcoffee\b|\bcinemas?\b|\bresort\b|\bgolf\b|\bglamping\b|\bevents?\b|\bsporting\b/],
+  ["Transport & Logistics", /\btransport\w*\b|\blogistics\b|\bairlines?\b|\baviation\b|\bshipping\b|\brailways?\b|\bbus (services|operator)\b|\bfreight\b|\bcourier\b|\bparcels?\b|\baircraft (charter\w*|leasing)\b|\bcharter company\b/],
+  ["Hospitality, Arts & Sport", /\bhotels?\b|\brestaurants?\b|\bpubs?\b|\bleisure\b|\btravel\b|\bholidays?\b|\bentertainment\b|\bsports?\b|\bfootball\b|\bmusic\b|\bfilm\b|\btheatre\b|\bgaming\b|\bcoffee\b|\bcinemas?\b|\bresort\b|\bgolf\b|\bglamping\b|\bevents?\b|\bsporting\b|\bhospitality\b/],
   ["Media & Publishing", /\bmedia\b|\bpublish\w*\b|\bbroadcast\w*\b|\bnewspapers?\b|\bmagazines?\b|\bradio\b|\btelevision\b/],
   ["Legal Services", /\bbarristers?\b|\blegal\b|\blaw firm\b|\bsolicitors?\b/],
   ["Agriculture & Food", /\bfoods?\b|\bagricultur\w*\b|\bfarming\b|\bfarms?\b|\bdairy\b|\bfishing\b|\bfeed\b|\bdrinks?\b|\bbeverages?\b/],
   ["Retail & Wholesale", /\bretail\w*\b|\bsupermarkets?\b|\bwholesal\w*\b|\be-?commerce\b|\bconsumer\b|\bcosmetics?\b|\bfashion\b|\bclothing\b|\bapparel\b|\bhome improvement\b|\bstores?\b|\bshops?\b|\bjewell\w*\b/],
-  ["Business & Professional Services", /\bprofessional services\b|\bsupport services\b|\bconsult\w*\b|\boutsourc\w*\b|\bstaffing\b|\brecruit\w*\b|\banalytics\b|\badvertising\b|\binspection\b|\btesting\b|\baccountants?\b|\badvis(ory|ers?)\b|\badvice\b|\bservices\b/],
-  ["Chemicals & Manufacturing", /\bchemicals?\b|\bmanufactur\w*\b|\bengineering\b|\bindustrial\w*\b|\bmachinery\b|\belectrical (equipment|engineering)\b|\bmaterials\b|\bautomotive\b|\bmotor\b|\bcars?\b|\baerospace\b|\bpackaging\b|\bsteel\b|\bpolymers?\b|\bcables?\b|\bplastics?\b|\bproducts\b|\bgoods\b/],
+  ["Business & Professional Services", /\bprofessional services\b|\bsupport services\b|\bconsult\w*\b|\boutsourc\w*\b|\bstaffing\b|\brecruit\w*\b|\banalytics\b|\badvertising\b|\binspection\b|\btesting\b|\baccountants?\b|\badvis(ory|ers?)\b|\badvice\b|\bservices\b|\bpublic relations\b|\bmarket (research|and brand)\b|\bpolling\b/],
+  ["Chemicals & Manufacturing", /\bchemicals?\b|\bmanufactur\w*\b|\bengineering\b|\bindustrial\w*\b|\bmachinery\b|\belectrical (equipment|engineering)\b|\bmaterials\b|\bautomotive\b|\bmotor\b|\bcars?\b|\baerospace\b|\bpackaging\b|\bsteel\b|\bpolymers?\b|\bcables?\b|\bplastics?\b|\bproducts\b|\bgoods\b|\bair conditioning\b|\bpumps\b/],
 ];
 
 const PRIORITY = 4; // Tobacco, Gambling, Alcohol, Defence & Arms
 
 // Famous companies whose register entry gives no description, by companyKey (lib/holdingsView.js). Only used when the description settles nothing.
 const KNOWN = {
+  "berkshire hathaway": "Finance & Banking",
   alphabet: "Tech & Telecoms", amazon: "Retail & Wholesale", microsoft: "Tech & Telecoms", apple: "Tech & Telecoms", nvidia: "Tech & Telecoms", unilever: "Retail & Wholesale",
   astrazeneca: "Pharma & Healthcare", shell: "Energy & Oil/Gas", "royal dutch shell": "Energy & Oil/Gas", bp: "Energy & Oil/Gas", diageo: "Alcohol", hsbc: "Finance & Banking", barclays: "Finance & Banking",
   "meta platforms": "Tech & Telecoms", "rio tinto": "Mining & Extractives", bhp: "Mining & Extractives", visa: "Finance & Banking", mastercard: "Finance & Banking",

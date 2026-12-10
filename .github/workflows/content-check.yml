@@ -1,7 +1,7 @@
 name: Content check
 
 # Every Monday, checks that what the site says is still sound (see frontend/scripts/audit-content.mjs): pages of facts whose figures were last checked against
-# their sources more than 60 days ago, saved data that has stopped refreshing, and source links that have gone. If anything needs a look it opens an issue,
+# their sources more than 60 days ago, saved data that has stopped refreshing, the saved share-holdings and peer-vote files against the rules that label them, and source links that have gone. If anything needs a look it opens an issue,
 # and GitHub emails the repository's owner. When everything is clear again it closes the issue. It changes nothing on the site.
 
 on:
@@ -36,7 +36,14 @@ jobs:
           SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         # Written to a file and not piped to tee: a pipe hands GitHub tee's exit code (always 0), so a check that found things would be recorded as a pass.
         run: |
-          node scripts/audit-content.mjs > ../content-check.md && status=0 || status=$?
+          status=0
+          node scripts/audit-content.mjs > ../content-check.md || status=$?
+          # The saved company, industry and peer-vote files against the rules that label them (src/lib/companyIndustry.data.test.js): the daily refresh commits
+          # data without running the unit tests, so this is where a register that the rules can no longer place, or a broken vote file, is noticed.
+          if ! npx vitest run src/lib/companyIndustry.data.test.js > ../data-tests.txt 2>&1; then
+            { echo; echo "## Saved data against the label rules"; echo; echo '```'; tail -40 ../data-tests.txt; echo '```'; } >> ../content-check.md
+            status=1
+          fi
           cat ../content-check.md
           exit $status
       - name: Open or update an issue if something needs a look
