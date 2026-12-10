@@ -79,3 +79,15 @@ test("shares and investments: no sideways scroll on a phone, and the two Houses'
   await expect(page.locator("main")).toContainText("more than 15%");
   await expect(page.locator("main")).toContainText("£100,000");
 });
+
+test("pay and insecure work: minimum wage rates, zero-hours figures and the chart, with no sideways scroll on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/payWork");
+  await expect(page.getByRole("heading", { name: "Pay and insecure work", level: 1 })).toBeVisible({ timeout: 20000 });
+  await expect(page.locator("main")).toContainText("The minimum wage");
+  await expect(page.locator("main")).toContainText("£12.71");
+  await expect(page.locator("main")).toContainText("Zero-hours contracts");
+  await expect(page.locator("main")).toContainText("1.25 million");
+  await expect(page.locator("main svg[role='img']").first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});

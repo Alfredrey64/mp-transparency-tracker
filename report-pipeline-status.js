@@ -70,6 +70,7 @@ const SCRIPTS = [
   { id: "fetch_bill_amendments", label: "Bill amendments" },
   { id: "fetch_treaties", label: "Treaties before Parliament" },
   { id: "fetch_special_advisers", label: "Special advisers report" },
+  { id: "fetch_payWork", label: "Minimum wage and zero-hours figures (GOV.UK and ONS)" },
   { id: "fetch_shareholdings", label: "Shares and investments (Commons and Lords registers)" },
   { id: "fetch_consultations", label: "Open government consultations" },
   { id: "fetch_local_economy", label: "Constituency jobs and pay (Nomis)" },

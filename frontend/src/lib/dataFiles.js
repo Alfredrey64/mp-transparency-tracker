@@ -12,6 +12,7 @@ export const backbench = () => import("../data/backbench.json");
 export const auditReports = () => import("../data/auditReports.json");
 export const specialAdvisers = () => import("../data/specialAdvisers.json");
 export const shareholdings = () => import("../data/shareholdings.json");
+export const payWork = () => import("../data/payWork.json");
 export const mpSpeaking = () => import("../data/mpSpeaking.json");
 export const boundaryChanges = () => import("../data/boundaryChanges.json");
 export const edms = () => import("../data/edms.json");

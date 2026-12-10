@@ -606,6 +606,11 @@ export const PAGE_GUIDES = {
     why: "MPs are paid and supported by public money, and many are allowed other paid work. The two official registers say how much, so anyone can check.",
     notShown: "What the Commons and the Lords cost to run, what an outside job involves or how many hours it takes, and payments below the registration threshold or not yet registered.",
   },
+  payWork: {
+    what: "The legal minimum hourly pay for each age group, how it has risen since 2019, and how many people work on zero-hours contracts, by age and by industry.",
+    why: "The minimum wage is the floor under pay and Parliament sets it each year. Zero-hours contracts show where work comes with no promise of hours, and a new law is changing the rules.",
+    notShown: "Whether people on zero-hours contracts want the flexibility, how common the contracts are within each industry, agency and gig work, or what the new rules will mean for any one worker.",
+  },
   shareholdings: {
     what: "The shares and investments that MPs and peers have declared on the Commons and Lords registers, by company and by person, with the reason each had to be declared and whether it has ended.",
     why: "MPs and peers vote on laws that affect companies. The registers are how the public can see whether a member has a stake in one, and this puts both Houses in one searchable list.",

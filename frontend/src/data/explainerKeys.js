@@ -35,6 +35,7 @@ export const EXPLAINER_KEYS = [
   "auditWatch",
   "specialAdvisers",
   "shareholdings",
+  "payWork",
   "mpMoney",
   "councilComplaints",
   "nearYou",

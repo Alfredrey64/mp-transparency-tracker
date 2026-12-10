@@ -974,6 +974,17 @@
   "title": "Which party matches you?",
   "heads": []
  },
+ "payWork": {
+  "title": "Pay and insecure work",
+  "heads": [
+   "The minimum wage",
+   "Zero-hours contracts",
+   "Who is on them",
+   "What the law says, and what is changing",
+   "Where this meets the rest of the site",
+   "Where this comes from"
+  ]
+ },
  "petitions": {
   "title": "Public petitions to Parliament",
   "heads": []

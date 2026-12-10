@@ -6,7 +6,7 @@ export const RELATED_PAIRS = [
   ["watchdogs", "auditWatch"], ["watchdogs", "committees"], ["auditWatch", "departments"], ["civilService", "specialAdvisers"], ["auditWatch", "govContracts"], ["inquiries", "committeeReports"],
   ["civilService", "cabinet"], ["civilService", "revolvingDoor"], ["cabinet", "revolvingDoor"], ["cabinet", "ministerialMeetings"],
   // Money and influence
-  ["appg", "lobbyingRegister"], ["shareholdings", "list"], ["shareholdings", "lords"], ["shareholdings", "standards"], ["appg", "list"], ["appg", "donors"], ["foreignInfluence", "lobbyingRegister"], ["foreignInfluence", "darkMoney"],
+  ["appg", "lobbyingRegister"], ["payWork", "jobs"], ["payWork", "care"], ["shareholdings", "list"], ["shareholdings", "lords"], ["shareholdings", "standards"], ["appg", "list"], ["appg", "donors"], ["foreignInfluence", "lobbyingRegister"], ["foreignInfluence", "darkMoney"],
   ["list", "standards"], ["standards", "appg"], ["standards", "rebels"], ["ministerialMeetings", "lobbyingRegister"],
   ["thinkTanks", "mediaLiteracy"], ["darkMoney", "howPartyFundingWorks"], ["honours", "partyFinances"], ["honours", "darkMoney"],
   ["electionSpending", "generalElection"], ["partyFinances", "parties"],

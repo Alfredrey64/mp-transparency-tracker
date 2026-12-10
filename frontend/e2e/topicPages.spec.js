@@ -19,6 +19,7 @@ const pages = [
   ["consultations", "Have your say on new rules", "consultation"],
   ["specialAdvisers", "Special advisers", "pay bands"],
   ["shareholdings", "Shares and investments", "What the two registers require"],
+  ["payWork", "Pay and insecure work", "The minimum wage"],
   ["mpMoney", "What MPs cost and earn", "Basic salary"],
   ["foreignPolicy", "The UK abroad: aid and treaties", "Treaties before Parliament"],
   ["councilComplaints", "How councils handle complaints", "Upheld"],
