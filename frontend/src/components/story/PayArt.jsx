@@ -22,23 +22,22 @@ const monthYear = (from) => new Date(`${from}-01T12:00:00Z`).toLocaleDateString(
 const poundsWhole = (v) => `£${Math.round(v).toLocaleString("en-GB")}`;
 
 // One person: a head and shoulders in a 20 by 30 box.
-function Person({ x, y, k, lit, colour, label }) {
+function Person({ x, y, k, lit }) {
   return (
-    <g className={lit ? "pw-person on" : "pw-person"} style={{ "--k": k }} transform={`translate(${x} ${y})`} fill={lit ? colour : undefined}>
+    <g className={lit ? "pw-person on" : "pw-person"} style={{ "--k": k }} transform={`translate(${x} ${y})`}>
       <circle cx="10" cy="7" r="5.6" />
       <path d="M2 30V20a8 8 0 0 1 16 0v10z" />
-      {label}
     </g>
   );
 }
 
 // `count` people in rows of `perRow`; the one at `at` is lit.
-function People({ count, perRow, at, colour, w = 24, h = 34 }) {
+function People({ count, perRow, at, w = 24, h = 34 }) {
   const rows = Math.ceil(count / perRow);
   return (
     <svg className="pw-people" viewBox={`0 0 ${perRow * w} ${rows * h}`} focusable="false" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
       {Array.from({ length: count }, (_, i) => (
-        <Person key={i} k={i} x={(i % perRow) * w + 2} y={Math.floor(i / perRow) * h} lit={i === at} colour={colour} />
+        <Person key={i} k={i} x={(i % perRow) * w + 2} y={Math.floor(i / perRow) * h} lit={i === at} />
       ))}
     </svg>
   );
@@ -87,7 +86,7 @@ export function PayBoard({ wage, zero, young }) {
       )}
       <article className="pw-card pw-zero" style={{ "--c": ORANGE }}>
         <p className="pw-label">On zero-hours contracts</p>
-        <People count={28} perRow={14} at={many ? 8 : -1} colour={ORANGE} />
+        <People count={28} perRow={14} at={many ? 8 : -1} />
         <b className="pw-big">
           {million ? <CountUp value={zero.people} format={(v) => `${(Math.round(v / 1e4) / 100).toFixed(2).replace(/0$/, "")} million`} duration={1.4} /> : peopleText(zero.people)}
         </b>
@@ -96,7 +95,7 @@ export function PayBoard({ wage, zero, young }) {
       {young && (
         <article className="pw-card pw-young" style={{ "--c": BLUE }}>
           <p className="pw-label">Young workers on them</p>
-          <People count={7} perRow={7} at={youngMany ? 3 : -1} colour={BLUE} w={34} h={48} />
+          <People count={7} perRow={7} at={youngMany ? 3 : -1} w={34} h={48} />
           <b className="pw-big"><CountUp value={young.pct} format={(v) => `${v.toFixed(1)}%`} duration={1.4} /></b>
           <span className="pw-sub">Of workers aged {young.name}{youngMany ? `, about 1 in ${youngMany}` : ""}. That is {times} times the rate for all workers ({pctText(zero.pct)})</span>
         </article>

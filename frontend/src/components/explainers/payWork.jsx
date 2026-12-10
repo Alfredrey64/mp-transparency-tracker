@@ -3,7 +3,6 @@ import ExplainerPage from "../story/ExplainerPage";
 import Loading from "../Loading";
 import LineChart from "../LineChart";
 import DonutShare from "../story/DonutShare";
-import { JobsScene } from "../story/EconArt";
 import { PayBoard, RateLadder, PaySlip, RateRise, ShiftWeeks, AgeColumns, LawTrack } from "../story/PayArt";
 import { LoadFailedNote } from "../MpCards";
 import { IconBriefcase } from "../icons";
@@ -159,7 +158,6 @@ export default function PayWork() {
   return (
     <ExplainerPage
       {...HEAD}
-      scene={<JobsScene />}
       lead={<PayBoard wage={current ? { band: current.bands[0].band, rate: current.bands[0].rate, from: current.from, next: next ? { rate: next.bands[0].rate, from: next.from } : null } : null} zero={zh.latest} young={age1 ?? null} />}
       why={{ colour: "#B7791F", text: "The minimum wage is the floor under pay, and Parliament sets it each year. Zero-hours contracts show where work comes with no promise of hours. Both come from laws MPs and peers vote on, and the Employment Rights Act 2025 is changing the second." }}
       chapters={chapters}
