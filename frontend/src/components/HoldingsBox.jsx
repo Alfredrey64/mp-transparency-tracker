@@ -13,7 +13,7 @@ import { loadPeerInterests, LORDS_SECTIONS, isDirectorship, splitEnded } from ".
 // a holding, so none is shown: what is shown is the register's own line and the threshold it had to pass to be declared.
 
 const small = { fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft, lineHeight: 1.5 };
-const pill = (bg, fg) => ({ display: "inline-block", fontFamily: FONT_BODY, fontSize: 11, fontWeight: 700, padding: "2px 9px", borderRadius: 999, background: bg, color: fg, whiteSpace: "nowrap" });
+const pill = (bg, fg) => ({ display: "inline-flex", alignItems: "center", verticalAlign: "middle", fontFamily: FONT_BODY, fontSize: 11.5, fontWeight: 700, lineHeight: 1.4, padding: "3px 10px", borderRadius: 999, background: bg, color: fg, whiteSpace: "nowrap" });
 
 const FIRST = 8;
 
@@ -26,8 +26,8 @@ function Holding({ h, last }) {
   const over = Boolean(h.ended);
   return (
     <li style={{ padding: "10px 0", borderBottom: last ? "none" : `1px solid ${COLORS.hairline}`, opacity: over ? 0.62 : 1 }}>
-      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 10px" }}>
-        <span style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 14, color: COLORS.ink }}>{h.name}</span>
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 10px" }}>
+        <span style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 14, lineHeight: 1.4, color: COLORS.ink }}>{h.name}</span>
         {h.kind && KIND_SHORT[h.kind] && <span style={pill("#B7791F1f", "#7A4F0C")}>{KIND_SHORT[h.kind]}</span>}
         {h.jointly && <span style={pill(`${COLORS.inkSoft}1f`, COLORS.inkSoft)}>Held jointly</span>}
         {over && <span style={pill(`${COLORS.inkSoft}1f`, COLORS.inkSoft)}>{h.ended === "unknown" ? "Ended" : `Ended ${formatDate(h.ended)}`}</span>}

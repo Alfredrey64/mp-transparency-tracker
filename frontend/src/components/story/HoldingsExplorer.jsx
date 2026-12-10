@@ -1,9 +1,9 @@
 /** @jsxImportSource react */
 import { useEffect, useMemo, useState } from "react";
-import { Batches } from "../Unfold";
+import Unfold, { Batches } from "../Unfold";
 import { expand, visibleRows, byCompany, byPerson, partiesIn, displayName } from "../../lib/holdingsView";
 import { industryOf, INDUSTRY_COLOURS, OTHER } from "../../lib/companyIndustry";
-import { HolderFace, FaceStack, CompanyMark, HolderStat } from "./HoldingsBits";
+import { HolderFace, FaceStack, CompanyMark, HolderStat, Chevron } from "./HoldingsBits";
 import { HolderGrid, HoldingList, PersonLink, Tags } from "./HoldingsCompany";
 import { useMpPages } from "../../lib/useMpPages";
 import { partyHue } from "../../lib/areaReps";
@@ -31,7 +31,7 @@ function CompanyRow({ g, people, mpIds }) {
         </span>
         <HolderStat holders={g.holders} mps={g.mps} peers={g.peers} />
       </button>
-      {open && <HolderGrid g={g} people={people} mpIds={mpIds} />}
+      <Unfold open={open}><HolderGrid g={g} people={people} mpIds={mpIds} /></Unfold>
     </li>
   );
 }
@@ -49,14 +49,14 @@ function PersonRow({ x, mpIds }) {
             <span className="hx-meta"><em>{HOUSE_WORD[person.house]}</em><span className="hx-party"><i aria-hidden="true" />{person.party || "No party"}</span>{person.house === "C" && person.place ? <span>{person.place}</span> : null}</span>
           </span>
         </span>
-        <span className="hxb-stat"><span className="hxb-stat-n"><b>{rows.length}</b><small>{rows.length === 1 ? "holding" : "holdings"}</small></span></span>
+        <span className="hxb-stat"><span className="hxb-stat-n"><b>{rows.length}</b><small>{rows.length === 1 ? "holding" : "holdings"}</small></span><Chevron /></span>
       </button>
-      {open && (
+      <Unfold open={open}>
         <div className="hx-open">
           <HoldingList rows={rows} />
           <p className="hx-link"><PersonLink person={person} mpIds={mpIds} /></p>
         </div>
-      )}
+      </Unfold>
     </li>
   );
 }
@@ -118,10 +118,10 @@ export default function HoldingsExplorer({ file }) {
       <label className="hx-check"><input type="checkbox" checked={ended} onChange={(e) => { setEnded(e.target.checked); reset(); }} /> Include holdings that have ended</label>
       {mode === "company" && industries.length > 1 && (
         <div className="hx-chips" role="group" aria-label="Industry">
-          <button type="button" aria-pressed={industry === "all"} onClick={() => { setIndustry("all"); reset(); }}>All industries <small>{companies.length.toLocaleString("en-GB")}</small></button>
+          <button type="button" aria-pressed={industry === "all"} onClick={() => { setIndustry("all"); reset(); }}><span className="hx-chip-name">All industries</span><span className="hx-chip-n">{companies.length.toLocaleString("en-GB")}</span></button>
           {industries.map(([name, count]) => (
             <button key={name} type="button" aria-pressed={industry === name} style={{ "--c": INDUSTRY_COLOURS[name] }} onClick={() => { setIndustry(name); reset(); }}>
-              <i aria-hidden="true" />{name} <small>{count.toLocaleString("en-GB")}</small>
+              <i aria-hidden="true" /><span className="hx-chip-name">{name}</span><span className="hx-chip-n">{count.toLocaleString("en-GB")}</span>
             </button>
           ))}
         </div>

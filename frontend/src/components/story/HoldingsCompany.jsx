@@ -43,8 +43,8 @@ export function HolderGrid({ g, people, mpIds }) {
     <div className="hx-open">
       <FullEntry full={displayName(g.name).full} />
       <ul className="hx-people">
-        {everyone.map((person) => (
-          <li key={`${person.house}${person.id}`} data-house={person.house} style={{ "--p": partyHue(person.party) }}>
+        {everyone.map((person, i) => (
+          <li key={`${person.house}${person.id}`} data-house={person.house} style={{ "--p": partyHue(person.party), "--n": Math.min(i, 10) }}>
             <HolderFace person={person} size={56} />
             <span className="hx-card">
               <span className="hx-who"><PersonLink person={person} mpIds={mpIds} /></span>
@@ -66,7 +66,7 @@ export function HoldingList({ rows }) {
         const { industry } = industryOf(r.company, r.description, r.key);
         const { title, full } = displayName(r.company);
         return (
-          <li key={k} style={{ "--ind": INDUSTRY_COLOURS[industry] }}>
+          <li key={k} style={{ "--ind": INDUSTRY_COLOURS[industry], "--n": Math.min(k, 10) }}>
             <CompanyMark k={r.key} name={r.company} size={44} />
             <span className="hx-card">
               <span className="hx-who"><b>{title}</b></span>

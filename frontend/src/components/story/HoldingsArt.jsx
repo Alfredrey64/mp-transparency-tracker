@@ -1,6 +1,7 @@
 /** @jsxImportSource react */
 import { useState } from "react";
 import { useGo } from "./useGo";
+import Unfold from "../Unfold";
 import { CompanyMark, FaceStack, HolderStat } from "./HoldingsBits";
 import { HolderGrid, Tags } from "./HoldingsCompany";
 import { useMpPages } from "../../lib/useMpPages";
@@ -80,7 +81,7 @@ export function CompanyRace({ items, people }) {
                 </span>
                 <HolderStat holders={g.holders} mps={g.mps} peers={g.peers} />
               </button>
-              {isOpen && <HolderGrid g={g} people={people} mpIds={mpIds} />}
+              <Unfold open={isOpen}><HolderGrid g={g} people={people} mpIds={mpIds} /></Unfold>
             </li>
           );
         })}

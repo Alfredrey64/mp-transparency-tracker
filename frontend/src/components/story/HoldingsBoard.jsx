@@ -1,6 +1,8 @@
 /** @jsxImportSource react */
 import { useMemo, useState } from "react";
 import CountUp from "../CountUp";
+import Unfold from "../Unfold";
+import SectorIcon from "../SectorIcon";
 import { useGo } from "./useGo";
 import { HolderFace } from "./HoldingsBits";
 import { HoldingList } from "./HoldingsCompany";
@@ -65,14 +67,19 @@ export function HouseBoard({ commons, lords, holdings }) {
         <div className="hxb-strip-main">
           <p className="hxb-label">Holdings on the registers</p>
           <b className="hxb-count"><CountUp value={holdings.current} format={whole} duration={0.9} /></b>
-          <span className="hxb-of">in <strong>{n(holdings.companies)}</strong> companies and funds. {n(holdings.ended)} more have ended.</span>
+          <p className="hxb-of">in <strong>{n(holdings.companies)}</strong> companies and funds</p>
+          <p className="hxb-of hxb-of-ended"><strong>{n(holdings.ended)}</strong> more have ended</p>
         </div>
         <div className="hxb-strip-split">
+          <p className="hxb-label">Who declares them</p>
           <div className="hxb-split" role="img" aria-label={`${n(mpRows)} of the holdings are MPs' and ${n(peerRows)} are peers'`}>
             <i className="m" style={{ flexGrow: mpRows }} />
             <i className="p" style={{ flexGrow: peerRows }} />
           </div>
-          <p><span style={{ "--c": MP_COLOUR }}><b>{n(mpRows)}</b> MPs' holdings, {Math.round((mpRows / all) * 100)}%</span><span style={{ "--c": PEER_COLOUR }}><b>{n(peerRows)}</b> peers' holdings, {Math.round((peerRows / all) * 100)}%</span></p>
+          <ul className="hxb-legend">
+            <li style={{ "--c": MP_COLOUR }}><i aria-hidden="true" /><span><b>{n(mpRows)}</b> MPs' holdings</span><em>{Math.round((mpRows / all) * 100)}%</em></li>
+            <li style={{ "--c": PEER_COLOUR }}><i aria-hidden="true" /><span><b>{n(peerRows)}</b> peers' holdings</span><em>{Math.round((peerRows / all) * 100)}%</em></li>
+          </ul>
         </div>
       </div>
       <p className="hxb-note">A count here is a count of members who have declared a holding, never an amount of money. Holdings that the register marks as ended are left out of the counts, and can be added back in the list below.</p>
@@ -124,10 +131,11 @@ export function IndustryBoard({ industries }) {
       <ul>
         {industries.map((e, i) => (
           <li key={e.name} style={{ "--i": i, "--c": e.colour }}>
-            <button type="button" onClick={() => lookUp({ industry: e.name })} aria-label={`${e.name}: ${n(e.holdings)} holdings in ${n(e.companies)} companies. Show them in the list`}>
-              <b>{e.name}</b>
-              <span className="hxb-ind-n"><strong>{n(e.holdings)}</strong> holdings<small>{n(e.companies)} {e.companies === 1 ? "company" : "companies"}</small></span>
-              <span className="hxb-ind-bar" aria-hidden="true"><i style={{ "--w": `${(e.holdings / top) * 100}%` }} /></span>
+            <button type="button" onClick={() => lookUp({ industry: e.name })} aria-label={`${e.name}: ${n(e.holdings)} holdings in ${n(e.companies)} companies, declared by ${n(e.mps)} MPs and ${n(e.peers)} peers. Show them in the list`}>
+              <span className="hxb-ind-art" aria-hidden="true"><SectorIcon sector={e.name} size={96} /></span>
+              <span className="hxb-ind-top"><span className="hxb-ind-icon" aria-hidden="true"><SectorIcon sector={e.name} size={20} /></span><b>{e.name}</b></span>
+              <span className="hxb-ind-n"><strong>{n(e.holdings)}</strong><span>holdings in {n(e.companies)} {e.companies === 1 ? "company" : "companies"}</span></span>
+              <span className="hxb-ind-bar" aria-hidden="true"><span style={{ "--w": `${Math.max(6, (e.holdings / top) * 100)}%` }}><i className="m" style={{ flexGrow: e.mps }} /><i className="p" style={{ flexGrow: e.peers }} /></span></span>
               <span className="hxb-ind-who" aria-hidden="true"><em style={{ "--c": MP_COLOUR }}>{n(e.mps)} MP{e.mps === 1 ? "" : "s"}</em><em style={{ "--c": PEER_COLOUR }}>{n(e.peers)} peer{e.peers === 1 ? "" : "s"}</em></span>
             </button>
           </li>
@@ -142,7 +150,9 @@ export function IndustryBoard({ industries }) {
 export function TopHolders({ items }) {
   const [ref, go] = useGo(0.2);
   const [open, setOpen] = useState(null);
-  const shown = items.find(({ person }) => `${person.house}${person.id}` === open);
+  const [last, setLast] = useState(null);
+  const shown = items.find(({ person }) => `${person.house}${person.id}` === (open ?? last));
+  const toggle = (id) => { const next = open === id ? null : id; setOpen(next); if (next) setLast(next); };
   return (
     <div ref={ref} className="hxb-topwrap" data-go={go}>
       <ol className="hxb-top">
@@ -150,7 +160,7 @@ export function TopHolders({ items }) {
           const id = `${person.house}${person.id}`;
           return (
             <li key={id} style={{ "--i": i, "--c": partyHue(person.party) }}>
-              <button type="button" aria-expanded={open === id} onClick={() => setOpen(open === id ? null : id)} aria-label={`${person.name}: ${count} current holdings. ${open === id ? "Hide" : "Show"} them`}>
+              <button type="button" aria-expanded={open === id} onClick={() => toggle(id)} aria-label={`${person.name}: ${count} current holdings. ${open === id ? "Hide" : "Show"} them`}>
                 <HolderFace person={person} size={64} />
                 <span><b>{person.name}</b><small>{person.house === "L" ? "Peer" : "MP"}{person.party ? `, ${person.party}` : ""}</small></span>
                 <strong>{n(count)}<small>holdings</small></strong>
@@ -159,7 +169,7 @@ export function TopHolders({ items }) {
           );
         })}
       </ol>
-      {shown && <div className="hx-open"><HoldingList rows={shown.rows} /></div>}
+      <Unfold open={open !== null}>{shown && <div className="hx-open"><HoldingList rows={shown.rows} /></div>}</Unfold>
     </div>
   );
 }

@@ -12,6 +12,7 @@ const P = {
   "Transport & Logistics": <><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" /><circle cx="7" cy="17.5" r="1.8" /><circle cx="17" cy="17.5" r="1.8" /></>,
   "Media & Publishing": <><path d="M5 4.5h11.5a1.5 1.5 0 0 1 1.5 1.5v13H6.5A1.5 1.5 0 0 1 5 17.5z" /><path d="M8.5 8.5h6M8.5 12h6M8.5 15.5h3.5M18 8.5h1.5A1.5 1.5 0 0 1 21 10v7.5a2 2 0 0 1-3 1.7" /></>,
   "Tech & Telecoms": <><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3" /><rect x="9.5" y="9.5" width="5" height="5" rx="1" /></>,
+  "Funds & private equity": <><ellipse cx="12" cy="6.5" rx="7" ry="2.8" /><path d="M5 6.5v5c0 1.5 3.100 2.800 7 2.800s7-1.300 7-2.800v-5M5 11.500v5c0 1.500 3.100 2.800 7 2.800s7-1.300 7-2.800v-5" /></>,
   "Finance & Banking": <><path d="M3 9 12 4l9 5H3zM5 9v8M9.5 9v8M14.5 9v8M19 9v8M3 20h18" /></>,
   "Legal Services": <><path d="M12 4v16M6 20h12M5 7h14" /><path d="m5 7-3 7a3.2 3.2 0 0 0 6 0zM19 7l-3 7a3.2 3.2 0 0 0 6 0z" /></>,
   "Business & Professional Services": <><rect x="3.5" y="7.5" width="17" height="12" rx="2" /><path d="M9 7.5V5.5h6v2M3.5 12.5h17" /></>,
