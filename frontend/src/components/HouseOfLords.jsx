@@ -37,12 +37,11 @@ function DataScopeNote() {
       }}
     >
 This covers <em>who</em> sits in the House of Lords, their recent debates and written questions, and how they have
-      voted (see <a href="#/lordsVotes" style={{ color: COLORS.ink, fontWeight: 600 }}>How peers vote</a>). It does not cover what
-      they've declared. The official source the rest of this site draws on for that (the Commons register of financial
-      interests) is available as structured data; the Lords equivalent, checked directly against Parliament's own systems,
-      is not. It's published only as free-text entries per peer (things like "adviser to X" or "shareholding in Y", rarely
-      with a declared £ figure), and there is no attendance percentage either. Rather than force that into a format built
-      for the Commons register, it's left out here, but every peer's profile below links straight to their own entry on the{" "}
+      voted (see <a href="#/lordsVotes" style={{ color: COLORS.ink, fontWeight: 600 }}>How peers vote</a>). The shares and investments
+      peers have declared are on the <a href="#/shareholdings" style={{ color: COLORS.ink, fontWeight: 600 }}>Shares and investments</a> page,
+      next to the MPs'. The rest of what peers declare (paid jobs, property, gifts, visits) is not summarised here: the Lords register is
+      published as one line of text per entry, rarely with a declared £ figure, and there is no attendance percentage either. Every
+      peer's profile below links straight to their own entry on the{" "}
       <a href="https://www.parliament.uk/mps-lords-and-offices/standards-and-financial-interests/register-of-lords-interests/" target="_blank" rel="noreferrer" style={{ color: COLORS.ink, fontWeight: 600 }}>
         official Register of Lords' Interests
       </a>

@@ -1,0 +1,23 @@
+/* The Shares and investments list (components/story/HoldingsExplorer.jsx). Loaded with the page, so it does not count towards the first-visit styles. */
+.hx-check { display: flex; gap: 10px; align-items: center; margin: 0 0 12px; font: 500 15px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); min-height: 44px; }
+.hx-check input { width: 22px; height: 22px; accent-color: var(--c-ink); flex: none; }
+.hx-tally { margin: 0 0 10px; font: 600 14px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hx-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.hx-row { border: 1px solid var(--c-hairline); border-radius: 14px; background: var(--c-paper-card); overflow: hidden; }
+.hx-row[data-open] { border-color: var(--c-ink-soft); }
+.hx-head { display: flex; gap: 14px; align-items: center; justify-content: space-between; width: 100%; padding: 12px 16px; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; min-height: 56px; }
+.hx-main { display: grid; gap: 2px; min-width: 0; }
+.hx-main b { font: 700 16px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); overflow-wrap: anywhere; }
+.hx-main small, .hx-who small, .hx-count small { font: 500 13px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); overflow-wrap: anywhere; }
+.hx-count { display: grid; justify-items: end; text-align: right; flex: none; max-width: 42%; }
+.hx-count b { font: 700 20px/1.1 "Public Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums; color: var(--c-ink); }
+.hx-people { list-style: none; margin: 0; padding: 0 16px 12px; display: grid; gap: 0; }
+.hx-people > li { display: grid; gap: 2px; padding: 9px 0; border-top: 1px solid var(--c-hairline); }
+.hx-who { display: grid; gap: 1px; min-width: 0; }
+.hx-who a, .hx-who > b { font: 700 15px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); overflow-wrap: anywhere; }
+.hx-who a { text-decoration: underline; text-underline-offset: 3px; }
+.hx-detail { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 500 13px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hx-detail em { font-style: normal; font-weight: 700; color: var(--c-ink); }
+.hx-link { margin: 0; padding: 0 16px 14px; font: 500 14px/1.4 "Public Sans", system-ui, sans-serif; }
+@media (max-width: 480px) { .hx-head { padding: 12px; } .hx-people { padding: 0 12px 12px; } .hx-link { padding: 0 12px 14px; } .hx-count { max-width: 38%; } }
+@media print { .hx-row .hx-people { display: grid; } }

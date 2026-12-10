@@ -16,13 +16,13 @@
 //    been doing lately".
 //
 // What this deliberately doesn't do: fetch declared financial interests or
-// a voting record. Both of the APIs the rest of this site uses for that
-// (interests-api.parliament.uk, commonsvotes-api.parliament.uk) turn out
-// to be Commons-only — verified by hand before writing this script, not
-// assumed. There's no reliable, structured source for the Lords equivalent
-// (including no attendance percentage), so rather than guess or scrape
-// around a bot-protected page, this leaves that out — the Lords tab says
-// so explicitly.
+// a voting record. interests-api.parliament.uk and commonsvotes-api.parliament.uk
+// are Commons-only. The Lords register IS available from the Members API
+// (/Members/{id}/RegisteredInterests, one line of text per entry, grouped by
+// the register's own categories); fetch-shareholdings.js reads its share and
+// investment categories for the Shares and investments page. The other
+// categories and a voting record are not summarised here (the Lords has no
+// attendance percentage), so the Lords tab says so.
 //
 // Run it with: node fetch-peers.js
 

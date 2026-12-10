@@ -54,7 +54,7 @@ export const HAND_KEPT = [
 // Files a scheduled job rewrites (daily or weekly), so nobody types them.
 export const AUTOMATIC = [
   /^(ageing|care|defence|education|health|inequality|transport|trust|brexit|devolution|energy)Data\.json$/, /^(inequalityAbroad|inequalityPlace)\.json$/, /^ons\//,
-  /^(acts|gpAppointments|aeNearYou|auditReports|backbench|bathingWater|consultations|localEconomy|housePrices|roadCasualties|rttWaits|benchmarks|billAmendments|billStages|committeeReports|constituencies|constituencyHistory|constituencySummary|councilsIndex|donorLinks|donorSectors|donorSectorsMeta|edms|mpCosts|secondJobs|entryNotes|fullFactPledges|lawExample|lordsCareers|lordsVotes|voteNotes|mpCareers|parliamentCalendar|registerFacts|partyLeaders|pipelineStatus|plainEnglish|regionalBreakdowns|representatives|standardsReportAuto|mpSpeaking|specialAdvisers|thinkTankCharities|standardsReportDetails|statutoryInstruments|taxSeries|treaties)\.json$/,
+  /^(acts|gpAppointments|aeNearYou|auditReports|backbench|bathingWater|consultations|localEconomy|housePrices|roadCasualties|rttWaits|benchmarks|billAmendments|shareholdings|billStages|committeeReports|constituencies|constituencyHistory|constituencySummary|councilsIndex|donorLinks|donorSectors|donorSectorsMeta|edms|mpCosts|secondJobs|entryNotes|fullFactPledges|lawExample|lordsCareers|lordsVotes|voteNotes|mpCareers|parliamentCalendar|registerFacts|partyLeaders|pipelineStatus|plainEnglish|regionalBreakdowns|representatives|standardsReportAuto|mpSpeaking|specialAdvisers|thinkTankCharities|standardsReportDetails|statutoryInstruments|taxSeries|treaties)\.json$/,
   /^(careerDetail|councilDetail|lordsCareerDetail)\//, /^(devolvedLeaders|pmPortraits|repPortraits|repLinks|consultantLobbyists)\.json$/,
 ];
 

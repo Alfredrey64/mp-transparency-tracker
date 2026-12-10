@@ -606,6 +606,11 @@ export const PAGE_GUIDES = {
     why: "MPs are paid and supported by public money, and many are allowed other paid work. The two official registers say how much, so anyone can check.",
     notShown: "What the Commons and the Lords cost to run, what an outside job involves or how many hours it takes, and payments below the registration threshold or not yet registered.",
   },
+  shareholdings: {
+    what: "The shares and investments that MPs and peers have declared on the Commons and Lords registers, by company and by person, with the reason each had to be declared and whether it has ended.",
+    why: "MPs and peers vote on laws that affect companies. The registers are how the public can see whether a member has a stake in one, and this puts both Houses in one searchable list.",
+    notShown: "What any holding is worth, or what share of a company it is, because neither register publishes either. Holdings under each House's threshold are not declared, so they are not here, and the two Houses' thresholds differ.",
+  },
   specialAdvisers: {
     what: "How many special advisers there are, what they cost, the four pay bands, and who works for which minister, from the Cabinet Office's annual report.",
     why: "They are paid from public money and work beside ministers, but are not elected, so the report is the public record of their number and cost.",

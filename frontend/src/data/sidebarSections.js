@@ -185,6 +185,7 @@ export const SECTIONS = [
     accent: "#F2622A",
     items: [
       { key: "list", label: "Gifts, jobs & donations", icon: IconCoin, hint: "What every MP has declared", essential: true, aka: ["financial interests", "register of interests", "declared"] },
+      { key: "shareholdings", label: "Shares and investments", icon: IconCoin, hint: "Shares MPs and peers have declared, by company", aka: ["shares", "stocks", "stocks and shares", "shareholdings", "investments", "share ownership", "company directorships", "financial interests", "register of interests", "lords interests", "peers interests", "what do mps own", "conflict of interest"] },
       { key: "donors", label: "Who funds MPs", icon: IconInfluence, hint: "Donors and lobbyists, by industry", essential: true, aka: ["donors & lobbying", "donations", "lobbying"] },
       { key: "partyFinances", label: "Who funds the parties", icon: IconPartyFinance, hint: "Donations to political parties", aka: ["party finances", "party funding"] },
       { key: "followTheMoney", label: "Trace a donor", icon: IconSearch, hint: "See everyone a donor has funded", aka: ["follow the money", "donor"] },

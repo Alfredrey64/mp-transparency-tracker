@@ -49,3 +49,33 @@ test("think tanks: a charity's register entry links to the Commission's own page
   await expect(link).toBeAttached({ timeout: 20000 });
   await expect(page.locator("main")).toContainText("The register does not say who gave the money");
 });
+
+test("shares and investments: search a company, open it to see who declares it, and filter by House", async ({ page }) => {
+  await page.goto("/shareholdings");
+  await expect(page.getByRole("heading", { name: "Shares and investments", level: 1 })).toBeVisible({ timeout: 20000 });
+  const search = page.getByRole("searchbox", { name: "Search companies" });
+  await expect(search).toBeVisible({ timeout: 20000 });
+  const tally = page.locator(".hx-tally");
+  await expect(tally).toContainText("companies");
+  await search.fill("zzzz-no-such-company");
+  await expect(page.locator(".ac-empty")).toBeVisible();
+  await search.fill("");
+  const first = page.locator(".hx-head").first();
+  await first.click();
+  await expect(first).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator(".hx-people").first().locator("li").first()).toBeVisible();
+  await page.getByRole("combobox", { name: "House" }).selectOption("C");
+  await expect(page.locator(".hx-count small", { hasText: "peer" })).toHaveCount(0);
+  await page.getByRole("button", { name: "By person" }).click();
+  await expect(page.getByRole("searchbox", { name: "Search by name" })).toBeVisible();
+});
+
+test("shares and investments: no sideways scroll on a phone, and the two Houses' rules are stated", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/shareholdings");
+  await expect(page.locator(".hx-row").first()).toBeVisible({ timeout: 20000 });
+  await page.locator(".hx-head").first().click();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await expect(page.locator("main")).toContainText("more than 15%");
+  await expect(page.locator("main")).toContainText("£100,000");
+});

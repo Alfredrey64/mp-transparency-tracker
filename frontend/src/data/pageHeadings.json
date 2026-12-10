@@ -1139,6 +1139,16 @@
   "title": "Settings",
   "heads": []
  },
+ "shareholdings": {
+  "title": "Shares and investments",
+  "heads": [
+   "What the two registers require",
+   "The companies most often declared",
+   "Look up a company or a person",
+   "Where this meets the rest of the site",
+   "Where this comes from"
+  ]
+ },
  "speakerWhipsClerks": {
   "title": "The Speaker, whips and clerks",
   "heads": [
