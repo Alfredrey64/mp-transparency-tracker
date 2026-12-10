@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { expand, visibleRows, byCompany, byPerson, partiesIn, mostHeld, totals, companyKey, biggestPortfolios } from "./holdingsView";
+import { expand, visibleRows, byCompany, byPerson, partiesIn, mostHeld, totals, companyKey, biggestPortfolios, displayName } from "./holdingsView";
 
 // people: [name, house, party, place, id]; holdings: [person, company, description, kind, ended, on, jointly]
 const file = {
@@ -109,5 +109,17 @@ describe("diagram helpers", () => {
     expect(top).toHaveLength(2);
     expect(top[0].count).toBeGreaterThanOrEqual(top[1].count);
     expect(top[0].person.name).toBeTruthy();
+  });
+
+  it("gives long entries a short, plain title and keeps the member's own words", () => {
+    expect(displayName("Barclays plc")).toEqual({ title: "Barclays plc", full: null });
+    const portfolio = "A portfolio of mainly but not exclusively US$ denominated funds, fixed interest stocks, preference shares and equity held and managed on behalf of the member and his wife by a manager";
+    expect(displayName(portfolio)).toEqual({ title: "Managed investment portfolio", full: portfolio });
+    const firm = "Akyem Law and Advisory Services Limited (company owned 100 per cent by member and wife which receives payments relating to legal, regulatory, political risk and other work)";
+    expect(displayName(firm).title).toBe("Akyem Law and Advisory Services Limited");
+    expect(displayName(firm).full).toBe(firm);
+    const odd = "From time to time Amsprop London Limited enter into transactions for Contracts for Differences in quoted companies; these companies change";
+    expect(displayName(odd).title).toBe("Contracts for differences");
+    expect(displayName("x ".repeat(60)).title.endsWith("\u2026")).toBe(true);
   });
 });

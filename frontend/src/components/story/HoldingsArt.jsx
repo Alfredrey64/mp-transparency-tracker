@@ -1,13 +1,18 @@
 /** @jsxImportSource react */
+import { useState } from "react";
 import { useGo } from "./useGo";
-import { CompanyMark, FaceStack } from "./HoldingsBits";
-import { MP_COLOUR, PEER_COLOUR, lookUp } from "../../lib/holdingsLookup";
+import { CompanyMark, FaceStack, HolderStat } from "./HoldingsBits";
+import { HolderGrid, Tags } from "./HoldingsCompany";
+import { useMpPages } from "../../lib/useMpPages";
+import { industryOf, INDUSTRY_COLOURS } from "../../lib/companyIndustry";
+import { displayName } from "../../lib/holdingsView";
+import { MP_COLOUR, PEER_COLOUR } from "../../lib/holdingsLookup";
 import "../../holdings.css";
 
 // The pictures on the Shares and investments page. Each is drawn from the same numbers the words beside it state, plays once when it scrolls into view, and is hidden from
 // screen readers where the text already says the same.
 //   RuleGates     what each House's rule asks for, as a slice of a company and a pile of pounds.
-//   CompanyRace   the companies most often declared, as bars split into MPs and peers; pressing one searches the list below for it.
+//   CompanyRace   the companies most often declared, as bars split into MPs and peers; pressing one opens who declares it, in place.
 //   SpreadColumns how many holdings each member declares, as columns.
 
 const n = (v) => Number(v ?? 0).toLocaleString("en-GB");
@@ -50,26 +55,37 @@ export function RuleGates({ lordsKinds }) {
 // Bars drawn to one scale, each split into the MPs and the peers who declare the company. A bar is a button: it fills the search below with the company's name.
 export function CompanyRace({ items, people }) {
   const [ref, go] = useGo(0.15);
+  const [open, setOpen] = useState(null);
+  const mpIds = useMpPages(open !== null);
   const top = Math.max(1, ...items.map((g) => g.holders));
   return (
     <figure ref={ref} className="hxa hxa-race" data-go={go}>
       <p className="hxa-key" aria-hidden="true"><span style={{ "--c": MP_COLOUR }}>MPs</span><span style={{ "--c": PEER_COLOUR }}>Peers</span></p>
       <ol>
-        {items.map((g, i) => (
-          <li key={g.key} style={{ "--i": i }}>
-            <button type="button" onClick={() => lookUp(g.name)} aria-label={`${g.name}: ${g.mps} ${g.mps === 1 ? "MP" : "MPs"} and ${g.peers} ${g.peers === 1 ? "peer" : "peers"}. Show who declares it`}>
-              <CompanyMark k={g.key} name={g.name} size={44} />
-              <span className="hxa-name"><b>{g.name}</b>{g.description && <small>{g.description}</small>}<FaceStack people={[...new Set(g.rows.filter((r) => !r.ended).map((r) => r.p))].map((i) => people[i])} max={6} size={26} /></span>
-              <span className="hxa-bar" aria-hidden="true">
-                <i className="m" style={{ "--w": `${(g.mps / top) * 100}%` }} />
-                <i className="p" style={{ "--w": `${(g.peers / top) * 100}%` }} />
-              </span>
-              <span className="hxa-num"><b>{g.holders}</b><small>{g.mps > 0 ? `${g.mps} MP${g.mps === 1 ? "" : "s"}` : ""}{g.mps > 0 && g.peers > 0 ? ", " : ""}{g.peers > 0 ? `${g.peers} peer${g.peers === 1 ? "" : "s"}` : ""}</small></span>
-            </button>
-          </li>
-        ))}
+        {items.map((g, i) => {
+          const industry = industryOf(g.name, g.description, g.key).industry;
+          const isOpen = open === g.key;
+          return (
+            <li key={g.key} style={{ "--i": i, "--ind": INDUSTRY_COLOURS[industry] }} data-open={isOpen || undefined}>
+              <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : g.key)} aria-label={`${g.name}: ${g.mps} ${g.mps === 1 ? "MP" : "MPs"} and ${g.peers} ${g.peers === 1 ? "peer" : "peers"}. ${isOpen ? "Hide" : "Show"} who declares it`}>
+                <CompanyMark k={g.key} name={g.name} size={48} />
+                <span className="hxa-name">
+                  <b>{displayName(g.name).title}</b>
+                  <Tags industry={industry} description={g.description} />
+                  <FaceStack people={[...new Set(g.rows.filter((r) => !r.ended).map((r) => r.p))].map((p) => people[p])} max={6} size={26} />
+                </span>
+                <span className="hxa-bar" aria-hidden="true">
+                  <i className="m" style={{ "--w": `${(g.mps / top) * 100}%` }} />
+                  <i className="p" style={{ "--w": `${(g.peers / top) * 100}%` }} />
+                </span>
+                <HolderStat holders={g.holders} mps={g.mps} peers={g.peers} />
+              </button>
+              {isOpen && <HolderGrid g={g} people={people} mpIds={mpIds} />}
+            </li>
+          );
+        })}
       </ol>
-      <figcaption>Each bar is the number of members with a current holding in the company, MPs in blue and peers in gold. Press a bar to look the company up in the list below.</figcaption>
+      <figcaption>Each bar is the number of members with a current holding in the company, MPs in blue and peers in gold. Press a company to see who declares it.</figcaption>
     </figure>
   );
 }

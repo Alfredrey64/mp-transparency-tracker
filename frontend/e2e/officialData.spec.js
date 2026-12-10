@@ -65,7 +65,7 @@ test("shares and investments: search a company, open it to see who declares it, 
   await expect(first).toHaveAttribute("aria-expanded", "true");
   await expect(page.locator(".hx-people").first().locator("li").first()).toBeVisible();
   await page.getByRole("combobox", { name: "House" }).selectOption("C");
-  await expect(page.locator(".hx-count small", { hasText: "peer" })).toHaveCount(0);
+  await expect(page.locator(".hx-row .hxb-stat-who", { hasText: "peer" })).toHaveCount(0);
   await page.getByRole("button", { name: "By person" }).click();
   await expect(page.getByRole("searchbox", { name: "Search by name" })).toBeVisible();
 });
@@ -104,7 +104,7 @@ test("pay and insecure work: the pay calculator follows the age group and the ho
   await expect(page.locator(".pw-board")).toContainText("1 worker in 28");
 });
 
-test("shares and investments: a company bar fills the search below, and the pictures are drawn", async ({ page }) => {
+test("shares and investments: a company bar opens in place to show who declares it, and the pictures are drawn", async ({ page }) => {
   await page.goto("/shareholdings");
   await expect(page.locator(".hxb-houses")).toBeVisible({ timeout: 20000 });
   await expect(page.locator(".hxb-houses .hxb-dots circle.on").first()).toBeAttached();
@@ -116,7 +116,9 @@ test("shares and investments: a company bar fills the search below, and the pict
   const bar = page.locator(".hxa-race button").first();
   await bar.scrollIntoViewIfNeeded();
   await bar.click();
-  await expect(page.getByRole("searchbox", { name: "Search companies" })).not.toHaveValue("");
+  await expect(page.locator(".hxa-race .hx-people li").first()).toBeVisible();
+  await expect(bar).toHaveAttribute("aria-expanded", "true");
+  await page.locator(".hx-row").first().scrollIntoViewIfNeeded();
   await expect(page.locator(".hx-row").first()).toBeVisible();
 });
 

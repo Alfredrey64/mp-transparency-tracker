@@ -132,7 +132,7 @@ export function biggestPortfolios({ rows, people }, n = 6) {
   const per = new Map();
   for (const r of rows) if (!r.ended) per.set(r.p, (per.get(r.p) ?? 0) + 1);
   return [...per.entries()]
-    .map(([p, count]) => ({ person: people[p], count }))
+    .map(([p, count]) => ({ person: people[p], count, rows: rows.filter((r) => r.p === p && !r.ended) }))
     .sort((a, b) => b.count - a.count || a.person.name.localeCompare(b.person.name, "en", { sensitivity: "base" }))
     .slice(0, n);
 }
@@ -142,4 +142,17 @@ export function badgeHue(key) {
   let h = 0;
   for (const ch of String(key)) h = (h * 31 + ch.charCodeAt(0)) % 360;
   return h;
+}
+
+// A short title for a holding. Most entries are a company name, but some members wrote a whole sentence in the name box (a managed portfolio, a company and what it does). Those get a
+// plain short title, and `full` carries the member's own words so the page can show them in full: { title, full } with full null when the name is already short.
+export function displayName(name) {
+  const text = String(name ?? "").replace(/\s+/g, " ").trim();
+  if (text.length <= 70) return { title: text, full: null };
+  const before = text.split(/\s*[(;:]/)[0].trim();
+  if (before.length >= 3 && before.length <= 60 && before.length < text.length) return { title: before, full: text };
+  if (/portfolio|managed (by|on behalf)|discretionary/i.test(text)) return { title: "Managed investment portfolio", full: text };
+  if (/contracts? for differences|\bCFDs?\b/i.test(text)) return { title: "Contracts for differences", full: text };
+  const cut = text.slice(0, 56).replace(/\s+\S*$/, "");
+  return { title: `${cut}\u2026`, full: text };
 }

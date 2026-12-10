@@ -1,8 +1,10 @@
 /** @jsxImportSource react */
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import CountUp from "../CountUp";
 import { useGo } from "./useGo";
 import { HolderFace } from "./HoldingsBits";
+import { HoldingList } from "./HoldingsCompany";
+import { partyHue } from "../../lib/areaReps";
 import { MP_COLOUR, PEER_COLOUR, lookUp } from "../../lib/holdingsLookup";
 import "../../holdings.css";
 
@@ -10,7 +12,7 @@ import "../../holdings.css";
 //   HouseBoard     the page's opening board: a panel for each House, with one dot for each member and the ones who declare a holding lit, then a strip for the holdings themselves.
 //   ReasonBoard    why each holding had to be declared, for each House, as a bar cut into the register's own reasons.
 //   IndustryBoard  the industries the companies are in, as tiles; pressing one sorts the list below to it.
-//   TopHolders     the members who declare the most holdings, with their pictures.
+//   TopHolders     the members who declare the most holdings, with their pictures; pressing one opens their holdings in place.
 
 const n = (v) => Number(v ?? 0).toLocaleString("en-GB");
 const whole = (v) => Math.round(v).toLocaleString("en-GB");
@@ -136,20 +138,28 @@ export function IndustryBoard({ industries }) {
   );
 }
 
-// The members with the most declared holdings, as cards with their pictures. Pressing one looks the member up in the list below.
+// The members with the most declared holdings, as cards with their pictures. Pressing one opens what they declare, in place, below the cards.
 export function TopHolders({ items }) {
   const [ref, go] = useGo(0.2);
+  const [open, setOpen] = useState(null);
+  const shown = items.find(({ person }) => `${person.house}${person.id}` === open);
   return (
-    <ol ref={ref} className="hxb-top" data-go={go}>
-      {items.map(({ person, count }, i) => (
-        <li key={`${person.house}${person.id}`} style={{ "--i": i, "--c": person.house === "L" ? PEER_COLOUR : MP_COLOUR }}>
-          <button type="button" onClick={() => lookUp({ mode: "person", q: person.name })} aria-label={`${person.name}: ${count} current holdings. Show them in the list`}>
-            <HolderFace person={person} size={64} />
-            <span><b>{person.name}</b><small>{person.house === "L" ? "Peer" : "MP"}{person.party ? `, ${person.party}` : ""}</small></span>
-            <strong>{n(count)}<small>holdings</small></strong>
-          </button>
-        </li>
-      ))}
-    </ol>
+    <div ref={ref} className="hxb-topwrap" data-go={go}>
+      <ol className="hxb-top">
+        {items.map(({ person, count }, i) => {
+          const id = `${person.house}${person.id}`;
+          return (
+            <li key={id} style={{ "--i": i, "--c": partyHue(person.party) }}>
+              <button type="button" aria-expanded={open === id} onClick={() => setOpen(open === id ? null : id)} aria-label={`${person.name}: ${count} current holdings. ${open === id ? "Hide" : "Show"} them`}>
+                <HolderFace person={person} size={64} />
+                <span><b>{person.name}</b><small>{person.house === "L" ? "Peer" : "MP"}{person.party ? `, ${person.party}` : ""}</small></span>
+                <strong>{n(count)}<small>holdings</small></strong>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      {shown && <div className="hx-open"><HoldingList rows={shown.rows} /></div>}
+    </div>
   );
 }

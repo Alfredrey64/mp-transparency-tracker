@@ -42,3 +42,16 @@ export function CompanyMark({ k, name, size = 40 }) {
     </span>
   );
 }
+
+// How many members declare a holding in a company, as a number and, beside it, who they are: the two are set apart so neither crowds the other.
+export function HolderStat({ holders, mps, peers }) {
+  return (
+    <span className="hxb-stat">
+      <span className="hxb-stat-n"><b>{holders}</b><small>{holders === 1 ? "member" : "members"}</small></span>
+      <span className="hxb-stat-who">
+        {mps > 0 && <span style={{ "--c": "#2C7DA0" }}><i aria-hidden="true" />{mps} MP{mps === 1 ? "" : "s"}</span>}
+        {peers > 0 && <span style={{ "--c": "#B7791F" }}><i aria-hidden="true" />{peers} peer{peers === 1 ? "" : "s"}</span>}
+      </span>
+    </span>
+  );
+}
