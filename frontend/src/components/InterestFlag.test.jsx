@@ -16,10 +16,10 @@ const areas = memberAreas({ holdings: [{ company: "Galenic Laboratories Ltd", de
 describe("the declared-interest flag on an MP's votes", () => {
   it("marks a vote on a bill in an area where the MP declares something, and says what it does not mean", () => {
     const html = renderToStaticMarkup(<VoteHistory votes={votes} bills={bills} areas={areas} hasPartyMajorityConcept />);
-    expect(html).toContain("Declares an interest in this area");
-    expect(html).toContain("1 register entry is");
+    expect(html).toContain("declares 1 entry in the same area as this bill");
+    expect(html).toContain("Galenic Laboratories Ltd");
     expect(html).toContain("1 of the 2 bills below");
-    expect(html).toContain("not that a vote was influenced");
+    expect(html).toContain("not a finding that the vote was influenced");
     expect((html.match(/vf-flag/g) ?? []).length).toBe(1);
   });
   it("shows nothing when the MP declares nothing that could be placed, or the bill is not a government bill", () => {

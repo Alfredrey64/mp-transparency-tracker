@@ -21,7 +21,7 @@ export function flaggedBills({ peerId, areas, peerVotes, votes, bills }) {
     const area = categoriseBill(bill).label;
     const reasons = reasonsFor(areas, area);
     if (!reasons.length) return;
-    const entry = by.get(bill.short_title) ?? { bill: bill.short_title, area, reasons, votes: [] };
+    const entry = by.get(bill.short_title) ?? { bill: bill.short_title, row: bill, area, reasons, votes: [] };
     entry.votes.push({ id: d.id, date: d.date, side, note: d.note ?? null, content: d.content, notContent: d.notContent });
     by.set(bill.short_title, entry);
   });

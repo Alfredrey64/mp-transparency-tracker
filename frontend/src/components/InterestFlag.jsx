@@ -1,44 +1,51 @@
 import { useState } from "react";
-import Unfold from "./Unfold";
 import "../votes.css";
 
-// The marker on a vote where what the member declares touches the bill's subject (see lib/interestFlags.js for how, and what it does not mean).
+// The box on a vote where what the member declares sits in the same policy area as the bill (see lib/interestFlags.js for how, and what it does not mean). It is meant to be read at a
+// glance: what the bill would do in plain English, then what the member declares in that area, so a reader can judge whether it matters. Always open, nothing to press except "show all".
 const KIND_ORDER = ["shares", "work", "donation", "gift", "property", "other"];
-const KIND_LABEL = { shares: "Shares", work: "Paid work or a role", donation: "Donation", gift: "Gift, hospitality or trip", property: "Land or property", other: "Other register entry" };
+const KIND_LABEL = { shares: "Shares", work: "Paid work or a role", donation: "Donations", gift: "Gifts, hospitality or trips", property: "Land or property", other: "Other register entries" };
+const CHIPS = 6;
+const SHORT = 64;
 
-const SHOWN = 6;
-const WHAT = "This is an overlap between the bill's policy area and what the register shows, not a finding that the vote was influenced or that any rule was broken. Which industry an entry belongs to is worked out from the register's wording and can be wrong. Members declare interests so the public can see them, and most vote with their party whatever they own. The register shows what is declared now, so an entry may have been made after this vote.";
+const plural = (n, one, many) => (n === 1 ? one : many);
 
-export function InterestFlag({ reasons, area, who = "This member" }) {
-  const [open, setOpen] = useState(false);
-  if (!reasons.length) return null;
-  const sorted = [...reasons].sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind));
+function Group({ kind, items }) {
+  const [all, setAll] = useState(false);
+  const names = items.filter((r) => r.source.length <= SHORT);
+  const lines = items.filter((r) => r.source.length > SHORT);
+  const shown = all ? names : names.slice(0, CHIPS);
   return (
-    <div className="vf-flag" data-open={open || undefined}>
-      <button type="button" className="vf-head" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-        <span className="vf-mark" aria-hidden="true">!</span>
-        <span className="vf-text">
-          <b>Declares an interest in this area</b>
-          <small>{reasons.length === 1 ? "1 register entry is" : `${reasons.length} register entries are`} in the same policy area as this bill ({area})</small>
-        </span>
-        <span className="vf-more">{open ? "Hide" : "Show"}</span>
-      </button>
-      <Unfold open={open}>
-        <div className="vf-body">
-          <ul>
-            {sorted.slice(0, SHOWN).map((r, i) => (
-              <li key={i}>
-                <span className="vf-kind">{KIND_LABEL[r.kind]}</span>
-                <span className="vf-line">{r.line}</span>
-                <span className="vf-ind">{r.industry}</span>
-              </li>
-            ))}
-          </ul>
-          {sorted.length > SHOWN && <p className="vf-rest">and {sorted.length - SHOWN} more entries in the same area.</p>}
-          <p>{who} declares these entries on the register. {WHAT}</p>
-        </div>
-      </Unfold>
+    <div className="vf-group">
+      <h5>{KIND_LABEL[kind]} <span>{items.length}</span></h5>
+      {names.length > 0 && (
+        <ul className="vf-chips">
+          {shown.map((r, i) => <li key={i} title={r.industry}>{r.source}</li>)}
+          {names.length > CHIPS && <li className="vf-morechip"><button type="button" aria-expanded={all} onClick={() => setAll((v) => !v)}>{all ? "Show fewer" : `+${names.length - CHIPS} more`}</button></li>}
+        </ul>
+      )}
+      {lines.length > 0 && <ul className="vf-lines">{lines.map((r, i) => <li key={i}>{r.source}</li>)}</ul>}
     </div>
+  );
+}
+
+export function InterestFlag({ reasons, area, summary = null, who = "This member" }) {
+  if (!reasons.length) return null;
+  const groups = KIND_ORDER.map((kind) => [kind, reasons.filter((r) => r.kind === kind)]).filter(([, items]) => items.length);
+  const industries = [...new Set(reasons.map((r) => r.industry))];
+  return (
+    <aside className="vf-flag" aria-label={`Declared interest in ${area}`}>
+      <header className="vf-top">
+        <span className="vf-mark" aria-hidden="true">!</span>
+        <div>
+          <b>{who} declares {reasons.length} {plural(reasons.length, "entry", "entries")} in the same area as this bill</b>
+          <small>Policy area: {area}{industries.length ? ` · ${industries.slice(0, 3).join(", ")}` : ""}</small>
+        </div>
+      </header>
+      {summary && <p className="vf-what"><span>What the bill would do</span>{summary}</p>}
+      <div className="vf-groups">{groups.map(([kind, items]) => <Group key={kind} kind={kind} items={items} />)}</div>
+      <p className="vf-note">An overlap between the bill's policy area and what the register lists, not a finding that the vote was influenced. Shares and paid roles are a stake in the business; gifts, trips and property are a weaker link. The industry is worked out from the register's wording and can be wrong, and the register shows what is declared now.</p>
+    </aside>
   );
 }
 

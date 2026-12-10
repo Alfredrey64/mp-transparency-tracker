@@ -73,7 +73,7 @@ export function PayBoard({ wage, zero, young }) {
             <Dial />
             <div>
               <b className="pw-big"><CountUp value={wage.rate} format={(v) => money(v)} duration={1.4} /></b>
-              <span className="pw-sub">an hour since {monthYear(wage.from)}</span>
+              <span className="pw-sub"><span className="pw-sub1">an hour since {monthYear(wage.from)}</span></span>
             </div>
           </div>
           {wage.next && (
@@ -88,16 +88,16 @@ export function PayBoard({ wage, zero, young }) {
         <p className="pw-label">On zero-hours contracts</p>
         <People count={28} perRow={14} at={many ? 8 : -1} />
         <b className="pw-big">
-          {million ? <><CountUp value={zero.people} format={(v) => (Math.round(v / 1e4) / 100).toFixed(2).replace(/0$/, "")} reserve={(Math.round(zero.people / 1e4) / 100).toFixed(2).replace(/0$/, "").replace(/\d/g, "8")} duration={1.4} /><span className="pw-unit"> million</span></> : peopleText(zero.people)}
+          {million ? <><CountUp value={zero.people} format={(v) => (Math.round(v / 1e4) / 100).toFixed(2).replace(/0$/, "")} anchor="end" duration={1.4} /><span className="pw-unit">million</span></> : peopleText(zero.people)}
         </b>
-        <span className="pw-sub">{pctText(zero.pct)} of people in work, {zero.period}{many ? `. About 1 worker in ${many}` : ""}</span>
+        <span className="pw-sub"><span className="pw-sub1"><strong>{pctText(zero.pct)}</strong> of people in work, {zero.period}</span>{many && <span className="pw-sub2">About 1 worker in {many}</span>}</span>
       </article>
       {young && (
         <article className="pw-card pw-young" style={{ "--c": BLUE }}>
           <p className="pw-label">Young workers on them</p>
           <People count={7} perRow={7} at={youngMany ? 3 : -1} w={34} h={48} />
           <b className="pw-big"><CountUp value={young.pct} format={(v) => `${v.toFixed(1)}%`} duration={1.4} /></b>
-          <span className="pw-sub">Of workers aged {young.name}{youngMany ? `, about 1 in ${youngMany}` : ""}. That is {times} times the rate for all workers ({pctText(zero.pct)})</span>
+          <span className="pw-sub"><span className="pw-sub1">Of workers aged {young.name}{youngMany ? <>, about <strong>1 in {youngMany}</strong></> : ""}</span><span className="pw-sub2">That is {times} times the rate for all workers ({pctText(zero.pct)})</span></span>
         </article>
       )}
     </section>

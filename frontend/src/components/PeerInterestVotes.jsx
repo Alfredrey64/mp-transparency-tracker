@@ -10,6 +10,7 @@ import { memberAreas, peerInputs } from "../lib/interestFlags";
 import { flaggedBills } from "../lib/lordsFlags";
 import { supabase } from "../supabaseClient";
 import { InterestFlag } from "./InterestFlag";
+import { summariseBill } from "../lib/billSummary";
 import "../votes.css";
 
 // On a peer's profile: the votes they cast on a bill in an area where they declare an interest, with the entries that make it so. It shows an overlap with the register, nothing more.
@@ -17,7 +18,7 @@ import "../votes.css";
 const small = { fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft, lineHeight: 1.55 };
 let billsPromise = null;
 const loadBills = () => {
-  billsPromise ??= supabase.from("bills").select("short_title, sponsoring_department").then(({ data, error }) => { if (error) throw error; return data ?? []; }).catch((err) => { billsPromise = null; throw err; });
+  billsPromise ??= supabase.from("bills").select("bill_id, short_title, long_title, sponsoring_department, current_stage, current_house, is_act, is_defeated, source_url").then(({ data, error }) => { if (error) throw error; return data ?? []; }).catch((err) => { billsPromise = null; throw err; });
   return billsPromise;
 };
 
@@ -63,7 +64,7 @@ export default function PeerInterestVotes({ peer }) {
                   ))}
                 </ul>
                 {f.votes.length > 6 && <p style={{ ...small, margin: "2px 0 0" }}>and {f.votes.length - 6} more votes on this bill.</p>}
-                <InterestFlag reasons={f.reasons} area={f.area} who={peer.name} />
+                <InterestFlag reasons={f.reasons} area={f.area} who={peer.name} summary={summariseBill(f.row)?.summary ?? null} />
               </div>
             ))}
           </div>

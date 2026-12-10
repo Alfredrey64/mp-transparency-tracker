@@ -8,7 +8,7 @@ const axeIn = (page, selector) => page.evaluate(async ([src, sel]) => { (0, eval
 // A peer's profile lists the votes they cast on a bill in an area where they declare an interest, from the saved register and the saved record of each vote. Only the list of bills
 // is answered here (with two made-up government bills); the peer's own files are the real ones, so the peer is checked to be in them first and the test skips if they are not.
 const PEER = 3680;
-const BILLS = ["Railways Bill", "Cyber Security and Resilience (Network and Information Systems) Bill", "Financial Services and Markets Bill [HL]", "Social Housing Bill [HL]", "Health Bill"].map((short_title) => ({ short_title, sponsoring_department: "Department for Transport" }));
+const BILLS = ["Railways Bill", "Cyber Security and Resilience (Network and Information Systems) Bill", "Financial Services and Markets Bill [HL]", "Social Housing Bill [HL]", "Health Bill"].map((short_title, i) => ({ bill_id: 900 + i, short_title, long_title: "A Bill to make provision about the running of the railways; and for connected purposes", sponsoring_department: "Department for Transport", current_stage: "Committee stage", current_house: "Lords" }));
 
 test("a peer's profile flags votes on subjects they declare an interest in, and says what that does not mean", async ({ page }) => {
   const saved = JSON.parse(fs.readFileSync("src/data/lordsPeerVotes.json", "utf8"));
@@ -24,11 +24,8 @@ test("a peer's profile flags votes on subjects they declare an interest in, and 
   await expect(card).toBeVisible({ timeout: 20000 });
   const flags = page.locator(".vf-flag");
   expect(await flags.count()).toBeGreaterThan(0);
-  const first = flags.first().locator(".vf-head");
-  await expect(first).toHaveAttribute("aria-expanded", "false");
-  await first.click();
-  await expect(first).toHaveAttribute("aria-expanded", "true");
   await expect(flags.first()).toContainText("not a finding that the vote was influenced");
+  await expect(flags.first()).toContainText("What the bill would do");
   expect(await axeIn(page, ".vf-bill"), "axe, flag open").toEqual([]);
   await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
   expect(await axeIn(page, ".vf-bill"), "axe, dark").toEqual([]);
