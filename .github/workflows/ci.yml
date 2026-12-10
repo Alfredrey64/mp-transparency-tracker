@@ -216,10 +216,12 @@ jobs:
   # A page that freezes for a second or jumps while it loads feels broken on a phone. This opens the pages that hold the most boxes or load the most, on an emulated phone with a
   # processor four times slower, scrolls each, and fails if a freeze or a jump is over the limit. Before the box-balancing fix the MPs list froze for 2.4 seconds and several other
   # pages for over a second on a laptop; they now take under 0.2. The limits are loose (a task over 700 ms, a layout shift over 0.25) because the runner is slower than a laptop.
+  # These checks used to be one job that took 42-43 of its 45 minutes, so a slow download of the test browser one day was enough to time it out. They are now three jobs
+  # that run side by side, each far inside its limit. Add a new audit to the job whose pages it matches, not to the one that is already longest.
   smoothness:
     name: Smoothness (freezes and jumps on the busiest pages)
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     env:
       VITE_SUPABASE_URL: http://127.0.0.1:54321
       VITE_SUPABASE_ANON_KEY: test-key-not-real
@@ -264,11 +266,59 @@ jobs:
       - run: node e2e/motion-a11y.audit.mjs
         env:
           WORKERS: "2"
+
+  numbers-fit:
+    name: Numbers fit their boxes (every page at four widths)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VITE_SUPABASE_URL: http://127.0.0.1:54321
+      VITE_SUPABASE_ANON_KEY: test-key-not-real
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: nohup node scripts/mock-data-service.mjs 54321 > mock.log 2>&1 &
+      - run: nohup npx vite preview --port 4178 --strictPort > preview.log 2>&1 &
+      - run: npx --yes wait-on@8 http://localhost:4178 --timeout 60000
       # Every page at 320, 390, 768 and 1280 px: fails on text cut off by the box around it (a headline figure losing its last letters) and on a chart axis that repeats a label
       # ("£25bn" twice), which makes the scale look wrong.
       - run: node e2e/numbers-fit.audit.mjs
         env:
           WORKERS: "2"
+
+  interaction:
+    name: Pressing controls (nothing jumps, nothing goes missing)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      VITE_SUPABASE_URL: http://127.0.0.1:54321
+      VITE_SUPABASE_ANON_KEY: test-key-not-real
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: nohup node scripts/mock-data-service.mjs 54321 > mock.log 2>&1 &
+      - run: nohup npx vite preview --port 4178 --strictPort > preview.log 2>&1 &
+      - run: npx --yes wait-on@8 http://localhost:4178 --timeout 60000
       # Presses up to six controls on every page (tabs, filters, toggles) and watches every frame for a second: fails when the pressed control jumps across the screen, the page
       # becomes too short for where the visitor stood, or the heading goes missing. Scrolls that glide, and the browser holding the control still, are fine.
       - run: node e2e/interaction.audit.mjs
