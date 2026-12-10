@@ -127,6 +127,16 @@ export function spread({ rows, people }) {
   return { buckets, longest, members: per.size };
 }
 
+// The members with the most current holdings, for the cards under the "how many each" columns: [{ person, count }], most first, ties by name.
+export function biggestPortfolios({ rows, people }, n = 6) {
+  const per = new Map();
+  for (const r of rows) if (!r.ended) per.set(r.p, (per.get(r.p) ?? 0) + 1);
+  return [...per.entries()]
+    .map(([p, count]) => ({ person: people[p], count }))
+    .sort((a, b) => b.count - a.count || a.person.name.localeCompare(b.person.name, "en", { sensitivity: "base" }))
+    .slice(0, n);
+}
+
 // A colour for a company's badge, the same every time for the same company.
 export function badgeHue(key) {
   let h = 0;

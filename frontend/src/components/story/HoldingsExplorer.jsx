@@ -2,7 +2,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "../../supabaseClient";
 import { Batches } from "../Unfold";
-import { expand, visibleRows, byCompany, byPerson, partiesIn, badgeHue, KIND_SHORT } from "../../lib/holdingsView";
+import { expand, visibleRows, byCompany, byPerson, partiesIn, KIND_SHORT } from "../../lib/holdingsView";
+import { industryOf, INDUSTRY_COLOURS, OTHER } from "../../lib/companyIndustry";
+import { HolderFace, FaceStack, CompanyMark } from "./HoldingsBits";
 import "../../accountability.css";
 import "../../holdings.css";
 
@@ -25,12 +27,12 @@ function useMpPages(enabled) {
   return ids;
 }
 
-function Who({ person, mpIds }) {
+function Who({ person, mpIds, bare = false }) {
   const href = person.house === "L" ? `#/lords/${person.id}` : mpIds?.get(person.id) ? `#/mp/${mpIds.get(person.id)}` : null;
   return (
     <span className="hx-who">
       {href ? <a href={href}>{person.name}</a> : <b>{person.name}</b>}
-      <small>{HOUSE_WORD[person.house]}{person.party ? `, ${person.party}` : ""}{person.house === "C" && person.place ? `, ${person.place}` : ""}</small>
+      {!bare && <small>{HOUSE_WORD[person.house]}{person.party ? `, ${person.party}` : ""}{person.house === "C" && person.place ? `, ${person.place}` : ""}</small>}
     </span>
   );
 }
@@ -43,15 +45,21 @@ function Detail({ r }) {
 function CompanyRow({ g, people, mpIds }) {
   const [open, setOpen] = useState(false);
   const parts = [g.mps ? `${g.mps} MP${g.mps === 1 ? "" : "s"}` : null, g.peers ? `${g.peers} peer${g.peers === 1 ? "" : "s"}` : null].filter(Boolean).join(" and ");
-  const holders = open ? [...new Map(g.rows.map((r) => [r.p, r])).values()].map((first) => ({ person: people[first.p], rows: g.rows.filter((r) => r.p === first.p) })).sort((a, b) => a.person.name.localeCompare(b.person.name)) : [];
+  const everyone = [...new Set(g.rows.map((r) => r.p))].map((i) => people[i]).sort((a, b) => a.name.localeCompare(b.name));
+  const holders = open ? everyone.map((person) => ({ person, rows: g.rows.filter((r) => r.p === person.i) })) : [];
   return (
-    <li className="hx-row" data-open={open || undefined}>
+    <li className="hx-row" data-open={open || undefined} style={{ "--ind": INDUSTRY_COLOURS[g.industry] }}>
       <button type="button" className="hx-head" aria-expanded={open} onClick={() => setOpen(!open)}>
         <span className="hx-lead">
-          <span className="hx-badge" aria-hidden="true" style={{ "--h": badgeHue(g.key) }}>{g.name.trim().charAt(0).toUpperCase()}</span>
-          <span className="hx-main"><b>{g.name}</b>{g.description && <small>{g.description}</small>}</span>
+          <CompanyMark k={g.key} name={g.name} size={44} />
+          <span className="hx-main">
+            <b>{g.name}</b>
+            {g.description && <small>{g.description}</small>}
+            <span className="hx-ind"><i aria-hidden="true" />{g.industry}</span>
+          </span>
         </span>
         <span className="hx-count">
+          <FaceStack people={everyone} max={5} size={30} />
           <b>{g.holders}</b><small>{parts}</small>
           <span className="hx-mix" aria-hidden="true"><i className="m" style={{ width: `${(g.mps / g.holders) * 100}%` }} /><i className="p" style={{ width: `${(g.peers / g.holders) * 100}%` }} /></span>
         </span>
@@ -59,7 +67,13 @@ function CompanyRow({ g, people, mpIds }) {
       {open && (
         <ul className="hx-people">
           {holders.map(({ person, rows }) => (
-            <li key={person.i}><Who person={person} mpIds={mpIds} />{rows.map((r, k) => <span key={k} className="hx-detail"><Detail r={r} /></span>)}</li>
+            <li key={person.i} data-house={person.house}>
+              <HolderFace person={person} size={56} />
+              <span className="hx-card">
+                <Who person={person} mpIds={mpIds} />
+                {rows.map((r, k) => <span key={k} className="hx-detail"><Detail r={r} /></span>)}
+              </span>
+            </li>
           ))}
         </ul>
       )}
@@ -73,14 +87,17 @@ function PersonRow({ x, mpIds }) {
   return (
     <li className="hx-row" data-open={open || undefined}>
       <button type="button" className="hx-head" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span className="hx-main"><b>{person.name}</b><small>{HOUSE_WORD[person.house]}{person.party ? `, ${person.party}` : ""}{person.house === "C" && person.place ? `, ${person.place}` : ""}</small></span>
+        <span className="hx-lead">
+          <HolderFace person={person} size={56} />
+          <span className="hx-main"><b>{person.name}</b><small>{HOUSE_WORD[person.house]}{person.party ? `, ${person.party}` : ""}{person.house === "C" && person.place ? `, ${person.place}` : ""}</small></span>
+        </span>
         <span className="hx-count"><b>{rows.length}</b><small>{rows.length === 1 ? "holding" : "holdings"}</small></span>
       </button>
       {open && (
         <>
           <ul className="hx-people">
             {rows.map((r, k) => (
-              <li key={k}><span className="hx-who"><b>{r.company}</b>{r.description && <small>{r.description}</small>}</span><span className="hx-detail"><Detail r={r} /></span></li>
+              <li key={k}><CompanyMark k={r.key} name={r.company} size={40} /><span className="hx-card"><span className="hx-who"><b>{r.company}</b>{r.description && <small>{r.description}</small>}</span><span className="hx-detail"><Detail r={r} /></span></span></li>
             ))}
           </ul>
           <p className="hx-link"><Who person={person} mpIds={mpIds} /></p>
@@ -97,21 +114,35 @@ export default function HoldingsExplorer({ file }) {
   const [house, setHouse] = useState("all");
   const [party, setParty] = useState("all");
   const [ended, setEnded] = useState(false);
+  const [industry, setIndustry] = useState("all");
   const [shown, setShown] = useState(PAGE);
   const mpIds = useMpPages(true);
   // A bar in the picture above asks for its company to be looked up here (see searchFor in HoldingsArt).
   useEffect(() => {
-    const onSearch = (e) => { setMode("company"); setQ(String(e.detail ?? "")); setHouse("all"); setParty("all"); setShown(PAGE); };
+    // The detail is a company name, or { q, mode, industry } from a picture that wants the list sorted to something.
+    const onSearch = (e) => {
+      const d = typeof e.detail === "object" && e.detail ? e.detail : { q: e.detail };
+      setMode(d.mode === "person" ? "person" : "company");
+      setQ(String(d.q ?? ""));
+      setIndustry(d.industry ?? "all");
+      setHouse("all"); setParty("all"); setShown(PAGE);
+    };
     window.addEventListener("holdings-search", onSearch);
     return () => window.removeEventListener("holdings-search", onSearch);
   }, []);
   const parties = useMemo(() => partiesIn(data, house), [data, house]);
   const rows = useMemo(() => visibleRows(data, { house, party, ended }), [data, house, party, ended]);
-  const list = useMemo(() => (mode === "company" ? byCompany(rows, data.people, q) : byPerson(rows, data.people, q)), [mode, rows, data.people, q]);
+  const companies = useMemo(() => byCompany(rows, data.people, q).map((g) => ({ ...g, industry: industryOf(g.name, g.description, g.key).industry })), [rows, data.people, q]);
+  const industries = useMemo(() => {
+    const count = new Map();
+    for (const g of companies) count.set(g.industry, (count.get(g.industry) ?? 0) + 1);
+    return [...count.entries()].sort((a, b) => (a[0] === OTHER) - (b[0] === OTHER) || b[1] - a[1] || a[0].localeCompare(b[0]));
+  }, [companies]);
+  const list = useMemo(() => (mode === "company" ? (industry === "all" ? companies : companies.filter((g) => g.industry === industry)) : byPerson(rows, data.people, q)), [mode, companies, industry, rows, data.people, q]);
   const reset = () => setShown(PAGE);
   const one = list.length === 1;
   const noun = mode === "company" ? (one ? "company" : "companies") : (one ? "person" : "people");
-  const tally = `${list.length.toLocaleString("en-GB")} ${noun}${q.trim() ? (one ? " matches" : " match") : ""}`;
+  const tally = `${list.length.toLocaleString("en-GB")} ${noun}${q.trim() || (mode === "company" && industry !== "all") ? (one ? " matches" : " match") : ""}${mode === "company" && industry !== "all" ? ` in ${industry}` : ""}`;
   return (
     <div className="hx" id="holdings-list">
       <div className="ac-tools" role="group" aria-label="Look up by">
@@ -131,6 +162,16 @@ export default function HoldingsExplorer({ file }) {
         </select>
       </div>
       <label className="hx-check"><input type="checkbox" checked={ended} onChange={(e) => { setEnded(e.target.checked); reset(); }} /> Include holdings that have ended</label>
+      {mode === "company" && industries.length > 1 && (
+        <div className="hx-chips" role="group" aria-label="Industry">
+          <button type="button" aria-pressed={industry === "all"} onClick={() => { setIndustry("all"); reset(); }}>All industries <small>{companies.length.toLocaleString("en-GB")}</small></button>
+          {industries.map(([name, count]) => (
+            <button key={name} type="button" aria-pressed={industry === name} style={{ "--c": INDUSTRY_COLOURS[name] }} onClick={() => { setIndustry(name); reset(); }}>
+              <i aria-hidden="true" />{name} <small>{count.toLocaleString("en-GB")}</small>
+            </button>
+          ))}
+        </div>
+      )}
       <p className="hx-tally" aria-live="polite">{tally}</p>
       {list.length === 0 ? <p className="ac-empty">Nothing matches. Try a shorter word, or both Houses.</p> : (
         <Batches items={list} shown={shown} page={PAGE} className="hx-list" render={(g, i) => (mode === "company"

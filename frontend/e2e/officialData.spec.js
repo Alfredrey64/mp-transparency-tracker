@@ -106,13 +106,26 @@ test("pay and insecure work: the pay calculator follows the age group and the ho
 
 test("shares and investments: a company bar fills the search below, and the pictures are drawn", async ({ page }) => {
   await page.goto("/shareholdings");
-  await expect(page.locator(".hxa-houses")).toBeVisible({ timeout: 20000 });
-  await expect(page.locator(".hxa-houses .hxa-dots i.on").first()).toBeAttached();
+  await expect(page.locator(".hxb-houses")).toBeVisible({ timeout: 20000 });
+  await expect(page.locator(".hxb-houses .hxb-dots circle.on").first()).toBeAttached();
+  await expect(page.locator(".hxb-reason")).toHaveCount(2);
+  await expect(page.locator(".hxb-industries button").first()).toBeAttached();
+  await expect(page.locator(".hxb-top button").first()).toBeAttached();
   await expect(page.locator(".hxa-gates")).toBeAttached();
   await expect(page.locator(".hxa-spread li")).toHaveCount(6);
   const bar = page.locator(".hxa-race button").first();
   await bar.scrollIntoViewIfNeeded();
   await bar.click();
   await expect(page.getByRole("searchbox", { name: "Search companies" })).not.toHaveValue("");
+  await expect(page.locator(".hx-row").first()).toBeVisible();
+});
+
+test("shares and investments: pressing an industry sorts the list to it", async ({ page }) => {
+  await page.goto("/shareholdings");
+  const tile = page.locator(".hxb-industries button", { hasText: "Alcohol" });
+  await tile.scrollIntoViewIfNeeded();
+  await tile.click();
+  await expect(page.locator(".hx-chips button[aria-pressed=true]")).toContainText("Alcohol");
+  await expect(page.locator(".hx-tally")).toContainText("in Alcohol");
   await expect(page.locator(".hx-row").first()).toBeVisible();
 });

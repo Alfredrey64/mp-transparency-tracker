@@ -1,58 +1,16 @@
 /** @jsxImportSource react */
 import { useGo } from "./useGo";
-import { badgeHue } from "../../lib/holdingsView";
+import { CompanyMark, FaceStack } from "./HoldingsBits";
+import { MP_COLOUR, PEER_COLOUR, lookUp } from "../../lib/holdingsLookup";
 import "../../holdings.css";
 
 // The pictures on the Shares and investments page. Each is drawn from the same numbers the words beside it state, plays once when it scrolls into view, and is hidden from
 // screen readers where the text already says the same.
-//   HouseDots     one dot for every MP and every peer; the ones who declare a holding light up.
 //   RuleGates     what each House's rule asks for, as a slice of a company and a pile of pounds.
 //   CompanyRace   the companies most often declared, as bars split into MPs and peers; pressing one searches the list below for it.
 //   SpreadColumns how many holdings each member declares, as columns.
 
 const n = (v) => Number(v ?? 0).toLocaleString("en-GB");
-const scatter = (i, salt) => { const x = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453; return x - Math.floor(x); };
-const MP_COLOUR = "#2C7DA0";
-const PEER_COLOUR = "#B7791F";
-
-// What the page's other parts call to search the list for a company (see HoldingsExplorer).
-function searchFor(name) {
-  window.dispatchEvent(new CustomEvent("holdings-search", { detail: name }));
-  document.getElementById("holdings-list")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-}
-
-function Panel({ label, noun, total, declaring, colour, delay }) {
-  const share = total ? Math.round((declaring / total) * 100) : 0;
-  return (
-    <section className="hxa-house" style={{ "--c": colour }} aria-label={label}>
-      <header>
-        <b>{share}%</b>
-        <span><strong>{n(declaring)}</strong> of {n(total)} {noun} declare a holding</span>
-      </header>
-      <div className="hxa-dots" aria-hidden="true">
-        {Array.from({ length: total }, (_, i) => (
-          <i key={i} className={i < declaring ? "on" : undefined} style={{ "--k": i, "--dx": `${Math.round((scatter(i, delay) - 0.5) * 120)}px`, "--dy": `${Math.round((scatter(i, delay + 1) - 0.5) * 90)}px` }} />
-        ))}
-      </div>
-    </section>
-  );
-}
-
-export function HouseDots({ commons, lords }) {
-  const [ref, go] = useGo(0.25);
-  if (!commons.total || !lords.total) return null;
-  return (
-    <figure ref={ref} className="hxa hxa-houses" data-go={go}>
-      <div className="hxa-pair">
-        <Panel label="MPs" noun="MPs" total={commons.total} declaring={commons.declaring} colour={MP_COLOUR} delay={1} />
-        <Panel label="Peers" noun="peers" total={lords.total} declaring={lords.declaring} colour={PEER_COLOUR} delay={3} />
-      </div>
-      <figcaption>
-        One dot for each member of each House. A coloured dot is a member with at least one share or investment on the register today. The two Houses ask for different things before a holding must be declared (below), so the two shares are not a like-for-like comparison.
-      </figcaption>
-    </figure>
-  );
-}
 
 // Two rules, drawn. The slice is 15% of a ring; the pile is a stack of coins.
 export function RuleGates({ lordsKinds }) {
@@ -90,7 +48,7 @@ export function RuleGates({ lordsKinds }) {
 }
 
 // Bars drawn to one scale, each split into the MPs and the peers who declare the company. A bar is a button: it fills the search below with the company's name.
-export function CompanyRace({ items }) {
+export function CompanyRace({ items, people }) {
   const [ref, go] = useGo(0.15);
   const top = Math.max(1, ...items.map((g) => g.holders));
   return (
@@ -99,9 +57,9 @@ export function CompanyRace({ items }) {
       <ol>
         {items.map((g, i) => (
           <li key={g.key} style={{ "--i": i }}>
-            <button type="button" onClick={() => searchFor(g.name)} aria-label={`${g.name}: ${g.mps} ${g.mps === 1 ? "MP" : "MPs"} and ${g.peers} ${g.peers === 1 ? "peer" : "peers"}. Show who declares it`}>
-              <span className="hxa-badge" aria-hidden="true" style={{ "--h": badgeHue(g.key) }}>{g.name.trim().charAt(0).toUpperCase()}</span>
-              <span className="hxa-name">{g.name}</span>
+            <button type="button" onClick={() => lookUp(g.name)} aria-label={`${g.name}: ${g.mps} ${g.mps === 1 ? "MP" : "MPs"} and ${g.peers} ${g.peers === 1 ? "peer" : "peers"}. Show who declares it`}>
+              <CompanyMark k={g.key} name={g.name} size={44} />
+              <span className="hxa-name"><b>{g.name}</b>{g.description && <small>{g.description}</small>}<FaceStack people={[...new Set(g.rows.filter((r) => !r.ended).map((r) => r.p))].map((i) => people[i])} max={6} size={26} /></span>
               <span className="hxa-bar" aria-hidden="true">
                 <i className="m" style={{ "--w": `${(g.mps / top) * 100}%` }} />
                 <i className="p" style={{ "--w": `${(g.peers / top) * 100}%` }} />

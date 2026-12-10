@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { expand, visibleRows, byCompany, byPerson, partiesIn, mostHeld, totals, companyKey } from "./holdingsView";
+import { expand, visibleRows, byCompany, byPerson, partiesIn, mostHeld, totals, companyKey, biggestPortfolios } from "./holdingsView";
 
 // people: [name, house, party, place, id]; holdings: [person, company, description, kind, ended, on, jointly]
 const file = {
@@ -102,5 +102,12 @@ describe("diagram helpers", () => {
     expect(badgeHue("barclays")).toBe(badgeHue("barclays"));
     expect(badgeHue("barclays")).not.toBe(badgeHue("tesco"));
     expect(badgeHue("tesco")).toBeLessThan(360);
+  });
+
+  it("lists the members with the most current holdings", () => {
+    const top = biggestPortfolios(expand(file), 2);
+    expect(top).toHaveLength(2);
+    expect(top[0].count).toBeGreaterThanOrEqual(top[1].count);
+    expect(top[0].person.name).toBeTruthy();
   });
 });
