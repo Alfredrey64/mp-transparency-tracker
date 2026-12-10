@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-09T17:59:02.254Z",
+  "generatedAt": "2026-12-10T19:18:50.099Z",
   "succeededCount": 60,
-  "totalCount": 60,
+  "totalCount": 62,
   "sources": [
     {
       "label": "Financial interests",
@@ -17,11 +17,11 @@
     },
     {
       "label": "Bills",
-      "succeeded": true
+      "succeeded": false
     },
     {
       "label": "Votes and bills checked against Parliament's own records",
-      "succeeded": true
+      "succeeded": false
     },
     {
       "label": "MP news",
@@ -201,6 +201,14 @@
     },
     {
       "label": "Special advisers report",
+      "succeeded": true
+    },
+    {
+      "label": "Minimum wage and zero-hours figures (GOV.UK and ONS)",
+      "succeeded": true
+    },
+    {
+      "label": "Shares and investments (Commons and Lords registers)",
       "succeeded": true
     },
     {
