@@ -92,6 +92,18 @@ test("pay and insecure work: minimum wage rates, zero-hours figures and the char
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
+test("pay and insecure work: the pay calculator follows the age group and the hours", async ({ page }) => {
+  await page.goto("/payWork");
+  const slip = page.locator(".pw-slip");
+  await slip.scrollIntoViewIfNeeded();
+  await expect(slip.locator(".pw-slip-out")).toContainText("£476.63");
+  await slip.getByRole("button", { name: "18 to 20" }).click();
+  await expect(slip.locator(".pw-slip-out")).toContainText("£406.88");
+  await slip.locator("input[type=range]").fill("20");
+  await expect(slip.locator(".pw-slip-out")).toContainText("£217.00");
+  await expect(page.locator(".pw-board")).toContainText("1 worker in 28");
+});
+
 test("shares and investments: a company bar fills the search below, and the pictures are drawn", async ({ page }) => {
   await page.goto("/shareholdings");
   await expect(page.locator(".hxa-houses")).toBeVisible({ timeout: 20000 });

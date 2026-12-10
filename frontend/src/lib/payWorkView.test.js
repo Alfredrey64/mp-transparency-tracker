@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { quarterX, peopleText, pctText, trendLines, yearOnYear, ratesNow, mainRates, mainRise, money } from "./payWorkView";
+import { quarterX, peopleText, pctText, trendLines, yearOnYear, ratesNow, mainRates, mainRise, money, grossPay, nextRateFor, oneIn } from "./payWorkView";
 
 const rows = [
   { label: "April 2027", from: "2027-04", bands: [{ band: "21 and over", rate: 13.21 }] },
@@ -55,5 +55,22 @@ describe("payWorkView", () => {
     expect(rise.rate).toBe(12.71);
     expect(rise.share).toBeCloseTo(0.548, 2);
     expect(money(8)).toBe("£8.00");
+  });
+
+  it("works out gross pay from a rate and hours", () => {
+    expect(grossPay(12.71, 37.5)).toEqual({ week: 476.63, month: 2065.38, year: 24784.5 });
+    expect(grossPay(10, 0)).toEqual({ week: 0, month: 0, year: 0 });
+    expect(grossPay(NaN, 10)).toBeNull();
+    expect(grossPay(10, -1)).toBeNull();
+  });
+
+  it("matches a band in the next rates by name, and says 1 in n", () => {
+    const next = { bands: [{ band: "21 and over", rate: 13.21 }, { band: "Apprentice", rate: 8.31 }] };
+    expect(nextRateFor(null, next, "21 and over").rate).toBe(13.21);
+    expect(nextRateFor(null, next, "23 and over")).toBeNull();
+    expect(nextRateFor(null, null, "21 and over")).toBeNull();
+    expect(oneIn(3.61)).toBe(28);
+    expect(oneIn(13.37)).toBe(7);
+    expect(oneIn(0)).toBeNull();
   });
 });

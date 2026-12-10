@@ -60,3 +60,20 @@ export function mainRise(rows, now = new Date()) {
   const rate = current.bands[0].rate;
   return { from: first, rate, share: (rate - first.rate) / first.rate };
 }
+
+// What a rate comes to over a week's hours, before tax and National Insurance: per week, per month (a twelfth of a 52-week year) and per year, in pounds and pence. Plain arithmetic, rounded
+// to the penny only at the end, so 37.5 hours at £12.71 is £476.63 a week and £24,784.50 a year.
+export function grossPay(rate, hours) {
+  if (!Number.isFinite(rate) || !Number.isFinite(hours) || rate < 0 || hours < 0) return null;
+  const week = rate * hours;
+  const cents = (v) => Math.round(v * 100) / 100;
+  return { week: cents(week), month: cents((week * 52) / 12), year: cents(week * 52) };
+}
+
+// The same band in the next row of rates, by name, or null (the age bands were redrawn in 2021 and 2024, so a name that is not in both rows is never matched by position).
+export function nextRateFor(current, next, band) {
+  return next?.bands.find((b) => b.band === band) ?? null;
+}
+
+// How many of something is "1 in n": 3.61% -> 28 (rounded to the nearest whole person), null for a share that is not a positive percentage.
+export const oneIn = (pct) => (Number.isFinite(pct) && pct > 0 ? Math.round(100 / pct) : null);

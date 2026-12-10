@@ -2,6 +2,9 @@
 import ExplainerPage from "../story/ExplainerPage";
 import Loading from "../Loading";
 import LineChart from "../LineChart";
+import DonutShare from "../story/DonutShare";
+import { JobsScene } from "../story/EconArt";
+import { PayBoard, RateLadder, PaySlip, RateRise, ShiftWeeks, AgeColumns, LawTrack } from "../story/PayArt";
 import { LoadFailedNote } from "../MpCards";
 import { IconBriefcase } from "../icons";
 import { useDataFile } from "../../lib/useDataFile";
@@ -24,6 +27,7 @@ const HEAD = {
 
 const INK = "#C2410C";
 const BLUE = "#2C7DA0";
+const INDUSTRY_COLOURS = ["#C2410C", "#E0612B", "#B7791F", "#D9A441", "#2C7DA0", "#5BA3C4", "#7B5BD6", "#9C84E0", "#2F6B4F", "#6FA98C"];
 
 const monthYear = (from) => new Date(`${from}-01T12:00:00Z`).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -66,17 +70,10 @@ function build(file) {
       lede: "By law an employer cannot pay less per hour than the rate for the worker's age. The rates are set each year and change every April.",
       colour: "#B7791F",
       blocks: [
-        current && {
-          facts: current.bands.map((b) => ({ label: b.band, value: money(b.rate), note: `An hour from ${monthYear(current.from)}` })),
-        },
+        current && { node: <RateLadder current={current} next={next} /> },
         next && { note: `Already announced for ${monthYear(next.from)}: ${next.bands.map((b) => `${money(b.rate)} for ${/^apprentice$/i.test(b.band) ? "apprentices" : b.band.toLowerCase()}`).join(", ")}.` },
-        {
-          bars: {
-            items: series.map((r) => ({ label: `${monthYear(r.from)}, ${r.band}`, value: r.rate, text: money(r.rate), colour: new Date(`${r.from}-01`) > today ? "#9CA3AF" : "#B7791F" })),
-            max: Math.max(...series.map((r) => r.rate)),
-            note: `The top hourly rate each April since ${monthYear(series[0].from)}. The grey bar is announced but not yet in force.`,
-          },
-        },
+        current && { node: <PaySlip current={current} next={next} /> },
+        { node: <RateRise series={series} today={today} /> },
         rise && {
           text: [
             `The top rate has risen from ${money(rise.from.rate)} in ${monthYear(rise.from.from)} to ${money(rise.rate)}, a rise of ${Math.round(rise.share * 100)}%. This is the rate in pounds at the time, before allowing for prices.`,
@@ -90,6 +87,7 @@ function build(file) {
       lede: "A zero-hours contract is a job where the employer does not promise any hours. Some people like the flexibility. Others cannot plan their money, because they do not know from one week to the next how much they will earn.",
       colour: INK,
       blocks: [
+        { node: <ShiftWeeks /> },
         {
           facts: [
             { label: "People on one, main job", value: peopleText(zh.latest.people), note: `${zh.latest.period}, UK` },
@@ -106,19 +104,19 @@ function build(file) {
       lede: `${ageTop.name.startsWith("16") ? "The youngest workers are" : "One age group is"} the most likely to be on a zero-hours contract: ${pctText(ageTop.pct)} of workers ${ageTop.name === "65+" ? "aged 65 and over" : `aged ${ageTop.name}`} are, against ${pctText(zh.latest.pct)} of all workers.`,
       colour: BLUE,
       blocks: [
+        { node: <AgeColumns age={zh.age} overall={zh.latest.pct} /> },
         {
-          bars: {
-            items: zh.age.map((a) => ({ label: `Aged ${a.name}`, value: a.pct, text: `${pctText(a.pct)} (${peopleText(a.people)})`, colour: BLUE })),
-            max: Math.max(...zh.age.map((a) => a.pct)),
-            note: `The share of people in work in each age group who are on a zero-hours contract, ${zh.latest.period}. Across all ages it is ${pctText(zh.latest.pct)}.`,
-          },
-        },
-        {
-          bars: {
-            items: zh.industry.map((g) => ({ label: g.name, value: g.share, text: `${pctText(g.share)} (${peopleText(g.people)})`, colour: "#7B5BD6" })),
-            max: Math.max(...zh.industry.map((g) => g.share)),
-            note: `Where all zero-hours workers are, by industry, ${zh.latest.period}. Each bar is the industry's share of the ${peopleText(zh.latest.people)} total. It says where the contracts are, not how common they are in each industry, because the workbook does not give each industry's own rate.`,
-          },
+          node: (
+            <DonutShare
+              title="Where zero-hours workers are, by industry"
+              items={zh.industry.map((g, i) => ({ key: String(i), label: g.name, value: g.share, colour: INDUSTRY_COLOURS[i % INDUSTRY_COLOURS.length], about: `${peopleText(g.people)} people, ${pctText(g.share)} of everyone on a zero-hours contract.` }))}
+              total={100}
+              format={(v) => `${v.toFixed(1)}%`}
+              centre="Of all zero-hours workers"
+              aria={`Where the ${peopleText(zh.latest.people)} people on zero-hours contracts work, by industry. ${zh.industry.map((g) => `${g.name}: ${pctText(g.share)}`).join(". ")}.`}
+              note={`Each slice is the industry's share of the ${peopleText(zh.latest.people)} total, ${zh.latest.period}. It says where the contracts are, not how common they are in each industry, because the workbook does not give each industry's own rate. The slices add up to a little under 100% because some workers are in industries the workbook does not break out.`}
+            />
+          ),
         },
         { note: `${industryTop.name} has the most: ${pctText(industryTop.share)} of everyone on a zero-hours contract.` },
       ],
@@ -129,12 +127,16 @@ function build(file) {
       colour: "#9C6B30",
       blocks: [
         {
-          cards: [
-            { title: "Today", text: "GOV.UK says everyone on a zero-hours contract gets their statutory employment rights, though whether they count as an employee or a worker changes which ones. An employer cannot stop someone on a zero-hours contract from working for another employer: an exclusivity clause in such a contract is not allowed." },
-            { title: "Changing in 2027", text: "GOV.UK's roadmap for the Employment Rights Act 2025 lists ending the exploitative use of zero-hours contracts, and applying the same measures to agency workers, among the measures that will take effect in 2027. Its guidance for employers says the new zero-hours rules are not yet in force." },
-            { title: "What this page cannot say", text: "How many people are on contracts the new rules will cover, or how many want the hours they do not get. The figures above count people who describe their main job as a zero-hours contract. Other kinds of insecure work, such as agency and gig work, are not counted here." },
-          ],
+          node: (
+            <LawTrack
+              stops={[
+                { when: "Today", title: "Legal, with rights", text: "GOV.UK says everyone on a zero-hours contract gets their statutory employment rights, though whether they count as an employee or a worker changes which ones. An employer cannot stop someone on a zero-hours contract from working for another employer: an exclusivity clause in such a contract is not allowed." },
+                { when: "Changing in 2027", title: "New rules expected", text: "GOV.UK's roadmap for the Employment Rights Act 2025 lists ending the exploitative use of zero-hours contracts, and applying the same measures to agency workers, among the measures that will take effect in 2027. Its guidance for employers says the new zero-hours rules are not yet in force." },
+              ]}
+            />
+          ),
         },
+        { note: "What this page cannot say: how many people are on contracts the new rules will cover, or how many want the hours they do not get. The figures above count people who describe their main job as a zero-hours contract. Other kinds of insecure work, such as agency and gig work, are not counted here." },
       ],
     },
     {
@@ -157,11 +159,8 @@ export default function PayWork() {
   return (
     <ExplainerPage
       {...HEAD}
-      tiles={[
-        current && { label: `Minimum wage, ${current.bands[0].band.toLowerCase()}`, value: money(current.bands[0].rate), colour: "#E3B04B", sub: `An hour since ${monthYear(current.from)}${next ? `. ${money(next.bands[0].rate)} from ${monthYear(next.from)}` : ""}` },
-        { label: "On zero-hours contracts", value: peopleText(zh.latest.people), colour: "#FF9A62", sub: `${pctText(zh.latest.pct)} of people in work, ${zh.latest.period}` },
-        age1 && { label: "Young workers on them", value: pctText(age1.pct), colour: "#6FB1FF", sub: `Of workers aged ${age1.name}, against ${pctText(zh.latest.pct)} of all workers` },
-      ].filter(Boolean)}
+      scene={<JobsScene />}
+      lead={<PayBoard wage={current ? { band: current.bands[0].band, rate: current.bands[0].rate, from: current.from, next: next ? { rate: next.bands[0].rate, from: next.from } : null } : null} zero={zh.latest} young={age1 ?? null} />}
       why={{ colour: "#B7791F", text: "The minimum wage is the floor under pay, and Parliament sets it each year. Zero-hours contracts show where work comes with no promise of hours. Both come from laws MPs and peers vote on, and the Employment Rights Act 2025 is changing the second." }}
       chapters={chapters}
       sources={[
