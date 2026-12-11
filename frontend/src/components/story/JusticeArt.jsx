@@ -115,7 +115,7 @@ export function QueueDots() {
   );
 }
 
-// ---------- the prison population against the places: the count in September 2025 and the Ministry of Justice's central projection for the next four Septembers ----------
+// ---------- the prison population against the places: the count in September 2026 and the Ministry of Justice's central projection for the next four Septembers ----------
 const SERIES = PP.series;
 const TOP = PP.top;
 const CAP = PP.capacity;
@@ -126,7 +126,7 @@ export function PrisonProjection() {
     <figure ref={ref} className="jp" data-go={go}>
       <figcaption>
         <b>Prison places and the population the Ministry of Justice expects</b>
-        <span>The projection was published on {PP.published}, before the {P.asAt} count of {fmt(P.population)} above. The Ministry's next projection is provisionally due in {PP.next}.</span>
+        <span>The projection was published on {PP.published}. It starts from the September 2026 count; the {P.asAt} count of {fmt(P.population)} above is the latest in the quarterly figures. The Ministry's next projection is provisionally due in {PP.next}.</span>
       </figcaption>
       <div className="jp-chart" style={{ "--cap": CAP / TOP }}>
         <div className="jp-axis"><span style={{ bottom: `calc(${CAP / TOP} * 100%)` }}>{fmt(CAP)}</span></div>
@@ -146,7 +146,7 @@ export function PrisonProjection() {
         <li data-k="actual">Counted</li>
         <li data-k="proj">Central projection</li>
       </ul>
-      <p className="jp-note">By March 2030 the Ministry's central estimate is {fmt(PP.march2030.central)}, within a range of {fmt(PP.march2030.low)} to {fmt(PP.march2030.high)}. The population was {fmt(PP.populationThen.value)} on {PP.populationThen.date}.</p>
+      <p className="jp-note">By {PP.endMonth} the Ministry's central estimate is {fmt(PP.end.central)}, within a range of {fmt(PP.end.low)} to {fmt(PP.end.high)}. The population was {fmt(PP.populationThen.value)} on {PP.populationThen.date}.</p>
     </figure>
   );
 }

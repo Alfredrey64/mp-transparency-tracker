@@ -71,7 +71,7 @@ const PAGE = {
     { label: "GOV.UK: Criminal court statistics quarterly, April to June 2026", url: "https://www.gov.uk/government/statistics/criminal-court-statistics-quarterly-april-to-june-2026", note: "Open caseloads in the Crown Court and magistrates' courts, published 24 September 2026." },
     { label: "GOV.UK: Offender management statistics quarterly, January to March 2026", url: "https://www.gov.uk/government/statistics/offender-management-statistics-quarterly-january-to-march-2026", note: "Prison population on 30 June 2026 and first receptions." },
     { label: "GOV.UK: Police workforce, England and Wales: 31 March 2026", url: "https://www.gov.uk/government/statistics/police-workforce-england-and-wales-31-march-2026", note: "Officer numbers, the March 2024 peak and neighbourhood policing." },
-    { label: "GOV.UK: Prison population projections 2025 to 2030", url: "https://www.gov.uk/government/statistics/prison-population-projections-2025-to-2030" },
+    { label: "GOV.UK: Prison population projections 2026 to 2031", url: "https://www.gov.uk/government/statistics/prison-population-projections-2026-2031" },
   ],
   checked: "28 October 2026",
 };

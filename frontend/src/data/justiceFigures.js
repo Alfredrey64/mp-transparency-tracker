@@ -13,19 +13,20 @@ export const JUSTICE = {
   police: { asAt: "31 March 2026", officers: 145886, peak: 147745, neighbourhoodBefore: 17175, neighbourhood: 20989, workforce: 234441, source: "Police workforce, England and Wales: 31 March 2026" },
 };
 
-// Prison population projections (Ministry of Justice), published each December. Central projection for each September, and the places there are.
+// Prison population projections (Ministry of Justice), published each December. Central projection for each September, and the places there are. 2026 to 2031 edition, published 3 December 2026:
+// Table 1.1 (the September totals) and the opening paragraph (March 2031 range, the count on 30 November 2026, useable operational capacity on that date). Figures over 100 are rounded to the nearest 100 by the Ministry.
 export const PRISON_PROJECTION = {
-  published: "4 December 2025",
-  next: "December 2026",
+  published: "3 December 2026",
+  next: "December 2027",
   series: [
-    { label: "Sep 2025", sub: "counted", v: 87465, actual: true },
-    { label: "Sep 2026", sub: "projected", v: 91400 },
-    { label: "Sep 2027", sub: "projected", v: 94700 },
-    { label: "Sep 2028", sub: "projected", v: 97400 },
-    { label: "Sep 2029", sub: "projected", v: 99600 },
+    { label: "Sep 2026", sub: "counted", v: 87712, actual: true },
+    { label: "Sep 2027", sub: "projected", v: 87100 },
+    { label: "Sep 2028", sub: "projected", v: 90100 },
+    { label: "Sep 2029", sub: "projected", v: 92300 },
+    { label: "Sep 2030", sub: "projected", v: 93800 },
   ],
-  capacity: 89334, capacityDate: "24 November 2025", top: 105000,
-  march2030: { central: 100600, low: 98000, high: 103600 }, populationThen: { value: 87332, date: "24 November 2025" },
+  capacity: 89030, capacityDate: "30 November 2026", top: 105000,
+  endMonth: "March 2031", end: { central: 94400, low: 91000, high: 97400 }, populationThen: { value: 86753, date: "30 November 2026" },
 };
 
 // Crime outcomes in England and Wales (Home Office), year to March 2026, published 23 July 2026; victim-based offences. Published each July.

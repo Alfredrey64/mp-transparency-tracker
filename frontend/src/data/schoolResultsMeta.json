@@ -1,6 +1,6 @@
 {
- "builtAt": "2026-11-20",
- "versions": "ks4=2.0.2;ks4National=2.0.1;ks2=1.0.1;ks2National=1.2",
+ "builtAt": "2026-12-11",
+ "versions": "ks4=2.0.2;ks4National=2.0.1;ks2=2.0;ks2National=2.0",
  "ks4": {
   "p": "202526",
   "a": 46.2,
@@ -9,10 +9,10 @@
   "y": "2025/26"
  },
  "ks2": {
-  "p": "202425",
-  "e": 63,
-  "h": 8,
-  "y": "2024/25"
+  "p": "202526",
+  "e": 64,
+  "h": 9,
+  "y": "2025/26"
  },
  "source": "https://explore-education-statistics.service.gov.uk/"
 }

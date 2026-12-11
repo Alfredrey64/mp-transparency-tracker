@@ -52,7 +52,8 @@ const rowsOf = (text) => {
   return grid.slice(1).filter((r) => r.length > 5).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""])));
 };
 
-// Reads a big CSV line by line, keeping only the lines that contain every one of `must`, and returns them as rows.
+// Reads a big CSV line by line, keeping only the lines that contain every one of `must`, and returns them as rows. The words are matched with or without quote marks: the Department
+// quotes a cell only when it holds a comma, and it changed which cells it quotes in the 2024/25 edition, which made every line fail a test that looked for "All pupils" in quotes.
 async function filteredRows(url, must) {
   const res = await fetchRetry(url, { headers });
   if (!res.ok) throw new Error("Download failed: HTTP " + res.status);
@@ -76,7 +77,7 @@ async function main() {
   const national4 = ks4National(rowsOf(await (await fetchRetry(csvUrl(SETS.ks4National), { headers })).text()));
 
   const ks2 = {};
-  for (const r of await filteredRows(csvUrl(SETS.ks2), ['"All pupils"', '"Reading, writing and maths"'])) {
+  for (const r of await filteredRows(csvUrl(SETS.ks2), ["All pupils", "Reading, writing and maths"])) {
     const hit = ks2Row(r);
     if (hit && (!ks2[hit[0]] || ks2[hit[0]].p < hit[1].p)) ks2[hit[0]] = hit[1];
   }
