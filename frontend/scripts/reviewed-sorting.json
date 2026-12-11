@@ -5,5 +5,7 @@
     "ids": [11014, 11353, 12406, 13166, 13595, 14444, 15334, 20763, 21390]
   },
   "committeesWithoutSubject": ["Liaison Committee", "Petitions Committee", "National Resilience Committee", "Committee of Selection", "Backbench Business Committee", "Procedure Committee"],
-  "officesWithoutDepartment": ["Minister for Women and Equalities"]
+  "officesWithoutDepartment": ["Minister for Women and Equalities"],
+  "donorsWithoutIndustry": ["Labour Together Limited", "The Westminster Foundation for Democracy Limited", "UK ONWARD THINKTANK LTD", "Joseph Rowntree Reform Trust Ltd", "Best for Britain Ltd", "Faith in Public Ltd", "Zarah Sultana Campaigns Ltd", "ROMILEY LIBERAL CLUB AND HALL COMPANY LIMITED", "HEREFORD AND COUNTY LIBERAL CLUB COMPANY LIMITED(THE)"],
+  "_donorsWithoutIndustry": "Looked at 11 December 2026: political clubs and halls, campaign groups, think tanks and a public body. None trades in an industry, so they stay blank on purpose."
 }

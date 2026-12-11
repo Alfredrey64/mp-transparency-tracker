@@ -157,15 +157,16 @@
     "described": "Law firm"
   },
   "All England Lawn Tennis Club": {
-    "sector": "Other / Uncategorised",
-    "source": "companies-house-crn",
+    "sector": "Hospitality, Arts & Sport",
+    "source": "checked-by-hand",
     "companyName": "THE ALL ENGLAND LAWN TENNIS & CROQUET CLUB LIMITED",
     "companyNumber": "07546718",
     "sicCode": "93120",
     "sicCodes": [
       "93120"
     ],
-    "companyType": "private-limited-guarant-nsc"
+    "companyType": "private-limited-guarant-nsc",
+    "evidence": "https://en.wikipedia.org/wiki/All_England_Lawn_Tennis_and_Croquet_Club"
   },
   "Allamhouse Limited": {
     "sector": "Other / Uncategorised",
@@ -179,23 +180,25 @@
     "companyType": "ltd"
   },
   "Allen Overy Shearman Sterling LLP": {
-    "sector": "Other / Uncategorised",
-    "source": "companies-house",
+    "sector": "Legal Services",
+    "source": "checked-by-hand",
     "companyName": "ALLEN OVERY SHEARMAN STERLING LLP",
     "companyNumber": "OC306763",
     "sicCodes": [],
-    "companyType": "llp"
+    "companyType": "llp",
+    "evidence": "https://en.wikipedia.org/wiki/A%26O_Shearman"
   },
   "Allwyn Entertainment Ltd": {
-    "sector": "Other / Uncategorised",
-    "source": "companies-house-crn",
+    "sector": "Gambling",
+    "source": "checked-by-hand",
     "companyName": "ALLWYN ENTERTAINMENT LTD",
     "companyNumber": "13157556",
     "sicCode": "64209",
     "sicCodes": [
       "64209"
     ],
-    "companyType": "ltd"
+    "companyType": "ltd",
+    "evidence": "https://en.wikipedia.org/wiki/Allwyn_Entertainment"
   },
   "Alpha Eye Clinic LTD": {
     "sector": "Pharma & Healthcare",
@@ -349,15 +352,16 @@
     "companyType": "ltd"
   },
   "Associated British Ports Holdings Limited": {
-    "sector": "Other / Uncategorised",
-    "source": "companies-house-crn",
+    "sector": "Transport & Logistics",
+    "source": "checked-by-hand",
     "companyName": "ASSOCIATED BRITISH PORTS HOLDINGS LIMITED",
     "companyNumber": "01612178",
     "sicCode": "70100",
     "sicCodes": [
       "70100"
     ],
-    "companyType": "ltd"
+    "companyType": "ltd",
+    "evidence": "https://en.wikipedia.org/wiki/Associated_British_Ports"
   },
   "Associated Society of Locomotive Engineers and Firemen (ASLEF)": {
     "sector": "Trade Unions",
@@ -608,15 +612,16 @@
     "companyType": "royal-charter"
   },
   "BBC Studios Ltd": {
-    "sector": "Other / Uncategorised",
-    "source": "companies-house-crn",
+    "sector": "Media & Publishing",
+    "source": "checked-by-hand",
     "companyName": "BBC STUDIOS LIMITED",
     "companyNumber": "04463546",
     "sicCode": "70100",
     "sicCodes": [
       "70100"
     ],
-    "companyType": "ltd"
+    "companyType": "ltd",
+    "evidence": "https://en.wikipedia.org/wiki/BBC_Studios"
   },
   "BCP Unison Branch": {
     "sector": "Trade Unions",
@@ -1181,12 +1186,13 @@
     "companyType": "private-limited-guarant-nsc"
   },
   "Central England Co-operative Limited": {
-    "sector": "Other / Uncategorised",
-    "source": "companies-house",
+    "sector": "Retail & Wholesale",
+    "source": "checked-by-hand",
     "companyName": "CENTRAL ENGLAND CO-OPERATIVE LIMITED",
     "companyNumber": "IP10143R",
     "sicCodes": [],
-    "companyType": "registered-society-non-jurisdictional"
+    "companyType": "registered-society-non-jurisdictional",
+    "evidence": "https://en.wikipedia.org/wiki/Central_England_Co-operative"
   },
   "Centrax Industries Ltd": {
     "sector": "Chemicals & Manufacturing",
@@ -1370,12 +1376,13 @@
     "companyType": "ltd"
   },
   "Co-operative Group Ltd": {
-    "sector": "Other / Uncategorised",
-    "source": "companies-house",
+    "sector": "Retail & Wholesale",
+    "source": "checked-by-hand",
     "companyName": "CO-OPERATIVE GROUP LIMITED",
     "companyNumber": "IP00525R",
     "sicCodes": [],
-    "companyType": "registered-society-non-jurisdictional"
+    "companyType": "registered-society-non-jurisdictional",
+    "evidence": "https://en.wikipedia.org/wiki/Co-operative_Group"
   },
   "Coca-Cola Europacific Partners plc": {
     "sector": "Agriculture & Food",

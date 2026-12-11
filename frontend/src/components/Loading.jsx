@@ -39,7 +39,7 @@ export default function Loading({ compact = false }) {
         </span>
       ) : (
         <span aria-hidden="true" className="loading-skel">
-          <Suspense fallback={<span className="loading-hero" />}><LoadingHero /></Suspense>
+          <span className="loading-hero-slot"><Suspense fallback={null}><LoadingHero /></Suspense></span>
           <span className="loading-tiles"><b /><b /><b /></span>
           <span className="loading-bars">
             <i style={{ width: "34%", height: 18 }} />

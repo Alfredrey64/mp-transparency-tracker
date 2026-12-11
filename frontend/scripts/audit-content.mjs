@@ -211,7 +211,7 @@ async function sorting() {
   if (!db) return [{ name: "Labels and categories", problem: "could not be checked because there is no data service address and key here." }];
   const json = (f) => JSON.parse(fs.readFileSync(path.join(here, f), "utf8"));
   const out = [];
-  const input = { reviewedBills: json("reviewed-bills.json"), reviewed: json("reviewed-sorting.json"), standardsEntries: json("../src/data/standardsReportDetails.json") };
+  const input = { reviewedBills: json("reviewed-bills.json"), reviewed: json("reviewed-sorting.json"), standardsEntries: json("../src/data/standardsReportDetails.json"), donorLabels: json("../src/data/donorSectors.json") };
   const sources = {
     bills: () => rowsFrom(db, "bills?select=short_title,sponsoring_department&order=id.asc"),
     standards: () => rowsFrom(db, "standards_reports?select=id,extracted_name,publication_date&order=id.asc"),
@@ -220,6 +220,10 @@ async function sorting() {
     categories: async () => (await rowsFrom(db, "financial_interests?select=category&order=id.asc")).map((r) => r.category),
     donationTypes: async () => (await rowsFrom(db, "party_donations?select=donation_type&order=id.asc")).map((r) => r.donation_type),
     divisions: recentDivisions,
+    donations: async () => [
+      ...(await rowsFrom(db, "party_donations?select=donor_name,donor_status,value&order=id.asc")).map((r) => ({ name: r.donor_name, value: r.value, status: r.donor_status })),
+      ...(await rowsFrom(db, "financial_interests?select=donor_name,value_amount,category&category=like.Donations*&order=id.asc")).map((r) => ({ name: r.donor_name, value: r.value_amount })),
+    ],
   };
   for (const [name, load] of Object.entries(sources)) {
     try { input[name] = await load(); } catch (e) { out.push({ name: `Labels: ${name}`, problem: `could not be checked (${e.message}).` }); }

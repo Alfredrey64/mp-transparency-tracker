@@ -69,7 +69,7 @@ The site works out several labels by rule. Each has one place where the rule liv
 | A committee's colour | `src/lib/committeeColour.js` | its tests | committees with no subject |
 | A minister's department | `src/lib/cabinetArea.js` | its tests | offices with no department |
 | Kind of register entry or donation | `src/lib/giftPurpose.js` | its tests | kinds it has not seen |
-| A donor's industry | `sectorTagging.js`, `donorIndustriesChecked.js` | tests and the hand-checked list | (daily `check-donors.js`) |
+| A donor's industry | `sectorTagging.js`, `donorIndustriesChecked.js` | tests and the hand-checked list | donors giving £50,000 or more (both registers added together) still showing no industry; blank-on-purpose ones are in `donorsWithoutIndustry` in `reviewed-sorting.json`; the daily `check-donors.js` checks the register itself |
 | A company's industry on the Shares page, and the link from an industry to a bill's policy area (used by the vote flags) | `frontend/src/lib/companyIndustry.js`, `sectorBillMapping.js` | `companyIndustry.test.js`, and `companyIndustry.data.test.js` against the saved register | a section "Saved data against the label rules" if over 20% of companies are unplaced, a company held by three or more members is unplaced (clear it with a word in `companyIndustry.js`, or list it in `REVIEWED_UNPLACED` in the data test), an industry has no real policy area, or the peer-vote file is out of step with the Lords votes file |
 
 Rules for whoever clears an item:

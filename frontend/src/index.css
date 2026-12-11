@@ -542,8 +542,8 @@ html { scrollbar-gutter: stable; }
 .loading-tiles b:nth-child(3) { animation-delay: 0.24s; }
 @media (max-width: 520px) { .loading-tiles b { height: 52px; } }
 /* The room kept for the chamber at the top of a whole-page placeholder while its own file (components/LoadingHero.jsx) arrives, so nothing moves when it does. */
-.loading-hero { min-height: 118px; }
-@media (max-width: 520px) { .loading-hero { min-height: 142px; } }
+.loading-hero-slot { display: block; min-height: 118px; }
+@media (max-width: 520px) { .loading-hero-slot { min-height: 142px; } }
 .loading-slow:not([data-on]) { visibility: hidden; animation: none; }
 .loading-slow { flex-basis: 100%; order: -1; margin: 0 0 14px; min-height: 2.8em; font-size: 0.9rem; line-height: 1.5; color: var(--c-ink-soft, inherit); animation: loading-in 0.4s ease backwards; }
 .loading-slow button { display: block; margin-top: 10px; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--c-hairline); background: var(--c-paper-card); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }

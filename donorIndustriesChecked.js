@@ -31,6 +31,17 @@ export const CHECKED_BY_HAND = [
   { number: "06816897", name: "Womad Festivals", sector: "Hospitality, Arts & Sport", evidence: "https://www.britannica.com/topic/WOMAD" },
   { name: "Hat Trick Productions", sector: "Media & Publishing", evidence: wiki("Hat_Trick_Productions") },
   { name: "David Luxton Associates", sector: "Media & Publishing", evidence: "https://querytracker.net/agent/17461" },
+  // Added 11 December 2026, the largest donors the weekly check found with no industry (donations over 50,000 pounds across both registers).
+  { name: "JC Bamford Excavators", sector: "Chemicals & Manufacturing", evidence: wiki("JCB_(company)") },
+  { name: "Co-operative Group", sector: "Retail & Wholesale", evidence: wiki("Co-operative_Group") },
+  { name: "Central England Co-operative", sector: "Retail & Wholesale", evidence: wiki("Central_England_Co-operative") },
+  { name: "Associated British Ports Holdings", sector: "Transport & Logistics", evidence: wiki("Associated_British_Ports") },
+  { name: "Allen Overy Shearman Sterling", sector: "Legal Services", evidence: wiki("A%26O_Shearman") },
+  { name: "BBC Studios", sector: "Media & Publishing", evidence: wiki("BBC_Studios") },
+  { name: "East of England Co-op", sector: "Retail & Wholesale", evidence: wiki("East_of_England_Co-op") },
+  { name: "PricewaterCoopers", sector: "Business & Professional Services", evidence: wiki("PwC") },
+  { name: "All England Lawn Tennis Club", sector: "Hospitality, Arts & Sport", evidence: wiki("All_England_Lawn_Tennis_and_Croquet_Club") },
+  { name: "Allwyn Entertainment", sector: "Gambling", evidence: wiki("Allwyn_Entertainment") },
 ];
 
 const padded = (n) => String(n ?? "").toUpperCase().replace(/\s+/g, "").replace(/^(\d{1,7})$/, (d) => d.padStart(8, "0"));
