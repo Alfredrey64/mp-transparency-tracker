@@ -39,8 +39,13 @@ export const NO_LOGO = new Set(["rolls royce"]);
 export const logoSlug = (domain) => domain.replace(/[^a-z0-9]+/g, "-");
 
 // The saved picture for a company, or null where there is none (no entry above, or the icon could not be saved).
+export const domainFor = (key) => (NO_LOGO.has(key) ? null : COMPANY_DOMAINS[key] ?? FOUND.found[key] ?? null);
+
+// What Wikidata calls the company ("British self-storage company"), kept by the finder with the website it found. Not every company has one.
+export const describedAs = (key) => (NO_LOGO.has(key) ? null : FOUND.about?.[key] ?? null);
+
 export function logoFor(key) {
-  const domain = NO_LOGO.has(key) ? null : COMPANY_DOMAINS[key] ?? FOUND.found[key];
+  const domain = domainFor(key);
   const slug = domain ? logoSlug(domain) : null;
   return slug && LOGO_FILES[slug] ? `/logos/${slug}.${LOGO_FILES[slug]}` : null;
 }

@@ -6,6 +6,8 @@ import { formatDate } from "../lib/format";
 import { useDataFile } from "../lib/useDataFile";
 import { shareholdings } from "../lib/dataFiles";
 import { expand, KIND_SHORT } from "../lib/holdingsView";
+import { useAbout } from "./useAbout";
+import AboutName from "./AboutName";
 import { loadPeerInterests, LORDS_SECTIONS, isDirectorship, splitEnded } from "../lib/lordsInterests";
 
 // The "Shares and investments" and "Declared interests" cards on a member's profile. MPs' shares come from data/shareholdings.json; a peer's shares and everything else on the
@@ -22,12 +24,12 @@ const RULE = {
   L: "A peer must register a shareholding that gives a controlling interest or is worth more than £100,000, and private equity or company bonds worth more than £100,000.",
 };
 
-function Holding({ h, last }) {
+function Holding({ h, last, open }) {
   const over = Boolean(h.ended);
   return (
     <li style={{ padding: "10px 0", borderBottom: last ? "none" : `1px solid ${COLORS.hairline}`, opacity: over ? 0.62 : 1 }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 10px" }}>
-        <span style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 14, lineHeight: 1.4, color: COLORS.ink }}>{h.name}</span>
+        <AboutName name={h.name} kind="company" description={h.description} open={open} register={[...(h.kind && KIND_SHORT[h.kind] ? [["Why it is declared", KIND_SHORT[h.kind]]] : []), ...(h.description ? [["Register entry", h.description]] : [])]} more={[{ text: "Look up on the Shares page", href: "#/shareholdings" }]} style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 14, lineHeight: 1.4, color: COLORS.ink }}>{h.name}</AboutName>
         {h.kind && KIND_SHORT[h.kind] && <span style={pill("#B7791F1f", "#7A4F0C")}>{KIND_SHORT[h.kind]}</span>}
         {h.jointly && <span style={pill(`${COLORS.inkSoft}1f`, COLORS.inkSoft)}>Held jointly</span>}
         {over && <span style={pill(`${COLORS.inkSoft}1f`, COLORS.inkSoft)}>{h.ended === "unknown" ? "Ended" : `Ended ${formatDate(h.ended)}`}</span>}
@@ -42,6 +44,7 @@ function SharesCard({ rows, house, state, who }) {
   const { current, ended } = useMemo(() => splitEnded(rows ?? [], "ended"), [rows]);
   // A long list opens at the first eight, so the rest of the profile is not pushed far down the page.
   const [all, setAll] = useState(false);
+  const [openAbout, aboutDialog] = useAbout();
   const shown = all ? current : current.slice(0, FIRST);
   return (
     <CardShell title="Shares and investments">
@@ -56,7 +59,7 @@ function SharesCard({ rows, house, state, who }) {
             </span>
           </div>
           {current.length === 0 && ended.length === 0 && <div style={{ ...small, fontSize: 13 }}>{who} has no shares or investments on the {house === "C" ? "Commons" : "Lords"} register.</div>}
-          {current.length > 0 && <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>{shown.map((h, i) => <Holding key={`${h.name}${i}`} h={h} last={i === shown.length - 1} />)}</ul>}
+          {current.length > 0 && <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>{shown.map((h, i) => <Holding key={`${h.name}${i}`} h={h} open={openAbout} last={i === shown.length - 1} />)}</ul>}
           {current.length > FIRST && (
             <button type="button" onClick={() => setAll((v) => !v)} aria-expanded={all} style={{ marginTop: 8, fontFamily: FONT_BODY, fontSize: 13, fontWeight: 700, color: COLORS.ink, background: `${COLORS.accent}14`, border: `1px solid ${COLORS.accent}40`, borderRadius: 999, padding: "7px 16px", cursor: "pointer", minHeight: 36 }}>
               {all ? "Show fewer" : `Show all ${current.length} holdings`}
@@ -65,7 +68,7 @@ function SharesCard({ rows, house, state, who }) {
           {ended.length > 0 && (
             <details style={{ marginTop: 8 }}>
               <summary style={{ ...small, cursor: "pointer", fontWeight: 700, color: COLORS.ink }}>Holdings that have ended ({ended.length})</summary>
-              <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>{ended.map((h, i) => <Holding key={`${h.name}${i}`} h={h} last={i === ended.length - 1} />)}</ul>
+              <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>{ended.map((h, i) => <Holding key={`${h.name}${i}`} h={h} open={openAbout} last={i === ended.length - 1} />)}</ul>
             </details>
           )}
           <div style={{ ...small, marginTop: 10 }}>
@@ -74,6 +77,7 @@ function SharesCard({ rows, house, state, who }) {
           </div>
         </>
       )}
+      {aboutDialog}
     </CardShell>
   );
 }

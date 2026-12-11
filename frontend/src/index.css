@@ -472,9 +472,12 @@ select:focus-visible { outline: 3px solid var(--focus-ring) !important; outline-
 /* Nothing in the body copy should be smaller than 12px on a phone. */
 @media (max-width: 700px) {
   main [style*="font-size: 10px"], main [style*="font-size: 10.5px"], main [style*="font-size: 11px"], main [style*="font-size: 11.5px"] { font-size: 12px !important; }
-  /* A name or label that was cut short with "…" wraps instead, so a phone shows all of it. Rows that need one fixed line say so with .keep-line. */
-  main [style*="text-overflow: ellipsis"]:not(.keep-line), .dn-who b, .dn-row span, .cp-bar-name, .as-parties b { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere; }
 }
+
+/* A name or label is never cut short with "…" at any width: it wraps instead, so a long name such as "Defence and Home Affairs Division, Prime Minister's Office, Research and
+   Security" is read in full. A row that really needs one fixed line says so with .keep-line (the page-top breadcrumb, a band label inside a drawing). e2e/truncation.audit.mjs
+   checks every page for text that is still cut. */
+main [style*="text-overflow: ellipsis"]:not(.keep-line), .dn-who b, .dn-row span, .cp-bar-name, .as-parties b, .rk-who, .rk-pod-party span, .lv-side b, .cb-label, .tier-pill { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere; }
 
 /* The Committees page's diagrams and cards animate in once, when the page loads. Plain CSS: nothing runs while the page scrolls. */
 .cm-seg { stroke-dasharray: var(--len) var(--rest); animation: cm-seg 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: calc(var(--i, 0) * 70ms); }

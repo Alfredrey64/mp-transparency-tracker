@@ -131,3 +131,21 @@ test("shares and investments: pressing an industry sorts the list to it", async 
   await expect(page.locator(".hx-tally")).toContainText("in Alcohol");
   await expect(page.locator(".hx-row").first()).toBeVisible();
 });
+
+// A name in "Shares and investments" opens a floating box saying what it is; Escape closes it and puts the focus back on the name.
+test("a holding on a peer's profile opens a box about the company", async ({ page }) => {
+  const PEER = 2496;
+  const row = { id: PEER, name: "Baroness Test", party: "Crossbench", party_colour: "999999", peerage_type: "Life peer", membership_start_date: "2004-01-01", thumbnail_url: null, government_role: null };
+  await page.route("**/127.0.0.1:54321/**", (r) => r.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(r.request().url().includes("/peers") ? [row] : []) }));
+  await page.goto(`/#/lords/${PEER}`);
+  const name = page.getByRole("button", { name: "Unilever plc" }).first();
+  await expect(name).toBeVisible({ timeout: 20000 });
+  await name.click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("Unilever plc");
+  await expect(dialog).toContainText("Its industry");
+  await expect(dialog).toContainText("not by an AI");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(name).toBeFocused();
+});

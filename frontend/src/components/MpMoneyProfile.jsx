@@ -5,6 +5,8 @@ import { moneyProfile, concentrationPhrase, UNNAMED_PAYER } from "../lib/mpMoney
 import { rate } from "../lib/registerRows";
 import { CardShell } from "./MpCards";
 import { isDonorName } from "../lib/donorNameRules";
+import { useAbout } from "./useAbout";
+import AboutName from "./AboutName";
 
 // The money side of an MP at a glance: the total declared, who it came from and how concentrated it is, with each source linking
 // to Trace a donor so you can see everyone else they have given to.
@@ -14,6 +16,7 @@ const traceHref = (name) => `#/followTheMoney/${encodeURIComponent(name)}`;
 
 export default function MpMoneyProfile({ interests, loading }) {
   const profile = useMemo(() => moneyProfile(interests), [interests]);
+  const [openAbout, aboutDialog] = useAbout();
   if (loading || !profile) return null;
   const top = profile.top;
 
@@ -45,7 +48,7 @@ export default function MpMoneyProfile({ interests, loading }) {
           return (
             <li key={s.key}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10 }}>
-                {s.name === UNNAMED_PAYER ? <span style={{ minWidth: 0, fontFamily: FONT_BODY, fontSize: 13.5, fontWeight: 600, color: COLORS.ink }}>{s.name}</span> : <a href={traceHref(s.name)} title={`Trace ${s.name}: see everyone it has given money to`} style={{ minWidth: 0, fontFamily: FONT_BODY, fontSize: 13.5, fontWeight: 600, color: COLORS.ink, textDecorationLine: "underline", textDecorationColor: `${COLORS.inkSoft}66`, textUnderlineOffset: 3, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.name}</a>}
+                {s.name === UNNAMED_PAYER ? <span style={{ minWidth: 0, fontFamily: FONT_BODY, fontSize: 13.5, fontWeight: 600, color: COLORS.ink }}>{s.name}</span> : <AboutName name={s.name} kind="donor" open={openAbout} register={[["Declared by this MP", `${money(s.total)}${s.count > 1 ? ` across ${s.count} entries` : ""}`]]} more={[{ text: "Trace everyone it has given to", href: traceHref(s.name) }]} style={{ minWidth: 0, fontSize: 13.5, fontWeight: 600, color: COLORS.ink, textDecorationColor: `${COLORS.inkSoft}66`, fontFamily: FONT_BODY }}>{s.name}</AboutName>}
                 <span style={{ ...numeric, flexShrink: 0, fontSize: 13.5, fontWeight: 600, color: COLORS.ink }}>{money(s.total)}</span>
               </div>
               <div aria-hidden="true" style={{ height: 7, borderRadius: 4, background: COLORS.paper, overflow: "hidden", marginTop: 5 }}>
@@ -72,8 +75,9 @@ export default function MpMoneyProfile({ interests, loading }) {
         </div>
       )}
       <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, lineHeight: 1.5, marginTop: 10 }}>
-        The total is donations, gifts, visits abroad and one-off pay that have a named source and a value. Tap a name to trace it. A declared interest is not evidence of influence.
+        The total is donations, gifts, visits abroad and one-off pay that have a named source and a value. Tap a name to read about it and trace it. A declared interest is not evidence of influence.
       </div>
+      {aboutDialog}
     </CardShell>
   );
 }
