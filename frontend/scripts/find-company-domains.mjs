@@ -61,6 +61,7 @@ async function lookup(name) {
 }
 
 const saved = await readSaved();
+saved.about = saved.about ?? {};
 const view = expand(JSON.parse(fs.readFileSync(path.join(root, "src", "data", "shareholdings.json"), "utf8")));
 const groups = byCompany(visibleRows(view, { ended: true }), view.people);
 const today = new Date().toISOString().slice(0, 10);
@@ -68,7 +69,7 @@ const ageDays = (d) => (Date.now() - Date.parse(d)) / 864e5;
 
 function save() {
   const sorted = (o) => Object.fromEntries(Object.entries(o).sort((a, b) => a[0].localeCompare(b[0])));
-  fs.writeFileSync(outFile, `// Written by scripts/find-company-domains.mjs: the official website Wikidata gives for each company on the Shares page that has no hand-written one (companyLogos.js), where exactly one\n// Wikidata company has the company's name and a website. "missed" says when a company was last asked about and had no answer. Do not edit by hand: put a hand-checked site in companyLogos.js instead.\nexport const FOUND = ${JSON.stringify({ found: sorted(saved.found), missed: sorted(saved.missed) }, null, 1)};\n`);
+  fs.writeFileSync(outFile, `// Written by scripts/find-company-domains.mjs: the official website Wikidata gives for each company on the Shares page that has no hand-written one (companyLogos.js), where exactly one\n// Wikidata company has the company's name and a website. "missed" says when a company was last asked about and had no answer. Do not edit by hand: put a hand-checked site in companyLogos.js instead.\nexport const FOUND = ${JSON.stringify({ found: sorted(saved.found), about: sorted(saved.about ?? {}), missed: sorted(saved.missed) }, null, 1)};\n`);
 }
 
 let asked = 0, added = 0;
@@ -83,7 +84,7 @@ for (const g of groups) {
   asked++;
   try {
     const hit = await lookup(name);
-    if (hit) { saved.found[g.key] = hit.host; delete saved.missed[g.key]; added++; console.log(`${g.name} -> ${hit.host}  (${hit.id}: ${hit.description})`); }
+    if (hit) { saved.found[g.key] = hit.host; if (hit.description) saved.about[g.key] = hit.description.slice(0, 160); delete saved.missed[g.key]; added++; console.log(`${g.name} -> ${hit.host}  (${hit.id}: ${hit.description})`); }
     else saved.missed[g.key] = today;
   } catch (e) { console.log(`skipped ${g.name}: ${e.message}`); }
   if (asked % 25 === 0) save();

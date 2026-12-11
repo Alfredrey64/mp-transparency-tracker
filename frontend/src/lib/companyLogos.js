@@ -34,7 +34,9 @@ export const COMPANY_DOMAINS = {
 
 // Keys that must never get a picture, because the same name is two different businesses (the register's "Rolls Royce" can be the aero-engine maker or the motor-car maker).
 // The finder (scripts/find-company-domains.mjs) leaves these out, and logoFor ignores any found for them.
-export const NO_LOGO = new Set(["rolls royce"]);
+// Also left out after a by-eye check of what Wikidata returned: "pure", "relay" and "eqt" each have more than one well-known business behind the name, and "taiwan semiconductor" found a small
+// different company (taiwansemi.com), not the chipmaker (hand-written above as "taiwan semiconductor manufacturing").
+export const NO_LOGO = new Set(["rolls royce", "pure", "relay", "eqt", "taiwan semiconductor"]);
 
 export const logoSlug = (domain) => domain.replace(/[^a-z0-9]+/g, "-");
 

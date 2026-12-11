@@ -2,7 +2,8 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { COMPANY_DOMAINS, logoFor, logoSlug } from "./companyLogos";
+import { COMPANY_DOMAINS, NO_LOGO, logoFor, logoSlug } from "./companyLogos";
+import { FOUND } from "./companyDomainsFound";
 import { LOGO_FILES } from "./companyLogoFiles";
 
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "public", "logos");
@@ -13,9 +14,15 @@ describe("company logos", () => {
   });
 
   it("only maps companies to a website, and every saved file belongs to one of them", () => {
-    const slugs = new Set(Object.values(COMPANY_DOMAINS).map(logoSlug));
+    const found = Object.entries(FOUND.found).filter(([k]) => !NO_LOGO.has(k)).map(([, d]) => d);
+    const slugs = new Set([...Object.values(COMPANY_DOMAINS), ...found].map(logoSlug));
     for (const slug of Object.keys(LOGO_FILES)) expect(slugs.has(slug), slug).toBe(true);
-    for (const d of Object.values(COMPANY_DOMAINS)) expect(d).toMatch(/^[a-z0-9.-]+\.[a-z]+$/);
+    for (const d of [...Object.values(COMPANY_DOMAINS), ...found]) expect(d).toMatch(/^[a-z0-9.-]+\.[a-z]+$/);
+  });
+
+  it("every company with a found website and a description has a sensible one, and none is kept for a blocked company", () => {
+    for (const [k, d] of Object.entries(FOUND.about)) { expect(FOUND.found[k], k).toBeTruthy(); expect(d.length).toBeGreaterThan(3); }
+    for (const k of NO_LOGO) expect(FOUND.found[k], k).toBeUndefined();
   });
 
   it("gives an address for a company with a saved icon and none for one without", () => {
