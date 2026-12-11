@@ -537,10 +537,13 @@ html { scrollbar-gutter: stable; }
 .loading-block { position: relative; flex-wrap: wrap; align-content: flex-start; }
 .loading-skel { display: grid; gap: 22px; width: 100%; max-width: 900px; }
 .loading-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.loading-tiles b { display: block; height: 78px; border-radius: 12px; border: 1px solid var(--c-hairline); background: linear-gradient(100deg, color-mix(in srgb, var(--c-hairline) 35%, transparent) 25%, color-mix(in srgb, var(--c-hairline) 70%, transparent) 50%, color-mix(in srgb, var(--c-hairline) 35%, transparent) 75%); background-size: 300% 100%; animation: loading-shimmer 1.6s ease-in-out infinite; }
+.loading-tiles b { display: block; height: 64px; border-radius: 12px; border: 1px solid var(--c-hairline); background: linear-gradient(100deg, color-mix(in srgb, var(--c-hairline) 35%, transparent) 25%, color-mix(in srgb, var(--c-hairline) 70%, transparent) 50%, color-mix(in srgb, var(--c-hairline) 35%, transparent) 75%); background-size: 300% 100%; animation: loading-shimmer 1.6s ease-in-out infinite; }
 .loading-tiles b:nth-child(2) { animation-delay: 0.12s; }
 .loading-tiles b:nth-child(3) { animation-delay: 0.24s; }
-@media (max-width: 520px) { .loading-tiles b { height: 64px; } }
+@media (max-width: 520px) { .loading-tiles b { height: 52px; } }
+/* The room kept for the chamber at the top of a whole-page placeholder while its own file (components/LoadingHero.jsx) arrives, so nothing moves when it does. */
+.loading-hero { min-height: 118px; }
+@media (max-width: 520px) { .loading-hero { min-height: 142px; } }
 .loading-slow:not([data-on]) { visibility: hidden; animation: none; }
 .loading-slow { flex-basis: 100%; order: -1; margin: 0 0 14px; min-height: 2.8em; font-size: 0.9rem; line-height: 1.5; color: var(--c-ink-soft, inherit); animation: loading-in 0.4s ease backwards; }
 .loading-slow button { display: block; margin-top: 10px; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--c-hairline); background: var(--c-paper-card); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
@@ -585,8 +588,8 @@ a[target="_blank"]::after { content: "" / " (opens in a new tab)"; }
 
 /* The ring that travels through the bill stages (BillJourney.jsx). It slides from stage to stage, glows softly, and changes colour with the House. */
 .bill-ring { position: absolute; z-index: 2; border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); border: 2.5px solid var(--ring); box-shadow: 0 0 0 5px color-mix(in srgb, var(--ring) 16%, transparent), 0 6px 18px -4px color-mix(in srgb, var(--ring) 55%, transparent); }
-.bill-ring::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 1.5px solid var(--ring); opacity: 0; animation: bill-ring-pulse 1.8s ease-out infinite; }
-@keyframes bill-ring-pulse { 0% { transform: scale(0.82); opacity: 0.5; } 100% { transform: scale(1.18); opacity: 0; } }
+.bill-ring::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid var(--ring); opacity: 0; animation: bill-ring-pulse 1.8s ease-out infinite; }
+@keyframes bill-ring-pulse { 0% { transform: scale(0.92); opacity: 0.5; } 100% { transform: scale(1.08); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .bill-ring::after { animation: none; } }
 
 /* A row of boxes laid out again by lib/balanceBoxes.js so the last row is never a lone box: twice as many tracks as boxes across, each box two wide,

@@ -48,6 +48,9 @@ function bucketBills(bills) {
   return { tracks, assent, other, stopped };
 }
 
+// The height of the cell each circle sits in. The travelling ring and its pulse reach about 44px from the middle of the biggest circle, so the cell is tall enough that neither can touch the House name above or the stage names below.
+const CELL = 88;
+
 const revealParent = { hidden: {}, visible: { transition: { staggerChildren: 0.05 } } };
 const revealNode = { hidden: { opacity: 0, scale: 0.5 }, visible: { opacity: 1, scale: 1, transition: { duration: 0.3, ease: "backOut" } } };
 
@@ -63,7 +66,7 @@ function StageNode({ label, count, color, active, onClick }) {
         background: "none", border: "none", padding: "4px 0", cursor: count > 0 ? "pointer" : "default",
       }}
     >
-      <span style={{ display: "flex", alignItems: "center", justifyContent: "center", height: 64, width: "100%" }}>
+      <span style={{ display: "flex", alignItems: "center", justifyContent: "center", height: CELL, width: "100%" }}>
         <span
           style={{
             width: size, height: size, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center",
@@ -106,7 +109,7 @@ function HouseRow({ house, stageCounts, activeKey, onSelect, trackRef }) {
         style={{ position: "relative", display: "grid", gridTemplateColumns: `repeat(${STAGE_DEFS.length}, minmax(0, 1fr))`, alignItems: "start" }}
       >
         {/* The line the stages sit on, from the middle of the first to the middle of the last. */}
-        <div aria-hidden="true" style={{ position: "absolute", left: `${50 / STAGE_DEFS.length}%`, right: `${50 / STAGE_DEFS.length}%`, top: 4 + 32 - 1, height: 2, background: COLORS.hairline }} />
+        <div aria-hidden="true" style={{ position: "absolute", left: `${50 / STAGE_DEFS.length}%`, right: `${50 / STAGE_DEFS.length}%`, top: 4 + CELL / 2 - 1, height: 2, background: COLORS.hairline }} />
         {STAGE_DEFS.map((stage) => (
           <StageNode
             key={stage.key}
@@ -148,7 +151,7 @@ function StageBoard({ tracks, activeKey, onSelect }) {
     if (!board) return undefined;
     const measure = () => {
       const top = board.getBoundingClientRect().top;
-      const centre = (el) => (el ? el.getBoundingClientRect().top - top + 4 + 32 : 0);
+      const centre = (el) => (el ? el.getBoundingClientRect().top - top + 4 + CELL / 2 : 0);
       setGeo({ width: Math.round(board.clientWidth), commons: centre(commonsRef.current), lords: centre(lordsRef.current) });
     };
     const stop = watchSize(board, measure);
@@ -167,7 +170,7 @@ function StageBoard({ tracks, activeKey, onSelect }) {
   }, [playing, onScreen, stepIndex, steps.length, step.ms]);
 
   const count = tracks[step.house][STAGE_DEFS[step.col].key].length;
-  const size = nodeSize(count) + 20;
+  const size = nodeSize(count) + 12;
   const x = `${((step.col + 0.5) / STAGE_DEFS.length) * 100}%`;
   const y = step.house === "Commons" ? geo.commons : geo.lords;
   const colour = HOUSE_COLOR[step.house];

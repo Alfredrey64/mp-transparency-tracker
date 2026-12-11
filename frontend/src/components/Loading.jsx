@@ -1,14 +1,16 @@
 /** @jsxImportSource react */
-import { useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import { COLORS } from "../theme";
 import { useT } from "../lib/useLang";
 
 // What a page or a card shows while its figures arrive. It holds roughly the height of what is coming, so the page does not collapse and
 // then jump open, and its soft shapes say "something is on its way" more calmly than a line of text. Screen readers still hear "Loading".
 // `compact` is for a box inside a page (a few soft lines); the default fills the space a whole page's content will take, drawn as the
-// things a page is made of (a row of figure tiles, then a card of lines) rather than a bare stack of bars.
+// things a page is made of: a small chamber of seats that fills with colour from one side to the other while a line says what is being fetched, then a row of figure tiles and a card of lines.
 // If a page is still not here after a while the placeholder says so, and after longer still offers a way to try again, so nobody is left
 // watching a skeleton with no explanation. The message sits inside the placeholder's own height, so nothing moves when it appears.
+// The chamber is its own small file, so the placeholder itself stays part of the first visit at almost no weight.
+const LoadingHero = lazy(() => import("./LoadingHero"));
 const SLOW_MS = 9000;
 const STUCK_MS = 20000;
 
@@ -37,6 +39,7 @@ export default function Loading({ compact = false }) {
         </span>
       ) : (
         <span aria-hidden="true" className="loading-skel">
+          <Suspense fallback={<span className="loading-hero" />}><LoadingHero /></Suspense>
           <span className="loading-tiles"><b /><b /><b /></span>
           <span className="loading-bars">
             <i style={{ width: "34%", height: 18 }} />

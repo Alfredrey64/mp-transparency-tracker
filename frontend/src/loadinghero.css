@@ -1,0 +1,12 @@
+/* The chamber at the top of a whole-page placeholder (components/LoadingHero.jsx). Loaded with that file, not with the first visit. */
+.loading-hero { display: flex; align-items: center; gap: 26px; padding: 4px 2px 2px; }
+.loading-chamber { flex: none; width: 224px; height: 112px; overflow: visible; }
+.loading-chamber circle { opacity: 0.16; animation: loading-seat 2.8s ease-in-out infinite; animation-delay: calc(var(--x) * 1.5s); }
+@keyframes loading-seat { 0%, 62%, 100% { opacity: 0.16; } 24% { opacity: 1; } }
+.loading-say { display: grid; min-width: 0; font: 600 1.08rem/1.4 'Figures', 'Newsreader', Georgia, serif; color: var(--c-ink); }
+.loading-say span { grid-area: 1 / 1; opacity: 0; animation: loading-say 7.5s ease-in-out infinite backwards; }
+.loading-say span:nth-child(2) { animation-delay: 2.5s; }
+.loading-say span:nth-child(3) { animation-delay: 5s; }
+@keyframes loading-say { 0% { opacity: 0; transform: translateY(6px); } 5%, 30% { opacity: 1; transform: none; } 36%, 100% { opacity: 0; transform: translateY(-4px); } }
+@media (max-width: 520px) { .loading-hero { flex-direction: column; gap: 10px; text-align: center; } .loading-chamber { width: 200px; height: 100px; } }
+@media (prefers-reduced-motion: reduce) { .loading-chamber circle { animation: none; opacity: 0.7; } .loading-say span { animation: none; } .loading-say span:first-child { opacity: 1; } .loading-say span:nth-child(n+2) { display: none; } }

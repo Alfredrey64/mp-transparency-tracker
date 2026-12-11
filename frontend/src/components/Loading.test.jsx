@@ -7,6 +7,7 @@ describe("Loading", () => {
     const html = renderToStaticMarkup(<Loading />);
     expect(html).toContain("loading-page");
     expect(html).toContain("loading-tiles");
+    expect(html).toContain("loading-hero");
     expect(html).toContain("Loading…");
     expect(html).not.toContain('data-on="1"');
     expect(html).not.toContain("Try again");
@@ -15,6 +16,7 @@ describe("Loading", () => {
   it("a box inside a page stays a few quiet lines", () => {
     const html = renderToStaticMarkup(<Loading compact />);
     expect(html).not.toContain("loading-tiles");
+    expect(html).not.toContain("loading-hero");
     expect(html).not.toContain("loading-slow");
     expect(html).toContain("loading-bars");
   });
