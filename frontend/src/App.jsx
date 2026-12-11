@@ -30,7 +30,6 @@ import { finishEntrances } from "./lib/finishEntrances";
 import Loading from "./components/Loading";
 import { currentRoute } from "./lib/route";
 import OfflineBanner from "./components/OfflineBanner";
-import { InstallBanner } from "./components/InstallApp";
 import { useT } from "./lib/useLang";
 import { glide } from "./lib/scrollBehavior";
 
@@ -42,6 +41,8 @@ const loadMotionFeatures = () => import("./motionFeatures.js").then((mod) => mod
 // SiteHeader stay eager imports above so the very first paint has no loading
 // flash.
 const PoliticianList = lazyPage(LOADERS.list);
+// Only shown to a returning visitor on a phone, so its code is fetched after the page is up rather than with it (lib/install.js, which catches the browser's install prompt, stays in the first load).
+const InstallBanner = lazy(() => import("./components/InstallApp").then((m) => ({ default: m.InstallBanner })));
 const SectionNav = lazy(() => import("./components/SectionNav"));
 const PageTools = lazy(() => import("./components/PageTools"));
 const ReadAloud = lazy(() => import("./components/ReadAloud"));
@@ -613,7 +614,7 @@ export default function App() {
     <div className="mp-app-shell" style={{ display: "flex", flexDirection: "column", background: COLORS.paper, fontFamily: FONT_BODY, "--hemicycle": HEMICYCLE }}>
       <button type="button" className="skip-link" onClick={() => { mainRef.current?.focus(); mainRef.current?.scrollIntoView?.(); }}>{t("Skip to main content")}</button>
       <OfflineBanner />
-      <InstallBanner />
+      <Suspense fallback={null}><InstallBanner /></Suspense>
       <NavProgress pending={navPending} />
       <ActiveHeader view={view} onNavigate={handleNavigate} onSelectPolitician={handleViewProfile} />
       {/* The content area is always at least a screen tall, so the footer starts below the first screen. On a slow connection a short, still-loading page would otherwise
