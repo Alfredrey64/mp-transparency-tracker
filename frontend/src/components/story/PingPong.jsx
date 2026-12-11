@@ -17,7 +17,8 @@ const GOLD = "#B8862B";
 const HOP = 1.0; // seconds a lob takes
 const DWELL = 0.4; // seconds the bill rests at each landing
 
-// On the tall picture a label has under 100px beside its dot, so it is broken into lines of at most 16 characters.
+// On the tall picture a label has under 100px beside its dot, so it is broken into lines of at most 16 characters (13 on the Lords side, whose lane is further right, so only 94px is left: "Commons’ changes"
+// at 16 was cut off by the picture's edge).
 function wrap(text, max = 16) {
   const lines = [];
   text.split(" ").forEach((w) => {
@@ -48,7 +49,7 @@ export default function PingPong({ start, rounds, end }) {
   // The position of each landing, and of the seal at the end.
   const pos = events.map((e, i) => (tall ? [lane[e.house], first + i * gap] : [first + i * gap, lane[e.house]]));
   const seal = tall ? [W / 2, first + events.length * gap + 36] : [first + events.length * gap + 38, (lane.Commons + lane.Lords) / 2];
-  const H = tall ? seal[1] + 74 : 240;
+  const H = tall ? seal[1] + sr + 44 : 240; // room under the seal for its date (the date sits 32 below the seal's edge and was cut off at 74)
   const sr = tall ? 44 : 46;
 
   // The bill's flight: along each arc in turn, resting a moment at each landing.
@@ -104,7 +105,7 @@ export default function PingPong({ start, rounds, end }) {
               <circle cx={x} cy={y} r={12} fill={COLOUR[e.house]} stroke="#fff" strokeWidth="3" />
               <text x={x} y={y + 4.5} textAnchor="middle" className="lwp-n">{i === 0 ? "" : i}</text>
               <text x={lx} y={ly} textAnchor={anchor} className="lwp-d">{e.short}</text>
-              <text x={lx} y={ly + 14} textAnchor={anchor} className="lwp-w">{tall ? wrap(e.label).map((t, k) => <tspan key={k} x={lx} dy={k === 0 ? 0 : 13}>{t}</tspan>) : e.label}</text>
+              <text x={lx} y={ly + 14} textAnchor={anchor} className="lwp-w">{tall ? wrap(e.label, e.house === "Lords" ? 13 : 16).map((t, k) => <tspan key={k} x={lx} dy={k === 0 ? 0 : 13}>{t}</tspan>) : e.label}</text>
             </g>
           );
         })}
