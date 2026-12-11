@@ -40,7 +40,9 @@ async function worker() {
             const own = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").trim();
             if (!own) continue;
             const r = el.getBoundingClientRect();
-            if (r.width === 0 || r.height === 0) continue;
+            // A 1-pixel box is a screen-reader-only label, hidden on purpose; the party-name pair on a phone shows the short form, so the long one is hidden by design.
+            if (r.width <= 2 || r.height <= 2) continue;
+            if (el.classList.contains("mf-full") && getComputedStyle(el).display === "none") continue;
             const clampLines = cs.webkitLineClamp && cs.webkitLineClamp !== "none";
             if (clampLines) { if (el.scrollHeight > el.clientHeight + 2) clamped++; continue; }
             const hidesX = ["hidden", "clip"].includes(cs.overflowX);
