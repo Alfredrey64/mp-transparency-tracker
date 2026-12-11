@@ -350,6 +350,14 @@ export default function App() {
     const id = window.requestIdleCallback ? window.requestIdleCallback(start, { timeout: 3000 }) : setTimeout(start, 1500);
     return () => { gone = true; off?.(); if (window.requestIdleCallback) window.cancelIdleCallback(id); else clearTimeout(id); };
   }, []);
+  // Every native "show more" box (<details>) folds open and shut on the site's own timing instead of snapping (lib/detailsFold.js, also kept out of the first visit).
+  useEffect(() => {
+    let off = null;
+    let gone = false;
+    const start = () => import("./lib/detailsFold").then((m) => { if (!gone) off = m.installDetailsFold(); }).catch(() => {});
+    const id = window.requestIdleCallback ? window.requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 1200);
+    return () => { gone = true; off?.(); if (window.requestIdleCallback) window.cancelIdleCallback(id); else clearTimeout(id); };
+  }, []);
   useEffect(() => startGlossDedupe(document.getElementById("root")), []);
   useEffect(() => installGlow(), []);
   useEffect(() => installScrollReveal(document.getElementById("main-content")?.parentElement), []);
