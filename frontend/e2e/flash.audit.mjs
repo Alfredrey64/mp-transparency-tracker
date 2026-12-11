@@ -27,6 +27,8 @@ async function worker() {
         const sample = () => {
           for (const a of document.getAnimations()) {
             const el = a.effect?.target; if (!(el instanceof Element)) continue;
+            // A placeholder that pulses while a page loads (components/Loading.jsx) is meant to rise and fall; it is gone as soon as the page is there.
+            if (el.closest(".loading-block")) continue;
             const o = Number(getComputedStyle(el).opacity);
             const r = el.getBoundingClientRect(); if (r.width < 4 || r.height < 2 || r.bottom < 0 || r.top > innerHeight) continue;
             const s = seen.get(el) ?? { shown: false, flashed: false };

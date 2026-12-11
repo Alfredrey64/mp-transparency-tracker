@@ -1,15 +1,18 @@
-// Saves each company's own website icon into public/logos/ for every company listed in src/lib/companyLogos.js. Run by hand when a company is added:
+// Saves each company's own website icon into public/logos/ for every company listed in src/lib/companyLogos.js or found by scripts/find-company-domains.mjs. Run by the daily refresh, or by hand:
 //   node scripts/fetch-company-logos.mjs
 // An icon that cannot be fetched, or that is the service's stand-in for "no icon" (a 16-pixel globe), is reported and left out, never saved. Existing pictures are kept unless --refresh is given.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { COMPANY_DOMAINS, logoSlug } from "../src/lib/companyLogos.js";
+import { COMPANY_DOMAINS, NO_LOGO, logoSlug } from "../src/lib/companyLogos.js";
+import { FOUND } from "../src/lib/companyDomainsFound.js";
 
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "public", "logos");
 fs.mkdirSync(dir, { recursive: true });
 const refresh = process.argv.includes("--refresh");
-const domains = [...new Set(Object.values(COMPANY_DOMAINS))];
+// The hand-written sites, then those scripts/find-company-domains.mjs found (hand-written ones win for the same company).
+const foundOnly = Object.entries(FOUND.found).filter(([key]) => !COMPANY_DOMAINS[key] && !NO_LOGO.has(key)).map(([, domain]) => domain);
+const domains = [...new Set([...Object.values(COMPANY_DOMAINS), ...foundOnly])];
 
 // The picture's kind and width from its first bytes: a PNG keeps its width at bytes 16 to 19; a JPEG's is in its first "start of frame" marker.
 function inspect(buf) {

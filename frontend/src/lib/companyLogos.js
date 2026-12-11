@@ -4,6 +4,7 @@
 // Anything without an entry keeps its lettered badge. To add one: add the key and the company's own website below, run the script, and check the picture.
 
 import { LOGO_FILES } from "./companyLogoFiles.js";
+import { FOUND } from "./companyDomainsFound.js";
 
 export const COMPANY_DOMAINS = {
   alphabet: "google.com", amazon: "amazon.com", microsoft: "microsoft.com", apple: "apple.com", nvidia: "nvidia.com", unilever: "unilever.com", astrazeneca: "astrazeneca.com",
@@ -31,11 +32,15 @@ export const COMPANY_DOMAINS = {
   prysmian: "www.prysmian.com", vivendi: "vivendi.com",
 };
 
+// Keys that must never get a picture, because the same name is two different businesses (the register's "Rolls Royce" can be the aero-engine maker or the motor-car maker).
+// The finder (scripts/find-company-domains.mjs) leaves these out, and logoFor ignores any found for them.
+export const NO_LOGO = new Set(["rolls royce"]);
+
 export const logoSlug = (domain) => domain.replace(/[^a-z0-9]+/g, "-");
 
 // The saved picture for a company, or null where there is none (no entry above, or the icon could not be saved).
 export function logoFor(key) {
-  const domain = COMPANY_DOMAINS[key];
+  const domain = NO_LOGO.has(key) ? null : COMPANY_DOMAINS[key] ?? FOUND.found[key];
   const slug = domain ? logoSlug(domain) : null;
   return slug && LOGO_FILES[slug] ? `/logos/${slug}.${LOGO_FILES[slug]}` : null;
 }

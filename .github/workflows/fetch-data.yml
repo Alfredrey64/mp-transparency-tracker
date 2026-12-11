@@ -988,6 +988,17 @@ jobs:
           node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-rep-portraits.js
           git add frontend/public/portraits/reps frontend/src/data/repPortraits.json
 
+      # The little company icons on the Shares and investments page: the official website of any company newly on the page is found from Wikidata (only where exactly one company has that
+      # name and a website), and its icon saved on this site. See frontend/scripts/find-company-domains.mjs and fetch-company-logos.mjs. Most days there is nothing new.
+      - name: Find and save icons for any new companies on the Shares page
+        continue-on-error: true
+        run: |
+          cd frontend
+          node scripts/find-company-domains.mjs --limit=150
+          node scripts/fetch-company-logos.mjs
+          cd ..
+          git add frontend/public/logos frontend/src/lib/companyDomainsFound.js frontend/src/lib/companyLogoFiles.js
+
       # Where each commissioner's and regional mayor's name links on Your area: the office's own website as Wikidata records it, checked to still answer. See fetch-rep-links.js.
       - name: Refresh links to commissioners' and mayors' official sites
         continue-on-error: true
