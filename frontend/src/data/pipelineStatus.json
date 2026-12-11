@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T19:18:50.099Z",
-  "succeededCount": 60,
+  "generatedAt": "2026-12-11T20:42:31.927Z",
+  "succeededCount": 61,
   "totalCount": 62,
   "sources": [
     {
@@ -17,11 +17,11 @@
     },
     {
       "label": "Bills",
-      "succeeded": false
+      "succeeded": true
     },
     {
       "label": "Votes and bills checked against Parliament's own records",
-      "succeeded": false
+      "succeeded": true
     },
     {
       "label": "MP news",
@@ -129,7 +129,7 @@
     },
     {
       "label": "Councils (councillors, make-up, election dates)",
-      "succeeded": true
+      "succeeded": false
     },
     {
       "label": "Councillor list (searchable, every council)",

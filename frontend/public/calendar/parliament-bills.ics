@@ -13,7 +13,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:434303158328fee5@domesdaylive.co.uk
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART:20261211T100000Z
 DTEND:20261211T110000Z
 SUMMARY:Youth Justice Board for England and Wales (Restoration of Powers an
@@ -28,7 +28,7 @@ URL:https://bills.parliament.uk/Bills/4145
 END:VEVENT
 BEGIN:VEVENT
 UID:648f354fc411a8be@domesdaylive.co.uk
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Health and Disability Benefits Reform Bill [HL]: second reading
@@ -41,7 +41,7 @@ URL:https://bills.parliament.uk/Bills/4150
 END:VEVENT
 BEGIN:VEVENT
 UID:9d7a0da7787b31b7@domesdaylive.co.uk
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Mental Health Support (Sentence of Detention and Imprisonment for P
@@ -55,7 +55,7 @@ URL:https://bills.parliament.uk/Bills/4149
 END:VEVENT
 BEGIN:VEVENT
 UID:f30b24c4ef084891@domesdaylive.co.uk
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Regulated Professions (Freedom of Speech) Bill [HL]: second reading
@@ -67,8 +67,21 @@ TRANSP:TRANSPARENT
 URL:https://bills.parliament.uk/Bills/4148
 END:VEVENT
 BEGIN:VEVENT
+UID:012cae51a76eba03@domesdaylive.co.uk
+DTSTAMP:20261211T000000Z
+DTSTART:20261214T143000Z
+DTEND:20261214T153000Z
+SUMMARY:Sporting Events Act 2026\; Church Appointments (Repeal of Discrimin
+ atory Provision) Act 2026\; Armed Forces Act 2026
+LOCATION:Lords
+DESCRIPTION:The King agrees a bill and it becomes an Act of Parliament.\nPa
+ rliament lists a start time but not an end time\, so this is shown as one 
+ hour.\nMore on Domesday Live: https://domesdaylive.co.uk/thisWeek/ahead
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:b629ccf1df8c9e4e@domesdaylive.co.uk
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Highways (Financing) Bill: Remaining stages
@@ -81,7 +94,7 @@ URL:https://bills.parliament.uk/Bills/4290
 END:VEVENT
 BEGIN:VEVENT
 UID:6a938beb6249a45d@domesdaylive.co.uk
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Representation of the People Bill: committee (day 6) part one
@@ -94,7 +107,7 @@ URL:https://bills.parliament.uk/Bills/4080
 END:VEVENT
 BEGIN:VEVENT
 UID:25260bf5a6ca3525@domesdaylive.co.uk
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Representation of the People Bill: committee (day 6) port two
@@ -107,7 +120,7 @@ URL:https://bills.parliament.uk/Bills/4080
 END:VEVENT
 BEGIN:VEVENT
 UID:1afe9407483dd082@domesdaylive.co.uk
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Commonhold and Leasehold Reform Bill: Second reading
@@ -120,7 +133,7 @@ URL:https://bills.parliament.uk/Bills/4331
 END:VEVENT
 BEGIN:VEVENT
 UID:3758ed6e5e7f3472@domesdaylive.co.uk
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Health Bill: committee stage (day 9)
@@ -133,7 +146,7 @@ URL:https://bills.parliament.uk/Bills/4124
 END:VEVENT
 BEGIN:VEVENT
 UID:39cb1460c52e445f@domesdaylive.co.uk
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Railways Bill: third reading
@@ -146,7 +159,7 @@ URL:https://bills.parliament.uk/Bills/4030
 END:VEVENT
 BEGIN:VEVENT
 UID:77a6a323e0731f8f@domesdaylive.co.uk
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Civil Aviation (Consumer Protection and Regulatory Reform) Bill [HL
@@ -160,7 +173,7 @@ URL:https://bills.parliament.uk/Bills/4125
 END:VEVENT
 BEGIN:VEVENT
 UID:a43a331f96b078cc@domesdaylive.co.uk
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Representation of the People Bill: committee stage (day 7)
@@ -173,7 +186,7 @@ URL:https://bills.parliament.uk/Bills/4080
 END:VEVENT
 BEGIN:VEVENT
 UID:414f3a12ed28fe36@domesdaylive.co.uk
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Highways (Financing) Bill: second reading
@@ -186,7 +199,7 @@ URL:https://bills.parliament.uk/Bills/4290
 END:VEVENT
 BEGIN:VEVENT
 UID:6524f57cc7e60b14@domesdaylive.co.uk
-DTSTAMP:20261210T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Immigration and Asylum Bill: second reading

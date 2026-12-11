@@ -159,13 +159,6 @@
   "All England Lawn Tennis Club": {
     "sector": "Hospitality, Arts & Sport",
     "source": "checked-by-hand",
-    "companyName": "THE ALL ENGLAND LAWN TENNIS & CROQUET CLUB LIMITED",
-    "companyNumber": "07546718",
-    "sicCode": "93120",
-    "sicCodes": [
-      "93120"
-    ],
-    "companyType": "private-limited-guarant-nsc",
     "evidence": "https://en.wikipedia.org/wiki/All_England_Lawn_Tennis_and_Croquet_Club"
   },
   "Allamhouse Limited": {
@@ -182,22 +175,11 @@
   "Allen Overy Shearman Sterling LLP": {
     "sector": "Legal Services",
     "source": "checked-by-hand",
-    "companyName": "ALLEN OVERY SHEARMAN STERLING LLP",
-    "companyNumber": "OC306763",
-    "sicCodes": [],
-    "companyType": "llp",
     "evidence": "https://en.wikipedia.org/wiki/A%26O_Shearman"
   },
   "Allwyn Entertainment Ltd": {
     "sector": "Gambling",
     "source": "checked-by-hand",
-    "companyName": "ALLWYN ENTERTAINMENT LTD",
-    "companyNumber": "13157556",
-    "sicCode": "64209",
-    "sicCodes": [
-      "64209"
-    ],
-    "companyType": "ltd",
     "evidence": "https://en.wikipedia.org/wiki/Allwyn_Entertainment"
   },
   "Alpha Eye Clinic LTD": {
@@ -354,13 +336,6 @@
   "Associated British Ports Holdings Limited": {
     "sector": "Transport & Logistics",
     "source": "checked-by-hand",
-    "companyName": "ASSOCIATED BRITISH PORTS HOLDINGS LIMITED",
-    "companyNumber": "01612178",
-    "sicCode": "70100",
-    "sicCodes": [
-      "70100"
-    ],
-    "companyType": "ltd",
     "evidence": "https://en.wikipedia.org/wiki/Associated_British_Ports"
   },
   "Associated Society of Locomotive Engineers and Firemen (ASLEF)": {
@@ -614,13 +589,6 @@
   "BBC Studios Ltd": {
     "sector": "Media & Publishing",
     "source": "checked-by-hand",
-    "companyName": "BBC STUDIOS LIMITED",
-    "companyNumber": "04463546",
-    "sicCode": "70100",
-    "sicCodes": [
-      "70100"
-    ],
-    "companyType": "ltd",
     "evidence": "https://en.wikipedia.org/wiki/BBC_Studios"
   },
   "BCP Unison Branch": {
@@ -1188,10 +1156,6 @@
   "Central England Co-operative Limited": {
     "sector": "Retail & Wholesale",
     "source": "checked-by-hand",
-    "companyName": "CENTRAL ENGLAND CO-OPERATIVE LIMITED",
-    "companyNumber": "IP10143R",
-    "sicCodes": [],
-    "companyType": "registered-society-non-jurisdictional",
     "evidence": "https://en.wikipedia.org/wiki/Central_England_Co-operative"
   },
   "Centrax Industries Ltd": {
@@ -1378,10 +1342,6 @@
   "Co-operative Group Ltd": {
     "sector": "Retail & Wholesale",
     "source": "checked-by-hand",
-    "companyName": "CO-OPERATIVE GROUP LIMITED",
-    "companyNumber": "IP00525R",
-    "sicCodes": [],
-    "companyType": "registered-society-non-jurisdictional",
     "evidence": "https://en.wikipedia.org/wiki/Co-operative_Group"
   },
   "Coca-Cola Europacific Partners plc": {
@@ -1916,6 +1876,11 @@
       "94990"
     ],
     "companyType": "private-limited-guarant-nsc-limited-exemption"
+  },
+  "East of England Co-op": {
+    "sector": "Retail & Wholesale",
+    "source": "checked-by-hand",
+    "evidence": "https://en.wikipedia.org/wiki/East_of_England_Co-op"
   },
   "Easy Cash Card Limited": {
     "sector": "Finance & Banking",
@@ -3275,14 +3240,8 @@
   },
   "J C Bamford Excavators Ltd": {
     "sector": "Chemicals & Manufacturing",
-    "source": "companies-house-crn",
-    "companyName": "J.C. BAMFORD EXCAVATORS LIMITED",
-    "companyNumber": "00561597",
-    "sicCode": "28922",
-    "sicCodes": [
-      "28922"
-    ],
-    "companyType": "ltd"
+    "source": "checked-by-hand",
+    "evidence": "https://en.wikipedia.org/wiki/JCB_(company)"
   },
   "J. T. LEAVESLEY (ALREWAS) LIMITED": {
     "sector": "Other / Uncategorised",
