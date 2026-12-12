@@ -194,7 +194,7 @@ figure.fm-land figcaption, .fm-cap, figure.fm-gate figcaption { font-size: 13.5p
 .fm-stake-tag { position: absolute; bottom: 100%; left: 0; translate: -50% 0; margin-bottom: 4px; display: grid; justify-items: center; padding: 6px 10px 6px; border-radius: 10px; background: var(--tc); color: #fff; white-space: nowrap; text-align: center; }
 .fm-stake-tag b { font: 600 19px / 1 "Figures", "Newsreader", Georgia, serif; }
 .fm-stake-tag em { font: 600 11.5px / 1.25 "Public Sans", system-ui, sans-serif; font-style: normal; }
-@media (max-width: 560px) { .fm-stake-tag { padding: 5px 7px; } .fm-stake-tag em { font-size: 10.5px; white-space: normal; max-width: 84px; } .fm-ruler-field { height: 290px; } .fm-stake { height: calc(52px + var(--lane) * 92px); } }
+@media (max-width: 560px) { .fm-stake-tag { padding: 5px 7px; } .fm-stake-tag em { font-size: 11px; white-space: normal; max-width: 88px; } .fm-ruler-field { height: 290px; } .fm-stake { height: calc(52px + var(--lane) * 92px); } }
 @media (prefers-reduced-motion: reduce) {
   .fm-plot rect, .fm-plot path, .fm-crate-row i u, .fm-bar-fill, .fm-col-fill, .fm-col-ico, .fm-ring-fg, .fm-fund-bar span, .fm-seg, .fm-relief-track i, .fm-limit-badge, .fm-stake, .fm-ring-chip { transition: none; }
 }

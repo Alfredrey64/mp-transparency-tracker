@@ -74,5 +74,9 @@ for (const view of PAGES) {
   await page.close();
 }
 await b.close();
+if (results.filter(([, list]) => list[0]?.startsWith("COULD NOT OPEN")).length === PAGES.length) {
+  console.error(`Nothing was tested: no page could be opened at ${base}. WebKit on a Mac cannot reach a preview that only listens on IPv6, so serve it with \`npx vite preview --host 127.0.0.1\` and pass http://127.0.0.1:<port>.`);
+  process.exit(1);
+}
 console.log(`Checked ${PAGES.length} pages at ${width}x${height}. ${results.length} with something to look at.`);
 for (const [view, list] of results) { console.log(`\n${view}`); for (const l of list) console.log(`  - ${l}`); }

@@ -104,11 +104,11 @@
   .jp-chart { grid-template-columns: 44px minmax(0, 1fr); column-gap: 4px; }
   .jp-plot, .jp-labels { gap: 5px; }
   .jp-labels { grid-template-columns: repeat(5, minmax(0, 1fr)); font-size: 11px; }
-  .jp-labels small { font-size: 10px; }
+  .jp-labels small { font-size: 11px; }
   .jp-w { display: none; }
   .jp-n { display: inline; }
   .jp-bar { width: 100%; border-radius: 6px 6px 0 0; }
-  .jp-bar b { font-size: 10px; letter-spacing: -0.02em; }
+  .jp-bar b { font-size: 11px; letter-spacing: -0.02em; }
   .jp-axis span { font-size: 11px; }
 }
 
@@ -142,3 +142,5 @@
 }
 html[data-calm] .jc *, html[data-calm] .jq *, html[data-calm] .jp *, html[data-calm] .co * { animation: none !important; }
 html[data-calm] .jc-link b { display: none; }
+/* On the narrowest phones the bars are slimmer than the numbers in them, so every other number sits higher up. */
+@media (max-width: 360px) { .jp-col:nth-of-type(odd) b { bottom: 32px; } }

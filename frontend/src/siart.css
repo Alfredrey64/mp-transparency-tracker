@@ -260,7 +260,12 @@
 @keyframes sirYesV { 0%, 8% { top: var(--c1); } 22% { top: var(--l1); } 30%, 70% { top: var(--c2); } 82% { top: var(--l2); } 92%, 100% { top: var(--c3); } }
 @keyframes sirNoV { 0%, 8% { top: var(--c1); } 22% { top: var(--l1); } 30%, 100% { top: var(--c2); } }
 @media (max-width: 520px) {
-  .sim-cols em { font-size: 10.5px; } .sim-cols em small { font-size: 9.5px; }
+  .sim-cols em, .sim-cols em small { font-size: 11px; }
+}
+/* Twelve months do not fit across the narrowest phones, so they go in two rows of six. */
+@media (max-width: 360px) {
+  .sim-cols { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 8px; }
+  .sim-cols button { grid-template-rows: 110px auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sif *, .sir *, .sin *, .sih *, .sic *, .sim *, .sig *, .sics * { animation: none !important; transition: none !important; }

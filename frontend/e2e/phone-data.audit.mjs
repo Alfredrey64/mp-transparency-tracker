@@ -42,6 +42,7 @@ function misplacedButtons() {
 
 const browser = await webkit.launch();
 let problems = 0;
+let unopened = 0;
 const queue = [...PAGES];
 async function worker() {
   const ctx = await browser.newContext(phone);
@@ -67,7 +68,7 @@ async function worker() {
       found.push(...(await page.evaluate(misplacedButtons)));
       const stuck = await page.evaluate(() => [...document.querySelectorAll("main *")].filter((e) => e.children.length === 0 && /^(Loading|Loading…|Loading\.\.\.)$/.test((e.textContent || "").trim())).length);
       if (stuck) found.push(`${stuck} "Loading" label(s) still showing`);
-    } catch (e) { found.push(`could not open: ${String(e.message).split("\n")[0]}`); }
+    } catch (e) { unopened += 1; found.push(`could not open: ${String(e.message).split("\n")[0]}`); }
     for (const e of errors) found.push(`error: ${e}`);
     for (const f of failed.slice(0, 3)) found.push(`data request failed: ${f}`);
     if (found.length) { problems += 1; console.log(`\n${pg}\n  - ${[...new Set(found)].slice(0, 8).join("\n  - ")}`); }
@@ -77,4 +78,8 @@ async function worker() {
 }
 await Promise.all([worker(), worker(), worker(), worker()]);
 await browser.close();
+if (unopened === PAGES.length) {
+  console.error(`Nothing was tested: no page could be opened at ${base}. WebKit on a Mac cannot reach a preview that only listens on IPv6, so serve it with \`npx vite preview --host 127.0.0.1\` and pass http://127.0.0.1:<port>.`);
+  process.exit(1);
+}
 console.log(`\n${PAGES.length} pages checked at ${width}px with live data, ${problems} with something to look at`);
