@@ -264,7 +264,7 @@ export default function PoliticianList({ onSelect, initialCareer = null }) {
             label="Download every declared interest, all MPs (CSV)"
             slug="declared-interests-all-mps"
             columns={interestColumns((i) => mpById.get(i.politician_id))}
-            loadRows={async () => markEntries(uniqueEntries(await fetchAllRows(() => supabase.from("financial_interests").select("*").order("id"))))}
+            loadRows={async () => markEntries(uniqueEntries(await fetchAllRows(() => supabase.from("financial_interests").select("*").order("id"))), { all: true })}
           />
         </div>
       )}

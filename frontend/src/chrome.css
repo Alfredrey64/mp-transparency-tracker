@@ -675,12 +675,14 @@ button.mp-pill-link:focus-visible, .mp-band-star:focus-visible { outline: 3px so
   background: color-mix(in srgb, var(--k) 16%, var(--c-paper-card)); transition: transform 0.3s var(--ease-spring);
 }
 .contrib:hover .contrib-icon { transform: scale(1.08) rotate(-4deg); }
+.contrib-main { flex: 1; min-width: 0; }
 .contrib-amount {
   flex-shrink: 0; padding: 8px 14px; border-radius: 10px; white-space: nowrap; background: color-mix(in srgb, var(--k) 12%, var(--c-paper-card));
   font: 700 18px/1 "Figures", "Public Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums lining-nums;
 }
 @media (max-width: 520px) {
   .contrib { flex-wrap: wrap; padding: 16px 16px 16px 22px; gap: 12px; }
+  .contrib-main { flex-basis: calc(100% - 58px); } /* the whole row beside the icon, so a long entry is never squeezed by the amount, which drops below */
   .contrib-amount { margin-left: 58px; }
 }
 

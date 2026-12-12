@@ -33,6 +33,8 @@ import { BiographyBox, ContactBox, CabinetRoleBox, VotingSummaryBox, RebellionRa
 import { FundingBySectorBox, MoneyAndVotesBox, CommitteeConflictsBox, CrossRegisterBox, CurrentRolesBox } from "./MpFundingBoxes";
 import { ClaimsTabContent, GiftsTabContent } from "./MpRegisterTabs";
 import { MpSharesBox } from "./HoldingsBox";
+import MinisterBox from "./MinisterBox";
+import RegisterLines from "./RegisterLines";
 import { ManifestoTabContent } from "./MpManifestoTab";
 import { navigate } from "../lib/route";
 
@@ -106,11 +108,11 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
         .eq("politician_id", politician.id)
         .order("date_registered", { ascending: false });
       setInterestsFailed(Boolean(error));
-      setInterests(await markEntries(uniqueEntries(data)));
+      setInterests(await markEntries(uniqueEntries(data), { memberId: politician.parliament_member_id }));
       setLoading(false);
     }
     load();
-  }, [politician.id]);
+  }, [politician.id, politician.parliament_member_id]);
 
   useEffect(() => {
     async function load() {
@@ -341,18 +343,14 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
                             <div className="contrib-icon" style={{ color: readable(meta.color) }}>
                               <meta.Icon size={20} />
                             </div>
-                            <div style={{ minWidth: 0, flex: 1 }}>
+                            <div className="contrib-main">
                               <div style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 13, color: readable(meta.color), marginBottom: 5 }}>
                                 {shortCategory(item.category)}
                               </div>
                               <div style={{ fontFamily: FONT_BODY, fontSize: 17, fontWeight: 500, color: COLORS.ink, lineHeight: 1.4 }}>
                                 {stripTrailingAmount(item.summary)}
                               </div>
-                              {item.detail && (
-                                <ul style={{ listStyle: "none", margin: "6px 0 0", padding: 0, fontSize: 14, lineHeight: 1.5, color: COLORS.ink, fontFamily: FONT_BODY, overflowWrap: "anywhere" }}>
-                                  {item.detail.map((line) => <li key={line}>{line}</li>)}
-                                </ul>
-                              )}
+                              {item.detail && <RegisterLines lines={item.detail} />}
                               {item.ended && <div style={{ marginTop: 6, fontSize: 13.5, fontWeight: 700, color: COLORS.inkSoft, fontFamily: FONT_BODY }}>{endedNote(item, formatDate)}</div>}
                               <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8, marginTop: 8, fontSize: 13.5, color: COLORS.inkSoft }}>
                                 {item.date_registered && <span style={{ fontFamily: FONT_BODY }}>{formatDate(item.date_registered)}</span>}
@@ -382,6 +380,7 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
           )}
           cards={[
             <MpMoneyProfile key="MpMoneyProfile" interests={interests} loading={loading} />,
+            <MinisterBox key="MinisterBox" memberId={politician.parliament_member_id} />,
             <MpSharesBox key="MpSharesBox" politician={politician} />,
             <BiographyBox key="BiographyBox" politician={politician} />,
             <CurrentRolesBox key="CurrentRolesBox" interests={interests} />,

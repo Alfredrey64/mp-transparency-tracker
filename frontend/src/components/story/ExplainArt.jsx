@@ -83,6 +83,8 @@ export function StoryFunnel({ nodes, label }) {
           <circle className="nfn-dot" r="9" style={{ fill: shown >= 2 ? nodes[shown].colour : GREY }} />
         </g>
       </svg>
+      {/* the two captions again as ordinary text, for narrow screens, where the picture is too small to carry words */}
+      <p className="nfn-key" aria-hidden="true"><span><b>{REST.length + 1}</b> things happen</span><span>only a few are covered</span></p>
       <ol className="nfn-nodes">
         {nodes.map((s, i) => {
           const Icon = s.icon;

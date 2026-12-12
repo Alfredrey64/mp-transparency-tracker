@@ -13,6 +13,7 @@ import { CardShell, LoadFailedNote } from "./MpCards";
 import { PartyHemicycleSection } from "./PartyHemicycle";
 import { IconLords } from "./icons";
 import { PeerInterestCards } from "./HoldingsBox";
+import MinisterBox from "./MinisterBox";
 import PeerInterestVotes from "./PeerInterestVotes";
 import { withScrollPreserved, swapView } from "../lib/preserveScroll";
 
@@ -151,6 +152,7 @@ function PeerDetail({ peer, onBack, formerMp }) {
         )}
 
         <div style={{ paddingTop: 24, display: tab === "career" ? "none" : "flex", flexDirection: "column", gap: 16 }}>
+          <MinisterBox key={`minister-${peer.id}`} memberId={peer.id} />
           <PeerInterestCards peer={peer} />
 
           <CardShell title="Biography">

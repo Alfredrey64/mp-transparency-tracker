@@ -616,6 +616,11 @@ export const PAGE_GUIDES = {
     why: "MPs and peers vote on laws that affect companies. The registers are how the public can see whether a member has a stake in one, and this puts both Houses in one searchable list.",
     notShown: "What any holding is worth, or what share of a company it is, because neither register publishes either. Holdings under each House's threshold are not declared, so they are not here, and the two Houses' thresholds differ.",
   },
+  ministersInterests: {
+    what: "Every minister on the government's List of Ministers' Interests, with what each has declared, including relevant interests of a spouse, partner or close family member.",
+    why: "Ministers take decisions that can help or harm a business, and this is the official record of what they and their family have an interest in.",
+    notShown: "Amounts, anything the adviser did not judge relevant, or interests of MPs and peers who are not ministers. Those are in the two Houses' registers.",
+  },
   specialAdvisers: {
     what: "How many special advisers there are, what they cost, the four pay bands, and who works for which minister, from the Cabinet Office's annual report.",
     why: "They are paid from public money and work beside ministers, but are not elected, so the report is the public record of their number and cost.",
