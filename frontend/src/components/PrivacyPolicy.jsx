@@ -16,7 +16,7 @@ function Section({ title, children }) {
 export default function PrivacyPolicy({ onNavigate }) {
   return (
     <div style={{ padding: PAGE_PADDING }}>
-      <PageHeader icon={IconShield} title="Privacy Policy" subtitle="Last updated 2 November 2026." maxWidth={760} />
+      <PageHeader icon={IconShield} title="Privacy Policy" subtitle="Last updated 12 December 2026." maxWidth={760} />
 
       <div style={{ maxWidth: 760, margin: "0 auto" }}>
         <Section title="The short version">
@@ -67,7 +67,8 @@ export default function PrivacyPolicy({ onNavigate }) {
           you across other sites. It counts which page was opened and gives rough, anonymous totals, such as the country
           and the type of browser or device. It records no names or other personal details. The only thing sent about
           where you are on this site is the name of the page. We never send the postcode, search, donor name or MP you
-          look up. If your browser sends a Do Not Track or Global Privacy Control signal, we switch counting off.
+          look up. If a page fails to draw on your device, that is counted the same way, under the page’s name, so it can be found and
+          fixed; the error message itself is not sent. If your browser sends a Do Not Track or Global Privacy Control signal, we switch counting off.
         </Section>
 
         <Section title="Where the MP data comes from">

@@ -629,7 +629,7 @@ export default function App() {
           key={`${view}-${selected?.id ?? ""}`}
         >
             {!selected && view !== "home" && <HubTabs view={view} onNavigate={handleNavigate} />}
-            <ErrorBoundary onGoHome={() => handleNavigate("home")}>
+            <ErrorBoundary page={selected ? "mp" : view} onGoHome={() => handleNavigate("home")}>
             <Suspense fallback={<PageLoadingFallback />}>
             {view === "home" && <Home onBrowse={() => handleNavigate("list")} onNavigate={handleNavigateForBill} onViewProfile={handleViewProfile} mpCount={mpCount} />}
             {view === "appg" && <AppgMemberships />}

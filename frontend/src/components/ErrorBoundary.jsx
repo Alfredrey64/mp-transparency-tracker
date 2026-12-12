@@ -2,6 +2,7 @@ import { Component } from "react";
 import { COLORS, FONT_DISPLAY, FONT_BODY, FONT_MONO, PAGE_PADDING } from "../theme";
 import { t } from "../lib/i18n";
 import { isStaleFileError, reloadForUpdate, clearSavedFiles } from "../lib/chunkReload";
+import { trackPageFailed } from "../lib/analytics";
 
 const REPO_ISSUES_URL = "https://github.com/Alfredrey64/mp-transparency-tracker/issues";
 
@@ -25,14 +26,12 @@ export class ErrorBoundary extends Component {
   }
 
   componentDidCatch(error, info) {
-    // No error-tracking service is wired up here on purpose — this site's
-    // own Methodology/Privacy pages promise no accounts, no cookies and only
-    // anonymous page counts, and silently phoning a crash report home would
-    // quietly break that promise. This is exactly what the browser console is
-    // for; a visitor who wants to report it has the GitHub link below.
+    // No error-tracking service: the Privacy page promises no cookies and only anonymous page counts. A failed page is counted the same way as a visit, by the
+    // page's name alone (see trackPageFailed), and the detail stays in the visitor's own console. A visitor who wants to report it has the GitHub link below.
     console.error("Caught by ErrorBoundary:", error, info.componentStack);
     // A page whose code was replaced by a newer publish is not a bug: fetch the new version once, by itself.
     if (isStaleFileError(error)) reloadForUpdate();
+    else trackPageFailed(this.props.page ?? (window.location.pathname.split("/")[1] || "home"));
   }
 
   // `quiet`: for an optional extra (a footer, a dialog) whose own failure should not take anything else with it: it simply is not drawn.

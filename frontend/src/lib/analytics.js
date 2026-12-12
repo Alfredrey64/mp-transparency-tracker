@@ -7,6 +7,8 @@ import { inject, pageview } from "@vercel/analytics";
 let started = false;
 let ready = false;
 let latest = null;
+const failed = new Set();
+const waiting = [];
 
 export function analyticsAllowed(nav = typeof navigator === "undefined" ? {} : navigator) {
   return nav.doNotTrack !== "1" && nav.globalPrivacyControl !== true;
@@ -32,18 +34,36 @@ export async function startAnalytics(probe = (url) => fetch(url, { method: "HEAD
     inject({ disableAutoTrack: true });
     ready = true;
     if (latest) trackPage(...latest);
+    waiting.splice(0).forEach(send);
   } catch {
     started = false;
   }
 }
 
-export function trackPage(view, param) {
-  latest = [view, param];
-  if (!ready) return;
-  const path = pathFor(view, param);
+function send(path) {
   try {
     pageview({ route: path, path });
   } catch {
     // Counting visits must never get in the way of the page.
   }
+}
+
+export function trackPage(view, param) {
+  latest = [view, param];
+  if (ready) send(pathFor(view, param));
+}
+
+// The page's name and nothing else. An address is not trusted here: anything that does not look like one of the site's page names is reported as "unknown".
+export function failedPath(view) {
+  return `/page-failed/${/^[A-Za-z]{2,30}$/.test(view ?? "") ? view : "unknown"}`;
+}
+
+// A page that failed to draw, counted the same anonymous way as a visit (and not at all under Do Not Track), so that it can be noticed and fixed. No error message,
+// which could contain anything, and only once per page per visit.
+export function trackPageFailed(view) {
+  const path = failedPath(view);
+  if (failed.has(path)) return;
+  failed.add(path);
+  if (ready) send(path);
+  else waiting.push(path);
 }
