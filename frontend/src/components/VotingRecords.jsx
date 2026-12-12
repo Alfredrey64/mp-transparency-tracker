@@ -3,7 +3,7 @@ import { m as motion } from "motion/react";
 import { supabase } from "../supabaseClient";
 import { MP_LIST_COLUMNS } from "../lib/mpRows";
 import { COLORS, FONT_DISPLAY, FONT_BODY, FONT_MONO, PAGE_PADDING, readable } from "../theme";
-import { formatDate, partyColour } from "../lib/format";
+import { stripHtml, formatDate, partyColour } from "../lib/format";
 import { categoriseBill } from "../lib/bills";
 import { PageHeader } from "./shared";
 import { LoadFailedNote } from "./MpCards";
@@ -43,6 +43,7 @@ import { shareholdings } from "../lib/dataFiles";
 import { expand, holdingsOf } from "../lib/holdingsView";
 import { memberAreas } from "../lib/interestFlags";
 import { uniqueEntries } from "../lib/registerRows";
+import { markEntries } from "../lib/registerDetails";
 
 // A division (Commons vote) is stored per-MP with no bill_id — divisions and
 // bills come from two separate parliamentary data sources with no shared
@@ -200,7 +201,7 @@ function BillDetails({ bill, politicians, scrollIntoView }) {
         {bill.summary && (
           <div style={{ marginBottom: 12 }}>
             <FieldLabel>Summary</FieldLabel>
-            <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.ink, lineHeight: 1.6 }}>{bill.summary}</div>
+            <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.ink, lineHeight: 1.6 }}>{stripHtml(bill.summary)}</div>
           </div>
         )}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(160px, 100%), 1fr))", gap: 12, marginBottom: 18 }}>
@@ -479,7 +480,7 @@ function MpVotingHistory({ politician, bills, onBack }) {
   // What this MP declares (the Commons register's entries, and the shares from the shareholdings file), placed in the policy areas of bills it touches.
   useEffect(() => {
     let live = true;
-    supabase.from("financial_interests").select("category, donor_name, summary, date_registered, source_url").eq("politician_id", politician.id).then(({ data }) => { if (live) setInterests(uniqueEntries(data ?? [])); });
+    supabase.from("financial_interests").select("category, donor_name, summary, date_registered, source_url").eq("politician_id", politician.id).then(({ data }) => markEntries(uniqueEntries(data ?? []))).then((rows) => { if (live) setInterests(rows); });
     return () => { live = false; };
   }, [politician.id]);
   const areas = useMemo(() => {

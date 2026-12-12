@@ -3,13 +3,15 @@
 // Turns what the National Audit Office's website lists (its WordPress API) into the short list the Spending watchdog page uses: each report from the last 12 months with
 // the department it is about, its topic and the Office's own one-sentence summary. Pure functions, no network, so they can be tested.
 
+import { tidyPunctuation } from "./tidyText.js";
+
 const ENTITIES = { "&amp;": "&", "&nbsp;": " ", "&quot;": "\"", "&#39;": "'", "&#8217;": "’", "&#8216;": "‘", "&#8211;": "-", "&#8212;": "-", "&#8220;": "“", "&#8221;": "”", "&rsquo;": "’", "&lsquo;": "‘", "&ndash;": "-", "&mdash;": "-", "&pound;": "£", "&hellip;": "..." };
-export const plain = (html) => String(html ?? "")
+export const plain = (html) => tidyPunctuation(String(html ?? "")
   .replace(/<[^>]*>/g, " ")
   .replace(/&[#a-z0-9]+;/gi, (m) => ENTITIES[m.toLowerCase()] ?? " ")
   .replace(/[‑‐]/g, "-")
   .replace(/\s+/g, " ")
-  .trim();
+  .trim());
 
 const day = (iso) => String(iso ?? "").slice(0, 10);
 

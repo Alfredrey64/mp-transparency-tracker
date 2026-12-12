@@ -84,3 +84,20 @@ describe("register lines that are not a stake", () => {
     expect(areasOf("A Trustee of the Parliamentary Contributory Pension Fund. This is an unpaid role.")).toEqual([]);
   });
 });
+
+describe("lines with nothing current in them", () => {
+  const flagged = (summary) => [...memberAreas({ interests: [{ category: "Miscellaneous", donor_name: null, summary }] }).keys()];
+  it("sets aside dormant companies, resigned roles and money owed from an old job", () => {
+    expect(flagged("Director, Goldcrest Properties Ltd (dormant company)")).toEqual([]);
+    expect(flagged("Director, Crudd Investments Limited (investment company – dormant)")).toEqual([]);
+    expect(flagged("Company Director, Seven Investments Ltd. I resigned as Director of Seven Investments Ltd on 7 August 2025.")).toEqual([]);
+    expect(flagged("Payment of an amount owing from previous role as bank partner")).toEqual([]);
+  });
+  it("still reads a live role", () => {
+    expect(flagged("Director, Goldcrest Properties Ltd")).not.toEqual([]);
+    expect(flagged("Director, Dormant Assets Bank Ltd")).not.toEqual([]);
+  });
+  it("does not read help with research as a sign of an education business", () => {
+    expect(flagged("The member receives research assistance from an employee of CARE")).toEqual([]);
+  });
+});

@@ -191,10 +191,10 @@ export default function Methodology({ onNavigate }) {
               use="The share of household waste each council in England sends for reuse, recycling or composting, and the household waste left over per household, for the Waste and recycling card on Your area. Published each March for the year to the previous March."
             />
             <SourceRow
-              name="Full Fact Government Tracker"
+              name="Full Fact: Government Tracker"
               url="https://fullfact.org/government-tracker/"
               auth="Verdicts are Full Fact's, cited with credit"
-              use="Full Fact's verdicts on the government's pledges, shown beside the figures that bear on them. We do not judge the pledges ourselves, and the verdicts are as of the date shown on the card."
+              use="Verdicts from Full Fact, an independent fact-checking charity, on the government's pledges, shown on the Government Tracker page and beside the figures that bear on them. We do not judge the pledges ourselves, and the verdicts are as of the date shown."
             />
             <SourceRow
               name="Bank of England Database"
@@ -243,12 +243,6 @@ export default function Methodology({ onNavigate }) {
               url="https://developer.company-information.service.gov.uk/"
               auth="Free API key"
               use="Matches donors and payers to registered UK companies, reads the industry codes each company files, and links to the official record."
-            />
-            <SourceRow
-              name="Full Fact: Government Tracker"
-              url="https://fullfact.org/government-tracker/"
-              auth="Manually reviewed"
-              use="An independent, non-partisan fact-checking charity's verdicts on whether the current government has delivered its manifesto pledges, used as-is on the Government Tracker page, never re-judged by us."
             />
             <SourceRow
               name="Google News (public RSS)"

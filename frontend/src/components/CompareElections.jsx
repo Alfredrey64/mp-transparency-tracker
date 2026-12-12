@@ -9,6 +9,7 @@ import { loadConstituencies, loadMargins } from "../lib/electionData";
 import ElectionMap from "./ElectionMap";
 import { CountUp, Reveal } from "./Motion";
 import Loading from "./Loading";
+import { counted } from "../lib/format";
 
 // Compare two elections: the seats that changed hands, where they went, and the swing between Labour and the Conservatives, on the 2010 map.
 // A seat counts when a seat of the same name was fought at both elections.
@@ -107,7 +108,7 @@ export default function CompareElections() {
           </div>
           <p style={para}>
             Between {nameOf(from)} and {nameOf(to)}, {cmp.changed.length} of the {cmp.both} matched seats changed hands.
-            {top ? ` The biggest movement was ${GROUPS[top.from].label} to ${GROUPS[top.to].label}, in ${top.n} seats.` : ""}
+            {top ? ` The biggest movement was ${GROUPS[top.from].label} to ${GROUPS[top.to].label}, in ${counted(top.n, "seat")}.` : ""}
           </p>
 
           <div style={{ marginTop: 16 }}>

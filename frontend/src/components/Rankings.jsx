@@ -8,7 +8,7 @@ import { PageHeader } from "./shared";
 import WhatThisMeans, { Everyday } from "./WhatThisMeans";
 import { describeSpread } from "../lib/interpret";
 import { GlossaryTerm } from "./GlossaryTerm";
-import { partyColour, initials } from "../lib/format";
+import { counted, partyColour, initials } from "../lib/format";
 import { IconRankings, IconSearch } from "./icons";
 import { withScrollPreserved } from "../lib/preserveScroll";
 import Loading from "./Loading";
@@ -309,7 +309,7 @@ function PartyStrip({ entries }) {
   if (entries.length < 4) return null;
   return (
     <div style={{ margin: "0 0 18px" }}>
-      <div style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 12, color: COLORS.ink, marginBottom: 8 }}>Which parties the {entries.length} MPs below belong to</div>
+      <div style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 12, color: COLORS.ink, marginBottom: 8 }}>Which parties the {counted(entries.length, "MP")} below {entries.length === 1 ? "belongs" : "belong"} to</div>
       <div role="img" aria-label={parts.map((p) => `${p.party} ${p.count}`).join(", ")} style={{ display: "flex", height: 16, borderRadius: 8, overflow: "hidden", gap: 2 }}>
         {parts.map((p) => <motion.span key={p.party} initial={{ flexGrow: 0 }} animate={{ flexGrow: p.count }} transition={{ duration: 0.6 }} style={{ flexBasis: 0, background: p.colour, minWidth: 4 }} title={`${p.party}: ${p.count}`} />)}
       </div>

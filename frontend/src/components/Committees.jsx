@@ -4,7 +4,7 @@ import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, readable, solid } from "
 import { PageHeader } from "./shared";
 import { LoadFailedNote } from "./MpCards";
 import { GlossaryTerm } from "./GlossaryTerm";
-import { partyColour, stripHtml, formatDate } from "../lib/format";
+import { counted, partyColour, stripHtml, formatDate } from "../lib/format";
 import { isScrolling } from "../lib/scrollState";
 import { IconCommittee } from "./icons";
 import { CommitteeIcon } from "./committeeIcon";
@@ -113,7 +113,7 @@ function Membership({ members }) {
   return (
     <span className="cm-mem">
       <span className="cm-mem-n"><b>{n}</b> {n === 1 ? "member" : "members"}</span>
-      <span className="cm-seats" role="img" aria-label={`${n} members by party: ${info.parties.map((p) => `${p.name} ${p.count}`).join(", ")}`}>
+      <span className="cm-seats" role="img" aria-label={`${counted(n, "member")} by party: ${info.parties.map((p) => `${p.name} ${p.count}`).join(", ")}`}>
         {info.people.map((p, i) => <i key={i} className="cm-dot cm-seat" data-chair={p.chair ? "1" : "0"} style={{ "--d": i, background: p.color }} title={p.label} />)}
       </span>
       <span className="cm-parties" aria-hidden="true">

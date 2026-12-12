@@ -10,6 +10,8 @@
 
 // Which of SHARDS files a council's detail goes in, so opening one council
 // downloads a small file rather than all of them.
+import { tidyPunctuation } from "./tidyText.js";
+
 export const SHARDS = 16;
 export function shardOf(id) {
   let h = 0;
@@ -35,18 +37,18 @@ export function parseCsv(text) {
       else field += ch;
     } else if (ch === '"') quoted = true;
     else if (ch === ",") {
-      row.push(field);
+      row.push(tidyPunctuation(field));
       field = "";
     } else if (ch === "\n" || ch === "\r") {
       if (ch === "\r" && src[i + 1] === "\n") i++;
-      row.push(field);
+      row.push(tidyPunctuation(field));
       if (row.length > 1 || row[0] !== "") rows.push(row);
       row = [];
       field = "";
     } else field += ch;
   }
   if (field !== "" || row.length) {
-    row.push(field);
+    row.push(tidyPunctuation(field));
     rows.push(row);
   }
   return rows;

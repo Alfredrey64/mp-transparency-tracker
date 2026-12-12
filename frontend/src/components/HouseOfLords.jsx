@@ -6,7 +6,7 @@ import { m as motion } from "motion/react";
 import { supabase } from "../supabaseClient";
 import { PEER_LIST_COLUMNS, fullPeer } from "../lib/mpRows";
 import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, chip } from "../theme";
-import { partyColour, initials, formatDate, timeInOffice } from "../lib/format";
+import { stripHtml, partyColour, initials, formatDate, timeInOffice } from "../lib/format";
 import { PageHeader } from "./shared";
 import PersonCard from "./PersonCard";
 import { CardShell, LoadFailedNote } from "./MpCards";
@@ -168,7 +168,7 @@ function PeerDetail({ peer, onBack, formerMp }) {
                 </div>
               </>
             ) : peer.biography ? (
-              <div style={{ fontFamily: FONT_DISPLAY, fontSize: 15, color: COLORS.ink, lineHeight: 1.65 }}>{peer.biography}</div>
+              <div style={{ fontFamily: FONT_DISPLAY, fontSize: 15, color: COLORS.ink, lineHeight: 1.65 }}>{stripHtml(peer.biography)}</div>
             ) : (
               <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft }}>No biography available for this peer yet.</div>
             )}
@@ -316,7 +316,7 @@ function PeerDetail({ peer, onBack, formerMp }) {
                     {peer.recent_activity.writtenQuestions.map((q, i) => (
                       <div key={i} style={{ paddingBottom: 10, borderBottom: i < peer.recent_activity.writtenQuestions.length - 1 ? `1px solid ${COLORS.hairline}` : "none" }}>
                         <div style={{ fontFamily: FONT_BODY, fontWeight: 600, fontSize: 12.5, color: COLORS.ink }}>{q.heading}</div>
-                        <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.ink, lineHeight: 1.5, marginTop: 3 }}>{q.questionText}</div>
+                        <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.ink, lineHeight: 1.5, marginTop: 3 }}>{stripHtml(q.questionText)}</div>
                         <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, marginTop: 4 }}>
                           To {q.department} · tabled {formatDate(q.dateTabled)}
                           {q.dateAnswered ? ` · answered ${formatDate(q.dateAnswered)}` : " · awaiting answer"}

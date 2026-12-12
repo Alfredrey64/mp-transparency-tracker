@@ -57,6 +57,7 @@ export const DAILY = [
   ["parliament", "Plain-English rewrites of committee reports and statutory instruments (AI, from the official wording)", row("Plain-English summaries, written by AI from the official wording", COMMITTEES)],
 
   ["money", "Financial interests", row("MPs' declared money, gifts and jobs", INTERESTS)],
+  ["money", "Register entry details and end dates", row("Family, property and shareholding details, and which entries have ended", INTERESTS)],
   ["money", "Shares and investments (Commons and Lords registers)", row("Shares and investments of MPs and peers", INTERESTS)],
   ["money", "MPs' outside payments summary", row("What MPs earn outside Parliament", INTERESTS)],
   ["money", "Party donations", row("Donations to political parties", ["Electoral Commission", "https://search.electoralcommission.org.uk/"])],

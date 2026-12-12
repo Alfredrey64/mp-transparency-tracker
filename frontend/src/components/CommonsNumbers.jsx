@@ -6,7 +6,7 @@ import { chamberShareSpec } from "../lib/shareSpecs";
 import { m as motion, useReducedMotion, AnimatePresence } from "motion/react";
 import { supabase } from "../supabaseClient";
 import { COLORS, FONT_BODY, numeric } from "../theme";
-import { partyColour, formatDate } from "../lib/format";
+import { counted, partyColour, formatDate } from "../lib/format";
 import { computeParliamentStats, GENERAL_ELECTION_2024 } from "../lib/parliamentStats";
 import { computeCareerStats, cohortKey, ELECTED_BANDS } from "../lib/careerStats";
 import { LoadFailedNote } from "./MpCards";
@@ -36,7 +36,7 @@ function SafetyHistogram({ summary, onOpen }) {
     <div>
       <div style={{ display: "flex", alignItems: "flex-end", gap: 5, height: HEIGHT }}>
         {summary.histogram.map((h, i) => (
-          <button type="button" key={h.from} className="nclick" onClick={(e) => onOpen(h, e)} aria-label={`${h.to == null ? `${h.from}% or more` : `${h.from} to ${h.to}%`} majority: ${h.count} seats. See the MPs`} style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "flex-end", height: "100%", alignItems: "center", background: "none", border: "none", padding: 0, color: "inherit" }} title={`${h.to == null ? `${h.from}% or more` : `${h.from}–${h.to}%`}: ${h.count} seats`}>
+          <button type="button" key={h.from} className="nclick" onClick={(e) => onOpen(h, e)} aria-label={`${h.to == null ? `${h.from}% or more` : `${h.from} to ${h.to}%`} majority: ${counted(h.count, "seat")}. See the MPs`} style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "flex-end", height: "100%", alignItems: "center", background: "none", border: "none", padding: 0, color: "inherit" }} title={`${h.to == null ? `${h.from}% or more` : `${h.from}–${h.to}%`}: ${counted(h.count, "seat")}`}>
             <div style={{ ...numeric, fontSize: 12.5, fontWeight: 600, color: COLORS.ink, marginBottom: 3 }}>{h.count}</div>
             <motion.div
               initial={reduce ? false : { height: 0 }}
@@ -282,7 +282,7 @@ export default function CommonsNumbers({ onNavigate }) {
                   <div style={{ fontFamily: FONT_BODY, fontSize: 11, color: COLORS.inkSoft, marginTop: 4 }}>Share of each party's MPs who have ever held a government post.</div>
                 </Tile>
 
-                <Tile span="s7" edge="change" title="Changing sides" note={`${career.switchers.switched} MPs now sit for a different party from the one they belonged to before, and ${career.switchers.nowIndependent} sit as independents having left one. A spell as an independent that ended back in the same party isn't counted.`}>
+                <Tile span="s7" edge="change" title="Changing sides" note={`${counted(career.switchers.switched, "MP")} now ${career.switchers.switched === 1 ? "sits" : "sit"} for a different party from the one they belonged to before, and ${career.switchers.nowIndependent} sit as independents having left one. A spell as an independent that ended back in the same party isn't counted.`}>
                   <Switches
                     switchers={career.switchers}
                     onOpen={(t, e) => {

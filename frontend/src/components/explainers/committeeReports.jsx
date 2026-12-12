@@ -10,6 +10,7 @@ import { useDataFile } from "../../lib/useDataFile";
 import { committeeReports } from "../../lib/dataFiles";
 import { summary, byCommittee } from "../../lib/reportsView";
 import { dateLong } from "../../lib/upcoming";
+import { counted } from "../../lib/format";
 
 // Which select committee reports from the last 12 months have had a government reply, how long replies take and which are still waiting. Built from
 // data/committeeReports.json (fetch-committee-reports.js, refreshed daily from Parliament's Committees API).
@@ -66,10 +67,10 @@ function build(data) {
       colour: "#7B5BD6",
       blocks: [
         { node: <Dots title="Out of every 100 reports" items={[
-          { label: "Replied by the deadline", value: pct(s.ontime), text: `${pct(s.ontime)}%`, colour: "#3F7D5C", note: `${s.ontime} reports` },
-          { label: "Replied after the deadline", value: pct(s.late), text: `${pct(s.late)}%`, colour: "#C88A1E", note: `${s.late} reports` },
-          { label: "No reply, deadline passed", value: pct(s.overdue), text: `${pct(s.overdue)}%`, colour: "#B3262E", note: `${s.overdue} reports` },
-          { label: "Not yet due", value: pct(s.waiting), text: `${pct(s.waiting)}%`, colour: "#5B6784", note: `${s.waiting} reports` },
+          { label: "Replied by the deadline", value: pct(s.ontime), text: `${pct(s.ontime)}%`, colour: "#3F7D5C", note: counted(s.ontime, "report") },
+          { label: "Replied after the deadline", value: pct(s.late), text: `${pct(s.late)}%`, colour: "#C88A1E", note: counted(s.late, "report") },
+          { label: "No reply, deadline passed", value: pct(s.overdue), text: `${pct(s.overdue)}%`, colour: "#B3262E", note: counted(s.overdue, "report") },
+          { label: "Not yet due", value: pct(s.waiting), text: `${pct(s.waiting)}%`, colour: "#5B6784", note: counted(s.waiting, "report") },
         ]} note="Each dot is one report in every hundred. A report counts as answered once Parliament lists a government response against it." /> },
         { facts: [
           { label: "Replies that came late", value: `${Math.round((s.late / Math.max(1, s.answered)) * 100)}%`, note: `${plural(s.late, "reply", "replies")} of the ${s.answered} so far came after the deadline.` },

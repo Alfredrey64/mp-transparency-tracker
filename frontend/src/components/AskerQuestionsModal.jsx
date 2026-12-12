@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { m as motion, useReducedMotion } from "motion/react";
 import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, readable } from "../theme";
-import { formatDate, partyColour } from "../lib/format";
+import { stripHtml, formatDate, partyColour } from "../lib/format";
 import CloseX from "./CloseX";
 
 // The questions one MP or peer has put on a topic, in a pop-up over the page.
@@ -121,7 +121,7 @@ export default function AskerQuestionsModal({ person, questions, topic, returnFo
                   <span style={{ fontWeight: 700, color: answered ? readable(COLORS.accent) : readable("#B08A3E") }}>{answered ? `Answered ${formatDate(r.date_answered)}` : "Awaiting answer"}</span>
                 </div>
                 {r.heading && <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, fontWeight: 700, color: COLORS.inkSoft, marginBottom: 3 }}>{r.heading}</div>}
-                <div style={{ fontFamily: FONT_DISPLAY, fontSize: 14.5, color: COLORS.ink, lineHeight: 1.5 }}>{r.question_text}</div>
+                <div style={{ fontFamily: FONT_DISPLAY, fontSize: 14.5, color: COLORS.ink, lineHeight: 1.5 }}>{stripHtml(r.question_text)}</div>
                 <a
                   href={`https://questions-statements.parliament.uk/written-questions/detail/${r.date_tabled}/${r.uin}`}
                   target="_blank"

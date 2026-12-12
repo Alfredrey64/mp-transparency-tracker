@@ -9,6 +9,7 @@ import { industryOf, INDUSTRY_COLOURS } from "../../lib/companyIndustry";
 import { displayName } from "../../lib/holdingsView";
 import { MP_COLOUR, PEER_COLOUR } from "../../lib/holdingsLookup";
 import "../../holdings.css";
+import { counted } from "../../lib/format";
 
 // The pictures on the Shares and investments page. Each is drawn from the same numbers the words beside it state, plays once when it scrolls into view, and is hidden from
 // screen readers where the text already says the same.
@@ -100,7 +101,7 @@ export function SpreadColumns({ buckets }) {
       <p className="hxa-key" aria-hidden="true"><span style={{ "--c": MP_COLOUR }}>MPs</span><span style={{ "--c": PEER_COLOUR }}>Peers</span></p>
       <ol>
         {buckets.map((b, i) => (
-          <li key={b.label} style={{ "--i": i }} aria-label={`${b.label} holdings: ${b.C} MPs and ${b.L} peers`}>
+          <li key={b.label} style={{ "--i": i }} aria-label={`${b.label} holdings: ${counted(b.C, "MP")} and ${counted(b.L, "peer")}`}>
             <span className="hxa-col" aria-hidden="true">
               <span className="hxa-stack" style={{ "--h": `${((b.C + b.L) / top) * 100}%` }}>
                 <i className="p" style={{ flexGrow: b.L }} />

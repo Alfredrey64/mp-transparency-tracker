@@ -6,7 +6,7 @@ import { describeAgainst } from "../lib/interpret";
 import { supabase } from "../supabaseClient";
 import { fetchAllRows } from "../lib/supabasePagination";
 import { COLORS, FONT_BODY, PAGE_PADDING, numeric, readable } from "../theme";
-import { partyColour } from "../lib/format";
+import { counted, partyColour } from "../lib/format";
 import PartyChangeNote from "./PartyChangeNote";
 import { seatKey, ordinal } from "../lib/constituency";
 import { buildCells, boundsOf, MODES, REGIONS, regionName, partyKey, summariseRegion, neighbours, seatRanks, normSeat } from "../lib/seatMap";
@@ -163,7 +163,7 @@ function Legend({ mode, cells, focusParty, onFocusParty }) {
         })}
       </div>
       <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.5, color: COLORS.inkSoft, margin: "10px 0 0", maxWidth: 640 }}>
-        Colours show the party each MP sits for today, which can differ from the party they were elected for.{changed > 0 ? ` ${changed} MPs have changed party since the 2024 election. Pick a seat to see who, and the party they were elected for.` : ""}
+        Colours show the party each MP sits for today, which can differ from the party they were elected for.{changed > 0 ? ` ${counted(changed, "MP")} ${changed === 1 ? "has" : "have"} changed party since the 2024 election. Pick a seat to see who, and the party they were elected for.` : ""}
       </p>
       </>
     );

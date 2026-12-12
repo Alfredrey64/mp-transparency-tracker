@@ -11,6 +11,7 @@ import WhatThisMeans from "./WhatThisMeans";
 import { goCouncil, fmt, signed, scrollToId, input, linkButton } from "./councilsUi";
 import ElectionRoad from "./ElectionRoad";
 import { Card, SectionHead, StatCard, Chip, Arrow, Bar, MoveRow } from "./CouncilsParts";
+import { counted } from "../lib/format";
 
 // ---- Finding a council ------------------------------------------------------
 function Finder({ index }) {
@@ -167,7 +168,7 @@ export function Overview({ data }) {
             target="control"
           />
           {nextDate && (
-            <StatCard icon={IconVote} colour="#1FA97C" value={nextDate.seats} label={`seats up on ${longDate(nextDate.date)}`} caption={`${nextDate.councils} councils vote next, the first chance to change who runs them.`} target="elections" />
+            <StatCard icon={IconVote} colour="#1FA97C" value={nextDate.seats} label={`seats up on ${longDate(nextDate.date)}`} caption={`${counted(nextDate.councils, "council")} ${nextDate.councils === 1 ? "votes" : "vote"} next, the first chance to change who runs them.`} target="elections" />
           )}
         </div>
       </div>
@@ -207,7 +208,7 @@ export function Overview({ data }) {
       {/* Changed hands */}
       <Reveal>
         <Card id="changes" accent="#E0367A">
-          <SectionHead kicker="Changes of control" accent="#E0367A" title={`${changes.total} councils changed hands since ${latestYear - 1}`} blurb="A council changes hands when the party that holds a majority of its seats changes, or when a party loses its majority and no one replaces it." />
+          <SectionHead kicker="Changes of control" accent="#E0367A" title={`${counted(changes.total, "council")} changed hands since ${latestYear - 1}`} blurb="A council changes hands when the party that holds a majority of its seats changes, or when a party loses its majority and no one replaces it." />
           <div className="council-split">
             <div>
               <div style={{ fontFamily: FONT_BODY, fontSize: 12.5, fontWeight: 700, color: COLORS.inkSoft, marginBottom: 8 }}>Gains and losses, in councils</div>
@@ -224,7 +225,7 @@ export function Overview({ data }) {
           </div>
           <WhatThisMeans result={changesMeaning({ changesByYear, summary: changes })} style={{ marginTop: 18 }} />
           <div style={{ marginTop: 16 }}>
-            <button type="button" onClick={() => setShowAllChanges((v) => !v)} style={linkButton}>{showAllChanges ? "Hide the list" : `See all ${changes.total} councils that changed hands`}</button>
+            <button type="button" onClick={() => setShowAllChanges((v) => !v)} style={linkButton}>{showAllChanges ? "Hide the list" : `See all ${counted(changes.total, "council")} that changed hands`}</button>
             {showAllChanges && (
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(280px, 100%), 1fr))", gap: 8, marginTop: 12 }}>
                 {rawChanges.map((c) => (

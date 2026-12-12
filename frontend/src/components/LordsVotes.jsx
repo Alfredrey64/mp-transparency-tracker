@@ -18,6 +18,7 @@ import "../lordsvotes.css";
 import Unfold from "./Unfold";
 import { stillListed } from "../lib/billStatus";
 import AiNote from "./AiNote";
+import { counted } from "../lib/format";
 
 // How peers vote: how united each party is in the Lords, the votes where peers broke ranks, and a searchable list of every peer's record. All of it
 // comes from Parliament's Lords Votes API (the last 12 months), turned into data/lordsVotes.json by fetch-lords-votes.js.
@@ -66,7 +67,7 @@ function Outcomes({ data, view }) {
       <div className="lv-chart">
         <div className="lv-cols" role="img" aria-label={`Votes in each month, and how many the government lost: ${months.map((m) => `${m.label} ${m.lost} lost of ${m.n}`).join(", ")}`}>
           {months.map((m, n) => (
-            <span key={m.key} title={`${m.label}: ${m.n} votes, government lost ${m.lost}`} style={{ "--m": n }}>
+            <span key={m.key} title={`${m.label}: ${counted(m.n, "vote")}, government lost ${m.lost}`} style={{ "--m": n }}>
               <span className="lv-stack" style={{ height: `${(m.n / top) * 100}%` }}>
                 {m.lost > 0 && <i className="lv-lost" style={{ flexGrow: m.lost }} />}
                 {m.won > 0 && <i className="lv-won" style={{ flexGrow: m.won }} />}
@@ -114,9 +115,9 @@ function Turnout({ data, view }) {
         <h3>About <b><CountUp value={typicalTurnout(data)} /></b> peers take part in a typical vote</h3>
         <p>{fmt(view.rows.length)} peers voted at least once. {fmt(regulars(view.rows, data.divisions))} voted in at least a quarter of the votes, and {fmt(half)} in at least half.</p>
       </div>
-      <div className="lv-hist" role="img" aria-label={`Peers by the share of votes they took part in: ${bands.map((b) => `${b.from} to ${b.to} percent, ${b.n} peers`).join("; ")}`}>
+      <div className="lv-hist" role="img" aria-label={`Peers by the share of votes they took part in: ${bands.map((b) => `${b.from} to ${b.to} percent, ${counted(b.n, "peer")}`).join("; ")}`}>
         {bands.map((b, n) => (
-          <span key={b.from} title={`${b.from}% to ${b.to}% of votes: ${b.n} peers`} style={{ "--m": n }}>
+          <span key={b.from} title={`${b.from}% to ${b.to}% of votes: ${counted(b.n, "peer")}`} style={{ "--m": n }}>
             <i style={{ height: `${Math.max(2, (b.n / top) * 100)}%` }} />
             <small>{b.from}</small>
           </span>

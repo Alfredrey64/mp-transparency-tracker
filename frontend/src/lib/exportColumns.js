@@ -28,6 +28,8 @@ export const interestColumns = (mpOf) => [
   { header: "Constituency", value: (i) => mpOf(i)?.constituency },
   { header: "Category", key: "category" },
   { header: "Summary", key: "summary" },
+  { header: "Register details", value: (i) => (i.detail ?? []).join("; ") },
+  { header: "Ended", value: (i) => (i.ended === "removed" ? "No longer on the register" : i.ended ?? "") },
   { header: "Donor or source", key: "donor_name" },
   { header: "Declared value (GBP)", key: "value_amount" },
   { header: "Paid how often", value: (i) => rate(i).trim() },

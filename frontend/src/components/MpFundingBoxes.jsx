@@ -294,7 +294,7 @@ export function CrossRegisterBox({ interests, gifts }) {
 
 export function CurrentRolesBox({ interests }) {
   const roles = useMemo(
-    () => interests.filter((item) => ONGOING_ROLE_CATEGORIES.includes(item.category)),
+    () => interests.filter((item) => !item.ended && ONGOING_ROLE_CATEGORIES.includes(item.category)),
     [interests]
   );
   if (roles.length === 0) return null;

@@ -2,6 +2,8 @@
 //
 // Turns GOV.UK's search results for open consultations into the list the "Have your say" page shows. Pure functions, no network, so they can be tested.
 
+import { tidyPunctuation } from "./tidyText.js";
+
 const day = (s) => (typeof s === "string" && /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : null);
 
 // The part of an organisation's name worth showing: the department, not an agency below it, where GOV.UK lists both.
@@ -11,7 +13,7 @@ export function leadOrganisation(orgs) {
   return dept ? { name: String(dept.title ?? "").trim(), short: String(dept.acronym ?? "").trim() } : null;
 }
 
-const clean = (s) => String(s ?? "").replace(/\s+/g, " ").trim();
+const clean = (s) => tidyPunctuation(String(s ?? "").replace(/\s+/g, " ").trim());
 
 // One consultation from a search result, or null when it has no title or link.
 export function readConsultation(r) {

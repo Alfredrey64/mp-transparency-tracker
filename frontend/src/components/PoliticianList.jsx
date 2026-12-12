@@ -3,7 +3,7 @@ import { useState, useMemo, useEffect } from "react";
 import { supabase } from "../supabaseClient";
 import { MP_LIST_COLUMNS } from "../lib/mpRows";
 import { COLORS, FONT_BODY, PAGE_PADDING, readable } from "../theme";
-import { partyColour } from "../lib/format";
+import { counted, partyColour } from "../lib/format";
 import { PageHeader } from "./shared";
 import PersonCard from "./PersonCard";
 import { IconCoin } from "./icons";
@@ -13,6 +13,7 @@ import { interestColumns, mpColumns } from "../lib/exportColumns";
 import DownloadCsvButton from "./DownloadCsvButton";
 import { CAREER_FILTERS, SORTS, applyCareerFilters, sortMps, careerLine } from "../lib/careerFilters";
 import { uniqueEntries } from "../lib/registerRows";
+import { markEntries } from "../lib/registerDetails";
 
 const FIRST_CARDS = 48;
 const CARD_STEP = 80;
@@ -254,7 +255,7 @@ export default function PoliticianList({ onSelect, initialCareer = null }) {
       {!loading && !error && politicians.length > 0 && (
         <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 22px", marginBottom: 20 }}>
           <DownloadCsvButton
-            label={`Download ${filtered.length === politicians.length ? "all" : "these"} ${filtered.length.toLocaleString("en-GB")} MPs (CSV)`}
+            label={`Download ${filtered.length === politicians.length ? "all" : "these"} ${counted(filtered.length, "MP")} (CSV)`}
             slug="mps"
             columns={mpColumns(window.location.origin)}
             rows={filtered}
@@ -263,7 +264,7 @@ export default function PoliticianList({ onSelect, initialCareer = null }) {
             label="Download every declared interest, all MPs (CSV)"
             slug="declared-interests-all-mps"
             columns={interestColumns((i) => mpById.get(i.politician_id))}
-            loadRows={async () => uniqueEntries(await fetchAllRows(() => supabase.from("financial_interests").select("*").order("id")))}
+            loadRows={async () => markEntries(uniqueEntries(await fetchAllRows(() => supabase.from("financial_interests").select("*").order("id"))))}
           />
         </div>
       )}

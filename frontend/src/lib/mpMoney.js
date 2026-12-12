@@ -52,7 +52,7 @@ export function concentrationPhrase(profile) {
   if (profile.sources === 1) return "All of it came from a single source.";
   const lead = profile.top[0];
   if (lead.name === UNNAMED_PAYER && lead.share >= 0.5) return "Most of it is pay for work, and who paid it has not been recorded here yet.";
-  if (lead.share >= 0.6) return `Most of it (${Math.round(lead.share * 100)}%) came from one source, ${lead.name}.`;
+  if (lead.share >= 0.6) return `Most of it (${Math.round(lead.share * 100)}%) came from one source, ${lead.name.replace(/\.$/, "")}.`;
   if (profile.topThreeShare >= 0.8 && profile.sources > 3) return `Its three biggest sources account for ${Math.round(profile.topThreeShare * 100)}% of it.`;
   if (profile.sources >= 8) return `It is spread across ${profile.sources} different sources.`;
   return `It came from ${profile.sources} sources.`;

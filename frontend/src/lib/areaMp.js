@@ -40,7 +40,7 @@ export function mpMoney({ interests, expenses, declaredSorted, declared, expense
   const total = totalOf(valued);
   const largest = valued.reduce((a, b) => (!a || Number(b.value_amount) > Number(a.value_amount) ? b : a), null);
   const entries = oneRowPerEntry(rows);
-  const ongoing = entries.filter((i) => ONGOING_ROLE_CATEGORIES.includes(i.category)).length;
+  const ongoing = entries.filter((i) => !i.ended && ONGOING_ROLE_CATEGORIES.includes(i.category)).length;
   const cutoff = new Date();
   cutoff.setFullYear(cutoff.getFullYear() - 1);
   const recent = entries.filter((i) => i.date_registered && new Date(i.date_registered) >= cutoff).length;

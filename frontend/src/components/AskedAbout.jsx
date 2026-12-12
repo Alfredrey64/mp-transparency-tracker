@@ -3,7 +3,7 @@ import { useState, useEffect, useMemo, useRef } from "react";
 import { m as motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { supabase } from "../supabaseClient";
 import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, numeric } from "../theme";
-import { formatDate, partyColour } from "../lib/format";
+import { counted, stripHtml, formatDate, partyColour } from "../lib/format";
 import { sanitiseTopicQuery, summariseQuestions, questionsBy, MIN_TOPIC_LENGTH, SUGGESTED_TOPICS } from "../lib/topicSearch";
 import { PageHeader } from "./shared";
 import { LoadFailedNote } from "./MpCards";
@@ -284,7 +284,7 @@ export default function AskedAbout({ onSelectPolitician, onNavigateForMp, initia
                 </div>
               )}
               <div style={{ marginTop: 12 }}>
-                <DownloadCsvButton label={`Download these ${fmt(summary.total)} questions (CSV)`} slug={`written-questions-${query}`} columns={WRITTEN_QUESTION_COLUMNS} rows={state.rows} />
+                <DownloadCsvButton label={`Download these ${counted(summary.total, "question")} (CSV)`} slug={`written-questions-${query}`} columns={WRITTEN_QUESTION_COLUMNS} rows={state.rows} />
               </div>
 
               {summary.parties.length > 0 && (
@@ -319,7 +319,7 @@ export default function AskedAbout({ onSelectPolitician, onNavigateForMp, initia
                         <strong style={{ color: COLORS.ink }}>{r.asking_member_name ?? "Unknown member"}</strong>
                         {r.asking_member_party ? ` · ${r.asking_member_party}` : ""} · asked to {r.answering_body_name ?? "the government"} · {formatDate(r.date_tabled)}
                       </div>
-                      <div style={{ fontFamily: FONT_DISPLAY, fontSize: 14.5, color: COLORS.ink, lineHeight: 1.5 }}>{r.question_text}</div>
+                      <div style={{ fontFamily: FONT_DISPLAY, fontSize: 14.5, color: COLORS.ink, lineHeight: 1.5 }}>{stripHtml(r.question_text)}</div>
                       <a href={`https://questions-statements.parliament.uk/written-questions/detail/${r.date_tabled}/${r.uin}`} target="_blank" rel="noreferrer" style={{ display: "inline-block", marginTop: 6, fontFamily: FONT_BODY, fontSize: 11.5, fontWeight: 700, color: COLORS.accentText }}>
                         Full record ↗
                       </a>

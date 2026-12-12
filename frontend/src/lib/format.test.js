@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { exactPounds, formatDate, timeAgo, shortCategory, stripTrailingAmount, partyColour, timeInOffice, stripHtml, initials, financialYearLabel, ONGOING_ROLE_CATEGORIES } from "./format";
+import { exactPounds, formatDate, timeAgo, shortCategory, stripTrailingAmount, partyColour, timeInOffice, stripHtml, initials, financialYearLabel, ONGOING_ROLE_CATEGORIES, counted } from "./format";
 
 afterEach(() => vi.useRealTimers());
 
@@ -86,6 +86,9 @@ describe("stripHtml and initials", () => {
     expect(stripHtml("<p>Tom &amp; Jerry&#39;s &quot;show&quot;&nbsp;now</p>")).toBe("Tom & Jerry's \"show\" now");
     expect(stripHtml(null)).toBeNull();
   });
+  it("keeps paragraphs apart and reads the other codes Parliament uses", () => {
+    expect(stripHtml('<p>First.</p><p>Second, under "<a href="x">Publications</a>".<br />Third &ndash; &#8217;s &#x2019;s&nbsp;&nbsp;end &unknown;</p>')).toBe('First. Second, under "Publications". Third – ’s ’s end &unknown;');
+  });
   it("takes the first and last name's letters", () => {
     expect(initials("Keir Starmer")).toBe("KS");
     expect(initials("Ian Duncan Smith")).toBe("IS");
@@ -99,5 +102,18 @@ describe("financialYearLabel", () => {
     expect(financialYearLabel("26_27")).toBe("2026/27");
     expect(financialYearLabel("2025-26")).toBe("2025-26");
     expect(financialYearLabel(undefined)).toBe("");
+  });
+});
+
+describe("counted", () => {
+  it("matches the word to the number", () => {
+    expect([counted(0, "seat"), counted(1, "seat"), counted(2000, "seat")]).toEqual(["0 seats", "1 seat", "2,000 seats"]);
+    expect([counted(1, "company", "companies"), counted("3", "company", "companies")]).toEqual(["1 company", "3 companies"]);
+  });
+});
+
+describe("stripHtml spacing", () => {
+  it("closes up a space left before punctuation", () => {
+    expect(stripHtml("in Hillingdon <span></span>. Then .NET , and so on")).toBe("in Hillingdon. Then .NET, and so on");
   });
 });

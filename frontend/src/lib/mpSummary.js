@@ -42,7 +42,7 @@ function leadSentence(politician, now) {
     const years = yearsBetween(start, now);
     since = years >= 1 ? `, and has been an MP since ${monthYear(start)} (${years} ${plural(years, "year", "years")})` : `, and became an MP in ${monthYear(start)}`;
   }
-  const post = role ? ` They currently hold the government post of ${role}.` : "";
+  const post = role ? ` They currently hold the government post of ${role.trim().replace(/[.\s]+$/, "")}.` : "";
   return `${who}${since}.${post}`;
 }
 
@@ -80,7 +80,7 @@ function interestsLine(interests, now) {
 }
 
 function outsideWorkLine(interests) {
-  const roles = interests.filter((i) => ONGOING_ROLE_CATEGORIES.includes(i.category));
+  const roles = interests.filter((i) => !i.ended && ONGOING_ROLE_CATEGORIES.includes(i.category));
   if (roles.length === 0) return null;
   const clip = (s) => {
     const t = stripTrailingAmount(s ?? "").trim().replace(/[.\s]+$/, "");

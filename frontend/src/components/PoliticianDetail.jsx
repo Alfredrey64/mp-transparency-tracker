@@ -21,6 +21,7 @@ import MpSummary from "./MpSummary";
 import MpMoneyProfile from "./MpMoneyProfile";
 import { topSources } from "../lib/mpMoney";
 import { uniqueEntries, rate, caveats } from "../lib/registerRows";
+import { markEntries, endedNote, currentFirst, stillCurrent } from "../lib/registerDetails";
 import { totalOf } from "../lib/moneyKinds";
 import DownloadCsvButton from "./DownloadCsvButton";
 import { fetchAllRows } from "../lib/supabasePagination";
@@ -41,9 +42,13 @@ const DETAIL_TABS = [
   { key: "claims", label: "Claims" },
   { key: "gifts", label: "Gifts" },
   { key: "roles", label: "Roles" },
+  { key: "family", label: "Family & property" },
   { key: "manifesto", label: "Manifesto" },
   { key: "career", label: "Career" },
 ];
+
+// The entries about relatives (employed by the MP, or lobbying) and about property.
+const FAMILY_AND_PROPERTY = /^(Family members|Land and property)/;
 
 // Every entry in the register reads as the same flat sentence right now
 // regardless of whether it's a £700k ongoing directorship or a £50 bottle
@@ -101,7 +106,7 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
         .eq("politician_id", politician.id)
         .order("date_registered", { ascending: false });
       setInterestsFailed(Boolean(error));
-      setInterests(uniqueEntries(data));
+      setInterests(await markEntries(uniqueEntries(data)));
       setLoading(false);
     }
     load();
@@ -124,8 +129,9 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
 
   const filteredInterests = useMemo(() => {
     if (activeTab === "donations") return interests.filter((item) => item.value_amount != null);
-    if (activeTab === "roles") return interests.filter((item) => ONGOING_ROLE_CATEGORIES.includes(item.category));
-    return interests;
+    if (activeTab === "roles") return stillCurrent(interests).filter((item) => ONGOING_ROLE_CATEGORIES.includes(item.category));
+    if (activeTab === "family") return currentFirst(interests.filter((item) => FAMILY_AND_PROPERTY.test(item.category ?? "")));
+    return currentFirst(interests);
   }, [interests, activeTab]);
 
   const totalDeclaredValue = useMemo(() => totalOf(interests), [interests]);
@@ -253,7 +259,7 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
             <>
             <div
               className="mp-bill-track"
-              style={{ position: "relative", display: "flex", justifyContent: "center", flexWrap: "wrap", gap: 4, paddingBottom: 12, overflowX: "auto" }}
+              style={{ position: "relative", display: "flex", justifyContent: "center", flexWrap: "wrap", gap: 2, paddingBottom: 12, overflowX: "auto" }}
             >
               {DETAIL_TABS.map((tab) => (
                 <button
@@ -263,9 +269,9 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
                     position: "relative",
                     flexShrink: 0,
                     fontFamily: FONT_BODY,
-                    fontSize: 14,
+                    fontSize: 13.5,
                     fontWeight: 600,
-                    padding: "8px 18px",
+                    padding: "8px 10px",
                     borderRadius: 999,
                     border: "none",
                     cursor: "pointer",
@@ -342,6 +348,12 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
                               <div style={{ fontFamily: FONT_BODY, fontSize: 17, fontWeight: 500, color: COLORS.ink, lineHeight: 1.4 }}>
                                 {stripTrailingAmount(item.summary)}
                               </div>
+                              {item.detail && (
+                                <ul style={{ listStyle: "none", margin: "6px 0 0", padding: 0, fontSize: 14, lineHeight: 1.5, color: COLORS.ink, fontFamily: FONT_BODY, overflowWrap: "anywhere" }}>
+                                  {item.detail.map((line) => <li key={line}>{line}</li>)}
+                                </ul>
+                              )}
+                              {item.ended && <div style={{ marginTop: 6, fontSize: 13.5, fontWeight: 700, color: COLORS.inkSoft, fontFamily: FONT_BODY }}>{endedNote(item, formatDate)}</div>}
                               <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8, marginTop: 8, fontSize: 13.5, color: COLORS.inkSoft }}>
                                 {item.date_registered && <span style={{ fontFamily: FONT_BODY }}>{formatDate(item.date_registered)}</span>}
                                 {caveats(item).map((c) => <span key={c} style={{ fontFamily: FONT_BODY }}>({c})</span>)}

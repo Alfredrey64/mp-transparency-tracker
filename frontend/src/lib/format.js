@@ -92,14 +92,21 @@ export function timeInOffice(startDate) {
   return years <= 0 ? "less than a year" : `${years} year${years === 1 ? "" : "s"}`;
 }
 
+const NAMED_CODES = { amp: "&", nbsp: " ", quot: '"', apos: "'", lt: "<", gt: ">", pound: "£", euro: "€", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", ndash: "–", mdash: "—", hellip: "…" };
+
+// Plain words from the bits of web page Parliament sends as text. A paragraph or line break becomes a space, so two sentences are never run together.
 export function stripHtml(text) {
   if (!text) return text;
   return text
+    .replace(/<\/(p|div|li|h[1-6]|tr)>|<br\s*\/?>/gi, " ")
     .replace(/<[^>]+>/g, "")
-    .replace(/&amp;/g, "&")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&#39;/g, "'")
-    .replace(/&quot;/g, '"')
+    .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (code, name) => {
+      if (name[0] !== "#") return NAMED_CODES[name.toLowerCase()] ?? code;
+      const n = name[1] === "x" || name[1] === "X" ? parseInt(name.slice(2), 16) : Number(name.slice(1));
+      return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : code;
+    })
+    .replace(/[ \t\u00a0]{2,}|\u00a0/g, " ")
+    .replace(/ +([.,;:])(?=\s|$)/g, "$1")
     .trim();
 }
 
@@ -116,4 +123,9 @@ export function initials(name) {
 export function financialYearLabel(raw) {
   const m = String(raw ?? "").match(/^(\d{2})_(\d{2})$/);
   return m ? `20${m[1]}/${m[2]}` : String(raw ?? "");
+}
+
+// A number with its word, the word matching the number: "1 seat", "2,000 seats". For words that do not just add an s, give the plural.
+export function counted(n, one, many = `${one}s`) {
+  return `${Number(n).toLocaleString("en-GB")} ${Number(n) === 1 ? one : many}`;
 }

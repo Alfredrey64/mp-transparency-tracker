@@ -6,7 +6,7 @@ import { MP_LIST_COLUMNS } from "../lib/mpRows";
 import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, readable } from "../theme";
 import { PageHeader } from "./shared";
 import { LoadFailedNote } from "./MpCards";
-import { formatDate, partyColour, stripHtml } from "../lib/format";
+import { counted, formatDate, partyColour, stripHtml } from "../lib/format";
 import { IconQuestion, IconSearch } from "./icons";
 import DownloadCsvButton from "./DownloadCsvButton";
 import { WRITTEN_QUESTION_COLUMNS } from "../lib/exportColumns";
@@ -388,7 +388,7 @@ export default function WrittenQuestions({ onSelectPolitician, initialQuery = ""
 
       {filtered.length > 0 && (
         <div style={{ marginBottom: 14 }}>
-          <DownloadCsvButton label={`Download these ${filtered.length.toLocaleString("en-GB")} questions and answers (CSV)`} slug="written-questions" columns={WRITTEN_QUESTION_COLUMNS} rows={filtered} />
+          <DownloadCsvButton label={`Download these ${counted(filtered.length, "question and answer", "questions and answers")} (CSV)`} slug="written-questions" columns={WRITTEN_QUESTION_COLUMNS} rows={filtered} />
         </div>
       )}
 

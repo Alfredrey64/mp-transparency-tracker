@@ -1,7 +1,16 @@
-// Spellings the rules cannot join on their own, each checked against the two registers on 8 December 2026: an obvious typing mistake,
+// Spellings the rules cannot join on their own, each checked against the two registers on 8 or 12 December 2026: an obvious typing mistake,
 // a peer named by title alone, or a shorter form of an organisation's name. A mistyped person's name is listed only where the same MP
 // or local party received both spellings. [spelling as typed, the same donor as]
 export const SAME_DONOR = [
+  ["ELNET UK/ iberal Democrat Friends of Israel", "ELNET UK / Liberal Democrat Friends of Israel"],
+  ["Armed Force Parliamentary Scheme", "Armed Forces Parliamentary Scheme"],
+  ["Palo Alto Network", "Palo Alto Networks"],
+  ["Sky New Ltd", "Sky News Ltd"],
+  ["Falkland Isles Government", "Falkland Islands Government"],
+  ["Minister of Foreign Affairs Bahrain", "Ministry of Foreign Affairs of Bahrain"],
+  ["Transport and Salaried Staffs' Association", "Transport Salaried Staffs' Association"],
+  ["ThinkLabour", "Think Labour Limited"],
+  ["IVCC (Innovate Vector Control Consortium)", "Innovative Vector Control Consortium (IVCC)"],
   ["Alan Montomery", "Alan Montgomery"],
   ["Charles Max Keyner", "Charles Max Keymer"],
   ["David McNaugtan", "David McNaughtan"],

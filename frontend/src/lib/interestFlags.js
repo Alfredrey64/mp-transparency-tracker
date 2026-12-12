@@ -35,17 +35,20 @@ const readableLine = (text) => A_ROLE.test(text) && !ONE_OFF.test(text);
 
 // A qualification no longer practised is not a stake in anything, and sitting on MPs' own pension board is a House duty, not a finance interest. Such a clause is set aside before a line is read.
 const NOT_A_STAKE = /\b(?:non[- ]?practi[sc]ing|not (?:currently )?(?:in )?practi[sc](?:ing|e))\b|\bParliamentary Contributory Pension (?:Fund|Scheme)\b|\bPCPF\b/i;
-const stakeText = (value) => String(value ?? "").split(";").filter((clause) => !NOT_A_STAKE.test(clause)).join(";").trim();
+// A whole line is set aside when it says there is nothing current in it: a company marked dormant, a role the member says they have resigned, or money still owed from a job that ended.
+const NOTHING_CURRENT = /\((?:currently )?dormant\b|[–-]\s*dormant\s*\)|\bcurrently inactive\b|\bI (?:have )?resigned as\b|\b(?:owing|owed) from (?:a |my )?previous (?:role|employment|position)\b/i;
+const stakeText = (value) => (NOTHING_CURRENT.test(String(value ?? "")) ? "" : String(value ?? "").split(";").filter((clause) => !NOT_A_STAKE.test(clause)).join(";").trim());
 
-// A food bank or baby bank is a charity, not a bank.
-const CHARITY_BANK = /\b(?:food|baby|clothes|clothing|nappy|diaper|toy|blood|seed|bike|book|furniture|period)\s+banks?\b/gi;
+// Words that name something other than the business of the payer: a food bank or baby bank is a charity, not a bank, and "research assistance" is help with a member's own
+// work, not a sign that whoever gives it is in education.
+const NOT_THE_BUSINESS = /\b(?:food|baby|clothes|clothing|nappy|diaper|toy|blood|seed|bike|book|furniture|period)\s+banks?\b|\bresearch (?:assistance|support|assistant)\b/gi;
 
 // Where a payer, donor or company sits: its tag from the donor lists first, then the register's own words about it. A person's name is never guessed at.
 function industryFor(name, text) {
   const tag = name ? getDonorSector(name) : null;
   if (tag && tag.sector && tag.sector !== OTHER) return tag.sector;
   if (name && !ORG.test(name) && !text) return null;
-  const clean = (v) => (v == null ? v : v.replace(CHARITY_BANK, " "));
+  const clean = (v) => (v == null ? v : v.replace(NOT_THE_BUSINESS, " "));
   const guess = guessIndustry(clean(name ?? text ?? ""), clean(text ?? ""), "");
   return guess.industry === OTHER ? null : guess.industry;
 }
@@ -85,6 +88,7 @@ export function memberAreas({ holdings = [], interests = [] }) {
   };
   for (const h of holdings) add("shares", h.company, guessIndustry(h.company, h.description, h.key).industry, `${KIND_WORDS.shares} ${h.company}`);
   for (const row of interests) {
+    if (row.ended) continue; // the register says it is over
     const kind = KINDS.find(([re]) => re.test(row.category ?? ""))?.[1];
     if (!kind) continue;
     if (kind === "property") {

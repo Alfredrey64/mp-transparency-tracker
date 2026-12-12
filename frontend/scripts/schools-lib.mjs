@@ -1,9 +1,11 @@
 // Turns a row of Ofsted's "latest inspections" management information, and the school's grid position from the schools register, into the short record the
 // "Schools and A&E near you" page loads. Pure functions, no network, so they can be tested. Written for scripts/build-schools-near-you.mjs.
 
+import { tidyPunctuation } from "../../tidyText.js";
+
 export const PHASE = { Primary: "P", Secondary: "S", Special: "X", Nursery: "N", "Alternative provision": "A" };
 
-const nul = (v) => (v === undefined || v === null || v === "" || v === "NULL" ? "" : String(v).trim());
+const nul = (v) => (v === undefined || v === null || v === "" || v === "NULL" ? "" : tidyPunctuation(String(v).trim()));
 
 // "14/04/2026" -> "2026-04-14".
 export const isoDate = (dmy) => {

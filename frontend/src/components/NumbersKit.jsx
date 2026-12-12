@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { m as motion, useReducedMotion, useInView } from "motion/react";
 import { COLORS, FONT_BODY, FONT_DISPLAY, numeric } from "../theme";
-import { partyColour } from "../lib/format";
+import { counted, partyColour } from "../lib/format";
 import CountUp from "./CountUp";
 import Reveal from "./Reveal";
 import { fmt, pct1, EDGE, COLUMNS } from "../lib/numbersFormat";
@@ -82,7 +82,7 @@ export function SeatsChart({ stats, onOpen }) {
           role="button"
           tabIndex={0}
           className="nclick"
-          aria-label={`${r.label}: ${r.count} seats. See the MPs`}
+          aria-label={`${r.label}: ${counted(r.count, "seat")}. See the MPs`}
           onClick={(e) => onOpen(r, e)}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
@@ -90,7 +90,7 @@ export function SeatsChart({ stats, onOpen }) {
               onOpen(r, e);
             }
           }}
-          title={r.title ?? `${r.label}: ${r.count} seats`}
+          title={r.title ?? `${r.label}: ${counted(r.count, "seat")}`}
           style={{ display: "grid", gridTemplateColumns: COLUMNS, columnGap: 12, alignItems: "center", padding: "5px 0" }}
         >
           <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.label}</div>
@@ -190,7 +190,7 @@ export function CohortChart({ cohorts, onOpen, note = "Coloured by the party eac
           const segments = [...top.map((p) => ({ party: p, count: c.parties.find((x) => x.party === p)?.count ?? 0, colour: partyColour(colourOf.get(p), COLORS.inkSoft) })), { party: "Others", count: c.parties.filter((x) => !top.includes(x.party)).reduce((n, x) => n + x.count, 0), colour: COLORS.inkSoft }].filter((s) => s.count > 0);
           const over = c.count > cap;
           return (
-            <button type="button" key={c.key} className="nclick" onClick={(e) => onOpen(c, e)} aria-label={`${c.label}: ${c.count} MPs. See the MPs`} style={{ display: "grid", gridTemplateRows: "26px auto auto", justifyItems: "center", minWidth: 0, background: "none", border: "none", padding: "4px 0 6px", color: "inherit" }}>
+            <button type="button" key={c.key} className="nclick" onClick={(e) => onOpen(c, e)} aria-label={`${c.label}: ${counted(c.count, "MP")}. See the MPs`} style={{ display: "grid", gridTemplateRows: "26px auto auto", justifyItems: "center", minWidth: 0, background: "none", border: "none", padding: "4px 0 6px", color: "inherit" }}>
               <div style={{ ...numeric, fontSize: 15, fontWeight: 700, color: COLORS.ink, lineHeight: "26px", whiteSpace: "nowrap" }}>{c.count}</div>
               <div style={{ position: "relative", height: HEIGHT, width: "100%", display: "flex", alignItems: "flex-end", borderRadius: 10, background: "color-mix(in srgb, var(--c-hairline) 38%, transparent)", overflow: "hidden" }}>
                 <motion.div

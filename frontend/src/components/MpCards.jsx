@@ -121,7 +121,7 @@ export function ContactBox({ politician }) {
     <CardShell title="Parliamentary Contact">
       {hasContact ? (
         <div>
-          {politician.parliamentary_address && <ContactRow label="Address">{politician.parliamentary_address}</ContactRow>}
+          {politician.parliamentary_address && <ContactRow label="Address">{stripHtml(politician.parliamentary_address)}</ContactRow>}
           {politician.parliamentary_phone && <ContactRow label="Phone">{politician.parliamentary_phone}</ContactRow>}
           {politician.parliamentary_email && (
             <ContactRow label="Email">
@@ -486,7 +486,7 @@ function QuestionCard({ q, colour }) {
         <span>To {q.department ?? "a department"} · tabled {formatDate(q.dateTabled)}{q.dateAnswered ? ` · answered ${formatDate(q.dateAnswered)}` : " · awaiting an answer"}</span>
       </header>
       {q.questionText && <div className="mpact-said"><small>The question</small><blockquote>{stripHtml(q.questionText)}</blockquote></div>}
-      {q.answerText && <div className="mpact-said"><small>The answer, from the start</small><blockquote>{q.answerText}</blockquote></div>}
+      {q.answerText && <div className="mpact-said"><small>The answer, from the start</small><blockquote>{stripHtml(q.answerText)}</blockquote></div>}
       {url && <a className="mpact-link" href={url} target="_blank" rel="noreferrer">Read the full question and answer on Parliament's site <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>}
     </article>
   );

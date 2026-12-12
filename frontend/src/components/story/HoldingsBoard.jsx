@@ -9,6 +9,7 @@ import { HoldingList } from "./HoldingsCompany";
 import { partyHue } from "../../lib/areaReps";
 import { MP_COLOUR, PEER_COLOUR, lookUp } from "../../lib/holdingsLookup";
 import "../../holdings.css";
+import { counted } from "../../lib/format";
 
 // The big pictures on the Shares and investments page.
 //   HouseBoard     the page's opening board: a panel for each House, with one dot for each member and the ones who declare a holding lit, then a strip for the holdings themselves.
@@ -131,7 +132,7 @@ export function IndustryBoard({ industries }) {
       <ul>
         {industries.map((e, i) => (
           <li key={e.name} style={{ "--i": i, "--c": e.colour }}>
-            <button type="button" onClick={() => lookUp({ industry: e.name })} aria-label={`${e.name}: ${n(e.holdings)} holdings in ${n(e.companies)} companies, declared by ${n(e.mps)} MPs and ${n(e.peers)} peers. Show them in the list`}>
+            <button type="button" onClick={() => lookUp({ industry: e.name })} aria-label={`${e.name}: ${counted(e.holdings, "holding")} in ${counted(e.companies, "company", "companies")}, declared by ${counted(e.mps, "MP")} and ${counted(e.peers, "peer")}. Show them in the list`}>
               <span className="hxb-ind-art" aria-hidden="true"><SectorIcon sector={e.name} size={96} /></span>
               <span className="hxb-ind-top"><span className="hxb-ind-icon" aria-hidden="true"><SectorIcon sector={e.name} size={20} /></span><b>{e.name}</b></span>
               <span className="hxb-ind-n"><strong>{n(e.holdings)}</strong><span>holdings in {n(e.companies)} {e.companies === 1 ? "company" : "companies"}</span></span>

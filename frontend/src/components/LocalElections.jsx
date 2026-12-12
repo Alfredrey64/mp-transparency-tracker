@@ -13,6 +13,7 @@ import "../localelections.css";
 import { glide } from "../lib/scrollBehavior";
 
 import Loading from "./Loading";
+import { counted } from "../lib/format";
 // Local elections: when your council next votes, what is up for grabs, and which councils vote on each date. Everything comes from
 // councilsIndex.json (the same file as the Your council page), so it updates when that does.
 
@@ -132,7 +133,7 @@ function DateCard({ group, first, big, index, mostSeats }) {
         <span><strong>{fmt(group.seats)}</strong> seats</span>
         {big && <span className="le-badge">Biggest day</span>}
       </div>
-      <div className="le-meter" role="img" aria-label={`${fmt(group.seats)} seats, ${Math.round((group.seats / mostSeats) * 100)}% of the biggest day`}><i style={{ "--w": Math.max(group.seats / mostSeats, 0.02) }} /></div>
+      <div className="le-meter" role="img" aria-label={`${counted(group.seats, "seat")}, ${Math.round((group.seats / mostSeats) * 100)}% of the biggest day`}><i style={{ "--w": Math.max(group.seats / mostSeats, 0.02) }} /></div>
       <div className="le-nations">
         {nations.map(([n, c]) => <span key={n}><i style={{ background: NATION_COLOUR[n] ?? COLORS.inkSoft }} />{n}: {c}</span>)}
       </div>
@@ -165,7 +166,7 @@ function Skyline({ dates }) {
       <ol className="le-cols">
         {shown.map((g, i) => (
           <li key={g.date} style={{ "--sc": STRIPE[i % STRIPE.length], "--i": i }}>
-            <button type="button" onClick={() => go(g.date)} aria-label={`${longDate(g.date)}: ${fmt(g.seats)} seats in ${fmt(g.councils.length)} councils`}>
+            <button type="button" onClick={() => go(g.date)} aria-label={`${longDate(g.date)}: ${counted(g.seats, "seat")} in ${counted(g.councils.length, "council")}`}>
               <span className="le-col-n">{fmt(g.seats)}</span>
               <span className="le-col-track"><i style={{ height: `${Math.max((g.seats / most) * 100, 4)}%` }} /></span>
               <span className="le-col-d">{new Date(`${g.date}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "2-digit", timeZone: "UTC" })}</span>
