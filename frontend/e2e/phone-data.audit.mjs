@@ -10,13 +10,11 @@
 //   node e2e/phone-data.audit.mjs [width] [baseUrl]        (ONLY=page,page limits it; TABS=1 also opens the tab pages)
 import { webkit, devices } from "@playwright/test";
 import { PAGE_NAMES } from "./pageList.mjs";
+import { TABS } from "./pageTabs.mjs";
 import { findClipped, findCollapsedBars } from "./clipCheck.js";
-import fs from "node:fs";
 
 const width = Number(process.argv[2] ?? 375);
 const base = process.argv[3] ?? "http://localhost:4179";
-const specText = fs.readFileSync(new URL("./phone-layout.spec.js", import.meta.url), "utf8");
-const TABS = JSON.parse(specText.match(/const TABS = (\[.*?\]);/s)[1]);
 const ONLY = process.env.ONLY?.split(",");
 const PAGES = ["home", "list", "partymatch", ...PAGE_NAMES, ...(process.env.TABS ? TABS : [])].filter((p, i, a) => a.indexOf(p) === i && (!ONLY || ONLY.includes(p)));
 const phone = { ...Object.fromEntries(Object.entries(devices["iPhone 13"]).filter(([k]) => k !== "defaultBrowserType")), viewport: { width, height: 740 }, reducedMotion: "reduce" };

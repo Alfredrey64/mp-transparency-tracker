@@ -5,7 +5,7 @@
 // A story slide is a picture that builds up in steps ("beats"). Each beat has the words shown under the picture; the picture itself is drawn in
 // components/teacher/Scenes.jsx, whose pieces are tagged with the beat they appear on.
 
-export const CHECKED = "26 October 2026";
+export const CHECKED = "12 December 2026";
 
 export const CHAPTERS = [
   {

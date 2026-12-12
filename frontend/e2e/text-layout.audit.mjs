@@ -5,13 +5,12 @@
 // Usage: node e2e/text-layout.audit.mjs [width] [height] [baseUrl]      (ONLY=page,page limits it; MIN_FONT=11 sets the smallest text size)
 import { webkit } from "@playwright/test";
 import { PAGE_NAMES } from "./pageList.mjs";
+import { TABS } from "./pageTabs.mjs";
 import fs from "node:fs";
 
 const width = Number(process.argv[2] ?? 390);
 const height = Number(process.argv[3] ?? 844);
 const base = process.argv[4] ?? "http://localhost:4178";
-const specText = fs.readFileSync(new URL("./phone-layout.spec.js", import.meta.url), "utf8");
-const TABS = JSON.parse(specText.match(/const TABS = (\[.*?\]);/s)[1]);
 const ONLY = process.env.ONLY?.split(",");
 const MIN_FONT = Number(process.env.MIN_FONT ?? 11);
 const PAGES = ["home", "list", "partymatch", ...PAGE_NAMES, ...TABS].filter((p, i, a) => a.indexOf(p) === i && (!ONLY || ONLY.includes(p)));

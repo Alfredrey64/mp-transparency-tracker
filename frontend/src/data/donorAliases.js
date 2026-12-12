@@ -28,4 +28,6 @@ export const SAME_DONOR = [
   ["The Government of Gibraltar", "HM Government of Gibraltar"],
   ["Babcock International", "Babcock International Group"],
   ["Channel 4 Television Company Limited", "Channel 4"],
+  // One person under a short and a long first name: a page naming them as "Danny" describes "Daniel" (read 12 December 2026).
+  ["Danny Luhde-Thompson", "Daniel Luhde-Thompson"],
 ];

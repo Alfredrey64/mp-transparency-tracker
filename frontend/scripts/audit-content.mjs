@@ -11,9 +11,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseLongDate, staleExplainers, staleData, staleCheckedConstants, handKeptDue, dueDates, capBehind, tradeHeadlineBehind, brokenLinks, donorsWithoutProfile, report } from "./audit-content-lib.mjs";
+import { parseLongDate, staleExplainers, staleData, staleCheckedConstants, handKeptDue, dueDates, capBehind, tradeHeadlineBehind, brokenLinks, donorsWithoutProfile, teacherLeaderDrift, report } from "./audit-content-lib.mjs";
 import { DUE } from "./content-ledger.mjs";
+import { PARTIES as TEACHER_PARTIES } from "../src/data/teacherMode.js";
 import { readName } from "../src/lib/donorNameRules.js";
+import { SAME_DONOR } from "../src/data/donorAliases.js";
 import { HAND_KEPT } from "./hand-kept.mjs";
 import { sortingFindings } from "./sorting-checks.mjs";
 import { fromHereDue } from "./from-here.mjs";
@@ -40,6 +42,7 @@ const checkedConstants = fs.readdirSync(data).filter((f) => f.endsWith(".js")).f
 // Dates that move on their own: a Budget still shown as "coming up" after the day, and the energy price cap running past its last day.
 const read = (f) => fs.readFileSync(path.join(data, f), "utf8");
 const moving = [];
+moving.push(...teacherLeaderDrift(TEACHER_PARTIES, JSON.parse(read("partyLeaders.json")).leaders));
 const nextBudget = /NEXT_BUDGET = \{\s*date: "(\d{4}-\d{2}-\d{2})"/.exec(read("taxEvents.js"));
 if (nextBudget && nextBudget[1] < now.toISOString().slice(0, 10)) moving.push({ name: "Tax rates page", problem: `still shows the Budget of ${nextBudget[1]} as coming up. Run the Budget day steps in the README and set NEXT_BUDGET in src/data/taxEvents.js` });
 const capFrom = /CAP_NOW = \{ from: "([^"]+)"/.exec(read("energy.js"))?.[1];
@@ -237,7 +240,10 @@ async function donorGaps() {
   if (!db) return [{ name: "Donor profiles", problem: "could not be checked because there is no data service address and key here." }];
   try {
     const rows = await rowsFrom(db, "party_donations?select=donor_name,donor_status,value&donor_status=eq.Individual&order=id.asc");
-    return donorsWithoutProfile(rows, JSON.parse(read("donorProfiles.json")), (name) => readName(name, { person: true }).short);
+    // Grouped as the site groups them, hand-joined spellings included.
+    const short = (name) => readName(name, { person: true }).short;
+    const joined = new Map(SAME_DONOR.map(([as, is]) => [short(as), short(is)]));
+    return donorsWithoutProfile(rows, JSON.parse(read("donorProfiles.json")), (name) => joined.get(short(name)) ?? short(name));
   } catch (e) { return [{ name: "Donor profiles", problem: `could not be checked (${e.message}).` }]; }
 }
 const donorGapList = process.argv.includes("--no-links") ? [] : await donorGaps();

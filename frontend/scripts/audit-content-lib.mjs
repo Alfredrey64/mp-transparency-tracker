@@ -144,3 +144,14 @@ export function donorsWithoutProfile(rows, profiles, group, threshold = 100000) 
     .sort((a, b) => b[1] - a[1])
     .map(([name, total]) => ({ name, problem: `has given £${Math.round(total).toLocaleString("en-GB")} and has no profile in src/data/donorProfiles.json. Search for who they are, and add a line only if a page you read names them (leave it out otherwise), with that page as sourceUrl.` }));
 }
+
+// Teacher mode writes each party's leader into its own words; src/data/partyLeaders.json is re-read by the daily refresh. A difference means a class is being told the wrong name.
+const TEACHER_PARTY = { labour: "Labour Party", conservative: "Conservative Party", "liberal-democrat": "Liberal Democrats", "reform-uk": "Reform UK", green: "Green Party", snp: "Scottish National Party", "plaid-cymru": "Plaid Cymru" };
+
+export function teacherLeaderDrift(parties, leaders) {
+  return parties.flatMap((p) => {
+    const now = leaders[TEACHER_PARTY[p.key]]?.name;
+    if (!now) return [{ name: `Teacher mode: ${p.name}`, problem: "has no leader to compare with in src/data/partyLeaders.json" }];
+    return now === p.leader ? [] : [{ name: `Teacher mode: ${p.name}`, problem: `names ${p.leader} as leader, but the daily leader check now reads ${now}. Update PARTIES and CHECKED in src/data/teacherMode.js` }];
+  });
+}

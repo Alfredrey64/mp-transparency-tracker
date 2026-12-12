@@ -46,7 +46,7 @@ const PAGE = {
     },
     {
       title: "Children and social media: the plan",
-      lede: "On 15 June 2026 the government announced that it plans to stop social media services offering accounts to children under 16.",
+      lede: "On 8 December 2026 the government put draft rules before Parliament to stop social media services offering accounts to children under 16. Parliament has yet to approve them.",
       colour: "#7B5BD6",
       blocks: [
         { compare: [
@@ -63,10 +63,12 @@ const PAGE = {
         ] },
         { timeline: [
           { when: "15 June 2026", text: "The government announces its plan. More than 116,000 people responded to its consultation, and it says nine in ten parents supported an under-16 ban." },
-          { when: "Before Christmas 2026", text: "The government plans to bring the decision to Parliament, using secondary legislation under the Children's Wellbeing and Schools Act rather than a new Act." },
-          { when: "Spring 2027", text: "The protections are expected to come into force." },
+          { when: "8 December 2026", text: "The government lays draft regulations before Parliament. Both Houses must approve them before they can be made." },
+          { when: "March 2027", text: "The government intends to make the regulations, if Parliament has approved them." },
+          { when: "26 May 2027", text: "The main duties are due to start. Services covered must use highly effective age checks to keep under-16s from having accounts, and Ofcom can enforce this." },
+          { when: "Later in 2027", text: "Further rules are expected, including limits on risky features across more services, and default restrictions and curfews for 16 and 17 year olds." },
         ] },
-        { note: "It is a plan, not yet law. Ofcom has been asked to study what highly effective age checks for over-16s would look like, and to review how it enforces. How well a ban can be enforced is argued over." },
+        { note: "It is not yet law: Parliament still has to approve the draft regulations. Ofcom would enforce them. How well a ban can be enforced is argued over. This section was updated on 12 December 2026." },
       ],
     },
     {
@@ -85,6 +87,7 @@ const PAGE = {
   sources: [
     { label: "Ofcom: Connected Nations update, Spring 2026", url: "https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/connected-nations-update-spring-2026", note: "Gigabit, full fibre and decent broadband, January 2026. Published 13 May 2026." },
     { label: "GOV.UK: Social media to be banned for under-16s", url: "https://www.gov.uk/government/news/social-media-to-be-banned-for-under-16s-in-landmark-government-move-to-givekids-their-childhood-back", note: "The plan, its measures, the timetable and what Ofcom has been asked to do. Published 15 June 2026." },
+    { label: "GOV.UK: Raising the age of access to social media, explanatory memorandum", url: "https://www.gov.uk/government/publications/raising-the-age-of-access-to-social-media-explanatory-memorandum", note: "The draft regulations laid on 8 December 2026, when their parts start, and what is promised for 2027." },
     { label: "Ofcom: Online Safety industry bulletin, October 2026", url: "https://www.ofcom.org.uk/online-safety/protecting-children/online-safety-industry-bulletin-october-2026", note: "The fines, investigations and statement that existing duties remain in force." },
     { label: "Ofcom: Ofcom fines porn site for failing to have age checks", url: "https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/ofcom-fines-porn-site-for-failing-to-have-age-checks", note: "The £80,000 fine of 19 June 2026." },
     { label: "UK Parliament: Bills", url: "https://bills.parliament.uk/", note: "The stage of each bill mentioned. Searched on 30 October 2026." },

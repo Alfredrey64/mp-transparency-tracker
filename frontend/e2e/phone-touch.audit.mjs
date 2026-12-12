@@ -7,11 +7,9 @@
 // Prints what it finds. Usage: node e2e/phone-touch.audit.mjs [baseUrl]      (ONLY=page,page limits it)
 import { webkit, devices } from "@playwright/test";
 import { PAGE_NAMES } from "./pageList.mjs";
-import fs from "node:fs";
+import { TABS } from "./pageTabs.mjs";
 
 const base = process.argv[2] ?? "http://localhost:4178";
-const specText = fs.readFileSync(new URL("./phone-layout.spec.js", import.meta.url), "utf8");
-const TABS = JSON.parse(specText.match(/const TABS = (\[.*?\]);/s)[1]);
 const ONLY = process.env.ONLY?.split(",");
 const PAGES = ["home", "list", "partymatch", ...PAGE_NAMES, ...TABS].filter((p, i, a) => a.indexOf(p) === i && (!ONLY || ONLY.includes(p)));
 const phone = { ...Object.fromEntries(Object.entries(devices["iPhone 13"]).filter(([k]) => k !== "defaultBrowserType")), reducedMotion: "reduce" };

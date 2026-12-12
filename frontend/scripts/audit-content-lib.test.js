@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { parseLongDate, staleExplainers, staleData, staleCheckedConstants, dueDates, capBehind, tradeHeadlineBehind, brokenLinks, donorsWithoutProfile, report } from "./audit-content-lib.mjs";
+import { parseLongDate, staleExplainers, staleData, staleCheckedConstants, dueDates, capBehind, tradeHeadlineBehind, brokenLinks, donorsWithoutProfile, report, teacherLeaderDrift } from "./audit-content-lib.mjs";
 
 const now = new Date("2026-10-30T12:00:00Z");
 
@@ -110,5 +110,18 @@ describe("donorsWithoutProfile", () => {
     const out = donorsWithoutProfile(rows, { "Cy Known": { description: "x" } }, id);
     expect(out.map((o) => o.name)).toEqual(["Bo Biggest", "Ann Big"]);
     expect(out[1].problem).toContain("£130,000");
+  });
+});
+
+describe("teacher mode leaders", () => {
+  const parties = [{ key: "labour", name: "Labour", leader: "A Person" }, { key: "green", name: "Green Party", leader: "Old Name" }];
+  it("is quiet when they match the daily leader file, and names the party that has moved on", () => {
+    expect(teacherLeaderDrift(parties.slice(0, 1), { "Labour Party": { name: "A Person" } })).toEqual([]);
+    const found = teacherLeaderDrift(parties, { "Labour Party": { name: "A Person" }, "Green Party": { name: "New Name" } });
+    expect(found.map((f) => f.name)).toEqual(["Teacher mode: Green Party"]);
+    expect(found[0].problem).toContain("New Name");
+  });
+  it("says so when a party cannot be compared", () => {
+    expect(teacherLeaderDrift(parties.slice(0, 1), {})).toHaveLength(1);
   });
 });
