@@ -49,8 +49,8 @@ export default function PingPong({ start, rounds, end }) {
   // The position of each landing, and of the seal at the end.
   const pos = events.map((e, i) => (tall ? [lane[e.house], first + i * gap] : [first + i * gap, lane[e.house]]));
   const seal = tall ? [W / 2, first + events.length * gap + 36] : [first + events.length * gap + 38, (lane.Commons + lane.Lords) / 2];
-  const H = tall ? seal[1] + sr + 44 : 240; // room under the seal for its date (the date sits 32 below the seal's edge and was cut off at 74)
   const sr = tall ? 44 : 46;
+  const H = tall ? seal[1] + sr + 44 : 240; // room under the seal for its date (the date sits 32 below the seal's edge and was cut off at 74)
 
   // The bill's flight: along each arc in turn, resting a moment at each landing.
   const path = [...pos, seal];
