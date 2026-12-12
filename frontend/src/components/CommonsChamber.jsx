@@ -210,19 +210,19 @@ export default function CommonsChamber() {
               <path d={`M2 ${pp.aisle}V18a16 16 0 0 1 16-16H${P_W - 18}a16 16 0 0 1 16 16V${pp.aisle}Z`} fill={`${gc}0f`} />
               <line x1={14} y1={pp.aisle} x2={P_W - 14} y2={pp.aisle} stroke={COLORS.hairline} strokeWidth={1.5} strokeDasharray="3 5" />
               {/* Speaker's chair, at the head of the aisle */}
-              <rect x={P_W / 2 - 22} y={pp.aisle - 11} width={44} height={22} rx={5} fill={COLORS.ink} />
-              <text x={P_W / 2} y={pp.aisle + 3} textAnchor="middle" fontFamily={FONT_MONO} fontSize={8.5} letterSpacing={0.3} fill="#fff">SPEAKER</text>
+              <rect x={P_W / 2 - 36} y={pp.aisle - 9} width={72} height={22} rx={6} fill={COLORS.ink} />
+              <text x={P_W / 2} y={pp.aisle + 6.5} textAnchor="middle" fontFamily={FONT_MONO} fontSize={13} letterSpacing={0.3} fill="#fff">SPEAKER</text>
               {layout.speaker && <title>{layout.speaker.name}, Speaker</title>}
               {/* The size of each side, above its own block */}
               <g className="chm-count" aria-hidden="true">
-                <text x={P_X0 - 6} y={26} fontFamily={FONT_BODY} fontWeight={700} fontSize={13} fill={gc}>Government · {layout.government?.name}</text>
+                <text x={P_X0 - 6} y={26} fontFamily={FONT_BODY} fontWeight={700} fontSize={15.5} fill={gc}>Government · {layout.government?.name}</text>
                 <text x={P_X0 - 6} y={62} className="chm-count-n" fill={gc}>{layout.govSeats.length}</text>
-                <text x={P_X0 + 66} y={56} className="chm-count-l" fill={COLORS.inkSoft}>{layout.government?.name} MPs,</text>
-                <text x={P_X0 + 66} y={70} className="chm-count-l" fill={COLORS.inkSoft}>the Government side</text>
-                <text x={P_X0 - 6} y={pp.aisle + 40} fontFamily={FONT_BODY} fontWeight={700} fontSize={13} fill={COLORS.inkSoft}>Opposition benches</text>
+                <text x={P_X0 + 66} y={52} className="chm-count-l" fill={COLORS.inkSoft}>{layout.government?.name} MPs,</text>
+                <text x={P_X0 + 66} y={69} className="chm-count-l" fill={COLORS.inkSoft}>the Government side</text>
+                <text x={P_X0 - 6} y={pp.aisle + 40} fontFamily={FONT_BODY} fontWeight={700} fontSize={15.5} fill={COLORS.inkSoft}>Opposition benches</text>
                 <text x={P_X0 - 6} y={pp.aisle + 76} className="chm-count-n" fill={COLORS.ink}>{layout.oppSeats.length}</text>
-                <text x={P_X0 + 66} y={pp.aisle + 70} className="chm-count-l" fill={COLORS.inkSoft}>MPs on the</text>
-                <text x={P_X0 + 66} y={pp.aisle + 84} className="chm-count-l" fill={COLORS.inkSoft}>Opposition benches</text>
+                <text x={P_X0 + 66} y={pp.aisle + 66} className="chm-count-l" fill={COLORS.inkSoft}>MPs on the</text>
+                <text x={P_X0 + 66} y={pp.aisle + 83} className="chm-count-l" fill={COLORS.inkSoft}>Opposition benches</text>
               </g>
               {seatsP.map((seat) => {
                 const leader = seat.g === 0 ? layout.pm : layout.oppositionLeader;

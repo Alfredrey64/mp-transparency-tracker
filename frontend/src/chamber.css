@@ -39,7 +39,7 @@ html[data-calm] .chm-plan[data-go="1"] .chm-count, html[data-calm] .chm-maj[data
 
 /* Phone: the side-on plan has room for bigger figures, and the party tags are made smaller so they do not crowd the plan. */
 .chm-plan[data-phone="1"] .chm-count-n { font-size: 30px; }
-.chm-plan[data-phone="1"] .chm-count-l { font-size: 11px; }
+.chm-plan[data-phone="1"] .chm-count-l { font-size: 15px; }
 @media (max-width: 560px) {
   .chm-chips { gap: 6px; margin-top: 12px; }
   .chm-chip { min-height: 30px; gap: 5px; padding: 3px 10px 3px 8px; font-size: 12px; }
