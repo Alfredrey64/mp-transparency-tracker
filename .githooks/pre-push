@@ -1,0 +1,15 @@
+#!/bin/sh
+# Checks a push to main before it goes: main is published to the live site straight away. Turn on once per copy of the repository with:
+#   git config core.hooksPath .githooks
+# Skip for one push with: git push --no-verify
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$remote_ref" = "refs/heads/main" ] || continue
+  cd "$(git rev-parse --show-toplevel)/frontend" || exit 1
+  [ -d node_modules ] || { echo "Cannot check this push: run 'npm install' in frontend/ first (or push with --no-verify)."; exit 1; }
+  base="$remote_sha"
+  git cat-file -e "$base^{commit}" 2>/dev/null || base=origin/main
+  # git sets these for hooks; left in place they would point the checks' own git commands at the wrong copy.
+  unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
+  node scripts/push-check.mjs "$base" < /dev/null || exit 1
+done
+exit 0

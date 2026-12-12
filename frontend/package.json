@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender.mjs",
+    "build": "node scripts/deploy-gate.mjs && vite build && node scripts/prerender.mjs && node scripts/deploy-gate.mjs --mark",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
+    "check:pages": "vitest run src/pages.smoke.test.jsx",
+    "check:push": "node scripts/push-check.mjs",
     "test:quick": "node e2e/quick.mjs",
     "test:full": "playwright test",
     "test:phone": "playwright test e2e/phone-layout.spec.js",

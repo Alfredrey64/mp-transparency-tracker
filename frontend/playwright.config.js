@@ -12,7 +12,7 @@ export default defineConfig({
   webServer: {
     command: "npm run build && npx vite preview --port 4175 --strictPort",
     url: "http://localhost:4175",
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: !process.env.CI && !process.env.FRESH_SERVER,
     timeout: 240000,
     env: { VITE_SUPABASE_URL: "http://127.0.0.1:54321", VITE_SUPABASE_ANON_KEY: "test-key-not-real" },
   },
