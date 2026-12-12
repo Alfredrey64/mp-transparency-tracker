@@ -34,8 +34,29 @@ export function splitCeased(raw) {
   if (ceased) {
     ended = isoFromLong(ceased[1]) ?? "unknown";
     text = text.slice(0, ceased.index).trim();
+  } else {
+    const whole = ceasedBeforeNotes(text);
+    if (whole) ({ text, ended } = whole);
   }
   return { text, ended };
+}
+
+// "Partner, A LLP (law firm) (interest ceased 31 December 2025) (the member personally provided ...)": the whole entry has ended, with a note about it after the date. Only when the line
+// names one thing (no list before the date, nothing but bracketed notes after it): a client or side role that ended inside a continuing entry is left as current.
+function ceasedBeforeNotes(text) {
+  const m = /\s*\(interest\s+ceased(?:\s+on)?\s+([^()]*)\)/i.exec(text);
+  if (!m) return null;
+  const before = text.slice(0, m.index);
+  const after = text.slice(m.index + m[0].length).trim();
+  const depth = (s) => [...s].reduce((d, c) => d + (c === "(" ? 1 : c === ")" ? -1 : 0), 0);
+  if (!after || depth(before) !== 0 || /[;:]|\bclients?\b/i.test(before)) return null;
+  let open = 0;
+  for (const c of after) {
+    if (c === "(") open += 1;
+    else if (c === ")") open -= 1;
+    else if (open === 0 && !/[\s.]/.test(c)) return null;
+  }
+  return open === 0 ? { text: `${before} ${after}`.trim(), ended: isoFromLong(m[1]) ?? "unknown" } : null;
 }
 
 // One Lords line: "Havisham Associates Limited (formerly Huntswood Associates Limited) (holding company) (interest ceased 28 February 2026)".

@@ -33,6 +33,10 @@ const A_ROLE = /\b(director|chair(?:man|woman|person)?|partner|owner|proprietor|
 const ONE_OFF = /\b(speaking engagement|speech(?:es)?|lecture[rs]?|broadcast\w*|columnist|royalt\w+|moderator|panel|conference|appearances?|participant|honorarium|arbitration)\b/i;
 const readableLine = (text) => A_ROLE.test(text) && !ONE_OFF.test(text);
 
+// A qualification no longer practised is not a stake in anything, and sitting on MPs' own pension board is a House duty, not a finance interest. Such a clause is set aside before a line is read.
+const NOT_A_STAKE = /\b(?:non[- ]?practi[sc]ing|not (?:currently )?(?:in )?practi[sc](?:ing|e))\b|\bParliamentary Contributory Pension (?:Fund|Scheme)\b|\bPCPF\b/i;
+const stakeText = (value) => String(value ?? "").split(";").filter((clause) => !NOT_A_STAKE.test(clause)).join(";").trim();
+
 // A food bank or baby bank is a charity, not a bank.
 const CHARITY_BANK = /\b(?:food|baby|clothes|clothing|nappy|diaper|toy|blood|seed|bike|book|furniture|period)\s+banks?\b/gi;
 
@@ -89,7 +93,7 @@ export function memberAreas({ holdings = [], interests = [] }) {
       continue;
     }
     if (kind === "other") {
-      const text = String(row.summary ?? "").trim();
+      const text = stakeText(row.summary);
       const industry = text && readableLine(text) ? industryFor(null, text) : null;
       if (industry) add("other", text, industry, text);
       continue;
@@ -97,7 +101,7 @@ export function memberAreas({ holdings = [], interests = [] }) {
     const name = row.donor_name;
     if (!name) {
       // A line with no separate payer (a peer's register entry, or an MP's role): the register's own words are what is read.
-      const text = String(row.summary ?? "").trim();
+      const text = stakeText(row.summary);
       const industry = text && readableLine(text) ? industryFor(null, text) : null;
       if (industry) add(kind, text, industry, text);
       continue;

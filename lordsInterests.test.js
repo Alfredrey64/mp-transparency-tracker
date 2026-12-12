@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { splitCeased } from "./shareholdings.js";
 import { sectionOf, peerInterests, shardOf, shardFiles, summariseInterests, SHARDS } from "./lordsInterests.js";
 
 const cat = (name, ...lines) => ({ id: 1, name, interests: lines.map((l) => (typeof l === "string" ? { interest: l, createdWhen: "2020-01-01T00:00:00", lastAmendedWhen: "2026-03-04T10:00:00", deletedWhen: null } : l)) });
@@ -59,5 +60,22 @@ describe("files", () => {
   it("counts what it holds", () => {
     const s = summariseInterests({ 1: peerInterests([cat("Category 3: Land and property", "A flat")]), 2: peerInterests([cat("Nil", "No registrable interests")]) });
     expect(s).toMatchObject({ peers: 2, declaredNone: 1, entries: 1 });
+  });
+});
+
+describe("an entry that ended, with a note after the date", () => {
+  it("is over when the line names one thing", () => {
+    expect(splitCeased("Co-Managing Partner, A LLP (international law firm) (interest ceased 31 December 2025) (the member advised on matters (Republic of Korea))")).toEqual({
+      text: "Co-Managing Partner, A LLP (international law firm) (the member advised on matters (Republic of Korea))",
+      ended: "2025-12-31",
+    });
+  });
+  it("stays current when only a client or side role in it ended", () => {
+    for (const line of [
+      "Director, B Ltd; clients are C (energy) (interest ceased 31 January 2026) (consultancy)",
+      "Director, D Ltd (client was E (interest ceased 1 January 2026))",
+      "Director, F Ltd (current client G (property) (interest ceased 31 August 2026), H Limited (utilities))",
+      "Director, I Ltd (interest ceased 1 January 2026); Minister of J (advice)",
+    ]) expect(splitCeased(line).ended, line).toBeNull();
   });
 });

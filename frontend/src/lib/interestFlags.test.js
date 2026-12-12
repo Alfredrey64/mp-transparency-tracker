@@ -71,3 +71,16 @@ describe("memberAreas", () => {
     expect(reasonsFor(areas, null)).toEqual([]);
   });
 });
+
+describe("register lines that are not a stake", () => {
+  const areasOf = (summary) => [...memberAreas({ interests: [{ category: "Miscellaneous", donor_name: null, summary }] }).keys()];
+  it("sets aside a qualification no longer practised", () => {
+    for (const line of ["Non-practising solicitor.", "Barrister, currently not practising.", "Solicitor (not practising)", "Non-practising solicitor in England and Wales; member of the Law Society of England and Wales."]) expect(areasOf(line), line).toEqual([]);
+  });
+  it("still reads someone who is practising", () => {
+    expect(areasOf("Practising solicitor registered on the Solicitors Register.")).toContain("Justice & Home Affairs");
+  });
+  it("does not read the MPs' own pension board as a finance interest", () => {
+    expect(areasOf("A Trustee of the Parliamentary Contributory Pension Fund. This is an unpaid role.")).toEqual([]);
+  });
+});
