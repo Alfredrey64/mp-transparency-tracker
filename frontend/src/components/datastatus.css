@@ -1,0 +1,29 @@
+/* The list of every dataset on "Where our data comes from". Colours that change with the theme are set inline; this is layout. */
+.ds { font-size: 14px; line-height: 1.55; }
+.ds-summary { margin: 0 0 14px; padding: 12px 16px; border: 1px solid; border-radius: 10px; }
+.ds-group { border-bottom: 1px solid; }
+.ds-h3 { margin: 0; font-size: inherit; }
+.ds-head { width: 100%; min-height: 48px; display: grid; grid-template-columns: minmax(0, 1fr) auto 14px; gap: 4px 12px; align-items: center; padding: 10px 0; background: none; border: 0; font: inherit; text-align: left; cursor: pointer; }
+.ds-name { font-size: 16.5px; font-weight: 600; }
+.ds-mark { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; }
+.ds-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.ds-chev { transition: transform 0.25s ease; text-align: center; }
+.ds-chev[data-open="true"] { transform: rotate(180deg); }
+.ds-list { list-style: none; margin: 0; padding: 0 0 8px; }
+.ds-row { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 4px 16px; padding: 9px 0 9px 12px; }
+.ds-row + .ds-row { border-top: 1px dotted rgba(127, 127, 127, 0.35); }
+.ds-what { display: flex; flex-direction: column; flex: 1 1 260px; min-width: 0; }
+.ds-title { font-weight: 600; }
+.ds-from { font-size: 12.5px; }
+.ds-state { display: flex; flex-direction: column; align-items: flex-end; font-size: 12.5px; }
+.ds-note { margin: 14px 0 0; font-size: 13px; }
+
+@media (max-width: 560px) {
+  .ds-head { grid-template-columns: minmax(0, 1fr) 14px; }
+  .ds-head .ds-mark { grid-column: 1; grid-row: 2; }
+  .ds-head .ds-chev { grid-column: 2; grid-row: 1; }
+  .ds-row { padding-left: 0; }
+  .ds-state { align-items: flex-start; flex-direction: row; flex-wrap: wrap; gap: 4px 10px; }
+  .ds-from a { display: inline-block; padding: 4px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ds-chev { transition: none; } }

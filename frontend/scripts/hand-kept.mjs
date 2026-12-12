@@ -65,6 +65,7 @@ export const FIXED = [
   /^(glossary\w*|pageGuides|siteMenu|menuGroups|sidebarSections|siteUpdates|explainerKeys|hubs|relatedPages|voteSteps|governmentTiers|compareStories|answers|landmarkExplainers|teacherExtras|teacherMode)\.js$/,
   /^(ons[A-Z]\w+|regionMetrics)\.js$/, // series wiring and plain-English notes; the sector's CHECKED date is watched
   /^(taxEvents)\.js$/, // NEXT_BUDGET is watched by the weekly check (a Budget that has passed)
+  /^dataSources\.js$/, // names and addresses for the data list; dataStatus.test.js fails when a dataset is missing from it
 ];
 
 // The files in src/data (top level and one folder down) that none of the three lists name.

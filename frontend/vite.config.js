@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolve } from 'node:path'
+import dataStatus from './scripts/data-status-plugin.mjs'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -10,7 +11,8 @@ export default defineConfig({
   // react/jsx-runtime for everything else. Given as a root-relative source
   // path, not a package name: a bare name gets pre-bundled by the dev server
   // into a separate, stale copy of the runtime.
-  plugins: [react({ jsxImportSource: '/src/glossJsx' })],
+  // `virtual:data-status`: the dates shown on "Where our data comes from", read from the data files at build time.
+  plugins: [react({ jsxImportSource: '/src/glossJsx' }), dataStatus(import.meta.dirname)],
   // Browser tests live in e2e/ and run with Playwright, not Vitest.
   test: { exclude: ['e2e/**', 'node_modules/**'] },
   build: {
