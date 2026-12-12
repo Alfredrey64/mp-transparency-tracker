@@ -76,3 +76,19 @@ describe("grouping and showing", () => {
     expect(searchWord("JC Bamford")).toBe("Bamford");
   });
 });
+
+describe("a hyphenated surname is one surname", () => {
+  it("is not added up with someone who has only its second half", () => {
+    expect(sameDonor("Keith J Bruce-Smith", "Keith Smith")).toBe(false);
+    expect(sameDonor("Mr Mark Bruce-Smith", "Mr Mark Smith")).toBe(false);
+    expect(sameDonor("Lord Tim Clement-Jones", "Mr Tim Jones")).toBe(false);
+  });
+  it("still joins the same person written with a middle name or a title", () => {
+    expect(sameDonor("Mr Keith J Bruce-Smith", "Keith Bruce-Smith")).toBe(true);
+    expect(sameDonor("Lord Tim Clement-Jones", "Tim Clement-Jones")).toBe(true);
+  });
+  it("keeps the two spellings that were checked by hand together", () => {
+    expect(sameDonor("Mr Danny Luhde-Thompson", "Daniel Luhde-Thompson")).toBe(true);
+    expect(sameDonor("DONALD F IRWIN HOUSTON", "Mr Donald Francis Irwin-Houston")).toBe(true);
+  });
+});

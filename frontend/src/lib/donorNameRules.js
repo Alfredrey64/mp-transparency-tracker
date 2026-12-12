@@ -84,13 +84,10 @@ function joinInitials(list) {
 // { full, short, middles }: full is the whole cleaned name; short is what it is grouped by. They differ only for a person
 // written with middle names or initials, where short is the first name and surname.
 export function readName(raw, { person = false } = {}) {
-  let list = words(
-    withoutAsides(raw)
-      .toLowerCase()
-      .replace(/&/g, " and ")
-      .replace(/'/g, "")
-      .replace(/[^a-z0-9]+/g, " ")
-  );
+  const cleaned = withoutAsides(raw).toLowerCase().replace(/&/g, " and ").replace(/'/g, "");
+  // The word pairs written with a hyphen between them ("Clement-Jones"), which are one surname.
+  const hyphened = new Set([...cleaned.matchAll(/([a-z0-9]+)-(?=([a-z0-9]+))/g)].map((m) => `${m[1]} ${m[2]}`));
+  let list = words(cleaned.replace(/[^a-z0-9]+/g, " "));
   if (!list.length) return { full: "", short: "", middles: [] };
 
   const looksOrg = (ws) => ws.some((w) => ORG_WORDS.has(w));
@@ -124,7 +121,7 @@ export function readName(raw, { person = false } = {}) {
   }
 
   let from = list.length - 1;
-  while (from > 1 && SURNAME_STARTS.has(list[from - 1])) from -= 1;
+  while (from > 1 && (SURNAME_STARTS.has(list[from - 1]) || hyphened.has(`${list[from - 1]} ${list[from]}`))) from -= 1;
   const middles = list.slice(1, from);
   const full = joinInitials(list).join(" ");
   const short = middles.length ? [list[0], ...list.slice(from)].join(" ") : full;

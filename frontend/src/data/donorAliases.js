@@ -30,4 +30,6 @@ export const SAME_DONOR = [
   ["Channel 4 Television Company Limited", "Channel 4"],
   // One person under a short and a long first name: a page naming them as "Danny" describes "Daniel" (read 12 December 2026).
   ["Danny Luhde-Thompson", "Daniel Luhde-Thompson"],
+  // The same person with and without the hyphen in the surname, both giving to the same parties.
+  ["Donald F Irwin Houston", "Mr Donald Francis Irwin-Houston"],
 ];
