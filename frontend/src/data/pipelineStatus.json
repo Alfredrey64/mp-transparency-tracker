@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-11T20:42:31.927Z",
-  "succeededCount": 61,
+  "generatedAt": "2026-12-12T19:19:44.146Z",
+  "succeededCount": 62,
   "totalCount": 62,
   "sources": [
     {
@@ -129,7 +129,7 @@
     },
     {
       "label": "Councils (councillors, make-up, election dates)",
-      "succeeded": false
+      "succeeded": true
     },
     {
       "label": "Councillor list (searchable, every council)",
