@@ -10,7 +10,7 @@ test("the two-routes picture changes its result and its words when a route or ou
   await expect(fig.locator(".sir-res b")).toHaveText("It becomes law");
   await fig.getByRole("button", { name: "Parliament says no" }).click();
   await expect(fig.locator(".sir-res b")).toHaveText("It falls away");
-  await expect(fig.locator(".sir-say")).toContainText("A draft never becomes law");
+  await expect(fig.locator(".sir-say[aria-live]")).toContainText("A draft never becomes law");
   await fig.getByRole("button", { name: "It goes ahead unless a House objects" }).click();
   await expect(fig.getByRole("button", { name: "A House objects", exact: true })).toBeVisible();
   await expect(fig.locator(".sir-check")).toContainText("40 days to object");
@@ -24,9 +24,9 @@ test("Parliament cannot change a line: the picture says so, and approve or rejec
   const fig = page.locator(".sin");
   await fig.scrollIntoViewIfNeeded();
   await fig.getByRole("button", { name: "Try to change a line" }).click();
-  await expect(fig.locator(".sin-say")).toContainText("cannot change the wording");
+  await expect(fig.locator(".sin-say[aria-live]")).toContainText("cannot change the wording");
   await fig.getByRole("button", { name: "Reject it" }).click();
-  await expect(fig.locator(".sin-say")).toContainText("Rejected as a whole");
+  await expect(fig.locator(".sin-say[aria-live]")).toContainText("Rejected as a whole");
 });
 
 test("the Act and instrument picture, the month chart, the four names and the real case are on the page", async ({ page }) => {
@@ -35,7 +35,7 @@ test("the Act and instrument picture, the month chart, the four names and the re
   const fill = page.locator(".sif");
   await fill.scrollIntoViewIfNeeded();
   await fill.getByRole("button", { name: /The gap is filled/ }).click();
-  await expect(fill.locator(".sif-say")).toContainText("fills the gap");
+  await expect(fill.locator(".sif-say[aria-live]")).toContainText("fills the gap");
 
   const months = page.locator(".sim");
   await months.scrollIntoViewIfNeeded();

@@ -4,7 +4,7 @@ import { useReducedMotion } from "motion/react";
 import CountUp from "../CountUp";
 import { useGo } from "./useGo";
 import { HolderFace } from "./HoldingsBits";
-import { declaringMembers, concentration, latestEntries, arrange, sizeFor } from "../../lib/holdingsStage";
+import { declaringMembers, concentration, latestEntries, arrangeWho, arrangeParty, arrangeCount, chambers, sizeFor } from "../../lib/holdingsStage";
 import { totals, kindCounts, displayName } from "../../lib/holdingsView";
 import { lookUp } from "../../lib/holdingsLookup";
 import { counted } from "../../lib/format";
@@ -48,14 +48,24 @@ function Field({ dots, w, h, lit, still, picked, onPick, members, label }) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, el.width, el.height);
     ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+    // neighbouring dots of the same colour are painted in one go: fifteen hundred separate fills are slow on an older phone
+    let style = null;
+    const paint = () => { if (style) ctx.fill(); };
     for (const [x, y, r, alpha, red, green, blue] of state) {
       if (alpha <= 0.01) continue;
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = `rgb(${red | 0},${green | 0},${blue | 0})`;
-      ctx.beginPath();
+      const next = `${Math.round(alpha * 100) / 100}|rgb(${red | 0},${green | 0},${blue | 0})`;
+      if (next !== style) {
+        paint();
+        style = next;
+        const [opacity, colour] = next.split("|");
+        ctx.globalAlpha = Number(opacity);
+        ctx.fillStyle = colour;
+        ctx.beginPath();
+      }
+      ctx.moveTo(x + r, y);
       ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fill();
     }
+    paint();
     const at = pickedRef.current;
     if (at != null && state[at]) {
       const [x, y, r] = state[at];
@@ -168,22 +178,33 @@ export default function HoldingsStage({ view, houses }) {
     return { members, t: totals(view), latest: latestEntries(view, 2), heavy: concentration(members), rows: { C: sum(kindCounts(view, "C")), L: sum(kindCounts(view, "L")) } };
   }, [view]);
   const { members, t, latest, heavy, rows } = data;
-  const layout = useMemo(() => arrange({ members, totals: houses, narrow, colours: DOTS }), [members, houses, narrow]);
-  const party = useMemo(() => layout.party.map((d, i) => {
-    if (i >= members.length) return d;
-    const [r, g, b] = lift(rgb(d.colour), 0.18);
-    return { ...d, colour: `#${[r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}` };
-  }), [layout, members]);
-  const dots = mode === "who" ? layout.who : mode === "party" ? party : layout.count;
+  // Which arrangements have been asked for: each is worked out the first time its button is pressed, and then kept (so it can fade out again with its labels in place).
+  const [seen, setSeen] = useState({});
+  const first = useMemo(() => arrangeWho({ members, totals: houses, narrow, colours: DOTS }), [members, houses, narrow]);
+  const party = useMemo(() => {
+    if (!seen.party) return null;
+    const { dots, labels } = arrangeParty({ members, who: first.dots, narrow });
+    // a shade lighter than on the pale cards, to read on the dark stage
+    const light = dots.map((d, i) => {
+      if (i >= members.length) return d;
+      const [r, g, b] = lift(rgb(d.colour), 0.18);
+      return { ...d, colour: `#${[r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}` };
+    });
+    return { dots: light, labels };
+  }, [seen.party, members, first, narrow]);
+  const count = useMemo(() => (seen.count ? arrangeCount({ members, who: first.dots, narrow, colours: DOTS }) : null), [seen.count, members, first, narrow]);
+  const dots = (mode === "party" ? party : mode === "count" ? count : null)?.dots ?? first.dots;
+  const show = (key) => { setSeen((s) => (s[key] ? s : { ...s, [key]: true })); setMode(key); };
   const { w, h } = sizeFor(narrow);
   const at = (x, y) => ({ left: `${(x / w) * 100}%`, top: `${(y / h) * 100}%` });
 
   if (!houses.C || !houses.L || !members.length) return null;
+  const rings = chambers(narrow);
 
   const share = (house, count) => Math.round((count / houses[house]) * 100);
   const all = Math.max(1, rows.C + rows.L);
   const chosen = picked == null ? null : members[picked];
-  const biggest = layout.count.slice(0, members.length).map((d, i) => ({ d, i })).sort((a, b) => b.d.r - a.d.r).slice(0, 5);
+  const biggest = (count?.dots.slice(0, members.length) ?? []).map((d, i) => ({ d, i })).sort((a, b) => b.d.r - a.d.r).slice(0, 5);
   const heads = {
     who: { title: "Who declares a stake", sub: "One dot for every member; the lit ones declare a holding today. The two Houses set different bars, so their shares cannot be compared." },
     party: { title: "Which parties they sit with", sub: "The members who declare, gathered by party. These are counts, not rates: a larger party has more members." },
@@ -191,7 +212,7 @@ export default function HoldingsStage({ view, houses }) {
   };
   const labels = {
     who: `${t.mps} of ${houses.C} MPs and ${t.peers} of ${houses.L} peers declare a holding.`,
-    party: `Members who declare a holding, by party: ${layout.labels.map((l) => `${l.name} ${l.count}`).join(", ")}.`,
+    party: `Members who declare a holding, by party: ${(party?.labels ?? []).map((l) => `${l.name} ${l.count}`).join(", ")}.`,
     count: heads.count.sub,
   };
   const houseFigures = [
@@ -212,7 +233,7 @@ export default function HoldingsStage({ view, houses }) {
             ))}
           </div>
           <div className="hxs-tabs" role="group" aria-label="Arrange the dots">
-            {VIEWS.map((v) => <button key={v.key} type="button" aria-pressed={mode === v.key} onClick={() => setMode(v.key)}>{v.label}</button>)}
+            {VIEWS.map((v) => <button key={v.key} type="button" aria-pressed={mode === v.key} onClick={() => show(v.key)}>{v.label}</button>)}
           </div>
         </header>
 
@@ -220,7 +241,7 @@ export default function HoldingsStage({ view, houses }) {
           <Field dots={dots} w={w} h={h} lit={go === "1"} still={still} picked={picked} onPick={setPicked} members={members.length} label={labels[mode]} />
           <div className="hxs-over" data-on={mode === "who"} aria-hidden={mode !== "who"}>
             {houseFigures.map((f, i) => {
-              const ring = layout.rings[i];
+              const ring = rings[i];
               return (
                 <div key={f.house} style={{ "--c": DOTS[f.house] }}>
                   <p className="hxs-hole" style={at(ring.cx, ring.cy)}>
@@ -233,7 +254,7 @@ export default function HoldingsStage({ view, houses }) {
             })}
           </div>
           <div className="hxs-over" data-on={mode === "party"} aria-hidden={mode !== "party"}>
-            {layout.labels.map((l) => <p key={l.name} className="hxs-party" style={{ ...at(l.x, l.y), "--c": l.colour }}><i aria-hidden="true" />{l.name} <b>{n(l.count)}</b></p>)}
+            {party?.labels.map((l) => <p key={l.name} className="hxs-party" style={{ ...at(l.x, l.y), "--c": l.colour }}><i aria-hidden="true" />{l.name} <b>{n(l.count)}</b></p>)}
           </div>
           <div className="hxs-over" data-on={mode === "count"} aria-hidden="true">
             {biggest.map(({ d, i }) => <b key={i} className="hxs-big" style={at(d.x, d.y)}>{members[i].count}</b>)}

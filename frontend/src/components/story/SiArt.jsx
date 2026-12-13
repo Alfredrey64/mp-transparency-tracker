@@ -22,6 +22,17 @@ function Paper() {
 }
 
 // An Act with a gap in it, and the instrument that fills the gap, in three steps: the Act leaves a detail open and gives the minister a power, the minister uses it, the gap is filled.
+// A caption that changes as its picture plays. Every wording it can show is laid in the same space, unseen, so the box is as tall as the longest one from the start and the page
+// below it never moves.
+function Say({ className, now, all }) {
+  return (
+    <div className="si-say">
+      <p className={className} aria-live="polite">{now}</p>
+      {all.filter((text) => text !== now).map((text) => <p key={text} className={className} aria-hidden="true">{text}</p>)}
+    </div>
+  );
+}
+
 const FILL_STEPS = [
   { tab: "The Act gives a power", say: "The Act sets a rule but leaves one detail open. It includes a power: the minister may fill that detail in by writing an instrument." },
   { tab: "The minister writes an instrument", say: "The minister uses the power the Act gave them and writes a statutory instrument, which says what the open detail is." },
@@ -68,7 +79,7 @@ export function SiFill() {
           <span className="sif-lines" aria-hidden="true"><i /><i /></span>
         </div>
       </div>
-      <p className="sif-say" aria-live="polite">{FILL_STEPS[step].say}</p>
+      <Say className="sif-say" now={FILL_STEPS[step].say} all={FILL_STEPS.map((f) => f.say)} />
       <p className="sif-eg">A made-up example of a common kind: an Act that starts on a day to be set.</p>
     </figure>
   );
@@ -142,7 +153,7 @@ export function SiRoutes() {
           <b>{c.title}</b>
         </div>
       </div>
-      <p className="sir-say" aria-live="polite">{c.say}</p>
+      <Say className="sir-say" now={c.say} all={Object.values(SCENE).flatMap((v) => [v.yes.say, v.no.say])} />
       <button type="button" className="sir-again" onClick={() => setRun((n) => n + 1)}>Play it again</button>
     </figure>
   );
@@ -174,10 +185,15 @@ export function SiNoAmend() {
           <span className="sin-stamp" aria-hidden="true">{st.k === "tried" ? "Locked" : st.k === "yes" ? "Approved" : st.k === "no" ? "Rejected" : ""}</span>
         </div>
       </div>
-      <p className="sin-say" aria-live="polite">{SAY[st.k]}</p>
+      <Say className="sin-say" now={SAY[st.k]} all={Object.values(SAY)} />
     </figure>
   );
 }
+
+const HENRY = [
+  "A Henry VIII power lets a minister change the words of an Act using an instrument. Press the second button to see it happen.",
+  "The words of the Act itself have changed, by instrument and not by a new Act. Critics say this is Parliament’s job alone. Some uses, like this one, are purely technical.",
+];
 
 // A minister changes the words of an Act by instrument: one line is struck out and a new one takes its place.
 export function SiHenry() {
@@ -204,9 +220,7 @@ export function SiHenry() {
         <span className="sih-lines" aria-hidden="true"><i /><i /></span>
         <span className="sih-tag" aria-hidden="true">Changed by an instrument</span>
       </div>
-      <p className="sih-say" aria-live="polite">{on
-        ? "The words of the Act itself have changed, by instrument and not by a new Act. Critics say this is Parliament’s job alone. Some uses, like this one, are purely technical."
-        : "A Henry VIII power lets a minister change the words of an Act using an instrument. Press the second button to see it happen."}</p>
+      <Say className="sih-say" now={HENRY[on ? 1 : 0]} all={HENRY} />
       <p className="sih-eg">A made-up example, to show the idea.</p>
     </figure>
   );

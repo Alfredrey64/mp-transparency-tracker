@@ -10,6 +10,10 @@
 .sin-ctl button[data-k="no"][aria-pressed="true"], .sir-seg button[data-k="no"][aria-pressed="true"] { background: var(--no); border-color: var(--no); color: #fff; }
 .sif-ctl button:focus-visible, .sih-ctl button:focus-visible, .sin-ctl button:focus-visible, .sir-seg button:focus-visible, .sir-again:focus-visible, .sim-cols button:focus-visible { outline: 3px solid var(--c-brand); outline-offset: 2px; }
 .sir-again { margin-top: 14px; }
+/* every wording of a changing caption shares one grid cell, so the box keeps the height of the longest (SiArt.jsx, Say) */
+.si-say { display: grid; }
+.si-say > p { grid-area: 1 / 1; }
+.si-say > p[aria-hidden] { visibility: hidden; }
 .sif-say, .sir-say, .sin-say, .sih-say, .sics-say { margin: 16px 0 0; font: 600 16px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); min-height: 3em; }
 .sif-eg, .sih-eg { margin: 8px 0 0; font: italic 500 13px/1.4 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 

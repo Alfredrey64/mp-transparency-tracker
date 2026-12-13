@@ -44,7 +44,8 @@ export function latestEntries({ rows, people }, each = 2) {
   const seen = new Set();
   const room = { C: each, L: each };
   const out = [];
-  const dated = rows.filter((r) => !r.ended && r.on).sort((a, b) => b.on.localeCompare(a.on) || people[a.p].name.localeCompare(people[b.p].name) || a.company.localeCompare(b.company));
+  // ISO dates compare correctly as plain text, which is far quicker than localeCompare over a couple of thousand entries
+  const dated = rows.filter((r) => !r.ended && r.on).sort((a, b) => (a.on !== b.on ? (a.on < b.on ? 1 : -1) : people[a.p].name.localeCompare(people[b.p].name) || a.company.localeCompare(b.company)));
   for (const r of dated) {
     const { house } = people[r.p];
     if (!room[house] || seen.has(r.p) || /\[redacted\]/i.test(r.company)) continue;
@@ -143,10 +144,12 @@ export function chambers(narrow) {
     : [{ house: "C", cx: 252, cy: 296, outer: 232, inner: 108 }, { house: "L", cx: 748, cy: 296, outer: 232, inner: 108 }];
 }
 
-// Every dot's place in each arrangement: { who, party, count } are lists of { x, y, r, show, colour } in the same order, the declaring members first (in the order given),
-// then the members with nothing declared, who are only drawn in the first arrangement. Also the party labels and their places.
-export function arrange({ members, totals, narrow, colours }) {
-  const { w, h } = sizeFor(narrow);
+// Each arrangement is a list of { x, y, r, show, colour }, always in the same order: the declaring members first (in the order given), then the members with nothing declared, who
+// are only drawn in the first arrangement. They are worked out one at a time, so the page only pays for the one on screen.
+const hidden = (dot) => ({ ...dot, show: 0 });
+
+// the two half rings, one dot for every member of each House
+export function arrangeWho({ members, totals, narrow, colours }) {
   const rings = chambers(narrow).map((c) => ({ ...c, ...hemicycle(totals[c.house], c) }));
   const used = { C: 0, L: 0 };
   const who = members.map((m) => {
@@ -155,9 +158,12 @@ export function arrange({ members, totals, narrow, colours }) {
     return { x, y, r: ring.r, show: 1, colour: colours[m.person.house] };
   });
   for (const ring of rings) for (const [x, y] of ring.seats.slice(used[ring.house])) who.push({ x, y, r: ring.r, show: 1, colour: colours.quiet });
-  const spare = who.length - members.length;
+  return { dots: who, rings };
+}
 
-  // parties: one round cluster each, set out in rows
+// parties: one round cluster each, set out in rows, with a label under each. `who` is the first arrangement's dots.
+export function arrangeParty({ members, who, narrow }) {
+  const { w, h } = sizeFor(narrow);
   const groups = partyGroups(members);
   const gap = narrow ? 9.6 : 12;
   const columns = narrow ? 2 : Math.min(4, groups.length);
@@ -178,19 +184,31 @@ export function arrange({ members, totals, narrow, colours }) {
     });
     top += rowHeight[row] + spareHeight;
   }
-  const hidden = (dot) => ({ ...dot, show: 0 });
-  const party = [...members.map((m) => byKey.get(m.key)), ...who.slice(members.length).map(hidden)];
+  return { dots: [...members.map((m) => byKey.get(m.key)), ...who.slice(members.length).map(hidden)], labels };
+}
 
-  // how many each: a circle for each member, its area in step with the number of entries
+// how many each: a circle for each member, its area in step with the number of entries
+export function arrangeCount({ members, who, narrow, colours }) {
+  const { w, h } = sizeFor(narrow);
   const unit = narrow ? 3.3 : 4.3;
   const radii = members.map((m) => unit * Math.sqrt(m.count));
   const places = pack(radii, w, h - 16, narrow ? 0.8 : 1.2);
   // squeeze or spread the packing to sit inside the box
   const extent = places.reduce((e, [x, y], i) => ({ x: Math.max(e.x, Math.abs(x - w / 2) + radii[i]), y: Math.max(e.y, Math.abs(y - (h - 16) / 2) + radii[i]) }), { x: 1, y: 1 });
   const fit = Math.min(1.25, (w / 2 - 4) / extent.x, (h / 2 - 8) / extent.y);
-  const count = [
-    ...members.map((m, i) => ({ x: w / 2 + (places[i][0] - w / 2) * fit, y: h / 2 + (places[i][1] - (h - 16) / 2) * fit, r: radii[i] * fit, show: 1, colour: colours[m.person.house] })),
-    ...who.slice(members.length).map(hidden),
-  ];
-  return { w, h, who, party, count, labels, rings, dots: members.length + spare };
+  return {
+    dots: [
+      ...members.map((m, i) => ({ x: w / 2 + (places[i][0] - w / 2) * fit, y: h / 2 + (places[i][1] - (h - 16) / 2) * fit, r: radii[i] * fit, show: 1, colour: colours[m.person.house] })),
+      ...who.slice(members.length).map(hidden),
+    ],
+  };
+}
+
+// all three at once
+export function arrange({ members, totals, narrow, colours }) {
+  const { w, h } = sizeFor(narrow);
+  const first = arrangeWho({ members, totals, narrow, colours });
+  const party = arrangeParty({ members, who: first.dots, narrow });
+  const count = arrangeCount({ members, who: first.dots, narrow, colours });
+  return { w, h, who: first.dots, party: party.dots, count: count.dots, labels: party.labels, rings: first.rings, dots: first.dots.length };
 }
