@@ -398,7 +398,7 @@ select:focus-visible { outline: 3px solid var(--focus-ring) !important; outline-
 .bd-grid[data-active="6"] .bd-sq[data-row="6"], .bd-grid[data-active="7"] .bd-sq[data-row="7"] { opacity: 1; }
 
 /* A small text-style button: "See the chart". Big enough to tap, quiet enough to read around. */
-.ons-linkbtn { background: none; border: none; padding: 8px 0 0; font-family: 'Figures', 'Public Sans', system-ui, sans-serif; font-size: 13px; font-weight: 600; line-height: 1.2; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 32px; }
+.ons-linkbtn { background: none; border: none; padding: 8px 0 0; font-family: 'Public Sans', system-ui, sans-serif; font-size: 13px; font-weight: 600; line-height: 1.2; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 32px; }
 @media (pointer: coarse), (max-width: 700px) { .ons-linkbtn { min-height: 44px; padding-top: 12px; } }
 
 /* Regions page: the map beside the league table on wide screens, stacked on narrow ones. */

@@ -1,27 +1,27 @@
 /* What changed this week. Loaded only with that page. */
 .tw-window { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); vertical-align: middle; margin: 0 8px; }
-.tw-window button { min-height: 40px; padding: 0 18px; border-radius: 999px; border: 0; background: transparent; font: 700 14px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.tw-window button { min-height: 40px; padding: 0 18px; border-radius: 999px; border: 0; background: transparent; font: 700 14px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); cursor: pointer; transition: background-color 0.2s, color 0.2s; }
 .tw-window button[aria-pressed="true"] { background: var(--tw-accent, #E0367A); color: #fff; }
 .tw-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 6px; }
-.tw-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--c-hairline); background: var(--c-paper-card); font: 600 13.5px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); cursor: pointer; }
+.tw-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--c-hairline); background: var(--c-paper-card); font: 600 13.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink); cursor: pointer; }
 .tw-chip i { width: 10px; height: 10px; border-radius: 50%; background: var(--kc); }
-.tw-chip b { font: 700 13.5px "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--kc) 80%, var(--c-ink)); }
+.tw-chip b { font: 700 13.5px "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--kc) 80%, var(--c-ink)); }
 .tw-chip[aria-pressed="true"] { background: color-mix(in srgb, var(--kc) 13%, var(--c-paper-card)); border-color: var(--kc); }
 .tw-feed { margin: 20px 0 0; padding: 0 0 0 26px; position: relative; list-style: none; display: grid; gap: 22px; }
 .tw-feed::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 3px; border-radius: 2px; background: linear-gradient(var(--tw-accent, #E0367A), color-mix(in srgb, var(--tw-accent, #E0367A) 10%, transparent)); }
 .tw-day { position: relative; padding: 16px 18px 20px; border-radius: 24px; background: color-mix(in srgb, var(--dc) 6%, transparent); border: 2px dotted color-mix(in srgb, var(--dc) 50%, transparent); }
 .tw-day::before { content: ""; position: absolute; left: -29px; top: 20px; width: 17px; height: 17px; border-radius: 50%; background: var(--c-paper); border: 5px solid var(--dc); box-sizing: border-box; }
 .tw-day > h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 0 12px; font: 700 22px "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
-.tw-day > h2 .tw-n { padding: 3px 11px; border-radius: 999px; background: color-mix(in srgb, var(--dc) 16%, transparent); font: 700 12.5px "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--dc) 80%, var(--c-ink)); }
+.tw-day > h2 .tw-n { padding: 3px 11px; border-radius: 999px; background: color-mix(in srgb, var(--dc) 16%, transparent); font: 700 12.5px "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--dc) 80%, var(--c-ink)); }
 .tw-items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 12px; }
 .tw-card { display: grid; gap: 5px; align-content: start; height: 100%; box-sizing: border-box; padding: 13px 15px 14px; border-radius: 16px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-left: 6px solid var(--kc); box-shadow: var(--shadow-1); text-decoration: none; color: inherit; }
 button.tw-card { width: 100%; text-align: left; font: inherit; cursor: pointer; }
 .tw-card:hover { box-shadow: var(--shadow-2), 0 0 0 3px color-mix(in srgb, var(--kc) 16%, transparent); }
-.tw-kind { font: 700 12px "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--kc) 80%, var(--c-ink)); }
+.tw-kind { font: 700 12px "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--kc) 80%, var(--c-ink)); }
 .tw-card b { font: 700 16px/1.35 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
-.tw-card span.tw-detail { font: 400 14px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.tw-empty { padding: 28px 22px; border-radius: 18px; border: 1.5px dashed var(--c-hairline); text-align: center; font: 500 15px/1.6 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); margin-top: 22px; }
-.tw-note { margin-top: 18px; padding: 12px 16px; border-radius: 14px; border-left: 5px solid #E8741A; background: color-mix(in srgb, #E8741A 8%, var(--c-paper)); font: 400 14px/1.55 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.tw-card span.tw-detail { font: 400 14px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.tw-empty { padding: 28px 22px; border-radius: 18px; border: 1.5px dashed var(--c-hairline); text-align: center; font: 500 15px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); margin-top: 22px; }
+.tw-note { margin-top: 18px; padding: 12px 16px; border-radius: 14px; border-left: 5px solid #E8741A; background: color-mix(in srgb, #E8741A 8%, var(--c-paper)); font: 400 14px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 @media (prefers-reduced-motion: reduce) { .tw-window button { transition: none; } }
 
 /* The three tenses: a line with a stop for the past, today and what is coming, and the line fills up to the one chosen. */
@@ -34,7 +34,7 @@ button.tw-card { width: 100%; text-align: left; font: inherit; cursor: pointer; 
 .tw-time button[aria-selected="true"] i { border-color: var(--tc); background: var(--tc); box-shadow: 0 0 0 6px color-mix(in srgb, var(--tc) 18%, transparent); }
 .tw-time button b { font: 700 clamp(15px, 2.4vw, 19px)/1.25 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink-soft); transition: color 0.3s; }
 .tw-time button[aria-selected="true"] b { color: var(--c-ink); }
-.tw-time button small { font: 500 13px/1.35 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.tw-time button small { font: 500 13px/1.35 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .tw-time button:focus-visible { outline: 3px solid var(--c-brand); outline-offset: 2px; border-radius: 12px; }
 .tw-panel { animation: twPanel 0.4s var(--ease-out) both; }
 @keyframes twPanel { from { opacity: 0; transform: translateY(8px); } }
@@ -46,7 +46,7 @@ button.tw-card { width: 100%; text-align: left; font: inherit; cursor: pointer; 
 .ct-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
 .ct-sentence { margin: 0; font: 500 clamp(18px, 2.4vw, 22px)/2.1 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
 .ct-sentence b { font: 800 1.15em "Figures", "Newsreader", Georgia, serif; color: var(--tw-accent); font-variant-numeric: lining-nums tabular-nums; }
-.ct-all { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--c-hairline); background: var(--c-paper-card); font: 700 13.5px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); cursor: pointer; }
+.ct-all { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--c-hairline); background: var(--c-paper-card); font: 700 13.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink); cursor: pointer; }
 .ct-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
 .ct-tiles button { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; align-items: start; gap: 2px 12px; width: 100%; height: 100%; box-sizing: border-box; padding: 16px 18px 16px; text-align: left; border-radius: 20px; border: 1px solid var(--c-hairline); border-top: 5px solid var(--kc); background: var(--c-paper-card); box-shadow: var(--shadow-1); font: inherit; color: inherit; cursor: pointer; transition: box-shadow 0.2s var(--ease-out), transform 0.2s var(--ease-out), background-color 0.2s ease; }
 .ct-tiles button:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
@@ -54,17 +54,17 @@ button.tw-card { width: 100%; text-align: left; font: inherit; cursor: pointer; 
 .ct-tiles button:focus-visible { outline: 3px solid var(--c-brand); outline-offset: 2px; }
 .ct-ico { grid-row: 1 / span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: color-mix(in srgb, var(--kc) 14%, var(--c-paper-card)); color: color-mix(in srgb, var(--kc) 80%, var(--c-ink)); }
 .ct-n { font: 700 clamp(34px, 4vw, 42px)/1 "Figures", "Newsreader", Georgia, serif; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; color: var(--c-ink); }
-.ct-label { font: 800 14.5px/1.25 "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--kc) 78%, var(--c-ink)); }
-.ct-plain { grid-column: 1 / -1; margin-top: 8px; font: 400 13.5px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.ct-label { font: 800 14.5px/1.25 "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--kc) 78%, var(--c-ink)); }
+.ct-plain { grid-column: 1 / -1; margin-top: 8px; font: 400 13.5px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .ct-bar { grid-column: 1 / -1; align-self: end; display: block; height: 6px; margin-top: 10px; border-radius: 3px; background: color-mix(in srgb, var(--kc) 14%, transparent); overflow: hidden; }
 .ct-bar u { display: block; height: 100%; width: calc(var(--w) * 100%); border-radius: 3px; background: var(--kc); transform-origin: left; animation: ctGrow 0.9s var(--ease-out) calc(var(--i, 0) * 120ms + 150ms) backwards; }
 @keyframes ctGrow { from { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) { .ct-bar u { animation: none; } .ct-tiles button { transition: none; } .ct-tiles button:hover { transform: none; } }
 
 /* The plain-English line under a bill, and the hint that a card opens. */
-.tw-card span.tw-plain { display: grid; gap: 1px; margin-top: 4px; padding: 8px 11px; border-radius: 10px; background: color-mix(in srgb, var(--kc) 8%, transparent); font: 400 13.5px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
-.tw-plain em { font: 700 11.5px "Figures", "Public Sans", system-ui, sans-serif; font-style: normal; color: color-mix(in srgb, var(--kc) 80%, var(--c-ink)); }
-.tw-card .tw-go { align-self: end; margin-top: 6px; font: 700 12.5px "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--kc) 80%, var(--c-ink)); }
+.tw-card span.tw-plain { display: grid; gap: 1px; margin-top: 4px; padding: 8px 11px; border-radius: 10px; background: color-mix(in srgb, var(--kc) 8%, transparent); font: 400 13.5px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.tw-plain em { font: 700 11.5px "Public Sans", system-ui, sans-serif; font-style: normal; color: color-mix(in srgb, var(--kc) 80%, var(--c-ink)); }
+.tw-card .tw-go { align-self: end; margin-top: 6px; font: 700 12.5px "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--kc) 80%, var(--c-ink)); }
 button.tw-card:hover .tw-go { text-decoration: underline; }
 
 /* The subject key sits one standard gap (18px) below the tiles above it, and is as wide as they are. */

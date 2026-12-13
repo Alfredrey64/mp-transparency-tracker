@@ -1,7 +1,7 @@
 .pm-steps { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 10px; margin: 0 0 18px; padding: 0; }
 .pm-steps li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: color-mix(in srgb, var(--sc) 9%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--sc) 28%, var(--c-hairline)); }
-.pm-steps b { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 12px; background: var(--sc); color: #fff; font: 800 16px "Figures", "Public Sans", system-ui, sans-serif; }
-.pm-steps span { font: 600 13.5px/1.4 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.pm-steps b { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 12px; background: var(--sc); color: #fff; font: 800 16px "Public Sans", system-ui, sans-serif; }
+.pm-steps span { font: 600 13.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 
 /* The result: your closest party as one of the "What parties promise" cards. */
 .pm-result { margin-bottom: 16px; overflow: hidden; border-radius: 22px; background: var(--c-paper-card); border: 1px solid color-mix(in srgb, var(--p) 35%, var(--c-hairline)); box-shadow: var(--shadow-2); }
@@ -11,8 +11,8 @@
 .pm-result .pb-bar i { animation: pbFill 1.3s var(--ease-out) 0.3s backwards; }
 .pm-result .pm-band[data-leader="1"] > .ph-arch { width: 148px; height: 188px; margin-bottom: -18px; border-radius: 74px 74px 0 0; animation: pbArchIn 0.9s var(--ease-out) 0.2s backwards; }
 @container (max-width: 440px) { .pm-result .pm-band[data-leader="1"] > .ph-arch { width: 92px; height: 118px; border-radius: 46px 46px 0 0; } }
-.pm-leader { font: 600 13px/1.4 "Figures", "Public Sans", system-ui, sans-serif; opacity: 0.95; }
-.pm-body { padding: 18px clamp(14px, 4vw, 28px) 22px; background: linear-gradient(180deg, color-mix(in srgb, var(--p) 8%, var(--c-paper-card)), var(--c-paper-card) 220px); font-family: "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.pm-leader { font: 600 13px/1.4 "Public Sans", system-ui, sans-serif; opacity: 0.95; }
+.pm-body { padding: 18px clamp(14px, 4vw, 28px) 22px; background: linear-gradient(180deg, color-mix(in srgb, var(--p) 8%, var(--c-paper-card)), var(--c-paper-card) 220px); font-family: "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .pm-note { margin: 8px 0; font-size: 13px; line-height: 1.55; color: var(--c-ink-soft); }
 .pm-count { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .pm-count li { --k: var(--c-ink-soft); padding: 10px 8px; border-radius: 14px; text-align: center; font-size: 12.5px; font-weight: 600; line-height: 1.35; background: color-mix(in srgb, var(--k) 10%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--k) 30%, var(--c-hairline)); }
@@ -25,7 +25,7 @@
 .pm-rows-rest { padding-top: 8px; }
 .pm-row { --k: #1f8a5b; border-radius: 14px; background: var(--c-paper-card); border: 1px solid color-mix(in srgb, var(--k) 30%, var(--c-hairline)); border-left: 5px solid var(--k); }
 .pm-row[data-differs="1"] { --k: #c2410c; }
-.pm-row-head { display: flex; align-items: flex-start; gap: 11px; width: 100%; min-height: 48px; padding: 11px 13px; border: 0; border-radius: inherit; background: none; color: inherit; text-align: left; font: 600 14px/1.45 "Figures", "Public Sans", system-ui, sans-serif; cursor: pointer; }
+.pm-row-head { display: flex; align-items: flex-start; gap: 11px; width: 100%; min-height: 48px; padding: 11px 13px; border: 0; border-radius: inherit; background: none; color: inherit; text-align: left; font: 600 14px/1.45 "Public Sans", system-ui, sans-serif; cursor: pointer; }
 .pm-mark { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--k); color: #fff; font-size: 13px; font-weight: 800; }
 .pm-row-text { flex: 1; min-width: 0; }
 .pm-row-text small { display: block; font-size: 12px; font-weight: 700; color: var(--c-ink-soft); }
@@ -39,9 +39,9 @@
 .pm-closer li { display: inline-flex; align-items: center; gap: 7px; padding: 3px 11px 3px 3px; border-radius: 999px; color: var(--c-ink); background: color-mix(in srgb, var(--c) 14%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--c) 55%, var(--c-hairline)); }
 .pm-face { flex: none; display: block; width: 26px; height: 26px; border-radius: 50%; overflow: hidden; background: var(--c); box-shadow: 0 0 0 2px var(--c); }
 .pm-face img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; }
-.pm-showall { margin-top: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--c-hairline); background: var(--c-paper); color: var(--c-ink); font: 700 13px "Figures", "Public Sans", system-ui, sans-serif; cursor: pointer; }
+.pm-showall { margin-top: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--c-hairline); background: var(--c-paper); color: var(--c-ink); font: 700 13px "Public Sans", system-ui, sans-serif; cursor: pointer; }
 .pm-tally { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 8px; }
-.pm-tally button { display: flex; align-items: center; gap: 11px; min-height: 52px; padding: 8px 12px; border-radius: 14px; text-align: left; color: var(--c-ink); background: color-mix(in srgb, var(--c) 10%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--c) 45%, var(--c-hairline)); font-family: "Figures", "Public Sans", system-ui, sans-serif; cursor: pointer; transition: transform 0.2s var(--ease-out); }
+.pm-tally button { display: flex; align-items: center; gap: 11px; min-height: 52px; padding: 8px 12px; border-radius: 14px; text-align: left; color: var(--c-ink); background: color-mix(in srgb, var(--c) 10%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--c) 45%, var(--c-hairline)); font-family: "Public Sans", system-ui, sans-serif; cursor: pointer; transition: transform 0.2s var(--ease-out); }
 .pm-tally button:hover { transform: translateY(-2px); }
 .pm-tally b { display: block; font-size: 13.5px; }
 .pm-tally small { display: block; font-size: 12px; color: var(--c-ink-soft); }

@@ -44,7 +44,7 @@
 .ap-scene { position: relative; display: block; height: 104px; background: color-mix(in srgb, var(--tc) 11%, var(--c-paper-card)); border-bottom: 1px solid color-mix(in srgb, var(--tc) 24%, var(--c-hairline)); }
 .ap-scene svg { position: absolute; inset: 8px 12px; width: calc(100% - 24px); height: calc(100% - 16px); overflow: visible; }
 .ap-bd { position: absolute; left: 12px; top: 10px; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--tc); color: #fff; box-shadow: 0 6px 12px -6px color-mix(in srgb, var(--tc) 80%, #000); }
-.ap-bd i { position: absolute; right: -6px; top: -6px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--c-paper-card); color: var(--c-ink); border: 2px solid var(--tc); font: 800 11px/1 "Figures", "Public Sans", system-ui, sans-serif; font-style: normal; }
+.ap-bd i { position: absolute; right: -6px; top: -6px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--c-paper-card); color: var(--c-ink); border: 2px solid var(--tc); font: 800 11px/1 "Public Sans", system-ui, sans-serif; font-style: normal; }
 .ap-st b { padding: 0 16px; font: 700 18px/1.25 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); text-wrap: balance; }
 .ap-st-p { padding: 0 16px; font: 400 14px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .ap-ctl { display: flex; justify-content: center; margin-top: 12px; }
@@ -73,7 +73,7 @@
 .sc-page { transform: translate(var(--tx), var(--ty)); }
 .ap-limit { display: flex; align-items: center; gap: 14px; margin-top: 22px; padding: 14px 18px; border-radius: 16px; background: color-mix(in srgb, #E0367A 8%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, #E0367A 28%, var(--c-hairline)); }
 .ap-limit-ico { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 12px; background: color-mix(in srgb, #E0367A 16%, var(--c-paper-card)); color: #B42A63; }
-.ap-limit b { display: block; font: 700 16px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.ap-limit b { display: block; font: 700 16px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .ap-limit span:not(.ap-limit-ico) { font: 400 14px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 @media (max-width: 1000px) {
   .ap-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -96,10 +96,10 @@ button.ap-person { cursor: pointer; transition: transform 0.25s var(--ease-out),
 button.ap-person:hover { transform: translateY(-2px); border-color: var(--pc); box-shadow: var(--shadow-2); }
 button.ap-person:focus-visible { outline: 3px solid var(--c-brand); outline-offset: 2px; }
 .ap-who { flex: 1 1 auto; display: grid; gap: 2px; min-width: 0; }
-.ap-who b { font: 700 14.5px/1.25 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.ap-who b { font: 700 14.5px/1.25 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .ap-who small { display: flex; align-items: center; gap: 6px; font: 500 12px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .ap-who small i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-.ap-role { flex: none; margin-left: auto; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--pc) 14%, var(--c-paper-card)); font: 800 11px/1.5 "Figures", "Public Sans", system-ui, sans-serif; font-style: normal; color: color-mix(in srgb, var(--pc) 70%, var(--c-ink)); white-space: nowrap; }
+.ap-role { flex: none; margin-left: auto; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--pc) 14%, var(--c-paper-card)); font: 800 11px/1.5 "Public Sans", system-ui, sans-serif; font-style: normal; color: color-mix(in srgb, var(--pc) 70%, var(--c-ink)); white-space: nowrap; }
 .ap-role[data-chair="1"] { background: color-mix(in srgb, var(--pc) 85%, #1B2A44); color: #fff; }
 @media (prefers-reduced-motion: reduce) { .ap-st, .ap-rules li, button.ap-person { transition: none; } .ap-steps li .ap-scene * { animation: none !important; } }
 

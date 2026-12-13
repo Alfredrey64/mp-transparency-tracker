@@ -23,15 +23,15 @@
 /* Three rows: the name above the middle of the banner, the donor count exactly on the middle (where the red bar of the St George's cross runs, and at the same height on every banner so they all line up), the leader below. */
 .pf-title { align-self: stretch; display: grid; grid-template-rows: 1fr 22px 1fr; min-width: 0; }
 .pf-name { align-self: end; padding: 14px 0 7px; font: 700 clamp(24px, 3vw, 31px)/1.1 "Figures", "Newsreader", Georgia, serif; letter-spacing: -0.01em; text-wrap: balance; position: relative; z-index: 2; }
-.pf-meta { position: absolute; z-index: 2; left: 24px; top: 50%; transform: translateY(-50%); font: 600 14.5px/22px "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--on) 92%, transparent); }
-.pf-led { grid-row: 3; align-self: start; padding: 7px 0 14px; position: relative; z-index: 2; font: 600 13.5px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--on) 84%, transparent); }
+.pf-meta { position: absolute; z-index: 2; left: 24px; top: 50%; transform: translateY(-50%); font: 600 14.5px/22px "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--on) 92%, transparent); }
+.pf-led { grid-row: 3; align-self: start; padding: 7px 0 14px; position: relative; z-index: 2; font: 600 13.5px/1.3 "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--on) 84%, transparent); }
 .pf-led b { font: 700 16px/1.3 "Figures", "Newsreader", Georgia, serif; color: var(--on); margin-left: 2px; }
 /* the total sits on a solid plate in a darker (or, on a bright banner, lighter) shade of the party colour, so it reads cleanly whatever the flag is doing behind it */
 .pf-sum { position: relative; z-index: 2; display: grid; justify-items: center; text-align: center; gap: 2px; min-width: 150px; padding: 10px 16px 11px; border-radius: 16px; background: color-mix(in srgb, var(--b1) 72%, #000); border: 1px solid color-mix(in srgb, var(--on) 28%, transparent); box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.55); }
 .pf-card[data-dark="1"] .pf-sum { background: color-mix(in srgb, var(--b1) 38%, #fff); }
-.pf-sum small { font: 700 11px/1.2 "Figures", "Public Sans", system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: color-mix(in srgb, var(--on) 82%, transparent); }
+.pf-sum small { font: 700 11px/1.2 "Public Sans", system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: color-mix(in srgb, var(--on) 82%, transparent); }
 .pf-sum b { font: 700 clamp(28px, 3.6vw, 38px)/1.02 "Figures", "Newsreader", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; color: var(--on); }
-.pf-sum em { font: 600 13px/1.2 "Figures", "Public Sans", system-ui, sans-serif; font-style: normal; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--on) 84%, transparent); }
+.pf-sum em { font: 600 13px/1.2 "Public Sans", system-ui, sans-serif; font-style: normal; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--on) 84%, transparent); }
 /* the arrow sits beside the total, on the same middle line of the banner as the donor count */
 .pf-chev { position: relative; z-index: 2; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--on) 16%, transparent); border: 1px solid color-mix(in srgb, var(--on) 36%, transparent); flex-shrink: 0; transition: transform 0.3s var(--ease-out, ease-out), background-color 0.2s; }
 .pf-chev::before { content: ""; width: 8px; height: 8px; border: solid var(--on); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
@@ -60,29 +60,29 @@
 .pf-donor { display: block; overflow: hidden; border: 1px solid color-mix(in srgb, var(--c) 20%, var(--c-hairline)); border-radius: 16px; background: var(--c-paper-card); box-shadow: 0 1px 2px rgba(10, 20, 36, 0.05); }
 .pf-d-head { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 18px; background: linear-gradient(100deg, color-mix(in srgb, var(--c) 14%, var(--c-paper-card)), color-mix(in srgb, var(--c) 4%, var(--c-paper-card))); border-bottom: 1px solid color-mix(in srgb, var(--c) 18%, var(--c-hairline)); }
 .pf-d-av { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--c-paper-card); border: 1.5px solid color-mix(in srgb, var(--c) 50%, transparent); font: 700 16px/1 "Figures", "Newsreader", Georgia, serif; letter-spacing: 0.02em; color: var(--c-ink); }
-.pf-d-av i { position: absolute; right: -5px; bottom: -4px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; display: grid; place-items: center; border-radius: 999px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); font: 700 11px/1 "Figures", "Public Sans", system-ui, sans-serif; font-style: normal; font-variant-numeric: lining-nums tabular-nums; color: var(--c-ink-soft); }
+.pf-d-av i { position: absolute; right: -5px; bottom: -4px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; display: grid; place-items: center; border-radius: 999px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); font: 700 11px/1 "Public Sans", system-ui, sans-serif; font-style: normal; font-variant-numeric: lining-nums tabular-nums; color: var(--c-ink-soft); }
 .pf-d-top { display: flex; align-items: center; justify-content: space-between; gap: 6px 18px; min-width: 0; }
 .pf-d-who { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
 .pf-d-name { font: 700 19px/1.25 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); overflow-wrap: anywhere; }
-.pf-d-tag { flex-shrink: 0; padding: 3px 10px; border-radius: 999px; font: 800 11px/1.3 "Figures", "Public Sans", system-ui, sans-serif; letter-spacing: 0.05em; text-transform: uppercase; }
+.pf-d-tag { flex-shrink: 0; padding: 3px 10px; border-radius: 999px; font: 800 11px/1.3 "Public Sans", system-ui, sans-serif; letter-spacing: 0.05em; text-transform: uppercase; }
 .pf-d-amt { display: grid; justify-items: end; gap: 1px; flex-shrink: 0; text-align: right; }
 .pf-d-amt b { font: 700 20px/1.2 "Figures", "Newsreader", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; color: var(--c-ink); white-space: nowrap; }
-.pf-d-amt small { font: 600 12px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.pf-d-amt small { font: 600 12px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .pf-d-body { display: grid; gap: 12px; min-width: 0; padding: 14px 18px 18px; }
 .pf-d-bar { display: block; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--c) 14%, var(--c-paper-sunk, #eef1f6)); overflow: hidden; }
 .pf-d-bar u { display: block; height: 100%; border-radius: 3px; background: var(--c); text-decoration: none; }
-.pf-d-desc { margin: 0; max-width: 78ch; padding: 11px 14px 12px; border-left: 3px solid var(--c); border-radius: 4px 12px 12px 4px; background: color-mix(in srgb, var(--c) 6%, var(--c-paper-card)); font: 400 14.5px/1.65 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
-.pf-d-src { display: inline-block; margin-left: 8px; padding: 1px 9px; border: 1px solid var(--c-hairline); border-radius: 999px; background: var(--c-paper-card); font: 700 12px/1.6 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-brand-deep, var(--c-brand)); text-decoration: none; white-space: nowrap; }
+.pf-d-desc { margin: 0; max-width: 78ch; padding: 11px 14px 12px; border-left: 3px solid var(--c); border-radius: 4px 12px 12px 4px; background: color-mix(in srgb, var(--c) 6%, var(--c-paper-card)); font: 400 14.5px/1.65 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.pf-d-src { display: inline-block; margin-left: 8px; padding: 1px 9px; border: 1px solid var(--c-hairline); border-radius: 999px; background: var(--c-paper-card); font: 700 12px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-brand-deep, var(--c-brand)); text-decoration: none; white-space: nowrap; }
 .pf-d-src:hover { border-color: var(--c-brand-deep, var(--c-brand)); }
 .pf-d-more { display: grid; gap: 10px; }
 .pf-d-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 1px; margin: 0; border: 1px solid var(--c-hairline); border-radius: 12px; overflow: hidden; background: var(--c-hairline); }
 .pf-d-facts > div { display: grid; gap: 2px; padding: 9px 14px 10px; background: var(--c-paper-card); }
-.pf-d-facts dt { font: 700 10.5px/1.2 "Figures", "Public Sans", system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-ink-soft); }
-.pf-d-facts dd { margin: 0; font: 700 15px/1.3 "Figures", "Public Sans", system-ui, sans-serif; font-variant-numeric: lining-nums tabular-nums; color: var(--c-ink); }
-.pf-d-also { margin: 0; max-width: 78ch; font: 400 14px/1.6 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.pf-d-facts dt { font: 700 10.5px/1.2 "Public Sans", system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-ink-soft); }
+.pf-d-facts dd { margin: 0; font: 700 15px/1.3 "Public Sans", system-ui, sans-serif; font-variant-numeric: lining-nums tabular-nums; color: var(--c-ink); }
+.pf-d-also { margin: 0; max-width: 78ch; font: 400 14px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .pf-d-also b { font-weight: 700; color: var(--c-ink); }
 .pf-d-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
-.pf-d-links a { display: inline-flex; align-items: center; padding: 7px 14px; border: 1px solid var(--c-hairline); border-radius: 999px; font: 700 13px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-brand-deep, var(--c-brand)); text-decoration: none; }
+.pf-d-links a { display: inline-flex; align-items: center; padding: 7px 14px; border: 1px solid var(--c-hairline); border-radius: 999px; font: 700 13px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-brand-deep, var(--c-brand)); text-decoration: none; }
 .pf-d-links a:hover { border-color: var(--c-brand-deep, var(--c-brand)); background: color-mix(in srgb, var(--c-brand) 6%, transparent); }
 @media (max-width: 560px) {
   .pf-donors { padding: 12px 12px 14px; }

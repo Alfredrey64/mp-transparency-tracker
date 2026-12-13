@@ -3,7 +3,7 @@
 .cm-ledger > div { display: grid; grid-template-rows: 34px 52px auto 1fr; align-items: start; gap: 2px; padding: 20px 22px 18px; background: linear-gradient(160deg, #123058, #0C2142); color: #fff; position: relative; }
 .cm-led-icon { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--lc) 30%, transparent); color: #fff; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--lc) 70%, transparent); }
 .cm-ledger > div > b { font: 700 clamp(34px, 4vw, 44px)/52px "Figures", "Newsreader", Georgia, serif; color: #fff; letter-spacing: -0.015em; align-self: end; }
-.cm-led-label { font: 600 13.5px/1.35 "Figures", "Public Sans", system-ui, sans-serif; color: rgba(255, 255, 255, 0.78); padding-top: 4px; }
+.cm-led-label { font: 600 13.5px/1.35 "Public Sans", system-ui, sans-serif; color: rgba(255, 255, 255, 0.78); padding-top: 4px; }
 .cm-led-bar { display: flex; gap: 2px; align-self: end; height: 6px; border-radius: 3px; overflow: hidden; background: rgba(255, 255, 255, 0.12); margin-top: 10px; }
 .cm-led-bar > i { display: block; width: 100%; transform-origin: left center; animation: cmGrow 1s var(--ease-out) calc(var(--i, 0) * 120ms + 200ms) backwards; }
 .cm-led-split > i { width: auto; flex-basis: 0; }
@@ -24,28 +24,28 @@
 .cm-card:hover .cm-name, .cm-card[data-open="1"] .cm-name { color: color-mix(in srgb, var(--hc) 65%, var(--c-ink)); }
 .cm-card-btn { display: flex; flex-direction: column; flex: 1; gap: 14px; width: 100%; box-sizing: border-box; padding: 16px 18px 18px; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; color: inherit; }
 .cm-band { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.cm-house { display: inline-flex; align-items: center; gap: 7px; font: 800 12.5px "Figures", "Public Sans", system-ui, sans-serif; letter-spacing: 0.03em; color: color-mix(in srgb, var(--hs) 82%, var(--c-ink)); }
+.cm-house { display: inline-flex; align-items: center; gap: 7px; font: 800 12.5px "Public Sans", system-ui, sans-serif; letter-spacing: 0.03em; color: color-mix(in srgb, var(--hs) 82%, var(--c-ink)); }
 .cm-house i { width: 9px; height: 9px; border-radius: 50%; background: var(--hs); }
-.cm-inq { padding: 3px 11px; border-radius: 999px; background: color-mix(in srgb, var(--hc) 11%, transparent); font: 700 12px "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--hs) 78%, var(--c-ink)); }
+.cm-inq { padding: 3px 11px; border-radius: 999px; background: color-mix(in srgb, var(--hc) 11%, transparent); font: 700 12px "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--hs) 78%, var(--c-ink)); }
 .cm-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; min-height: 2.44em; font: 800 20px/1.22 "Figures", "Newsreader", Georgia, serif; letter-spacing: -0.01em; color: var(--c-ink); }
 .cm-head { display: flex; align-items: flex-start; gap: 12px; }
 .cm-ico { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--hc) 11%, var(--c-paper-card)); color: var(--hs); transition: background 0.25s ease, color 0.25s ease; }
 .cm-card:hover .cm-ico, .cm-card[data-open="1"] .cm-ico { background: var(--hs); color: #fff; }
 .cm-chair { display: flex; align-items: center; gap: 9px; padding-top: 12px; border-top: 1px solid var(--c-hairline); }
 .cm-chair-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; }
-.cm-chair-text { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 7px; font: 500 13px/1.35 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.cm-chair-text { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 7px; font: 500 13px/1.35 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .cm-chair-text strong { font-size: 14px; color: var(--c-ink); }
 .cm-mem { display: grid; gap: 9px; margin-top: auto; }
-.cm-mem-n { font: 500 13px/1 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.cm-mem-n { font: 500 13px/1 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .cm-mem-n b { margin-right: 2px; font: 700 22px/1 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); font-variant-numeric: lining-nums tabular-nums; }
 .cm-seats { display: flex; flex-wrap: wrap; gap: 6px; }
 .cm-seat { display: block; box-sizing: border-box; width: 15px; height: 15px; border-radius: 50%; }
 .cm-seat[data-chair="1"] { box-shadow: 0 0 0 2px var(--c-paper-card), 0 0 0 4px var(--c-ink); margin: 2px; }
-.cm-parties { display: flex; flex-wrap: wrap; gap: 3px 12px; font: 500 12.5px/1.4 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.cm-parties { display: flex; flex-wrap: wrap; gap: 3px 12px; font: 500 12.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .cm-parties > span { display: inline-flex; align-items: center; gap: 6px; }
 .cm-parties i { width: 8px; height: 8px; border-radius: 50%; }
-.cm-parties b { font: 700 12.5px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); font-variant-numeric: tabular-nums; }
-.cm-more { align-self: flex-start; padding: 6px 14px; border-radius: 999px; background: color-mix(in srgb, var(--hc) 12%, transparent); font: 700 12.5px "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--hc) 78%, var(--c-ink)); transition: background-color 0.2s ease; }
+.cm-parties b { font: 700 12.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink); font-variant-numeric: tabular-nums; }
+.cm-more { align-self: flex-start; padding: 6px 14px; border-radius: 999px; background: color-mix(in srgb, var(--hc) 12%, transparent); font: 700 12.5px "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--hc) 78%, var(--c-ink)); transition: background-color 0.2s ease; }
 .cm-card-btn:hover .cm-more { background: color-mix(in srgb, var(--hc) 22%, transparent); }
 .cm-card-btn:focus-visible { outline: 3px solid var(--hc); outline-offset: -3px; border-radius: 18px; }
 @media (prefers-reduced-motion: reduce) { .cm-ico { transition: none; } }

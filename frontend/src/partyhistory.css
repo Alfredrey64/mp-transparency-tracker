@@ -5,29 +5,29 @@
 /* The chart of how long each party has existed: graph-paper bands every fifty years, a bar for each party that runs to today, a dot at every step in its story */
 .ph-tree { display: grid; gap: 18px; padding: clamp(18px, 3vw, 28px); border-radius: 24px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1); }
 .ph-tree-head h2 { font: 700 clamp(24px, 3vw, 30px)/1.15 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
-.ph-tree-head p { margin: 6px 0 0; max-width: 680px; font: 400 15px/1.55 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.ph-tree-head p { margin: 6px 0 0; max-width: 680px; font: 400 15px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .ph-chart { position: relative; padding: 30px 0 34px; }
 .ph-grid { position: absolute; top: 0; bottom: 0; left: 232px; right: 0; pointer-events: none; }
 .ph-grid i { position: absolute; top: 24px; bottom: 0; background: color-mix(in srgb, var(--c-ink) 4.5%, transparent); }
 .ph-grid u { position: absolute; top: 18px; bottom: 0; width: 1px; background: color-mix(in srgb, var(--c-ink) 14%, transparent); text-decoration: none; }
-.ph-grid u span { position: absolute; top: -18px; left: 0; transform: translateX(-50%); font: 700 12.5px/1 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); font-variant-numeric: tabular-nums; }
+.ph-grid u span { position: absolute; top: -18px; left: 0; transform: translateX(-50%); font: 700 12.5px/1 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); font-variant-numeric: tabular-nums; }
 .ph-grid u:first-of-type span { transform: none; }
 .ph-today { position: absolute; top: 18px; bottom: 4px; width: 0; border-left: 2px dashed var(--c-ink); opacity: 0.75; }
-.ph-today span { position: absolute; bottom: -30px; right: -22px; padding: 3px 9px; border-radius: 999px; background: var(--c-ink); color: var(--c-paper-card); font: 800 11.5px/1.2 "Figures", "Public Sans", system-ui, sans-serif; letter-spacing: 0.03em; }
+.ph-today span { position: absolute; bottom: -30px; right: -22px; padding: 3px 9px; border-radius: 999px; background: var(--c-ink); color: var(--c-paper-card); font: 800 11.5px/1.2 "Public Sans", system-ui, sans-serif; letter-spacing: 0.03em; }
 .ph-rows { position: relative; list-style: none; margin: 0; padding: 0; display: grid; }
 .ph-row { display: grid; grid-template-columns: 232px minmax(0, 1fr); align-items: center; min-height: 52px; border-top: 1px solid color-mix(in srgb, var(--c-ink) 7%, transparent); transition: background 0.2s; }
 .ph-row:first-child { border-top: 0; }
 @media (hover: hover) { .ph-row:hover { background: color-mix(in srgb, var(--fill) 8%, transparent); } }
 .ph-who { display: grid; gap: 1px; padding: 6px 14px 6px 14px; min-width: 0; border-left: 5px solid var(--fill); }
-.ph-who b { font: 700 14.5px/1.25 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
-.ph-who span { font: 600 12.5px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); font-variant-numeric: tabular-nums; }
+.ph-who b { font: 700 14.5px/1.25 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.ph-who span { font: 600 12.5px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); font-variant-numeric: tabular-nums; }
 .ph-track { position: relative; height: 52px; }
 .ph-seg { position: absolute; top: 13px; bottom: 13px; display: flex; align-items: center; min-width: 6px; padding: 0 12px 0 14px; box-sizing: border-box; overflow: hidden; color: var(--c-ink); transform-origin: left; background: linear-gradient(90deg, color-mix(in srgb, var(--fill) calc(26% + var(--k) * 12%), #fff), color-mix(in srgb, var(--fill) calc(42% + var(--k) * 12%), #fff)); border-radius: 0; animation: phGrow 0.9s var(--ease-out, ease-out) calc(var(--r, 0) * 70ms + var(--k) * 150ms + 150ms) backwards; }
 .ph-seg[data-first="1"] { border-radius: 999px 0 0 999px; }
 .ph-seg[data-last="1"] { color: var(--on); background: linear-gradient(90deg, color-mix(in srgb, var(--fill) 82%, #fff), var(--fill)); border-radius: 0 999px 999px 0; box-shadow: 0 6px 14px -8px var(--fill); }
 .ph-seg[data-first="1"][data-last="1"] { border-radius: 999px; }
 .ph-seg + .ph-seg { margin-left: 2px; }
-.ph-seg em { display: none; font: 700 12.5px/1 "Figures", "Public Sans", system-ui, sans-serif; font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ph-seg em { display: none; font: 700 12.5px/1 "Public Sans", system-ui, sans-serif; font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ph-seg[data-m="1"] em { display: block; }
 @media (min-width: 701px) { .ph-seg[data-m="1"] em { display: none; } .ph-seg[data-d="1"] em { display: block; } }
 .ph-dot { position: absolute; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; box-sizing: border-box; border-radius: 50%; background: #fff; border: 3px solid var(--fill); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); animation: phPop 0.5s var(--ease-out) calc(var(--r, 0) * 70ms + var(--k) * 150ms + 350ms) backwards; }
@@ -59,20 +59,20 @@
 .ph-title > * { transition: transform 0.7s var(--ease-out, ease-out), opacity 0.7s ease-out; transition-delay: calc(var(--s, 0) * 110ms + 150ms); }
 .ph-card:not([data-go="1"]) .ph-title > * { transform: translateY(14px); opacity: 0; }
 .ph-title h3 { --s: 0; font: 700 clamp(30px, 3.4vw, 38px)/1.08 "Figures", "Newsreader", Georgia, serif; color: var(--on); text-wrap: balance; letter-spacing: -0.01em; }
-.ph-ideology { --s: 1; margin: 0; font: 600 16px/1.35 "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--on) 90%, transparent); }
-.ph-led { --s: 2; margin: 8px 0 0; font: 600 14px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--on) 86%, transparent); }
+.ph-ideology { --s: 1; margin: 0; font: 600 16px/1.35 "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--on) 90%, transparent); }
+.ph-led { --s: 2; margin: 8px 0 0; font: 600 14px/1.3 "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--on) 86%, transparent); }
 .ph-led b { display: block; font: 700 23px/1.2 "Figures", "Newsreader", Georgia, serif; color: var(--on); }
 .ph-chips { --s: 3; list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.ph-chips li { padding: 7px 14px; border-radius: 999px; background: color-mix(in srgb, var(--on) 14%, transparent); border: 1px solid color-mix(in srgb, var(--on) 34%, transparent); font: 600 14px/1.2 "Figures", "Public Sans", system-ui, sans-serif; color: var(--on); white-space: nowrap; }
+.ph-chips li { padding: 7px 14px; border-radius: 999px; background: color-mix(in srgb, var(--on) 14%, transparent); border: 1px solid color-mix(in srgb, var(--on) 34%, transparent); font: 600 14px/1.2 "Public Sans", system-ui, sans-serif; color: var(--on); white-space: nowrap; }
 .ph-chips b { font: 800 18px/1 "Figures", "Newsreader", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; margin-right: 3px; }
 
 /* the leader: an arched frame, so the portrait reads as a figure standing in a doorway of the party's colour */
 .ph-card:not([data-go="1"]) .ph-arch { transform: translateY(60px); opacity: 0; }
 
 .ph-body { display: grid; gap: 14px; padding: 18px 20px 20px; }
-.ph-founded { margin: 0; font: 800 12.5px/1 "Figures", "Public Sans", system-ui, sans-serif; letter-spacing: 0.05em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 82%, var(--c-ink)); }
-.ph-text { margin: 0; font: 400 15px/1.65 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
-.ph h4 { font: 800 12px/1.2 "Figures", "Public Sans", system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-ink-soft); }
+.ph-founded { margin: 0; font: 800 12.5px/1 "Public Sans", system-ui, sans-serif; letter-spacing: 0.05em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 82%, var(--c-ink)); }
+.ph-text { margin: 0; font: 400 15px/1.65 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.ph h4 { font: 800 12px/1.2 "Public Sans", system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-ink-soft); }
 
 /* How it got here: a chain of arrow-shaped steps, one for each name, pale at the start and the party's own colour at the end. They slide in one after another, a glint then
    travels along the chain, and today's step glows. Rows of right-pointing arrows when the card is wide; a column of down-pointing ones when it is narrow. */
@@ -85,7 +85,7 @@
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), 50% 100%, 0 calc(100% - 22px)); }
 .ph-flow li:first-child .ph-node { border-radius: 14px 14px 0 0; }
 .ph-node time { font: 800 21px/1.1 "Figures", "Newsreader", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; color: color-mix(in srgb, var(--c) 85%, var(--c-ink)); }
-.ph-node b { font: 700 14.5px/1.25 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); text-wrap: balance; overflow-wrap: break-word; hyphens: manual; }
+.ph-node b { font: 700 14.5px/1.25 "Public Sans", system-ui, sans-serif; color: var(--c-ink); text-wrap: balance; overflow-wrap: break-word; hyphens: manual; }
 .ph-join { white-space: nowrap; }
 .ph-node b i { display: inline-block; width: 18px; height: 18px; margin-right: 6px; border-radius: 50%; background: var(--c); vertical-align: -3px; }
 .ph-node b i svg { display: block; width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
@@ -125,9 +125,9 @@
   .ph-arch { width: 108px; height: 138px; margin-right: 14px; border-radius: 54px 54px 0 0; }
   .ph-mono { font-size: 36px; }
 }
-.ph-credit { margin: 0; font: 400 12.5px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.ph-credit { margin: 0; font: 400 12.5px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 
-.ph-more { justify-self: start; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--c) 50%, var(--c-hairline)); background: color-mix(in srgb, var(--c) 7%, var(--c-paper-card)); color: color-mix(in srgb, var(--c) 78%, var(--c-ink)); font: 700 14px "Figures", "Public Sans", system-ui, sans-serif; cursor: pointer; }
+.ph-more { justify-self: start; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--c) 50%, var(--c-hairline)); background: color-mix(in srgb, var(--c) 7%, var(--c-paper-card)); color: color-mix(in srgb, var(--c) 78%, var(--c-ink)); font: 700 14px "Public Sans", system-ui, sans-serif; cursor: pointer; }
 .ph-more:hover { background: color-mix(in srgb, var(--c) 14%, var(--c-paper-card)); }
 .ph-more:focus-visible { outline: 3px solid var(--c-brand, #1E4FB8); outline-offset: 3px; }
 .ph-more i { width: 8px; height: 8px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 0.3s var(--ease-out, ease-out); }
@@ -143,9 +143,9 @@
 .ph-time li::before { content: ""; position: absolute; left: -26px; top: 4px; width: 17px; height: 17px; box-sizing: border-box; border-radius: 50%; background: var(--c-paper-card); border: 3.5px solid var(--c); }
 .ph-time li:last-child::before { background: var(--c); }
 .ph-time b { font: 800 17px/1.2 "Figures", "Newsreader", Georgia, serif; color: color-mix(in srgb, var(--c) 80%, var(--c-ink)); font-variant-numeric: lining-nums; }
-.ph-time span { font: 400 14.5px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.ph-time span { font: 400 14.5px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .ph-leaders { list-style: none; margin: 0; padding: 0 0 4px; display: flex; flex-wrap: wrap; gap: 8px; }
-.ph-leaders li { padding: 6px 14px; border-radius: 999px; background: color-mix(in srgb, var(--c) 12%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--c) 30%, var(--c-hairline)); font: 700 13.5px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--c) 75%, var(--c-ink)); }
+.ph-leaders li { padding: 6px 14px; border-radius: 999px; background: color-mix(in srgb, var(--c) 12%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--c) 30%, var(--c-hairline)); font: 700 13.5px/1.3 "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--c) 75%, var(--c-ink)); }
 
 /* On a phone each row's name sits above its bar, and the card's number and name stack */
 @media (max-width: 700px) {

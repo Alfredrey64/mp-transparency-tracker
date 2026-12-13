@@ -7,22 +7,22 @@
 .en-list > li:nth-child(even) .en-row { background: color-mix(in srgb, var(--c-ink) 3%, var(--c-paper-card)); }
 .en-row:hover { box-shadow: var(--shadow-2), 0 0 0 3px color-mix(in srgb, var(--ec) 16%, transparent); transform: translateY(-1px); }
 .en-row:active { transform: none; }
-.en-when { min-width: 68px; padding: 7px 8px; border-radius: 10px; background: color-mix(in srgb, var(--sc, var(--ec)) 14%, var(--c-paper)); box-shadow: inset 0 -3px 0 var(--sc, transparent); text-align: center; font: 700 13.5px/1.25 "Figures", "Public Sans", system-ui, sans-serif; font-variant-numeric: lining-nums tabular-nums; color: var(--c-ink); }
+.en-when { min-width: 68px; padding: 7px 8px; border-radius: 10px; background: color-mix(in srgb, var(--sc, var(--ec)) 14%, var(--c-paper)); box-shadow: inset 0 -3px 0 var(--sc, transparent); text-align: center; font: 700 13.5px/1.25 "Public Sans", system-ui, sans-serif; font-variant-numeric: lining-nums tabular-nums; color: var(--c-ink); }
 .en-when[data-empty="1"] { background: none; font-weight: 500; font-size: 12px; color: var(--c-ink-soft); }
 .en-when b { display: block; font-size: 11px; font-weight: 700; color: var(--c-ink-soft); }
 .en-body { display: grid; gap: 4px; min-width: 0; }
-.en-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; font: 600 12.5px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.en-meta em { font: 700 11.5px "Figures", "Public Sans", system-ui, sans-serif; font-style: normal; padding: 2px 9px; border-radius: 6px; color: #fff; background: var(--house-commons); }
+.en-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; font: 600 12.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.en-meta em { font: 700 11.5px "Public Sans", system-ui, sans-serif; font-style: normal; padding: 2px 9px; border-radius: 6px; color: #fff; background: var(--house-commons); }
 .en-meta em[data-house="Lords"] { background: var(--house-lords); }
 .en-meta em[data-house="Joint"] { background: #5B6784; }
 .en-body b { font: 700 16.5px/1.4 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); overflow-wrap: anywhere; }
-.en-body small { font: 400 13.5px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.en-body small { font: 400 13.5px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .en-go { width: 16px; height: 16px; background: var(--c-ink-soft); -webkit-mask: var(--en-chev) center / contain no-repeat; mask: var(--en-chev) center / contain no-repeat; opacity: 0.7; transition: transform 0.18s var(--ease-out); }
 .en-row:hover .en-go { transform: translateX(3px); opacity: 1; }
 
 .en-bands { display: grid; gap: 22px; }
-.en-band h3, .en-day h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; padding-bottom: 8px; border-bottom: 2px solid var(--c-hairline); font: 700 15px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
-.en-band h3 span, .en-day h3 span { padding: 1px 9px; border-radius: 999px; background: color-mix(in srgb, var(--c-ink-soft) 14%, transparent); font: 700 12px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.en-band h3, .en-day h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; padding-bottom: 8px; border-bottom: 2px solid var(--c-hairline); font: 700 15px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.en-band h3 span, .en-day h3 span { padding: 1px 9px; border-radius: 999px; background: color-mix(in srgb, var(--c-ink-soft) 14%, transparent); font: 700 12px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .en-days { display: grid; gap: 26px; margin-top: 4px; }
 .en-day h3 { font: 700 18px "Figures", "Newsreader", Georgia, serif; }
 
@@ -30,24 +30,24 @@
 .en-box { --ec: #5A4FCF; width: min(640px, 100%); max-height: calc(100dvh - 88px); overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 20px 24px 26px; border-radius: 24px; background: var(--c-paper-card); color: var(--c-ink); border: 1px solid var(--c-hairline); border-top: 8px solid var(--ec); box-shadow: var(--shadow-3); outline: none; display: grid; gap: 16px; animation: enRise 0.22s var(--ease-out) both; }
 .en-box[data-house="Commons"] { --ec: var(--house-commons); } .en-box[data-house="Lords"] { --ec: var(--house-lords); } .en-box[data-house="Joint"] { --ec: #5B6784; }
 .en-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.en-label { margin: 0; padding: 3px 12px; border-radius: 999px; background: color-mix(in srgb, var(--ec) 14%, transparent); font: 700 13px "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--ec) 78%, var(--c-ink)); width: fit-content; }
-.en-x, .en-back { min-height: 44px; border-radius: 999px; border: 1px solid var(--c-hairline); background: var(--c-paper); color: var(--c-ink); cursor: pointer; font: 700 14px "Figures", "Public Sans", system-ui, sans-serif; }
+.en-label { margin: 0; padding: 3px 12px; border-radius: 999px; background: color-mix(in srgb, var(--ec) 14%, transparent); font: 700 13px "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--ec) 78%, var(--c-ink)); width: fit-content; }
+.en-x, .en-back { min-height: 44px; border-radius: 999px; border: 1px solid var(--c-hairline); background: var(--c-paper); color: var(--c-ink); cursor: pointer; font: 700 14px "Public Sans", system-ui, sans-serif; }
 .en-x { display: grid; place-items: center; width: 44px; padding: 0; }
 .en-back { padding: 0 16px; }
 .en-box h2 { margin: 0; font: 700 clamp(21px, 4vw, 26px)/1.25 "Figures", "Newsreader", Georgia, serif; overflow-wrap: anywhere; outline: none; }
-.en-box h3 { margin: 0 0 4px; font: 700 14px "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--ec) 75%, var(--c-ink)); }
-.en-box section p, .en-box > p, .en-points { margin: 0; font: 400 15.5px/1.65 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.en-box h3 { margin: 0 0 4px; font: 700 14px "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--ec) 75%, var(--c-ink)); }
+.en-box section p, .en-box > p, .en-points { margin: 0; font: 400 15.5px/1.65 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .en-box .en-sub { margin-top: 8px; font-size: 13.5px; color: var(--c-ink-soft); }
 .en-points { padding-left: 20px; margin-top: 8px; display: grid; gap: 4px; }
 .en-facts { margin: 0; display: grid; gap: 8px 22px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); padding: 12px 14px; border-radius: 14px; background: var(--c-paper); border: 1px solid var(--c-hairline); }
-.en-facts dt { font: 700 12px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.en-facts dd { margin: 1px 0 0; font: 600 14.5px/1.4 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); overflow-wrap: anywhere; }
+.en-facts dt { font: 700 12px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.en-facts dd { margin: 1px 0 0; font: 600 14.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink); overflow-wrap: anywhere; }
 .en-stages, .en-dates { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .en-stages li { display: grid; gap: 2px; padding-left: 12px; border-left: 3px solid var(--ec); }
-.en-stages b { font: 700 14.5px/1.4 "Figures", "Public Sans", system-ui, sans-serif; }
-.en-stages span, .en-dates li { font: 400 14.5px/1.55 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.en-stages b { font: 700 14.5px/1.4 "Public Sans", system-ui, sans-serif; }
+.en-stages span, .en-dates li { font: 400 14.5px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .en-dates li { padding-left: 12px; border-left: 3px solid var(--ec); color: var(--c-ink); }
-.en-link a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--c-brand); color: #fff; font: 700 14.5px "Figures", "Public Sans", system-ui, sans-serif; text-decoration: none; }
+.en-link a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--c-brand); color: #fff; font: 700 14.5px "Public Sans", system-ui, sans-serif; text-decoration: none; }
 .en-link a:hover { filter: brightness(1.08); }
 .en-box .en-list { gap: 10px; }
 @keyframes enFade { from { opacity: 0; } }
@@ -65,7 +65,7 @@
   .en-when b { display: inline; }
 }
 @media (prefers-reduced-motion: reduce) { .en-layer, .en-box { animation: none; } .en-row, .en-go { transition: none; } .en-row:hover { transform: none; } }
-.en-more { margin-top: 14px; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1.5px solid var(--c-hairline); background: var(--c-paper-card); color: var(--c-ink); font: 700 14px "Figures", "Public Sans", system-ui, sans-serif; cursor: pointer; }
+.en-more { margin-top: 14px; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1.5px solid var(--c-hairline); background: var(--c-paper-card); color: var(--c-ink); font: 700 14px "Public Sans", system-ui, sans-serif; cursor: pointer; }
 .en-more:hover { border-color: var(--c-brand); background: color-mix(in srgb, var(--c-brand) 8%, var(--c-paper-card)); }
 
 /* Earlier and next-up entries on Today, and the four-week strip on Coming up. */
@@ -80,25 +80,25 @@
 .en-strip-line b { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--house-commons); border: 2px solid var(--c-paper-card); box-shadow: 0 0 0 1px var(--house-commons); }
 .en-strip-line b[data-house="Lords"] { background: var(--house-lords); box-shadow: 0 0 0 1px var(--house-lords); }
 .en-strip-days { position: relative; display: block; height: 12px; }
-.en-strip-days small { position: absolute; transform: translateX(-50%); font: 600 10px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); font-variant-numeric: lining-nums; }
+.en-strip-days small { position: absolute; transform: translateX(-50%); font: 600 10px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); font-variant-numeric: lining-nums; }
 @media (prefers-reduced-motion: no-preference) {
   .en-strip-line b { animation: enDot 0.4s var(--ease-out) calc(var(--k) * 45ms + 150ms) backwards; }
 }
 @keyframes enDot { from { opacity: 0; transform: scale(0.2); } }
 .en-day { scroll-margin-top: calc(var(--header-h, 64px) + 12px); }
-.en-day h3 em { padding: 1px 10px; border-radius: 999px; background: color-mix(in srgb, var(--c-brand) 14%, transparent); font: 700 12px "Figures", "Public Sans", system-ui, sans-serif; font-style: normal; color: var(--c-brand); }
+.en-day h3 em { padding: 1px 10px; border-radius: 999px; background: color-mix(in srgb, var(--c-brand) 14%, transparent); font: 700 12px "Public Sans", system-ui, sans-serif; font-style: normal; color: var(--c-brand); }
 .en-day[data-today="1"] h3 { border-bottom-color: var(--c-brand); }
 .en-day[data-today="1"] h3 em { background: var(--c-brand); color: #fff; }
 .en-daynav { display: flex; flex-wrap: wrap; gap: 8px; }
 .en-daynav button { display: inline-flex; align-items: baseline; gap: 5px; min-height: 44px; padding: 0 12px; border-radius: 14px; border: 1.5px solid var(--c-hairline); background: var(--c-paper-card); color: var(--c-ink); font: 800 16px "Figures", "Newsreader", Georgia, serif; font-variant-numeric: lining-nums; cursor: pointer; align-items: center; }
-.en-daynav button b { font: 700 11px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.en-daynav button span { padding: 0 7px; border-radius: 999px; background: color-mix(in srgb, var(--c-ink-soft) 16%, transparent); font: 700 11.5px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.en-daynav button b { font: 700 11px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.en-daynav button span { padding: 0 7px; border-radius: 999px; background: color-mix(in srgb, var(--c-ink-soft) 16%, transparent); font: 700 11.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .en-daynav button:hover { border-color: var(--c-brand); background: color-mix(in srgb, var(--c-brand) 8%, var(--c-paper-card)); }
 
 /* The pictures at the top of a day's panel (components/story/DayDiagrams.jsx). */
 .dd { display: grid; gap: 12px; }
 .dd-houses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.dd-houses p { --hc: var(--house-commons); display: flex; align-items: center; gap: 12px; margin: 0; padding: 11px 14px; border-radius: 14px; background: var(--c-paper); border: 1px solid var(--c-hairline); font: 500 14.5px/1.4 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.dd-houses p { --hc: var(--house-commons); display: flex; align-items: center; gap: 12px; margin: 0; padding: 11px 14px; border-radius: 14px; background: var(--c-paper); border: 1px solid var(--c-hairline); font: 500 14.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .dd-houses p[data-house="Lords"] { --hc: var(--house-lords); }
 .dd-houses p > span:last-child { display: grid; gap: 1px; min-width: 0; }
 .dd-sw { flex: none; width: 30px; height: 30px; border-radius: 9px; border: 2px solid var(--hc); box-sizing: border-box; background: var(--hc); }
@@ -106,27 +106,27 @@
 .dd-houses p[data-s="off"] .dd-sw { background: none; border-color: var(--c-hairline); }
 .dd-card { margin: 0; padding: 13px 14px 14px; border-radius: 14px; background: var(--c-paper); border: 1px solid var(--c-hairline); min-width: 0; }
 .dd-card figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin-bottom: 10px; }
-.dd-card figcaption b { font: 700 14px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
-.dd-card figcaption span { font: 500 12.5px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.dd-card figcaption b { font: 700 14px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.dd-card figcaption span { font: 500 12.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .dd-bar { display: flex; gap: 2px; height: 14px; border-radius: 7px; overflow: hidden; }
 .dd-bar i { min-width: 6px; transform-origin: left; }
-.dd-legend { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px 16px; font: 500 13px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.dd-legend { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px 16px; font: 500 13px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .dd-legend li { display: inline-flex; align-items: center; gap: 6px; }
 .dd-legend li i { width: 10px; height: 10px; border-radius: 50%; }
 .dd-legend b { color: var(--c-ink); font-variant-numeric: lining-nums; }
 .dd-clock { container-type: inline-size; }
 .dd-plot { --row: 46px; --nw: 100px; --dw: 44px; display: grid; gap: 6px; }
 .dd-axis { position: relative; height: 16px; margin: 0 14px 0 calc(var(--nw) + var(--dw) / 2); }
-.dd-axis span { position: absolute; transform: translateX(-50%); font: 700 11px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); font-variant-numeric: lining-nums; white-space: nowrap; }
+.dd-axis span { position: absolute; transform: translateX(-50%); font: 700 11px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); font-variant-numeric: lining-nums; white-space: nowrap; }
 .dd-lane { display: grid; grid-template-columns: var(--nw) minmax(0, 1fr); align-items: stretch; }
-.dd-name { display: flex; align-items: center; padding-left: 9px; border-left: 4px solid var(--lc); border-radius: 3px 0 0 3px; font: 800 12.5px "Figures", "Public Sans", system-ui, sans-serif; color: var(--lc); }
+.dd-name { display: flex; align-items: center; padding-left: 9px; border-left: 4px solid var(--lc); border-radius: 3px 0 0 3px; font: 800 12.5px "Public Sans", system-ui, sans-serif; color: var(--lc); }
 .dd-track { position: relative; height: calc(var(--rows) * var(--row) + 4px); margin: 0 14px 0 calc(var(--dw) / 2); border-radius: 10px; background-color: color-mix(in srgb, var(--lc) 7%, var(--c-paper-card)); background-image: repeating-linear-gradient(to right, var(--c-hairline) 0 1px, transparent 1px calc(100% / var(--hrs))); }
 .dd-dot { position: absolute; top: calc(var(--r) * var(--row) + 6px); display: grid; justify-items: center; gap: 1px; width: var(--dw); margin-left: calc(var(--dw) / -2); padding: 0; border: 0; background: none; color: var(--c-ink); cursor: pointer; font: inherit; }
 .dd-dot i { width: 18px; height: 18px; border-radius: 50%; background: var(--lc); border: 3px solid var(--c-paper-card); box-shadow: 0 0 0 1.5px var(--lc); transition: transform 0.18s var(--ease-out); }
 .dd-dot:hover i, .dd-dot:focus-visible i { transform: scale(1.25); }
 .dd-dot:focus-visible { outline: 2px solid var(--c-brand); outline-offset: 1px; border-radius: 8px; }
-.dd-t { font: 700 10.5px "Figures", "Public Sans", system-ui, sans-serif; font-variant-numeric: lining-nums; white-space: nowrap; }
-.dd-note { margin: 10px 0 0; font: 400 12.5px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.dd-t { font: 700 10.5px "Public Sans", system-ui, sans-serif; font-variant-numeric: lining-nums; white-space: nowrap; }
+.dd-note { margin: 10px 0 0; font: 400 12.5px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 @container (max-width: 470px) {
   .dd-plot { --row: 30px; --nw: 82px; --dw: 26px; }
   .dd-axis span:nth-child(even) { display: none; }
@@ -146,16 +146,16 @@
 @keyframes ddPop { from { opacity: 0; transform: scale(0.4); } }
 
 /* A bill's row on Coming up: the stages due in the next four weeks as a ladder under the title (components/story/EntryRows.jsx). */
-.en-count { padding: 1px 9px; border-radius: 999px; background: color-mix(in srgb, var(--c-ink-soft) 14%, transparent); font: 700 11.5px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.en-count { padding: 1px 9px; border-radius: 999px; background: color-mix(in srgb, var(--c-ink-soft) 14%, transparent); font: 700 11.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .bl { position: relative; display: grid; gap: 7px; margin: 4px 0 2px; padding-left: 2px; max-width: 560px; }
 .bl::before { content: ""; position: absolute; left: 8px; top: 12px; bottom: 12px; width: 2px; border-radius: 1px; background: var(--c-hairline); }
 .bl-step { --hc: var(--house-commons); position: relative; display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: baseline; gap: 12px; }
 .bl-step[data-house="Lords"] { --hc: var(--house-lords); }
 .bl-step i { align-self: center; width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; background: var(--c-paper-card); border: 3.5px solid var(--hc); }
-.bl-what { font: 600 13.5px/1.4 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); overflow-wrap: anywhere; }
-.bl-what em { margin-right: 8px; font: 700 11.5px "Figures", "Public Sans", system-ui, sans-serif; font-style: normal; color: var(--hc); }
-.bl-when { font: 700 12.5px "Figures", "Public Sans", system-ui, sans-serif; font-variant-numeric: lining-nums; color: var(--c-ink-soft); white-space: nowrap; }
-.bl-more { padding-left: 26px; font: 500 12.5px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.bl-what { font: 600 13.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink); overflow-wrap: anywhere; }
+.bl-what em { margin-right: 8px; font: 700 11.5px "Public Sans", system-ui, sans-serif; font-style: normal; color: var(--hc); }
+.bl-when { font: 700 12.5px "Public Sans", system-ui, sans-serif; font-variant-numeric: lining-nums; color: var(--c-ink-soft); white-space: nowrap; }
+.bl-more { padding-left: 26px; font: 500 12.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 /* Phone: a bill row is one calm card. The date is the pill on top; the house and the subject share a line; the stages are a plain ladder (the house name is dropped from each step when they are all in one house, and the four-week strip is left to the page's calendar). */
 @media (max-width: 560px) {
   .en-row[data-kind="bill"] { border-left-width: 5px; gap: 8px 10px; }

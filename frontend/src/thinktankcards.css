@@ -20,7 +20,7 @@
 .tt-gauge-track::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 2px), rgba(255, 255, 255, 0.85) calc(20% - 2px) 20%); }
 .tt-gauge-fill { display: none; }
 .tt-gauge-mark { position: absolute; z-index: 1; top: 50%; left: var(--pos); width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: #fff; border: 5px solid var(--tc); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28); }
-.tt-gauge-ends { display: flex; justify-content: space-between; font: 700 11.5px/1.2 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.tt-gauge-ends { display: flex; justify-content: space-between; font: 700 11.5px/1.2 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .tt-card section { background: color-mix(in srgb, var(--tc) 4%, var(--c-paper-card)); }
 .tt-card h4 { display: flex; align-items: center; gap: 6px; color: color-mix(in srgb, var(--tc) 78%, var(--c-ink)); }
 .tt-card h4 svg { flex: none; }
@@ -51,7 +51,7 @@
 .tt-all > li { display: grid; gap: 10px; padding: 16px 18px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--tc) 30%, var(--c-hairline)); border-left: 7px solid var(--tc); background: var(--c-paper-card); }
 .tt-all h3 { display: flex; align-items: baseline; gap: 10px; margin: 0; color: var(--c-ink); }
 .tt-all h3 span { font: 800 28px/1 "Figures", "Newsreader", Georgia, serif; color: color-mix(in srgb, var(--tc) 72%, var(--c-ink)); }
-.tt-all h3 small { font: 700 13px/1.2 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.tt-all h3 small { font: 700 13px/1.2 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .tt-all p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--c-ink-soft); }
 .tt-all ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .tt-all ul li { padding: 5px 11px; border-radius: 999px; background: color-mix(in srgb, var(--tc) 10%, var(--c-paper-card)); font-size: 13.5px; line-height: 1.35; color: var(--c-ink); }

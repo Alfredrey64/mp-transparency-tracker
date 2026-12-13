@@ -5,7 +5,7 @@
 .hwk-track { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); padding-top: 2px; }
 .hwk-rail { position: absolute; left: calc(50% / var(--n)); right: calc(50% / var(--n)); top: 19px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--c) 18%, var(--c-hairline)); overflow: hidden; }
 .hwk-rail i { position: absolute; inset: 0; background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 70%, #fff)); transform-origin: left; transition: transform 0.55s cubic-bezier(0.22, 0.8, 0.24, 1); }
-.hwk-track > button { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 0 2px 4px; background: none; border: 0; cursor: pointer; color: var(--c-ink-soft); font: 600 12px/1.25 "Figures", "Public Sans", system-ui, sans-serif; text-align: center; min-width: 0; }
+.hwk-track > button { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 0 2px 4px; background: none; border: 0; cursor: pointer; color: var(--c-ink-soft); font: 600 12px/1.25 "Public Sans", system-ui, sans-serif; text-align: center; min-width: 0; }
 .hwk-node { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--c-paper-card); border: 2px solid color-mix(in srgb, var(--c) 45%, var(--c-hairline)); color: var(--cr); font: 700 13px "Figures", "IBM Plex Mono", monospace; transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.3s cubic-bezier(0.22, 0.8, 0.24, 1), box-shadow 0.3s; }
 .hwk-node svg { width: 15px; height: 15px; }
 .hwk-track > button:hover .hwk-node { border-color: var(--c); transform: scale(1.08); }
@@ -21,9 +21,9 @@
 .hwk-panel[data-dir="-1"] { animation-name: hwk-in-l; }
 @keyframes hwk-in-r { from { opacity: 0; transform: translateX(22px); } }
 @keyframes hwk-in-l { from { opacity: 0; transform: translateX(-22px); } }
-.hwk-count { position: relative; margin: 0 0 2px; font: 700 12.5px "Figures", "Public Sans", system-ui, sans-serif; color: var(--cr); }
+.hwk-count { position: relative; margin: 0 0 2px; font: 700 12.5px "Public Sans", system-ui, sans-serif; color: var(--cr); }
 .hwk-title { position: relative; margin: 0 0 10px; font: 700 clamp(24px, 3.4vw, 32px)/1.15 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
-.hwk-desc { position: relative; margin: 0; max-width: 720px; font: 400 15px/1.65 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hwk-desc { position: relative; margin: 0; max-width: 720px; font: 400 15px/1.65 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .hwk-visual { position: relative; }
 @media (min-width: 900px) {
   .hwk-panel[data-vis="1"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 36px; align-content: start; }
@@ -33,7 +33,7 @@
 }
 
 .hwk-controls { display: flex; flex-wrap: wrap; gap: 8px; }
-.hwk-btn { min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer; font: 700 14px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); background: transparent; border: 1px solid var(--c-hairline); transition: background 0.2s, border-color 0.2s, color 0.2s; }
+.hwk-btn { min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer; font: 700 14px "Public Sans", system-ui, sans-serif; color: var(--c-ink); background: transparent; border: 1px solid var(--c-hairline); transition: background 0.2s, border-color 0.2s, color 0.2s; }
 .hwk-btn:hover:not(:disabled) { border-color: var(--c); background: color-mix(in srgb, var(--c) 9%, transparent); }
 .hwk-btn:disabled { opacity: 0.4; cursor: default; }
 .hwk-btn.hwk-primary { background: var(--c); border-color: var(--c); color: #fff; }
@@ -55,7 +55,7 @@
 .hwk-layer-head { display: flex; align-items: center; gap: 14px; }
 .hwk-layer-n { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--c); color: #fff; font: 800 19px "Figures", "Newsreader", Georgia, serif; box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 18%, transparent); }
 .hwk-layer-title { margin: 0; font: 700 clamp(21px, 2.6vw, 26px)/1.15 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
-.hwk-layer-tag { margin: 3px 0 0; font: 600 13px/1.35 "Figures", "Public Sans", system-ui, sans-serif; color: var(--cr); }
+.hwk-layer-tag { margin: 3px 0 0; font: 600 13px/1.35 "Public Sans", system-ui, sans-serif; color: var(--cr); }
 .hwk-layer-body > .hwk-desc { max-width: 760px; }
 .hwk-layer-body > :not(.hwk-desc) { margin-top: 18px !important; }
 
@@ -63,21 +63,21 @@
 .hwk-houses { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; margin-top: 16px; }
 .hwk-house { display: flex; flex-direction: column; padding: 16px 16px 14px; border-radius: 16px; background: var(--c-paper); border: 1px solid color-mix(in srgb, var(--hc) 26%, var(--c-hairline)); border-top: 4px solid var(--hc); }
 .hwk-house-top { display: flex; align-items: center; gap: 11px; margin-bottom: 12px; min-height: 40px; }
-.hwk-house-top h4 { margin: 0; font: 700 15px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
-.hwk-house-top p { margin: 1px 0 0; font: 400 12.5px/1.4 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hwk-house-top h4 { margin: 0; font: 700 15px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.hwk-house-top p { margin: 1px 0 0; font: 400 12.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .hwk-lords { flex-shrink: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--hc); color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.22); }
 .hwk-dots { display: block; width: 100%; height: auto; }
 .hwk-houses[data-go="0"] .hwk-dot { opacity: 0; }
 .hwk-houses[data-go="1"] .hwk-dot { animation: hwk-dot 0.5s var(--ease-out) both; animation-delay: calc(var(--i) * 1.3ms); }
 @keyframes hwk-dot { from { opacity: 0; } }
-.hwk-house-n { margin: auto 0 0; padding-top: 10px; display: flex; align-items: baseline; font: 400 13px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hwk-house-n { margin: auto 0 0; padding-top: 10px; display: flex; align-items: baseline; font: 400 13px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .hwk-house-n b { font: 700 24px "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); margin-right: 5px; }
-.hwk-houses-note { grid-column: 1 / -1; margin: 0; font: 400 11.5px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hwk-houses-note { grid-column: 1 / -1; margin: 0; font: 400 11.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 
 /* ---- The job of an MP -------------------------------------------------------------------------------------------------------------------------------------------- */
 .hwk-job { display: grid; gap: 16px; min-width: 0; }
 .hwk-tabs { gap: 4px; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--c) 9%, var(--c-paper)); border: 1px solid color-mix(in srgb, var(--c) 18%, var(--c-hairline)); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; max-width: 460px; }
-.hwk-tabs button { min-height: 44px; padding: 0 8px; border: 0; border-radius: 999px; cursor: pointer; background: transparent; color: var(--c-ink-soft); font: 700 14.5px "Figures", "Public Sans", system-ui, sans-serif; transition: background 0.25s, color 0.25s, box-shadow 0.25s; }
+.hwk-tabs button { min-height: 44px; padding: 0 8px; border: 0; border-radius: 999px; cursor: pointer; background: transparent; color: var(--c-ink-soft); font: 700 14.5px "Public Sans", system-ui, sans-serif; transition: background 0.25s, color 0.25s, box-shadow 0.25s; }
 .hwk-tabs button:hover { color: var(--c-ink); }
 .hwk-tabs button[aria-selected="true"] { background: var(--c); color: #fff; box-shadow: 0 2px 10px color-mix(in srgb, var(--c) 40%, transparent); }
 .hwk-tabs button:focus-visible { outline: 3px solid var(--c-ink); outline-offset: 2px; }

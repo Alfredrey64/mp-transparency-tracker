@@ -1,7 +1,7 @@
 /* The Career tab's "at a glance" panel. Loaded with the Career tab. Three groups of tiles, each with its own colour. */
 .cg { display: grid; gap: 18px; color: var(--c-ink); }
 .cg-group { display: grid; gap: 8px; align-content: start; min-width: 0; }
-.cg-group h3 { margin: 0; font: 700 12.5px "Figures", "Public Sans", system-ui, sans-serif; letter-spacing: 0.02em; color: var(--c-ink-soft); }
+.cg-group h3 { margin: 0; font: 700 12.5px "Public Sans", system-ui, sans-serif; letter-spacing: 0.02em; color: var(--c-ink-soft); }
 .cg-group ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .cg-tile { position: relative; display: grid; gap: 2px; align-content: start; padding: 14px 14px 14px 16px; border-radius: 16px; background: var(--c-paper-card); border: 1px solid color-mix(in srgb, var(--tc) 22%, var(--c-hairline)); box-shadow: var(--shadow-1); overflow: hidden; min-width: 0; opacity: 0; transform: translateY(10px); transition: opacity 0.5s var(--ease-out) calc(var(--i) * 90ms), transform 0.55s var(--ease-out) calc(var(--i) * 90ms); }
 .cg-tile::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--tc); }
@@ -10,13 +10,13 @@
 .cg-ico { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; margin-bottom: 6px; background: color-mix(in srgb, var(--tc) 14%, transparent); color: color-mix(in srgb, var(--tc) 80%, var(--c-ink)); position: relative; z-index: 1; }
 .cg-num { position: relative; z-index: 1; font: 700 clamp(30px, 3.2vw, 38px)/1.05 "Figures", "Newsreader", Georgia, serif; letter-spacing: -0.02em; color: var(--c-ink); font-variant-numeric: lining-nums tabular-nums; }
 .cg-num small { margin-left: 5px; font: 700 14px "Figures", "Public Sans", system-ui, sans-serif; letter-spacing: 0; color: color-mix(in srgb, var(--tc) 75%, var(--c-ink)); }
-.cg-label { position: relative; z-index: 1; font: 700 13.5px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); margin-top: 3px; }
-.cg-note { position: relative; z-index: 1; font: 400 12.5px/1.4 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.cg-label { position: relative; z-index: 1; font: 700 13.5px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); margin-top: 3px; }
+.cg-note { position: relative; z-index: 1; font: 400 12.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .cg-share { position: relative; z-index: 1; display: grid; gap: 4px; margin-top: 10px; }
 .cg-share i { display: block; height: 7px; border-radius: 4px; background: color-mix(in srgb, var(--tc) 14%, var(--c-hairline)); overflow: hidden; }
 .cg-share i::after { content: ""; display: block; height: 100%; width: var(--w); border-radius: 4px; background: var(--tc); transform-origin: left; transform: scaleX(0); transition: transform 1s var(--ease-out) calc(0.35s + var(--i, 0) * 90ms); }
 [data-go="1"].cg .cg-share i::after { transform: none; }
-.cg-share em { font: 600 11.5px "Figures", "Public Sans", system-ui, sans-serif; font-style: normal; color: var(--c-ink-soft); }
+.cg-share em { font: 600 11.5px "Public Sans", system-ui, sans-serif; font-style: normal; color: var(--c-ink-soft); }
 .cg-tile[data-empty="1"] { background: color-mix(in srgb, var(--c-paper-card) 70%, var(--c-paper)); }
 .cg-tile[data-empty="1"] .cg-num, .cg-tile[data-empty="1"] .cg-label { color: var(--c-ink-soft); }
 .cg-tile[data-empty="1"]::before { background: var(--c-hairline); }
@@ -60,11 +60,11 @@
 .cl-tip[data-above="1"]::after { bottom: -7px; border-top: 0; border-left: 0; }
 .cl-tip[data-above="0"]::after { top: -7px; border-bottom: 0; border-right: 0; }
 .cl-tip > * { padding-left: 6px; }
-.cl-tip-lane { font: 700 11.5px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--tc) 70%, var(--c-ink)); }
+.cl-tip-lane { font: 700 11.5px/1.3 "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--tc) 70%, var(--c-ink)); }
 .cl-tip-name { font: 700 16px/1.3 "Figures", "Newsreader", Georgia, serif; text-wrap: balance; overflow-wrap: anywhere; }
-.cl-tip-note { font: 500 13px/1.4 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); overflow-wrap: anywhere; }
-.cl-tip-when { margin-top: 3px; font: 700 13px/1.35 "Figures", "Public Sans", system-ui, sans-serif; font-variant-numeric: lining-nums; }
-.cl-tip-len { font: 500 12.5px/1.35 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.cl-tip-note { font: 500 13px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); overflow-wrap: anywhere; }
+.cl-tip-when { margin-top: 3px; font: 700 13px/1.35 "Public Sans", system-ui, sans-serif; font-variant-numeric: lining-nums; }
+.cl-tip-len { font: 500 12.5px/1.35 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 @media (prefers-reduced-motion: reduce) { .cl-tip { transition: none; transform: none; } }
 html[data-calm] .cl-tip { transition: none; transform: none; }
 
@@ -73,9 +73,9 @@ html[data-calm] .cl-tip { transition: none; transform: none; }
 .cl-say-phone { display: none; }
 .cbd ul { list-style: none; margin: 0; padding: 0; }
 .cbd li { padding: 10px 0 8px; border-top: 1px solid var(--c-hairline); }
-.cbd p { display: grid; gap: 1px; margin: 0 0 6px; font: 500 12.5px/1.4 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.cbd p { display: grid; gap: 1px; margin: 0 0 6px; font: 500 12.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .cbd p b { font-weight: 700; font-size: 13px; color: var(--c-ink); }
-.cbd-years { position: relative; height: 20px; font: 600 11.5px/18px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.cbd-years { position: relative; height: 20px; font: 600 11.5px/18px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .cbd-years span { position: absolute; top: 0; }
 .cbd-track { position: relative; display: block; height: 14px; overflow: hidden; border-radius: 4px; background: color-mix(in srgb, var(--c-ink-soft) 9%, transparent); }
 .cbd-track i { position: absolute; top: 0; bottom: 0; border-radius: 3px; box-shadow: 1px 0 0 var(--c-paper-card); transform-origin: left; }

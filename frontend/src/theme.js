@@ -133,7 +133,7 @@ export const COLORS = {
 // Type: Newsreader, a serif made for reading on screen, for headings and the big numbers of a page; Public Sans, a plain and legible sans designed
 // for public services, for everything else. IBM Plex Mono is for tabular figures in dense tables.
 export const FONT_DISPLAY = "'Figures', 'Newsreader', Georgia, serif";
-export const FONT_BODY = "'Figures', 'Public Sans', system-ui, sans-serif";
+export const FONT_BODY = "'Public Sans', system-ui, sans-serif"; // running text keeps its own digits; big figures use FONT_DISPLAY or FONT_NUMERIC
 // The wordmark: the same serif, heavier.
 export const FONT_BRAND = "'Figures', 'Newsreader', Georgia, serif";
 export const FONT_MONO = "'Figures', 'IBM Plex Mono', monospace";
