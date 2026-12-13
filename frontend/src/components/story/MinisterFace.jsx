@@ -12,8 +12,8 @@ export default function MinisterFace({ minister, size, small = false }) {
   const sources = noPhoto.has(minister.id) ? [] : copies;
   const [tried, setTried] = useState(0);
   return (
-    <span className="mi-face" aria-hidden="true" style={size ? { width: size, height: size } : undefined}>
-      {sources[tried] ? <img key={sources[tried]} src={sources[tried]} alt="" loading="lazy" decoding="async" onError={() => setTried((n) => n + 1)} /> : initials(minister.name)}
+    <span className="mi-face" aria-hidden="true" data-initials={sources[tried] ? undefined : initials(minister.name)} style={size ? { width: size, height: size } : undefined}>
+      {sources[tried] && <img key={sources[tried]} src={sources[tried]} alt="" loading="lazy" decoding="async" onError={() => setTried((n) => n + 1)} />}
     </span>
   );
 }

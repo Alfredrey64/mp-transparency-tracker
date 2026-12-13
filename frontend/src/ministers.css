@@ -2,6 +2,7 @@
 
 /* a face */
 .mi-face { display: grid; place-items: center; flex: none; overflow: hidden; border-radius: 50%; background: #2b3350; color: #fff; font: 700 14px "Public Sans", system-ui, sans-serif; }
+.mi-face[data-initials]::after { content: attr(data-initials); }
 .mi-face img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
 /* the figures and the wall, on the navy band */
