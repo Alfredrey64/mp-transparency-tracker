@@ -6,7 +6,7 @@ import { COLORS, FONT_BODY, PAGE_PADDING, readable } from "../theme";
 import { counted, partyColour } from "../lib/format";
 import { PageHeader } from "./shared";
 import PersonCard from "./PersonCard";
-import { IconCoin } from "./icons";
+import { IconGiftBox } from "./icons";
 import { withScrollPreserved } from "../lib/preserveScroll";
 import { fetchAllRows } from "../lib/supabasePagination";
 import { interestColumns, mpColumns } from "../lib/exportColumns";
@@ -123,7 +123,7 @@ export default function PoliticianList({ onSelect, initialCareer = null }) {
   return (
     <div style={{ maxWidth: 1240, margin: "0 auto", padding: PAGE_PADDING }}>
       <PageHeader
-        icon={IconCoin}
+        icon={IconGiftBox}
         title="What your MPs have declared"
         subtitle={loading ? "Search, filter and explore declared gifts, donations and interests for the current MPs. Updated daily from the official register." : `Search, filter and explore declared gifts, donations and interests for ${politicians.length} current MPs. Updated daily from the official register.`}
       />

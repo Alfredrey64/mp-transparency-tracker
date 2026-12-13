@@ -5,7 +5,7 @@ import { LoadFailedNote } from "../MpCards";
 import HoldingsExplorer from "../story/HoldingsExplorer";
 import { RuleGates, CompanyRace, SpreadColumns } from "../story/HoldingsArt";
 import { HouseBoard, ReasonBoard, IndustryBoard, TopHolders } from "../story/HoldingsBoard";
-import { IconEconomy } from "../icons";
+import { IconShares } from "../icons";
 import { useDataFile } from "../../lib/useDataFile";
 import { shareholdings } from "../../lib/dataFiles";
 import { expand, mostHeld, totals, kindCounts, spread, biggestPortfolios } from "../../lib/holdingsView";
@@ -21,7 +21,7 @@ const HEAD = {
   kicker: "Money",
   title: "Shares and investments",
   subtitle: "MPs and peers must declare the shares and investments they hold above a set size. This page puts both Houses' registers in one place, so you can look up a company, or a person.",
-  icon: IconEconomy,
+  icon: IconShares,
   look: "vivid",
   checked: "10 December 2026", // the two Houses' rules below are hand-written, so the weekly content check asks for them to be read again after 60 days
 };

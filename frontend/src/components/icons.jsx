@@ -1028,3 +1028,39 @@ export function IconAccess({ size = 17 }) {
     </svg>
   );
 }
+
+// A minister joined to two relatives: the ministers' list, which includes family.
+export function IconFamilyLinks({ size = 17 }) {
+  return (
+    <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="5.6" r="3" />
+      <path d="M12 8.6v3.2M5.8 15.4v-1.6a2 2 0 0 1 2-2h8.4a2 2 0 0 1 2 2v1.6" />
+      <circle cx="5.8" cy="18" r="2.5" />
+      <circle cx="18.2" cy="18" r="2.5" />
+    </svg>
+  );
+}
+
+// A wrapped present: gifts, jobs and donations.
+export function IconGiftBox({ size = 17 }) {
+  return (
+    <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3.5" y="8.5" width="17" height="4" rx="1" />
+      <path d="M5.2 12.5V19a1.5 1.5 0 0 0 1.5 1.5h10.6a1.5 1.5 0 0 0 1.5-1.5v-6.5M12 8.5v12" />
+      <path d="M12 8.5C10.2 8.5 7.6 7.7 7.6 5.8a2 2 0 0 1 2-2.1c1.7 0 2.4 2.6 2.4 4.8ZM12 8.5c1.8 0 4.4-.8 4.4-2.7a2 2 0 0 0-2-2.1c-1.7 0-2.4 2.6-2.4 4.8Z" />
+    </svg>
+  );
+}
+
+// Price candles on an axis: shares and investments.
+export function IconShares({ size = 17 }) {
+  return (
+    <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3.5 3.5v17h17" />
+      <rect x="6.8" y="12" width="2.8" height="4.6" rx="0.6" />
+      <rect x="11.7" y="8.4" width="2.8" height="5.4" rx="0.6" />
+      <rect x="16.6" y="6" width="2.8" height="4.8" rx="0.6" />
+      <path d="M8.2 9.8V12M8.2 16.6v1.6M13.1 6.2v2.2M13.1 13.8V16M18 3.8V6M18 10.8V13" />
+    </svg>
+  );
+}

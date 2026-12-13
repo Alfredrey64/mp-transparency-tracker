@@ -6,6 +6,7 @@
 //    frontend/public/portraits/<id>.webp. Copies already saved are left alone, so a daily run only fetches the newcomers.
 //    Current MPs also get a sharper 240-pixel copy (Parliament's thumbnails are 240 pixels, so that is the most there is) at frontend/public/portraits/hd/<id>.webp, which the large face
 //    on Your area uses; everywhere else keeps the small one, and Your area falls back to the small one if a sharp copy is missing.
+//    Ministers in the Lords are treated like current MPs, for the faces on the ministers' page.
 //    Current MPs also get a copy of up to 512 pixels at frontend/public/portraits/hq/<id>.webp for the faces drawn large (the MP profile, My MP, Your area, the share image). The 240-pixel
 //    thumbnail is all that Parliament's thumbnail address has, but its "Portrait" address (cropType=FullSize) holds the whole photograph at about 730 x 1100 pixels. Parliament's
 //    face-centred square is found inside that photograph (portraitCrop.js) and cut from it, so the framing is the same as before and the detail is two to three times greater. If
@@ -20,6 +21,7 @@ import "dotenv/config";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import os from "node:os";
 import { createClient } from "@supabase/supabase-js";
 import { fetchRetry, mapLimit, tooManyFailed } from "./httpFetch.js";
@@ -48,7 +50,14 @@ async function idsFromDatabase() {
       if (data.length < 1000) break;
     }
   }
+  // Ministers are shown large on their own page, peers among them too, so they get the sharp copies like current MPs.
+  for (const id of ministerIds()) { ids.add(id); mps.add(id); }
   return { ids: [...ids], mps };
+}
+
+const MINISTERS = "frontend/src/data/ministersInterests.json";
+function ministerIds() {
+  try { return JSON.parse(fs.readFileSync(MINISTERS, "utf8")).ministers.map((m) => m.id).filter(Boolean).map(String); } catch { return []; }
 }
 
 function toWebp(image, dest, size = SIZE, quality = 74) {
@@ -93,6 +102,19 @@ const SKIP_FILE = path.join(HQ_OUT, "skipped.json");
 const RETRY_AFTER_DAYS = 45;
 const readSkipped = () => { try { return JSON.parse(fs.readFileSync(SKIP_FILE, "utf8")); } catch { return {}; } };
 
+// Where Parliament has no photograph of someone it sends the same grey outline for each of them. Any picture that several members share is that outline: the members are listed
+// so a page can show their initials instead. Ministers with the outline are asked for again each run, so a photograph appears once Parliament has one.
+const BLANKS = "frontend/src/data/blankPortraits.json";
+function blankIds() {
+  const byPicture = new Map();
+  for (const file of fs.readdirSync(OUT)) {
+    if (!file.endsWith(".webp")) continue;
+    const hash = createHash("md5").update(fs.readFileSync(path.join(OUT, file))).digest("hex");
+    byPicture.set(hash, [...(byPicture.get(hash) ?? []), Number(file.slice(0, -5))]);
+  }
+  return [...byPicture.values()].filter((ids) => ids.length > 3).flat().sort((a, b) => a - b);
+}
+
 async function main() {
   fs.mkdirSync(OUT, { recursive: true });
   fs.mkdirSync(HD_OUT, { recursive: true });
@@ -108,8 +130,9 @@ async function main() {
   const skipped = readSkipped();
   const today = new Date().toISOString().slice(0, 10);
   const stale = (d) => !d || (Date.parse(today) - Date.parse(d)) / 86_400_000 > RETRY_AFTER_DAYS;
-  const needSmall = (id) => !fs.existsSync(path.join(OUT, `${id}.webp`));
-  const needHd = (id) => wantsHd(id) && !fs.existsSync(path.join(HD_OUT, `${id}.webp`));
+  const again = new Set(ministerIds().filter((id) => new Set(blankIds().map(String)).has(id)));
+  const needSmall = (id) => again.has(id) || !fs.existsSync(path.join(OUT, `${id}.webp`));
+  const needHd = (id) => again.has(id) || (wantsHd(id) && !fs.existsSync(path.join(HD_OUT, `${id}.webp`)));
   const needHq = (id) => wantsHd(id) && !fs.existsSync(path.join(HQ_OUT, `${id}.webp`)) && (given > -1 || stale(skipped[id]?.on));
   const missing = ids.filter((id) => needSmall(id) || needHd(id));
   console.log(`${ids.length} faces in use, ${missing.length} still need a small copy.`);
@@ -149,6 +172,7 @@ async function main() {
     fs.writeFileSync(SKIP_FILE, `${JSON.stringify(Object.fromEntries(Object.entries(now).sort((a, b) => Number(a[0]) - Number(b[0]))))}\n`);
   }
   console.log(`Sharp copies done: ${counts.ok} saved, ${counts.none} with no large photograph, ${counts.format} in a format that cannot be read, ${counts.nomatch} where the face square was not found, ${counts.error} errors.`);
+  fs.writeFileSync(BLANKS, `${JSON.stringify(blankIds())}\n`);
   // A member with no copy still shows (the host passes the request to Parliament, or the page uses the smaller copy), so a few failures are not an error; a wholesale failure is.
   if (tooManyFailed(failed, missing.length) && missing.length > 20) process.exitCode = 1;
   if (tooManyFailed(counts.error, sharp.length) && sharp.length > 20) process.exitCode = 1;

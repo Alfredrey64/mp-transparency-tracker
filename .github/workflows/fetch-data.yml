@@ -993,7 +993,7 @@ jobs:
         run: |
           sudo apt-get install -y --no-install-recommends webp
           node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-portraits.js
-          git add frontend/public/portraits
+          git add frontend/public/portraits frontend/src/data/blankPortraits.json
 
       # Small photos of the regional office-holders on Your area (commissioners, mayors, Senedd members, MSPs, MLAs), see fetch-rep-portraits.js: official photos where the
       # Scottish Parliament and the Assembly publish them, otherwise only photos Wikimedia Commons says are freely licensed, with the credit saved. Only newcomers are fetched.
