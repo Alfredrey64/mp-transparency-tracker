@@ -4,7 +4,7 @@
 .tr-steps { list-style: none; margin: 0 0 14px; padding: 0 0 0 18px; display: grid; gap: 10px; position: relative; }
 .tr-steps::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px; border-radius: 1px; background: color-mix(in srgb, var(--ac) 30%, var(--c-paper-card)); }
 .tr-steps li { position: relative; display: grid; gap: 1px; font: 500 14.5px/1.45 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
-.tr-steps li::before { content: ""; position: absolute; left: -18px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--ac); border: 2px solid var(--c-paper-card); }
+.tr-steps li::before { content: ""; position: absolute; left: -20px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--ac); border: 2px solid var(--c-paper-card); }
 .tr-steps time { font: 600 12.5px/1.35 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); font-variant-numeric: lining-nums; }
 .tr-steps a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .tr-steps a:hover { color: var(--ac); }

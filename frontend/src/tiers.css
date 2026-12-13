@@ -56,7 +56,7 @@
 .tier-vl i { position: absolute; top: calc(50% - 1.5px); height: 3px; right: 50%; width: calc(50% + var(--s, 0px)); border-radius: 2px; background: var(--vote); }
 .tier-row .tier-vl { --s: calc(var(--i) * var(--inset)); }
 .tier-vl i::after { content: ""; position: absolute; left: -2px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; background: var(--vote); -webkit-mask: var(--tier-chev) center / contain no-repeat; mask: var(--tier-chev) center / contain no-repeat; transform: rotate(180deg); }
-.tier-row[data-you] .tier-vl i::after { left: auto; right: -5px; width: 13px; height: 13px; margin-top: -6.5px; border-radius: 50%; mask: none; -webkit-mask: none; transform: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--vote) 25%, transparent); }
+.tier-row[data-you] .tier-vl i::after { left: auto; right: -6.5px; width: 13px; height: 13px; margin-top: -6.5px; border-radius: 50%; mask: none; -webkit-mask: none; transform: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--vote) 25%, transparent); }
 /* The votes line is one line from you up to the first tier you vote for. Over the pieces it is drawn in lies one soft light (VoteRun in GovernmentTiers.jsx) that runs the whole way up
    at an even pace, then rests out of sight before it starts again. The down arrows nudge in turn from the top. */
 .tier-run { position: absolute; left: var(--rx); top: var(--rt); width: 3px; height: var(--rh); overflow: hidden; pointer-events: none; }

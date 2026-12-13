@@ -91,14 +91,33 @@
 .mi-tiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 @container (min-width: 560px) { .mi-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container (min-width: 900px) { .mi-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.mi-tiles li { padding: 10px 12px; border-radius: 11px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-left: 4px solid var(--k); }
+.mi-tiles li { display: flex; border-radius: 11px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-left: 4px solid var(--k); }
+.mi-tiles .mi-open { padding: 10px 12px; border-radius: 0 10px 10px 0; }
 .mi-labels { display: flex; flex-wrap: wrap; gap: 8px; }
-.mi-labels li { padding: 6px 13px; border-radius: 999px; background: var(--c-paper-card); border: 1px solid color-mix(in srgb, var(--k) 34%, var(--c-hairline)); font-weight: 600; font-size: 13.5px; }
+.mi-labels li { display: flex; border-radius: 999px; background: var(--c-paper-card); border: 1px solid color-mix(in srgb, var(--k) 34%, var(--c-hairline)); font-weight: 600; font-size: 13.5px; }
+.mi-labels .mi-open { padding: 8px 11px 8px 14px; min-height: 40px; border-radius: 999px; }
 /* the family: each line hangs from the heading's icon on one branch */
 .mi-tree { position: relative; display: grid; gap: 8px; margin-left: 15px; padding-left: 22px; }
-.mi-tree li { position: relative; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--c-paper-card); border: 1px solid color-mix(in srgb, var(--k) 40%, var(--c-hairline)); font-weight: 600; }
+.mi-tree li { position: relative; display: flex; border-radius: 12px; background: var(--c-paper-card); border: 1px solid color-mix(in srgb, var(--k) 40%, var(--c-hairline)); font-weight: 600; }
 .mi-tree li::before { content: ""; position: absolute; left: -23px; top: -11px; bottom: 50%; width: 21px; border-left: 2px solid var(--k); border-bottom: 2px solid var(--k); border-bottom-left-radius: 10px; }
 .mi-tree li:not(:last-child)::after { content: ""; position: absolute; left: -23px; top: calc(50% - 12px); bottom: -9px; border-left: 2px solid var(--k); }
+.mi-tree .mi-open { padding: 10px 12px; border-radius: 11px; }
+/* Every entry is a button: it fills its tile, and the small arrow at the end says there is more behind it. */
+.mi-open { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background-color 0.18s var(--ease-out); }
+.mi-open:hover { background: color-mix(in srgb, var(--k) 10%, transparent); }
+.mi-open:focus-visible { outline: 3px solid var(--k); outline-offset: 2px; }
+.mi-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.mi-more { flex: none; color: color-mix(in srgb, var(--k) 70%, var(--c-ink)); transition: transform 0.18s var(--ease-out); }
+.mi-open:hover .mi-more { transform: translateX(3px); }
+.org-box .en-label, .org-box h3 { color: color-mix(in srgb, var(--ec) 48%, var(--c-ink)); }
+.org-box .en-sub { font-family: "Figures", "Public Sans", system-ui, sans-serif; }
+.org-box h2[data-long] { font-size: 18px; line-height: 1.4; }
+.org-box a { color: color-mix(in srgb, var(--ec) 60%, var(--c-ink)); font-weight: 600; }
+.org-money { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.org-money li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 8px 12px; border-radius: 12px; background: var(--c-paper); border: 1px solid var(--c-hairline); font: 500 14px/1.4 "Figures", "Public Sans", system-ui, sans-serif; }
+.org-money a { display: inline-flex; align-items: center; min-height: 32px; }
+@media (max-width: 520px) { .org-money li { grid-template-columns: minmax(0, 1fr) auto; } .org-money li span { grid-row: 2; grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .mi-open, .mi-more { transition: none; } }
 .mi-node { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: color-mix(in srgb, var(--k) 16%, var(--c-paper-card)); color: var(--c-ink); }
 .mi-none { margin: 0; font: 500 13.5px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .mi-intro { margin: 0 0 12px; font: 500 14px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }

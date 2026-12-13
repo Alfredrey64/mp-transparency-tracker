@@ -172,7 +172,7 @@
 .st-compare li::before { content: ""; position: absolute; left: 2px; top: 0.6em; width: 9px; height: 9px; border-radius: 50%; background: var(--tc); }
 .st-timeline { list-style: none; margin: 0; padding: 0 0 0 22px; display: grid; gap: 0; border-left: 3px solid color-mix(in srgb, var(--tc) 45%, var(--c-hairline)); }
 .st-timeline li { position: relative; display: grid; gap: 2px; padding: 0 0 20px 18px; }
-.st-timeline li::before { content: ""; position: absolute; left: -31px; top: 3px; width: 13px; height: 13px; border-radius: 50%; background: var(--tc); border: 3px solid var(--c-paper); box-sizing: content-box; }
+.st-timeline li::before { content: ""; position: absolute; left: -33px; top: 3px; width: 13px; height: 13px; border-radius: 50%; background: var(--tc); border: 3px solid var(--c-paper); box-sizing: content-box; }
 .st-timeline b { font: 800 14.5px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--tc) 75%, var(--c-ink)); }
 .st-timeline span { font: 400 15.5px/1.6 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .st-sources { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
@@ -500,7 +500,7 @@
 .sa-journey ol::before { content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 3px; border-radius: 2px; background: color-mix(in srgb, var(--tc) 55%, var(--c-hairline)); transform: scaleY(0); transform-origin: top; transition: transform 1.6s ease 0.1s; }
 [data-go="1"].sa-journey ol::before { transform: none; }
 .sa-journey li { position: relative; display: grid; gap: 4px; padding: 0 0 22px; transition-delay: calc(var(--i) * 0.5s + 0.2s), calc(var(--i) * 0.5s + 0.2s); }
-.sa-journey li::before { content: ""; position: absolute; left: -35px; top: 2px; width: 15px; height: 15px; border-radius: 50%; background: var(--tc); box-shadow: 0 0 0 5px color-mix(in srgb, var(--tc) 20%, transparent); transform: scale(0); transition: transform 0.4s var(--ease-out) calc(var(--i) * 0.5s + 0.2s); }
+.sa-journey li::before { content: ""; position: absolute; left: -33px; top: 2px; width: 15px; height: 15px; border-radius: 50%; background: var(--tc); box-shadow: 0 0 0 5px color-mix(in srgb, var(--tc) 20%, transparent); transform: scale(0); transition: transform 0.4s var(--ease-out) calc(var(--i) * 0.5s + 0.2s); }
 [data-go="1"].sa-journey li::before { transform: none; }
 .sa-journey li:last-child { padding-bottom: 0; }
 .sa-journey b { font: 800 15px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--tc) 75%, var(--c-ink)); }
@@ -660,7 +660,7 @@
 .st[data-look="vivid"] .sa-ico { width: 50px; height: 50px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); color: #fff; }
 .st[data-look="vivid"] .sa-hand-from { border: 2px dashed var(--c-ink-soft); }
 .st[data-look="vivid"] .sa-hand-to { color: #fff; border-left: 0; background: color-mix(in srgb, var(--tc) 66%, #0B1226); font-weight: 700; }
-.st[data-look="vivid"] .sa-journey li::before { width: 19px; height: 19px; left: -37px; top: 0; }
+.st[data-look="vivid"] .sa-journey li::before { width: 19px; height: 19px; left: -35px; top: 0; }
 .st[data-look="vivid"] .sa-seats li { background: color-mix(in srgb, var(--tc, #5A7FA6) 14%, var(--c-hairline)); }
 
 /* Who stays and who goes, as people. */
@@ -1577,7 +1577,7 @@
 .st[data-lively="1"] .st-step-n { background: var(--tc); color: #fff; }
 .st[data-lively="1"] .st-facts > div { background: linear-gradient(135deg, color-mix(in srgb, var(--tc) 16%, var(--c-paper-card)), color-mix(in srgb, var(--tc) 4%, var(--c-paper-card))); border: 1px solid color-mix(in srgb, var(--tc) 24%, var(--c-hairline)); }
 .st[data-lively="1"] .st-timeline { padding: 18px 18px 0 30px; border-radius: 18px; border-left-width: 0; background: var(--c-paper-card); border: 1px solid var(--c-hairline); }
-.st[data-lively="1"] .st-timeline li::before { left: -9px; width: 14px; height: 14px; border-color: var(--c-paper-card); box-shadow: 0 0 0 2px color-mix(in srgb, var(--tc) 40%, transparent); }
+.st[data-lively="1"] .st-timeline li::before { left: -12px; width: 14px; height: 14px; border-color: var(--c-paper-card); box-shadow: 0 0 0 2px color-mix(in srgb, var(--tc) 40%, transparent); }
 .st[data-lively="1"] .st-timeline li::after { content: ""; position: absolute; left: -3px; top: 21px; bottom: -4px; width: 2px; background: color-mix(in srgb, var(--tc) 30%, var(--c-hairline)); }
 .st[data-lively="1"] .st-timeline li:last-child::after { display: none; }
 .st[data-lively="1"] .st-timeline li { padding-left: 24px; }

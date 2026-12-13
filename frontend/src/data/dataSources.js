@@ -131,6 +131,7 @@ export const BY_HAND = [
   { hand: "donor-profiles", ...row("Short profiles of the biggest donors", ["The page linked beside each profile", ""]) },
   { hand: "think-tank-ratings", ...row("How open each think tank is about funding", ["Who Funds You?", "https://whofundsyou.org/the-ratings/"]) },
   { hand: "foreign-influence-register", ...row("Foreign Influence Registration Scheme", ["GOV.UK public register", "https://foreign-influence-registration-scheme.service.gov.uk/public-register"]) },
+  { hand: "organisation-notes", ...row("What the organisations named by ministers are", ["Wikipedia, each article matched by hand", "https://en.wikipedia.org"]) },
   { hand: "ministerial-meetings", ...row("A sample of ministers' meetings", ["GOV.UK transparency releases", "https://www.gov.uk/government/collections/ministers-transparency-publications"]) },
   { hand: "public-inquiries", ...row("Public inquiries", GOVUK) },
   { hand: "office-holder-stories", ...row("Past governments and chancellors", GOVUK) },
