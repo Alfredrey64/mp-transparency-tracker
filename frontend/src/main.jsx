@@ -49,7 +49,8 @@ else {
   Promise.race([loader ? preloadPage(loader) : null, late]).then(() => {
     const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     if (calm || document.hidden || !document.startViewTransition) draw()
-    else document.startViewTransition(() => flushSync(draw))
+    // a tab put in the background mid-way skips the fade (the page is still drawn); that is not an error
+    else document.startViewTransition(() => flushSync(draw)).ready.catch(() => {})
   })
 }
 
