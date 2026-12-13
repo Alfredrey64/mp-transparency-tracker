@@ -113,11 +113,11 @@ describe("mpReportSpec", () => {
     expect(s.bars.map((b) => [b.label, b.valueText, b.fraction])).toEqual([["Acme Ltd", "£9,000", 1], ["Big Co", "£3,500", 3500 / 9000]]);
     expect(s.panelFacts).toHaveLength(2);
     expect(s.panelFacts[0].text).toBe("Voted against their party 2 times. Most recent: Rail Bill.");
-    expect(s.panelFacts[1].text).toBe("£4,119 claimed in 25/26, against £26,352 the year before.");
+    expect(s.panelFacts[1].text).toBe("£4,119 claimed in 2025/26, against £26,352 the year before.");
   });
   it("falls back to business costs for the panel when nothing is declared", () => {
     const s = mpReportSpec({ politician, expenses: { year: "25_26", total: 100, byCategory: [{ category: "Travel", amount: 60 }, { category: "Staffing", amount: 40 }] }, link: "x" });
-    expect(s.panelTitle).toBe("Business costs claimed, 25/26");
+    expect(s.panelTitle).toBe("Business costs claimed, 2025/26");
     expect(s.bars.map((b) => b.label)).toEqual(["Travel", "Staffing"]);
   });
   it("says so when an MP has always voted with their party", () => {
@@ -146,5 +146,16 @@ describe("areaShareSpec", () => {
     const s = areaShareSpec({ place: "Somewhere" });
     expect(s.stats).toEqual([]);
     expect(s.note).toBeNull();
+  });
+});
+
+describe("business costs on the report card", () => {
+  const expenses = { total: 6366, year: "26_27", previousYear: { year: "25_26", total: 335578 } };
+  const fact = (now) => mpReportSpec({ politician: { name: "A B" }, expenses, now }).panelFacts.find((f) => f.label === "Business costs").text;
+  it("calls a year still running 'so far' and does not set it against a whole year as like for like", () => {
+    expect(fact(new Date("2026-12-13"))).toBe("£6,366 claimed so far in 2026/27. £335,578 in the whole year before.");
+  });
+  it("compares two finished years", () => {
+    expect(fact(new Date("2027-06-01"))).toBe("£6,366 claimed in 2026/27, against £335,578 the year before.");
   });
 });

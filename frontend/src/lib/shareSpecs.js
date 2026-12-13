@@ -3,6 +3,7 @@
 // canvas. A card is 1200 x 630 and holds a kicker, a title, a subtitle, up to
 // four big figures, up to six bars and/or a hexagon map, and a footer.
 import { inTotals, totalOf, oneRowPerEntry } from "./moneyKinds.js";
+import { financialYearLabel } from "./format.js";
 
 const colour = (c, fallback = "#8A8FA8") => (c ? (String(c).startsWith("#") ? c : `#${c}`) : fallback);
 const pct1 = (n) => `${(Math.round(n * 10) / 10).toFixed(1)}%`;
@@ -37,7 +38,9 @@ export function mpShareSpec({ politician, career, interestCount = 0, totalDeclar
 // right shows where their declared money came from (or, failing that, what they claimed in business costs), then specifics on how they vote and claim.
 // Anything not known is left out, never shown as a zero.
 // votes: { cast, withParty, against: [{ title, date }] } (against newest first); interests: their declared interests (rows); expenses: the IPSA summary.
-export function mpReportSpec({ politician, career, votes, interests = [], expenses = null, committees = [], questions = 0, link, topSources = [] }) {
+export function mpReportSpec({ politician, career, votes, interests = [], expenses = null, committees = [], questions = 0, link, topSources = [], now = new Date() }) {
+  // Claims for the year now running are only part of a year, so they are called "so far" and never set against a whole year as if like for like.
+  const running = 2000 + Number(String(expenses?.year ?? "").split("_")[0]) === (now.getMonth() >= 3 ? now.getFullYear() : now.getFullYear() - 1);
   const stats = [];
   if (votes?.cast > 0) {
     if (votes.hasParty !== false) stats.push({ value: `${Math.round((votes.withParty / votes.cast) * 100)}%`, label: "of votes with their party" });
@@ -65,7 +68,7 @@ export function mpReportSpec({ politician, career, votes, interests = [], expens
   } else if (expenses?.byCategory?.length) {
     const cats = expenses.byCategory.filter((c) => c.amount > 0).slice(0, 4);
     const max = cats[0]?.amount || 1;
-    panelTitle = `Business costs claimed, ${String(expenses.year ?? "").replace("_", "/")}`;
+    panelTitle = `Business costs claimed${running ? " so far" : ""}, ${financialYearLabel(expenses.year)}`;
     bars = cats.map((c) => ({ label: c.category, valueText: `£${fmt(c.amount)}`, fraction: c.amount / max, colour: colour(politician.party_colour) }));
   }
 
@@ -79,10 +82,10 @@ export function mpReportSpec({ politician, career, votes, interests = [], expens
   }
   if (expenses?.total > 0) {
     const prev = expenses.previousYear?.total;
-    panelFacts.push({
-      label: "Business costs",
-      text: `£${fmt(expenses.total)} claimed in ${String(expenses.year).replace("_", "/")}${prev > 0 ? `, against £${fmt(prev)} the year before` : ""}.`,
-    });
+    const year = financialYearLabel(expenses.year);
+    let text = `£${fmt(expenses.total)} claimed ${running ? "so far in" : "in"} ${year}`;
+    if (prev > 0) text += running ? `. £${fmt(prev)} in the whole year before` : `, against £${fmt(prev)} the year before`;
+    panelFacts.push({ label: "Business costs", text: `${text}.` });
   }
   if (topSources.length && total > 0) {
     const share = topSources[0].total / total;
