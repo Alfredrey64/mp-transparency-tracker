@@ -1,5 +1,5 @@
 /** @jsxImportSource react */
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import CountUp from "../CountUp";
 import Unfold from "../Unfold";
 import SectorIcon from "../SectorIcon";
@@ -12,81 +12,12 @@ import "../../holdings.css";
 import { counted } from "../../lib/format";
 
 // The big pictures on the Shares and investments page.
-//   HouseBoard     the page's opening board: a panel for each House, with one dot for each member and the ones who declare a holding lit, then a strip for the holdings themselves.
 //   ReasonBoard    why each holding had to be declared, for each House, as a bar cut into the register's own reasons.
 //   IndustryBoard  the industries the companies are in, as tiles; pressing one sorts the list below to it.
 //   TopHolders     the members who declare the most holdings, with their pictures; pressing one opens their holdings in place.
 
 const n = (v) => Number(v ?? 0).toLocaleString("en-GB");
 const whole = (v) => Math.round(v).toLocaleString("en-GB");
-
-// Dots in rows that exactly fill a box of fixed shape, so both Houses' panels are the same height whatever the number of members in each.
-const BOX_W = 360;
-const BOX_H = 190;
-function layout(count) {
-  let cols = Math.max(1, Math.floor(BOX_W / Math.sqrt((BOX_W * BOX_H) / Math.max(count, 1))));
-  let rows = Math.ceil(count / cols);
-  while (rows * (BOX_W / cols) > BOX_H) { cols += 1; rows = Math.ceil(count / cols); }
-  const cell = BOX_W / cols;
-  const top = (BOX_H - rows * cell) / 2;
-  return { cols, cell, top };
-}
-
-function Panel({ label, noun, total, declaring, colour, rule }) {
-  const { cols, cell, top } = useMemo(() => layout(total), [total]);
-  const share = total ? Math.round((declaring / total) * 100) : 0;
-  return (
-    <section className="hxb-panel" style={{ "--c": colour }} aria-label={label}>
-      <header>
-        <p className="hxb-label">{label} declaring shares</p>
-        <b className="hxb-count"><CountUp value={declaring} format={whole} duration={0.9} /></b>
-        <span className="hxb-of">of {n(total)} {noun}, <strong>{share}%</strong></span>
-      </header>
-      <svg className="hxb-dots" viewBox={`0 0 ${BOX_W} ${BOX_H}`} aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
-        {Array.from({ length: total }, (_, i) => (
-          <circle key={i} className={i < declaring ? "on" : undefined} cx={(i % cols) * cell + cell / 2} cy={top + Math.floor(i / cols) * cell + cell / 2} r={cell * 0.36} style={{ "--k": i }} />
-        ))}
-      </svg>
-      <p className="hxb-rule">{rule}</p>
-    </section>
-  );
-}
-
-export function HouseBoard({ commons, lords, holdings }) {
-  const [ref, go] = useGo(0.2);
-  if (!commons.total || !lords.total) return null;
-  const mpRows = holdings.mpRows;
-  const peerRows = holdings.peerRows;
-  const all = Math.max(1, mpRows + peerRows);
-  return (
-    <section ref={ref} className="hxb-board" data-go={go} aria-label="At a glance">
-      <div className="hxb-houses">
-        <Panel label="MPs" noun="MPs" total={commons.total} declaring={commons.declaring} colour={MP_COLOUR} rule="Declared when over 15% of a company, or worth over £70,000." />
-        <Panel label="Peers" noun="peers" total={lords.total} declaring={lords.declaring} colour={PEER_COLOUR} rule="Declared when controlling, or worth over £100,000." />
-      </div>
-      <div className="hxb-strip">
-        <div className="hxb-strip-main">
-          <p className="hxb-label">Holdings on the registers</p>
-          <b className="hxb-count"><CountUp value={holdings.current} format={whole} duration={0.9} /></b>
-          <p className="hxb-of">in <strong>{n(holdings.companies)}</strong> companies and funds</p>
-          <p className="hxb-of hxb-of-ended"><strong>{n(holdings.ended)}</strong> more have ended</p>
-        </div>
-        <div className="hxb-strip-split">
-          <p className="hxb-label">Who declares them</p>
-          <div className="hxb-split" role="img" aria-label={`${n(mpRows)} of the holdings are MPs' and ${n(peerRows)} are peers'`}>
-            <i className="m" style={{ flexGrow: mpRows }} />
-            <i className="p" style={{ flexGrow: peerRows }} />
-          </div>
-          <ul className="hxb-legend">
-            <li style={{ "--c": MP_COLOUR }}><i aria-hidden="true" /><span><b>{n(mpRows)}</b> MPs' holdings</span><em>{Math.round((mpRows / all) * 100)}%</em></li>
-            <li style={{ "--c": PEER_COLOUR }}><i aria-hidden="true" /><span><b>{n(peerRows)}</b> peers' holdings</span><em>{Math.round((peerRows / all) * 100)}%</em></li>
-          </ul>
-        </div>
-      </div>
-      <p className="hxb-note">A count here is a count of members who have declared a holding, never an amount of money. Holdings that the register marks as ended are left out of the counts, and can be added back in the list below.</p>
-    </section>
-  );
-}
 
 // One card for a House: a bar cut by the register's reasons, then each reason in words with its count.
 function ReasonCard({ title, colour, kinds, total }) {

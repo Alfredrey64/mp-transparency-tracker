@@ -4,11 +4,12 @@ import Loading from "../Loading";
 import { LoadFailedNote } from "../MpCards";
 import HoldingsExplorer from "../story/HoldingsExplorer";
 import { RuleGates, CompanyRace, SpreadColumns } from "../story/HoldingsArt";
-import { HouseBoard, ReasonBoard, IndustryBoard, TopHolders } from "../story/HoldingsBoard";
+import HoldingsStage from "../story/HoldingsStage";
+import { ReasonBoard, IndustryBoard, TopHolders } from "../story/HoldingsBoard";
 import { IconShares } from "../icons";
 import { useDataFile } from "../../lib/useDataFile";
 import { shareholdings } from "../../lib/dataFiles";
-import { expand, mostHeld, totals, kindCounts, spread, biggestPortfolios } from "../../lib/holdingsView";
+import { expand, mostHeld, kindCounts, spread, biggestPortfolios } from "../../lib/holdingsView";
 import { industryBreakdown, OTHER } from "../../lib/companyIndustry";
 
 // Shares and investments that MPs and peers declare. Each House keeps a register of members' financial interests, and each has a category for shareholdings, with its own threshold:
@@ -26,7 +27,6 @@ const HEAD = {
   checked: "10 December 2026", // the two Houses' rules below are hand-written, so the weekly content check asks for them to be read again after 60 days
 };
 
-const sum = (m) => [...m.values()].reduce((x, y) => x + y, 0);
 const n = (v) => Number(v ?? 0).toLocaleString("en-GB");
 const dateLong = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
 
@@ -50,7 +50,6 @@ const LORDS_RULES = [
 const reasons = (defs, counts) => defs.map((d) => ({ ...d, count: counts.get(d.key) ?? 0 })).filter((d) => d.count > 0);
 
 function build(view, file) {
-  const t = totals(view);
   const top = mostHeld(view, 12);
   const spreadOf = spread(view);
   const fewShare = spreadOf.members ? Math.round(((spreadOf.buckets[0].C + spreadOf.buckets[0].L + spreadOf.buckets[1].C + spreadOf.buckets[1].L) / spreadOf.members) * 100) : 0;
@@ -60,8 +59,7 @@ function build(view, file) {
   const sorted = industries.filter((e) => e.name !== OTHER);
   const sortedShare = industries.length ? Math.round((sorted.reduce((x, e) => x + e.companies, 0) / industries.reduce((x, e) => x + e.companies, 0)) * 100) : 0;
   const biggest = biggestPortfolios(view, 6);
-  const commons = file.members?.C;
-  const lords = file.members?.L;
+  const houses = { C: file.members?.C ?? 0, L: file.members?.L ?? 0 };
   const chapters = [
     {
       title: "What the two registers require",
@@ -133,19 +131,19 @@ function build(view, file) {
     },
   ];
   for (const c of chapters) c.blocks = c.blocks.filter(Boolean);
-  return { chapters, t, commons, lords };
+  return { chapters, houses };
 }
 
 export default function Shareholdings() {
   const { data, failed } = useDataFile(shareholdings);
   if (!data) return <ExplainerPage {...HEAD} chapters={[]} lead={failed ? <LoadFailedNote item="the registers of shares and investments" /> : <Loading />} />;
   const view = expand(data);
-  const { chapters, t, commons, lords } = build(view, data);
+  const { chapters, houses } = build(view, data);
   return (
     <ExplainerPage
       {...HEAD}
       why={{ colour: "#B7791F", text: "MPs and peers vote on laws that affect companies and whole industries. The registers are how the public can see whether a member has a stake in one. Put together, they let you look a company up and see everyone who has declared it." }}
-      lead={<HouseBoard commons={{ total: commons ?? 0, declaring: t.mps }} lords={{ total: lords ?? 0, declaring: t.peers }} holdings={{ current: t.current, ended: t.ended, companies: t.companies, mpRows: sum(kindCounts(view, "C")), peerRows: sum(kindCounts(view, "L")) }} />}
+      lead={<HoldingsStage view={view} houses={houses} />}
       chapters={chapters}
       sources={[
         { label: "Register of Members' Financial Interests (Commons), category 7: Shareholdings", url: "https://www.parliament.uk/mps-lords-and-offices/standards-and-financial-interests/parliamentary-commissioner-for-standards/registers-of-interests/register-of-members-financial-interests/", note: "The Commons register. The site reads its entries from the Interests API each day." },

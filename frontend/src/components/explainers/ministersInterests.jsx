@@ -11,6 +11,7 @@ import MinisterWall from "../story/MinisterWall";
 import MinisterList from "../story/MinisterList";
 import MinisterSections from "../story/MinisterSections";
 import MinisterFace from "../story/MinisterFace";
+import FamilyDeclared from "../story/FamilyDeclared";
 import { KIND_ICONS } from "../story/MinisterKindIcons";
 import { IconFamilyLinks, IconCoin, IconGroup } from "../icons";
 import { useDataFile } from "../../lib/useDataFile";
@@ -57,6 +58,7 @@ function Page({ data }) {
   const [last, setLast] = useState(null); // kept while the panel folds away
   const panel = useRef(null);
   const listTop = useRef(null);
+  const familyTop = useRef(null);
   const mpIds = useMpPages(true);
   const { ministers } = data;
   const list = useMemo(() => searchMinisters(ministers, q, filter, department), [ministers, q, filter, department]);
@@ -84,7 +86,7 @@ function Page({ data }) {
       <HeroBand accent={ACCENT} crumbs={[<span key="m">Money</span>]} wide maxWidth={1040}>
         <h1 className="page-hero-title">{TITLE}</h1>
         <p className="page-hero-sub">{SUBTITLE}</p>
-        <MinisterWall ministers={ministers} lit={lit} picked={picked} onPick={pick} onShowAll={() => { setFilter("all"); setQ(""); setDepartment(""); }} />
+        <MinisterWall ministers={ministers} lit={lit} picked={picked} onPick={pick} onFamily={() => familyTop.current?.scrollIntoView({ behavior: glide(), block: "start" })} onShowAll={() => { setFilter("all"); setQ(""); setDepartment(""); }} />
         <div className="mw-foot">
           <span>{data.edition} list, read from GOV.UK</span>
           <ShareButton
@@ -135,11 +137,17 @@ function Page({ data }) {
         <Why icon={IconFamilyLinks} colour={ACCENT}>A minister makes decisions that can help or harm a business. Knowing what they and their family have an interest in lets anyone check whether those decisions touch it.</Why>
       </Chapter>
 
-      <Chapter n={4} title="Where this meets the rest of the site" colour="#9C6B30" lede="The same people appear elsewhere, with other records.">
+      <div ref={familyTop} className="mi-anchor">
+        <Chapter n={4} title="What about other MPs' and peers' families?" colour="#2C7DA0" lede="Ministers are asked to say the most about their families. MPs and peers are asked for much less. Here is what each must declare, and every current entry for MPs.">
+          <FamilyDeclared />
+        </Chapter>
+      </div>
+
+      <Chapter n={5} title="Where this meets the rest of the site" colour="#9C6B30" lede="The same people appear elsewhere, with other records.">
         <div className="st-prose"><p>See <a href="#/cabinet">the Cabinet</a> for who holds which job, <a href="#/ministerialMeetings">ministers&apos; meetings</a> for who gets their time, <a href="#/shareholdings">shares and investments</a> for both Houses, and <a href="#/revolvingDoor">later jobs</a> for where ministers go next.</p></div>
       </Chapter>
 
-      <Chapter n={5} title="Where this comes from" colour="#5B6784">
+      <Chapter n={6} title="Where this comes from" colour="#5B6784">
         <ul className="st-sources">
           <li>
             <a href={data.url} target="_blank" rel="noreferrer">{`List of Ministers' Interests, ${data.edition}`}</a>

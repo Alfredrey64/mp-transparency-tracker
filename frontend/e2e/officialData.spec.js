@@ -106,8 +106,12 @@ test("pay and insecure work: the pay calculator follows the age group and the ho
 
 test("shares and investments: a company bar opens in place to show who declares it, and the pictures are drawn", async ({ page }) => {
   await page.goto("/shareholdings");
-  await expect(page.locator(".hxb-houses")).toBeVisible({ timeout: 20000 });
-  await expect(page.locator(".hxb-houses .hxb-dots circle.on").first()).toBeAttached();
+  await expect(page.locator(".hxs canvas")).toBeVisible({ timeout: 20000 });
+  await expect(page.locator(".hxs-hole").first()).toContainText("MPs");
+  await page.locator(".hxs-tabs").getByRole("button", { name: "By party" }).click();
+  await expect(page.locator(".hxs")).toHaveAttribute("data-mode", "party");
+  await expect(page.locator(".hxs-party").first()).toBeVisible();
+  await expect(page.locator(".hxs-latest li")).toHaveCount(4);
   await expect(page.locator(".hxb-reason")).toHaveCount(2);
   await expect(page.locator(".hxb-industries button").first()).toBeAttached();
   await expect(page.locator(".hxb-top button").first()).toBeAttached();

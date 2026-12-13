@@ -4,60 +4,63 @@
 .rk-num { font-family: "Figures", "Public Sans", system-ui, sans-serif; font-variant-numeric: lining-nums tabular-nums; font-feature-settings: "lnum" 1, "tnum" 1; }
 
 /* ---- Podium ---- */
-/* A clean white stage: the three places stand on light plinths tinted with the tab's colour, with a thin metal edge (gold, silver, bronze) on top. Everything has a fixed size, and what
+/* A dark hall in the tab's own colour, a light falling on first place, and three solid stands with a metal top (gold, silver, bronze) on one floor. Everything has a fixed size, and what
    moves is only ever clipped, faded or transformed, so the page never shifts while it plays. */
 .rk-pod {
-  --c: #2f6fa3; --ink-c: color-mix(in srgb, var(--c) 72%, #000);
+  --c: #2f6fa3;
   position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end;
-  gap: clamp(6px, 1.4vw, 14px); margin: 6px 0 24px; padding: 34px clamp(12px, 3vw, 40px) 0; overflow: hidden; border-radius: 20px;
-  background: var(--c-paper-card, #fff); border: 1px solid var(--c-hairline);
-  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 14px 30px -22px rgba(16, 24, 40, 0.25);
+  gap: clamp(6px, 1.6vw, 18px); margin: 6px 0 24px; padding: 34px clamp(8px, 4vw, 56px) 22px; overflow: hidden; border-radius: 24px;
+  background:
+    radial-gradient(46% 62% at 50% 4%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 100%),
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--c) 48%, #0f1a2d) 0%, #0f1a2d 72%);
+  box-shadow: 0 18px 40px -28px rgba(10, 20, 40, 0.8);
 }
+/* the floor the three stand on */
+.rk-pod::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: 21px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent); }
 .rk-pod-col {
-  --m1: #f0c75a; --m2: #b8862e; --av: 66px;
+  --m1: #f7dd8c; --m2: #c2912f; --av: 90px;
   position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 0;
-  background: none; border: none; cursor: pointer; color: inherit; font: inherit; text-align: center;
+  background: none; border: none; cursor: pointer; color: #fff; font: inherit; text-align: center;
 }
-.rk-pod-col[data-place="1"] { --av: 86px; }
-.rk-pod-col[data-place="2"] { --m1: #d5dae3; --m2: #8e96a3; }
-.rk-pod-col[data-place="3"] { --m1: #dfa06e; --m2: #9a5d2f; }
-.rk-pod-col:focus-visible { outline: 3px solid var(--c); outline-offset: 3px; border-radius: 14px; }
-.rk-pod-head { display: flex; flex-direction: column; align-items: center; width: 100%; padding-bottom: 16px; animation: rk-drop 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
-.rk-pod-face { position: relative; display: inline-flex; margin-bottom: 12px; transition: transform 0.25s ease; }
-.rk-pod-col:hover .rk-pod-face { transform: translateY(-3px); }
-.rk-pod-ring { display: inline-flex; border-radius: 50%; padding: 2px; background: linear-gradient(145deg, var(--m1), var(--m2)); box-shadow: 0 0 0 3px var(--c-paper-card, #fff), 0 10px 22px -10px rgba(16, 24, 40, 0.45); }
-.rk-pod-ring .rk-av { border: 2px solid var(--c-paper-card, #fff) !important; }
-.rk-pod-medal { position: absolute; right: -8px; bottom: -6px; }
-.rk-pod-medal > span { box-shadow: 0 0 0 2px var(--c-paper-card, #fff), 0 4px 8px rgba(16, 24, 40, 0.25) !important; }
+.rk-pod-col[data-place="1"] { --av: 116px; }
+.rk-pod-col[data-place="2"] { --m1: #eef1f6; --m2: #9aa3b2; }
+.rk-pod-col[data-place="3"] { --m1: #edb98c; --m2: #a5673a; }
+.rk-pod-col:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 14px; }
+.rk-pod-head { display: flex; flex-direction: column; align-items: center; width: 100%; padding-bottom: 14px; animation: rk-drop 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.rk-pod-face { position: relative; display: inline-flex; margin-bottom: 18px; transition: transform 0.25s ease; }
+.rk-pod-col:hover .rk-pod-face { transform: translateY(-4px); }
+.rk-pod-ring { display: inline-flex; border-radius: 50%; padding: 4px; background: linear-gradient(150deg, var(--m1), var(--m2)); box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.75); }
+.rk-pod-col[data-place="1"] .rk-pod-ring { box-shadow: 0 0 0 1px rgba(247, 221, 140, 0.35), 0 0 34px -6px rgba(247, 221, 140, 0.55), 0 16px 30px -12px rgba(0, 0, 0, 0.75); }
+.rk-pod-ring .rk-av { border: 3px solid #0f1a2d !important; object-position: center 18%; }
+.rk-pod-medal { position: absolute; left: 50%; bottom: -13px; transform: translateX(-50%); display: inline-flex; }
+.rk-pod-medal > span { box-shadow: 0 0 0 3px #0f1a2d, 0 4px 10px rgba(0, 0, 0, 0.45) !important; }
 .rk-pod-name {
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; width: 100%; min-height: 2.5em; align-content: end;
-  font: 700 13.5px/1.25 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink);
+  font: 700 15px/1.25 "Public Sans", system-ui, sans-serif; color: #fff;
 }
-.rk-pod-col[data-place="1"] .rk-pod-name { font-size: 16px; }
-.rk-pod-party { display: inline-flex; align-items: center; justify-content: center; gap: 6px; max-width: 100%; margin-top: 3px; font: 500 12px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.rk-pod-party i { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--pc); }
+.rk-pod-col[data-place="1"] .rk-pod-name { font-size: 18px; }
+.rk-pod-party { display: inline-flex; align-items: center; justify-content: center; gap: 6px; max-width: 100%; box-sizing: border-box; margin-top: 7px; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.14); font: 600 12px/1.3 "Public Sans", system-ui, sans-serif; color: #d5e0f0; }
+.rk-pod-party i { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5); }
 .rk-pod-party span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* the plinth: a column in the tab's own colour, lit from the top left, with a metal lid and, inside, a small bar for how its value compares with the leader's */
+/* the stand: a metal top seen slightly from above, and a solid front with the place number cut faintly into it. Sizes of the figure follow the stand's own width, so it is never cut off. */
 .rk-pod-block {
-  position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; width: 100%; padding: 30px 12px 0; overflow: hidden; border-radius: 14px 14px 0 0; color: #fff;
+  container-type: inline-size; position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; padding: 36px 6px 0; box-sizing: border-box; overflow: hidden; color: #fff;
   background:
-    linear-gradient(115deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 42%),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 18px),
-    linear-gradient(180deg, color-mix(in srgb, var(--c) 88%, #fff) 0%, color-mix(in srgb, var(--c) 74%, #000) 100%);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    linear-gradient(180deg, transparent 0 16px, rgba(255, 255, 255, 0.16) 16px, rgba(255, 255, 255, 0) 40%),
+    linear-gradient(180deg, transparent 0 16px, color-mix(in srgb, var(--c) 92%, #fff) 16px, color-mix(in srgb, var(--c) 62%, #0f1a2d) 62%, color-mix(in srgb, var(--c) 34%, #0f1a2d) 100%);
   animation: rk-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
-.rk-pod-cap { position: absolute; left: 0; right: 0; top: 0; height: 14px; background: linear-gradient(180deg, var(--m1), var(--m2)); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) inset, 0 3px 8px -2px rgba(0, 0, 0, 0.35); }
-.rk-pod-cap::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent); }
-.rk-pod-col[data-place="1"] .rk-pod-block { height: 196px; }
-.rk-pod-col[data-place="2"] .rk-pod-block { height: 156px; }
-.rk-pod-col[data-place="3"] .rk-pod-block { height: 128px; }
-.rk-pod-val { position: relative; font-weight: 800; font-size: 25px; line-height: 1.1; letter-spacing: -0.02em; color: #fff; white-space: nowrap; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25); }
-.rk-pod-col[data-place="1"] .rk-pod-val { font-size: 32px; }
-.rk-pod-gap { position: relative; max-width: 92%; font: 600 12px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: rgba(255, 255, 255, 0.86); }
-.rk-pod-meter { position: relative; display: block; width: 62%; height: 6px; margin-top: 9px; border-radius: 3px; background: rgba(255, 255, 255, 0.22); overflow: hidden; }
-.rk-pod-meter i { display: block; height: 100%; width: calc(var(--s) * 100%); border-radius: 3px; background: #fff; box-shadow: 0 0 10px rgba(255, 255, 255, 0.7); transform-origin: left; animation: rk-meter 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1s backwards; }
-/* the order they arrive in: third, second, then first, each plinth before its person */
+.rk-pod-cap { position: absolute; left: 0; right: 0; top: 0; height: 16px; background: linear-gradient(180deg, var(--m1), var(--m2)); clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%); }
+.rk-pod-rank { position: absolute; left: 50%; bottom: -0.2em; transform: translateX(-50%); font: 800 118px/1 "Public Sans", system-ui, sans-serif; color: rgba(255, 255, 255, 0.09); pointer-events: none; }
+.rk-pod-col[data-place="1"] .rk-pod-block { height: 214px; }
+.rk-pod-col[data-place="2"] .rk-pod-block { height: 170px; }
+.rk-pod-col[data-place="3"] .rk-pod-block { height: 142px; }
+.rk-pod-val { position: relative; font-weight: 800; font-size: 26px; font-size: clamp(12px, 15cqw, 30px); line-height: 1.15; letter-spacing: -0.01em; color: #fff; white-space: nowrap; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35); }
+.rk-pod-col[data-place="1"] .rk-pod-val { font-size: 32px; font-size: clamp(12px, 16.5cqw, 40px); }
+.rk-pod-gap { position: relative; max-width: 94%; text-wrap: balance; font: 600 12.5px/1.35 "Public Sans", system-ui, sans-serif; color: rgba(255, 255, 255, 0.84); }
+.rk-pod-meter { position: relative; display: block; width: 58%; height: 5px; margin-top: 8px; border-radius: 3px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
+.rk-pod-meter i { display: block; height: 100%; width: calc(var(--s) * 100%); border-radius: 3px; background: linear-gradient(90deg, var(--m1), #fff); transform-origin: left; animation: rk-meter 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1s backwards; }
+/* the order they arrive in: third, second, then first, each stand before its person */
 .rk-pod-col[data-place="3"] .rk-pod-block { animation-delay: 0.05s; }  .rk-pod-col[data-place="3"] .rk-pod-head { animation-delay: 0.45s; }
 .rk-pod-col[data-place="2"] .rk-pod-block { animation-delay: 0.2s; }   .rk-pod-col[data-place="2"] .rk-pod-head { animation-delay: 0.6s; }
 .rk-pod-col[data-place="1"] .rk-pod-block { animation-delay: 0.35s; }  .rk-pod-col[data-place="1"] .rk-pod-head { animation-delay: 0.75s; }
@@ -67,19 +70,28 @@
 @keyframes rk-drop { from { opacity: 0; transform: translateY(-14px) scale(0.96); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 560px) {
-  .rk-pod-col { --av: 52px; }
-  .rk-pod-col[data-place="1"] { --av: 68px; }
-  .rk-pod { padding-top: 24px; border-radius: 16px; }
-  .rk-pod-col[data-place="1"] .rk-pod-block { height: 156px; }
-  .rk-pod-col[data-place="2"] .rk-pod-block { height: 124px; }
-  .rk-pod-col[data-place="3"] .rk-pod-block { height: 102px; }
-  .rk-pod-block { padding: 26px 6px 0; }
-  .rk-pod-val { font-size: 17px; }
-  .rk-pod-col[data-place="1"] .rk-pod-val { font-size: 22px; }
-  .rk-pod-meter { width: 70%; margin-top: 7px; }
-  .rk-pod-name { font-size: 12px; }
-  .rk-pod-col[data-place="1"] .rk-pod-name { font-size: 13px; }
-  .rk-pod-gap { font-size: 10.5px; }
+  .rk-pod-col { --av: 62px; }
+  .rk-pod-col[data-place="1"] { --av: 80px; }
+  .rk-pod { padding-top: 24px; border-radius: 18px; }
+  .rk-pod-col[data-place="1"] .rk-pod-block { height: 170px; }
+  .rk-pod-col[data-place="2"] .rk-pod-block { height: 138px; }
+  .rk-pod-col[data-place="3"] .rk-pod-block { height: 116px; }
+  .rk-pod-block { padding: 30px 3px 0; gap: 5px; }
+  .rk-pod-rank { font-size: 84px; }
+  .rk-pod-meter { width: 68%; margin-top: 6px; }
+  .rk-pod-name { font-size: 12.5px; }
+  .rk-pod-col[data-place="1"] .rk-pod-name { font-size: 13.5px; }
+  /* no pill on a phone: a long party name wraps over two lines, with room kept for them under every face so the three stay level */
+  .rk-pod-party { display: block; min-height: 2.6em; margin-top: 4px; padding: 0 2px; background: none; border: 0; font-size: 11px; }
+  .rk-pod-party i { display: inline-block; margin-right: 5px; }
+  .rk-pod-party span { white-space: normal; text-wrap: balance; }
+  .rk-pod-gap { font-size: 11px; }
+}
+
+/* the narrowest phones: keep the colour dot on the same line as a long party name */
+@media (max-width: 360px) {
+  .rk-pod-party { padding: 0; font-size: 10.5px; }
+  .rk-pod-party i { width: 6px; height: 6px; margin-right: 3px; }
 }
 
 /* ---- Race rows ---- */
@@ -93,7 +105,7 @@
 .rk-row:focus-visible { outline: 3px solid var(--c); outline-offset: 2px; }
 .rk-rank { justify-self: center; font-weight: 700; font-size: 14px; color: var(--c-ink-soft); }
 .rk-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.rk-who { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 13.5px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.rk-who { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 13.5px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .rk-sub { margin-left: 8px; font-weight: 500; font-size: 11.5px; color: var(--c-ink-soft); }
 .rk-val {
   flex-shrink: 0; padding: 3px 11px; border-radius: 999px; font-weight: 800; font-size: 13.5px; line-height: 1.35; letter-spacing: -0.01em; white-space: nowrap;

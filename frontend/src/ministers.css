@@ -67,7 +67,7 @@
 .mi-anchor { scroll-margin-top: 80px; }
 .mi-tools { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-bottom: 12px; }
 .mi-tools input, .mi-tools select { width: 100%; min-width: 0; min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--c-hairline); background: var(--c-paper-card); color: var(--c-ink); font: 500 16px "Public Sans", system-ui, sans-serif; }
-.mi-count { margin: 0 2px 10px; font: 500 13px/1.4 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.mi-count { margin: 0 2px 10px; font: 500 13px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .mi-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .mi-row { border-radius: 18px; border: 1px solid var(--c-hairline); background: var(--c-paper-card); transition: border-color 0.25s ease, box-shadow 0.25s ease; }
 .mi-row[data-open="1"] { border-color: #7C5CD6; box-shadow: var(--shadow-2); }
@@ -76,7 +76,7 @@
 .mi-who b { font: 700 18px/1.3 "Figures", "Newsreader", Georgia, serif; }
 .mi-who span { font: 500 13.5px/1.45 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .mi-prints { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: 360px; }
-.mi-print { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, var(--k) 13%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--k) 34%, var(--c-paper-card)); font: 700 12.5px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); white-space: nowrap; }
+.mi-print { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, var(--k) 13%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--k) 34%, var(--c-paper-card)); font: 700 12.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink); white-space: nowrap; }
 .mi-print svg { color: var(--k); }
 .mi-print[data-kind="family"] { background: #6B4FC4; border-color: #6B4FC4; color: #fff; }
 .mi-print[data-kind="family"] svg { color: #fff; }
@@ -114,11 +114,11 @@
 .mi-more { flex: none; color: color-mix(in srgb, var(--k) 70%, var(--c-ink)); transition: transform 0.18s var(--ease-out); }
 .mi-open:hover .mi-more { transform: translateX(3px); }
 .org-box .en-label, .org-box h3 { color: color-mix(in srgb, var(--ec) 48%, var(--c-ink)); }
-.org-box .en-sub { font-family: "Figures", "Public Sans", system-ui, sans-serif; }
+.org-box .en-sub { font-family: "Public Sans", system-ui, sans-serif; }
 .org-box h2[data-long] { font-size: 18px; line-height: 1.4; }
 .org-box a { color: color-mix(in srgb, var(--ec) 60%, var(--c-ink)); font-weight: 600; }
 .org-money { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
-.org-money li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 8px 12px; border-radius: 12px; background: var(--c-paper); border: 1px solid var(--c-hairline); font: 500 14px/1.4 "Figures", "Public Sans", system-ui, sans-serif; }
+.org-money li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 8px 12px; border-radius: 12px; background: var(--c-paper); border: 1px solid var(--c-hairline); font: 500 14px/1.4 "Public Sans", system-ui, sans-serif; }
 .org-money a { display: inline-flex; align-items: center; min-height: 32px; }
 @media (max-width: 520px) { .org-money li { grid-template-columns: minmax(0, 1fr) auto; } .org-money li span { grid-row: 2; grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { .mi-open, .mi-more { transition: none; } }
@@ -144,3 +144,28 @@
 html[data-calm] .mw-wall li { animation: none; }
 @media (prefers-reduced-motion: reduce) { .mw-wall li { animation: none; } }
 @media print { .mw, .mi-tools { display: none; } }
+
+/* ---------- the families of everyone else (components/story/FamilyDeclared.jsx) ---------- */
+.mw-key button { min-height: 32px; padding: 0 2px; border: 0; background: none; color: #fff; font: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.fam { font-family: "Public Sans", system-ui, sans-serif; }
+.fam-who { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.fam-who li { padding: 16px 16px 18px; border: 1px solid var(--c-hairline); border-top: 5px solid var(--c); border-radius: 16px; background: var(--c-paper-card); }
+.fam-who h3 { margin: 0 0 6px; font: 800 17px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.fam-who p { margin: 0; font: 500 14px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.fam-title { margin: 0 0 10px; font: 800 19px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.fam-wait { min-height: 420px; }
+.fam-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.fam-tabs button { min-height: 44px; padding: 0 16px; border: 1px solid var(--c-hairline); border-radius: 999px; background: var(--c-paper-card); color: var(--c-ink); font: 700 14px/1.2 "Public Sans", system-ui, sans-serif; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+.fam-tabs button b { margin-left: 6px; font-variant-numeric: lining-nums tabular-nums; }
+.fam-tabs button[aria-pressed="true"] { background: var(--c-ink); border-color: var(--c-ink); color: var(--c-paper-card); }
+.fam-line { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px; align-items: center; padding: 12px 16px; margin-bottom: 8px; border: 1px solid var(--c-hairline); border-radius: 16px; background: var(--c-paper-card); }
+.fam-mp { display: flex; align-items: center; gap: 14px; min-width: 0; min-height: 44px; color: inherit; text-decoration: none; }
+.fam-mp:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.fam-mp > span:not(.hxb-face), .fam-line p { display: grid; gap: 2px; min-width: 0; margin: 0; }
+.fam-mp b, .fam-line p b { font: 700 15px/1.35 "Public Sans", system-ui, sans-serif; color: var(--c-ink); overflow-wrap: anywhere; }
+.fam-mp small, .fam-line p > span { font: 500 13.5px/1.45 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .fam-who { grid-template-columns: minmax(0, 1fr); }
+  .fam-line { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px; }
+  .fam-line p { padding-left: 58px; }
+}

@@ -12,6 +12,7 @@ import { counted, partyColour, initials } from "../lib/format";
 import { IconRankings, IconSearch } from "./icons";
 import { withScrollPreserved } from "../lib/preserveScroll";
 import Loading from "./Loading";
+import FaceImg from "./FaceImg";
 import CountUp from "./CountUp";
 import { uniqueEntries } from "../lib/registerRows";
 import { isRegularPay, kindOf } from "../lib/moneyKinds";
@@ -48,11 +49,10 @@ function Avatar({ url, name, color, size = 36, eager = false, fluid = false }) {
     );
   }
   return (
-    <img loading={eager ? "eager" : "lazy"} decoding={eager ? "sync" : "async"}
+    <FaceImg loading={eager ? "eager" : "lazy"} decoding={eager ? "sync" : "async"}
       className={fluid ? "rk-av" : undefined}
       width={size} height={size}
-      src={url}
-      alt=""
+      src={url} size={size}
       onError={() => setErrored(true)}
       style={{ flexShrink: 0, width: dim, height: dim, borderRadius: "50%", objectFit: "cover", background: COLORS.paper, border: `1px solid ${COLORS.hairline}`, boxSizing: "border-box" }}
     />
@@ -238,14 +238,15 @@ function Podium({ entries, color, formatValue, gap, total, onSelectPolitician })
           <button key={p.id} type="button" className="rk-pod-col" data-place={entry.rank} onClick={() => onSelectPolitician(p)} style={{ "--pc": pColor }}>
             <span className="rk-pod-head">
               <span className="rk-pod-face">
-                <span className="rk-pod-ring"><Avatar url={p.thumbnail_url} name={p.name} color={pColor} size={first ? 86 : 66} eager fluid /></span>
-                <span className="rk-pod-medal"><Medal rank={entry.rank} size={first ? 32 : 28} /></span>
+                <span className="rk-pod-ring"><Avatar url={p.thumbnail_url} name={p.name} color={pColor} size={first ? 116 : 90} eager fluid /></span>
+                <span className="rk-pod-medal"><Medal rank={entry.rank} size={first ? 34 : 30} /></span>
               </span>
               <span className="rk-pod-name">{p.name}</span>
               <span className="rk-pod-party"><i aria-hidden="true" /><span>{p.party ?? "No party"}</span></span>
             </span>
             <span className="rk-pod-block" aria-hidden="true">
               <span className="rk-pod-cap" />
+              <span className="rk-pod-rank">{entry.rank}</span>
               <span className="rk-pod-val rk-num"><CountUp value={entry.value} format={(v) => formatValue({ value: v })} duration={1.3} /></span>
               <span className="rk-pod-gap">{first ? `Leads ${total.toLocaleString("en-GB")} MPs` : gap(leader.value - entry.value)}</span>
               {share != null && <span className="rk-pod-meter"><i style={{ "--s": share }} /></span>}

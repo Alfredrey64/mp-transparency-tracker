@@ -14,7 +14,7 @@ function faceInRow(faces, from, down) {
 
 // Every minister on the list as a face, set out by the House they sit in and then by party, with the party's colour round each. The faces that match what is being looked for stay lit,
 // and a gold dot marks those who list family interests. One tab stop for the whole diagram, moved with the arrow keys, so a keyboard does not have to step through more than a hundred faces.
-export default function MinisterWall({ ministers, lit, picked, onPick, onShowAll }) {
+export default function MinisterWall({ ministers, lit, picked, onPick, onShowAll, onFamily }) {
   const [over, setOver] = useState(null);
   const [at, setAt] = useState(0);
   const wall = useRef(null);
@@ -34,7 +34,7 @@ export default function MinisterWall({ ministers, lit, picked, onPick, onShowAll
 
   return (
     <div className="mw">
-      <p className="mw-key"><i aria-hidden="true" />These are government ministers only, so the opposition is not here. A gold dot marks a minister who lists family interests.</p>
+      <p className="mw-key"><i aria-hidden="true" />These are government ministers only, so the opposition is not here. A gold dot marks a minister who lists family interests.{onFamily && <> <button type="button" onClick={onFamily}>What about other MPs&apos; and peers&apos; families?</button></>}</p>
       <div className="mw-houses" ref={wall} onKeyDown={onKeyDown} onMouseLeave={() => setOver(null)}>
         {houses.map((house) => (
           <section key={house.house} className="mw-house" data-house={house.house} aria-labelledby={`mw-house-${house.house}`}>
