@@ -7,8 +7,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { readXlsx } from "../../xlsx-lite.js";
-import { fetchRetry } from "../../httpFetch.js";
+import { readXlsx } from "../../pipeline/shared/xlsx-lite.js";
+import { fetchRetry } from "../../pipeline/shared/httpFetch.js";
 import { buildBoundaries } from "./boundary-lib.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));

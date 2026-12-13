@@ -16,8 +16,13 @@ const base = args.find((a) => !a.startsWith("--")) ?? "origin/main";
 // Paths relative to frontend/, including work not yet committed.
 const git = (...a) => execFileSync("git", a, { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
 const changed = [...new Set([...git("diff", "--name-only", "--relative", base), ...git("ls-files", "--others", "--exclude-standard")])];
-if (changed.length === 0) {
-  console.log("Nothing under frontend/ has changed.");
+// The data scripts have their own tests, and a change to them touches nothing under frontend/.
+const repo = path.join(root, "..");
+const scriptsChanged = ["diff", "ls-files"].some((what) => execFileSync("git", [...(what === "diff" ? ["diff", "--name-only", base] : ["ls-files", "--others", "--exclude-standard"]), "--", "pipeline", ".github", "docs", "package.json", "vitest.config.js"], { cwd: repo, encoding: "utf8" }).trim());
+if (scriptsChanged && !args.includes("--list")) step("Data script tests", "npx", ["vitest", "run"], { NODE_ENV: "test" }, repo);
+// Some website tests read the scripts, so a change to those runs them too.
+if (changed.length === 0 && !scriptsChanged) {
+  console.log("Nothing under frontend/ or pipeline/ has changed.");
   process.exit(0);
 }
 
@@ -26,9 +31,9 @@ const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 console.log(hit.all ? `Every page is checked (${hit.because} is used everywhere).` : hit.names.length ? `Pages that use what changed: ${hit.names.join(", ")}` : "No page's code changed.");
 if (args.includes("--list")) process.exit(0);
 
-function step(label, command, argv, env = {}) {
+function step(label, command, argv, env = {}, cwd = root) {
   console.log(`\n— ${label}`);
-  const run = spawnSync(command, argv, { cwd: root, stdio: "inherit", env: { ...process.env, ...env } });
+  const run = spawnSync(command, argv, { cwd, stdio: "inherit", env: { ...process.env, ...env } });
   if (run.status !== 0) {
     console.error(`\nPush stopped: ${label.toLowerCase()} failed. Fix it, or push with --no-verify if the check itself is wrong.`);
     process.exit(1);

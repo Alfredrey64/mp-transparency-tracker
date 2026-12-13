@@ -6,8 +6,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { readOds } from "../../ods-lite.js";
-import { readXlsx } from "../../xlsx-lite.js";
+import { readOds } from "../../pipeline/shared/ods-lite.js";
+import { readXlsx } from "../../pipeline/shared/xlsx-lite.js";
 import { govAttachments, download } from "./area-kit.mjs";
 import { readA1, readTA1, buildHomelessness } from "./homelessness-lib.mjs";
 

@@ -7,7 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { fetchRetry } from "../../httpFetch.js";
+import { fetchRetry } from "../../pipeline/shared/httpFetch.js";
 import { headers } from "./area-kit.mjs";
 import { SPECS, buildLocalHealth } from "./local-health-lib.mjs";
 

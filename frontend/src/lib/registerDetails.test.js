@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { markRows, stillCurrent, currentFirst, shardFor, REMOVED } from "./registerDetails";
-import { shardFor as writtenShard } from "../../../registerDetails.js";
+import { shardFor as writtenShard } from "../../../pipeline/interests/registerDetails.js";
 
 const index = { published: [10, 11, 12, 30], ended: { 11: "2026-08-11", 12: "2027-03-01" } };
 const lines = { 10: ["Relationship: Spouse"] };

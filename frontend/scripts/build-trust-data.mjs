@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { fetchRetry, patienceFor } from "../../httpFetch.js";
+import { fetchRetry, patienceFor } from "../../pipeline/shared/httpFetch.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(here, "../src/data/trustData.json");

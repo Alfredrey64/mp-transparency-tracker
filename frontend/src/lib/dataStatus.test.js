@@ -11,7 +11,7 @@ const root = join(import.meta.dirname, "../..");
 
 describe("the list of datasets leaves nothing out", () => {
   it("names every step of the daily refresh", () => {
-    const script = readFileSync(join(root, "../report-pipeline-status.js"), "utf8");
+    const script = readFileSync(join(root, "../pipeline/checks/report-pipeline-status.js"), "utf8");
     const steps = [...script.matchAll(/\{ id: "\w+", label: "([^"]+)" \}/g)].map((m) => m[1]);
     expect(steps.length).toBeGreaterThan(50);
     expect(DAILY.map(([, label]) => label).sort()).toEqual([...steps].sort());

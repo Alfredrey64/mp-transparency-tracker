@@ -16,9 +16,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { readXlsx, unzip } from "../../xlsx-lite.js";
-import { readOds } from "../../ods-lite.js";
-import { fetchRetry } from "../../httpFetch.js";
+import { readXlsx, unzip } from "../../pipeline/shared/xlsx-lite.js";
+import { readOds } from "../../pipeline/shared/ods-lite.js";
+import { fetchRetry } from "../../pipeline/shared/httpFetch.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(here, "../src/data/inequalityPlace.json");

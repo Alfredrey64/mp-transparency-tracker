@@ -98,7 +98,7 @@ jobs:
       - name: Find sources that failed on the last two daily refreshes
         id: failing
         run: |
-          node failingSources.js > failing.txt
+          node pipeline/checks/failingSources.js > failing.txt
           cat failing.txt
           echo "count=$(grep -c . failing.txt || true)" >> "$GITHUB_OUTPUT"
       - name: Open or update an issue if there are any

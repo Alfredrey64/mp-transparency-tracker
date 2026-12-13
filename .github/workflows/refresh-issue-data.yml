@@ -38,12 +38,12 @@ jobs:
       - name: Rebuild each data file
         id: refresh
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" frontend/scripts/refresh-issue-data.mjs --summary refresh-summary.md
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" frontend/scripts/refresh-issue-data.mjs --summary refresh-summary.md
       # Puts back any rebuilt file that is invalid, empty or has shrunk to a fraction of what is committed, the same guard the daily refresh uses.
       - name: Check the rebuilt files
         id: guard
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" check-saved-data.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/checks/check-saved-data.js
       - name: Run the tests
         id: tests
         continue-on-error: true

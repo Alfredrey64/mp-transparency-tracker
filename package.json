@@ -2,10 +2,10 @@
   "name": "simple-politics",
   "version": "1.0.0",
   "description": "",
-  "main": "fetch-interests.js",
   "type": "module",
   "scripts": {
-    "test": "vitest run"
+    "test": "vitest run",
+    "from-here": "node pipeline/refresh-from-here.js"
   },
   "keywords": [],
   "author": "",

@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { readXlsx } from "../../xlsx-lite.js";
+import { readXlsx } from "../../pipeline/shared/xlsx-lite.js";
 import { govAttachments, download } from "./area-kit.mjs";
 import { buildAsylum } from "./asylum-support-lib.mjs";
 

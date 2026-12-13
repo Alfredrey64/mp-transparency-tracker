@@ -1,7 +1,7 @@
 // Turns a row of Ofsted's "latest inspections" management information, and the school's grid position from the schools register, into the short record the
 // "Schools and A&E near you" page loads. Pure functions, no network, so they can be tested. Written for scripts/build-schools-near-you.mjs.
 
-import { tidyPunctuation } from "../../tidyText.js";
+import { tidyPunctuation } from "../../pipeline/shared/tidyText.js";
 
 export const PHASE = { Primary: "P", Secondary: "S", Special: "X", Nursery: "N", "Alternative provision": "A" };
 

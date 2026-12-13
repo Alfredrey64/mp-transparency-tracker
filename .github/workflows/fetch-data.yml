@@ -77,7 +77,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-interests.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/interests/fetch-interests.js
 
       # Takes MPs who have left the Commons out of the MPs table (keeping their name on the Former MPs page), so the site counts 650 MPs for 650 seats. It is a
       # step of its own, not part of the interests fetch, so a failure there cannot stop it. It does nothing if the list of current MPs looks wrong.
@@ -87,7 +87,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" remove-departed-mps.js --apply
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/people/remove-departed-mps.js --apply
 
       - name: Run the voting records fetch script
         id: fetch_votes
@@ -95,7 +95,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-votes.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/votes/fetch-votes.js
 
       - name: Run the bills fetch script
         id: fetch_bills
@@ -103,7 +103,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-bills.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/bills/fetch-bills.js
 
       # Reads back every saved Commons vote and bill and compares it with Parliament's own records, so a fetch that went wrong quietly is noticed. It changes nothing; it fails
       # when anything differs, which shows on the site's data page and, two days running, opens an issue.
@@ -113,7 +113,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" check-records.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/checks/check-records.js
 
       # Google News RSS is a public feed with no API key, but it's a slow
       # per-MP crawl (~650 requests, politely rate-limited) — expect this
@@ -124,7 +124,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-mp-news.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/people/fetch-mp-news.js
 
       - name: Run the party donations fetch script
         id: fetch_party_donations
@@ -132,7 +132,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-party-donations.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/donors/fetch-party-donations.js
 
       # Which spellings in the two donation registers are one donor (company numbers, middle names), so the site adds each donor up once.
       - name: Work out which donor spellings are the same donor
@@ -141,7 +141,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" build-donor-links.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/donors/build-donor-links.js
 
       # One industry label for every donor and payer in both registers. Runs after both are collected and the spellings are joined.
       - name: Run the donor sector tagging script
@@ -151,7 +151,7 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           COMPANIES_HOUSE_API_KEY: ${{ secrets.COMPANIES_HOUSE_API_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-donor-sectors.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/donors/fetch-donor-sectors.js
 
       # What the saved rows cannot say: how often regular pay is paid, which gifts a party received for an MP, and which saved records the two registers have since
       # withdrawn, so the site stops counting them. Fails on a kind of entry it does not know, or if the two sources and the database have drifted apart.
@@ -161,7 +161,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" build-register-facts.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/interests/build-register-facts.js
 
       # Reads back the saved register of MPs' interests and compares every entry's donor and amount with Parliament's own. It changes nothing.
       - name: Check the saved donations against Parliament's register
@@ -170,7 +170,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" check-donors.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/donors/check-donors.js
 
       - name: Run the former MPs fetch script
         id: fetch_former_mps
@@ -178,7 +178,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-former-mps.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/people/fetch-former-mps.js
 
       # Checks every current MP's latest election result, so this is another
       # ~650-request crawl like the MP news step above — expect it to take a
@@ -189,7 +189,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-by-elections.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/constituencies/fetch-by-elections.js
 
       - name: Run the on-this-day fetch script
         id: fetch_on_this_day
@@ -197,7 +197,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-on-this-day.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/parliament/fetch-on-this-day.js
 
       - name: Note how each step went
         if: always()
@@ -262,7 +262,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-peers.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/people/fetch-peers.js
 
 
       - name: Note how each step went
@@ -310,27 +310,27 @@ jobs:
       - name: Run the Lords careers fetch script
         id: fetch_lords_careers
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-lords-careers.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/people/fetch-lords-careers.js
 
       # How every peer voted in the last 12 months, from Parliament's Lords
       # Votes API, for the How peers vote page (~250 requests).
       - name: Run the Lords votes fetch script
         id: fetch_lords_votes
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-lords-votes.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/votes/fetch-lords-votes.js
 
       # What each new vote on a change to a bill was for, in the proposer's own words from Parliament's Bills API (Commons and Lords).
       - name: Run the vote notes fetch script
         id: fetch_vote_notes
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-vote-notes.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/votes/fetch-vote-notes.js
 
       # The next four weeks of Parliament's What's On calendar, for the Coming
       # up in Parliament page (5 requests).
       - name: Run the Parliament calendar fetch script
         id: fetch_parliament_calendar
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-parliament-calendar.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/parliament/fetch-parliament-calendar.js
 
       # Background for each calendar entry from Parliament's own records: a
       # committee's stated purpose and the most recent earlier debate with a
@@ -338,21 +338,21 @@ jobs:
       - name: Run the entry notes fetch script
         id: fetch_entry_notes
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-entry-notes.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/parliament/fetch-entry-notes.js
 
       # Select committee reports from the last 12 months and the government's
       # replies, for the Committee reports and replies page (~5 requests).
       - name: Run the committee reports fetch script
         id: fetch_committee_reports
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-committee-reports.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/parliament/fetch-committee-reports.js
 
       # Statutory instruments laid in the last 12 months, for the Laws made by
       # ministers page (~10 requests, plus one for each of the newest 60).
       - name: Run the statutory instruments fetch script
         id: fetch_statutory_instruments
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-statutory-instruments.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/bills/fetch-statutory-instruments.js
 
       # Private members' bills, this session's ballot bills and early day motions,
       # for the Backbench bills and motions page. Early day motions are added to
@@ -360,47 +360,47 @@ jobs:
       - name: Run the backbench bills and motions fetch script
         id: fetch_backbench
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-backbench.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/parliament/fetch-backbench.js
 
       # National Audit Office reports from the last 12 months, for The spending
       # watchdog page (a few requests to the GOV.UK search API).
       - name: Run the audit reports fetch script
         id: fetch_audit_reports
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-audit-reports.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/parliament/fetch-audit-reports.js
 
       # The Charity Commission's register entries for the think tanks on the Who funds think tanks page
       # (the weekly extract, about 45 MB, downloaded in pieces; only the think tanks' lines are kept).
       - name: Run the think tank charities fetch script
         id: fetch_charities
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-charities.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/donors/fetch-charities.js
 
       # How many times each MP has spoken in the last 12 months, from Hansard's search, for the Debates box on each MP's profile
       # (one slow request per MP, four at a time, about 15 minutes; the script does nothing when its file is under six days old).
       - name: Run the MP speaking counts fetch script
         id: fetch_mp_speaking
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-mp-speaking.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/people/fetch-mp-speaking.js
 
       # Early day motions each MP signed and tabled in the last 12 months, for the MP's profile (Early Day Motions API: about 2,000 slow requests, two at a time;
       # the script does nothing when its file is under six days old).
       - name: Run the early day motions fetch script
         id: fetch_edms
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-edms.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/parliament/fetch-edms.js
 
       # The register of consultant lobbyists, from the Registrar's own "Download Current Yearly Register" file (one small CSV; the script does nothing when its file is under six days old).
       - name: Run the consultant lobbyists register fetch script
         id: fetch_consultant_lobbyists
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-consultant-lobbyists.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/interests/fetch-consultant-lobbyists.js
 
       # What MPs spent against their budgets each year, from IPSA's own "Total spend" files (three small downloads), for the What MPs cost and earn page.
       - name: Run the MP costs fetch script
         id: fetch_mp_costs
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-mp-costs.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/interests/fetch-mp-costs.js
 
       # Outside payments MPs declared in the last 12 months, summed from the interests the site already holds, for the same page.
       - name: Run the second jobs summary script
@@ -409,7 +409,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-second-jobs.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/interests/fetch-second-jobs.js
 
       # How many amendments each bill had at committee and report stage and how they were decided, for the bill cards
       # (Bills API: one request per bill, then one per stage that has sat; settled stages are kept, so most days are quick).
@@ -419,78 +419,78 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-bill-amendments.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/bills/fetch-bill-amendments.js
 
       # Treaties laid before Parliament and the steps Parliament recorded, for The UK abroad page
       # (Parliament's Treaties API: the list, then one request per treaty from the last year).
       - name: Run the treaties fetch script
         id: fetch_treaties
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-treaties.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/bills/fetch-treaties.js
 
       # The Cabinet Office's annual special advisers report, for the Special advisers page
       # (three requests to the GOV.UK Content API; the file only changes when a new edition is out).
       - name: Run the special advisers fetch script
         id: fetch_special_advisers
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-special-advisers.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/people/fetch-special-advisers.js
 
       # The share and investment holdings declared in the Commons and Lords registers, for the Shares and investments page
       # (about 20 requests to the Interests API, then one to the Members API for each peer, five at a time; about half a minute).
       - name: Run the shares and investments fetch script
         id: fetch_shareholdings
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-shareholdings.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/interests/fetch-shareholdings.js
 
       # The minimum wage rates (GOV.UK) and the zero-hours contract figures (ONS workbook EMP17), for the Pay and insecure work page (three requests).
       - name: Run the pay and insecure work fetch script
         id: fetch_payWork
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-payWork.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/statistics/fetch-payWork.js
 
       # What the Commons register says beyond each entry's one-line summary (a relative's relationship and employer, property ownership and rent, shareholding sizes)
       # and the day an entry ended, so MP pages never show a finished role or holding as current.
       - name: Run the register details fetch script
         id: fetch_register_details
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-register-details.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/interests/fetch-register-details.js
 
       # The government's List of Ministers' Interests (GOV.UK), including relevant interests of ministers' spouses, partners and close family.
       - name: Run the ministers' interests fetch script
         id: fetch_ministers_interests
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-ministers-interests.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/interests/fetch-ministers-interests.js
 
       # Open consultations on GOV.UK, for the Have your say page (one search request).
       - name: Run the consultations fetch script
         id: fetch_consultations
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-consultations.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/parliament/fetch-consultations.js
 
       # Constituency jobs and pay from Nomis, for the "Your area in numbers" view. The NHS and bathing water figures beside it cannot be fetched from GitHub's
       # servers (an anti-robot check and a rate limit), so they are collected by refresh-from-here.js instead; see frontend/scripts/from-here.mjs.
       - name: Run the local economy fetch script
         id: fetch_local_economy
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-local-economy.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/constituencies/fetch-local-economy.js
 
       # House prices by council (UK House Price Index, one 35 MB file a month, skipped when this month's is already saved) and road casualties by council
       # (the Department for Transport's five-year files, about 150 MB, skipped while their size is unchanged and the table is under 35 days old).
       - name: Run the house price fetch script
         id: fetch_house_prices
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-house-prices.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/statistics/fetch-house-prices.js
 
       - name: Run the road casualties fetch script
         id: fetch_road_casualties
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-road-casualties.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/statistics/fetch-road-casualties.js
 
       # Acts of Parliament made law this year and last (legislation.gov.uk's own feed; kept only when the list is complete).
       - name: Run the Acts of Parliament fetch script
         id: fetch_acts
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-acts.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/bills/fetch-acts.js
 
       # Plain-English rewrites of the committee reports' inquiry descriptions and
       # the newest instruments' Explanatory Notes, written by an AI model from that
@@ -504,7 +504,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" write-plain-english.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/bills/write-plain-english.js
 
       - name: Note how each step went
         if: always()
@@ -582,7 +582,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-mp-activity.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/people/fetch-mp-activity.js
 
       - name: Run the petitions fetch script
         id: fetch_petitions
@@ -590,7 +590,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-petitions.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/parliament/fetch-petitions.js
 
       - name: Run the ministerial gifts & hospitality fetch script
         id: fetch_ministerial_gifts
@@ -598,7 +598,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-ministerial-gifts.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/interests/fetch-ministerial-gifts.js
 
       - name: Run the standards reports fetch script
         id: fetch_standards_reports
@@ -606,13 +606,13 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-standards-reports.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/parliament/fetch-standards-reports.js
 
       # Reads the "what happened" and "the outcome" wording out of each new report's own PDF, so a new entry looks like the older, hand-written ones.
       - name: Run the standards report details fetch script
         id: fetch_standards_details
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-standards-details.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/parliament/fetch-standards-details.js
 
       # Each bill's real journey (the stages it has been through and the days), for the bill cards.
       - name: Run the bill stages fetch script
@@ -621,7 +621,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-bill-stages.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/bills/fetch-bill-stages.js
 
       - name: Note how each step went
         if: always()
@@ -677,7 +677,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-ipsa-expenses.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/interests/fetch-ipsa-expenses.js
 
 
       - name: Note how each step went
@@ -729,7 +729,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-committees.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/parliament/fetch-committees.js
 
       # A 30-day rolling window, but that's still several thousand written
       # questions most days — expect this step to take a few minutes.
@@ -739,7 +739,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-written-questions.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/parliament/fetch-written-questions.js
 
 
       - name: Note how each step went
@@ -791,7 +791,7 @@ jobs:
       - name: Run the constituencies fetch script
         id: fetch_constituencies
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-constituencies.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/constituencies/fetch-constituencies.js
 
       # Former MPs grouped by the last seat they held, for the Constituency
       # page's History tab (~90 requests). Reads constituencies.json, so it
@@ -799,7 +799,7 @@ jobs:
       - name: Run the constituency history fetch script
         id: fetch_constituency_history
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-constituency-history.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/constituencies/fetch-constituency-history.js
 
       # Each current MP's career facts (first elected, terms served, posts
       # held, party changes) from their Members API biography, for the
@@ -808,14 +808,14 @@ jobs:
       - name: Run the MP careers fetch script
         id: fetch_mp_careers
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-mp-careers.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/people/fetch-mp-careers.js
 
       # Every UK councillor, council make-up and election dates, from Open
       # Council Data UK (CC BY-SA 4.0), for the Your Council page.
       - name: Run the councils fetch script
         id: fetch_councils
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-councils.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/constituencies/fetch-councils.js
 
       # One searchable file of every councillor, built from the council
       # files the step above just wrote, for the Councillors page. Has to
@@ -823,21 +823,21 @@ jobs:
       - name: Build the councillor list
         id: build_councillors
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" frontend/scripts/build-councillors.mjs
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" frontend/scripts/build-councillors.mjs
 
       # The list of pledges and verdicts on Full Fact's Government Tracker,
       # for the full pledge list on the Promises tracker page.
       - name: Run the Full Fact tracker fetch script
         id: fetch_fullfact_tracker
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" frontend/scripts/fetch-fullfact-tracker.mjs
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" frontend/scripts/fetch-fullfact-tracker.mjs
 
       # Official statistics from the Office for National Statistics (Open
       # Government Licence v3.0) for the Britain in numbers pages.
       - name: Run the ONS statistics fetch script
         id: fetch_ons
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-ons.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/statistics/fetch-ons.js
 
       # Regional breakdowns for the "by place" maps on the Jobs, Housing and
       # Crime pages (Annual Population Survey, pay, house prices, police
@@ -845,7 +845,7 @@ jobs:
       - name: Run the regional breakdowns fetch script
         id: fetch_regional_breakdowns
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-regional-breakdowns.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/statistics/fetch-regional-breakdowns.js
 
       # Who holds the other elected offices a postcode is covered by (police
       # commissioners, regional mayors, Senedd members, MSPs and MLAs), for the
@@ -853,7 +853,7 @@ jobs:
       - name: Fetch the other elected representatives
         id: fetch_representatives
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-representatives.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/people/fetch-representatives.js
 
       # Each party's current leader and portrait, for the Party History page (12 parties,
       # about 40 requests). A new name is only accepted once seen on two different days, a
@@ -863,7 +863,7 @@ jobs:
       - name: Fetch the party leaders and their portraits
         id: fetch_party_leaders
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-party-leaders.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/people/fetch-party-leaders.js
 
       - name: Note how each step went
         if: always()
@@ -942,13 +942,13 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" build-benchmarks.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/people/build-benchmarks.js
 
       # Lists any saved data file that did not get rebuilt today (a source that failed), in the run's log, so it shows up before anyone visits the site. It cannot fail the run.
       - name: Check the saved data is fresh
         continue-on-error: true
         working-directory: frontend
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" scripts/audit-content.mjs --no-links
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" scripts/audit-content.mjs --no-links
 
       # Puts back any rebuilt data file that is not valid or has shrunk to a fraction of what is committed (see check-saved-data.js), so a source that answered with an
       # empty or broken list cannot replace good figures with nothing. The site then goes on showing yesterday's; the status below says it happened.
@@ -956,7 +956,7 @@ jobs:
         id: check_saved_data
         if: always()
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" check-saved-data.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/checks/check-saved-data.js
 
       # continue-on-error above means the workflow run itself can show green
       # even when several scripts above silently failed — nothing surfaced
@@ -970,7 +970,7 @@ jobs:
         env:
           STATUS_build_benchmarks: ${{ steps.build_benchmarks.outcome }}
           STATUS_check_saved_data: ${{ steps.check_saved_data.outcome }}
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" report-pipeline-status.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/checks/report-pipeline-status.js
 
       # The scripts above write straight to Supabase, so the live site picks
       # them up on its next request — no deploy needed. The donor sector
@@ -992,7 +992,7 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: |
           sudo apt-get install -y --no-install-recommends webp
-          node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-portraits.js
+          node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/people/fetch-portraits.js
           git add frontend/public/portraits frontend/src/data/blankPortraits.json
 
       # Small photos of the regional office-holders on Your area (commissioners, mayors, Senedd members, MSPs, MLAs), see fetch-rep-portraits.js: official photos where the
@@ -1000,7 +1000,7 @@ jobs:
       - name: Save small photos of any new regional office-holders
         continue-on-error: true
         run: |
-          node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-rep-portraits.js
+          node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/people/fetch-rep-portraits.js
           git add frontend/public/portraits/reps frontend/src/data/repPortraits.json
 
       # The little company icons on the Shares and investments page: the official website of any company newly on the page is found from Wikidata (only where exactly one company has that
@@ -1018,7 +1018,7 @@ jobs:
       - name: Refresh links to commissioners' and mayors' official sites
         continue-on-error: true
         run: |
-          node --import "$GITHUB_WORKSPACE/ci-notes.js" fetch-rep-links.js
+          node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/people/fetch-rep-links.js
           git add frontend/src/data/repLinks.json
 
       - name: Commit updated data files, if they changed

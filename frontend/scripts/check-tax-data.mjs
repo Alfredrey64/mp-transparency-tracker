@@ -10,7 +10,7 @@
 
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { readOds } from "../../ods-lite.js";
+import { readOds } from "../../pipeline/shared/ods-lite.js";
 import { budgetApplied, latestAnnouncement } from "./tax-budget-lib.mjs";
 
 const SERIES = JSON.parse(readFileSync(fileURLToPath(new URL("../src/data/taxSeries.json", import.meta.url)), "utf8"));

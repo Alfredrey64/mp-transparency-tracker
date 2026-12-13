@@ -6,9 +6,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { readOds } from "../../ods-lite.js";
+import { readOds } from "../../pipeline/shared/ods-lite.js";
 import { govAttachments, download, headers } from "./area-kit.mjs";
-import { fetchRetry } from "../../httpFetch.js";
+import { fetchRetry } from "../../pipeline/shared/httpFetch.js";
 import { readChildPoverty, buildChildPoverty } from "./child-poverty-lib.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));

@@ -11,7 +11,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { fetchRetry } from "../../httpFetch.js";
+import { fetchRetry } from "../../pipeline/shared/httpFetch.js";
 import { streamOdsSheet } from "./odsStream.mjs";
 import { columns, collector } from "./health-lib.mjs";
 import { tileOf } from "../src/lib/nearYou.js";

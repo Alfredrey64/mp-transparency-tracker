@@ -16,8 +16,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { readXlsx } from "../../xlsx-lite.js";
-import { fetchRetry } from "../../httpFetch.js";
+import { readXlsx } from "../../pipeline/shared/xlsx-lite.js";
+import { fetchRetry } from "../../pipeline/shared/httpFetch.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(here, "../src/data/energyData.json");

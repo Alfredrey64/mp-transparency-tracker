@@ -1,15 +1,34 @@
 # What is where
 
-The short version: scripts at the top of the repository collect the data, `frontend/` is the website that shows it, and `.github/workflows` runs both on a timetable. How each set of figures is refreshed is in [data-updates.md](data-updates.md); how to publish is in [publishing.md](publishing.md).
+The short version: `pipeline/` collects the data, `frontend/` is the website that shows it, and `.github/workflows` runs both on a timetable. How each set of figures is refreshed is in [data-updates.md](data-updates.md); how to publish is in [publishing.md](publishing.md).
 
 ## How data reaches a page
 
 1. A `fetch-*.js` script reads an official source.
-2. Its matching library (same name, no `fetch-`, such as `consultations.js`) does the parsing and sorting. That is where the rules and the tests are.
+2. Its matching library (same name, no `fetch-`, such as `pipeline/parliament/consultations.js`) does the parsing and sorting. That is where the rules and the tests are.
 3. The result is either written to the database (MPs, interests, votes, bills) or saved as a file in `frontend/src/data/`.
 4. A page reads it: from the database through `frontend/src/supabaseClient.js`, or by importing the file.
 
 `check-*.js` scripts compare what is saved against the source again. `build-*.js` scripts make one saved file out of others.
+
+## The data scripts (`pipeline/`)
+
+Each collector sits with its own rules and tests. File names are unique across the folders, so searching for a name always finds one file.
+
+| Folder | What it covers |
+|---|---|
+| `bills/` | bills and their stages and amendments, Acts, statutory instruments, treaties, plain-English summaries |
+| `votes/` | Commons and Lords votes and the notes on them |
+| `interests/` | what MPs, peers and ministers declare: interests, shares, second jobs, gifts, costs, lobbyists |
+| `donors/` | party donations, matching donor names, donor industries, charities |
+| `people/` | MPs, peers, office holders, party leaders, portraits, careers, news, activity |
+| `parliament/` | committees, standards, petitions, questions, calendar, consultations, audit reports |
+| `constituencies/` | seats, election results, councils, deprivation, local jobs |
+| `statistics/` | national and area figures: ONS, NHS, crime, roads, house prices, pay |
+| `checks/` | what compares saved data with its source and reports what failed |
+| `shared/` | readers and helpers used by several folders |
+
+Always run a script from the top of the repository, for example `node pipeline/bills/fetch-bills.js`: that is where `.env` and the data folders are found. `npm run from-here` collects the datasets GitHub cannot reach.
 
 ## The timetable
 
@@ -51,7 +70,8 @@ Change these with care: each fixes a jump or flash that was seen.
 
 ## Checks
 
-- `npm test` (frontend): unit tests, including the collectors at the top of the repository.
+- `npm test` (top of the repository): unit tests for the data scripts, including a check that every run command and import still points at a real file.
+- `npm test` (frontend): unit tests for the website.
 - `npm run test:quick`: a fast pass in a real browser.
 - `frontend/e2e/*.spec.js`: browser tests. `frontend/e2e/*.audit.mjs`: measure jumps, flashes, clicks, cut-off text and phone layout across every page. Each file explains how to run it.
 - Pushing runs `scripts/push-check.mjs` first and stops the push if anything fails.

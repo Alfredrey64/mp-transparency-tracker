@@ -1,7 +1,7 @@
 name: Office holders
 
 # Every morning, checks that the Prime Minister, the Chancellor and the First Ministers of Scotland, Wales and Northern Ireland named on the site are still the people holding
-# those offices (see check-office-holders.js). Those names are written by hand, because each comes with a story, so after a reshuffle, a resignation or an election the site would
+# those offices (see pipeline/people/check-office-holders.js). Those names are written by hand, because each comes with a story, so after a reshuffle, a resignation or an election the site would
 # otherwise go on naming the old holder. If one has changed it opens an issue that says which office and who now holds it, and closes the issue once the site agrees. It changes nothing
 # on the site. If a source cannot be read the run goes red, and GitHub emails the owner.
 
@@ -30,7 +30,7 @@ jobs:
         id: check
         # Written to a file and not piped to tee: a pipe hands GitHub tee's exit code (always 0), so a failed check would be recorded as a pass.
         run: |
-          node --import "$GITHUB_WORKSPACE/ci-notes.js" check-office-holders.js > holders.txt && status=0 || status=$?
+          node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/people/check-office-holders.js > holders.txt && status=0 || status=$?
           cat holders.txt
           echo "status=$status" >> "$GITHUB_OUTPUT"
           [ "$status" = "2" ] && exit 2
@@ -45,7 +45,7 @@ jobs:
             echo
             sed 's/^/- /' holders.txt
             echo
-            echo "To bring the site up to date: the Prime Minister is in frontend/src/data/governments.js (close the old government with a \`to\` date and add the new one), the Chancellor in frontend/src/data/chancellors.js, and the First Ministers in frontend/src/components/DevolvedAdministrations.jsx (then run \`node fetch-devolved-leaders.js\` for the portrait). Cabinet posts come from Parliament's own list every day, and party leaders are refreshed daily by fetch-party-leaders.js."
+            echo "To bring the site up to date: the Prime Minister is in frontend/src/data/governments.js (close the old government with a \`to\` date and add the new one), the Chancellor in frontend/src/data/chancellors.js, and the First Ministers in frontend/src/components/DevolvedAdministrations.jsx (then run \`node pipeline/people/fetch-devolved-leaders.js\` for the portrait). Cabinet posts come from Parliament's own list every day, and party leaders are refreshed daily by pipeline/people/fetch-party-leaders.js."
             echo
             echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           } > issue-body.md

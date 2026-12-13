@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { readOds } from "../../ods-lite.js";
+import { readOds } from "../../pipeline/shared/ods-lite.js";
 import { govAttachments, download } from "./area-kit.mjs";
 import { readSupply, readStock, buildSupply } from "./housing-supply-lib.mjs";
 

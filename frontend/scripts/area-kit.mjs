@@ -1,5 +1,5 @@
 // Small helpers shared by the builders that turn an official GOV.UK release into a file for Your area.
-import { fetchRetry } from "../../httpFetch.js";
+import { fetchRetry } from "../../pipeline/shared/httpFetch.js";
 
 export const headers = { "User-Agent": "Mozilla/5.0 domesday-live" };
 

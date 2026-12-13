@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { FEED_LIST, countFor, feedUrls } from "./calendarFeeds";
-import { FEEDS, buildFeed } from "../../../calendarFeed.js";
+import { FEEDS, buildFeed } from "../../../pipeline/parliament/calendarFeed.js";
 import calendar from "../data/parliamentCalendar.json";
 
 describe("the calendar feeds the page offers", () => {

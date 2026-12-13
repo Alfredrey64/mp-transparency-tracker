@@ -3,7 +3,7 @@
 // It writes the raw pages' results to a scratch JSON file, which scripts/build-election-history.mjs then turns into src/data/electionsHistory.json.
 // Usage: node scripts/fetch-election-history.mjs <outFile>
 import { writeFileSync } from "node:fs";
-import { fetchRetry } from "../../httpFetch.js";
+import { fetchRetry } from "../../pipeline/shared/httpFetch.js";
 
 const BASE = "https://api.parliament.uk/uk-general-elections";
 const FIRST = 28; // 1945

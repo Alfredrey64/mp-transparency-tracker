@@ -5,7 +5,7 @@
 //      gov.uk. Say only what those say.
 //   2. Start with a plain verb: it is shown after "Would" (or "A law to" once passed).
 //   3. A bill with several parts names its main parts, never only one of them.
-//   4. The first value is the fingerprint of the long title the line was written from (lib/billText.js). `node check-lines.js --stamp ID`
+//   4. The first value is the fingerprint of the long title the line was written from (lib/billText.js). `node pipeline/checks/check-lines.js --stamp ID`
 //      prints it. When Parliament changes the title the line stops showing, and check-lines.js lists it for rewriting.
 //
 // Format: billId: [fingerprint, line]

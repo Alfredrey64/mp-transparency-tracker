@@ -27,7 +27,7 @@ describe("which organisations an entry names", () => {
 
 describe("the matched list and its saved descriptions", () => {
   it("has a description for every article, and no spelling pointing two ways", () => {
-    expect(matches.filter((m) => !saved.notes[m.article]).map((m) => m.article), "run node fetch-organisations.js").toEqual([]);
+    expect(matches.filter((m) => !saved.notes[m.article]).map((m) => m.article), "run node pipeline/interests/fetch-organisations.js").toEqual([]);
     const spellings = matches.flatMap((m) => m.as);
     expect(spellings.filter((s, i) => spellings.indexOf(s) !== i)).toEqual([]);
     for (const { text } of Object.values(saved.notes)) expect(text.length).toBeGreaterThan(30);

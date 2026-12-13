@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { fetchRetry } from "../../httpFetch.js";
+import { fetchRetry } from "../../pipeline/shared/httpFetch.js";
 import { parseCsv } from "./build-council-complaints.mjs";
 import { gridToLatLon } from "./osgb.mjs";
 import { schoolRecord, tileOf } from "./schools-lib.mjs";

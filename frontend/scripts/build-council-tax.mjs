@@ -9,8 +9,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { fetchRetry } from "../../httpFetch.js";
-import { readOds } from "../../ods-lite.js";
+import { fetchRetry } from "../../pipeline/shared/httpFetch.js";
+import { readOds } from "../../pipeline/shared/ods-lite.js";
 import { applyYear, readTable9, releaseYear } from "./council-tax-lib.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));

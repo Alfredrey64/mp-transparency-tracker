@@ -4,7 +4,7 @@
 //
 // Run it with: node scripts/fetch-fullfact-tracker.mjs
 import { writeFileSync } from "node:fs";
-import { fetchRetry } from "../../httpFetch.js";
+import { fetchRetry } from "../../pipeline/shared/httpFetch.js";
 
 const TRACKER = "https://fullfact.org/government-tracker/";
 const OUT = new URL("../src/data/fullFactPledges.json", import.meta.url);

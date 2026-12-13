@@ -13,7 +13,7 @@ import path from "node:path";
 import readline from "node:readline";
 import { Readable } from "node:stream";
 import { fileURLToPath } from "node:url";
-import { fetchRetry } from "../../httpFetch.js";
+import { fetchRetry } from "../../pipeline/shared/httpFetch.js";
 import { parseCsv } from "./build-council-complaints.mjs";
 import { ks4From, ks4National, ks2Row, ks2National, withResults, yearLabel } from "./school-results-lib.mjs";
 

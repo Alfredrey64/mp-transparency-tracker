@@ -50,12 +50,12 @@ jobs:
         id: refresh
         continue-on-error: true
         working-directory: frontend
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" scripts/refresh-area-data.mjs --summary "$GITHUB_WORKSPACE/area-summary.md" ${{ inputs.force && '--force' || '' }}
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" scripts/refresh-area-data.mjs --summary "$GITHUB_WORKSPACE/area-summary.md" ${{ inputs.force && '--force' || '' }}
       # Puts back any rebuilt data file that is invalid, empty or has shrunk to a fraction of what is committed (the same guard the daily refresh uses).
       - name: Check the rebuilt files
         id: guard
         continue-on-error: true
-        run: node --import "$GITHUB_WORKSPACE/ci-notes.js" check-saved-data.js
+        run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/checks/check-saved-data.js
       - name: Run the tests
         id: tests
         continue-on-error: true
