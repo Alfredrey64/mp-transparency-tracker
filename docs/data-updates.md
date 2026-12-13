@@ -108,7 +108,7 @@ When the weekly issue lists an item:
 1. The daily refresh updates MPs and parties within a day. Check the Commons seat counts on the home page and the parties page.
 2. `office-holders.yml` raises an `office-holder-changed` issue if the Prime Minister or Chancellor changed; the story text in `governments.js` and `chancellors.js` is written by hand.
 3. New by-election results: `node pipeline/constituencies/fetch-by-elections.js`; election history: `node pipeline/constituencies/fetch-election-history.js`.
-4. Seat map: `node pipeline/constituencies/build-region-map.js` only if boundaries changed.
+4. Region map (the outlines on the Regions page), only if ONS changes the regions themselves: `node pipeline/constituencies/build-region-map.js`. It takes the newest public outlines and writes the matching credit line.
 
 ## 6. When a source is down
 

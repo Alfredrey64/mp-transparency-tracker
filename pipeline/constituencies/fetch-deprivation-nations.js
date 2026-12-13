@@ -57,6 +57,7 @@ async function arcgisAll(service, where, fields) {
   for (let offset = 0; offset < 100000; ) {
     const url = `${ARCGIS}/${service}/FeatureServer/0/query?where=${encodeURIComponent(where)}&outFields=${fields}&returnGeometry=false&resultOffset=${offset}&resultRecordCount=1000&orderByFields=ObjectId&f=json`;
     const j = await getJson(url);
+    if (j.error) throw new Error(`ONS lookup refused: ${j.error.message}`);
     const got = j.features ?? [];
     rows.push(...got.map((f) => f.attributes));
     if (!got.length || !(j.exceededTransferLimit || got.length >= 1000)) break;

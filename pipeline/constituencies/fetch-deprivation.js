@@ -73,6 +73,7 @@ async function seatLookup() {
   for (let offset = 0; offset < 60000; ) {
     const url = `${SEAT_LOOKUP}?where=${encodeURIComponent("LSOA21CD LIKE 'E01%'")}&outFields=LSOA21CD,PCON24CD,PCON24NM&resultOffset=${offset}&resultRecordCount=2000&orderByFields=LSOA21CD&f=json`;
     const j = await (await get(url)).json();
+    if (j.error) throw new Error(`ONS lookup refused: ${j.error.message}`);
     for (const f of j.features ?? []) out.set(f.attributes.LSOA21CD, { code: f.attributes.PCON24CD, name: f.attributes.PCON24NM });
     // The service may hand back fewer rows than asked for, so move on by what it actually returned.
     if (!j.features?.length || (!j.exceededTransferLimit && j.features.length < 1000)) break;

@@ -5,6 +5,7 @@ import { formatValue } from "../lib/onsFormat";
 import { classColour, classOf, niceBands, ordinal, rankOf, ranked } from "../lib/regionData";
 import { REGIONS } from "../data/regionMetrics";
 import RegionMap from "./RegionMap";
+import geo from "../data/regionMap.json";
 import ColourKey from "./RegionKey";
 import { Panel } from "./insight";
 import { para } from "../lib/insightStyle";
@@ -117,7 +118,7 @@ export default function RegionMetricMap({ id, title, lead, metrics, defaultMetri
         </div>
       </div>
       <style>{`.place-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } @media (max-width: 860px) { .place-grid { grid-template-columns: minmax(0, 1fr); } }`}</style>
-      {outlinesNote && <p style={{ ...para, fontSize: 12.5 }}>Outlines: ONS ITL1 January 2025 boundaries, generalised and simplified (Contains OS data © Crown copyright and database right 2025). Each figure is for the region as a whole; places inside a region can differ a great deal.</p>}
+      {outlinesNote && <p style={{ ...para, fontSize: 12.5 }}>Outlines: {geo.attribution} Each figure is for the region as a whole; places inside a region can differ a great deal.</p>}
     </Panel>
   );
 }
