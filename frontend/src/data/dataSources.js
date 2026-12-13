@@ -127,6 +127,7 @@ export const BY_HAND = [
   { hand: "party-positions", ...row("What each party's manifesto promised", ["Party manifestos and the Commons Library", "https://commonslibrary.parliament.uk/"]) },
   { hand: "pledge-selection", ...row("The pledges picked out for tracking", ["Full Fact", "https://fullfact.org/government-tracker/"]) },
   { hand: "agenda-power", ...row("Who decides what Parliament debates", ["UK Parliament guides", "https://www.parliament.uk/"]) },
+  { hand: "appg-examples", ...row("Example all-party groups and their officers", ["The Register of All-Party Parliamentary Groups", "https://publications.parliament.uk/pa/cm/cmallparty/register/contents.htm"]) },
   { hand: "donor-profiles", ...row("Short profiles of the biggest donors", ["The page linked beside each profile", ""]) },
   { hand: "think-tank-ratings", ...row("How open each think tank is about funding", ["Who Funds You?", "https://whofundsyou.org/the-ratings/"]) },
   { hand: "foreign-influence-register", ...row("Foreign Influence Registration Scheme", ["GOV.UK public register", "https://foreign-influence-registration-scheme.service.gov.uk/public-register"]) },

@@ -196,7 +196,10 @@ function GroupFlow() {
 // automatically, so — like the Ministerial Meetings page — this is a
 // periodically refreshed sample rather than a complete or daily-updating
 // record. See Data & Methodology. Officers are as listed on the official
-// register as at 1 December 2025.
+// register dated AS_AT, which the page shows to readers. Change the date only
+// after reading a newer edition.
+const AS_AT = "1 December 2025";
+
 const REGISTERED_BENEFITS = [
   {
     group: "APPG on Defence Technology",
@@ -339,7 +342,7 @@ export default function AppgMemberships() {
 
       <section className="ap-sec" aria-labelledby="h-ap-ex">
         <h2 id="h-ap-ex">A few real examples</h2>
-        <p className="ap-lead">APPGs cover almost every topic. Pick a kind to filter, and tap anyone to open their profile.</p>
+        <p className="ap-lead">APPGs cover almost every topic. Pick a kind to filter, and tap anyone to open their profile. Officers and who runs each group are as listed on the official register dated {AS_AT}, so some may have changed since.</p>
         <div className="ap-tags" role="group" aria-label="Kind of group">
           {TAGS.map((t) => <button key={t} type="button" aria-pressed={tag === t} onClick={() => setTag(t)}>{t}</button>)}
         </div>
@@ -356,7 +359,7 @@ export default function AppgMemberships() {
               <h3>{group.name}</h3>
               <p className="ap-desc">{group.desc}</p>
               <div className="ap-run"><span className="ap-run-ico" aria-hidden="true"><IconRegister size={18} /></span><div><b>Who runs it</b><span>{group.secretariat}</span></div></div>
-              <div className="ap-sub">Notable members</div>
+              <div className="ap-sub">Some of its officers</div>
               <MemberList members={group.members} found={found} />
             </motion.article>
           ))}
@@ -365,7 +368,7 @@ export default function AppgMemberships() {
 
       <section className="ap-sec" aria-labelledby="h-ap-ben">
         <h2 id="h-ap-ben">Registered financial benefits</h2>
-        <p className="ap-lead">A hand-picked sample of publicly reported cases, not a complete record. The official register is a PDF published about every 6 weeks, so this is refreshed by hand.</p>
+        <p className="ap-lead">A hand-picked sample of publicly reported cases, not a complete record. The official register is published about every 6 weeks and cannot be read automatically, so this is refreshed by hand. Officers shown here are from the register dated {AS_AT}.</p>
         <div className="ap-grid ap-grid-wide">
           {REGISTERED_BENEFITS.map((b, i) => (
             <motion.article
