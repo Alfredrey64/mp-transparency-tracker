@@ -8,6 +8,7 @@ import { spawnSync, execFileSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { pagesUsing } from "./changed-pages.mjs";
+import { findSecrets } from "./find-secrets.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -18,6 +19,13 @@ const git = (...a) => execFileSync("git", a, { cwd: root, encoding: "utf8" }).sp
 const changed = [...new Set([...git("diff", "--name-only", "--relative", base), ...git("ls-files", "--others", "--exclude-standard")])];
 // The data scripts have their own tests, and a change to them touches nothing under frontend/.
 const repo = path.join(root, "..");
+// The repository is public, so before anything else: every line this push would send, in every one of its commits, is read for keys.
+const sent = execFileSync("git", ["log", "-p", "--no-color", "--no-textconv", `${base}..HEAD`], { cwd: repo, encoding: "utf8", maxBuffer: 1024 * 1024 * 1024 });
+const secrets = args.includes("--list") ? [] : findSecrets(sent.split("\n").filter((line) => line.startsWith("+")).join("\n"));
+if (secrets.length) {
+  console.error(`\nPush stopped: what would be sent holds ${secrets.join(" and ")}. Take it out of every commit (not only the newest), and replace the key, before pushing.`);
+  process.exit(1);
+}
 const scriptsChanged = ["diff", "ls-files"].some((what) => execFileSync("git", [...(what === "diff" ? ["diff", "--name-only", base] : ["ls-files", "--others", "--exclude-standard"]), "--", "pipeline", ".github", "docs", "package.json", "vitest.config.js"], { cwd: repo, encoding: "utf8" }).trim());
 if (scriptsChanged && !args.includes("--list")) step("Data script tests", "npx", ["vitest", "run"], { NODE_ENV: "test" }, repo);
 // Some website tests read the scripts, so a change to those runs them too.
