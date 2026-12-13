@@ -31,7 +31,7 @@
       .dl-boot-bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:2147483000;overflow:hidden;background:rgba(30,79,184,0.16);pointer-events:none}
       .dl-boot-bar::after{content:"";display:block;height:100%;width:35%;background:#1E4FB8;animation:dl-boot-slide 1.3s ease-in-out infinite}
       html[data-theme="dark"] .dl-boot-bar::after{background:#8DB0FF}
-      .dl-boot-hero{display:none;position:fixed;inset:0;z-index:1;align-items:center;justify-content:center;background:#ECEFF6;pointer-events:none}
+      .dl-boot-hero{display:none;position:fixed;inset:0;z-index:1;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-sizing:border-box;background:#ECEFF6;pointer-events:none}
       html[data-theme="dark"] .dl-boot-hero{background:#0A1220}
       html[data-blank] .dl-boot-hero{display:flex}
       .dl-boot-name{margin:0;font:600 28px/1.1 "Newsreader",Georgia,serif;letter-spacing:-0.01em}
@@ -44,6 +44,23 @@
       @keyframes dl-boot-slide{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
       @keyframes dl-boot-in{to{opacity:1;visibility:visible}}
       @media (prefers-reduced-motion:reduce){.dl-boot-bar::after{animation:none;width:100%}.dl-boot-card{animation-duration:0.01s}}
+      /* The loading picture, used here and by every loading placeholder in the app (src/components/Loading.jsx): a chamber of 650 seats, one for each MP, that fills with colour
+         from one side and empties again. Only the window on the coloured copy turns (with the picture turning back inside it), so it stays smooth while the page is built. */
+      .ld-house{display:block;position:relative;flex:none;width:min(100%,calc(200svh - 340px));aspect-ratio:2;margin:0 auto}
+      .ld-turn,.ld-wipe{position:absolute;inset:0;overflow:hidden}
+      .ld-turn img{display:block;width:100%;height:100%}
+      .ld-faint{opacity:.16}
+      html[data-theme="dark"] .ld-faint{opacity:.26}
+      .ld-wipe,.ld-wipe img{transform-origin:50% 100%;animation:ld-wipe 3.2s cubic-bezier(.45,0,.55,1) infinite}
+      .ld-wipe img{animation-name:ld-unwipe}
+      @keyframes ld-wipe{0%{transform:rotate(-180deg)}45%,60%{transform:rotate(0deg)}100%{transform:rotate(180deg)}}
+      @keyframes ld-unwipe{0%{transform:rotate(180deg)}45%,60%{transform:rotate(0deg)}100%{transform:rotate(-180deg)}}
+      /* On a phone held upright the chamber is turned on its side, so it can fill the screen. */
+      @media (orientation:portrait) and (max-width:700px){
+        .loading-page .ld-house,.dl-boot .ld-house{--d:min(calc(100svh - 230px),calc(200vw - 80px));width:calc(var(--d) / 2);height:var(--d);aspect-ratio:auto}
+        .loading-page .ld-turn,.dl-boot .ld-turn{inset:auto;left:50%;top:50%;width:var(--d);height:calc(var(--d) / 2);transform:translate(-50%,-50%) rotate(90deg)}
+      }
+      @media (prefers-reduced-motion:reduce){.ld-wipe,.ld-wipe img{animation:none}.ld-wipe{opacity:.8}}
     </style>
     <title>Domesday Live</title>
     <meta name="description" content="A simple breakdown of UK politics. See who your MP is, who funds them, how they vote and what the numbers say about the country, all explained in plain English from official sources." />
@@ -74,7 +91,10 @@
     <div id="root"></div>
     <div class="dl-boot" id="dl-boot">
       <div class="dl-boot-bar" aria-hidden="true"></div>
-      <div class="dl-boot-hero" aria-hidden="true"><p class="dl-boot-name">Domesday Live</p></div>
+      <div class="dl-boot-hero" aria-hidden="true">
+        <span class="ld-house"><span class="ld-turn"><img class="ld-faint" src="/chamber.svg" alt="" /><span class="ld-wipe"><img src="/chamber.svg" alt="" /></span></span></span>
+        <p class="dl-boot-name">Domesday Live</p>
+      </div>
       <div class="dl-boot-card" role="status" aria-live="polite">
         <p class="dl-boot-msg" id="dl-boot-msg">Still loading&hellip;</p>
         <div class="dl-boot-help" id="dl-boot-help" hidden>

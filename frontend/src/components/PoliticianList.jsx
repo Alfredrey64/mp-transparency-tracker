@@ -5,6 +5,7 @@ import { MP_LIST_COLUMNS } from "../lib/mpRows";
 import { COLORS, FONT_BODY, PAGE_PADDING, readable } from "../theme";
 import { counted, partyColour } from "../lib/format";
 import { PageHeader } from "./shared";
+import Loading from "./Loading";
 import PersonCard from "./PersonCard";
 import { IconGiftBox } from "./icons";
 import { withScrollPreserved } from "../lib/preserveScroll";
@@ -17,28 +18,6 @@ import { markEntries } from "../lib/registerDetails";
 
 const FIRST_CARDS = 48;
 const CARD_STEP = 80;
-
-function SkeletonCard() {
-  return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        gap: 12,
-        padding: "12px 14px",
-        background: COLORS.paperCard,
-        border: `1px solid ${COLORS.hairline}`,
-        borderRadius: 12,
-      }}
-    >
-      <div className="skeleton-pulse" style={{ width: 40, height: 40, borderRadius: "50%", flexShrink: 0 }} />
-      <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 6 }}>
-        <div className="skeleton-pulse" style={{ width: "70%", height: 14, borderRadius: 4 }} />
-        <div className="skeleton-pulse" style={{ width: "45%", height: 11, borderRadius: 4 }} />
-      </div>
-    </div>
-  );
-}
 
 function keysFromParam(param) {
   const m = /^career=(.+)$/.exec(param ?? "");
@@ -276,8 +255,7 @@ export default function PoliticianList({ onSelect, initialCareer = null }) {
       )}
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(280px, 100%), 1fr))", gap: 12 }}>
-        {loading &&
-          Array.from({ length: 12 }).map((_, i) => <SkeletonCard key={i} />)}
+        {loading && <div style={{ gridColumn: "1 / -1" }}><Loading /></div>}
 
         {!loading &&
           filtered.slice(0, shown).map((p, i) => {

@@ -23,7 +23,10 @@ const OFFLINE_PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(PAGES).then((cache) => cache.add("/")).catch(() => {}).then(() => self.skipWaiting()),
+    caches.open(PAGES).then((cache) => cache.add("/")).catch(() => {})
+      // The loading picture, so it can be drawn without a connection too.
+      .then(() => caches.open(FILES)).then((cache) => cache.add("/chamber.svg")).catch(() => {})
+      .then(() => self.skipWaiting()),
   );
 });
 
