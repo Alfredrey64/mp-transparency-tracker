@@ -26,8 +26,14 @@ async function worker() {
     for (const width of WIDTHS) {
       try {
         await page.setViewportSize({ width, height: 900 });
-        await page.goto(`${base}/${pg === "home" ? "" : pg}`, { waitUntil: "load", timeout: 30000 });
-        await page.waitForSelector("h1", { timeout: 20000 });
+        // A busy CI machine now and then leaves a page without its heading for 20 seconds (a different page each time); it is opened afresh once before that counts as a failure.
+        for (let attempt = 0; ; attempt += 1) {
+          try {
+            await page.goto(`${base}/${pg === "home" ? "" : pg}`, { waitUntil: "load", timeout: 30000 });
+            await page.waitForSelector("h1", { timeout: 20000 });
+            break;
+          } catch (e) { if (attempt >= 1) throw e; }
+        }
         await page.waitForTimeout(1200);
         // Scroll through so lazily drawn parts exist, then look.
         await page.evaluate(async () => { const h = document.documentElement.scrollHeight; for (let y = 0; y < Math.min(h, 14000); y += 700) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 90)); } window.scrollTo(0, 0); });
