@@ -246,8 +246,7 @@ function Podium({ entries, color, formatValue, gap, total, onSelectPolitician })
             </span>
             <span className="rk-pod-block" aria-hidden="true">
               <span className="rk-pod-cap" />
-              <span className="rk-pod-rank">{entry.rank}</span>
-              <span className="rk-pod-val rk-num"><CountUp value={entry.value} format={(v) => formatValue({ value: v })} duration={1.3} /></span>
+              <span className="rk-pod-val rk-num"><CountUp value={entry.value} format={(v, places) => formatValue({ value: v }, places)} duration={1.3} anchor="middle" /></span>
               <span className="rk-pod-gap">{first ? `Leads ${total.toLocaleString("en-GB")} MPs` : gap(leader.value - entry.value)}</span>
               {share != null && <span className="rk-pod-meter"><i style={{ "--s": share }} /></span>}
             </span>
@@ -465,7 +464,7 @@ export default function Rankings({ onSelectPolitician, onNavigate }) {
         label: "Rebellion Rate",
         color: "#7A5BC7",
         data: rebellionRanking,
-        formatValue: (e) => `${e.value}%`,
+        formatValue: (e, places = 0) => `${places ? e.value.toFixed(places) : e.value}%`,
         gap: (d) => `${(Math.round(d * 10) / 10).toLocaleString("en-GB")} points behind 1st`,
         intro: (
           <>
@@ -480,7 +479,7 @@ export default function Rankings({ onSelectPolitician, onNavigate }) {
         label: "Attendance",
         color: "#3E9B4F",
         data: attendanceRanking,
-        formatValue: (e) => `${e.value}%`,
+        formatValue: (e, places = 0) => `${places ? e.value.toFixed(places) : e.value}%`,
         gap: (d) => `${(Math.round(d * 10) / 10).toLocaleString("en-GB")} points behind 1st`,
         intro: (
           <>

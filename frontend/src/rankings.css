@@ -51,10 +51,9 @@
   animation: rk-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 .rk-pod-cap { position: absolute; left: 0; right: 0; top: 0; height: 16px; background: linear-gradient(180deg, var(--m1), var(--m2)); clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%); }
-.rk-pod-rank { position: absolute; left: 50%; bottom: -0.2em; transform: translateX(-50%); font: 800 118px/1 "Public Sans", system-ui, sans-serif; color: rgba(255, 255, 255, 0.09); pointer-events: none; }
-.rk-pod-col[data-place="1"] .rk-pod-block { height: 214px; }
-.rk-pod-col[data-place="2"] .rk-pod-block { height: 170px; }
-.rk-pod-col[data-place="3"] .rk-pod-block { height: 142px; }
+.rk-pod-col[data-place="1"] .rk-pod-block { height: 184px; }
+.rk-pod-col[data-place="2"] .rk-pod-block { height: 148px; }
+.rk-pod-col[data-place="3"] .rk-pod-block { height: 126px; }
 .rk-pod-val { position: relative; font-weight: 800; font-size: 26px; font-size: clamp(12px, 15cqw, 30px); line-height: 1.15; letter-spacing: -0.01em; color: #fff; white-space: nowrap; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35); }
 .rk-pod-col[data-place="1"] .rk-pod-val { font-size: 32px; font-size: clamp(12px, 16.5cqw, 40px); }
 .rk-pod-gap { position: relative; max-width: 94%; text-wrap: balance; font: 600 12.5px/1.35 "Public Sans", system-ui, sans-serif; color: rgba(255, 255, 255, 0.84); }
@@ -73,11 +72,10 @@
   .rk-pod-col { --av: 62px; }
   .rk-pod-col[data-place="1"] { --av: 80px; }
   .rk-pod { padding-top: 24px; border-radius: 18px; }
-  .rk-pod-col[data-place="1"] .rk-pod-block { height: 170px; }
-  .rk-pod-col[data-place="2"] .rk-pod-block { height: 138px; }
-  .rk-pod-col[data-place="3"] .rk-pod-block { height: 116px; }
+  .rk-pod-col[data-place="1"] .rk-pod-block { height: 148px; }
+  .rk-pod-col[data-place="2"] .rk-pod-block { height: 126px; }
+  .rk-pod-col[data-place="3"] .rk-pod-block { height: 108px; }
   .rk-pod-block { padding: 30px 3px 0; gap: 5px; }
-  .rk-pod-rank { font-size: 84px; }
   .rk-pod-meter { width: 68%; margin-top: 6px; }
   .rk-pod-name { font-size: 12.5px; }
   .rk-pod-col[data-place="1"] .rk-pod-name { font-size: 13.5px; }
