@@ -6397,17 +6397,6 @@
     "companyType": "ltd",
     "described": "an investment company"
   },
-  "ThinkLabour": {
-    "sector": "Other / Uncategorised",
-    "source": "companies-house-crn",
-    "companyName": "THINKLABOUR LIMITED",
-    "companyNumber": "09630980",
-    "sicCode": "94990",
-    "sicCodes": [
-      "94990"
-    ],
-    "companyType": "private-limited-guarant-nsc"
-  },
   "Thompsons Solicitors LLP": {
     "sector": "Other / Uncategorised",
     "source": "companies-house-crn",
@@ -6521,10 +6510,6 @@
     "evidence": "https://www.trailfinders.com/",
     "companyNumber": "01004502",
     "companyName": "Trailfinders"
-  },
-  "Transport and Salaried Staffs' Association": {
-    "sector": "Trade Unions",
-    "source": "donor-status"
   },
   "Transport Salaried Staffs' Association (TSSA)": {
     "sector": "Trade Unions",

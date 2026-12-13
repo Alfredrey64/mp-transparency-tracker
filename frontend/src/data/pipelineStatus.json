@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-12T19:19:44.146Z",
-  "succeededCount": 62,
-  "totalCount": 62,
+  "generatedAt": "2026-12-13T18:40:08.289Z",
+  "succeededCount": 64,
+  "totalCount": 64,
   "sources": [
     {
       "label": "Financial interests",
@@ -209,6 +209,14 @@
     },
     {
       "label": "Shares and investments (Commons and Lords registers)",
+      "succeeded": true
+    },
+    {
+      "label": "Register entry details and end dates",
+      "succeeded": true
+    },
+    {
+      "label": "Ministers' interests (GOV.UK list)",
       "succeeded": true
     },
     {
