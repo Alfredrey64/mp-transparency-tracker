@@ -16,7 +16,6 @@ const KIND = {
   "n/a - section 98 (pre-2023)": "other",
   "subsistence only": "subsistence",
 };
-export const HOUSED = ["dispersal", "hotel", "contingency", "initial", "other"];
 const MONTH = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
 export const dateOf = (s) => {
   const m = /^(\d{1,2}) ([A-Za-z]{3}) (\d{4})$/.exec(String(s).trim());

@@ -1,6 +1,7 @@
 /** @jsxImportSource react */
 import { useEffect, useRef, useState } from "react";
 import { useDialog } from "../lib/useDialog";
+import { useExit } from "../lib/useExit";
 import { supabase } from "../supabaseClient";
 import { fetchAllRows } from "../lib/supabasePagination";
 import { uniqueEntries } from "../lib/registerRows";
@@ -74,16 +75,17 @@ function RegisterMoney({ memberId, articles }) {
 export default function OrgDialog({ entry, onClose, returnFocusRef }) {
   const panelRef = useRef(null);
   const closeRef = useRef(null);
-  useDialog({ open: true, onClose, panelRef, returnFocusRef, initialFocusRef: closeRef });
+  const [closing, close] = useExit(onClose);
+  useDialog({ open: true, onClose: close, panelRef, returnFocusRef, initialFocusRef: closeRef });
   const { line, kind, title, minister } = entry;
   const [articles] = useState(() => organisationsIn(line, matches).filter((a) => saved.notes[a]));
   const role = roleNote(line);
   return (
-    <div className="en-layer" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+    <div className="en-layer" data-closing={closing || undefined} onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
       <div ref={panelRef} className="en-box org-box" role="dialog" aria-modal="true" aria-labelledby="org-h" tabIndex={-1} style={{ "--ec": KIND_COLOURS[kind] }}>
         <div className="en-top">
           <span className="en-label">{title}</span>
-          <button ref={closeRef} type="button" className="en-x" aria-label="Close" onClick={onClose}><CloseX size={16} /></button>
+          <button ref={closeRef} type="button" className="en-x" aria-label="Close" onClick={close}><CloseX size={16} /></button>
         </div>
         <div>
           <h2 id="org-h" data-long={line.length > 90 || undefined}>{line}</h2>

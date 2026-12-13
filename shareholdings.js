@@ -82,14 +82,6 @@ export function parseLordsLine(raw) {
   return { name: name.replace(/[,;:]+$/, "").trim(), description, ended };
 }
 
-// What the Lords register's four sub-letters mean (Guide to the Code of Conduct, paragraph on Category 2). Any other letter is kept but explained as "other".
-export const LORDS_KINDS = {
-  a: "A shareholding that gives a controlling interest",
-  b: "A shareholding worth more than £100,000, not controlling",
-  c: "A private equity investment worth more than £100,000, or more than 10% of the fund",
-  d: "A corporate debt security (such as a company bond) worth more than £100,000",
-};
-
 export const lordsKind = (categoryName) => /\(([a-d])\)\s*$/i.exec(String(categoryName ?? ""))?.[1]?.toLowerCase() ?? null;
 export const isLordsShareCategory = (categoryName) => /^Category 2:\s*Shareholdings/i.test(String(categoryName ?? ""));
 
@@ -100,11 +92,6 @@ export function commonsKind(threshold) {
   if (/£\s*70,000/.test(t)) return "70";
   return null;
 }
-export const COMMONS_KINDS = {
-  15: "Over 15% of the company's issued share capital",
-  70: "Other shareholdings worth more than £70,000",
-};
-
 // The page groups holdings by company with the same rule (it lives with the page's other reading code).
 export { companyKey };
 

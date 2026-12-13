@@ -5,6 +5,7 @@ import { COLORS, FONT_BODY, FONT_DISPLAY } from "../theme";
 import { renderShareCard } from "../lib/shareCard";
 import { useExit } from "../lib/useExit";
 import CloseX from "./CloseX";
+import { useDialog } from "../lib/useDialog";
 
 // The pop-up behind a Share button: draws the card, shows it, and offers to
 // share it with the device's own share sheet (phones), download it as a PNG,
@@ -21,10 +22,6 @@ export default function ShareDialog({ getSpec, filename, returnFocusTo, onClose:
   const panelRef = useRef(null);
   const closeRef = useRef(null);
   const opener = useRef(returnFocusTo ?? null);
-  const onCloseRef = useRef(onClose);
-  useEffect(() => {
-    onCloseRef.current = onClose;
-  });
 
   useEffect(() => {
     let cancelled = false;
@@ -49,37 +46,7 @@ export default function ShareDialog({ getSpec, filename, returnFocusTo, onClose:
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => {
-    const trigger = opener.current;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
-    function onKeyDown(e) {
-      if (e.key === "Escape") {
-        e.stopPropagation();
-        onCloseRef.current();
-        return;
-      }
-      if (e.key !== "Tab" || !panelRef.current) return;
-      const focusable = [...panelRef.current.querySelectorAll('a[href], button:not([disabled])')];
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    }
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = previousOverflow;
-      trigger?.focus?.();
-    };
-  }, []);
+  useDialog({ open: true, onClose, panelRef, returnFocusRef: opener, initialFocusRef: closeRef });
 
   const file = blob ? new File([blob], `${filename}.png`, { type: "image/png" }) : null;
   const canShareFile = Boolean(file && typeof navigator !== "undefined" && navigator.canShare?.({ files: [file] }));

@@ -90,7 +90,8 @@ function CountUp({ to, go }) {
 }
 
 // The "How it got here" flow: one box for each name the party has had, joined by a line that draws itself, ending in the party as it is today. A step that begins "+" is
-// another party joining it, and is drawn as a smaller dashed box.
+// another party joining it, and is drawn as a smaller dashed box. Its plus sign is drawn rather than typed, because a typed "+" sits
+// low in the circle.
 function Flow({ runs }) {
   return (
     <ol className="ph-flow">
@@ -101,7 +102,7 @@ function Flow({ runs }) {
           <li key={`${n.label}-${n.year}`} data-kind={kind} style={{ "--k": i, "--t": runs.length > 1 ? i / (runs.length - 1) : 1 }}>
             <span className="ph-node">
               <time>{n.year}</time>
-              <b>{merge ? <><i aria-hidden="true">+</i><span className="ph-sr">joined by </span>{n.label.slice(2)}</> : n.label}</b>
+              <b>{merge ? <><span className="ph-join"><i aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 4.5v9M4.5 9h9" /></svg></i><span className="ph-sr">joined by </span>{n.label.slice(2).split(" ")[0]}</span>{n.label.slice(2).replace(/^\S+/, "")}</> : n.label}</b>
             </span>
           </li>
         );

@@ -181,7 +181,6 @@ figure.fm-land figcaption, .fm-cap, figure.fm-gate figcaption { font-size: 13.5p
   .fm-axis b { top: 30px; }
 }
 .fm-gate figcaption { margin-top: 12px; }
-.fm-key-before, .fm-key-after { display: none; }
 
 /* ---- the price ruler ---- */
 .fm-ruler-field { position: relative; height: 250px; margin: 6px 6px 0; }

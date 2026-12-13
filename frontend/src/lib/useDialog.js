@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
 // Makes a box behave like a proper dialog while it is open: focus moves into it, Tab stays inside it, Escape closes it, the page behind
-// does not scroll, and focus goes back to what opened it. (The older pop-ups on the site each carry their own copy of this.)
+// does not scroll, and focus goes back to what opened it. Every pop-up on the site uses this.
 //   panelRef: the dialog element (give it tabIndex={-1})
 //   returnFocusRef: the element that opened it. Safari does not focus a button when it is clicked, so asking the page "what was
 //   focused?" would find nothing; the caller says instead.

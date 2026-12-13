@@ -564,7 +564,7 @@
 .ma-ctx q { display: block; margin-top: 4px; font: 400 13.5px/1.55 "Figures", "Newsreader", Georgia, serif; font-style: italic; color: var(--c-ink); quotes: "\201C" "\201D"; }
 .ma-ctx-points, .ma-ctx-links { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 .ma-src { justify-self: start; display: inline-flex; align-items: center; min-height: 40px; font: 700 13.5px "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--mc) 75%, var(--c-ink)); }
-@container ma (max-width: 560px) { .ma-ayeno { grid-template-columns: minmax(0, 1fr); } }
+
 @media (prefers-reduced-motion: reduce) { .ma-entry-body, .ma-entry-inner, .ma-entry-more { transition: none; } }
 /* Lists inside an explanation are plain bullet points, not feed lines. */
 .ma-feed .ma-ctx ul { list-style: disc; }

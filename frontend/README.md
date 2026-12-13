@@ -33,7 +33,7 @@ Any answer, and any chart on a Britain in numbers page, has an **Embed** button 
 - **Fonts** are served from this site (`public/fonts`, wired up in `src/fonts.css`, licences in `public/fonts/LICENSES.txt`), so no request goes to a font provider and the four fonts used above the fold are preloaded in `index.html`.
 - **Caching:** `vercel.json` marks everything under `/assets` and `/fonts` as immutable for a year, since the file names change when the contents do. Pages and data are still checked fresh.
 - **Page changes** run as React transitions (`App.jsx`): the current page stays until the next is ready, a thin line shows only if that takes more than a moment, and the new page opens at its top in the same frame. `lib/preserveScroll.js` keeps tabs and filters from moving the page, and `components/Loading.jsx` holds a page's height while its figures load.
-- **After a new deploy,** a tab left open reloads once if a page file has gone (`lib/chunkReload.js`).
+- **After a new deploy,** a tab left open reloads once if a page file has gone and a newer version really is published (`lib/chunkReload.js`); a dropped connection never reloads it.
 - **Size budget.** `bundle-budget.json` caps the gzipped size of the JavaScript and CSS loaded on first visit and of the largest single file. `npm run check:size` (run in CI after the build) fails if a limit is passed; raise a limit on purpose, in the same change, when a feature is worth it.
 
 ## Checking party positions

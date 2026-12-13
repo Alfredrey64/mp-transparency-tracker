@@ -30,7 +30,11 @@
 @keyframes mwIn { from { opacity: 0; transform: scale(0.6); } }
 /* who is being pointed at, held at the foot of the screen while the diagram is in view */
 .mw-readout { position: sticky; bottom: 10px; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin: 14px 0 0; padding: 10px 14px; border-radius: 14px; background: rgba(9, 13, 30, 0.95); border: 1px solid rgba(255, 255, 255, 0.18); font: 500 13.5px/1.45 "Public Sans", system-ui, sans-serif; color: rgba(255, 255, 255, 0.86); text-align: left; }
-.mw-readout p { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; margin: 0; flex: 1 1 280px; }
+.mw-readout p { display: grid; align-content: center; gap: 2px; margin: 0; flex: 1 1 280px; min-height: 61px; }
+.mw-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
+/* On a phone the job is left to the panel that opens below, which keeps the strip the same height for everyone. */
+@media (max-width: 560px) { .mw-job { display: none; } }
+@media (max-width: 340px) { .mw-readout p { min-height: 78px; } }
 .mw-readout b { font-weight: 800; color: #fff; }
 .mw-readout em { font-style: normal; font-weight: 700; color: #D6CAFF; }
 .mw-readout button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.4); background: transparent; color: #fff; font: 700 13px "Public Sans", system-ui, sans-serif; cursor: pointer; }

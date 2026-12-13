@@ -86,7 +86,9 @@
 .ph-flow li:first-child .ph-node { border-radius: 14px 14px 0 0; }
 .ph-node time { font: 800 21px/1.1 "Figures", "Newsreader", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; color: color-mix(in srgb, var(--c) 85%, var(--c-ink)); }
 .ph-node b { font: 700 14.5px/1.25 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); text-wrap: balance; overflow-wrap: break-word; hyphens: manual; }
-.ph-node b i { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 6px; border-radius: 50%; background: var(--c); color: #fff; font: 800 14px/1 "Figures", system-ui, sans-serif; font-style: normal; vertical-align: 1px; }
+.ph-join { white-space: nowrap; }
+.ph-node b i { display: inline-block; width: 18px; height: 18px; margin-right: 6px; border-radius: 50%; background: var(--c); vertical-align: -3px; }
+.ph-node b i svg { display: block; width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
 .ph-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ph-flow li[data-kind="merge"] .ph-node { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--fill) 12%, #fff) 0 7px, color-mix(in srgb, var(--fill) 22%, #fff) 7px 14px); }
 .ph-flow li[data-kind="now"] .ph-node { color: var(--on); background: linear-gradient(135deg, var(--fill), color-mix(in srgb, var(--fill) 62%, #000)); }

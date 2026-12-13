@@ -72,8 +72,7 @@
 @keyframes sv-glow { 0% { opacity: 0.34; } 50% { opacity: 0.14; } }
 .sv-beam { transform-origin: 0px -12px; animation: sv-beam 6s ease-in-out 1.2s backwards; }
 @keyframes sv-beam { 0% { transform: rotate(-9deg); } 30% { transform: rotate(7deg); } 60% { transform: rotate(-4deg); } 100% { transform: rotate(0); } }
-.sv-sweep { transform-origin: 0 0; animation: sv-sweep 12s ease-in-out 0.8s backwards; }
-@keyframes sv-sweep { 0% { transform: rotate(-12deg); } 25% { transform: rotate(8deg); } 50% { transform: rotate(-10deg); } 75% { transform: rotate(6deg); } 100% { transform: rotate(0); } }
+
 .sv-token { animation: sv-token 9s ease-in-out 1.2s backwards; }
 @keyframes sv-token { 0% { transform: translateX(-836px); } 36% { transform: translateX(-482px); } 58% { transform: translateX(-482px); } 100% { transform: translateX(0); } }
 

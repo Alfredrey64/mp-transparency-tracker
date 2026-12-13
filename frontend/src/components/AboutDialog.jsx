@@ -1,6 +1,7 @@
 /** @jsxImportSource react */
 import { useMemo, useRef } from "react";
 import { useDialog } from "../lib/useDialog";
+import { useExit } from "../lib/useExit";
 import { useDataFile } from "../lib/useDataFile";
 import { shareholdings } from "../lib/dataFiles";
 import { expand, byCompany } from "../lib/holdingsView";
@@ -44,15 +45,16 @@ function Holders({ keyOf }) {
 export default function AboutDialog({ about, onClose, returnFocusRef }) {
   const panelRef = useRef(null);
   const closeRef = useRef(null);
-  useDialog({ open: true, onClose, panelRef, returnFocusRef, initialFocusRef: closeRef });
+  const [closing, close] = useExit(onClose);
+  useDialog({ open: true, onClose: close, panelRef, returnFocusRef, initialFocusRef: closeRef });
   const info = useMemo(() => aboutEntity(about.name, { kind: about.kind, description: about.description }), [about]);
   const colour = info.industry ? INDUSTRY_COLOURS[info.industry] : null;
   return (
-    <div className="en-layer" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+    <div className="en-layer" data-closing={closing || undefined} onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
       <div ref={panelRef} className="en-box" role="dialog" aria-modal="true" aria-labelledby="ab-h" tabIndex={-1}>
         <div className="en-top">
           <span className="en-label">{about.kind === "company" ? "A company or fund" : "Where the money came from"}</span>
-          <button ref={closeRef} type="button" className="en-x" aria-label="Close" onClick={onClose}><CloseX size={16} /></button>
+          <button ref={closeRef} type="button" className="en-x" aria-label="Close" onClick={close}><CloseX size={16} /></button>
         </div>
         <h2 id="ab-h" style={{ display: "flex", alignItems: "center", gap: 12 }}>
           {about.kind === "company" && <CompanyMark k={info.key} name={about.name} size={40} />}

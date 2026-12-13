@@ -26,8 +26,6 @@ export function tilesAround(point, radius) {
 
 export const PHASE_NAME = { P: "Primary", S: "Secondary", X: "Special", N: "Nursery", A: "Alternative provision" };
 export const OLD_GRADE = { 1: "Outstanding", 2: "Good", 3: "Requires improvement", 4: "Inadequate" };
-export const CARD_NAME = { E: "Exceptional", S: "Strong standard", X: "Expected standard", N: "Needs attention", U: "Urgent improvement" };
-
 // Schools within `radius` miles of a point, nearest first, each with its distance.
 export function schoolsWithin(records, point, radius, phase = "all") {
   return records

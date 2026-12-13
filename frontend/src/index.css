@@ -319,8 +319,7 @@ select:focus-visible { outline: 3px solid var(--focus-ring) !important; outline-
 /* Britain in numbers: the range and jump bar stays in reach on a wide screen,
    and the jump chips slide sideways rather than wrapping on a phone. */
 .ons-toolbar { background: color-mix(in srgb, var(--c-paper) 96%, transparent); z-index: 12; }
-.ons-jump { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; scroll-snap-type: x proximity; }
-.ons-jump > a { scroll-snap-align: start; flex: none; max-width: 240px; overflow: hidden; text-overflow: ellipsis; }
+
 @media (min-width: 900px) and (min-height: 680px) {
   .ons-toolbar { position: sticky; top: 0; }
 }
@@ -335,8 +334,8 @@ select:focus-visible { outline: 3px solid var(--focus-ring) !important; outline-
   button.ons-tap[role="radio"], a.ons-tap:not(.ons-inline) { display: inline-flex; align-items: center; padding-left: 16px; padding-right: 16px; }
   .ons-inline { display: inline-flex; align-items: center; min-height: 44px; }
   summary.ons-tap { display: flex; align-items: center; }
-  .ons-jump > a { min-height: 40px; display: inline-flex; align-items: center; }
-  .ons-jump { gap: 6px; }
+  
+  
 }
 
 /* The headline tiles do not move on hover: lifting a tile under a stationary pointer makes it flicker while the page scrolls past. */
@@ -380,7 +379,7 @@ select:focus-visible { outline: 3px solid var(--focus-ring) !important; outline-
     --c-ink: #111 !important; --c-ink-soft: #444 !important; --c-paper: #fff !important; --c-paper-card: #fff !important; --c-hairline: #ccc !important;
   }
   body { background: #fff !important; }
-  aside, .skip-link, .ons-toolbar, .ons-noprint, .ons-jump, button.ons-tap, button.ons-chip, [role="status"], [role="switch"], [role="radiogroup"] { display: none !important; }
+  aside, .skip-link, .ons-toolbar, .ons-noprint, button.ons-tap, button.ons-chip, [role="status"], [role="switch"], [role="radiogroup"] { display: none !important; }
   .mp-app-shell { display: block !important; }
   .ons-anchor, main { opacity: 1 !important; transform: none !important; }
   .ons-anchor { break-inside: avoid; box-shadow: none !important; margin-bottom: 14px; }
@@ -439,7 +438,7 @@ select:focus-visible { outline: 3px solid var(--focus-ring) !important; outline-
 .editorial-body > * { grid-column: 1 / -1; min-width: 0; }
 @container (min-width: 900px) {
   .editorial-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .editorial-body > .ed-half { grid-column: auto; }
+  
 }
 
 /* A run of cards inside an editorial page: one column on a phone, two when there is room. */

@@ -7,3 +7,4 @@ screenshots/
 
 # macOS folder settings
 .DS_Store
+test-results/

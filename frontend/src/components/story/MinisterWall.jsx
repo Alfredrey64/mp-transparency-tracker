@@ -34,7 +34,7 @@ export default function MinisterWall({ ministers, lit, picked, onPick, onShowAll
 
   return (
     <div className="mw">
-      <p className="mw-key"><i aria-hidden="true" />A gold dot marks a minister who lists family interests. Choose a face to see what they have declared.</p>
+      <p className="mw-key"><i aria-hidden="true" />These are government ministers only, so the opposition is not here. A gold dot marks a minister who lists family interests.</p>
       <div className="mw-houses" ref={wall} onKeyDown={onKeyDown} onMouseLeave={() => setOver(null)}>
         {houses.map((house) => (
           <section key={house.house} className="mw-house" data-house={house.house} aria-labelledby={`mw-house-${house.house}`}>
@@ -72,16 +72,15 @@ export default function MinisterWall({ ministers, lit, picked, onPick, onShowAll
           </section>
         ))}
       </div>
-      {(told || lit.size < ministers.length) && (
-        <div className="mw-readout">
-          {told && (
-            <p aria-hidden="true">
-              <b>{told.name}</b><span>{standingOf(told)}</span><span>{jobsOf(told)[0]}</span><em>{total} listed{told.interests.family?.length ? `, ${told.interests.family.length} about family` : ""}</em>
-            </p>
-          )}
-          {lit.size < ministers.length && <button type="button" onClick={onShowAll}>{lit.size} of {ministers.length} lit. Show everyone</button>}
-        </div>
-      )}
+      {/* Always here, so that pointing at a face never adds or removes a strip and moves the page under the pointer. */}
+      <div className="mw-readout">
+        <p aria-hidden="true">
+          {told
+            ? <><span className="mw-line"><b>{told.name}</b><span>{standingOf(told)}</span><em>{total} listed{told.interests.family?.length ? `, ${told.interests.family.length} about family` : ""}</em></span><span className="mw-job">{jobsOf(told)[0]}</span></>
+            : <span>Choose a face to see who it is and what they have declared.</span>}
+        </p>
+        {lit.size < ministers.length && <button type="button" onClick={onShowAll}>{lit.size} of {ministers.length} lit. Show everyone</button>}
+      </div>
     </div>
   );
 }

@@ -1,11 +1,12 @@
 /** @jsxImportSource react */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { m as motion, useReducedMotion } from "motion/react";
 import { COLORS, FONT_BODY, FONT_DISPLAY, numeric } from "../theme";
 import { partyColour } from "../lib/format";
 import { navigate } from "../lib/route";
 import CloseX from "./CloseX";
+import { useDialog } from "../lib/useDialog";
 
 // A pop-up list of the MPs behind a figure: tap a bar or number on the
 // Parliament in Numbers page and see who it counts. Each row opens that MP's
@@ -42,45 +43,10 @@ export default function MembersModal({ title, note, members, badge, returnFocusT
   const panelRef = useRef(null);
   const closeRef = useRef(null);
   const opener = useRef(returnFocusTo ?? null);
-  const onCloseRef = useRef(onClose);
-  useEffect(() => {
-    onCloseRef.current = onClose;
-  });
   const [query, setQuery] = useState("");
   const [shown, setShown] = useState(PAGE);
 
-  useEffect(() => {
-    const trigger = opener.current;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
-
-    function onKeyDown(e) {
-      if (e.key === "Escape") {
-        e.stopPropagation();
-        onCloseRef.current();
-        return;
-      }
-      if (e.key !== "Tab" || !panelRef.current) return;
-      const focusable = [...panelRef.current.querySelectorAll('a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])')];
-      if (focusable.length === 0) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    }
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = previousOverflow;
-      trigger?.focus?.();
-    };
-  }, []);
+  useDialog({ open: true, onClose, panelRef, returnFocusRef: opener, initialFocusRef: closeRef });
 
   const q = query.trim().toLowerCase();
   const filtered = useMemo(

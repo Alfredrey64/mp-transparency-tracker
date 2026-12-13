@@ -1,10 +1,11 @@
 /** @jsxImportSource react */
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { createPortal } from "react-dom";
 import { m as motion, useReducedMotion } from "motion/react";
 import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, readable } from "../theme";
 import { stripHtml, formatDate, partyColour } from "../lib/format";
 import CloseX from "./CloseX";
+import { useDialog } from "../lib/useDialog";
 
 // The questions one MP or peer has put on a topic, in a pop-up over the page.
 // Opts out of the glossary's automatic underlining (the pragma above): this
@@ -21,45 +22,8 @@ export default function AskerQuestionsModal({ person, questions, topic, returnFo
   // clicked, because Safari doesn't focus a button on click, so asking the
   // document "what was focused?" would find nothing.
   const opener = useRef(returnFocusTo ?? (typeof document !== "undefined" ? document.activeElement : null));
-  // Held in a ref so the effect below (focus, scroll lock, key handling) runs
-  // once per opening, not again every time the parent re-renders.
-  const onCloseRef = useRef(onClose);
-  useEffect(() => {
-    onCloseRef.current = onClose;
-  });
 
-  useEffect(() => {
-    const trigger = opener.current;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
-
-    function onKeyDown(e) {
-      if (e.key === "Escape") {
-        e.stopPropagation();
-        onCloseRef.current();
-        return;
-      }
-      if (e.key !== "Tab" || !panelRef.current) return;
-      const focusable = [...panelRef.current.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')];
-      if (focusable.length === 0) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    }
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = previousOverflow;
-      trigger?.focus?.();
-    };
-  }, []);
+  useDialog({ open: true, onClose, panelRef, returnFocusRef: opener, initialFocusRef: closeRef });
 
   const colour = partyColour(person.colour, COLORS.inkSoft);
 

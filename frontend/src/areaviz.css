@@ -42,7 +42,7 @@
 .av-key i[data-kind="short"] { border: 1.5px dashed color-mix(in srgb, var(--mc) 70%, var(--c-ink-soft)); }
 
 /* ---- Rings ---- */
-.av-ringrow { display: flex; flex-wrap: wrap; gap: 14px 28px; margin: 14px 0 6px; }
+
 .av-ring { position: relative; margin: 0; display: grid; justify-items: center; gap: 8px; width: 150px; }
 .av-ring svg { width: 132px; height: 132px; display: block; overflow: visible; }
 .av-ring-track { fill: none; stroke: color-mix(in srgb, var(--mc) 14%, var(--c-hairline)); stroke-width: 12; }
@@ -106,7 +106,6 @@
 .av-col-label { font: 800 15px/1 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .av-cols li > small { font: 500 11.5px/1.25 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); text-align: center; }
 .ma-card:not([data-in="true"]) .av-col > i { transform: scaleY(0); }
-.av-cols-head { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin: 14px 0 0; }
 
 /* ---- A card that pairs a ring with its columns ---- */
 .av-split { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px 30px; align-items: center; }

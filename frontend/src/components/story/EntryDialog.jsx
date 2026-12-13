@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { supabase } from "../../supabaseClient";
 import { useDialog } from "../../lib/useDialog";
+import { useExit } from "../../lib/useExit";
 import { explainEntry } from "../../lib/entryExplain";
 import { explainStage } from "../../lib/billExplain";
 import { summariseBill, billSearchUrl } from "../../lib/billSummary";
@@ -120,7 +121,8 @@ export default function EntryDialog({ entry, depth, onOpen, onBack, onClose, ret
   const panelRef = useRef(null);
   const headRef = useRef(null);
   const closeRef = useRef(null);
-  useDialog({ open: true, onClose, panelRef, returnFocusRef, initialFocusRef: closeRef });
+  const [closing, close] = useExit(onClose);
+  useDialog({ open: true, onClose: close, panelRef, returnFocusRef, initialFocusRef: closeRef });
   useEffect(() => { if (depth > 1) headRef.current?.focus({ preventScroll: true }); }, [entry, depth]);
 
   const isDay = entry.kind === "day";
@@ -130,11 +132,11 @@ export default function EntryDialog({ entry, depth, onOpen, onBack, onClose, ret
   const linkText = !external ? "See more on this site" : entry.kind === "bill" ? "Read the bill on Parliament's site" : "Read more on Parliament's site";
 
   return (
-    <div className="en-layer" onMouseDown={(ev) => { if (ev.target === ev.currentTarget) onClose(); }}>
+    <div className="en-layer" data-closing={closing || undefined} onMouseDown={(ev) => { if (ev.target === ev.currentTarget) close(); }}>
       <div ref={panelRef} className="en-box" role="dialog" aria-modal="true" aria-labelledby="en-h" tabIndex={-1} data-house={entry.h ? houseName(entry.h) : undefined}>
         <div className="en-top">
           {depth > 1 ? <button type="button" className="en-back" onClick={onBack}>Back to the day</button> : <span className="en-label">{x.label}</span>}
-          <button ref={closeRef} type="button" className="en-x" aria-label="Close" onClick={onClose}><CloseX size={16} /></button>
+          <button ref={closeRef} type="button" className="en-x" aria-label="Close" onClick={close}><CloseX size={16} /></button>
         </div>
         <h2 id="en-h" ref={headRef} tabIndex={-1}>{entry.title}</h2>
         {!isDay && <SectorChip entry={entry} />}
