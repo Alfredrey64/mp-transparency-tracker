@@ -21,11 +21,11 @@
 .sv-brick { fill: #B86A4E; } .sv-brick2 { fill: #8E4F3C; }
 
 /* ---- Education ---- */
-.sv-pop { transform-box: fill-box; transform-origin: 50% 100%; animation: sv-pop 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) 0.9s backwards; }
+.sv-pop { transform-box: fill-box; transform-origin: 50% 100%; animation: sv-pop 0.7s var(--ease-out) 0.9s backwards; }
 @keyframes sv-pop { from { transform: scale(0); opacity: 0; } }
-.sv-grow { transform-box: fill-box; transform-origin: 50% 100%; animation: sv-grow 0.7s cubic-bezier(0.3, 1.1, 0.4, 1) calc(1s + var(--i) * 0.4s) backwards; }
+.sv-grow { transform-box: fill-box; transform-origin: 50% 100%; animation: sv-grow 0.7s var(--ease-out) calc(1s + var(--i) * 0.4s) backwards; }
 @keyframes sv-grow { from { transform: scaleY(0); } }
-.sv-hat { animation: sv-hat 1.4s cubic-bezier(0.3, 1.3, 0.5, 1) 3.4s backwards; }
+.sv-hat { animation: sv-hat 1.4s var(--ease-out) 3.4s backwards; }
 @keyframes sv-hat { from { transform: translateY(-80px) rotate(-40deg); opacity: 0; } }
 /* The cap rests on the corner of the top step with a small tilt (10 degrees, which is its finished state). It lands flat, hangs for a moment, then tips a little over the corner, bouncing once.
    Its tassle is a pendulum: while the cap turns it trails behind, then swings through hanging straight down and settles. The tassle's angle is relative to the cap, so the keyframes subtract the cap's angle
@@ -97,7 +97,7 @@
 @keyframes sv-cop { from { transform: translate(var(--off), 0); } to { transform: translate(0, 0); } }
 /* Getting out: each officer is hidden inside the car until the door swings open at 5.3 s (the car has all but stopped), then steps out onto the road (a little smaller and higher, as if rising out of the seat),
    waits a beat, and only then gives chase. The doors swing open on the front edge, seen side-on, and close again behind them. */
-.sv-exit { animation: sv-exit 0.7s cubic-bezier(0.3, 1.3, 0.5, 1) calc(5.55s + var(--k)) backwards; }
+.sv-exit { animation: sv-exit 0.7s var(--ease-out) calc(5.55s + var(--k)) backwards; }
 @keyframes sv-exit { 0% { opacity: 0; transform: translate(-3px, -9px) scale(0.62); } 35% { opacity: 1; } 100% { opacity: 1; transform: translate(0, 0) scale(1); } }
 .sv-door { animation: sv-door 1.9s ease-in-out calc(5.3s + var(--k)) backwards; }
 .sv-seam { stroke: var(--s2); stroke-width: 0.9; stroke-linejoin: round; }

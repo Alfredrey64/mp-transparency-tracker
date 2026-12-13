@@ -9,7 +9,7 @@
 .pm-result .pb-name { margin: 0; }
 .pm-result .pb-num { font-size: 40px; }
 .pm-result .pb-bar i { animation: pbFill 1.3s var(--ease-out) 0.3s backwards; }
-.pm-result .pm-band[data-leader="1"] > .ph-arch { width: 148px; height: 188px; margin-bottom: -18px; border-radius: 74px 74px 0 0; animation: pbArchIn 0.9s cubic-bezier(0.2, 1.25, 0.4, 1) 0.2s backwards; }
+.pm-result .pm-band[data-leader="1"] > .ph-arch { width: 148px; height: 188px; margin-bottom: -18px; border-radius: 74px 74px 0 0; animation: pbArchIn 0.9s var(--ease-out) 0.2s backwards; }
 @container (max-width: 440px) { .pm-result .pm-band[data-leader="1"] > .ph-arch { width: 92px; height: 118px; border-radius: 46px 46px 0 0; } }
 .pm-leader { font: 600 13px/1.4 "Figures", "Public Sans", system-ui, sans-serif; opacity: 0.95; }
 .pm-body { padding: 18px clamp(14px, 4vw, 28px) 22px; background: linear-gradient(180deg, color-mix(in srgb, var(--p) 8%, var(--c-paper-card)), var(--c-paper-card) 220px); font-family: "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }

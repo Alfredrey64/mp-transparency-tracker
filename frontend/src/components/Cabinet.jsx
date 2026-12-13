@@ -406,7 +406,7 @@ function CabinetOrgChart({ groups, pm }) {
       <p className="cab-chart-lead">The Prime Minister picks the head of each department. Each head leads a team of ministers who answer to them. Tap a box to see the whole team.</p>
       <div ref={containerRef} style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
         <motion.div
-          initial={{ opacity: 0, y: -8, scale: 0.92 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.4, ease: "backOut" }}
+          initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.4, ease: "easeOut" }}
           className="cab-pm" style={{ "--pc": pmColor }}
         >
           {pm && <Avatar url={pm.thumbnail_url} name={pm.name} color={pmColor} size={64} />}

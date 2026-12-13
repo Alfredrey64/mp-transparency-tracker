@@ -1,10 +1,11 @@
 /** @jsxImportSource react */
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { COLORS } from "../theme";
 import { useT } from "../lib/useLang";
 
-// What a page or a card shows while its figures arrive: a chamber of 650 seats, one for each MP, that fills with colour and empties again. A whole page's placeholder draws it as
-// large as the screen allows (turned on its side on a phone held upright); `compact`, for a box inside a page, draws it small. Screen readers still hear "Loading".
+// What a page or a card shows while its figures arrive: a spinner and the word "Loading", over a very faint chamber of 650 seats, one for each MP, that fills with colour and
+// empties again. A whole page's placeholder draws the chamber as large as the screen allows (turned on its side on a phone held upright); `compact`, for a box inside a page,
+// draws it small. What replaces a page's placeholder eases in.
 // The picture is public/chamber.svg and its rules are in index.html, which shows the same thing before the app has started.
 // If a page is still not here after a while the placeholder says so, and after longer still offers a way to try again, so nobody is left
 // watching it with no explanation. The message sits in room kept for it, so nothing moves when it appears.
@@ -13,19 +14,33 @@ const STUCK_MS = 20000;
 export default function Loading({ compact = false }) {
   const t = useT();
   const [wait, setWait] = useState(0);
+  const ref = useRef(null);
+  // If a page's placeholder was on screen long enough to be seen, the page that takes its place fades in instead of appearing all at once.
+  useLayoutEffect(() => {
+    if (compact) return undefined;
+    const born = Date.now();
+    const main = ref.current?.closest("main");
+    return () => {
+      if (Date.now() - born < 400 || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+      main?.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "ease-out" });
+    };
+  }, [compact]);
   useEffect(() => {
     const a = setTimeout(() => setWait(1), SLOW_MS);
     const b = compact ? null : setTimeout(() => setWait(2), STUCK_MS);
     return () => { clearTimeout(a); if (b) clearTimeout(b); };
   }, [compact]);
   return (
-    <div role="status" aria-live="polite" className={compact ? "loading-block" : "loading-block loading-page"} style={{ color: COLORS.inkSoft }}>
+    <div ref={ref} role="status" aria-live="polite" className={compact ? "loading-block" : "loading-block loading-page"} style={{ color: COLORS.inkSoft }}>
       <span className="sr-only">{t("Loading…")}</span>
-      <span className="ld-house" aria-hidden="true">
-        <span className="ld-turn">
-          <img className="ld-faint" src="/chamber.svg" alt="" />
-          <span className="ld-wipe"><img src="/chamber.svg" alt="" /></span>
+      <span className="ld-stage" aria-hidden="true">
+        <span className="ld-house">
+          <span className="ld-turn">
+            <img className="ld-faint" src="/chamber.svg" alt="" />
+            <span className="ld-wipe"><img src="/chamber.svg" alt="" /></span>
+          </span>
         </span>
+        <span className="ld-tag"><span className="ld-spin" />{t("Loading…")}</span>
       </span>
       {(wait > 0 || !compact) && (
         <p className="loading-slow" data-on={wait > 0 ? "1" : undefined}>

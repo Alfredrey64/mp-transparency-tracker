@@ -53,7 +53,7 @@
 /* Closed, the book is centred (its spine is the left edge, 29 units left of where it ends up); it rises into view, rests a moment, then slides to the
    middle as it opens. */
 @keyframes lg-grow {
-  0% { transform: translate(-29px, 8px) scale(0.5); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1.06); }
+  0% { transform: translate(-29px, 8px) scale(0.5); opacity: 0; animation-timing-function: var(--ease-out); }
   30% { transform: translateX(-29px); opacity: 1; }
   36.5% { transform: translateX(-29px); animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
   71%, 100% { transform: none; opacity: 1; }
@@ -74,7 +74,7 @@
 .tr-head { transform-box: fill-box; transform-origin: 100% 0; }
 @media (prefers-reduced-motion: no-preference) {
   .tr[data-state="open"] .tr-line { stroke-dashoffset: 1.15; animation: tr-draw 1.05s cubic-bezier(0.35, 0.1, 0.25, 1) 0.1s both; }
-  .tr[data-state="open"] .tr-head { opacity: 0; animation: tr-head 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) 1s both; }
+  .tr[data-state="open"] .tr-head { opacity: 0; animation: tr-head 0.35s var(--ease-out) 1s both; }
 }
 @keyframes tr-draw { from { stroke-dashoffset: 1.15; } to { stroke-dashoffset: 0; } }
 @keyframes tr-head { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
@@ -94,8 +94,8 @@
 .cu[data-state="open"] .cu-coin, .cu[data-state="open"] .cu-glow, .cu[data-state="open"] .cu-tie { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
   .cu[data-state="open"] .cu-p { animation: cu-fold 1.05s both; animation-delay: var(--o); }
-  .cu[data-state="open"] .cu-tl { animation: cu-tie 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) 0.62s both; }
-  .cu[data-state="open"] .cu-tr { animation: cu-tie 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) 0.69s both; }
+  .cu[data-state="open"] .cu-tl { animation: cu-tie 0.55s var(--ease-out) 0.62s both; }
+  .cu[data-state="open"] .cu-tr { animation: cu-tie 0.55s var(--ease-out) 0.69s both; }
   .cu[data-state="open"] .cu-tas { animation: cu-swing 1.3s ease-out 0.7s both; }
   .cu[data-state="open"] .cu-coin { animation: cu-coin 1.15s 0.36s both; }
   .cu[data-state="open"] .cu-ring { animation: cu-ring 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.32s both; }

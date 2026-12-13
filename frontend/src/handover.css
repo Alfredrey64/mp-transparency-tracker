@@ -25,7 +25,7 @@
 .ho-old svg, .ho-new svg { display: block; width: 100%; height: 100%; }
 .ho-old { fill: color-mix(in srgb, var(--tc) 35%, var(--c-ink-soft)); opacity: 0.8; }
 .ho-new { fill: var(--tc); opacity: 0; transform: translate3d(46px, 0, 0); }
-.ho-tick { position: absolute; right: 4px; bottom: 5px; width: 18px; height: 18px; border-radius: 50%; background: var(--tc); transform: scale(0); transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.5s + var(--k) * 90ms); }
+.ho-tick { position: absolute; right: 4px; bottom: 5px; width: 18px; height: 18px; border-radius: 50%; background: var(--tc); transform: scale(0); transition: transform 0.45s var(--ease-out) calc(0.5s + var(--k) * 90ms); }
 .ho-tick::after { content: ""; position: absolute; left: 5px; top: 4px; width: 8px; height: 4.5px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg); }
 
 /* Before the change it is the people who are there. After it, the ones in a minister's or adviser's post slide out and new people slide in; the civil servants stay and are ticked. */

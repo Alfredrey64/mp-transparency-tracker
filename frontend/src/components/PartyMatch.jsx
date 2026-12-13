@@ -392,7 +392,7 @@ function QuestionScreen({ question, index, total, value, onAnswer, onBack }) {
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
                         exit={{ scale: 0 }}
-                        transition={{ type: "spring", stiffness: 500, damping: 25 }}
+                        transition={{ type: "spring", stiffness: 500, damping: 45 }}
                         style={{ position: "absolute", inset: 2, borderRadius: "50%", background: COLORS.accent }}
                       />
                     )}

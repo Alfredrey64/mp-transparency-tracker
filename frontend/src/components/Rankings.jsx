@@ -583,7 +583,7 @@ export default function Rankings({ onSelectPolitician, onNavigate }) {
             {category === c.key && (
               <motion.div
                 layoutId="rankingsTogglePill"
-                transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                transition={{ type: "spring", stiffness: 400, damping: 40 }}
                 style={{ position: "absolute", inset: 0, background: c.color, borderRadius: 999, zIndex: -1 }}
               />
             )}

@@ -333,7 +333,7 @@ export default function StandardsReports({ onSelectPolitician }) {
               {currentOnly === opt.key && (
                 <motion.div
                   layoutId="standardsToggle"
-                  transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 40 }}
                   style={{ position: "absolute", inset: 0, background: COLORS.accent, borderRadius: 999, zIndex: -1 }}
                 />
               )}

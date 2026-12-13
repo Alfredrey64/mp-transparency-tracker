@@ -52,7 +52,7 @@ function bucketBills(bills) {
 const CELL = 88;
 
 const revealParent = { hidden: {}, visible: { transition: { staggerChildren: 0.05 } } };
-const revealNode = { hidden: { opacity: 0, scale: 0.5 }, visible: { opacity: 1, scale: 1, transition: { duration: 0.3, ease: "backOut" } } };
+const revealNode = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 0.3, ease: "easeOut" } } };
 
 function StageNode({ label, count, color, active, onClick }) {
   const size = count === 0 ? 26 : Math.min(30 + Math.sqrt(count) * 11, 62);

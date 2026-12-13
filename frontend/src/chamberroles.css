@@ -9,7 +9,7 @@
 .swr-paper { fill: #fff; stroke: #1F7A6E; stroke-width: 1.6; opacity: 0; }
 .swr-ring { fill: none; stroke: #A9701F; stroke-width: 2.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .swr-rip { fill: none; opacity: 0; transform-box: fill-box; transform-origin: center; }
-.swr-dot, .swr-whip, .swr-spk, .swr-clk circle { transition: opacity 0.6s, transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1); transform-box: fill-box; transform-origin: center; }
+.swr-dot, .swr-whip, .swr-spk, .swr-clk circle { transition: opacity 0.6s, transform 0.5s var(--ease-out); transform-box: fill-box; transform-origin: center; }
 .swr-dot { opacity: 0.34; }
 .swr-whip { opacity: 0.55; } .swr-whip-ring { opacity: 0; }
 .swr-spk { opacity: 0.55; } .swr-clk { opacity: 0.55; }

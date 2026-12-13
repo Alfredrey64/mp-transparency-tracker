@@ -57,7 +57,7 @@
 /* ---- the flood and the air: the river rising, the warning sign pulsing, the haze thinning, the dial swinging to green ---- */
 .env-haze { opacity: 0.22; animation: env-clear 9s ease-in-out 1.2s backwards; }
 @keyframes env-clear { from { opacity: 1; } }
-.env-needle { transform: rotate(-56deg); animation: env-needle 3.6s cubic-bezier(0.3, 1.3, 0.4, 1) 1.4s backwards; }
+.env-needle { transform: rotate(-56deg); animation: env-needle 3.6s var(--ease-out) 1.4s backwards; }
 @keyframes env-needle { from { transform: rotate(72deg); } }
 .env-led { animation: env-led 0.9s ease-in-out 5s 4 backwards; }
 @keyframes env-led { 50% { opacity: 0.25; } }

@@ -57,7 +57,7 @@ function PromisePopup({ pick, onPick, onClose, onOpenParty, openerRef }) {
           ref={panelRef} className="mf-pop" role="dialog" aria-modal="true" aria-labelledby="mf-pop-title" tabIndex={-1}
           style={{ "--c": party.color, "--t": readable(party.color), "--bg": background, "--fg": color }}
           initial={{ opacity: 0, scale: 0.92, y: 16 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96, y: 8, transition: { duration: 0.14 } }}
-          transition={{ type: "spring", stiffness: 380, damping: 30 }}
+          transition={{ type: "spring", stiffness: 380, damping: 39 }}
         >
           <div className="mf-pop-head" style={{ background, color }}>
             <button ref={closeRef} type="button" className="mf-pop-x" aria-label="Close" onClick={onClose}><CloseX size={16} /></button>

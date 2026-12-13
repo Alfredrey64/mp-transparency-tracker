@@ -111,7 +111,7 @@ function League({ rows, selected, hover, onHover, onSelect, accent, dateLabel, r
       <LayoutGroup>
         <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 3 }}>
           {rows.map((r) => (
-            <motion.li key={r.key} layout={!reduce} transition={{ type: "spring", stiffness: 380, damping: 36 }} style={{ margin: 0 }}>
+            <motion.li key={r.key} layout={!reduce} transition={{ type: "spring", stiffness: 380, damping: 39 }} style={{ margin: 0 }}>
               <button
                 type="button" className="ons-chip" aria-pressed={selected === r.key}
                 onClick={() => onSelect(r.key)} onPointerEnter={(e) => { if (e.pointerType !== "touch" && !isScrolling()) onHover(r.key); }} onPointerLeave={(e) => { if (e.pointerType !== "touch") onHover(null); }}

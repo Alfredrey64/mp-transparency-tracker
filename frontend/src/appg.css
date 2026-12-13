@@ -61,12 +61,12 @@
 .sc-coin { transform: translate(100px, 43px); } .sc-coin circle { fill: #F2C14E; stroke: #A9741A; stroke-width: 2; } .sc-coin text { font: 800 12px "Figures", "Newsreader", Georgia, serif; fill: #6B4A0E; }
 .sc-page rect { fill: var(--c-paper-card); stroke: var(--tc); stroke-width: 2.5; } .sc-page path { stroke: color-mix(in srgb, var(--tc) 60%, var(--c-ink-soft)); stroke-width: 3; stroke-linecap: round; fill: none; }
 @keyframes scIn { from { transform: translate(var(--sx), var(--sy)); opacity: 0.2; } }
-@keyframes scPop { from { transform: scale(0); opacity: 0; } 70% { transform: scale(1.2); } }
+@keyframes scPop { from { transform: scale(0); opacity: 0; } }
 @keyframes scDraw { from { stroke-dasharray: 130; stroke-dashoffset: 130; } to { stroke-dasharray: 130; stroke-dashoffset: 0; } }
 @keyframes scCoin { 0% { transform: translate(44px, 43px); } 70%, 100% { transform: translate(100px, 43px); } }
 @keyframes scPage { from { transform: translate(var(--tx), calc(var(--ty) + 30px)); opacity: 0; } }
 .ap-steps li[data-on="1"] .sc-dot { animation: scIn 1.3s var(--ease-out) calc(var(--k) * 0.12s) backwards; }
-.ap-steps li[data-on="1"] .sc-party { transform-box: fill-box; transform-origin: center; animation: scPop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--k) * 0.22s) backwards; }
+.ap-steps li[data-on="1"] .sc-party { transform-box: fill-box; transform-origin: center; animation: scPop 0.6s var(--ease-out) calc(var(--k) * 0.22s) backwards; }
 .ap-steps li[data-on="1"] .sc-link { animation: scDraw 0.9s ease calc(var(--k) * 0.18s + 0.4s) backwards; }
 .ap-steps li[data-on="1"] .sc-coin { animation: scCoin 1.8s var(--ease-out) 0.2s backwards; }
 .ap-steps li[data-on="1"] .sc-page { animation: scPage 0.7s var(--ease-out) calc(var(--k) * 0.3s) backwards; }

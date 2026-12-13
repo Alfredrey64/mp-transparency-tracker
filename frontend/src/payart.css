@@ -93,7 +93,7 @@
 .pw-day { display: grid; gap: 4px; justify-items: stretch; }
 .pw-day em { font: 600 11px/1 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); font-style: normal; text-align: center; }
 .pw-slot { position: relative; height: 104px; border-radius: 8px; background: color-mix(in srgb, var(--c-ink-soft) 10%, transparent); overflow: hidden; }
-.pw-slot i { position: absolute; left: 3px; right: 3px; border-radius: 6px; background: linear-gradient(180deg, #E0612B, #C2410C); transform-origin: top; transition: transform 0.6s cubic-bezier(0.3, 1.2, 0.5, 1) calc(var(--k) * 90ms + 0.2s), opacity 0.4s ease calc(var(--k) * 90ms + 0.2s); }
+.pw-slot i { position: absolute; left: 3px; right: 3px; border-radius: 6px; background: linear-gradient(180deg, #E0612B, #C2410C); transform-origin: top; transition: transform 0.6s var(--ease-out) calc(var(--k) * 90ms + 0.2s), opacity 0.4s ease calc(var(--k) * 90ms + 0.2s); }
 .pw-week + .pw-arrow + .pw-week .pw-slot i { transition-delay: calc(var(--k) * 90ms + 1.2s); }
 .pw-shifts[data-go="0"] .pw-slot i { transform: scaleY(0); opacity: 0; }
 .pw-arrow { display: grid; justify-items: center; gap: 4px; color: var(--c-ink-soft); font: 600 12px/1.2 "Public Sans", system-ui, sans-serif; text-align: center; }

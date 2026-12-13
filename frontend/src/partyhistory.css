@@ -30,7 +30,7 @@
 .ph-seg em { display: none; font: 700 12.5px/1 "Figures", "Public Sans", system-ui, sans-serif; font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ph-seg[data-m="1"] em { display: block; }
 @media (min-width: 701px) { .ph-seg[data-m="1"] em { display: none; } .ph-seg[data-d="1"] em { display: block; } }
-.ph-dot { position: absolute; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; box-sizing: border-box; border-radius: 50%; background: #fff; border: 3px solid var(--fill); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); animation: phPop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) calc(var(--r, 0) * 70ms + var(--k) * 150ms + 350ms) backwards; }
+.ph-dot { position: absolute; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; box-sizing: border-box; border-radius: 50%; background: #fff; border: 3px solid var(--fill); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); animation: phPop 0.5s var(--ease-out) calc(var(--r, 0) * 70ms + var(--k) * 150ms + 350ms) backwards; }
 .ph-end { background: var(--fill); border-color: #fff; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; }
 .ph-end::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--fill); opacity: 0; animation: phPulse 2.6s ease-out 1.6s infinite; }
 .ph-tree:not([data-go="1"]) .ph-seg { animation: none; transform: scaleX(0); }
@@ -100,8 +100,9 @@
 .ph-node::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.55) 50%, transparent 62%); transform: translateX(-140%); pointer-events: none; }
 @media (hover: hover) { .ph-flow li { transition: transform 0.25s var(--ease-out, ease-out); } .ph-flow li:hover { transform: translateY(-3px) !important; } }
 
-.ph-flow li { transition: opacity 0.5s ease-out calc(var(--k) * 240ms + 150ms), transform 0.7s cubic-bezier(0.2, 1.25, 0.4, 1) calc(var(--k) * 240ms + 150ms); }
-.ph-card:not([data-go="1"]) .ph-flow li { opacity: 0; transform: translateY(-16px) scale(0.96); }
+/* The boxes fade in exactly where they stay: moving or growing them redrew the plus signs and words part-way, and they appeared to jump into place. */
+.ph-flow li { transition: opacity 0.5s ease-out calc(var(--k) * 200ms + 150ms), transform 0.25s var(--ease-out); }
+.ph-card:not([data-go="1"]) .ph-flow li { opacity: 0; }
 .ph-card[data-go="1"] .ph-node::after { animation: phGlint 6.5s ease-in-out calc(var(--k) * 420ms + 1500ms) infinite; }
 .ph-card[data-go="1"] .ph-flow li[data-kind="now"] { animation: phGlow 3.2s ease-in-out 2.2s infinite; }
 @keyframes phGlint { 0% { transform: translateX(-140%); } 22%, 100% { transform: translateX(140%); } }
@@ -117,7 +118,6 @@
   .ph-flow li:first-child .ph-node { padding-left: 18px; border-radius: 14px 0 0 14px; clip-path: polygon(0 0, calc(100% - 17px) 0, 100% 50%, calc(100% - 17px) 100%, 0 100%); }
   .ph-flow li[data-kind="now"] .ph-node { padding: 14px 16px 14px 30px; border-radius: 0 14px 14px 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 17px 50%); }
   .ph-flow li:only-child .ph-node { clip-path: none; }
-  .ph-card:not([data-go="1"]) .ph-flow li { transform: translateX(-26px) scale(0.96); }
 }
 @container (max-width: 400px) {
   .ph-banner { padding-left: 18px; min-height: 228px; gap: 10px; }

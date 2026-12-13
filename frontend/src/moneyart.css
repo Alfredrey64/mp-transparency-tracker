@@ -10,7 +10,7 @@
 .mm-hemi { display: block; width: 100%; height: auto; overflow: visible; }
 .mm-seat { transform-box: fill-box; transform-origin: center; transition: opacity 0.7s ease, transform 0.7s ease, stroke-width 0.5s ease; transition-delay: 0s; }
 .mm-art[data-go="0"] .mm-seat { opacity: 0; transform: scale(0.2); }
-.mm-art[data-go="1"] .mm-seat { transition: opacity 0.5s ease var(--d), transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) var(--d), stroke-width 0.5s ease; }
+.mm-art[data-go="1"] .mm-seat { transition: opacity 0.5s ease var(--d), transform 0.6s var(--ease-out) var(--d), stroke-width 0.5s ease; }
 /* the bright seats are real MPs: an invisible larger circle over each takes the pointer, and the one being looked at is ringed and lifted */
 .mm-hit { fill: transparent; cursor: pointer; outline: none; pointer-events: all; }
 .mm-hit:focus-visible { stroke: #fff; stroke-width: 2; stroke-dasharray: 3 2; }

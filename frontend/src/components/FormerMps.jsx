@@ -199,7 +199,7 @@ export default function FormerMps() {
               {sort === s.key && (
                 <motion.span
                   layoutId="former-mps-sort-pill"
-                  transition={{ type: "spring", stiffness: 500, damping: 38 }}
+                  transition={{ type: "spring", stiffness: 500, damping: 45 }}
                   style={{ position: "absolute", inset: 0, background: COLORS.accent, borderRadius: 999, zIndex: 0 }}
                 />
               )}

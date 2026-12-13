@@ -11,7 +11,7 @@
 .gl-dial { margin: 0; position: relative; display: grid; justify-items: center; }
 .gl-dial svg { width: 100%; height: auto; display: block; overflow: visible; }
 .gl-arc { transition: opacity 0.5s; transition-delay: calc(var(--i) * 90ms); }
-.gl-needle { transform-box: view-box; transform-origin: 110px 110px; transform: rotate(var(--needle)); transition: transform 1.5s cubic-bezier(0.22, 1.25, 0.36, 1); }
+.gl-needle { transform-box: view-box; transform-origin: 110px 110px; transform: rotate(var(--needle)); transition: transform 1.5s var(--ease-out); }
 .gl-needle line { stroke: var(--c-ink); stroke-width: 4; stroke-linecap: round; }
 .gl-needle circle { fill: var(--c-ink); }
 .gl:not([data-go="1"]) .gl-needle { transform: rotate(-90deg); transition: none; }

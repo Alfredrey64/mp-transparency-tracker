@@ -15,7 +15,7 @@
 .wta-a .wta-hemi { width: 100%; height: 100%; }
 .wta-seat { fill: color-mix(in srgb, var(--c-ink) 17%, transparent); }
 .wta-seat.wta-on { fill: var(--c); }
-.wta-top[data-go="1"] .wta-seat { animation: wtaPop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) backwards; animation-delay: calc(var(--i) * 2.2ms); transform-box: fill-box; transform-origin: center; }
+.wta-top[data-go="1"] .wta-seat { animation: wtaPop 0.5s var(--ease-out) backwards; animation-delay: calc(var(--i) * 2.2ms); transform-box: fill-box; transform-origin: center; }
 .wta-top:not([data-go="1"]) .wta-seat { opacity: 0; }
 @keyframes wtaPop { from { opacity: 0; transform: scale(0); } }
 
@@ -23,14 +23,14 @@
 .wta-g100 { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; height: 100%; aspect-ratio: 1; max-width: 100%; }
 .wta-g100 i { display: block; border-radius: 3px; background: color-mix(in srgb, var(--c-ink) 13%, transparent); }
 .wta-g100 i.wta-on { background: var(--c); }
-.wta-top[data-go="1"] .wta-g100 i { animation: wtaPop 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) backwards; animation-delay: calc(var(--i) * 12ms); }
+.wta-top[data-go="1"] .wta-g100 i { animation: wtaPop 0.4s var(--ease-out) backwards; animation-delay: calc(var(--i) * 12ms); }
 .wta-top:not([data-go="1"]) .wta-g100 i { opacity: 0; }
 
 /* seven people, four above three, one picked out */
 .wta-seven { --pw: clamp(26px, 3.2vw, 38px); display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 8px 14px; max-width: calc(4 * var(--pw) + 3 * 14px + 6px); height: 100%; }
 .wta-per { width: var(--pw); height: auto; max-height: 100%; fill: color-mix(in srgb, var(--c-ink) 15%, transparent); transition: fill 0.4s; }
 .wta-per.wta-on { fill: var(--c); }
-.wta-top[data-go="1"] .wta-per { animation: wtaRise 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) backwards; animation-delay: calc(var(--i) * 90ms + 300ms); transform-origin: bottom; }
+.wta-top[data-go="1"] .wta-per { animation: wtaRise 0.6s var(--ease-out) backwards; animation-delay: calc(var(--i) * 90ms + 300ms); transform-origin: bottom; }
 .wta-top:not([data-go="1"]) .wta-per { opacity: 0; }
 @keyframes wtaRise { from { opacity: 0; transform: translateY(14px) scale(0.8); } }
 /* three across: the cards share two rows (picture, words), so each figure starts at the same height whatever its picture or sentence is */

@@ -35,7 +35,7 @@ function PartyDot({ layoutId, color, size = 10 }) {
     <motion.span
       layout
       layoutId={layoutId}
-      transition={{ type: "spring", stiffness: 350, damping: 30 }}
+      transition={{ type: "spring", stiffness: 350, damping: 38 }}
       style={{ width: size, height: size, borderRadius: "50%", background: color, flexShrink: 0 }}
     />
   );
@@ -207,7 +207,7 @@ export default function PartyPolicies({ param }) {
                 initial={{ opacity: 0, scale: 0.94, y: 10 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 6, transition: { duration: 0.15 } }}
-                transition={{ type: "spring", stiffness: 340, damping: 32 }}
+                transition={{ type: "spring", stiffness: 340, damping: 37 }}
                 style={{
                   position: "relative",
                   width: "min(720px, 100%)",

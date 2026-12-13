@@ -57,7 +57,7 @@
   .er-bubble small { font: 600 11.5px/1.2 var(--font-body, "Public Sans", system-ui, sans-serif); opacity: 0.92; }
   .er-ping { position: absolute; inset: 0; border-radius: 50%; border: 3px solid #1FA97C; opacity: 0; }
   .er[data-go="1"] .er-stop[data-first="1"] .er-ping { animation: erPing 2.2s ease-out 1.2s infinite; }
-  .er[data-go="1"] .er-bubble { animation: erPop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) calc(0.45s + var(--i) * 0.14s) backwards; }
+  .er[data-go="1"] .er-bubble { animation: erPop 0.7s var(--ease-out) calc(0.45s + var(--i) * 0.14s) backwards; }
   .er-info { display: grid; justify-items: center; text-align: center; }
   .er-info strong { font-size: 16px; }
   .er-info span { max-width: 24ch; }

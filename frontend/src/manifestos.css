@@ -26,7 +26,7 @@
 .mf-cell[data-picked="1"]::before { border-style: solid; border-color: var(--c); }
 .mf-cell:focus-visible { outline: 3px solid var(--c-brand); outline-offset: -3px; border-radius: 12px; }
 .mf-grid[data-go="0"] .mf-cell i { transform: scale(0); }
-.mf-grid[data-go="1"] .mf-cell i { animation: mfPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d) backwards; }
+.mf-grid[data-go="1"] .mf-cell i { animation: mfPop 0.55s var(--ease-out) var(--d) backwards; }
 @keyframes mfPop { from { transform: scale(0); opacity: 0; } }
 .mf-grid tfoot td { padding-top: 14px; border-top: 2px solid var(--c-ink); vertical-align: top; }
 .mf-grid tfoot th { padding-top: 14px; border-top: 2px solid var(--c-ink); vertical-align: top; }
@@ -92,7 +92,7 @@
 .party-band[data-leader="1"] .ph-mono { font-size: 38px; }
 .party-card-grid[data-go="0"] .party-band .ph-arch { transform: translateY(60px); opacity: 0; }
 .party-card-grid[data-go="1"] .party-band .ph-arch { transition-delay: calc(var(--i, 0) * 90ms + 250ms); }
-.party-band[data-large="1"][data-leader="1"] > .ph-arch { animation: pbArchIn 0.9s cubic-bezier(0.2, 1.25, 0.4, 1) 0.2s backwards; margin-bottom: -24px; width: 128px; height: 162px; border-radius: 64px 64px 0 0; }
+.party-band[data-large="1"][data-leader="1"] > .ph-arch { animation: pbArchIn 0.9s var(--ease-out) 0.2s backwards; margin-bottom: -24px; width: 128px; height: 162px; border-radius: 64px 64px 0 0; }
 @keyframes pbArchIn { from { transform: translateY(60px); opacity: 0; } }
 @container (max-width: 440px) {
   .party-band[data-leader="1"] .pb-name { font-size: 27px; }

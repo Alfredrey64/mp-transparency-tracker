@@ -186,7 +186,7 @@ figure.fm-land figcaption, .fm-cap, figure.fm-gate figcaption { font-size: 13.5p
 .fm-ruler-field { position: relative; height: 250px; margin: 6px 6px 0; }
 .fm-ruler-line { position: absolute; left: 0; right: 0; bottom: 26px; height: 10px; border-radius: 6px; background: repeating-linear-gradient(90deg, #8A6A3A 0 2px, color-mix(in srgb, #8A6A3A 35%, var(--c-paper-card)) 2px 14px); }
 .fm-ruler-line span { position: absolute; top: 16px; translate: -50% 0; font: 600 11.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.fm-stake { position: absolute; bottom: 30px; left: calc(var(--pos) * 100%); width: 0; height: calc(52px + var(--lane) * 76px); transform-origin: bottom; transform: scaleY(0); transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1); transition-delay: calc(var(--i) * 260ms + 250ms); }
+.fm-stake { position: absolute; bottom: 30px; left: calc(var(--pos) * 100%); width: 0; height: calc(52px + var(--lane) * 76px); transform-origin: bottom; transform: scaleY(0); transition: transform 0.6s var(--ease-out); transition-delay: calc(var(--i) * 260ms + 250ms); }
 .fm-stake > i { position: absolute; left: -1.5px; bottom: 0; width: 3px; height: 100%; border-radius: 2px; background: var(--tc); }
 .fm-ruler[data-go="1"] .fm-stake { transform: none; }
 .fm-stake[data-edge="l"] .fm-stake-tag { translate: -18% 0; } .fm-stake[data-edge="r"] .fm-stake-tag { translate: -82% 0; }

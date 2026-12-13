@@ -295,12 +295,12 @@ function Era({ era, idPrefix = "", renderEntry, stat }) {
             initial={calm ? false : { opacity: 0, x: i % 2 === 0 ? -34 : 34 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-70px" }}
-            transition={{ type: "spring", stiffness: 190, damping: 24 }}
+            transition={{ type: "spring", stiffness: 190, damping: 28 }}
           >
             <motion.span
               className="tl-node" aria-hidden="true"
               initial={calm ? false : { scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true, margin: "-70px" }}
-              transition={{ type: "spring", stiffness: 420, damping: 18, delay: 0.08 }}
+              transition={{ type: "spring", stiffness: 420, damping: 41, delay: 0.08 }}
             >
               <b>{entry.year}</b>
             </motion.span>
@@ -376,7 +376,7 @@ export default function Timeline() {
       <div className="tl-tabs" role="tablist" aria-label="Which timeline">
         {TABS.map((t) => (
           <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} onClick={() => withScrollPreserved(() => setTab(t.key))}>
-            {tab === t.key && <motion.span layoutId="timeline-tab-pill" transition={{ type: "spring", stiffness: 500, damping: 35 }} />}
+            {tab === t.key && <motion.span layoutId="timeline-tab-pill" transition={{ type: "spring", stiffness: 500, damping: 45 }} />}
             <i>{t.label}</i>
           </button>
         ))}

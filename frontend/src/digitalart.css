@@ -42,7 +42,7 @@
 @keyframes dpIn { from { opacity: 0; transform: translateY(14px); } }
 .dp[data-go="1"] .dp-pulse { animation: dpPulse 3.9s linear 0.4s backwards; }
 @keyframes dpPulse { 0% { left: 16.67%; opacity: 1; } 96% { left: 83.33%; opacity: 1; } 100% { left: 83.33%; opacity: 0; } }
-.dp[data-go="1"] .dp-homes i { animation: dpPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.7s + var(--i) * 14ms) backwards; }
+.dp[data-go="1"] .dp-homes i { animation: dpPop 0.35s var(--ease-out) calc(0.7s + var(--i) * 14ms) backwards; }
 @keyframes dpPop { from { transform: scale(0); opacity: 0; } }
 .dp[data-go="1"] .dp-beam { animation: dpBeam 1s ease-in-out 2.2s 12; }
 @keyframes dpBeam { 50% { opacity: 0.32; } }
@@ -53,9 +53,9 @@
 @keyframes dpChild { 0%, 50% { transform: translateX(14px); } 62%, 78% { transform: translateX(74px); } 92%, 100% { transform: translateX(14px); } }
 .dp[data-go="1"] .dp-cross { animation: dpCross 6s ease-out 2.2s 2; }
 @keyframes dpCross { 0%, 60% { opacity: 0; transform: scale(0.3); } 64% { opacity: 1; transform: scale(1.15); } 74% { opacity: 1; transform: scale(1); } 80%, 100% { opacity: 0; } }
-.dp[data-go="1"] .dp-cal { animation: dpFlip 0.9s cubic-bezier(0.3, 1.2, 0.4, 1) 3.4s backwards; }
+.dp[data-go="1"] .dp-cal { animation: dpFlip 0.9s var(--ease-out) 3.4s backwards; }
 @keyframes dpFlip { from { transform: perspective(500px) rotateX(-80deg); opacity: 0; } }
-.dp[data-go="1"] .dp-badge { animation: dpBadge 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 4.3s backwards; }
+.dp[data-go="1"] .dp-badge { animation: dpBadge 0.7s var(--ease-out) 4.3s backwards; }
 @keyframes dpBadge { from { transform: scale(0) rotate(-40deg); opacity: 0; } }
 
 /* Side by side, the three stops share five rows (number, heading, picture, big words, small print), so each kind of text starts at the same height in every column however tall the pictures are. */

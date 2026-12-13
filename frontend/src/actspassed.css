@@ -18,11 +18,11 @@
 .acp-this { stroke: #8A5A1F; stroke-width: 3.5; clip-path: inset(-20px -20px -20px -20px); transition: clip-path 2.2s cubic-bezier(0.4, 0, 0.2, 1) 0.15s; }
 .ap:not([data-go="1"]) .acp-this { clip-path: inset(-20px 100% -20px -20px); transition: none; }
 .acp-yt { position: absolute; left: -34px; width: 28px; text-align: right; transform: translateY(-50%); font: 700 11.5px/1 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.acp-dot { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; padding: 0; border-radius: 50%; background: #8A5A1F; border: 2px solid var(--c-paper-card); box-sizing: border-box; cursor: pointer; transform: scale(1); transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.2s; transition-delay: calc(0.3s + var(--k) * 70ms), 0s; }
+.acp-dot { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; padding: 0; border-radius: 50%; background: #8A5A1F; border: 2px solid var(--c-paper-card); box-sizing: border-box; cursor: pointer; transform: scale(1); transition: transform 0.4s var(--ease-out), box-shadow 0.2s; transition-delay: calc(0.3s + var(--k) * 70ms), 0s; }
 .acp-dot::after { content: ""; position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; transform: translate(-50%, -50%); }
 /* before the picture is on screen the dots are unseen but full size (so they still count as targets); once it is, each pops in */
 .ap:not([data-go="1"]) .acp-dot { opacity: 0; transition: none; }
-.ap[data-go="1"] .acp-dot { animation: acpPop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.3s + var(--k) * 70ms) backwards; }
+.ap[data-go="1"] .acp-dot { animation: acpPop 0.4s var(--ease-out) calc(0.3s + var(--k) * 70ms) backwards; }
 @keyframes acpPop { from { transform: scale(0); } }
 .acp-dot[data-hot="1"] { transform: scale(1.7); transition-delay: 0s; }
 .acp-dot[data-on="1"] { transform: scale(1.9); transition-delay: 0s; background: var(--c-ink); box-shadow: 0 0 0 3px color-mix(in srgb, #8A5A1F 35%, transparent); z-index: 3; }

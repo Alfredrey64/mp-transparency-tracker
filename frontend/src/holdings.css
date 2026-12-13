@@ -26,7 +26,7 @@
 .hxa-ring-text { font: 800 20px "Public Sans", system-ui, sans-serif; fill: var(--c-ink); font-variant-numeric: lining-nums; }
 .hxa-slice { transition: stroke-dasharray 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s; }
 .hxa-gates[data-go="0"] .hxa-slice { stroke-dasharray: 0 100; }
-.hxa-coin { fill: var(--c); stroke: var(--c-paper-card); stroke-width: 2; transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.4s ease; transition-delay: calc(0.3s + var(--k) * 110ms); }
+.hxa-coin { fill: var(--c); stroke: var(--c-paper-card); stroke-width: 2; transition: transform 0.6s var(--ease-out), opacity 0.4s ease; transition-delay: calc(0.3s + var(--k) * 110ms); }
 .hxa-gates[data-go="0"] .hxa-coin { opacity: 0; transform: translateY(-14px); }
 .hxa-kinds { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .hxa-kinds li { display: flex; gap: 12px; align-items: flex-start; font: 500 14.5px/1.45 "Public Sans", system-ui, sans-serif; color: var(--c-ink); transition: opacity 0.5s ease, transform 0.5s ease; transition-delay: calc(0.25s + var(--i) * 120ms); }

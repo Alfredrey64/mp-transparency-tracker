@@ -82,7 +82,7 @@
 [data-go="1"].hx-spend .hx-paper li, [data-go="1"].hx-spend .hx-rc-head, [data-go="1"].hx-spend .hx-rc-total { opacity: 1; clip-path: inset(0); transform: none; }
 .hx-rc-total { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 0 0; padding-top: 9px; border-top: 2px solid #2A2218; font-weight: 700; font-size: 13px; }
 .hx-rc-total b { font: 700 24px/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
-.hx-rc-stamp { position: absolute; right: 18px; bottom: 16px; margin: 0; display: grid; justify-items: center; padding: 6px 14px 7px; border: 3px solid #A32A27; border-radius: 6px; color: #A32A27; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0; transform: scale(1.9) rotate(-16deg); transition: opacity 0.18s ease calc(var(--rows) * 0.12s + 1s), transform 0.32s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--rows) * 0.12s + 1s); }
+.hx-rc-stamp { position: absolute; right: 18px; bottom: 16px; margin: 0; display: grid; justify-items: center; padding: 6px 14px 7px; border: 3px solid #A32A27; border-radius: 6px; color: #A32A27; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0; transform: scale(1.9) rotate(-16deg); transition: opacity 0.18s ease calc(var(--rows) * 0.12s + 1s), transform 0.32s var(--ease-out) calc(var(--rows) * 0.12s + 1s); }
 .hx-rc-stamp span { font-size: 11px; }
 .hx-rc-stamp b { font-size: 15px; letter-spacing: 0.04em; }
 [data-go="1"].hx-spend .hx-rc-stamp { opacity: 0.92; transform: rotate(-7deg); }

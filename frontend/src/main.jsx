@@ -1,4 +1,5 @@
 import { StrictMode } from 'react'
+import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 import './fonts.css'
 import './index.css'
@@ -13,6 +14,9 @@ import { start as startDisplay } from './lib/display.js'
 import { installDetailsMotion } from './lib/detailsMotion.js'
 import { installScrollAnchor } from './lib/scrollAnchor.js'
 import { ErrorBoundary } from './components/ErrorBoundary'
+import { LOADERS } from './pageLoaders'
+import { preloadPage } from './lib/lazyPage'
+import { currentRoute } from './lib/route'
 
 // The footer waits until the first page has settled (see AfterSettle in App.jsx); if that never happens it comes back anyway.
 document.documentElement.dataset.settling = '1'
@@ -24,7 +28,8 @@ startAnalytics()
 installChunkReload()
 registerOffline()
 
-createRoot(document.getElementById('root')).render(
+const root = createRoot(document.getElementById('root'))
+const draw = () => root.render(
   <StrictMode>
     <ErrorBoundary site>
       <ThemeProvider>
@@ -33,6 +38,20 @@ createRoot(document.getElementById('root')).render(
     </ErrorBoundary>
   </StrictMode>,
 )
+
+// A page that was sent with its opening text (scripts/prerender.mjs) keeps that text up until the page's own code has arrived, then cross-fades to the page, so a
+// loading picture never comes and goes between the two. Anything else is drawn at once.
+const opening = document.querySelector('#root > .pre')
+if (!opening || opening.style.display === 'none') draw()
+else {
+  const loader = LOADERS[currentRoute().split('/')[0]]
+  const late = new Promise((done) => setTimeout(done, 6000))
+  Promise.race([loader ? preloadPage(loader) : null, late]).then(() => {
+    const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (calm || document.hidden || !document.startViewTransition) draw()
+    else document.startViewTransition(() => flushSync(draw))
+  })
+}
 
 // Every fold-out opens and closes with a short height movement (lib/detailsMotion.js).
 installDetailsMotion()

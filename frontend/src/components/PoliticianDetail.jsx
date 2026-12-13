@@ -287,7 +287,7 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
                   {activeTab === tab.key && (
                     <motion.span
                       layoutId="detail-tab-pill"
-                      transition={{ type: "spring", stiffness: 500, damping: 35 }}
+                      transition={{ type: "spring", stiffness: 500, damping: 45 }}
                       style={{ position: "absolute", inset: 0, background: COLORS.accent, borderRadius: 999, zIndex: -1 }}
                     />
                   )}

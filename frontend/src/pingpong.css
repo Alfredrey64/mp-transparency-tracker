@@ -19,9 +19,9 @@
 .lwp[data-go="1"][data-still="0"] .lwp-seal { animation: lwpStamp 0.9s ease var(--at) both; }
 .lwp[data-go="1"][data-still="0"] .lwp-halo { animation: lwpSpin 26s linear var(--at) infinite; }
 .lwp[data-go="1"][data-still="0"] .lwp-ball { opacity: 1; }
-@keyframes lwpLand { 0% { opacity: 0.28; transform: scale(0.9); } 45% { opacity: 1; transform: scale(1.12); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes lwpLand { 0% { opacity: 0.28; transform: scale(0.9); } 45% { opacity: 1; transform: scale(1); } 100% { opacity: 1; transform: scale(1); } }
 @keyframes lwpRing { 0% { opacity: 0.9; transform: scale(0.7); } 100% { opacity: 0; transform: scale(1.5); } }
-@keyframes lwpStamp { 0% { opacity: 0.28; transform: scale(0.85); } 55% { opacity: 1; transform: scale(1.12); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes lwpStamp { 0% { opacity: 0.28; transform: scale(0.85); } 55% { opacity: 1; transform: scale(1); } 100% { opacity: 1; transform: scale(1); } }
 @keyframes lwpSpin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .lwp * { animation: none !important; } .lwp-ball { display: none; } .lwp-node, .lwp-seal { opacity: 1 !important; } }
 html[data-calm] .lwp * { animation: none !important; }

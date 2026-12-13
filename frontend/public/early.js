@@ -27,10 +27,20 @@
     var root = document.getElementById("root");
     return !!root && root.children.length > 0 && !root.querySelector(":scope > .pre");
   }
+  // Where the loading screen covers the whole window, it also waits for the page's own figures, so there is one loading screen and then the finished page, not two
+  // pictures one after the other. It never waits more than a few seconds past the app drawing: after that the app's own message about a slow page is the thing to show.
+  var FIGURES_MS = 4000;
+  var drawnAt = 0;
   var timer = setInterval(function () {
     var boot = document.getElementById("dl-boot");
-    if (boot && drawn()) { clearInterval(timer); boot.remove(); document.documentElement.removeAttribute("data-blank"); }
-  }, 200);
+    if (!boot || !drawn()) return;
+    drawnAt = drawnAt || Date.now();
+    var covering = document.documentElement.hasAttribute("data-blank");
+    if (covering && document.querySelector("#root .loading-page") && Date.now() - drawnAt < FIGURES_MS) return;
+    clearInterval(timer);
+    boot.className += " dl-boot-out";
+    setTimeout(function () { boot.remove(); document.documentElement.removeAttribute("data-blank"); }, 500);
+  }, 100);
   setTimeout(function () { clearInterval(timer); }, 10 * 60 * 1000);
   function help(text) {
     if (drawn()) return;

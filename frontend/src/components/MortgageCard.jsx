@@ -82,7 +82,7 @@ function MortgageCard({ points, accent }) {
                 style={{ height: "100%", borderRadius: 8, background: r.color }}
                 initial={reduce ? false : { width: 0 }}
                 animate={{ width: `${(r.pay / biggest) * 100}%` }}
-                transition={{ type: "spring", stiffness: 140, damping: 22 }}
+                transition={{ type: "spring", stiffness: 140, damping: 24 }}
               />
             </div>
             <div style={{ ...numeric, fontSize: 20, fontWeight: 600, color: COLORS.ink, minWidth: 92, textAlign: "right" }}>{gbp(r.pay)}</div>
