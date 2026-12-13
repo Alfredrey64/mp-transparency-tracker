@@ -59,6 +59,8 @@ self.addEventListener("fetch", (event) => {
 
   if (url.origin === self.location.origin) {
     if (url.pathname.startsWith("/_vercel/")) return;
+    // Asked for fresh, on purpose (the check for a newer version): leave it to the network and keep no copy.
+    if (request.cache === "no-store") return;
     if (request.mode === "navigate") return event.respondWith(page(request, url, event));
     if (isBuiltFile(url)) return event.respondWith(cacheFirst(request, FILES, MAX_FILES));
     return event.respondWith(staleWhileRevalidate(request, FILES, MAX_FILES));

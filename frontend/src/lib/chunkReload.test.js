@@ -1,54 +1,86 @@
 import { describe, expect, it, vi } from "vitest";
-import { installChunkReload, isStaleFileError, clearSavedFiles, reloadForUpdate } from "./chunkReload";
+import { installChunkReload, isStaleFileError, isNewVersion, clearSavedFiles, reloadForUpdate } from "./chunkReload";
 
 const tick = () => new Promise((r) => setTimeout(r, 0));
+const settle = async () => { for (let i = 0; i < 6; i++) await tick(); };
 
-function setup(stored = null) {
+const OLD = "/assets/index-old.js";
+const served = (src) => async () => ({ ok: true, text: async () => `<script type="module" crossorigin src="${src}"></script>` });
+const page = (fetch) => ({ document: { querySelector: () => ({ getAttribute: () => OLD }) }, fetch, location: { reload: vi.fn() } });
+
+// `published` is what the server is serving: a newer file name means there has been a publish since the page was opened.
+function setup({ stored = null, published = "/assets/index-new.js" } = {}) {
   const listeners = {};
-  const win = { addEventListener: (n, f) => { listeners[n] = f; }, removeEventListener: vi.fn(), location: { reload: vi.fn() } };
+  const win = { ...page(served(published)), addEventListener: (n, f) => { listeners[n] = f; }, removeEventListener: vi.fn() };
   const data = new Map(stored ? [["sp-reloaded-for-update", stored]] : []);
   const storage = { getItem: (k) => data.get(k) ?? null, setItem: (k, v) => data.set(k, v), removeItem: (k) => data.delete(k) };
   const stop = installChunkReload(win, storage);
-  return { win, storage, reject: (reason) => listeners.unhandledrejection({ reason }), fire: () => { const e = { preventDefault: vi.fn() }; listeners["vite:preloadError"](e); return e; }, stop };
+  return { win, listeners, reject: (reason) => listeners.unhandledrejection({ reason }), fire: () => listeners["vite:preloadError"]({}), stop };
 }
 
-describe("installChunkReload", () => {
-  it("reloads once when a page file has gone missing", async () => {
+describe("a file that fails in the background", () => {
+  it("reloads once when a newer version has been published", async () => {
     const { win, fire, stop } = setup();
-    const e = fire();
-    await tick();
-    expect(e.preventDefault).toHaveBeenCalled();
+    fire();
+    fire();
+    await settle();
     expect(win.location.reload).toHaveBeenCalledTimes(1);
     stop();
   });
 
-  it("does not reload again straight after, so a real outage cannot loop", async () => {
-    const { win, fire, stop } = setup();
+  it("leaves the page alone when the site has not changed: a dropped connection is not a reason to reload", async () => {
+    const { win, fire, reject, stop } = setup({ published: OLD });
     fire();
-    fire();
-    await tick();
-    expect(win.location.reload).toHaveBeenCalledTimes(1);
-    stop();
-  });
-
-  it("does not reload if storage already says it just did", () => {
-    const { win, fire, stop } = setup("1");
-    fire();
+    reject(new TypeError("Importing a module script failed."));
+    await settle();
     expect(win.location.reload).not.toHaveBeenCalled();
+    stop();
+  });
+
+  it("never reloads once the reader has started going somewhere else, which also drops files on their way", async () => {
+    const { win, listeners, fire, stop } = setup();
+    listeners.beforeunload();
+    fire();
+    await settle();
+    expect(win.location.reload).not.toHaveBeenCalled();
+    expect(reloadForUpdate(win, { getItem: () => null, setItem: () => {} })).toBe(false);
+    listeners.pageshow();
+    fire();
+    await settle();
+    expect(win.location.reload).toHaveBeenCalledTimes(1);
+    stop();
+  });
+
+  it("does not reload if storage already says it just did", async () => {
+    const { win, fire, stop } = setup({ stored: "1" });
+    fire();
+    await settle();
+    expect(win.location.reload).not.toHaveBeenCalled();
+    stop();
+  });
+
+  it("ignores rejections that are nothing to do with files", async () => {
+    const { win, reject, stop } = setup();
+    reject(new Error("something else"));
+    await settle();
+    expect(win.location.reload).not.toHaveBeenCalled();
+    reject(new TypeError("'text/html' is not a valid JavaScript MIME type."));
+    await settle();
+    expect(win.location.reload).toHaveBeenCalledTimes(1);
     stop();
   });
 });
 
-describe("a background script that has gone", () => {
-  it("reloads once for a stale-file rejection nobody caught, and ignores other rejections", async () => {
-    const { win, reject, stop } = setup();
-    reject(new Error("something else"));
-    await tick();
-    expect(win.location.reload).not.toHaveBeenCalled();
-    reject(new TypeError("'text/html' is not a valid JavaScript MIME type."));
-    await tick();
-    expect(win.location.reload).toHaveBeenCalledTimes(1);
-    stop();
+describe("isNewVersion", () => {
+  it("is only true when the server's page names a different first script", async () => {
+    await expect(isNewVersion(page(served("/assets/index-new.js")))).resolves.toBe(true);
+    await expect(isNewVersion(page(served(OLD)))).resolves.toBe(false);
+  });
+  it("says no when it cannot tell", async () => {
+    await expect(isNewVersion(page(async () => { throw new TypeError("offline"); }))).resolves.toBe(false);
+    await expect(isNewVersion(page(async () => ({ ok: false })))).resolves.toBe(false);
+    await expect(isNewVersion(page(async () => ({ ok: true, text: async () => "<html>a holding page</html>" })))).resolves.toBe(false);
+    await expect(isNewVersion({})).resolves.toBe(false);
   });
 });
 
