@@ -248,12 +248,6 @@ export default function PoliticianList({ onSelect, initialCareer = null }) {
         </div>
       )}
 
-      {error && (
-        <div style={{ color: readable("#9C3B3B"), fontFamily: FONT_BODY, fontSize: 13.5, marginBottom: 16 }}>
-          Couldn't load data: {error}
-        </div>
-      )}
-
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(280px, 100%), 1fr))", gap: 12 }}>
         {loading && <div style={{ gridColumn: "1 / -1" }}><Loading /></div>}
 
@@ -274,7 +268,14 @@ export default function PoliticianList({ onSelect, initialCareer = null }) {
             );
           })}
 
-        {!loading && filtered.length === 0 && (
+        {/* A failed load says so, once, and holds about the room the loading picture had, so the foot of the page does not jump up into view. */}
+        {!loading && error && (
+          <div role="alert" style={{ gridColumn: "1 / -1", minHeight: "50svh", fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.5, color: readable("#9C3B3B"), textAlign: "center", padding: "20px 0" }}>
+            Couldn&apos;t load the list of MPs. This looks like a connection problem, not an empty record. Try refreshing the page.
+          </div>
+        )}
+
+        {!loading && !error && filtered.length === 0 && (
           <div style={{ gridColumn: "1 / -1", fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft, textAlign: "center", padding: "20px 0" }}>
             No MPs match your filters.
           </div>
