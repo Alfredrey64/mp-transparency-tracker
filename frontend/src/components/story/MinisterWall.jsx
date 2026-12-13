@@ -1,57 +1,87 @@
 /** @jsxImportSource react */
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import MinisterFace from "./MinisterFace";
-import { jobsOf, sectionsOf } from "../../lib/ministersView";
+import { jobsOf, sectionsOf, standingOf, ringOf, wallGroups } from "../../lib/ministersView";
 
-// Every minister on the list as a face. The ones that match what is being looked for stay lit; a ring marks those who list family interests. One tab stop for the whole wall, moved
-// with the arrow keys, so a keyboard does not have to step through more than a hundred faces.
-export default function MinisterWall({ ministers, lit, picked, onPick }) {
+// The face nearest to this one in the row above or below, wherever that row is (the next party or the other House included).
+function faceInRow(faces, from, down) {
+  const here = faces[from].getBoundingClientRect();
+  const beyond = faces.map((f, i) => ({ i, r: f.getBoundingClientRect() })).filter(({ r }) => (down ? r.top > here.top + here.height / 2 : r.top < here.top - here.height / 2));
+  if (!beyond.length) return from;
+  const row = down ? Math.min(...beyond.map((b) => b.r.top)) : Math.max(...beyond.map((b) => b.r.top));
+  return beyond.filter((b) => Math.abs(b.r.top - row) < here.height / 2).sort((a, b) => Math.abs(a.r.left - here.left) - Math.abs(b.r.left - here.left))[0].i;
+}
+
+// Every minister on the list as a face, set out by the House they sit in and then by party, with the party's colour round each. The faces that match what is being looked for stay lit,
+// and a gold dot marks those who list family interests. One tab stop for the whole diagram, moved with the arrow keys, so a keyboard does not have to step through more than a hundred faces.
+export default function MinisterWall({ ministers, lit, picked, onPick, onShowAll }) {
   const [over, setOver] = useState(null);
   const [at, setAt] = useState(0);
   const wall = useRef(null);
+  const houses = useMemo(() => wallGroups(ministers), [ministers]);
+  const order = useMemo(() => houses.flatMap((h) => h.parties.flatMap((p) => p.members)), [houses]);
   const told = over ?? ministers.find((m) => m.id === picked) ?? null;
   const total = told ? sectionsOf(told).reduce((n, s) => n + s.items.length, 0) : 0;
 
   function onKeyDown(e) {
-    const faces = [...wall.current.querySelectorAll("button")];
-    const across = faces.filter((f) => f.parentElement.offsetTop === faces[0].parentElement.offsetTop).length;
-    const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: across, ArrowUp: -across }[e.key];
-    if (!step) return;
+    if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(e.key)) return;
     e.preventDefault();
-    const next = Math.max(0, Math.min(faces.length - 1, at + step));
+    const faces = [...wall.current.querySelectorAll("button")];
+    const next = e.key === "ArrowRight" ? Math.min(faces.length - 1, at + 1) : e.key === "ArrowLeft" ? Math.max(0, at - 1) : faceInRow(faces, at, e.key === "ArrowDown");
     setAt(next);
     faces[next].focus();
   }
 
   return (
     <div className="mw">
-      <ul className="mw-wall" ref={wall} onKeyDown={onKeyDown} onMouseLeave={() => setOver(null)} aria-label="Every minister on the list. Choose one to see what they have declared.">
-        {ministers.map((m, i) => (
-          <li key={m.id} style={{ "--i": i }}>
-            <button
-              type="button"
-              tabIndex={i === at ? 0 : -1}
-              data-lit={lit.has(m.id) ? "1" : "0"}
-              data-family={m.interests.family?.length ? "1" : "0"}
-              aria-pressed={picked === m.id}
-              aria-label={`${m.name}, ${jobsOf(m)[0]}${m.interests.family?.length ? ", lists family interests" : ""}`}
-              onClick={() => { setAt(i); onPick(m.id); }}
-              onMouseEnter={() => setOver(m)}
-              onFocus={() => { setAt(i); setOver(m); }}
-              onBlur={() => setOver(null)}
-            >
-              <MinisterFace minister={m} small />
-            </button>
-          </li>
+      <p className="mw-key"><i aria-hidden="true" />A gold dot marks a minister who lists family interests. Choose a face to see what they have declared.</p>
+      <div className="mw-houses" ref={wall} onKeyDown={onKeyDown} onMouseLeave={() => setOver(null)}>
+        {houses.map((house) => (
+          <section key={house.house} className="mw-house" data-house={house.house} aria-labelledby={`mw-house-${house.house}`}>
+            <h2 id={`mw-house-${house.house}`}>{house.title}<b>{house.count} {house.count === 1 ? "minister" : "ministers"}</b></h2>
+            {house.parties.map((party) => (
+              <div key={party.party} className="mw-party" style={ringOf(party.members[0])}>
+                <h3><i aria-hidden="true" />{party.label}<b>{party.members.length}</b></h3>
+                <ul className="mw-wall">
+                  {party.members.map((m) => {
+                    const i = order.indexOf(m);
+                    const family = m.interests.family?.length;
+                    return (
+                      <li key={m.id ?? m.name} style={{ "--i": i }}>
+                        <button
+                          type="button"
+                          tabIndex={i === at ? 0 : -1}
+                          data-lit={lit.has(m.id) ? "1" : "0"}
+                          data-family={family ? "1" : "0"}
+                          aria-pressed={picked === m.id}
+                          aria-label={`${m.name}, ${standingOf(m)}, ${jobsOf(m)[0]}${family ? ", lists family interests" : ""}`}
+                          onClick={() => { setAt(i); onPick(m.id); }}
+                          onMouseEnter={() => setOver(m)}
+                          onFocus={() => { setAt(i); setOver(m); }}
+                          onBlur={() => setOver(null)}
+                        >
+                          <MinisterFace minister={m} small />
+                          {family ? <i className="mw-dot" aria-hidden="true" /> : null}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </section>
         ))}
-      </ul>
-      <p className="mw-readout" aria-hidden="true">
-        {told ? (
-          <><b>{told.name}</b><span>{jobsOf(told)[0]}</span><em>{total} listed{told.interests.family?.length ? `, ${told.interests.family.length} about family` : ""}</em></>
-        ) : (
-          <><span className="mw-key"><i />Ringed faces list family interests</span><span>Choose a face to see what they have declared</span></>
-        )}
-      </p>
+      </div>
+      {(told || lit.size < ministers.length) && (
+        <div className="mw-readout">
+          {told && (
+            <p aria-hidden="true">
+              <b>{told.name}</b><span>{standingOf(told)}</span><span>{jobsOf(told)[0]}</span><em>{total} listed{told.interests.family?.length ? `, ${told.interests.family.length} about family` : ""}</em>
+            </p>
+          )}
+          {lit.size < ministers.length && <button type="button" onClick={onShowAll}>{lit.size} of {ministers.length} lit. Show everyone</button>}
+        </div>
+      )}
     </div>
   );
 }

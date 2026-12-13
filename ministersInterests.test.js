@@ -42,6 +42,11 @@ describe("matching ministers to members", () => {
     const out = matchMembers([{ name: "Lord Lemos CMG" }, { name: "Jo Smith" }, { name: "Annie Example" }], members, { "Annie Example": 2 });
     expect(out.map((m) => m.id)).toEqual([1, null, 2]);
   });
+  it("carries over the chamber and party Parliament gives, and none for someone it could not match", () => {
+    const out = matchMembers([{ name: "Jo Smith" }, { name: "Nobody Atall" }], [{ id: 7, name: "Jo Smith", house: 2, party: "Crossbench", colour: null }]);
+    expect(out[0]).toMatchObject({ house: 2, party: "Crossbench", colour: null });
+    expect(out[1]).toMatchObject({ id: null, house: null, party: null });
+  });
 });
 
 describe("newestEdition", () => {

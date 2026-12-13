@@ -17,7 +17,7 @@ import { useDataFile } from "../../lib/useDataFile";
 import { useMpPages } from "../../lib/useMpPages";
 import { ministersInterests } from "../../lib/dataFiles";
 import { pageShareSpec } from "../../lib/shareSpecs";
-import { countOf, kindCounts, jobsOf, searchMinisters, profileOf, KIND_COLOURS } from "../../lib/ministersView";
+import { countOf, kindCounts, jobsOf, searchMinisters, profileOf, standingOf, ringOf, KIND_COLOURS } from "../../lib/ministersView";
 import { glide } from "../../lib/scrollBehavior";
 import { dateLong } from "../../lib/upcoming";
 import "../../ministers.css";
@@ -29,26 +29,6 @@ const TITLE = "Ministers' interests";
 const SUBTITLE = "What each government minister has declared to the adviser on ministerial standards, including relevant interests of their spouse, partner or close family.";
 const ACCENT = "#7C5CD6";
 
-// The figures at the top, each of which also lights the matching faces.
-function Figures({ counts, filter, onFilter }) {
-  const figures = [
-    ["all", counts.ministers, "ministers on the list"],
-    ["family", counts.byKind.family, "list family interests"],
-    ["financial", counts.byKind.financial, "list financial interests"],
-    ["directorships", counts.byKind.directorships, "list directorships"],
-  ];
-  return (
-    <div className="mw-figures" role="group" aria-label="Light up the faces of">
-      {figures.map(([key, value, label]) => (
-        <button key={key} type="button" aria-pressed={filter === key} onClick={() => onFilter(key)}>
-          <b>{value}</b>
-          <span>{label}</span>
-        </button>
-      ))}
-    </div>
-  );
-}
-
 // The minister chosen on the wall, opened under it.
 function Picked({ minister, mpIds, onClose }) {
   const profile = profileOf(minister, mpIds);
@@ -58,6 +38,7 @@ function Picked({ minister, mpIds, onClose }) {
         <MinisterFace key={minister.id} minister={minister} size={112} />
         <div>
           <h2 id="mi-picked-name">{minister.name}</h2>
+          <p className="mi-standing" style={ringOf(minister)}><i aria-hidden="true" />{standingOf(minister)}</p>
           {jobsOf(minister).map((job) => <p key={job}>{job}</p>)}
           {profile && <p><a href={profile}>Open their profile</a></p>}
         </div>
@@ -103,8 +84,7 @@ function Page({ data }) {
       <HeroBand accent={ACCENT} crumbs={[<span key="m">Money</span>]} wide maxWidth={1040}>
         <h1 className="page-hero-title">{TITLE}</h1>
         <p className="page-hero-sub">{SUBTITLE}</p>
-        <Figures counts={counts} filter={filter} onFilter={(key) => { setFilter(key); setQ(""); setDepartment(""); }} />
-        <MinisterWall ministers={ministers} lit={lit} picked={picked} onPick={pick} />
+        <MinisterWall ministers={ministers} lit={lit} picked={picked} onPick={pick} onShowAll={() => { setFilter("all"); setQ(""); setDepartment(""); }} />
         <div className="mw-foot">
           <span>{data.edition} list, read from GOV.UK</span>
           <ShareButton

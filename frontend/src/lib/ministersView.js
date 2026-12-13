@@ -1,5 +1,7 @@
 // What the ministers' list (data/ministersInterests.json, fetch-ministers-interests.js) holds, in the order and words the site shows it. The kinds most likely to matter for a
 // conflict of interest come first: money, directorships, and the family's interests.
+import { partyColour } from "./format.js";
+
 export const SECTIONS = [
   ["financial", "Financial interests"],
   ["directorships", "Directorships"],
@@ -11,6 +13,26 @@ export const SECTIONS = [
   ["unions", "Trade unions"],
   ["other", "Other relevant interests"],
 ];
+
+export const CHAMBERS = { 1: "House of Commons", 2: "House of Lords" };
+export const partyName = (party) => (party === "Labour (Co-op)" ? "Labour and Co-operative" : party || "Party not recorded");
+export const standingOf = (minister) => [partyName(minister.party), CHAMBERS[minister.house]].filter(Boolean).join(", ");
+// The colour round a face: the party's own, as Parliament gives it, with a second colour for a member who stands for the Co-operative Party as well.
+export function ringOf(minister) {
+  const colour = partyColour(minister.colour, "#9AA3B5");
+  return { "--ring": colour, "--ring2": /co-op/i.test(minister.party ?? "") ? "#A877E0" : colour };
+}
+// The ministers by the House they sit in (Commons first) and then by party (largest first), each party's in the order given.
+export function wallGroups(ministers) {
+  return [1, 2, null].flatMap((house) => {
+    const sitting = ministers.filter((m) => (m.house ?? null) === house);
+    if (!sitting.length) return [];
+    const parties = [...new Set(sitting.map((m) => m.party ?? null))]
+      .map((party) => ({ party: party ?? "none", label: partyName(party), members: sitting.filter((m) => (m.party ?? null) === party) }))
+      .sort((a, b) => b.members.length - a.members.length || a.label.localeCompare(b.label));
+    return [{ house: house ?? 0, title: CHAMBERS[house] ?? "House not matched", count: sitting.length, parties }];
+  });
+}
 
 export const ministerFor = (file, memberId) => file?.ministers.find((m) => m.id === Number(memberId)) ?? null;
 export const sectionsOf = (minister) => SECTIONS.map(([key, title]) => ({ key, title, items: minister.interests[key] ?? [] })).filter((s) => s.items.length);

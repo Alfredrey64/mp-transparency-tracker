@@ -120,7 +120,7 @@ export function matchMembers(ministers, members, byHand = {}) {
   }
   return ministers.map((minister) => {
     const member = byHand[minister.name] ? members.find((m) => m.id === byHand[minister.name]) : found.get(nameKey(minister.name));
-    return member ? { id: member.id, house: member.house, ...minister } : { id: null, house: null, ...minister };
+    return member ? { id: member.id, house: member.house, party: member.party ?? null, colour: member.colour ?? null, ...minister } : { id: null, house: null, party: null, colour: null, ...minister };
   });
 }
 
@@ -144,6 +144,8 @@ export function problemsWith(ministers) {
   const empty = ministers.filter((m) => !Object.keys(m.interests).length && !m.notes.length).length;
   if (ministers.length < 80) problems.push(`only ${ministers.length} ministers were read`);
   if (unmatched.length > ministers.length * 0.05) problems.push(`${unmatched.length} ministers could not be matched to a member: ${unmatched.join(", ")}`);
+  const noParty = ministers.filter((m) => m.id && !m.party).length;
+  if (noParty > ministers.length * 0.05) problems.push(`${noParty} ministers have no party from Parliament`);
   if (family < ministers.length * 0.2) problems.push(`only ${family} ministers have family interests listed`);
   if (empty > ministers.length * 0.2) problems.push(`${empty} ministers have nothing listed at all`);
   return problems;

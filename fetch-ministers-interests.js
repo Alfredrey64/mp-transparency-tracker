@@ -2,7 +2,7 @@
 //
 // What this does, in plain terms:
 // 1. Asks GOV.UK which edition of the List of Ministers' Interests is newest, and reads that web page (see ministersInterests.js).
-// 2. Asks Parliament for the current members of both Houses, and matches each minister to their member number.
+// 2. Asks Parliament for the current members of both Houses, and matches each minister to their member number, chamber and party.
 // 3. Writes frontend/src/data/ministersInterests.json. If the page's layout has changed, or too little can be read or matched, the existing file is left alone.
 //
 // Run it with: node fetch-ministers-interests.js
@@ -31,7 +31,7 @@ async function currentMembers(house) {
   const first = await json(url(0));
   const skips = Array.from({ length: Math.ceil(first.totalResults / PAGE) - 1 }, (_, i) => (i + 1) * PAGE);
   const rest = await mapLimit(skips, 4, (skip) => json(url(skip)));
-  return [first, ...rest].flatMap((page) => page.items).map(({ value }) => ({ id: value.id, name: value.nameDisplayAs, house }));
+  return [first, ...rest].flatMap((page) => page.items).map(({ value }) => ({ id: value.id, name: value.nameDisplayAs, house, party: value.latestParty?.name ?? null, colour: value.latestParty?.backgroundColour ?? null }));
 }
 
 async function main() {

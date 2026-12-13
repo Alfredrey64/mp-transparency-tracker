@@ -4,7 +4,7 @@ import Unfold, { Batches } from "../Unfold";
 import MinisterSections from "./MinisterSections";
 import MinisterFace from "./MinisterFace";
 import { KIND_ICONS } from "./MinisterKindIcons";
-import { FILTERS, KIND_COLOURS, jobsOf, sectionsOf, departmentsOf, profileOf } from "../../lib/ministersView";
+import { FILTERS, KIND_COLOURS, jobsOf, sectionsOf, departmentsOf, profileOf, standingOf, ringOf } from "../../lib/ministersView";
 import "../../accountability.css";
 
 const PAGE = 20;
@@ -19,6 +19,7 @@ function Minister({ minister, mpIds }) {
         <MinisterFace minister={minister} size={64} />
         <span className="mi-who">
           <b>{minister.name}</b>
+          <span className="mi-standing" style={ringOf(minister)}><i aria-hidden="true" />{standingOf(minister)}</span>
           <span>{jobsOf(minister)[0]}</span>
         </span>
         <span className="mi-prints">
