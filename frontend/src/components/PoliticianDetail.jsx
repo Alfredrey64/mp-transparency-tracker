@@ -350,12 +350,10 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
                               <div style={{ fontFamily: FONT_BODY, fontSize: 17, fontWeight: 500, color: COLORS.ink, lineHeight: 1.4 }}>
                                 {stripTrailingAmount(item.summary)}
                               </div>
-                              {item.detail && <RegisterLines lines={item.detail} />}
                               {item.ended && <div style={{ marginTop: 6, fontSize: 13.5, fontWeight: 700, color: COLORS.inkSoft, fontFamily: FONT_BODY }}>{endedNote(item, formatDate)}</div>}
                               <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8, marginTop: 8, fontSize: 13.5, color: COLORS.inkSoft }}>
-                                {item.date_registered && <span style={{ fontFamily: FONT_BODY }}>{formatDate(item.date_registered)}</span>}
+                                {item.date_registered && <span style={{ fontFamily: FONT_BODY }}>Registered {formatDate(item.date_registered)}</span>}
                                 {caveats(item).map((c) => <span key={c} style={{ fontFamily: FONT_BODY }}>({c})</span>)}
-                                {item.date_registered && item.source_url && <span aria-hidden="true">·</span>}
                                 {item.source_url && (
                                   <a href={item.source_url} target="_blank" rel="noreferrer" style={{ color: COLORS.inkSoft, fontFamily: FONT_BODY, textDecoration: "underline", textUnderlineOffset: 3 }}>
                                     source ↗<span className="sr-only"> (opens in a new tab)</span>
@@ -368,6 +366,8 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
                                 {exactPounds(item.value_amount)}{rate(item)}
                               </div>
                             )}
+                            {/* below the heading row and the full width of the card, so labelled rows have room */}
+                            {item.detail && <RegisterLines lines={item.detail} />}
                           </motion.div>
                         );
                       })}

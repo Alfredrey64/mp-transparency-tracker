@@ -15,6 +15,7 @@ import { withScrollPreserved } from "../lib/preserveScroll";
 import { CardShell } from "./MpCards";
 import { FOLD } from "../lib/foldMotion";
 import { stillListed } from "../lib/billStatus";
+import "../entrydetail.css";
 
 // Loaded when first shown: it brings the written line for every vote with it.
 const VoteTitle = lazy(() => import("./VoteTitle"));
@@ -139,34 +140,36 @@ export function MoneyAndVotesBox({ politician, interests }) {
         a factual overlap, not evidence the donation influenced the vote: most MPs vote with their party regardless
         of who has given them money, and a shared policy area doesn't establish a connection between the two.
       </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-        {links.map((link) => (
-          <div key={link.sector} style={{ background: `${link.color}0c`, border: `1px solid ${link.color}33`, borderRadius: 10, padding: "10px 13px" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, marginBottom: 8, flexWrap: "wrap" }}>
-              <div style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.ink }}>
-                <strong>£{Math.round(link.sectorTotal).toLocaleString()}</strong> from {link.sector} sources
-              </div>
-              <div style={{ fontFamily: FONT_BODY, fontSize: 11, fontWeight: 700, color: readable(link.color), textTransform: "uppercase", letterSpacing: "0.04em" }}>
-                {link.category} · {link.votes.length} vote{link.votes.length === 1 ? "" : "s"}
-              </div>
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-              {link.votes.map((v, i) => (
-                <div key={i} style={{ display: "flex", justifyContent: "space-between", gap: 10, fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft }}>
-                  <span style={{ minWidth: 0, lineHeight: 1.45 }}><Suspense fallback={v.title}><VoteTitle vote={v} /></Suspense></span>
-                  <span
-                    style={{
-                      flexShrink: 0, alignSelf: "flex-start", fontWeight: 700, fontSize: 11, textTransform: "uppercase", padding: "1px 7px", borderRadius: 999,
-                      color: v.voted_aye ? readable("#2F6F4E") : readable("#9C3B3B"), background: v.voted_aye ? "#E4EEE7" : "#F3E4E2",
-                    }}
-                  >
-                    {v.voted_aye ? "For" : "Against"}
-                  </span>
+      <div className="mv-list">
+        {links.map((link) => {
+          const ayes = link.votes.filter((v) => v.voted_aye).length;
+          const noes = link.votes.length - ayes;
+          return (
+            <section key={link.sector} className="mv-group" style={{ "--k": link.color }}>
+              <div className="mv-head">
+                <b>£{Math.round(link.sectorTotal).toLocaleString()}</b>
+                <span>from {link.sector} sources</span>
+                <span className="mv-topic">{link.category}: {link.votes.length} vote{link.votes.length === 1 ? "" : "s"}</span>
+                <div className="mv-split" aria-hidden="true">
+                  {ayes > 0 && <i data-aye="1" style={{ flex: ayes }} />}
+                  {noes > 0 && <i data-aye="0" style={{ flex: noes }} />}
                 </div>
-              ))}
-            </div>
-          </div>
-        ))}
+                <span>{ayes} for, {noes} against</span>
+              </div>
+              <ul className="mv-votes">
+                {link.votes.map((v) => (
+                  <li key={v.division_id} className="mv-vote" data-aye={v.voted_aye ? "1" : "0"}>
+                    <div className="mv-top">
+                      <span>{formatDate(v.date)}</span>
+                      <em>{v.voted_aye ? "For" : "Against"}</em>
+                    </div>
+                    <div className="mv-title"><Suspense fallback={v.title}><VoteTitle vote={v} /></Suspense></div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
       </div>
     </CardShell>
   );

@@ -676,6 +676,7 @@ button.mp-pill-link:focus-visible, .mp-band-star:focus-visible { outline: 3px so
 }
 .contrib:hover .contrib-icon { transform: scale(1.08) rotate(-4deg); }
 .contrib-main { flex: 1; min-width: 0; }
+.contrib:has(> .rl) { flex-wrap: wrap; } /* the register's details take a row of their own under the heading (entrydetail.css) */
 .contrib-amount {
   flex-shrink: 0; padding: 8px 14px; border-radius: 10px; white-space: nowrap; background: color-mix(in srgb, var(--k) 12%, var(--c-paper-card));
   font: 700 18px/1 "Figures", "Public Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums lining-nums;

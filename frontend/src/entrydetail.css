@@ -1,0 +1,34 @@
+/* A register entry's details, and the Money & votes box: rows and tiles, so that one thing is easy to tell from the next. */
+.rl { flex-basis: 100%; min-width: 0; container-type: inline-size; font-family: "Public Sans", system-ui, sans-serif; overflow-wrap: anywhere; }
+.rl-under { margin: 0 0 8px; font-size: 15px; font-weight: 700; line-height: 1.4; color: var(--c-ink); }
+.rl-under span { display: block; font-size: 12.5px; font-weight: 600; color: var(--c-ink-soft); }
+.rl-panel { padding: 2px 12px; border-radius: 12px; background: color-mix(in srgb, var(--k) 4%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--k) 18%, var(--c-hairline)); }
+.rl-facts { margin: 0; }
+.rl-row { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid color-mix(in srgb, var(--k) 14%, var(--c-hairline)); }
+.rl-row dt { font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--c-ink-soft); }
+.rl-row dd { margin: 0; font-size: 14.5px; font-weight: 500; line-height: 1.45; color: var(--c-ink); }
+.rl-facts .rl-row:last-child, .rl-notes { border-bottom: 0; }
+.rl-facts:has(~ *) .rl-row:last-child { border-bottom: 1px solid color-mix(in srgb, var(--k) 14%, var(--c-hairline)); }
+.rl-notes { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 9px 0; }
+.rl-notes li { padding: 3px 10px; border-radius: 10px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--c-ink); }
+.rl-more { display: block; width: 100%; min-height: 36px; padding: 6px 0; border: 0; background: transparent; color: var(--c-ink); font: 700 13.5px "Public Sans", system-ui, sans-serif; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+.mv-list { display: flex; flex-direction: column; gap: 18px; font-family: "Public Sans", system-ui, sans-serif; }
+.mv-group { --tone-for: #2F6F4E; --tone-against: #9C3B3B; }
+.mv-head { padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--k) 10%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--k) 30%, var(--c-hairline)); }
+.mv-head b { display: block; font: 800 22px/1.2 "Figures", "Newsreader", Georgia, serif; font-variant-numeric: lining-nums; color: var(--c-ink); }
+.mv-head span { display: block; font-size: 13px; line-height: 1.45; color: var(--c-ink-soft); }
+.mv-head .mv-topic { margin-top: 8px; font-size: 13.5px; font-weight: 700; color: var(--c-ink); }
+.mv-split { display: flex; gap: 2px; height: 8px; margin: 8px 0 5px; border-radius: 4px; overflow: hidden; }
+.mv-split i { min-width: 4px; }
+.mv-split i[data-aye="1"] { background: var(--tone-for); }
+.mv-split i[data-aye="0"] { background: var(--tone-against); }
+.mv-votes { display: flex; flex-direction: column; gap: 8px; list-style: none; margin: 8px 0 0; padding: 0; }
+.mv-vote { --tone: var(--tone-against); padding: 9px 12px 10px; border-radius: 12px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-left: 4px solid var(--tone); }
+.mv-vote[data-aye="1"] { --tone: var(--tone-for); }
+.mv-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 5px; font-size: 12px; font-weight: 600; color: var(--c-ink-soft); }
+.mv-top em { padding: 1px 9px; border-radius: 999px; font-style: normal; font-weight: 800; color: var(--c-ink); background: color-mix(in srgb, var(--tone) 18%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--tone) 45%, var(--c-paper-card)); }
+.mv-title { font-size: 13.5px; line-height: 1.5; color: var(--c-ink); }
+@container (max-width: 380px) { .rl-row { grid-template-columns: 96px minmax(0, 1fr); gap: 10px; } }
+@container (max-width: 270px) { .rl-row { grid-template-columns: minmax(0, 1fr); gap: 1px; } }
+@media print { .rl-more { display: none; } }
