@@ -1,4 +1,5 @@
 // The Claims and Gifts tabs on an MP's page.
+import FoldList from "./FoldList";
 import { ExpensesMeaning } from "./MpMeaning";
 import { COLORS, FONT_DISPLAY, FONT_BODY, FONT_MONO } from "../theme";
 import { formatDate, financialYearLabel, exactPounds } from "../lib/format";
@@ -66,8 +67,8 @@ export function ClaimsTabContent({ politician, claims }) {
           No itemised claims recorded for {financialYearLabel(summary.year)} yet.
         </div>
       ) : (
-        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          {claims.map((c, i) => (
+        <FoldList noun="claims" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          {[...claims].sort((a, b) => String(b.date).localeCompare(String(a.date))).map((c, i) => (
             <div key={i} style={{ background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 10, padding: "11px 14px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10, flexWrap: "wrap" }}>
                 <span style={{ fontFamily: FONT_BODY, fontWeight: 600, fontSize: 13, color: COLORS.ink }}>
@@ -89,7 +90,7 @@ export function ClaimsTabContent({ politician, claims }) {
               <div style={{ fontFamily: FONT_BODY, fontSize: 11, color: COLORS.inkSoft, marginTop: 3 }}>{formatDate(c.date)}</div>
             </div>
           ))}
-        </div>
+        </FoldList>
       )}
     </div>
   );
@@ -121,7 +122,7 @@ export function GiftsTabContent({ gifts, failed }) {
         Declared under the Cabinet Office's monthly Register of Ministers' Gifts and Hospitality, covers this
         ministerial role, not their personal financial interests shown under Money.
       </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      <FoldList noun="gifts" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         {gifts.map((g, i) => (
           <div key={i} style={{ background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 10, padding: "11px 14px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 7, flexWrap: "wrap", marginBottom: 4 }}>
@@ -149,7 +150,7 @@ export function GiftsTabContent({ gifts, failed }) {
             </div>
           </div>
         ))}
-      </div>
+      </FoldList>
     </div>
   );
 }

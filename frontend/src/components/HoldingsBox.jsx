@@ -1,4 +1,5 @@
 /** @jsxImportSource react */
+import FoldList from "./FoldList";
 import { useEffect, useMemo, useState } from "react";
 import { CardShell } from "./MpCards";
 import { COLORS, FONT_BODY, FONT_DISPLAY } from "../theme";
@@ -117,9 +118,9 @@ function Section({ meta, entries }) {
         {directors > 0 && <span style={pill("#2C7DA01f", "#1B5A78")}>{directors} {directors === 1 ? "directorship" : "directorships"}</span>}
       </summary>
       <div style={{ ...small, margin: "4px 0 2px" }}>{meta.plain}</div>
-      <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+      <FoldList as="ul" style={{ listStyle: "none", margin: 0, padding: 0 }}>
         {ordered.map((e, i) => <Entry key={i} text={e[0]} ended={e[1]} tag={meta.key === "employment" && isDirectorship(e[0])} last={i === ordered.length - 1} />)}
-      </ul>
+      </FoldList>
     </details>
   );
 }

@@ -1,4 +1,5 @@
 import { Children, useCallback, useLayoutEffect, useRef, useState } from "react";
+import { FoldLimit } from "../lib/foldLimit";
 
 // The MP page's two columns: the declared-interests list on the left, the summary cards on the right. When the list is short, the cards do not carry on alone in the right
 // column with a blank left side beside them: once the list ends, the remaining cards flow into the space under it, so the page is used across its whole width.
@@ -30,7 +31,8 @@ function Slot({ index, onSize, children }) {
   return <div ref={ref} className="pg-slot">{children}</div>;
 }
 
-export default function ProfileGrid({ left, cards, leftFull = false }) {
+// `alignTo` names the card (by its key) whose foot a folded list in the left column lines up with.
+export default function ProfileGrid({ left, cards, leftFull = false, alignTo }) {
   const [leftHeight, setLeftHeight] = useState(0);
   const [heights, setHeights] = useState({});
   const onLeft = useCallback((h) => setLeftHeight((old) => (old === h ? old : h)), []);
@@ -42,11 +44,20 @@ export default function ProfileGrid({ left, cards, leftFull = false }) {
   }, []);
   const leftRef = useHeight(onLeft);
   const items = Children.toArray(cards);
+  // Where the foot of that card falls in the right-hand column (or of the last card above it, if it draws nothing). A card wide enough to take both columns ends the run.
+  let limit = 0;
+  let top = 0;
+  const last = cards.findIndex((c) => c?.key === alignTo);
+  for (let i = 0; i <= last && !wide[i]; i++) {
+    const h = heights[i] ?? 0;
+    if (h >= 1) limit = top + Math.ceil(h);
+    top += h < 1 ? 1 : Math.ceil(h) + GAP;
+  }
 
   return (
     <div className="pg-grid" data-full={leftFull ? "1" : "0"}>
       <div className="pg-left" style={{ gridRow: `1 / span ${Math.max(1, Math.ceil(leftHeight) + GAP)}` }}>
-        <div ref={leftRef} className="pg-left-inner">{left}</div>
+        <div ref={leftRef} className="pg-left-inner"><FoldLimit.Provider value={limit}>{left}</FoldLimit.Provider></div>
       </div>
       {!leftFull && items.map((card, i) => {
         const h = heights[i] ?? 0;

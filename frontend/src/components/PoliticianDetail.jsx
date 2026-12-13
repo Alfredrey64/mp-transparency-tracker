@@ -35,6 +35,7 @@ import { ClaimsTabContent, GiftsTabContent } from "./MpRegisterTabs";
 import { MpSharesBox } from "./HoldingsBox";
 import MinisterBox from "./MinisterBox";
 import RegisterLines from "./RegisterLines";
+import FoldList from "./FoldList";
 import { ManifestoTabContent } from "./MpManifestoTab";
 import { navigate } from "../lib/route";
 
@@ -257,6 +258,7 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
 
         <ProfileGrid
           leftFull={activeTab === "career"}
+          alignTo="FundingBySectorBox"
           left={(
             <>
             <div
@@ -326,8 +328,8 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.15 }}
-                      style={{ display: "flex", flexDirection: "column", gap: 12 }}
                     >
+                      <FoldList style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                       {filteredInterests.map((item, i) => {
                         const meta = categoryMeta(item.category);
                         return (
@@ -371,6 +373,7 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
                           </motion.div>
                         );
                       })}
+                      </FoldList>
                     </motion.div>
                   </AnimatePresence>
                 </>

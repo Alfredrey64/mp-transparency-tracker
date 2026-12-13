@@ -1,0 +1,13 @@
+/* A long list folded on a profile (components/FoldList.jsx). */
+.fold { position: relative; overflow: clip; }
+.fold-list { position: relative; }
+/* Where the last entry is cut through, it fades into the page, so it reads as "more below". */
+.fold[data-fade="1"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(to bottom, color-mix(in srgb, var(--c-paper) 0%, transparent), var(--c-paper)); pointer-events: none; }
+.fold[data-open="1"] .fold-list > * { animation: fold-in 0.35s ease backwards; }
+@keyframes fold-in { from { opacity: 0; } }
+.fold-bar { display: flex; margin-top: 14px; }
+.fold-bar button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; flex: 1; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--c-brand) 40%, var(--c-hairline)); background: var(--c-paper-card); color: var(--c-ink); font: 700 14px "Public Sans", system-ui, sans-serif; cursor: pointer; transition: background-color 0.2s ease; }
+.fold-bar button:hover { background: color-mix(in srgb, var(--c-brand) 10%, var(--c-paper-card)); }
+.fold-bar button[aria-expanded="true"] svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .fold[data-open="1"] .fold-list > * { animation: none; } }
+@media print { .fold { max-height: none !important; } .fold::after, .fold-bar { display: none !important; } }
