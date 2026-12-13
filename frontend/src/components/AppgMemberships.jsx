@@ -172,7 +172,7 @@ function GroupFlow() {
           const on = !still && i === st.step;
           return (
             <li key={f.title} data-on={on ? "1" : "0"} data-done={!still && i < st.step ? "1" : "0"} style={{ "--tc": f.colour, "--i": i }}>
-              <button type="button" className="ap-st" onClick={() => st.pick(i)} aria-label={`Show step ${i + 1}: ${f.title}`} aria-current={on ? "step" : undefined}>
+              <button type="button" className="ap-st" onClick={() => st.pick(i)} aria-current={on ? "step" : undefined}>
                 <span className="ap-scene"><Scene i={i} /><span className="ap-bd" aria-hidden="true"><Icon size={22} /><i>{i + 1}</i></span></span>
                 <b>{f.title}</b>
                 <span className="ap-st-p">{f.text}</span>

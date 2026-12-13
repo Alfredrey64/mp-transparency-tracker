@@ -110,7 +110,7 @@ export function CivilRelay({ nodes, protects, label }) {
             const on = !still && i === step;
             return (
               <li key={s.title} className="fla-r-st" data-on={on ? "1" : "0"} data-i={i} style={{ "--tc": s.colour, "--i": i }}>
-                <button type="button" className="fla-r-tile" aria-label={`Show stage ${i + 1}: ${s.title}`} aria-current={on ? "step" : undefined} onClick={() => st.pick(i)}>
+                <button type="button" className="fla-r-tile" aria-current={on ? "step" : undefined} onClick={() => st.pick(i)}>
                   <span className="fla-r-badge" aria-hidden="true">{Icon && <Icon size={26} />}<i>{i + 1}</i></span>
                   <span className="fla-r-who">{s.who}</span>
                   <b>{s.title}</b>

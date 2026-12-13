@@ -16,7 +16,7 @@ import "../../heroes.css";
 //   total   { r: [..], c: [..] }
 const YEARS = ["2025-26", "2028-29"];
 const WIDE = { W: 240, H: 100, nameW: 8.2, nameH: 15 };
-const NARROW = { W: 100, H: 128, nameW: 28, nameH: 9 };
+const NARROW = { W: 100, H: 180, nameW: 28, nameH: 9 };
 const bn = (n) => `£${n >= 100 ? Math.round(n) : n.toFixed(1)}bn`;
 const growth = (d) => ((d.later - d.now) / d.now) * 100;
 

@@ -3,7 +3,8 @@
 //
 // `measure(text, px, weight)` returns how wide the text is in pixels at that size, so this can be tested without a browser.
 
-const SIZES = [14, 13, 12, 11, 10.5, 10];
+// Never below 12px: on a phone index.css enlarges anything smaller, which would push a label measured smaller out of its box.
+const SIZES = [14, 13, 12];
 const LINE = 1.2;
 
 // Breaks the words into lines no wider than `width`. Null when a single word is wider than that.
@@ -34,7 +35,7 @@ export function fitLabel({ name, value, w, h, measure, edge = 4 }) {
     for (const size of SIZES) {
       const lines = wrapWords(name, size, availW, measure);
       if (!lines) continue;
-      const valueSize = Math.max(10, size - 1);
+      const valueSize = Math.max(12, size - 1);
       if (withValue && measure(value, valueSize, 600) > availW) continue;
       const need = lines.length * size * LINE + (withValue ? 3 + valueSize * LINE : 0);
       if (need <= availH) return { mode: withValue ? "full" : "name", size, valueSize, pad };

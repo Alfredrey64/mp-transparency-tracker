@@ -122,7 +122,7 @@
 .pw-track li.soon { border-top: 4px dashed #9C6B30; }
 .pw-stop { position: absolute; top: 12px; left: 18px; width: 16px; height: 16px; border-radius: 50%; background: #2F6B4F; box-shadow: 0 0 0 5px color-mix(in srgb, #2F6B4F 22%, transparent); }
 .pw-track li.soon .pw-stop { background: #9C6B30; box-shadow: 0 0 0 5px color-mix(in srgb, #9C6B30 22%, transparent); }
-.pw-track h4 { margin: 0 0 2px; font: 800 20px/1.2 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.pw-track h3 { margin: 0 0 2px; font: 800 20px/1.2 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .pw-track b { display: block; margin-bottom: 6px; font: 700 14px/1.35 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .pw-track p { margin: 0; font: 500 14.5px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .pw-track li { transition: opacity 0.6s ease calc(var(--k) * 300ms), transform 0.6s ease calc(var(--k) * 300ms); }

@@ -289,7 +289,7 @@ export function LawTrack({ stops }) {
         {stops.map((s, i) => (
           <li key={s.when} className={i === 0 ? "now" : "soon"} style={{ "--k": i }}>
             <span className="pw-stop" aria-hidden="true" />
-            <h4>{s.when}</h4>
+            <h3>{s.when}</h3>
             <b>{s.title}</b>
             <p>{s.text}</p>
           </li>

@@ -34,4 +34,11 @@ describe("fitLabel", () => {
     }
   });
   it("shows no label when there is no room", () => { expect(fitLabel({ name: "Justice", value: "£1bn", w: 20, h: 20, measure }).mode).toBe("none"); });
+
+  it("never writes anything smaller than 12px, so a phone does not enlarge it out of its box", () => {
+    for (let w = 30; w <= 200; w += 7) for (let h = 20; h <= 120; h += 7) {
+      const r = fitLabel({ name: "Work and Pensions", value: "£10.9bn", w, h, measure });
+      if (r.mode !== "none") expect(Math.min(r.size, r.valueSize)).toBeGreaterThanOrEqual(12);
+    }
+  });
 });

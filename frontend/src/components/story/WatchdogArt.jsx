@@ -76,9 +76,9 @@ export default function WatchdogLoop({ stops, why, label, closing }) {
             const Icon = s.icon;
             return (
               <li key={s.title} className="wdg-stop" data-on={step === i ? "1" : "0"} data-done={step > i ? "1" : "0"} style={{ "--tc": s.colour, "--i": i }}>
-                <button type="button" className="wdg-btn" aria-pressed={step === i} aria-label={`${s.title}. ${s.text}${s.figure ? `. ${s.figure}` : ""}`} onClick={() => { setStep(i); setPlaying(false); }}>
+                <button type="button" className="wdg-btn" aria-pressed={step === i} onClick={() => { setStep(i); setPlaying(false); }}>
                   <span className="wdg-badge" ref={(el) => { badges.current[i] = el; }} aria-hidden="true"><i>{i + 1}</i></span>
-                  <span className="wdg-words" aria-hidden="true">
+                  <span className="wdg-words">
                     <b>{Icon && <Icon size={19} />} {s.title}</b>
                     <small>{s.text}</small>
                     {s.figure && <em>{s.figure}</em>}
