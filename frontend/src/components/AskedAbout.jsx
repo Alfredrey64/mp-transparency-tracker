@@ -6,7 +6,7 @@ import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, numeric } from "../theme
 import { counted, stripHtml, formatDate, partyColour } from "../lib/format";
 import { sanitiseTopicQuery, summariseQuestions, questionsBy, MIN_TOPIC_LENGTH, SUGGESTED_TOPICS } from "../lib/topicSearch";
 import { PageHeader } from "./shared";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import { IconTopic, IconSearch } from "./icons";
 import BarRow from "./BarRow";
 import CountUp from "./CountUp";

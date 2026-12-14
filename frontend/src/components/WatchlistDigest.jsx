@@ -7,7 +7,7 @@ import { partyColour, formatDate } from "../lib/format";
 import { getWatchlist, getLastChecked, setLastChecked } from "../lib/watchlist";
 import { getWatchedBills, removeWatchedBill, billChange, markBillsSeen } from "../lib/billWatch";
 import { IconStar } from "./icons";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import { END_SENTENCE, billEnd, stillListed } from "../lib/billStatus";
 import { uniqueEntries, rate } from "../lib/registerRows";
 

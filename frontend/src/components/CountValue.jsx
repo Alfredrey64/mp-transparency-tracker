@@ -27,15 +27,18 @@ export default function CountValue({ children }) {
   const active = Boolean(parts) && !calm;
   const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
   const [text, setText] = useState(children);
+  const [landed, setLanded] = useState(null);
 
   useEffect(() => {
     if (!active || !inView) return undefined;
-    const controls = tween(0, parts.value, { duration: 1.1, ease: [0.22, 1, 0.36, 1], onUpdate: (v) => setText(show(parts, v)), onComplete: () => setText(children) });
+    const controls = tween(0, parts.value, { duration: 1.1, ease: [0.22, 1, 0.36, 1], onUpdate: (v) => setText(show(parts, v)), onComplete: () => setLanded(children) });
     return () => controls.stop();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active, inView, children]);
 
   if (!active) return <span ref={ref}>{text}</span>;
+  // Once it has landed it is drawn afresh as ordinary text, so nothing left over from the count can stay on screen.
+  if (landed === children) return <span ref={ref} style={{ display: "inline-grid" }}><span key="landed">{children}</span></span>;
   return (
     <span ref={ref} style={{ display: "inline-grid" }}>
       <span aria-hidden="true" style={{ gridArea: "1 / 1", visibility: "hidden" }}>{children}</span>

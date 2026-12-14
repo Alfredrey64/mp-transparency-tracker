@@ -4,15 +4,17 @@
 // search engine or a link preview sees the same title and an empty page for all of them, and a visitor sees nothing until the scripts have run. This
 // takes the built dist/index.html and writes a copy for each page (dist/taxRates/vat/index.html and so on) with the page's own title, description and
 // share tags, and a plain heading and introduction already in the page. The app replaces that text when it starts, so nothing else changes, but the
-// first thing a visitor sees now arrives with the HTML instead of after the scripts. Addresses with no copy of their own (a seat, an MP) are answered with
-// the home page's HTML by the rewrite in vercel.json; /pre.js hides its opening text when the address is not the home page.
+// first thing a visitor sees now arrives with the HTML instead of after the scripts. Every MP has a copy too (mp-pages.mjs). Addresses with no copy of their own (a seat,
+// say) are answered with the home page's HTML by the rewrite in vercel.json; /pre.js hides its opening text when the address is not the home page.
 //
 //   node scripts/prerender.mjs [distDir]
 
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { loadEnv } from "vite";
 import { routeEntries, ogImageUrl, SITE } from "./build-seo-pages.mjs";
+import { fetchMps, mpEntries, sitemapWith } from "./mp-pages.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, "..");
@@ -47,9 +49,20 @@ export function render(template, entry) {
   if (entry.image) {
     html = html.replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${esc(entry.image)}$2`).replace(/(<meta name="twitter:image" content=")[^"]*(")/, `$1${esc(entry.image)}$2`);
   }
+  // A small square picture beside the words, rather than a wide banner: its size is not the banner's, so the two size tags go.
+  if (entry.card === "summary") {
+    html = html.replace(/(<meta name="twitter:card" content=")[^"]*(")/, `$1summary$2`).replace(/[ \t]*<meta property="og:image:(width|height)"[^>]*>\n?/g, "");
+  }
   const block = `<div class="pre" data-path="${esc(entry.path)}"><p class="k">Domesday Live</p><h1>${esc(entry.heading)}</h1><p>${esc(entry.lead ?? entry.description)}</p>${entry.bodyHtml ?? ""}</div>`;
   html = html.replace('<div id="root"></div>', `<div id="root">${block}</div><script src="/pre.js"></script>`).replace("</head>", `<style id="pre-css">${CSS.replace(/\n/g, "")}</style></head>`);
   return html;
+}
+
+const fileFor = (distDir, entry) => (entry.path === "/" ? path.join(distDir, "index.html") : path.join(distDir, entry.path.replace(/^\//, ""), "index.html"));
+function write(distDir, template, entry) {
+  const file = fileFor(distDir, entry);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, render(template, entry));
 }
 
 export function prerender(distDir, sidebarSource) {
@@ -58,16 +71,31 @@ export function prerender(distDir, sidebarSource) {
   let written = 0;
   for (const entry of routeEntries(sidebarSource)) {
     entry.image = ogImageUrl(entry, path.join(root, "public"));
-    const file = entry.path === "/" ? path.join(distDir, "index.html") : path.join(distDir, entry.path.replace(/^\//, ""), "index.html");
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, render(template, entry));
+    write(distDir, template, entry);
     written += 1;
   }
   return written;
 }
 
+// The MPs' own pages, and their addresses in the sitemap.
+export function prerenderMps(distDir, template, entries, today) {
+  for (const entry of entries) write(distDir, template, entry);
+  const sitemap = path.join(distDir, "sitemap.xml");
+  if (fs.existsSync(sitemap)) fs.writeFileSync(sitemap, sitemapWith(fs.readFileSync(sitemap, "utf8"), entries, today));
+  return entries.length;
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const dist = path.resolve(process.argv[2] ?? path.join(root, "dist"));
+  // Read before the pages are written: the home page's copy replaces index.html, and the MP pages start from the empty one.
+  const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
   const n = prerender(dist, fs.readFileSync(path.join(root, "src/data/sidebarSections.js"), "utf8"));
   console.log(`Wrote ${n} pages into ${path.relative(process.cwd(), dist) || "."}`);
+  const env = loadEnv("production", root, "VITE_");
+  try {
+    const count = prerenderMps(dist, template, mpEntries(await fetchMps({ url: env.VITE_SUPABASE_URL, key: env.VITE_SUPABASE_ANON_KEY, wait: 1000 })), new Date().toISOString().slice(0, 10));
+    console.log(`Wrote ${count} MP pages and added them to sitemap.xml`);
+  } catch (e) {
+    console.warn(`No MP pages this build: ${e.message}. Those addresses are answered with the home page, as any address without its own page is.`);
+  }
 }

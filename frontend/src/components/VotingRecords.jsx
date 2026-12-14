@@ -6,7 +6,7 @@ import { COLORS, FONT_DISPLAY, FONT_BODY, FONT_MONO, PAGE_PADDING, readable } fr
 import { stripHtml, formatDate, partyColour } from "../lib/format";
 import { categoriseBill } from "../lib/bills";
 import { PageHeader } from "./shared";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import { GlossaryTerm } from "./GlossaryTerm";
 import VoteHistory from "./VoteHistory";
 import { commonsLine, kindNote, outcome } from "../lib/voteLines";

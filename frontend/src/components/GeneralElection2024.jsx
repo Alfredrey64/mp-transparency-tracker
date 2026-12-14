@@ -4,7 +4,7 @@ import { card, cardTitle, pillStyle } from "../lib/onsStyles";
 import { partyColourByName } from "../lib/careerTimeline";
 import { summarise2024, resultRows, seats2019, seatChanges, REPLACED_SEAT_WINNERS } from "../lib/generalElection";
 import { GE2024, turnoutPct } from "../data/generalElection2024";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import Loading from "./Loading";
 import ElectionMap from "./ElectionMap";
 import { Reveal, CountUp } from "./Motion";

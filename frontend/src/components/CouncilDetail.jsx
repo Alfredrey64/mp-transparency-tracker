@@ -4,7 +4,7 @@ import { COLORS, FONT_BODY, FONT_DISPLAY, numeric } from "../theme";
 import { seatsByParty, majorityOf, nextElectionText, longDate, historyRows, findWard, normCouncil, partyDisplay, controlLabelOf, controlColourOf } from "../lib/councils";
 import { councilShareSpec } from "../lib/shareSpecs";
 import { councilMeaning, councilChangeMeaning } from "../lib/councilMeaning";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import { IconGroup, IconSplit, IconCompare, IconChartBars, IconVote } from "./icons";
 import { PartyHemicycle } from "./PartyHemicycle";
 import WhatThisMeans from "./WhatThisMeans";

@@ -5,7 +5,7 @@ import { COLORS, FONT_DISPLAY, FONT_BODY, FONT_MONO, PAGE_PADDING, readable, chi
 import { partyColour } from "../lib/format";
 import { isTrackedParty, findManifesto } from "../data/partyManifestos";
 import { PageHeader } from "./shared";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import { GlossaryTerm } from "./GlossaryTerm";
 import { IconManifesto } from "./icons";
 import PromiseExplorer from "./PartyPromises";

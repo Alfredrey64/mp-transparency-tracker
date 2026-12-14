@@ -1,7 +1,7 @@
 /** @jsxImportSource react */
 import ExplainerPage from "../story/ExplainerPage";
 import Loading from "../Loading";
-import { LoadFailedNote } from "../MpCards";
+import { LoadFailedNote } from "../LoadFailedNote";
 import HoldingsExplorer from "../story/HoldingsExplorer";
 import { RuleGates, CompanyRace, SpreadColumns } from "../story/HoldingsArt";
 import HoldingsStage from "../story/HoldingsStage";

@@ -6,14 +6,14 @@
 // Usage: node e2e/widescreen.audit.mjs [baseUrl]   (ONLY=a,b limits the pages; SIZES=2560x1300 sets the sizes; WORKERS=3; SHOTS=dir saves a picture of each)
 // Needs a preview of the built site (and, for the mock figures, `node scripts/mock-data-service.mjs 54321`).
 import { chromium, webkit } from "@playwright/test";
-import { PAGE_NAMES } from "./pageList.mjs";
+import { PAGE_NAMES, partOf } from "./pageList.mjs";
 import { findClipped, findCollapsedBars } from "./clipCheck.js";
 
 const base = process.argv[2] ?? "http://localhost:4178";
 const ONLY = process.env.ONLY?.split(",");
 const SIZES = (process.env.SIZES ?? "1920x960,2560x1300,3440x1300").split(",").map((s) => s.split("x").map(Number));
 const WORKERS = Number(process.env.WORKERS ?? 3);
-const PAGES = ["home", ...PAGE_NAMES].filter((p, i, a) => a.indexOf(p) === i && (!ONLY || ONLY.includes(p)));
+const PAGES = partOf(["home", ...PAGE_NAMES].filter((p, i, a) => a.indexOf(p) === i && (!ONLY || ONLY.includes(p))));
 // the same sum as screenScale
 const expected = (w, h) => { const s = Math.min(w / 1440, h / 700, 2.4); return s >= 1.03 ? Math.floor(s * 100) / 100 : 1; };
 

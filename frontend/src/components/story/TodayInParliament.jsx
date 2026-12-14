@@ -1,6 +1,6 @@
 /** @jsxImportSource react */
 import Loading from "../Loading";
-import { LoadFailedNote } from "../MpCards";
+import { LoadFailedNote } from "../LoadFailedNote";
 import { useState } from "react";
 import { useGo } from "./useGo";
 import { useLondonNow } from "../../lib/useLondonNow";

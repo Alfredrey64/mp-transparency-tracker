@@ -13,7 +13,7 @@ import { fetchAllRows } from "../lib/supabasePagination";
 import { listedDonations } from "../lib/registerRows";
 import { isPublicMoney, latestTwelveMonths } from "../lib/moneyKinds";
 import { formatDate } from "../lib/format";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import { PageHeader } from "./shared";
 import { withScrollPreserved } from "../lib/preserveScroll";
 import { IconPartyFinance } from "./icons";

@@ -9,7 +9,7 @@ import { manifestoSectionToBillCategory } from "../lib/manifestoBillMapping";
 import { promiseChecks, VERDICTS } from "../lib/promiseChecks";
 import { voteSize } from "../lib/voteLines";
 import { GlossaryTerm } from "./GlossaryTerm";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import VoteItem from "./VoteItem";
 import Unfold from "./Unfold";
 import { stillListed } from "../lib/billStatus";

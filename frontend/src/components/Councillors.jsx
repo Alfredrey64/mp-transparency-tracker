@@ -4,7 +4,7 @@ import { COLORS, FONT_BODY, PAGE_PADDING } from "../theme";
 import { PageHeader } from "./shared";
 import { IconCouncillor, IconSearch } from "./icons";
 import { GlanceStrip } from "./GlanceStrip";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import Loading from "./Loading";
 import { loadCouncilDetail } from "../lib/councilDetail";
 import { seatsByParty, nextElectionText, longDate, historyRows } from "../lib/councils";

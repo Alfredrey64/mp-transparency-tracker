@@ -8,16 +8,22 @@ import { useExit } from "../lib/useExit";
 import { useT } from "../lib/useLang";
 import { solid } from "../theme";
 import LogoMark from "./LogoMark";
-import GlobalSearch from "./GlobalSearch";
 import { IconSearch, IconStar, IconMethodology, IconSettings, IconShield, IconBook, IconHistory, IconClassroom, IconAccess } from "./icons";
 import { MENU, DRAWER_FOOT, menuKeyFor, pathFor } from "../data/siteMenu";
 import { filterMenu, bestMatch, termsOf, matches, wordsOf, pageCount } from "../lib/menuFilter";
 import { hubLead } from "../data/sidebarSections";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { toCss } from "../lib/zoom";
+import { lowData } from "../lib/lowData";
 
 const loadAccessibility = () => import("./AccessibilityDialog");
 const AccessibilityDialog = lazy(loadAccessibility);
+
+// The search box's code is fetched once the page is quiet, or as soon as the reader reaches for the button, not with the first screen: most visits never search.
+// It is held here rather than loaded with lazy(), so that when it is already in hand the box is there, and can take the typing, the moment search opens.
+let SearchBox = null;
+const loadSearch = () => import("./GlobalSearch").then((m) => (SearchBox = m.default));
+const preloadSearch = () => { loadSearch().catch(() => {}); };
 
 // The site's header: the name, five menus that open into a panel of pages, search, the watchlist and the one button most people want (finding their MP).
 // On a phone or tablet the menus become a menu button that opens a full-height list with every page in it and a box that narrows the list as you type.
@@ -127,19 +133,28 @@ function SearchLayer({ onClose: closeNow, onNavigate, onSelectPolitician, initia
   const panelRef = useRef(null);
   const [closing, onClose] = useExit(closeNow);
   useDialog({ open: true, onClose, panelRef });
+  const [box, setBox] = useState(() => ({ Search: SearchBox, failed: false }));
+  useEffect(() => {
+    if (box.Search) return;
+    loadSearch().then((Search) => setBox({ Search, failed: false }), () => setBox({ Search: null, failed: true }));
+  }, [box.Search]);
   useEffect(() => {
     const input = panelRef.current?.querySelector("input");
     input?.focus();
-  }, []);
+  }, [box.Search]);
   return (
     <div className="search-layer" data-closing={closing || undefined} onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div ref={panelRef} className="search-box" role="dialog" aria-modal="true" aria-label={t("Search the site")} tabIndex={-1}>
         <h2>{t("Search")}</h2>
-        <GlobalSearch
-          initialQuery={initialQuery}
-          onSelectPolitician={(p) => { onSelectPolitician?.(p); onClose(); }}
-          onNavigate={(key) => { onNavigate(key); afterSwap(onClose); }}
-        />
+        {box.Search ? (
+          <box.Search
+            initialQuery={initialQuery}
+            onSelectPolitician={(p) => { onSelectPolitician?.(p); onClose(); }}
+            onNavigate={(key) => { onNavigate(key); afterSwap(onClose); }}
+          />
+        ) : (
+          <p className="search-hint" role="status">{box.failed ? t("Search could not load. Check your connection and try again.") : t("Loading…")}</p>
+        )}
         <p className="search-hint">{t("Find an MP, a constituency, a page, an election or a word you want explained.")}</p>
       </div>
     </div>
@@ -398,6 +413,15 @@ export default function SiteHeader({ activeView: viewHere, onNavigate, onSelectP
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Fetch the search box's code when the browser has a quiet moment after the first screen, unless the reader is saving data.
+  useEffect(() => {
+    if (lowData()) return undefined;
+    const idle = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 3000));
+    const cancel = window.cancelIdleCallback ?? clearTimeout;
+    const id = idle(preloadSearch);
+    return () => cancel(id);
+  }, []);
+
   // "/" or Ctrl/Cmd+K opens search from anywhere (unless you are typing in a box).
   useEffect(() => {
     function onKey(e) {
@@ -473,7 +497,7 @@ export default function SiteHeader({ activeView: viewHere, onNavigate, onSelectP
           </nav>
 
           <div className="site-actions">
-            <button ref={searchButton} type="button" className="site-search-btn" aria-label={t("Search the site")} onClick={() => { setOpenKey(null); setSearching(true); }}>
+            <button ref={searchButton} type="button" className="site-search-btn" aria-label={t("Search the site")} onPointerEnter={preloadSearch} onPointerDown={preloadSearch} onFocus={preloadSearch} onClick={() => { setOpenKey(null); setSearching(true); }}>
               <IconSearch size={16} />
               <span>{t("Search")}</span>
               <kbd aria-hidden="true">/</kbd>
@@ -486,7 +510,7 @@ export default function SiteHeader({ activeView: viewHere, onNavigate, onSelectP
               {watch?.changes > 0 && <span className="site-badge" aria-hidden="true">{watch.changes > 99 ? "99+" : watch.changes}</span>}
             </PageLink>
             <PageLink to="myMP" onNavigate={onNavigate} className="btn btn-primary site-cta">{t("Find your MP")}</PageLink>
-            <button ref={menuButton} type="button" className="site-icon-btn site-burger" aria-label={t("Open menu")} aria-expanded={drawer} onClick={() => setDrawer(true)}>
+            <button ref={menuButton} type="button" className="site-icon-btn site-burger" aria-label={t("Open menu")} aria-expanded={drawer} onClick={() => { preloadSearch(); setDrawer(true); }}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="17" x2="21" y2="17" /></svg>
             </button>
           </div>

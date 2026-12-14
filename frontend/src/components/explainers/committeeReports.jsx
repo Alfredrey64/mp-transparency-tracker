@@ -1,7 +1,7 @@
 /** @jsxImportSource react */
 import ExplainerPage from "../story/ExplainerPage";
 import Loading from "../Loading";
-import { LoadFailedNote } from "../MpCards";
+import { LoadFailedNote } from "../LoadFailedNote";
 import { IconCommittee, IconBook, IconQuestion, IconRegister } from "../icons";
 import { Flow } from "../story/StateArt";
 import { Hero, Dots } from "../story/Vivid";

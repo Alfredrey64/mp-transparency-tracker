@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useGo } from "./story/useGo";
 import Loading from "./Loading";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import { useDataFile } from "../lib/useDataFile";
 import { gpAppointments } from "../lib/dataFiles";
 import { allocate, dotBands, monthLabel, pointsChange, rankBoards, strip } from "../lib/gpWaits";

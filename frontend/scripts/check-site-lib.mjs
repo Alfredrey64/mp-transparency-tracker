@@ -28,3 +28,12 @@ export function homeProblems({ mps, days, age }) {
   else if (days > 3) problems.push(`the data was last updated ${Number.isFinite(days) ? `${days} days ago` : `a week or more ago (${age})`}`);
   return problems;
 }
+
+// The MPs' own pages (scripts/mp-pages.mjs) are written when the site is built and skipped if the data service could not be read, which the site itself would not show. Given
+// the sitemap and the page at the first MP address it lists, says what is wrong.
+export function mpPageProblems(sitemap, firstPage) {
+  const listed = sitemap.match(/\/mp\/\d+<\/loc>/g)?.length ?? 0;
+  if (listed < 600) return [`the sitemap lists ${listed} MP pages, expected about 650: republish the site once the data service answers`];
+  if (firstPage !== null && !/<title>[^<]+, MP[^<]*\| Domesday Live<\/title>/.test(firstPage)) return ["an MP's page is being answered with a page that does not name the MP"];
+  return [];
+}

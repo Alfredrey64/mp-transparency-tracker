@@ -2,7 +2,7 @@ import { useState, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { m as motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { supabase } from "../supabaseClient";
 import { fetchAllRows } from "../lib/supabasePagination";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import { COLORS, FONT_DISPLAY, FONT_BODY, FONT_NUMERIC, PAGE_PADDING, readable, chip } from "../theme";
 import { PageHeader } from "./shared";
 import WhatThisMeans, { Everyday } from "./WhatThisMeans";

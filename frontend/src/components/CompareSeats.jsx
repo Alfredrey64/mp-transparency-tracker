@@ -7,7 +7,7 @@ import { partyColour } from "../lib/format";
 import { searchSeats, seatKey, seatSafety } from "../lib/constituency";
 import { shortParty } from "../lib/seatElections";
 import { PageHeader } from "./shared";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import { IconSeatCompare, IconSearch } from "./icons";
 import ShareButton from "./ShareButton";
 import { compareSeatsShareSpec } from "../lib/shareSpecs";

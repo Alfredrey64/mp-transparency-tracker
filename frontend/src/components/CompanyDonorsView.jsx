@@ -7,7 +7,7 @@ import { partyColour, formatDate } from "../lib/format";
 import { fetchAllRows } from "../lib/supabasePagination";
 import { withScrollPreserved } from "../lib/preserveScroll";
 import Loading from "./Loading";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import { FOLD } from "../lib/foldMotion";
 import { uniqueEntries } from "../lib/registerRows";
 import { isFunding } from "../lib/moneyKinds";

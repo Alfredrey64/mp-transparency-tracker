@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { LayoutGroup, m as motion, useReducedMotion } from "motion/react";
 import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, numeric, readable, solid } from "../theme";
 import { PageHeader } from "./shared";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import { rankingShareSpec } from "../lib/shareSpecs";
 import RegionMap from "./RegionMap";
 import ColourKey from "./RegionKey";

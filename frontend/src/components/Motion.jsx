@@ -40,7 +40,8 @@ export function CountUp({ value, decimals = 0, prefix = "", suffix = "", duratio
   const live = shown == null || reduce ? done : `${prefix}${fmt(shown)}${suffix}`;
   return (
     <span ref={ref} style={style}>
-      <span aria-hidden="true" style={{ fontVariantNumeric: "tabular-nums" }}>{seen ? live : done}</span>
+      {/* the key draws the finished number afresh, so nothing left over from the count can stay on screen */}
+      <span key={!seen || live === done ? "rest" : "counting"} aria-hidden="true" style={{ fontVariantNumeric: "tabular-nums" }}>{seen ? live : done}</span>
       <span className="sr-only">{done}</span>
     </span>
   );

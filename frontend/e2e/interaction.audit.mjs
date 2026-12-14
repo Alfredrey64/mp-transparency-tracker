@@ -3,10 +3,10 @@
 //   - the control sliding away: the button that was pressed ending more than 80 px from where it was, so the finger is left on something that has moved,
 //   - a blank: the page's heading disappearing for a frame, or the page height dropping to under half (the footer flashing up the screen).
 // A press that goes to another page (the address changes) is left to navigation.audit.mjs, and the audit goes back to try the next control.
-// Usage: node e2e/interaction.audit.mjs [baseUrl]   (BROWSER=webkit for Safari's engine; ONLY=a,b limits the pages; PHONE=1 emulates a phone; PER=10 presses per page; WORKERS=3; STEP=n takes every nth page)
+// Usage: node e2e/interaction.audit.mjs [baseUrl]   (BROWSER=webkit for Safari's engine; ONLY=a,b limits the pages; PHONE=1 emulates a phone; PER=10 presses per page; WORKERS=3; STEP=n takes every nth page; PART=2/3 runs the second third)
 // Needs `npx vite preview --port 4178 --strictPort` and `node scripts/mock-data-service.mjs 54321`.
 import { chromium, webkit } from "@playwright/test";
-import { PAGE_NAMES } from "./pageList.mjs";
+import { PAGE_NAMES, partOf } from "./pageList.mjs";
 
 const base = process.argv[2] ?? "http://localhost:4178";
 const ONLY = process.env.ONLY?.split(",");
@@ -14,7 +14,7 @@ const PHONE = process.env.PHONE === "1";
 const PER = Number(process.env.PER ?? 10);
 const WORKERS = Number(process.env.WORKERS ?? 3);
 const STEP = Number(process.env.STEP ?? 1);
-const PAGES = ["home", ...PAGE_NAMES].filter((p, i, a) => a.indexOf(p) === i && (!ONLY || ONLY.includes(p))).filter((_, i) => i % STEP === 0);
+const PAGES = partOf(["home", ...PAGE_NAMES].filter((p, i, a) => a.indexOf(p) === i && (!ONLY || ONLY.includes(p))).filter((_, i) => i % STEP === 0));
 
 const TAG = () => {
   let i = 0;

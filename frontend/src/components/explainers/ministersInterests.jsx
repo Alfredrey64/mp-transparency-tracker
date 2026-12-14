@@ -4,7 +4,7 @@ import { HeroBand } from "../shared";
 import PageGuide from "../PageGuide";
 import ShareButton from "../ShareButton";
 import Loading from "../Loading";
-import { LoadFailedNote } from "../MpCards";
+import { LoadFailedNote } from "../LoadFailedNote";
 import { Chapter, Why, Cards } from "../story/Kit";
 import Unfold from "../Unfold";
 import MinisterWall from "../story/MinisterWall";

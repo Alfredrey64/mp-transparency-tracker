@@ -4,7 +4,7 @@ import { supabase } from "../supabaseClient";
 import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, readable } from "../theme";
 import { partyColour, formatDate } from "../lib/format";
 import { PageHeader } from "./shared";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import { GlossaryTerm } from "./GlossaryTerm";
 import { IconByElection } from "./icons";
 import { withScrollPreserved } from "../lib/preserveScroll";

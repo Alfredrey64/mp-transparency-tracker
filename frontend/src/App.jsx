@@ -33,6 +33,7 @@ import OfflineBanner from "./components/OfflineBanner";
 import { useT } from "./lib/useLang";
 import { glide } from "./lib/scrollBehavior";
 import { toCss } from "./lib/zoom";
+import { mpTitle } from "./lib/mpMeta";
 
 // The animation library measures on screen and writes styles, so on a scaled page (lib/zoom.js) it is told to turn one kind of pixel into the other. Without this a sliding tab marker starts from the wrong place.
 const pagePoint = ({ x, y }) => ({ x: toCss(x), y: toCss(y) });
@@ -255,7 +256,7 @@ const PLAIN_TITLE_VIEWS = new Set(["myArea", "thisWeek", "lords", "numbers", "co
 
 function titleForState(view, selected, param, tr = (x) => x) {
   const base = "Domesday Live";
-  if (selected) return `${selected.name} | ${base}`;
+  if (selected) return mpTitle(selected);
   if (view === "numbers" && param === "lords") return `Parliament in Numbers: the Lords | ${base}`;
   if (view === "numbers" && param === "who") return `Parliament in Numbers: who they are | ${base}`;
   if (param && !PLAIN_TITLE_VIEWS.has(view) && !SECTOR_VIEWS.has(view)) return `${param} | ${tr(PAGE_TITLES[view] ?? base)} | ${base}`;

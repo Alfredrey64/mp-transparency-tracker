@@ -2,7 +2,7 @@
 import { useState } from "react";
 import ExplainerPage from "../story/ExplainerPage";
 import Loading from "../Loading";
-import { LoadFailedNote } from "../MpCards";
+import { LoadFailedNote } from "../LoadFailedNote";
 import { IconGavel, IconBook, IconRegister, IconVote, IconParliament, IconBills, IconScales } from "../icons";
 import { IconCrown } from "../newIcons";
 import { Hero, Dots } from "../story/Vivid";

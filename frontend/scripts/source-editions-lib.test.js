@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { pinnedOnsFiles, newestOnsEdition, hbaiEndYear, pinnedHbaiSlug, newestHbaiSlug, pinnedSipriYear, newestSipriYear } from "./source-editions-lib.mjs";
+import { pinnedOnsFiles, newestOnsEdition, hbaiEndYear, pinnedHbaiSlug, newestHbaiSlug, pinnedSipriYear, newestSipriYear, laterEdition, citedStatistics } from "./source-editions-lib.mjs";
 import fs from "node:fs";
 
 const read = (f) => fs.readFileSync(new URL(`./${f}`, import.meta.url), "utf8");
@@ -60,3 +60,22 @@ describe("yearlyOnsEditions", () => {
     expect(got[0].next).toBe("2027");
   });
 });
+
+describe("later editions of the GOV.UK statistics the pages link to", () => {
+  const doc = (title, base_path = `/government/statistics/${title.length}`) => ({ title, base_path });
+  it("finds the latest later edition of the same series", () => {
+    const docs = [doc("Housing supply: indicators of new supply, England: January to March 2026"), doc("Housing supply: indicators of new supply, England: April to June 2026", "/newer"), doc("Housing supply: net additional dwellings, England: 2025 to 2026")];
+    expect(laterEdition("Housing supply: indicators of new supply, England: January to March 2026", docs)?.path).toBe("/newer");
+    expect(laterEdition("Adult social care finance report, England: 2024 to 2025", [doc("Adult social care finance report, England: 2025 to 2026")])).not.toBeNull();
+    expect(laterEdition("UK regional trade in goods statistics, fourth quarter (October to December) 2025", [doc("UK regional trade in goods statistics, second quarter, April to June 2026")])).not.toBeNull();
+  });
+  it("does not take a provisional figure for a new edition of the final one, or an older one for newer", () => {
+    expect(laterEdition("Final UK greenhouse gas emissions statistics: 1990 to 2024", [doc("Provisional UK greenhouse gas emissions statistics 2025")])).toBeNull();
+    expect(laterEdition("Civil Service statistics: 2026", [doc("Civil Service statistics: 2025")])).toBeNull();
+    expect(laterEdition("Live tables on homelessness", [doc("Live tables on homelessness 2027")])).toBeNull();
+  });
+  it("reads the addresses out of the pages' text", () => {
+    expect(citedStatistics('url: "https://www.gov.uk/government/statistics/a-b-2026/a-b-2026", x "https://www.gov.uk/government/publications/c"')).toEqual(["/government/statistics/a-b-2026"]);
+  });
+});
+

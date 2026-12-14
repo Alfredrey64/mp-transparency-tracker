@@ -4,7 +4,7 @@ import { useDataFile } from "../lib/useDataFile";
 import { councilsIndex } from "../lib/dataFiles";
 import { COLORS, FONT_BODY, PAGE_PADDING } from "../theme";
 import { PageHeader } from "./shared";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import { IconCompareAreas, IconSearch } from "./icons";
 import { card, cardTitle, pillStyle } from "../lib/onsStyles";
 import { searchCouncils, seatsByParty, majorityOf, controlColourOf } from "../lib/councils";

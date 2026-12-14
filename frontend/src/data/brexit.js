@@ -1,6 +1,9 @@
 // What the Brexit page says, with where each figure comes from. Every number here was read from the named source; the page says when it was
 // last checked, and the figures that are expert estimates say who made them and how, because they differ.
 
+import brexitData from "./brexitData.json";
+import { govStatistic } from "../lib/govStatistic";
+
 export const CHECKED = "6 December 2026";
 
 export const SOURCES = {
@@ -17,7 +20,7 @@ export const SOURCES = {
   yougovTracker: { label: "YouGov, Brexit tracker (24 to 25 September 2026)", url: "https://ygo-assets-websites-editorial-emea.yougov.net/documents/Internal_BrexitTracker_260925.pdf" },
   oecdGdp: { label: "OECD, Quarterly National Accounts: GDP per capita (US dollars, constant prices and PPPs)", url: "https://data-explorer.oecd.org/" },
   onsTradeSeries: { label: "ONS, UK trade (quarterly goods trade with the EU and non-EU countries)", url: "https://www.ons.gov.uk/economy/nationalaccounts/balanceofpayments/bulletins/uktrade/latest" },
-  hmrcRegional: { label: "HMRC, UK regional trade in goods statistics, fourth quarter 2025", url: "https://www.gov.uk/government/statistics/uk-regional-trade-in-goods-statistics-fourth-quarter-october-to-december-2025" },
+  hmrcRegional: govStatistic("HMRC", brexitData.nationTrade.release),
   onsPopulation: { label: "ONS, Population estimates for the UK, England, Wales, Scotland and Northern Ireland: mid-2025 (table MYE3)", url: "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2025" },
   summit2026: { label: "GOV.UK, UK-EU Summit 2026 explainer (20 November 2026)", url: "https://www.gov.uk/government/publications/ukeu-summit-2026-key-documents/uk-eu-summit-2026-explainer-html" },
   ifgBurnham: { label: "Institute for Government, Andy Burnham has opened the door to EU membership (1 October 2026)", url: "https://www.instituteforgovernment.org.uk/comment/andy-burnham-has-opened-door-eu-membership" },

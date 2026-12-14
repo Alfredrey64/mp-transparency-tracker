@@ -9,7 +9,7 @@
 // the site is well again.
 
 import { chromium } from "@playwright/test";
-import { homeFigures, homeProblems } from "./check-site-lib.mjs";
+import { homeFigures, homeProblems, mpPageProblems } from "./check-site-lib.mjs";
 
 const SITE = (process.argv[2] ?? process.env.SITE_URL ?? "https://domesdaylive.co.uk").replace(/\/$/, "");
 const problems = [];
@@ -37,6 +37,10 @@ async function get(path, { json = false, text = false } = {}) {
 for (const p of ["/", "/taxRates", "/taxRates/vat", "/answers/why-housing-expensive", "/glossary", "/robots.txt", "/sw.js", "/p/howtovote"]) await get(p);
 const sitemap = await get("/sitemap.xml", { text: true });
 if (sitemap !== null && !(sitemap.includes("<urlset") && sitemap.includes("/taxRates/vat"))) fail("sitemap.xml is not a sitemap of the real pages");
+if (sitemap !== null) {
+  const first = /(\/mp\/\d+)<\/loc>/.exec(sitemap)?.[1];
+  for (const what of mpPageProblems(sitemap, first ? await get(first, { text: true }) : null)) fail(what);
+}
 const manifest = await get("/manifest.json", { json: true });
 if (manifest && !(manifest.name && manifest.icons?.length && manifest.shortcuts?.length)) fail("manifest.json is missing its name, icons or shortcuts");
 

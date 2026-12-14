@@ -4,7 +4,7 @@ import Loading from "../Loading";
 import LineChart from "../LineChart";
 import DonutShare from "../story/DonutShare";
 import { PayBoard, RateLadder, PaySlip, RateRise, ShiftWeeks, AgeColumns, LawTrack } from "../story/PayArt";
-import { LoadFailedNote } from "../MpCards";
+import { LoadFailedNote } from "../LoadFailedNote";
 import { IconBriefcase } from "../icons";
 import { useDataFile } from "../../lib/useDataFile";
 import { payWork } from "../../lib/dataFiles";

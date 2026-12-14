@@ -6,6 +6,7 @@ import { COLORS, FONT_DISPLAY, FONT_BODY, FONT_MONO, readable } from "../theme";
 import { supabase } from "../supabaseClient";
 import { stripHtml, formatDate, partyColour } from "../lib/format";
 import "../activity.css";
+import { LoadFailedNote } from "./LoadFailedNote";
 import { matchBillForVote } from "../lib/bills";
 import { withScrollPreserved } from "../lib/preserveScroll";
 import Loading from "./Loading";
@@ -651,17 +652,5 @@ export function NewsBox({ politician }) {
 // clean record when the truth is just "we don't know right now". This is
 // the distinct message for the failure case, so it never gets silently
 // swallowed into the same copy as an actual empty result.
-export function LoadFailedNote({ item = "this" }) {
-  return (
-    <div
-      style={{
-        fontFamily: FONT_BODY, fontSize: 14.5, color: readable("#9C3B3B"), background: "#9C3B3B14",
-        border: "1px solid #9C3B3B33", borderRadius: 8, padding: "10px 13px", lineHeight: 1.5,
-      }}
-    >
-      Couldn't load {item}. This looks like a connection problem, not an empty record. Try refreshing the page.
-    </div>
-  );
-}
-
+export { LoadFailedNote };
 export { FONT_DISPLAY, FONT_BODY, FONT_MONO, COLORS };

@@ -1,7 +1,7 @@
 /** @jsxImportSource react */
 import ExplainerPage from "../story/ExplainerPage";
 import Loading from "../Loading";
-import { LoadFailedNote } from "../MpCards";
+import { LoadFailedNote } from "../LoadFailedNote";
 import { IconComplaint, IconCouncil, IconDoor, IconSearch, IconCalendar } from "../icons";
 import { Hero } from "../story/Vivid";
 import ComplaintsLookup, { NationalSplit } from "../story/ComplaintsLookup";

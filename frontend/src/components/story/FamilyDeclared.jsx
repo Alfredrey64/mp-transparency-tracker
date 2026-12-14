@@ -6,7 +6,7 @@ import { markEntries } from "../../lib/registerDetails";
 import { EMPLOYED, LOBBYING, familyLines, mpCount } from "../../lib/familyDeclared";
 import FoldList from "../FoldList";
 import Loading from "../Loading";
-import { LoadFailedNote } from "../MpCards";
+import { LoadFailedNote } from "../LoadFailedNote";
 import { HolderFace } from "./HoldingsBits";
 
 // Why the family interests on this page are ministers' only, and what there is for everyone else: what each House asks for, then every MP who has a relative on the Commons

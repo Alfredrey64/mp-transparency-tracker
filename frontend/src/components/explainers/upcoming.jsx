@@ -6,7 +6,7 @@ import JumpChips from "../story/JumpChips";
 import SectorKey from "../story/SectorKey";
 import CalendarFeeds from "../story/CalendarFeeds";
 import Loading from "../Loading";
-import { LoadFailedNote } from "../MpCards";
+import { LoadFailedNote } from "../LoadFailedNote";
 import { IconCalendar } from "../icons";
 import { useDataFile } from "../../lib/useDataFile";
 import { parliamentCalendar } from "../../lib/dataFiles";

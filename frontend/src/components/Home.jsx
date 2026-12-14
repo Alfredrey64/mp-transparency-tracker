@@ -9,7 +9,7 @@ import pipelineStatus from "../data/pipelineStatus.json";
 import { categoriseBill } from "../lib/bills";
 import { getWatchlist, removeFromWatchlist } from "../lib/watchlist";
 import { IconSearch, IconCoin, IconBills, IconInfluence, IconPetition, IconGroup, IconRoute, IconTrend, IconAsk, IconPin, IconSwing, IconCompareTime, IconGlossary, IconClassroom } from "./icons";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import { PartyHemicycle } from "./PartyHemicycle";
 import { withScrollPreserved } from "../lib/preserveScroll";
 import Loading from "./Loading";

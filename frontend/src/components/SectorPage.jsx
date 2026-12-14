@@ -7,7 +7,7 @@ import { EconomyScene, JobsScene, FinanceScene, BusinessScene } from "./story/Ec
 import { EnvironmentScene } from "./story/EnvArt";
 import { CrimeScene } from "./story/ServiceArt";
 import CrimeOutcomes from "./story/CrimeArt";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import LineChart from "./LineChart";
 import PlacesChart from "./PlacesChart";
 import BreakdownCard from "./BreakdownCard";

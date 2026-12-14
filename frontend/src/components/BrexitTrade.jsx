@@ -67,8 +67,8 @@ function ByNation() {
       <TrendExplorer
         key={key} accent={ACCENT}
         options={[
-          { key: "exports", label: "Exports", lines: [{ name: "To the EU", color: ACCENT, years: nt.times, values: t.euExports }, { name: "To the rest of the world", color: OTHER, years: nt.times, values: t.nonEuExports }], ...base, note: `${name}'s goods exports each quarter. 2025 figures are provisional.` },
-          { key: "imports", label: "Imports", lines: [{ name: "From the EU", color: ACCENT, years: nt.times, values: t.euImports }, { name: "From the rest of the world", color: OTHER, years: nt.times, values: t.nonEuImports }], ...base, note: `${name}'s goods imports each quarter. 2025 figures are provisional.` },
+          { key: "exports", label: "Exports", lines: [{ name: "To the EU", color: ACCENT, years: nt.times, values: t.euExports }, { name: "To the rest of the world", color: OTHER, years: nt.times, values: t.nonEuExports }], ...base, note: `${name}'s goods exports each quarter. Figures from 2025 onwards are provisional.` },
+          { key: "imports", label: "Imports", lines: [{ name: "From the EU", color: ACCENT, years: nt.times, values: t.euImports }, { name: "From the rest of the world", color: OTHER, years: nt.times, values: t.nonEuImports }], ...base, note: `${name}'s goods imports each quarter. Figures from 2025 onwards are provisional.` },
         ]}
       />
       <p style={para}>

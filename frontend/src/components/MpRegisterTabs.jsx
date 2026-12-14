@@ -4,7 +4,7 @@ import { ExpensesMeaning } from "./MpMeaning";
 import { COLORS, FONT_DISPLAY, FONT_BODY, FONT_MONO } from "../theme";
 import { formatDate, financialYearLabel, exactPounds } from "../lib/format";
 import { GlossaryTerm } from "./GlossaryTerm";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import Loading from "./Loading";
 
 // The "Claims" tab: a compact IPSA summary (this year vs last, by category)

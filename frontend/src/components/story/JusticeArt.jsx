@@ -3,7 +3,7 @@ import "../../justiceart.css";
 import { Fragment } from "react";
 import { useGo } from "./useGo";
 import { useCount } from "./useCount";
-import { JUSTICE, PRISON_PROJECTION as PP, fmtN, pctChange } from "../../data/justiceFigures";
+import { JUSTICE, PRISON_PROJECTION as PP, fmtN } from "../../data/justiceFigures";
 
 // The pictures on the Courts, police and prisons page: the three links of the chain as illustrated cards with the case moving between them, the Crown Court queue as a hundred dots, and the
 // projected prison population against the places there are. Every figure is one the page already gives or the official sources it names; each picture plays once when it scrolls into view.
@@ -58,10 +58,9 @@ const Prison = () => (
 
 // ---------- the chain: three cards of one size, the case moving from one to the next ----------
 const { courts: C, prisons: P, police: PO } = JUSTICE;
-const courtsUp = pctChange(C.crownBefore, C.crown);
 const LINKS = [
   { key: "police", Art: Station, colour: "#3F7D5C", name: "Police", figure: PO.officers, unit: "officers", verb: "catch and charge", note: `Full-time equivalent officers in England and Wales on ${PO.asAt}.` },
-  { key: "courts", Art: Court, colour: "#9C3B3B", name: "Courts", figure: C.crown, unit: "cases waiting", verb: "hear and decide", note: `Open in the Crown Court at the ${C.asAt}, the highest on record${courtsUp > 0 ? `, up ${courtsUp}% on a year earlier` : ""}.` },
+  { key: "courts", Art: Court, colour: "#9C3B3B", name: "Courts", figure: C.crown, unit: "cases waiting", verb: "hear and decide", note: C.cardNote },
   { key: "prisons", Art: Prison, colour: "#6E4B6E", name: "Prisons", figure: P.population, unit: "people held", verb: "hold", note: `Prisoners in England and Wales on ${P.asAt}, ${P.change}.` },
 ];
 // The figure counts up from zero without the layout moving: the final number is always what takes up the room (and what a screen reader reads), and while it counts the changing
@@ -96,7 +95,7 @@ export function JusticeChain() {
   );
 }
 
-// ---------- the queue: of every hundred Crown Court cases waiting, about 29 have been waiting a year or more (23,706 of 80,829) ----------
+// ---------- the queue: of every hundred Crown Court cases waiting, how many have been waiting a year or more ----------
 export function QueueDots() {
   const [ref, go] = useGo(0.25);
   const long = Math.round((C.crownLong / C.crown) * 100);
@@ -126,7 +125,7 @@ export function PrisonProjection() {
     <figure ref={ref} className="jp" data-go={go}>
       <figcaption>
         <b>Prison places and the population the Ministry of Justice expects</b>
-        <span>The projection was published on {PP.published}. It starts from the September 2026 count; the {P.asAt} count of {fmt(P.population)} above is the latest in the quarterly figures. The Ministry's next projection is provisionally due in {PP.next}.</span>
+        <span>The projection was published on {PP.published}. It starts from the September 2026 count{P.asAt === "30 September 2026" ? ", which is also the latest in the quarterly figures above." : `; the ${P.asAt} count of ${fmt(P.population)} above is the latest in the quarterly figures.`} The Ministry's next projection is provisionally due in {PP.next}.</span>
       </figcaption>
       <div className="jp-chart" style={{ "--cap": CAP / TOP }}>
         <div className="jp-axis"><span style={{ bottom: `calc(${CAP / TOP} * 100%)` }}>{fmt(CAP)}</span></div>

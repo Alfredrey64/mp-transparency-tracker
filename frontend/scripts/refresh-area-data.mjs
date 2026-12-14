@@ -1,5 +1,5 @@
-// Keeps the figures behind Your area up to date without anyone running a builder: once a week it asks each official source whether a newer edition is out, and rebuilds only the
-// datasets where it is. (Datasets that a daily job already rewrites, such as house prices, road casualties, A&E waits and local jobs, are not here.)
+// Keeps the figures behind Your area (and the courts, prisons and police figures) up to date without anyone running a builder: once a week it asks each official source whether a newer
+// edition is out, and rebuilds only the datasets where it is. (Datasets that a daily job already rewrites, such as house prices, road casualties, A&E waits and local jobs, are not here.)
 //
 //   node scripts/refresh-area-data.mjs [--summary file.md] [--force] [--only id,id]
 //
@@ -25,6 +25,7 @@ import { newestFile as newestRents } from "./build-private-rents.mjs";
 import { newestFile as newestWasteFile } from "./build-waste.mjs";
 import { newestRelease as newestChildPoverty } from "./build-child-poverty.mjs";
 import { editionOf as healthEdition } from "./build-local-health.mjs";
+import { newestEditions as newestJustice } from "./build-justice-figures.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const read = (f) => JSON.parse(fs.readFileSync(path.join(here, "../src/data", f), "utf8"));
@@ -106,6 +107,12 @@ export const DATASETS = [
     const meta = read("localHealth.json");
     const now = await healthEdition();
     return now !== meta.edition ? "Fingertips has a new period for at least one health measure" : null;
+  } },
+  { id: "justice-figures", script: "build-justice-figures.mjs", async due() {
+    const meta = read("justiceQuarterly.json");
+    const now = await newestJustice();
+    const newer = Object.keys(now).filter((k) => now[k].page !== meta[k]?.page);
+    return newer.length ? `a new edition is out: ${newer.map((k) => now[k].title).join("; ")}` : null;
   } },
 ];
 

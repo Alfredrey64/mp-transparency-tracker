@@ -69,3 +69,36 @@ export function yearlyOnsEditions(text) {
 export function editionFinding({ source, script, pinned, newest, how }) {
   return { name: source, problem: `has a newer edition (${newest}) than the one scripts/${script} reads (${pinned}). ${how}` };
 }
+
+// ---- GOV.UK statistics the pages link to by name: has a later edition of the same series come out? ----
+const MONTH_NAMES = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+
+// The latest period a title names, as a number that sorts ("April to June 2026" after "January to March 2026", "2025 to 2026" after "2024 to 2025"), or null.
+export function titlePeriod(title) {
+  let best = null;
+  for (const m of String(title).toLowerCase().matchAll(/(?:\b(january|february|march|april|may|june|july|august|september|october|november|december)\s+)?\b(20\d\d)(?:\s*(?:to|-)\s*(20\d\d|\d\d)(?!\d))?/g)) {
+    const year = m[3] ? (m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3])) : Number(m[2]);
+    const key = year * 100 + (m[1] ? MONTH_NAMES.indexOf(m[1]) + 1 : 0);
+    if (best === null || key > best) best = key;
+  }
+  return best;
+}
+
+// A title with its dates taken out, so two editions of one series read the same and "provisional" figures are not mistaken for a new edition of the final ones.
+export const seriesName = (title) => String(title).toLowerCase().replace(/\(.*?\)/g, " ")
+  .replace(new RegExp(`\\b(${MONTH_NAMES.join("|")}|year ending|to|as at|revised|(first|second|third|fourth) quarter|quarter \\d|q\\d)\\b|\\d+(st|nd|rd|th)?`, "g"), " ")
+  .replace(/[^a-z]+/g, " ").trim();
+
+// The latest later edition of the same series among a collection's documents, or null.
+export function laterEdition(title, documents) {
+  const mine = titlePeriod(title);
+  if (mine === null) return null;
+  let found = null;
+  for (const d of documents) {
+    const period = titlePeriod(d.title);
+    if (period !== null && period > mine && seriesName(d.title) === seriesName(title) && (!found || period > found.period)) found = { period, title: d.title, path: d.base_path };
+  }
+  return found;
+}
+
+export const citedStatistics = (text) => [...String(text).matchAll(/https:\/\/www\.gov\.uk(\/government\/statistics\/[a-z0-9-]+)/g)].map((m) => m[1]);

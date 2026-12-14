@@ -7,7 +7,7 @@ import { PageHeader } from "./shared";
 import { IconLordsVote } from "./icons";
 import { useGo } from "./story/useGo";
 import CountUp from "./CountUp";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import Loading from "./Loading";
 import { supabase } from "../supabaseClient";
 import { billLine } from "../lib/billLine";

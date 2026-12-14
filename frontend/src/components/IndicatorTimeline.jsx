@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { m as motion, useReducedMotion } from "motion/react";
 import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, numeric, solid } from "../theme";
 import { PageHeader } from "./shared";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import LineChart from "./LineChart";
 import { ALL_SERIES, SECTORS, refOf } from "../data/onsSectors";
 import { loadEverything } from "../lib/onsData";

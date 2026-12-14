@@ -1,7 +1,7 @@
 /** @jsxImportSource react */
 import ExplainerPage from "../story/ExplainerPage";
 import Loading from "../Loading";
-import { LoadFailedNote } from "../MpCards";
+import { LoadFailedNote } from "../LoadFailedNote";
 import { IconCoin } from "../icons";
 import MoneyArt from "../story/MoneyArt";
 import MoneyTop from "../story/MoneyTop";

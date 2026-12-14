@@ -12,7 +12,7 @@ import { computeRebels, MIN_VOTES } from "../lib/rebels";
 import { commonsLine } from "../lib/voteLines";
 import { fmt, pct1, byName, goMp } from "../lib/numbersFormat";
 import { PageHeader } from "./shared";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import { IconSplit } from "./icons";
 import { Tile, Figure } from "./NumbersKit";
 import BarRow from "./BarRow";

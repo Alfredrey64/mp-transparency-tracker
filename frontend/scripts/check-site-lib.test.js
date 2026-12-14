@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { homeFigures, homeProblems } from "./check-site-lib.mjs";
+import { homeFigures, homeProblems, mpPageProblems } from "./check-site-lib.mjs";
 
 const pairs = (mps, age) => [["MPs tracked", mps], ["last updated", age], ["source data only", "Official"]];
 
@@ -23,5 +23,15 @@ describe("the home page figures the site check reads", () => {
     expect(homeProblems(homeFigures(pairs("651", "5h ago")))[0]).toMatch(/651 MPs for 650 seats/);
     expect(homeProblems(homeFigures(pairs("650", "4d ago")))[0]).toMatch(/4 days ago/);
     expect(homeProblems(homeFigures(pairs("650", "28 Oct 2026")))[0]).toMatch(/a week or more ago/);
+  });
+});
+
+describe("the MPs' own pages", () => {
+  const sitemap = (n) => Array.from({ length: n }, (_, i) => `<loc>https://domesdaylive.co.uk/mp/${i + 1}</loc>`).join("");
+  const page = "<title>Ada Smith, MP for Bath | Domesday Live</title>";
+  it("are reported when the sitemap has lost them or one no longer names its MP", () => {
+    expect(mpPageProblems(sitemap(650), page)).toEqual([]);
+    expect(mpPageProblems(sitemap(0), null)[0]).toMatch(/lists 0 MP pages/);
+    expect(mpPageProblems(sitemap(650), "<title>Domesday Live | A simple breakdown of UK politics</title>")[0]).toMatch(/does not name the MP/);
   });
 });

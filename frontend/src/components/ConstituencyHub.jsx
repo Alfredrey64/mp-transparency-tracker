@@ -13,7 +13,7 @@ import { buildCells, boundsOf, MODES, REGIONS, regionName, partyKey, summariseRe
 import { rebelRates } from "../lib/rebels";
 import { mapShareSpec } from "../lib/shareSpecs";
 import { PageHeader } from "./shared";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import { IconHexMap } from "./icons";
 import { SeatDetail, SeatSearch, Panel } from "./Constituency";
 import HexMap from "./HexMap";

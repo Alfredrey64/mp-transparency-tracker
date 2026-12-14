@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { COLORS, FONT_BODY, PAGE_PADDING, readable } from "../theme";
 import { loadCouncilDetail } from "../lib/councilDetail";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import PageGuide from "./PageGuide";
 import { Hero, Overview } from "./CouncilsOverview";
 import { CouncilView } from "./CouncilDetail";

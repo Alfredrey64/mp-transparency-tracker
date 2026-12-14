@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { m as motion, AnimatePresence } from "motion/react";
 import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, numeric, readable } from "../theme";
 import { PageHeader } from "./shared";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import { partyColour, initials, formatDate } from "../lib/format";
 import { mpGiftKind, partyGiftKind, declaredAs } from "../lib/giftPurpose";
 import { partyColourByName } from "../lib/careerTimeline";

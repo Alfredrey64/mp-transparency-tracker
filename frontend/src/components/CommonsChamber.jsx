@@ -4,7 +4,7 @@ import { supabase } from "../supabaseClient";
 import { COLORS, FONT_BODY, FONT_MONO } from "../theme";
 import { partyColour } from "../lib/format";
 import { CommonsBadge } from "./shared";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import { useGo } from "./story/useGo";
 import { usePhone } from "../lib/usePhone";
 import "../chamber.css";

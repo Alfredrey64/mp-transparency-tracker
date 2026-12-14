@@ -19,7 +19,7 @@ import { SAME_DONOR } from "../src/data/donorAliases.js";
 import { HAND_KEPT } from "./hand-kept.mjs";
 import { sortingFindings } from "./sorting-checks.mjs";
 import { fromHereDue } from "./from-here.mjs";
-import { yearlyOnsEditions, pinnedOnsFiles, newestOnsEdition, hbaiEndYear, pinnedHbaiSlug, newestHbaiSlug, pinnedSipriYear, newestSipriYear, editionFinding } from "./source-editions-lib.mjs";
+import { yearlyOnsEditions, pinnedOnsFiles, newestOnsEdition, hbaiEndYear, pinnedHbaiSlug, newestHbaiSlug, pinnedSipriYear, newestSipriYear, editionFinding, citedStatistics, laterEdition } from "./source-editions-lib.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const data = path.join(here, "../src/data");
@@ -164,7 +164,24 @@ async function newEditions() {
   const sources = [];
   const walk = (dir) => { for (const f of fs.readdirSync(dir, { withFileTypes: true })) { const full = path.join(dir, f.name); if (f.isDirectory()) walk(full); else if (/\.(jsx?|mjs)$/.test(f.name) && !/\.test\./.test(f.name)) sources.push(full); } };
   walk(path.join(here, "../src"));
-  for (const e of yearlyOnsEditions(sources.map((f) => fs.readFileSync(f, "utf8")).join("\n"))) {
+  const text = sources.map((f) => fs.readFileSync(f, "utf8")).join("\n");
+  // Every GOV.UK statistics release the pages link to by name: has the same series published a later one? (The courts and prisons pages once ran a quarter behind unnoticed.)
+  const cited = new Set(citedStatistics(text));
+  const collections = new Map();
+  const unasked = [];
+  for (const page of cited) {
+    const got = await ask(`https://www.gov.uk/api/content${page}`);
+    if (got.failed) { unasked.push(`${page} (${got.failed})`); continue; }
+    for (const c of got.body.links?.document_collections ?? []) {
+      if (!collections.has(c.base_path)) collections.set(c.base_path, await ask(`https://www.gov.uk/api/content${c.base_path}`));
+      const coll = collections.get(c.base_path);
+      if (coll.failed) { unasked.push(`${c.base_path} (${coll.failed})`); continue; }
+      const later = laterEdition(got.body.title, coll.body.links?.documents ?? []);
+      if (later && !cited.has(later.path)) { out.push({ name: got.body.title, problem: `the site links to this edition, but "${later.title}" is out (https://www.gov.uk${later.path}). Read it, then update the figures, the wording and the link.` }); break; }
+    }
+  }
+  if (unasked.length) out.push({ name: "GOV.UK statistics the pages link to", problem: `${unasked.length} could not be asked for a later edition this week: ${unasked.slice(0, 4).join("; ")}.` });
+  for (const e of yearlyOnsEditions(text)) {
     const got = await ask(e.nextUrl, "exists");
     const name = `ONS ${e.url.split("/").at(-2)}`;
     if (got.failed) out.push({ name, problem: `could not be asked whether the ${e.next} edition is out (${got.failed}), so it was not checked this week.` });

@@ -9,7 +9,7 @@ import { COLORS, FONT_DISPLAY, PAGE_PADDING } from "../theme";
 import { partyColour } from "../lib/format";
 import { faceSources } from "../lib/portrait";
 import { PageHeader } from "./shared";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import { IconCabinet, IconEconomy, IconGlobe, IconDefence, IconGavel, IconHealth, IconMortarboard, IconFactory, IconHome, IconTransport, IconLeaf, IconBroadcast, IconPension, IconBolt, IconDevolved, IconGroup, IconSearch } from "./icons";
 import { Segmented } from "./DeprivationControls";
 import "../offices.css";

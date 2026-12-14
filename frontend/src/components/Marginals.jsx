@@ -6,7 +6,7 @@ import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, numeric, solid } from ".
 import { partyColour } from "../lib/format";
 import { seatRows, seatsByParty, uniformSwing, swingCurve, challengers } from "../lib/swing";
 import { PageHeader } from "./shared";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import { IconSwing } from "./icons";
 import ShareButton from "./ShareButton";
 import { swingShareSpec } from "../lib/shareSpecs";

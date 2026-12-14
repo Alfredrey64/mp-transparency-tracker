@@ -22,7 +22,7 @@ import ExpandGrid from "./ExpandGrid";
 import { CompanyDonorsView } from "./CompanyDonorsView";
 import { withScrollPreserved } from "../lib/preserveScroll";
 import { fetchAllRows } from "../lib/supabasePagination";
-import { LoadFailedNote } from "./MpCards";
+import { LoadFailedNote } from "./LoadFailedNote";
 import Loading from "./Loading";
 
 const UNTAGGED_COLOR = COLORS.inkSoft;

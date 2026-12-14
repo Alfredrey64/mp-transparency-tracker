@@ -1,7 +1,7 @@
 /** @jsxImportSource react */
 import ExplainerPage from "../story/ExplainerPage";
 import Loading from "../Loading";
-import { LoadFailedNote } from "../MpCards";
+import { LoadFailedNote } from "../LoadFailedNote";
 import TreatyList from "../story/TreatyList";
 import AbroadArt from "../story/AbroadArt";
 import { IconAid } from "../newIcons";

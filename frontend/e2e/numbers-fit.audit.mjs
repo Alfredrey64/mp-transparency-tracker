@@ -5,14 +5,14 @@
 // Usage: node e2e/numbers-fit.audit.mjs [baseUrl]   (ONLY=a,b limits the pages; WIDTHS=390,1280 sets the widths; WORKERS=3; CHARTS=0 skips the axis check)
 // Needs `npx vite preview --port 4178 --strictPort` and `node scripts/mock-data-service.mjs 54321`.
 import { chromium } from "@playwright/test";
-import { PAGE_NAMES } from "./pageList.mjs";
+import { PAGE_NAMES, partOf } from "./pageList.mjs";
 
 const base = process.argv[2] ?? "http://localhost:4178";
 const ONLY = process.env.ONLY?.split(",");
 const WIDTHS = (process.env.WIDTHS ?? "320,390,768,1280").split(",").map(Number);
 const WORKERS = Number(process.env.WORKERS ?? 3);
 const CHARTS = process.env.CHARTS !== "0";
-const PAGES = ["home", ...PAGE_NAMES].filter((p, i, a) => a.indexOf(p) === i && (!ONLY || ONLY.includes(p)));
+const PAGES = partOf(["home", ...PAGE_NAMES].filter((p, i, a) => a.indexOf(p) === i && (!ONLY || ONLY.includes(p))));
 
 const browser = await chromium.launch();
 const results = [];
