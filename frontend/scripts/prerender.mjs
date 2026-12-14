@@ -14,7 +14,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadEnv } from "vite";
 import { routeEntries, ogImageUrl, SITE } from "./build-seo-pages.mjs";
-import { fetchMps, mpEntries, sitemapWith } from "./mp-pages.mjs";
+import { fetchMps, mpEntries, mpLinks, sitemapWith } from "./mp-pages.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, "..");
@@ -29,6 +29,9 @@ const CSS = `
 .pre p{font-size:18px;line-height:1.6;color:var(--c-ink-soft);max-width:780px;margin:14px 0 0}
 .pre h2{font-size:18px;margin:26px 0 0}
 .pre ul{margin:10px 0 0;padding-left:20px;max-width:780px;color:var(--c-ink-soft);line-height:1.6}
+.pre a{color:var(--c-ink);font-weight:700}
+.pre details{margin:18px 0 0}
+.pre summary{cursor:pointer;font-weight:700;padding:10px 0}
 @media (min-width:881px){.pre{padding:48px 40px 40px;margin:0 0 0 300px;max-width:1120px}}
 `;
 
@@ -77,9 +80,14 @@ export function prerender(distDir, sidebarSource) {
   return written;
 }
 
-// The MPs' own pages, and their addresses in the sitemap.
+// The MPs' own pages, their addresses in the sitemap, and links to them all from the list page.
 export function prerenderMps(distDir, template, entries, today) {
   for (const entry of entries) write(distDir, template, entry);
+  const list = path.join(distDir, "list", "index.html");
+  // The end of the opening text's own box and then of #root, as render() writes them.
+  const end = '</div></div><script src="/pre.js"></script>';
+  // A function, so that a "$" in a name is never read as a placeholder.
+  if (fs.existsSync(list)) fs.writeFileSync(list, fs.readFileSync(list, "utf8").replace(end, () => `${mpLinks(entries)}${end}`));
   const sitemap = path.join(distDir, "sitemap.xml");
   if (fs.existsSync(sitemap)) fs.writeFileSync(sitemap, sitemapWith(fs.readFileSync(sitemap, "utf8"), entries, today));
   return entries.length;
@@ -92,8 +100,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const n = prerender(dist, fs.readFileSync(path.join(root, "src/data/sidebarSections.js"), "utf8"));
   console.log(`Wrote ${n} pages into ${path.relative(process.cwd(), dist) || "."}`);
   const env = loadEnv("production", root, "VITE_");
+  const today = new Date().toISOString().slice(0, 10);
   try {
-    const count = prerenderMps(dist, template, mpEntries(await fetchMps({ url: env.VITE_SUPABASE_URL, key: env.VITE_SUPABASE_ANON_KEY, wait: 1000 })), new Date().toISOString().slice(0, 10));
+    const count = prerenderMps(dist, template, mpEntries(await fetchMps({ url: env.VITE_SUPABASE_URL, key: env.VITE_SUPABASE_ANON_KEY, wait: 1000 }), today), today);
     console.log(`Wrote ${count} MP pages and added them to sitemap.xml`);
   } catch (e) {
     console.warn(`No MP pages this build: ${e.message}. Those addresses are answered with the home page, as any address without its own page is.`);

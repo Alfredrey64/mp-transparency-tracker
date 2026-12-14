@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { fetchMps, mpEntries, sitemapWith, FEWEST_MPS } from "./mp-pages.mjs";
+import { fetchMps, mpEntries, mpLinks, sitemapWith, FEWEST_MPS } from "./mp-pages.mjs";
 import { prerenderMps, render } from "./prerender.mjs";
 import { SITE } from "./build-seo-pages.mjs";
 
@@ -24,6 +24,36 @@ describe("the MPs' own pages", () => {
     expect(html).toContain('name="twitter:card" content="summary"');
     expect(html).not.toContain("og:image:width");
     expect(html).toContain('data-path="/mp/7"');
+  });
+
+  it("carry Parliament's biography, dated, with the way to contact the MP", () => {
+    const bio = "Ada <b> is the Labour MP for Testford, and has been an MP continually since 7 May 2015. \r\nShe currently undertakes the role of Whip.";
+    const [entry] = mpEntries([{ id: 7, name: "Ada", constituency: "Testford", parliament_member_id: 172, biography: bio }, ...rows(FEWEST_MPS)], "2026-12-14");
+    const html = render(TEMPLATE, entry);
+    expect(html).toContain("<p>Ada &lt;b&gt; is the Labour MP for Testford, and has been an MP continually since 7 May 2015. She currently undertakes the role of Whip.</p>");
+    expect(html).toContain('href="https://members.parliament.uk/member/172/contact"');
+    expect(html).toContain("14 December 2026.</p>");
+  });
+
+  it("say what they can without a biography, and then claim no date for it", () => {
+    const [entry] = mpEntries([{ id: 7, name: "Ada", constituency: "Testford", parliament_member_id: 172, biography: null }, ...rows(FEWEST_MPS)], "2026-12-14");
+    expect(entry.lead).toBe(entry.description);
+    expect(entry.bodyHtml).not.toContain("records,");
+    expect(entry.bodyHtml).not.toContain("<p>");
+  });
+
+  it("are all linked from the list page, in order of name", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mp-"));
+    fs.mkdirSync(path.join(dir, "list"));
+    fs.writeFileSync(path.join(dir, "list", "index.html"), render(TEMPLATE, { path: "/list", title: "List", description: "All", heading: "List", bodyHtml: "<p>why</p>" }));
+    const entries = mpEntries([{ id: 1, name: "Zed $& Last" }, { id: 2, name: "Amy First" }, ...rows(FEWEST_MPS)]);
+    prerenderMps(dir, TEMPLATE, entries, "2026-12-14");
+    const html = fs.readFileSync(path.join(dir, "list", "index.html"), "utf8");
+    expect(html.match(/href="\/mp\/\d+"/g)).toHaveLength(FEWEST_MPS + 2);
+    // Inside the opening text's box, so it is styled with it and hidden with it.
+    expect(html).toContain('<p>why</p><details><summary>Every MP, by name</summary>');
+    expect(html).toContain('Zed $&amp; Last</a></li></ul></details></div></div><script src="/pre.js">');
+    expect(mpLinks(entries).indexOf("Amy First")).toBeLessThan(mpLinks(entries).indexOf("Zed"));
   });
 
   it("are not written from a list that is plainly short or too long", () => {
