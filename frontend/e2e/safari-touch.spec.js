@@ -18,6 +18,9 @@ async function open(page, path) {
   await page.route("**/127.0.0.1:54321/**", (route) => route.abort());
   await page.goto(`/${path === "home" ? "" : path}`);
   await expect(page.locator("main h1, h1").first()).toBeVisible({ timeout: 15000 });
+  // The heading shows before the page's figures arrive, and the full-page loading picture lies over the toggles until they do. A slow machine was still loading half a second later.
+  // Sections that only load once they are scrolled to keep their own small one, which is left alone.
+  await expect(page.locator(".loading-page")).toHaveCount(0, { timeout: 20000 });
   await page.waitForTimeout(500);
 }
 
