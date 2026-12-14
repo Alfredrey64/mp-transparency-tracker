@@ -7,6 +7,7 @@
 // Needs a preview of the built site (and, for the mock figures, `node scripts/mock-data-service.mjs 54321`).
 import { chromium, webkit } from "@playwright/test";
 import { PAGE_NAMES, partOf } from "./pageList.mjs";
+import { sayFailures } from "./sayFailures.mjs";
 import { findClipped, findCollapsedBars } from "./clipCheck.js";
 
 const base = process.argv[2] ?? "http://localhost:4178";
@@ -25,11 +26,12 @@ async function worker() {
   const ctx = await browser.newContext({ viewport: { width: SIZES[0][0], height: SIZES[0][1] }, reducedMotion: "reduce" });
   while (next < PAGES.length) {
     const pg = PAGES[next++];
-    const page = await ctx.newPage();
     const errors = [];
-    page.on("pageerror", (e) => errors.push(e.message.slice(0, 160)));
     for (const [width, height] of SIZES) {
       const where = `${pg} at ${width}x${height}`;
+      // A new tab for each size. Moving one tab on while it is still fetching part of the page raises an error there that no reader would see.
+      const page = await ctx.newPage();
+      page.on("pageerror", (e) => errors.push(e.message.slice(0, 160)));
       try {
         await page.setViewportSize({ width, height });
         await page.goto(`${base}/${pg === "home" ? "" : pg}`, { waitUntil: "load", timeout: 30000 });
@@ -45,14 +47,14 @@ async function worker() {
         if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${pg}-${width}.png` });
         checked += 1;
       } catch (e) { failures.push(`${where}: ${e.message.split("\n")[0]}`); }
+      await page.close();
     }
     for (const e of [...new Set(errors)].slice(0, 3)) failures.push(`${pg}: page error: ${e}`);
-    await page.close();
   }
   await ctx.close();
 }
 await Promise.all(Array.from({ length: WORKERS }, worker));
 await browser.close();
-for (const f of failures) console.log(f);
+sayFailures(failures);
 console.log(`${checked} pages checked on big screens, ${failures.length} problem(s)`);
 process.exit(failures.length ? 1 : 0);

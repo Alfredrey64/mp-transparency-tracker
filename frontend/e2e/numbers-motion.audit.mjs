@@ -7,6 +7,7 @@
 // Needs a preview of the built site (and, for the mock figures, `node scripts/mock-data-service.mjs 54321`).
 import { chromium, webkit } from "@playwright/test";
 import { PAGE_NAMES, partOf } from "./pageList.mjs";
+import { sayFailures } from "./sayFailures.mjs";
 
 const base = process.argv[2] ?? "http://localhost:4178";
 const ONLY = process.env.ONLY?.split(",");
@@ -90,6 +91,6 @@ async function worker() {
 }
 await Promise.all(Array.from({ length: WORKERS }, worker));
 await browser.close();
-for (const f of failures) console.log(f);
+sayFailures(failures);
 console.log(`${checked} page views watched, ${readings} readings of numbers, ${failures.length} problem(s)`);
 process.exit(failures.length ? 1 : 0);
