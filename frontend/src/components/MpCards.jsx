@@ -55,7 +55,7 @@ const CARD_ACCENT = {
 
 // "Cabinet Role" reads as "Cabinet role": cards use the same sentence case as
 // every other heading. Acronyms and the like keep their capitals.
-const KEEP_CAPS = new Set(["MP", "MPs", "UK", "APPG", "APPGs", "IPSA"]);
+const KEEP_CAPS = new Set(["MP", "MPs", "UK", "APPG", "APPGs", "IPSA", "English"]);
 
 function sentenceCase(text) {
   return text

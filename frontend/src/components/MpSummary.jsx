@@ -67,7 +67,8 @@ export default function MpSummary({ politician, interests, interestsLoading, int
   return (
     <div style={{ marginTop: 24 }}>
       <CardShell title="In Plain English">
-        <p style={{ fontFamily: FONT_DISPLAY, fontSize: 18, lineHeight: 1.5, color: COLORS.ink, margin: "0 0 14px" }}>{summary.lead}</p>
+        {/* The card's full width, like the rows under it: the site's usual limit on paragraph width made this one line turn early beside them. */}
+        <p style={{ fontFamily: FONT_DISPLAY, fontSize: 18, lineHeight: 1.5, color: COLORS.ink, margin: "0 0 14px", maxWidth: "none" }}>{summary.lead}</p>
 
         {!ready && <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft }}>Reading their records…</div>}
 

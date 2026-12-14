@@ -10,3 +10,5 @@
 @keyframes mgIn { from { opacity: 0; transform: translateY(12px); } }
 @keyframes mgBar { from { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) { .mg-stat, .mg-stat-bar u { animation: none; } }
+/* On a phone the chart is drawn at about half size, so its figures are set larger. */
+@media (max-width: 420px) { .mg-curve text { font-size: 17px; } }

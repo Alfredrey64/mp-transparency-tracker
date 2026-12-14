@@ -39,8 +39,8 @@ const Walker = ({ delay, start, fromColour, toColour, flip }) => {
       </circle>
       <circle cy="-3.500" r="3.500" fill="#fff" /><path d="M -6 7 q 6 -10 12 0z" fill="#fff" />
       <g transform="translate(10 -10)" opacity={flip ? 1 : 0}>
-        <circle r="7.500" fill="#fff" stroke={IND_GOLD} strokeWidth="1.500" />
-        <text y="3.500" textAnchor="middle" fontSize="10" fontWeight="800" fill={IND_GOLD} fontFamily={F}>£</text>
+        <circle r="9" fill="#fff" stroke={IND_GOLD} strokeWidth="1.500" />
+        <text y="4.400" textAnchor="middle" fontSize="12.500" fontWeight="800" fill={IND_GOLD} fontFamily={F}>£</text>
         <animate attributeName="opacity" values={flip ? "1;1;0;0" : "0;0;1;1"} keyTimes={swap} dur={`${CYCLE}s`} begin={begin} repeatCount="indefinite" />
       </g>
     </g>

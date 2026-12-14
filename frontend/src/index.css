@@ -634,4 +634,8 @@ input::placeholder, textarea::placeholder { color: var(--c-ink-soft); opacity: 0
 }
 
 /* The big-screen scaling (lib/display.js) is for screens: a printed page keeps its own size. */
-@media print { html { zoom: 1 !important; --ui-zoom: 1 !important; } }
+@media print { html { zoom: 1 !important; --ui-zoom: 1 !important; --svg-unzoom: 1 !important; } }
+/* Only in a browser that misplaces the insides of drawings on a magnified page (see drawingsStray in lib/display.js): what is inside each drawing is held at size one.
+   The drawing itself is still magnified with the page. A drawing inside a drawing is already held, so it is not held twice. */
+:root[data-svg-unzoom] svg > * { zoom: var(--svg-unzoom, 1); }
+:root[data-svg-unzoom] svg svg > * { zoom: 1; }

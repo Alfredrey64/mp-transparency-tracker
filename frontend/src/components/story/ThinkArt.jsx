@@ -136,7 +136,7 @@ function Expert({ x, y, d, id }) {
       <g className="ttm-card" style={{ "--d": d }}>
         <rect className="ttm-spot" x="-12" y="-12" width="224" height="154" rx="34" fill={`url(#tt-glow${id})`} />
         <rect width="200" height="130" rx="24" fill="#fff" stroke="#5A7FA6" strokeWidth="3.5" />
-        <g transform="translate(14 13)"><rect width="55" height="19" rx="9.5" fill="#C23B3B" /><circle className="ttm-live" cx="11.5" cy="9.5" r="3.5" fill="#fff" /><text x="20" y="13.3" textAnchor="start" textLength="27" lengthAdjust="spacingAndGlyphs" fontSize="10.5" fontWeight="800" fill="#fff" fontFamily={F}>LIVE</text></g>
+        <g transform="translate(14 13)"><rect width="62" height="21" rx="10.5" fill="#C23B3B" /><circle className="ttm-live" cx="11.5" cy="10.5" r="3.5" fill="#fff" /><text x="20" y="15" textAnchor="start" textLength="33" lengthAdjust="spacingAndGlyphs" fontSize="13" fontWeight="800" fill="#fff" fontFamily={F}>LIVE</text></g>
         <circle cx="100" cy="38" r="17" fill="#5A7FA6" />
         <path d="M 70 84 q 30 -40 60 0z" fill="#5A7FA6" />
         <rect x="18" y="92" width="164" height="26" rx="8" fill="#1B2438" />

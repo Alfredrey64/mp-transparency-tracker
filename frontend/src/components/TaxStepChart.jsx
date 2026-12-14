@@ -114,6 +114,8 @@ export default function TaxStepChart({ lines, unit, from, to, ariaLabel, height 
 
   return (
     <div ref={ref} style={{ position: "relative", minHeight: H }}>
+      {/* The space held until the width is known. A chart wider than 960 is drawn taller than H, so a box of H alone let the page dip for a frame each time a chart was redrawn. */}
+      {measuredW === null && <svg viewBox={`0 0 960 ${H}`} width="100%" aria-hidden="true" style={{ display: "block" }} />}
       {measuredW !== null && (
         <svg
           viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={ariaLabel}

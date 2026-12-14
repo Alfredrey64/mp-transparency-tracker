@@ -64,7 +64,10 @@ export default function GuideFinder() {
   useEffect(() => { ready.current = true; }, []);
   // Each new question or answer takes the reader's place as it arrives, so a screen reader announces it and a keyboard user is not left on a button that has gone. (Not on first load.)
   const heading = useCallback((node) => { if (node && ready.current) node.focus({ preventScroll: true }); }, []);
-  const { node, answer, here, trail } = walk(picks);
+  const { node, answer, here } = walk(picks);
+  // The row of answers so far changes when the new question arrives, not the moment one is pressed: added above the old question while it was still leaving, it pushed it down.
+  const [shown, setShown] = useState([]);
+  const { trail } = walk(shown);
   const question = node ? QUESTIONS[node] : null;
   const colour = answer?.colour;
 
@@ -92,7 +95,7 @@ export default function GuideFinder() {
       )}
 
       <div className="gf-stage" aria-live="polite">
-        <AnimatePresence mode="wait" initial={false} custom={dir}>
+        <AnimatePresence mode="wait" initial={false} custom={dir} onExitComplete={() => setShown(picks)}>
           <motion.div
             key={key}
             custom={dir}

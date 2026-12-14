@@ -161,7 +161,7 @@ function RegionMap({ regions, view, fill, valueText, compactText, deltaText, a11
               />
               {/* A bigger invisible circle, so there is a comfortable target for a finger. */}
               <circle cx={LONDON.cx} cy={LONDON.cy} r="26" {...handlers("london")} style={{ fill: "transparent", cursor: "pointer", outline: "none" }} />
-              {!wide && <text x={LONDON.cx} y={LONDON.cy + 6} textAnchor="middle" fontSize="14" fontWeight="800" fontFamily={FONT_BODY} fill={COLORS.paper} stroke={COLORS.ink} strokeWidth="2.6" paintOrder="stroke" pointerEvents="none">L</text>}
+              {!wide && <text x={LONDON.cx} y={LONDON.cy + 6} textAnchor="middle" fontSize="17" fontWeight="800" fontFamily={FONT_BODY} fill={COLORS.paper} stroke={COLORS.ink} strokeWidth="2.6" paintOrder="stroke" pointerEvents="none">L</text>}
             </g>
             {wide ? (
               <>

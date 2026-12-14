@@ -83,6 +83,34 @@ const zoomsMeasurements = (root) => {
   return measuresZoomed;
 };
 
+// Safari's engine has a fault on a magnified page: anything inside a drawing that the style sheet positions, turns or grows is moved that many times too far (a paper meant to fly
+// between two dots lands well past them), whether or not it is animating. This asks the browser directly: a small square moved 40 of a drawing's 100 units should be measured 40% along.
+// Where it is not, index.css holds what is inside each drawing at size one (the drawing itself still grows with the page), which puts everything back.
+let strays = null;
+export const drawingsStray = (root) => {
+  if (strays != null) return strays;
+  const doc = root.ownerDocument;
+  if (!doc?.createElementNS) return false;
+  const make = (name) => doc.createElementNS("http://www.w3.org/2000/svg", name);
+  const svg = make("svg");
+  const square = make("rect");
+  svg.setAttribute("width", "100");
+  svg.setAttribute("height", "100");
+  svg.style.position = "absolute";
+  svg.style.visibility = "hidden";
+  square.setAttribute("width", "10");
+  square.setAttribute("height", "10");
+  square.style.transform = "translate(40px, 0px)";
+  svg.appendChild(square);
+  root.appendChild(svg);
+  const outer = svg.getBoundingClientRect();
+  const inner = square.getBoundingClientRect();
+  svg.remove();
+  if (!outer.width) return false; // nothing was laid out, so nothing is known yet
+  strays = Math.abs((inner.left - outer.left) / outer.width - 0.4) > 0.005;
+  return strays;
+};
+
 // Pages shown inside someone else's page keep the size they are given.
 const embedded = () => typeof window !== "undefined" && window.location.pathname.startsWith("/embed");
 
@@ -97,6 +125,9 @@ export function apply(prefs, root = document.documentElement, width = typeof win
   const screen = screenScale(width, height) > 1 && !embedded() && zoomsMeasurements(root) ? screenScale(width, height) : 1;
   const zoom = Math.round(screen * zoomFor(p.size, width / screen) * 1000) / 1000;
   if (zoom > 1) { root.style.zoom = String(zoom); root.style.setProperty("--ui-zoom", String(zoom)); } else { root.style.removeProperty("zoom"); root.style.removeProperty("--ui-zoom"); }
+  // The probe is measured with the mark off, as the mark's own rule would correct it.
+  root.removeAttribute("data-svg-unzoom");
+  if (zoom > 1 && drawingsStray(root)) { root.setAttribute("data-svg-unzoom", ""); root.style.setProperty("--svg-unzoom", String(1 / zoom)); } else root.style.removeProperty("--svg-unzoom");
   root.setAttribute("data-text-size", String(p.size));
   // Bigger or wider letters need the header's phone layout sooner than the page's own width says, so the menu never runs into the buttons beside it.
   const compact = compactHeader(p, width, screen);

@@ -80,6 +80,11 @@
 .pw-group path { fill: none; stroke: color-mix(in srgb, var(--c-ink-soft) 60%, transparent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .pw-group text { font: 700 13px "Public Sans", system-ui, sans-serif; fill: var(--c-ink); }
 .pw-group { transition: opacity 0.5s ease calc(var(--k) * 80ms + 0.3s); }
+/* On a phone the columns chart is drawn at just over half size, so its labels are set larger. */
+@media (max-width: 420px) {
+  .pw-bar-val { font-size: 15px; }
+  .pw-bar-yr, .pw-group text { font-size: 15.5px; }
+}
 .pw-rise-fig[data-go="0"] .pw-bar rect { transform: scaleY(0); }
 .pw-rise-fig[data-go="0"] .pw-bar-val, .pw-rise-fig[data-go="0"] .pw-group { opacity: 0; }
 

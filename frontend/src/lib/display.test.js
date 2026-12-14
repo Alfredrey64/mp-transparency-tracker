@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import fs from "node:fs";
 import vm from "node:vm";
 import { compactHeader, clean, DEFAULTS, isDefault, load, save, zoomFor, apply, screenScale, KEY } from "./display";
@@ -91,3 +91,26 @@ describe("filling a big screen", () => {
     expect(run(2560, 1300, null, "/embed/mp/1")).toBe(1);
   });
 });
+
+describe("drawings on a magnified page", () => {
+  // a stand-in for a browser: the drawing is 100 units wide, and the square is reported `at` of the way across it
+  const browser = (at, width = 177) => {
+    const el = (left, w) => ({ style: {}, setAttribute() {}, appendChild() {}, remove() {}, getBoundingClientRect: () => ({ left, width: w }) });
+    let made = 0;
+    return { appendChild() {}, ownerDocument: { createElementNS: () => (made++ === 0 ? el(10, width) : el(10 + at * width, 17)) } };
+  };
+  const fresh = async () => { vi.resetModules(); return (await import("./display")).drawingsStray; };
+
+  it("leaves a browser that draws them in place alone", async () => {
+    expect((await fresh())(browser(0.4))).toBe(false);
+  });
+  it("spots one that moves them by the magnification too far, even a small one", async () => {
+    expect((await fresh())(browser(0.4 * 1.77))).toBe(true);
+    expect((await fresh())(browser(0.4 * 1.03))).toBe(true);
+  });
+  it("says nothing when there is nothing to measure", async () => {
+    expect((await fresh())(browser(0, 0))).toBe(false);
+    expect((await fresh())({})).toBe(false);
+  });
+});
+

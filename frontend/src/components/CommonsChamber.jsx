@@ -210,8 +210,8 @@ export default function CommonsChamber() {
               <path d={`M2 ${pp.aisle}V18a16 16 0 0 1 16-16H${P_W - 18}a16 16 0 0 1 16 16V${pp.aisle}Z`} fill={`${gc}0f`} />
               <line x1={14} y1={pp.aisle} x2={P_W - 14} y2={pp.aisle} stroke={COLORS.hairline} strokeWidth={1.5} strokeDasharray="3 5" />
               {/* Speaker's chair, at the head of the aisle */}
-              <rect x={P_W / 2 - 36} y={pp.aisle - 9} width={72} height={22} rx={6} fill={COLORS.ink} />
-              <text x={P_W / 2} y={pp.aisle + 6.5} textAnchor="middle" fontFamily={FONT_MONO} fontSize={13} letterSpacing={0.3} fill="#fff">SPEAKER</text>
+              <rect x={P_W / 2 - 43} y={pp.aisle - 11} width={86} height={26} rx={7} fill={COLORS.ink} />
+              <text x={P_W / 2} y={pp.aisle + 7.5} textAnchor="middle" fontFamily={FONT_MONO} fontSize={16} letterSpacing={0.3} fill="#fff">SPEAKER</text>
               {layout.speaker && <title>{layout.speaker.name}, Speaker</title>}
               {/* The size of each side, above its own block */}
               <g className="chm-count" aria-hidden="true">
