@@ -60,8 +60,8 @@
 .hwk-layer-body > :not(.hwk-desc) { margin-top: 18px !important; }
 
 /* ---- The two Houses, a dot for every member --------------------------------------------------------------------------------------------------------------------------- */
-.hwk-houses { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; margin-top: 16px; }
-.hwk-house { display: flex; flex-direction: column; padding: 16px 16px 14px; border-radius: 16px; background: var(--c-paper); border: 1px solid color-mix(in srgb, var(--hc) 26%, var(--c-hairline)); border-top: 4px solid var(--hc); }
+.hwk-houses { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; }
+.hwk-house { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; padding: 16px 16px 14px; border-radius: 16px; background: var(--c-paper); border: 1px solid color-mix(in srgb, var(--hc) 26%, var(--c-hairline)); border-top: 4px solid var(--hc); }
 .hwk-house-top { display: flex; align-items: center; gap: 11px; margin-bottom: 12px; min-height: 40px; }
 .hwk-house-top h4 { margin: 0; font: 700 15px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .hwk-house-top p { margin: 1px 0 0; font: 400 12.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
@@ -72,7 +72,7 @@
 @keyframes hwk-dot { from { opacity: 0; } }
 .hwk-house-n { margin: auto 0 0; padding-top: 10px; display: flex; align-items: baseline; font: 400 13px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .hwk-house-n b { font: 700 24px "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); margin-right: 5px; }
-.hwk-houses-note { grid-column: 1 / -1; margin: 0; font: 400 11.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hwk-houses-note { flex-basis: 100%; margin: 0; font: 400 11.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 
 /* ---- The job of an MP -------------------------------------------------------------------------------------------------------------------------------------------- */
 .hwk-job { display: grid; gap: 16px; min-width: 0; }

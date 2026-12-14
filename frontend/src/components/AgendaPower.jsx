@@ -40,7 +40,6 @@ const SOURCES = [
   ["Erskine May, choosing amendments", "https://erskinemay.parliament.uk/section/15135/selection-of-amendments"],
   ["Erskine May, taking over the timetable in 2019", "https://erskinemay.parliament.uk/section/16755/the-end-of-indicative-votes-by-a-casting-vote"],
   ["MPs’ Guide to Procedure", "https://guidetoprocedure.parliament.uk/"],
-  ["Parliament on programme motions", "https://www.parliament.uk/site-information/glossary/programme-motion/"],
   ["Parliament on the usual channels", "https://www.parliament.uk/site-information/glossary/usual-channels/"],
   ["Commons Library: House Business Committee", "https://commonslibrary.parliament.uk/research-briefings/sn06394/"],
 ];
@@ -88,35 +87,6 @@ function Week() {
   );
 }
 
-const CLOCK = <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" /><path d="M8 4.6V8l2.4 1.6" /></svg>;
-
-function Clocks() {
-  return (
-    <Picture className="agp-clocks">
-      <div className="agp-house" data-house="commons">
-        <p><b>Commons</b> The government can set how long each stage gets</p>
-        <ol>
-          <li><span>Second reading</span></li>
-          <li className="agp-stamp"><span>Programme motion: the timetable is voted on</span></li>
-          <li className="agp-timed">{CLOCK}<span>Committee</span></li>
-          <li className="agp-timed">{CLOCK}<span>Report</span></li>
-          <li className="agp-timed">{CLOCK}<span>Third reading</span></li>
-        </ol>
-      </div>
-      <div className="agp-house" data-house="lords">
-        <p><b>Lords</b> The government cannot limit debating time</p>
-        <ol>
-          <li><span>Second reading</span></li>
-          <li><span>Committee</span></li>
-          <li><span>Report</span></li>
-          <li><span>Third reading</span></li>
-        </ol>
-      </div>
-      <p className="agp-note"><b>And which changes get a vote?</b> MPs can propose amendments, but the Speaker (or whoever is chairing) chooses which are debated, and is not expected to say why.</p>
-    </Picture>
-  );
-}
-
 export default function AgendaPower() {
   return (
     <section className="agp" aria-labelledby="agenda-h">
@@ -128,9 +98,6 @@ export default function AgendaPower() {
 
       <h3>How next week is set</h3>
       <Week />
-
-      <h3>A bill’s timetable</h3>
-      <Clocks />
 
       <h3>Other ways onto the agenda</h3>
       <Picture className="agp-doors">
@@ -144,6 +111,7 @@ export default function AgendaPower() {
           ))}
         </ul>
       </Picture>
+      <p className="agp-note"><b>Which changes to a bill get a vote?</b> MPs can propose amendments, but the Speaker (or whoever is chairing) chooses which are debated, and is not expected to say why.</p>
 
       <h3>Could it be different?</h3>
       <p className="agp-intro">The rules are the Commons’ own, so a majority of MPs can change them. That is why this power lasts only while the government can win votes there.</p>

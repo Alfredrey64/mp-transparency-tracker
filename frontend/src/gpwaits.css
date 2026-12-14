@@ -158,4 +158,4 @@ main .gpw .gpw-pt { min-height: 0; min-width: 0; } /* the site gives every press
 @media (prefers-reduced-motion: reduce) { .gpw-dots i, .gpw-pt, .gpw-line, .gpw-mixbar i { transition: none !important; animation: none !important; } }
 
 /* On a touch screen the site gives each button an invisible tap area (index.css); a 15 px dot needs a little more than that to reach the 24 px minimum. */
-@media (pointer: coarse) { main .gpw button.gpw-pt::after { inset: -7px; } }
+@media (pointer: coarse) { main .gpw button.gpw-pt::after { inset: -8px; } }

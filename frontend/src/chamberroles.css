@@ -54,3 +54,5 @@ html[data-calm] .swr * { animation: none !important; transition: none !important
 @keyframes swrTimer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (max-width: 860px) { .swr { grid-template-columns: minmax(0, 1fr); } .swr-stage { max-width: 560px; margin: 0 auto; width: 100%; } }
 @media (max-width: 480px) { .swr-card { padding: 12px 12px; gap: 11px; } .swr-ico { width: 38px; height: 38px; } }
+/* On a phone the plan is drawn at under half size, so the two side names are set larger to stay readable. */
+@media (max-width: 600px) { .swr-side { font-size: 23px; } }

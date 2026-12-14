@@ -1,4 +1,5 @@
 /** @jsxImportSource react */
+import { useEffect, useRef } from "react";
 import { useReducedMotion } from "motion/react";
 import { useGo } from "./useGo";
 import { lowData } from "../../lib/lowData";
@@ -65,8 +66,12 @@ export default function PingPong({ start, rounds, end }) {
     if (h < hops - 1) stops.push([((t0 + HOP + DWELL) / total) * 100, path[h + 1]]);
   }
   // The last frame is explicit: the bill settles into the seal and fades, and does not snap back to where it started.
+  const landed = stops[stops.length - 1][0];
   stops.push([100, path[hops]]);
-  const frames = stops.map(([p, [x, y]], i) => `${p.toFixed(2)}% { transform: translate(${x.toFixed(1)}px, ${y.toFixed(1)}px); opacity: ${i === stops.length - 1 ? 0 : 1}; }`).join(" ");
+  // The flight is the drawing's own animation, not a CSS transform: in Safari on a magnified page (a big screen) a CSS transform flew the bill that many times too far, off its path.
+  const flight = useRef(null);
+  const flies = go === "1" && !still;
+  useEffect(() => { if (flies) flight.current?.beginElementAt?.(0.5); }, [flies, tall]);
   // When the bill reaches landing i, in seconds after the picture is drawn; the seal is landing number `hops`.
   const arriveAt = (i) => (i === 0 ? 0.2 : 0.5 + (i - 1) * (HOP + DWELL) + HOP);
   const label = (e, i) => {
@@ -81,7 +86,7 @@ export default function PingPong({ start, rounds, end }) {
   return (
     <figure ref={ref} className="lwp" data-go={go} data-still={still ? "1" : "0"} data-tall={tall ? "1" : "0"} style={{ "--end": `${(0.5 + total).toFixed(2)}s` }}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`The bill passes between the two Houses ${rounds.length} times, on ${rounds.map((r) => r.long).join(", ")}, then receives Royal Assent on ${end.long}.`}>
-        <style>{`.lwp[data-go="1"][data-still="0"] .lwp-ball { animation: lwpFly ${total.toFixed(2)}s linear 0.5s both; } @keyframes lwpFly { ${frames} }`}</style>
+        <style>{`.lwp[data-go="1"][data-still="0"] .lwp-ball { animation: lwpFade ${total.toFixed(2)}s linear 0.5s both; } @keyframes lwpFade { 0%, ${landed.toFixed(2)}% { opacity: 1; } 100% { opacity: 0; } }`}</style>
 
         {/* the two lanes */}
         {["Commons", "Lords"].map((h) => (
@@ -120,7 +125,10 @@ export default function PingPong({ start, rounds, end }) {
           <text x={seal[0]} y={seal[1] + sr + 32} textAnchor="middle" className="lwp-d">{end.short}</text>
         </g>
 
-        <g className="lwp-ball"><g transform="translate(-14 -16)"><path d="M3 1h14l7 7v21H3z" fill="#fff" stroke="#1B2A44" strokeWidth="2" strokeLinejoin="round" /><path d="M17 1v7h7" fill="#E8EDF6" stroke="#1B2A44" strokeWidth="2" strokeLinejoin="round" /><path d="M7 14h13M7 19h13M7 24h8" stroke="#1B2A44" strokeWidth="2" strokeLinecap="round" /></g></g>
+        <g className="lwp-ball" transform={`translate(${path[0][0]} ${path[0][1]})`}>
+          <animateTransform ref={flight} attributeName="transform" type="translate" begin="indefinite" dur={`${total.toFixed(2)}s`} fill="freeze" values={stops.map(([, [x, y]]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(";")} keyTimes={stops.map(([p]) => Number((p / 100).toFixed(4))).join(";")} />
+          <g transform="translate(-14 -16)"><path d="M3 1h14l7 7v21H3z" fill="#fff" stroke="#1B2A44" strokeWidth="2" strokeLinejoin="round" /><path d="M17 1v7h7" fill="#E8EDF6" stroke="#1B2A44" strokeWidth="2" strokeLinejoin="round" /><path d="M7 14h13M7 19h13M7 24h8" stroke="#1B2A44" strokeWidth="2" strokeLinecap="round" /></g>
+        </g>
       </svg>
       <figcaption>
         {rounds.length === 1 ? "Once" : `${rounds.length} times`}, one House changed the bill and sent it back. Each dot is a House considering the other&apos;s changes, on the day it did. When both agree, the King gives Royal Assent.

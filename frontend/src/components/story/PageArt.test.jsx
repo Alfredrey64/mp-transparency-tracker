@@ -56,6 +56,9 @@ describe("the pictures at the tops of pages", () => {
     expect(html).toContain("3 Apr");
     expect(html).toContain("Royal");
     expect(html).toContain("2 times");
+    // the paper is flown by the drawing itself: a CSS transform inside a drawing went astray in Safari on magnified big screens
+    expect(html).toContain("<animateTransform");
+    expect(html.match(/<style>[\s\S]*?<\/style>/)[0]).not.toContain("transform");
   });
 
   it("the story funnel and the statistics lenses print the words they are given", () => {

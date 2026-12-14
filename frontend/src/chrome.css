@@ -889,3 +889,11 @@ html:not([data-nav]) #main-content > :not(.page-loading) { animation: page-in 0.
 @media (prefers-reduced-motion: reduce) { [role="tabpanel"] > * { animation: none; } }
 
 /* The language switch: a slim strip above the header on wide screens (the phone menu, the footer and the accessibility panel hold it elsewhere). */
+
+/* These panels have glows and rings that hang over their edges. "clip" cuts them off exactly as "hidden" did, but a hidden box can still be slid sideways
+   (find-on-page, dragging to select text, anything scrolling a picture into view), which loses the left of its words. Older browsers keep "hidden". */
+@supports (overflow: clip) {
+  html .vv-hero, html .find-card, html .er-next, html .pl-main, html .tl-banner, html .le-hero { overflow: clip; min-width: 0; }
+  /* overflow:hidden also kept the margins of what is inside from leaking out; flow-root keeps that for the three that are ordinary blocks */
+  html .vv-hero, html .find-card, html .le-hero { display: flow-root; }
+}

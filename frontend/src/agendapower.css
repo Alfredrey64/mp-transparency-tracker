@@ -35,17 +35,7 @@
 .agp [data-go="1"] .agp-step { background: var(--agp); color: #fff; }
 
 /* A bill's timetable: timed boxes in the Commons, open ones in the Lords */
-.agp-clocks { display: grid; gap: 14px; }
-.agp-house { --h: #2f7a53; padding: 14px 16px 16px; border-radius: 14px; background: color-mix(in srgb, var(--h) 7%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--h) 26%, var(--c-hairline)); }
-.agp-house[data-house="lords"] { --h: #a83c4c; }
-.agp-house > p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.5; }
-.agp-house > p b { margin-right: 8px; font-size: 15px; }
-.agp-house ol { display: flex; gap: 8px; align-items: stretch; }
-.agp-house li { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 8px; border-radius: 10px; background: var(--c-paper-card); border: 2px solid color-mix(in srgb, var(--h) 40%, var(--c-hairline)); font-size: 13px; font-weight: 700; line-height: 1.3; text-align: center; }
-.agp-house[data-house="lords"] li { border-style: dashed; }
-.agp-house li.agp-stamp { flex-grow: 1.5; background: var(--agp); border-color: var(--agp); color: #fff; font-size: 12px; }
-.agp-house li.agp-timed svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--agp-ink); stroke-width: 1.8; stroke-linecap: round; }
-.agp-note { margin: 0; padding: 14px 16px; border-radius: 14px; border-left: 5px solid var(--agp); background: var(--c-paper); font-size: 14px; line-height: 1.6; }
+.agp-note { margin: 14px 0 0; padding: 14px 16px; border-radius: 14px; border-left: 5px solid var(--agp); background: var(--c-paper); font-size: 14px; line-height: 1.6; }
 
 /* Other ways in */
 .agp-doors ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 12px; }
@@ -72,8 +62,6 @@
   .agp-rows li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .agp-week ol { grid-template-columns: minmax(0, 1fr); }
   .agp-week li:not(:last-child)::after { top: 100%; left: 32px; width: 3px; height: 15px; transform: scaleY(0); transform-origin: top; }
-  .agp-house ol { flex-direction: column; gap: 6px; }
-  .agp-house li { flex-basis: auto; min-height: 40px; }
   .agp-story ol { grid-template-columns: minmax(0, 1fr); }
   .agp-story li { padding: 0 0 16px 28px; gap: 4px; }
   .agp-story li::before { top: 0; left: 6px; width: 3px; height: 100%; }
