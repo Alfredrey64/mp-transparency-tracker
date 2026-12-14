@@ -211,7 +211,7 @@ export default function PartyPolicies({ param }) {
                 style={{
                   position: "relative",
                   width: "min(720px, 100%)",
-                  maxHeight: "86vh",
+                  maxHeight: "calc(86vh / var(--ui-zoom, 1))",
                   overflowY: "auto",
                   pointerEvents: "auto",
                   borderRadius: 18,

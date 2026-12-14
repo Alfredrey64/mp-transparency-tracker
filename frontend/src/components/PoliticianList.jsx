@@ -270,7 +270,7 @@ export default function PoliticianList({ onSelect, initialCareer = null }) {
 
         {/* A failed load says so, once, and holds about the room the loading picture had, so the foot of the page does not jump up into view. */}
         {!loading && error && (
-          <div role="alert" style={{ gridColumn: "1 / -1", minHeight: "50svh", fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.5, color: readable("#9C3B3B"), textAlign: "center", padding: "20px 0" }}>
+          <div role="alert" style={{ gridColumn: "1 / -1", minHeight: "calc(50svh / var(--ui-zoom, 1))", fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.5, color: readable("#9C3B3B"), textAlign: "center", padding: "20px 0" }}>
             Couldn&apos;t load the list of MPs. This looks like a connection problem, not an empty record. Try refreshing the page.
           </div>
         )}

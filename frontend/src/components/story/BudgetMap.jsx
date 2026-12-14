@@ -8,6 +8,7 @@ import { squarify } from "../../lib/treemap";
 import { fitLabel } from "../../lib/labelFit";
 import "../../story.css";
 import "../../heroes.css";
+import { toCss } from "../../lib/zoom";
 
 // The banner of the Spending by department page: every department drawn as a block whose area is its planned budget, so the size of Health beside the rest is plain at a glance.
 // It opens on 2025-26 and, once it scrolls into view, the blocks slide and resize to 2028-29 (a visitor can flip between the years, or press a block to read its numbers). A block's
@@ -66,7 +67,7 @@ function useBoxSize(ref) {
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof ResizeObserver === "undefined") return undefined;
-    const ro = new ResizeObserver(() => { const r = el.getBoundingClientRect(); setSize((o) => (o && Math.abs(o.w - r.width) < 0.5 && Math.abs(o.h - r.height) < 0.5 ? o : { w: r.width, h: r.height })); });
+    const ro = new ResizeObserver(() => { const b = el.getBoundingClientRect(); const r = { width: toCss(b.width), height: toCss(b.height) }; setSize((o) => (o && Math.abs(o.w - r.width) < 0.5 && Math.abs(o.h - r.height) < 0.5 ? o : { w: r.width, h: r.height })); });
     ro.observe(el);
     return () => ro.disconnect();
   }, [ref]);

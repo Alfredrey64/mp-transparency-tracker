@@ -12,7 +12,7 @@ export default function OfflineBanner() {
       aria-live="polite"
       style={{
         position: "fixed", left: "50%", transform: "translateX(-50%)", bottom: "max(14px, env(safe-area-inset-bottom))", zIndex: 70,
-        maxWidth: "min(560px, calc(100vw - 24px))", padding: "10px 16px", borderRadius: 14, background: COLORS.ink, color: COLORS.paper,
+        maxWidth: "min(560px, calc(calc(100vw / var(--ui-zoom, 1)) - 24px))", padding: "10px 16px", borderRadius: 14, background: COLORS.ink, color: COLORS.paper,
         fontFamily: FONT_BODY, fontSize: 13.5, lineHeight: 1.45, textAlign: "center", boxShadow: "0 10px 30px rgba(0,0,0,0.3)",
       }}
     >

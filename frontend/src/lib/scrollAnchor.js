@@ -1,3 +1,4 @@
+import { uiZoom } from "./zoom.js";
 // Scroll anchoring for browsers that do not do it themselves (Safari, and every browser on an iPhone).
 //
 // When something above where a visitor is reading changes height (a card that finishes loading, an image that gets its size, a list that fills in), Chrome and Firefox quietly move the
@@ -71,7 +72,7 @@ export function installScrollAnchor(win = window) {
     const shift = top - lastTop;
     lastTop = top;
     if (Math.abs(shift) < 1 || dragging || win.scrollY < 1 || performance.now() < pausedUntil || performance.now() - touchedAt < GRACE || sizeAnimating(anchor)) return;
-    win.scrollTo({ top: win.scrollY + shift, behavior: "instant" });
+    win.scrollTo({ top: win.scrollY + shift * uiZoom(), behavior: "instant" });
   };
   const ro = new win.ResizeObserver(onResize);
   ro.observe(doc.body);

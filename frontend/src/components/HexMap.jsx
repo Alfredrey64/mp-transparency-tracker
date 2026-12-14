@@ -90,7 +90,7 @@ export default function HexMap({ cells, bounds, mode, dimmed, selected, hoverCel
 
   return (
     <div style={{ position: "relative", background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 16, padding: 8 }}>
-      <ScrollBox attach={g.attachScroller} {...scrollRegion("Map, scrollable")} style={{ overflow: "auto", maxHeight: "min(80vh, 820px)", borderRadius: 12, touchAction: "pan-x pan-y", WebkitTouchCallout: "none", WebkitUserSelect: "none", userSelect: "none" }}>
+      <ScrollBox attach={g.attachScroller} {...scrollRegion("Map, scrollable")} style={{ overflow: "auto", maxHeight: "min(calc(80vh / var(--ui-zoom, 1)), 820px)", borderRadius: 12, touchAction: "pan-x pan-y", WebkitTouchCallout: "none", WebkitUserSelect: "none", userSelect: "none" }}>
         <svg
           role="img"
           aria-label={`Hexagon map of the 650 constituencies, coloured by the "${mode.label}" view. Use the search box to find a seat.`}

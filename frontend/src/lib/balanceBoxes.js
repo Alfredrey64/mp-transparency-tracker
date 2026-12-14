@@ -1,3 +1,4 @@
+import { toCss } from "./zoom.js";
 // Keeps rows of boxes tidy at every screen width.
 //
 // A row of three to eight equal boxes (the tabs at the top of a page, a set of figures, a short list of cards) is laid out by the browser to fit
@@ -53,7 +54,8 @@ function candidates(root) {
 
 function process(el) {
   const n = el.children.length;
-  const rect = el.getBoundingClientRect();
+  const box = (node) => { const r = node.getBoundingClientRect(); return { top: toCss(r.top), width: toCss(r.width), height: toCss(r.height) }; };
+  const rect = box(el);
   const sig = `${Math.round(rect.width)}|${n}`;
   if (seen.get(el) === sig) return;
   seen.set(el, sig);
@@ -63,7 +65,7 @@ function process(el) {
   const style = getComputedStyle(el);
   if (style.display === "none" || style.display === "inline" || rect.width < 200) return;
   const kids = [...el.children];
-  const rects = kids.map((k) => k.getBoundingClientRect());
+  const rects = kids.map(box);
   const styles = kids.map((k) => getComputedStyle(k));
   if (!kids.every((k, i) => rects[i].width >= 80 && rects[i].height >= 40 && styles[i].display !== "none" && styles[i].position !== "absolute" && styles[i].position !== "fixed")) return;
   const w0 = rects[0].width;

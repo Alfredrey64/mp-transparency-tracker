@@ -413,7 +413,7 @@
 @media (max-width: 700px) {
   .st-visual:has(> svg:not(.st-trail-wide):not(.st-trail-tall)) { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
   .st-visual > svg:not(.st-trail-wide):not(.st-trail-tall) { min-width: 800px; }
-  .st-visual:has(> svg:not(.st-trail-wide):not(.st-trail-tall))::after { content: "Swipe sideways to see all of it"; position: sticky; left: 0; display: block; width: calc(100vw - 80px); max-width: 100%; margin-top: 10px; font: 600 12.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+  .st-visual:has(> svg:not(.st-trail-wide):not(.st-trail-tall))::after { content: "Swipe sideways to see all of it"; position: sticky; left: 0; display: block; width: calc(calc(100vw / var(--ui-zoom, 1)) - 80px); max-width: 100%; margin-top: 10px; font: 600 12.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 }
 
 /* The Civil Service page (components/story/CivilServiceArt.jsx). Each picture plays once, when it scrolls into view (data-go becomes 1). */

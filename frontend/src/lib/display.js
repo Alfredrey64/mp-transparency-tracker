@@ -10,6 +10,16 @@ export const SIZES = [1, 1.15, 1.3];
 export const SIZE_LABELS = ["Standard", "Larger", "Largest"];
 export const MIN_WIDTH = 340;
 
+// On a big screen the whole page is scaled up so that it fills the screen, keeping the layout it has on a laptop. The layout is left alone up to 1440 pixels wide; above that it grows
+// with the width, held back where the window is short for its width (an ultrawide screen), so that there is always a laptop's height of page to see.
+export const LAPTOP = { width: 1440, height: 700 };
+export const MAX_SCREEN_SCALE = 2.4;
+export const screenScale = (width, height) => {
+  if (!width || !height) return 1;
+  const scale = Math.min(width / LAPTOP.width, height / LAPTOP.height, MAX_SCREEN_SCALE);
+  return scale >= 1.03 ? Math.floor(scale * 100) / 100 : 1;
+};
+
 export const zoomFor = (size, width) => {
   const wanted = SIZES[size] ?? 1;
   if (!width) return wanted;
@@ -46,28 +56,50 @@ export function save(prefs, storage) {
 }
 
 // The header folds its menu into a drawer at 1100 pixels. Zoomed text makes the page narrower than that, and a wider typeface makes the menu longer.
-export const compactHeader = (prefs, width) => {
+export const compactHeader = (prefs, width, screen = 1) => {
   if (!width) return false;
   const p = clean(prefs);
   const wide = p.readable || p.spacing;
-  const zoom = zoomFor(p.size, width);
+  const zoom = zoomFor(p.size, width / screen);
   if (zoom <= 1 && !wide) return false;
-  return width / zoom <= 1100 + (wide ? 400 : 0);
+  return width / screen / zoom <= 1100 + (wide ? 400 : 0);
 };
+
+// Current browsers scale what getBoundingClientRect reports along with the page (lib/zoom.js relies on that). One that does not is left at its normal size on a big screen.
+let measuresZoomed = null;
+const zoomsMeasurements = (root) => {
+  if (measuresZoomed == null) {
+    // two probes, one at twice the size: comparing them works whether or not the page has already been scaled
+    const [plain, twice] = ["", ";zoom:2"].map((extra) => {
+      const probe = root.ownerDocument.createElement("div");
+      probe.style.cssText = `position:absolute;visibility:hidden;width:100px;height:1px${extra}`;
+      root.appendChild(probe);
+      return probe;
+    });
+    measuresZoomed = Math.round((twice.getBoundingClientRect().width / plain.getBoundingClientRect().width) * 10) === 20;
+    plain.remove();
+    twice.remove();
+  }
+  return measuresZoomed;
+};
+
+// Pages shown inside someone else's page keep the size they are given.
+const embedded = () => typeof window !== "undefined" && window.location.pathname.startsWith("/embed");
 
 let sheet = null;
 // Puts the choices on the page. `root` and `width` can be given so this can be tested without a browser.
-export function apply(prefs, root = document.documentElement, width = typeof window === "undefined" ? 0 : window.innerWidth) {
+export function apply(prefs, root = document.documentElement, width = typeof window === "undefined" ? 0 : window.innerWidth, height = typeof window === "undefined" ? 0 : window.innerHeight) {
   const p = clean(prefs);
   const flags = { readable: p.readable, spacing: p.spacing, contrast: p.contrast, links: p.links, calm: p.calm };
   for (const [k, on] of Object.entries(flags)) {
     if (on) root.setAttribute(`data-${k}`, "on"); else root.removeAttribute(`data-${k}`);
   }
-  const zoom = zoomFor(p.size, width);
-  if (zoom > 1) root.style.zoom = String(zoom); else root.style.removeProperty("zoom");
+  const screen = screenScale(width, height) > 1 && !embedded() && zoomsMeasurements(root) ? screenScale(width, height) : 1;
+  const zoom = Math.round(screen * zoomFor(p.size, width / screen) * 1000) / 1000;
+  if (zoom > 1) { root.style.zoom = String(zoom); root.style.setProperty("--ui-zoom", String(zoom)); } else { root.style.removeProperty("zoom"); root.style.removeProperty("--ui-zoom"); }
   root.setAttribute("data-text-size", String(p.size));
   // Bigger or wider letters need the header's phone layout sooner than the page's own width says, so the menu never runs into the buttons beside it.
-  const compact = compactHeader(p, width);
+  const compact = compactHeader(p, width, screen);
   if (compact) root.setAttribute("data-compact", "on"); else root.removeAttribute("data-compact");
   // The style sheet that holds these rules is only fetched once something needs it: a choice made here, or a header that has to fold.
   if ((!isDefault(p) || compact) && !sheet && typeof document !== "undefined") sheet = import("../display.css");

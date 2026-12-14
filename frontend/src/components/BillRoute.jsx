@@ -87,9 +87,18 @@ export default function BillRoute({ stages, color }) {
         t.to(bead.current, { motionPath: { path, align: path, alignOrigin: [0.5, 0.5] } }, 0);
         tl.current = t;
       }, box);
-      // The page above settles a moment after it opens (fonts, the glossary), so measure again once it has.
-      const later = setTimeout(() => ScrollTrigger.refresh(), 900);
-      ctx.add(() => clearTimeout(later));
+      // The sections above fill in after the page opens (figures, fonts, a section opened by the reader), which moves the route down. Measured only once, the marker could sit
+      // at the far end however the reader scrolled, so it is measured again whenever the page's height changes, once things have been still for a moment.
+      let later = setTimeout(() => ScrollTrigger.refresh(), 900);
+      let height = document.body.offsetHeight;
+      const watch = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => {
+        if (Math.abs(document.body.offsetHeight - height) < 2) return;
+        height = document.body.offsetHeight;
+        clearTimeout(later);
+        later = setTimeout(() => ScrollTrigger.refresh(), 200);
+      });
+      watch?.observe(document.body);
+      ctx.add(() => () => { clearTimeout(later); watch?.disconnect(); });
     }).catch(() => setState({ active: stages.length - 1, live: false }));
     return () => { dead = true; tl.current = null; ctx?.revert(); };
     // stops is derived from stages, which never changes for a given page

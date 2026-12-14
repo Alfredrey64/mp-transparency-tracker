@@ -14,6 +14,7 @@ import { MENU, DRAWER_FOOT, menuKeyFor, pathFor } from "../data/siteMenu";
 import { filterMenu, bestMatch, termsOf, matches, wordsOf, pageCount } from "../lib/menuFilter";
 import { hubLead } from "../data/sidebarSections";
 import { ErrorBoundary } from "./ErrorBoundary";
+import { toCss } from "../lib/zoom";
 
 const loadAccessibility = () => import("./AccessibilityDialog");
 const AccessibilityDialog = lazy(loadAccessibility);
@@ -80,7 +81,7 @@ function MegaPanel({ menu, activeView, onNavigate, onClose }) {
       const el = ref.current;
       if (!el) return;
       const top = el.getBoundingClientRect().top;
-      el.style.maxHeight = `${Math.max(240, Math.floor(window.innerHeight - top - 12))}px`;
+      el.style.maxHeight = `${Math.max(240, Math.floor(toCss(window.innerHeight - top) - 12))}px`;
     };
     fit();
     window.addEventListener("resize", fit);

@@ -119,7 +119,7 @@
 /* The pop-up with what a party promised on one topic. */
 .mf-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(10, 16, 18, 0.55); }
 .mf-pop-wrap { position: fixed; inset: 0; z-index: 81; display: flex; align-items: center; justify-content: center; padding: 16px; pointer-events: none; }
-.mf-pop { position: relative; display: flex; flex-direction: column; width: min(680px, 100%); max-height: min(86vh, 760px); overflow: hidden; pointer-events: auto; border-radius: 22px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: 0 24px 70px rgba(10, 16, 18, 0.4); }
+.mf-pop { position: relative; display: flex; flex-direction: column; width: min(680px, 100%); max-height: min(calc(86vh / var(--ui-zoom, 1)), 760px); overflow: hidden; pointer-events: auto; border-radius: 22px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: 0 24px 70px rgba(10, 16, 18, 0.4); }
 .mf-pop-head { position: relative; padding: 22px 64px 18px 24px; flex: none; overflow: hidden; }
 .mf-pop-head small { display: block; font: 700 12.5px/1.3 "Public Sans", system-ui, sans-serif; opacity: 0.92; }
 .mf-pop-head h3 { margin: 2px 0 4px; font: 700 clamp(26px, 4vw, 32px)/1.1 "Figures", "Newsreader", Georgia, serif; letter-spacing: -0.015em; }
@@ -149,7 +149,7 @@
 .mf-pop-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 22px 16px; border-top: 1px solid var(--c-hairline); flex: none; }
 .mf-pop-foot button { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 0; background: var(--bg); color: var(--fg); font: 700 14px "Public Sans", system-ui, sans-serif; cursor: pointer; }
 .mf-pop-foot span { font: 400 12px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-@media (max-width: 520px) { .mf-pop-head { padding: 16px 58px 14px 18px; } .mf-pop-head h3 { font-size: 24px; } .mf-pop-wrap { padding: 10px; align-items: flex-end; } .mf-pop { max-height: 90vh; } .mf-pop-body { padding: 14px 14px 6px; } .mf-pop-body li { grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding: 12px; } }
+@media (max-width: 520px) { .mf-pop-head { padding: 16px 58px 14px 18px; } .mf-pop-head h3 { font-size: 24px; } .mf-pop-wrap { padding: 10px; align-items: flex-end; } .mf-pop { max-height: calc(90vh / var(--ui-zoom, 1)); } .mf-pop-body { padding: 14px 14px 6px; } .mf-pop-body li { grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding: 12px; } }
 @media (prefers-reduced-motion: reduce) { .mf-pop-meter i { animation: none; } }
 
 /* Holds the place of the seat chamber while the party figures load, so the grid below it does not jump down when it arrives (its height at phone, tablet and laptop widths). */

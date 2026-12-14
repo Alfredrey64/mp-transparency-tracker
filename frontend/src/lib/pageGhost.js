@@ -1,3 +1,4 @@
+import { toCss } from "./zoom.js";
 // A picture of the page you are leaving, laid over the new one and then wiped away from the top down, so the new page is revealed edge first, the two are never mixed (no
 // words showing through each other) and the screen never dips to blank or to a pale flash in between. It is a copy of the page's own markup (not a screenshot), placed where the old page was on screen, under the header and everything fixed to
 // the screen. Very large pages are not copied (the page then fades out and in instead), and nothing in the copy can be clicked, focused or read out.
@@ -21,7 +22,7 @@ export function takeGhost(doc = document) {
 
   const inner = doc.createElement("div");
   inner.className = "page-ghost-inner";
-  inner.style.cssText = `top:${rect.top - top}px;left:${rect.left}px;width:${rect.width}px`;
+  inner.style.cssText = `top:${toCss(rect.top - top)}px;left:${toCss(rect.left)}px;width:${toCss(rect.width)}px`;
   inner.appendChild(copy);
   // Two layers that move in opposite directions: the outer one (which clips) slides down while the inner one slides up by the same amount, so the picture stays where it is on
   // the screen and only its top edge comes down. Moving layers is done by the graphics chip, so a busy moment on the page cannot make it stutter, as animating the clip itself could.
@@ -35,7 +36,7 @@ export function takeGhost(doc = document) {
   ghost.className = "page-ghost";
   ghost.setAttribute("aria-hidden", "true");
   ghost.inert = true;
-  ghost.style.top = `${top}px`;
+  ghost.style.top = `${toCss(top)}px`;
   ghost.appendChild(clip);
   doc.body.appendChild(ghost);
 

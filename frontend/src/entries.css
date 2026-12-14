@@ -27,7 +27,7 @@
 .en-day h3 { font: 700 18px "Figures", "Newsreader", Georgia, serif; }
 
 .en-layer { position: fixed; inset: 0; z-index: 120; display: flex; justify-content: center; align-items: flex-start; padding: 72px 16px 16px; background: rgba(8, 16, 34, 0.5); animation: enFade 0.15s ease both; }
-.en-box { --ec: #5A4FCF; width: min(640px, 100%); max-height: calc(100dvh - 88px); overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 20px 24px 26px; border-radius: 24px; background: var(--c-paper-card); color: var(--c-ink); border: 1px solid var(--c-hairline); border-top: 8px solid var(--ec); box-shadow: var(--shadow-3); outline: none; display: grid; gap: 16px; animation: enRise 0.22s var(--ease-out) both; }
+.en-box { --ec: #5A4FCF; width: min(640px, 100%); max-height: calc(calc(100dvh / var(--ui-zoom, 1)) - 88px); overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 20px 24px 26px; border-radius: 24px; background: var(--c-paper-card); color: var(--c-ink); border: 1px solid var(--c-hairline); border-top: 8px solid var(--ec); box-shadow: var(--shadow-3); outline: none; display: grid; gap: 16px; animation: enRise 0.22s var(--ease-out) both; }
 .en-box[data-house="Commons"] { --ec: var(--house-commons); } .en-box[data-house="Lords"] { --ec: var(--house-lords); } .en-box[data-house="Joint"] { --ec: #5B6784; }
 .en-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .en-label { margin: 0; padding: 3px 12px; border-radius: 999px; background: color-mix(in srgb, var(--ec) 14%, transparent); font: 700 13px "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--ec) 78%, var(--c-ink)); width: fit-content; }
@@ -58,7 +58,7 @@
 @keyframes enSink { to { opacity: 0; transform: translateY(10px); } }
 @keyframes enRise { from { opacity: 0; transform: translateY(14px); } }
 @media (max-width: 560px) {
-  .en-layer { padding-top: 44px; } .en-box { max-height: calc(100dvh - 60px); }
+  .en-layer { padding-top: 44px; } .en-box { max-height: calc(calc(100dvh / var(--ui-zoom, 1)) - 60px); }
   .en-box { padding: 16px 16px 22px; border-radius: 20px; }
   .en-row { grid-template-columns: minmax(0, 1fr) 16px; padding: 13px 12px 13px 14px; }
   .en-when { grid-column: 1 / -1; justify-self: start; min-width: 0; display: inline-flex; gap: 6px; padding: 3px 10px; }

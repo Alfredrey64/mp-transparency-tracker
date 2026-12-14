@@ -1,3 +1,4 @@
+import { toCss } from "./zoom.js";
 // A native <details> box snaps open and shut: the page below jumps by the height of its contents in a single frame. This makes every such box on the site fold with
 // the same timing as the rest (lib/foldMotion.js): it grows to its own height on a soft ease-out and closes a little quicker. Nothing about the box changes for
 // anyone using it: the `open` attribute is set at once (so the content can be found, focused and read straight away), the keyboard works as before (Enter and Space
@@ -10,7 +11,7 @@ const running = new WeakMap();
 function fold(details) {
   if (!details.querySelector(":scope > summary")) return false;
   const before = running.get(details);
-  const now = details.getBoundingClientRect().height;
+  const now = toCss(details.getBoundingClientRect().height);
   before?.anim.cancel();
   // Pressed again part-way through, it turns round from where it is.
   const opening = before ? !before.opening : !details.open;
@@ -18,9 +19,9 @@ function fold(details) {
   // Both heights are measured by really opening and closing it, so borders, padding and a styled summary are all counted. Nothing is painted in between.
   const was = details.open;
   details.open = true;
-  const full = details.getBoundingClientRect().height;
+  const full = toCss(details.getBoundingClientRect().height);
   details.open = false;
-  const shut = details.getBoundingClientRect().height;
+  const shut = toCss(details.getBoundingClientRect().height);
   details.open = was || opening;
   const from = before ? now : opening ? shut : full;
   const to = opening ? full : shut;

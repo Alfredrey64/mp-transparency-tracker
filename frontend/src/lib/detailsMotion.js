@@ -1,3 +1,4 @@
+import { toCss } from "./zoom.js";
 // Every <details> fold-out on the site opens and closes with the same short movement: the box grows (or shrinks) to the height of what is inside while its words fade in
 // behind the edge, so nothing is stretched or scaled and the content below simply eases down. The browser's own open and close is instant, so this takes over the click on
 // a summary, and does nothing for people who ask for less motion. Pressing again part way through reverses from where the box has got to.
@@ -8,19 +9,19 @@ const running = new WeakMap();
 const px = (v) => parseFloat(v) || 0;
 function closedHeight(d, summary) {
   const cs = getComputedStyle(d);
-  return summary.getBoundingClientRect().height + px(cs.paddingTop) + px(cs.paddingBottom) + px(cs.borderTopWidth) + px(cs.borderBottomWidth);
+  return toCss(summary.getBoundingClientRect().height) + px(cs.paddingTop) + px(cs.paddingBottom) + px(cs.borderTopWidth) + px(cs.borderBottomWidth);
 }
 
 function toggle(d, summary) {
   const closing = running.get(d)?.closing ?? d.open;
-  const from = d.getBoundingClientRect().height;
+  const from = toCss(d.getBoundingClientRect().height);
   const prev = running.get(d);
   prev?.anim.cancel();
   prev?.fades.forEach((a) => a.cancel());
   const body = [...d.children].filter((c) => c !== summary);
   let to;
   if (closing) to = closedHeight(d, summary);
-  else { d.open = true; to = d.getBoundingClientRect().height; }
+  else { d.open = true; to = toCss(d.getBoundingClientRect().height); }
   let fades = [];
   // A fade that holds its end state would keep the words invisible once the box is opened again, so every one is cleared when its box settles.
   const done = () => { running.delete(d); if (closing) d.open = false; fades.forEach((a) => a.cancel()); };

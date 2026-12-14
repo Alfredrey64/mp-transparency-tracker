@@ -2,6 +2,7 @@
 import { Children, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FoldLimit } from "../lib/foldLimit";
 import "../fold.css";
+import { toCss } from "../lib/zoom";
 
 // A long list on a profile, folded until asked for, so what follows it is not a long scroll away. Beside the summary cards on a wide screen it ends level with the card it is lined up
 // with (FoldLimit); otherwise it shows the first `count`, which are the latest because every list given here is newest first. Entries that are folded away cannot be reached by keyboard or
@@ -40,7 +41,7 @@ export default function FoldList({ children, count = 5, noun = "entries", as: Li
     let next = null;
     if (beside) {
       const column = box.current.closest(".pg-left-inner");
-      const above = box.current.getBoundingClientRect().top - (column ?? box.current).getBoundingClientRect().top;
+      const above = toCss(box.current.getBoundingClientRect().top - (column ?? box.current).getBoundingClientRect().top);
       const room = Math.round(Math.max(LEAST, limit - above - BUTTON));
       if (el.scrollHeight > room + SPARE) next = { height: room, fade: true };
     } else if (el.children.length > count) {

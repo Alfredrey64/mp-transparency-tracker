@@ -48,7 +48,7 @@ export function InstallBanner() {
   return (
     <section
       aria-label="Install the app"
-      style={{ position: "fixed", left: "50%", transform: "translateX(-50%)", bottom: "max(14px, env(safe-area-inset-bottom))", zIndex: 60, width: "min(520px, calc(100vw - 24px))", boxSizing: "border-box", padding: "14px 16px", borderRadius: 16, background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, boxShadow: "0 12px 34px rgba(0,0,0,0.22)" }}
+      style={{ position: "fixed", left: "50%", transform: "translateX(-50%)", bottom: "max(14px, env(safe-area-inset-bottom))", zIndex: 60, width: "min(520px, calc(calc(100vw / var(--ui-zoom, 1)) - 24px))", boxSizing: "border-box", padding: "14px 16px", borderRadius: 16, background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, boxShadow: "0 12px 34px rgba(0,0,0,0.22)" }}
     >
       <div style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 16, color: COLORS.ink }}>Keep Domesday Live on your phone</div>
       <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, lineHeight: 1.5, color: COLORS.inkSoft, margin: "3px 0 0" }}>Add it to your home screen to open it in one tap, even with a poor signal.</p>

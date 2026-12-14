@@ -19,6 +19,7 @@ import "../cabinet.css";
 import { watchWidth } from "../lib/watchWidth";
 import { glide } from "../lib/scrollBehavior";
 import { inferArea } from "../lib/cabinetArea";
+import { toCss } from "../lib/zoom";
 
 // Cabinet roles don't carry a clean "department" field of their own — we
 // infer one from the role title itself (most already name their department
@@ -311,7 +312,7 @@ function useResponsiveColumns(containerRef) {
       const fit = Math.floor((width + NODE_GAP) / (NODE_WIDTH + NODE_GAP));
       setColumns(Math.max(1, fit));
     }
-    const now = el.getBoundingClientRect().width;
+    const now = toCss(el.getBoundingClientRect().width);
     if (now > 0) update(now);
     return watchWidth(el, update);
   }, [containerRef]);

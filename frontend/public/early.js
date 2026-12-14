@@ -3,6 +3,22 @@
 (function () {
   try {
     var d = document.documentElement;
+    // A big screen scales the whole page up to fill it (screenScale in src/lib/display.js, which says why), set here so that the page is never first drawn small.
+    var screen = Math.min(window.innerWidth / 1440, window.innerHeight / 700, 2.4);
+    screen = screen >= 1.03 && window.location.pathname.indexOf("/embed") !== 0 ? Math.floor(screen * 100) / 100 : 1;
+    if (screen > 1) {
+      var widthOf = function (extra) {
+        var probe = document.createElement("div");
+        probe.style.cssText = "position:absolute;visibility:hidden;width:100px;height:1px" + extra;
+        d.appendChild(probe);
+        var width = probe.getBoundingClientRect().width;
+        d.removeChild(probe);
+        return width;
+      };
+      if (Math.round((widthOf(";zoom:2") / widthOf("")) * 10) !== 20) screen = 1;
+    }
+    var set = function (zoom) { if (zoom > 1) { d.style.zoom = String(zoom); d.style.setProperty("--ui-zoom", String(zoom)); } };
+    set(screen);
     if (localStorage.getItem("simple-politics-theme-choice") === "dark") d.setAttribute("data-theme", "dark");
     var p = JSON.parse(localStorage.getItem("simple-politics-display") || "null");
     if (!p || typeof p !== "object") return;
@@ -10,8 +26,8 @@
     var sizes = [1, 1.15, 1.3];
     if (Number.isInteger(p.size) && p.size > 0 && p.size < sizes.length) {
       d.setAttribute("data-text-size", String(p.size));
-      var zoom = Math.max(1, Math.min(sizes[p.size], window.innerWidth / 340));
-      if (zoom > 1) d.style.zoom = String(zoom);
+      var zoom = Math.max(1, Math.min(sizes[p.size], window.innerWidth / screen / 340));
+      set(Math.round(screen * zoom * 1000) / 1000);
     }
   } catch { /* storage is blocked: the page opens in the standard look */ }
 })();

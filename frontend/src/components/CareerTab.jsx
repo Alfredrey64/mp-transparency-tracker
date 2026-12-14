@@ -10,6 +10,7 @@ import { scrollRegion } from "../lib/a11y";
 import CareerGlance from "./CareerGlance";
 import CareerBands from "./CareerBands";
 import { useGo } from "./story/useGo";
+import { toCss } from "../lib/zoom";
 
 // The Career tab on a profile: how an MP's career has progressed. A short
 // story, headline figures, a swimlane chart of every spell (seats, parties,
@@ -38,10 +39,11 @@ function BarCard({ tip }) {
     if (!el || !tip) return;
     const w = el.offsetWidth;
     const h = el.offsetHeight;
-    const vw = document.documentElement.clientWidth;
-    const left = Math.min(Math.max(8, tip.x - w / 2), vw - 8 - w);
-    const above = tip.top - h - 10 >= 8;
-    setPos({ left, top: above ? tip.top - h - 10 : tip.bottom + 10, above, arrow: Math.min(Math.max(tip.x - left, 14), w - 14) });
+    const vw = toCss(document.documentElement.clientWidth);
+    const at = { x: toCss(tip.x), top: toCss(tip.top), bottom: toCss(tip.bottom) };
+    const left = Math.min(Math.max(8, at.x - w / 2), vw - 8 - w);
+    const above = at.top - h - 10 >= 8;
+    setPos({ left, top: above ? at.top - h - 10 : at.bottom + 10, above, arrow: Math.min(Math.max(at.x - left, 14), w - 14) });
   }, [tip]);
   if (!tip) return null;
   return createPortal(

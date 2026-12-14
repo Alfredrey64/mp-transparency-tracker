@@ -11,6 +11,7 @@ import { keyboardActivate } from "../lib/a11y";
 import "../timeline.css";
 import { glide } from "../lib/scrollBehavior";
 import { FOLD } from "../lib/foldMotion";
+import { useTrackProgress } from "../lib/useTrackProgress";
 
 function PmAvatar({ name, color, size = 40 }) {
   const [loaded, setLoaded] = useState(false);
@@ -274,8 +275,8 @@ function BillEntry({ entry }) {
 function Era({ era, idPrefix = "", renderEntry, stat }) {
   const track = useRef(null);
   const calm = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: track, offset: ["start 75%", "end 55%"] });
-  const fill = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
+  const through = useTrackProgress(track, 0.75, 0.55);
+  const fill = useSpring(through, { stiffness: 140, damping: 30, restDelta: 0.001 });
   return (
     <section id={`${idPrefix}${era.key}`} className="tl-era" style={{ "--ea": era.accent }} aria-label={era.label}>
       <header className="tl-banner">

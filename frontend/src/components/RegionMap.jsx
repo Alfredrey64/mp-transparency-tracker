@@ -3,6 +3,7 @@ import { COLORS, FONT_BODY, numeric } from "../theme";
 import { isScrolling } from "../lib/scrollState";
 import geo from "../data/regionMap.json";
 import { watchSize } from "../lib/watchWidth";
+import { toCss } from "../lib/zoom";
 
 // The 12 regions and nations drawn two ways: as a map, and as a grid of equal tiles (so London,
 // which is tiny on the map, gets the same room as Scotland). Both share one set of colours, hover,
@@ -68,7 +69,7 @@ function RegionMap({ regions, view, fill, valueText, compactText, deltaText, a11
   // Where the pointer is inside the map's box, for the label that follows it.
   const track = (e) => {
     const r = e.currentTarget.closest("[data-map-box]")?.getBoundingClientRect();
-    if (r) setPoint({ x: e.clientX - r.left, y: e.clientY - r.top, w: r.width });
+    if (r) setPoint({ x: toCss(e.clientX - r.left), y: toCss(e.clientY - r.top), w: toCss(r.width) });
   };
   const handlers = (key) => ({
     onPointerEnter: (e) => { if (!isScrolling()) { onHover(key); track(e); } },
@@ -131,7 +132,7 @@ function RegionMap({ regions, view, fill, valueText, compactText, deltaText, a11
   return (
     <div data-map-box ref={boxRef} style={{ position: "relative" }}>
       {view === "map" ? (
-        <svg viewBox={viewBox} style={{ display: "block", maxHeight: wide ? "min(820px, 88vh)" : "min(700px, 84vh)", margin: "0 auto", width: "100%", overflow: "visible" }} role="group" aria-label="Map of the regions and nations of the UK">
+        <svg viewBox={viewBox} style={{ display: "block", maxHeight: wide ? "min(820px, calc(88vh / var(--ui-zoom, 1)))" : "min(700px, calc(84vh / var(--ui-zoom, 1)))", margin: "0 auto", width: "100%", overflow: "visible" }} role="group" aria-label="Map of the regions and nations of the UK">
           <g>
             {geo.regions.map((r, i) => (
               <path

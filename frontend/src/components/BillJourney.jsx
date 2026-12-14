@@ -10,6 +10,7 @@ import "../billcap.css";
 import { watchSize } from "../lib/watchWidth";
 import { FOLD } from "../lib/foldMotion";
 import { billEnd } from "../lib/billStatus";
+import { toCss } from "../lib/zoom";
 
 // A real institutional fact, not a decorative choice: Commons benches are
 // green, Lords benches are red, and that colour-coding is how the two
@@ -151,7 +152,7 @@ function StageBoard({ tracks, activeKey, onSelect }) {
     if (!board) return undefined;
     const measure = () => {
       const top = board.getBoundingClientRect().top;
-      const centre = (el) => (el ? el.getBoundingClientRect().top - top + 4 + CELL / 2 : 0);
+      const centre = (el) => (el ? toCss(el.getBoundingClientRect().top - top) + 4 + CELL / 2 : 0);
       setGeo({ width: Math.round(board.clientWidth), commons: centre(commonsRef.current), lords: centre(lordsRef.current) });
     };
     const stop = watchSize(board, measure);

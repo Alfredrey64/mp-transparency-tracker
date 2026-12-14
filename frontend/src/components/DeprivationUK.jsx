@@ -131,7 +131,7 @@ export default function DeprivationUK({ kind = "imd" }) {
 
         <div className="dep-uk-grid">
           <div style={{ position: "relative", minWidth: 0 }}>
-            <svg viewBox={`${bounds.minX} ${bounds.minY} ${bounds.width} ${bounds.height}`} role="group" aria-label="Hexagon map of the UK's constituencies, coloured by deprivation" style={{ width: "100%", height: "auto", maxHeight: "min(760px, 80vh)", display: "block" }}>
+            <svg viewBox={`${bounds.minX} ${bounds.minY} ${bounds.width} ${bounds.height}`} role="group" aria-label="Hexagon map of the UK's constituencies, coloured by deprivation" style={{ width: "100%", height: "auto", maxHeight: "min(760px, calc(80vh / var(--ui-zoom, 1)))", display: "block" }}>
               <Hexes cells={cells} colourOf={colourOf} dimmedOf={dimmedOf} onPick={(code) => setPicked((cur) => (cur === code ? null : code))} onHover={setHover} />
               {selected && <polygon points={hexPoints(selected.x, selected.y, SIZE * 1.15)} fill="none" stroke={COLORS.ink} strokeWidth="0.35" pointerEvents="none" />}
             </svg>

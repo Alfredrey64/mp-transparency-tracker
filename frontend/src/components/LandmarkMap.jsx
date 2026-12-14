@@ -3,6 +3,7 @@ import { useInView } from "motion/react";
 import { COLORS, FONT_BODY, FONT_DISPLAY, readable } from "../theme";
 import { DOT, layoutLandmarks, nearestNode } from "../lib/landmarkLayout";
 import { watchWidth } from "../lib/watchWidth";
+import { toCss } from "../lib/zoom";
 
 // Landmark votes at a glance: one dot for each vote, with time running across and the theme running down. Hover or tap a dot to read what it was;
 // "Read it below" jumps to its card. Filled dots are votes that were carried, hollow ones were lost or failed. The cards underneath hold the same
@@ -42,7 +43,7 @@ function Tooltip({ node, box, selected, onJump, onClose }) {
 export default function LandmarkMap({ votes, eras, themes, filter, selectedId, onSelect, onJump }) {
   const boxRef = useRef(null);
   const seen = useInView(boxRef, { once: true, margin: "0px 0px -15% 0px" });
-  const [w, setW] = useState(() => (typeof window === "undefined" ? 900 : Math.max(280, Math.min(1000, window.innerWidth - 56))));
+  const [w, setW] = useState(() => (typeof window === "undefined" ? 900 : Math.max(280, Math.min(1000, toCss(window.innerWidth) - 56))));
   const [hoverId, setHoverId] = useState(null);
 
   useEffect(() => {
@@ -61,7 +62,7 @@ export default function LandmarkMap({ votes, eras, themes, filter, selectedId, o
 
   const at = (e) => {
     const r = boxRef.current.getBoundingClientRect();
-    return nearestNode(layout.nodes, e.clientX - r.left - lab, e.clientY - r.top - HEAD, wide ? 14 : 18);
+    return nearestNode(layout.nodes, toCss(e.clientX - r.left) - lab, toCss(e.clientY - r.top) - HEAD, wide ? 14 : 18);
   };
 
   return (

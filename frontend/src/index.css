@@ -97,14 +97,14 @@
 html, body, #root {
   width: 100%;
   overflow-x: clip;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--ui-zoom, 1));
   margin: 0;
   padding: 0;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 @supports (min-height: 100dvh) {
-  html, body, #root { min-height: 100dvh; }
+  html, body, #root { min-height: calc(100dvh / var(--ui-zoom, 1)); }
 }
 
 /* Phones: no 300ms tap delay or double-tap zoom on controls, and no grey flash
@@ -366,7 +366,7 @@ select:focus-visible { outline: 3px solid var(--focus-ring) !important; outline-
 
 /* Keyboard users can jump past the sidebar; the main region takes focus quietly when the page changes. */
 .skip-link {
-  position: fixed; left: 12px; top: -64px; max-width: calc(100vw - 24px); box-sizing: border-box; z-index: 1000; background: #fff; color: #111; font: 700 14px/1 system-ui, sans-serif;
+  position: fixed; left: 12px; top: -64px; max-width: calc(calc(100vw / var(--ui-zoom, 1)) - 24px); box-sizing: border-box; z-index: 1000; background: #fff; color: #111; font: 700 14px/1 system-ui, sans-serif;
   padding: 12px 18px; border: 2px solid #1E4FB8; border-radius: 10px; cursor: pointer; transition: top 0.15s;
 }
 .skip-link:focus { top: 12px; }
@@ -522,7 +522,7 @@ html { scrollbar-gutter: stable; }
 /* The placeholder only appears if the page is still not there after a third of a second, so a page that loads quickly never flashes it. */
 .loading-block { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 14px; padding: 18px 2px; animation: loading-in 0.3s ease 0.35s backwards; }
 @keyframes loading-in { from { opacity: 0; } }
-.page-loading .loading-page { box-sizing: border-box; min-height: calc(100svh - var(--header-h, 70px)); justify-content: center; }
+.page-loading .loading-page { box-sizing: border-box; min-height: calc(calc(100svh / var(--ui-zoom, 1)) - var(--header-h, 70px)); justify-content: center; }
 .loading-block:not(.loading-page) .ld-house { width: min(190px, 100%); }
 .loading-block:not(.loading-page) .ld-stage { flex-direction: column; align-items: center; gap: 8px; }
 .loading-block:not(.loading-page) .ld-tag { position: static; transform: none; flex-direction: row; gap: 8px; font-size: 13px; }
@@ -632,3 +632,6 @@ input::placeholder, textarea::placeholder { color: var(--c-ink-soft); opacity: 0
     transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.2s ease, opacity 0.16s ease, text-decoration-color 0.16s ease;
   }
 }
+
+/* The big-screen scaling (lib/display.js) is for screens: a printed page keeps its own size. */
+@media print { html { zoom: 1 !important; --ui-zoom: 1 !important; } }

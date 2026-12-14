@@ -7,6 +7,7 @@ import { useDataFile } from "../lib/useDataFile";
 import { gpAppointments } from "../lib/dataFiles";
 import { allocate, dotBands, monthLabel, pointsChange, rankBoards, strip } from "../lib/gpWaits";
 import "../gpwaits.css";
+import { toCss } from "../lib/zoom";
 
 // "Seeing a GP": how long after booking GP appointments in England actually happen. A hundred dots stand for a hundred appointments that took place, coloured by the gap between booking and
 // the day; the area picker changes the dots, the strip shows where every NHS area sits, and the line shows 30 months of "seen within two weeks". Everything comes from
@@ -56,7 +57,7 @@ function Strip({ data, code, ranked, hot, setHot, pick }) {
   const [width, setWidth] = useState(0);
   useEffect(() => {
     const el = trackRef.current; if (!el) return undefined;
-    const read = () => setWidth(Math.round(el.getBoundingClientRect().width));
+    const read = () => setWidth(Math.round(toCss(el.getBoundingClientRect().width)));
     read();
     if (typeof ResizeObserver === "undefined") return undefined;
     const ro = new ResizeObserver(read); ro.observe(el);

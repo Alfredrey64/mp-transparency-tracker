@@ -124,7 +124,7 @@
 @container tierwrap (min-width: 780px) {
   .tier-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; }
   .tier-panelcol { align-self: stretch; }
-  .tier-panel { position: sticky; top: calc(var(--header-h) + 16px); height: min(560px, calc(100vh - var(--header-h) - 32px)); }
+  .tier-panel { position: sticky; top: calc(var(--header-h) + 16px); height: min(560px, calc(calc(100vh / var(--ui-zoom, 1)) - var(--header-h) - 32px)); }
 }
 @container tierwrap (max-width: 779px) {
   .tier-step[data-active="0"] { display: none; }

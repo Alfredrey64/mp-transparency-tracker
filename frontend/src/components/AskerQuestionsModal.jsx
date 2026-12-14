@@ -46,7 +46,7 @@ export default function AskerQuestionsModal({ person, questions, topic, returnFo
         initial={reduce ? false : { opacity: 0, y: 24, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-        style={{ width: "min(680px, 100%)", maxHeight: "min(86vh, 760px)", display: "flex", flexDirection: "column", background: COLORS.paper, border: `1px solid ${COLORS.hairline}`, borderTop: `4px solid ${colour}`, borderRadius: 18, boxShadow: "0 30px 80px rgba(0,0,0,0.45)", overflow: "hidden" }}
+        style={{ width: "min(680px, 100%)", maxHeight: "min(calc(86vh / var(--ui-zoom, 1)), 760px)", display: "flex", flexDirection: "column", background: COLORS.paper, border: `1px solid ${COLORS.hairline}`, borderTop: `4px solid ${colour}`, borderRadius: 18, boxShadow: "0 30px 80px rgba(0,0,0,0.45)", overflow: "hidden" }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "18px 20px 14px", borderBottom: `1px solid ${COLORS.hairline}` }}>
           {person.thumbnail ? (

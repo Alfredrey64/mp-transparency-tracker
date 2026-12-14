@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { watchSize } from "./watchWidth";
 import { glide } from "./scrollBehavior";
+import { toCss } from "./zoom.js";
 
 // Phone gestures for the hexagon maps: pinch with two fingers to zoom (and a trackpad pinch or Ctrl and the wheel on a laptop), and press and hold a
 // seat for about half a second to pin its card without selecting it. Scrolling a zoomed map is the browser's own.
@@ -58,7 +59,7 @@ export function useMapGestures({ aspect, vh = 0.7, initialScale = 1, maxScale = 
     let pinch = null;
     const centre = (t) => {
       const r = el.getBoundingClientRect();
-      return { x: (t[0].clientX + t[1].clientX) / 2 - r.left, y: (t[0].clientY + t[1].clientY) / 2 - r.top };
+      return { x: toCss((t[0].clientX + t[1].clientX) / 2 - r.left), y: toCss((t[0].clientY + t[1].clientY) / 2 - r.top) };
     };
     const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
     const onStart = (e) => {
@@ -78,7 +79,7 @@ export function useMapGestures({ aspect, vh = 0.7, initialScale = 1, maxScale = 
       if (!e.ctrlKey) return;
       e.preventDefault();
       const r = el.getBoundingClientRect();
-      setScale(scaleRef.current * Math.exp(-e.deltaY * 0.006), { x: e.clientX - r.left, y: e.clientY - r.top });
+      setScale(scaleRef.current * Math.exp(-e.deltaY * 0.006), { x: toCss(e.clientX - r.left), y: toCss(e.clientY - r.top) });
     };
     el.addEventListener("touchstart", onStart, { passive: true });
     el.addEventListener("touchmove", onMove, { passive: false });
@@ -131,7 +132,7 @@ export function useMapGestures({ aspect, vh = 0.7, initialScale = 1, maxScale = 
     scroller.scrollTo({ left: fx * scroller.scrollWidth - scroller.clientWidth / 2, top: fy * scroller.scrollHeight - scroller.clientHeight / 2, behavior: glide() });
   }, [scroller]);
 
-  const baseW = Math.min(boxW || 320, typeof window === "undefined" ? 800 : window.innerHeight * vh * aspect);
+  const baseW = Math.min(boxW || 320, typeof window === "undefined" ? 800 : toCss(window.innerHeight) * vh * aspect);
   return {
     attachScroller: setScroller,
     scale,

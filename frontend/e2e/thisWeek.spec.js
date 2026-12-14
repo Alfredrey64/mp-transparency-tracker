@@ -40,6 +40,7 @@ test("every entry in the Coming up lists opens a plain-English account of what i
   await expect(dialog.getByRole("heading", { name: "What happens next" })).toBeVisible();
   await expect(dialog.getByRole("link", { name: /Parliament's site/ })).toHaveAttribute("href", /parliament\.uk/);
   await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0); // the first account is still fading out for a moment, and would be counted with the next
   const hearing = page.getByRole("list", { name: "Committees taking evidence" }).getByRole("button").first();
   await hearing.scrollIntoViewIfNeeded();
   await hearing.click();

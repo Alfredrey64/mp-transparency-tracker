@@ -21,6 +21,8 @@ const MAX_LINE_PX = 1100;
 // Runs in the page. Reports anything that sticks out past the edge of the page outside a scrolling box, broken images, tiny touch targets and over-long paragraphs.
 function audit({ touch, maxLine }) {
   const doc = document.documentElement;
+  // A big screen shows the page magnified (screenScale in src/lib/display.js). Line lengths and box sizes are judged in the page's own pixels, which is what the reader sees relative to the text.
+  const zoom = parseFloat(doc.style.zoom) || 1;
   const out = { overflow: [], broken: [], small: [], longLines: [], orphans: [] };
   const scrolls = (el) => {
     for (let p = el.parentElement; p; p = p.parentElement) {
@@ -37,7 +39,7 @@ function audit({ touch, maxLine }) {
     if (r.width < 2 || r.height < 2) continue;
     if ((r.right > doc.clientWidth + 1 || (r.left < -1 && r.right > 0)) && s.position !== "fixed" && !scrolls(el)) out.overflow.push(`${label(el)} spans ${Math.round(r.left)} to ${Math.round(r.right)}`);
     if (el.tagName === "IMG" && el.complete && el.naturalWidth === 0 && !el.closest("[aria-hidden='true']")) out.broken.push(el.currentSrc || el.src);
-    if (el.tagName === "P" && r.width > maxLine && el.textContent.trim().length > 120) out.longLines.push(`${label(el)} is ${Math.round(r.width)} wide`);
+    if (el.tagName === "P" && r.width / zoom > maxLine && el.textContent.trim().length > 120) out.longLines.push(`${label(el)} is ${Math.round(r.width / zoom)} wide`);
   }
   // Touch targets: at least 24 by 24 pixels (WCAG 2.2, 2.5.8), unless the link sits inside a sentence, or the target is small but far enough from every
   // other target that a 24 pixel square around it overlaps none of theirs.
@@ -66,7 +68,7 @@ function audit({ touch, maxLine }) {
   for (const el of document.body.querySelectorAll("*")) {
     if (!(el instanceof HTMLElement) || el.children.length < 3 || el.children.length > 8 || el.closest("svg") || el.hasAttribute("data-staircase")) continue; // a staircase of columns that grow with their count has uneven tops on purpose
     const kids = [...el.children];
-    const rects = kids.map((k) => k.getBoundingClientRect());
+    const rects = kids.map((k) => { const r = k.getBoundingClientRect(); return { width: r.width / zoom, height: r.height / zoom, top: r.top / zoom, left: r.left / zoom, right: r.right / zoom }; });
     if (!kids.every((k, i) => rects[i].width >= 80 && rects[i].height >= 40 && !/^(none)$/.test(getComputedStyle(k).display) && !/(absolute|fixed)/.test(getComputedStyle(k).position))) continue;
     if (!rects.every((r) => Math.abs(r.width - rects[0].width) < 3)) continue;
     const rows = [];

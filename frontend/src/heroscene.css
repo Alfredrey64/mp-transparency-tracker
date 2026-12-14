@@ -1,17 +1,17 @@
 /* The picture along the foot of a page's heading band (Farming and food, and the Economy and tax pages). The band keeps room for it, and it never takes a click. */
 /* The picture is drawn 1440 wide by 200 tall, so on a wide screen its box grows with the width (13.9vw) instead of stopping at 210px: a box that stopped there would crop the top of the picture (sun, clouds, cranes). */
-.page-hero[data-scene] { --scene-h: clamp(120px, 15vw, max(210px, min(13.9vw, 380px))); padding-bottom: calc(var(--scene-h) + 18px); }
+.page-hero[data-scene] { --scene-h: clamp(120px, calc(15vw / var(--ui-zoom, 1)), max(210px, min(calc(13.9vw / var(--ui-zoom, 1)), 380px))); padding-bottom: calc(var(--scene-h) + 18px); }
 /* On a tablet or phone the picture is shown whole and simply scaled down (it is 1440 x 200, so its box is 100vw x 13.9vw) instead of being cropped to its middle. */
-@media (max-width: 800px) { .page-hero[data-scene] { --scene-h: 13.9vw; } }
+@media (max-width: 800px) { .page-hero[data-scene] { --scene-h: calc(13.9vw / var(--ui-zoom, 1)); } }
 .page-hero[data-scene]::before { display: none; }
-.fm-scene, .hs-scene { position: absolute; z-index: 0; left: 50%; bottom: 0; width: 100vw; height: var(--scene-h, clamp(120px, 15vw, max(210px, min(13.9vw, 380px)))); transform: translateX(-50%); overflow: hidden; pointer-events: none; }
+.fm-scene, .hs-scene { position: absolute; z-index: 0; left: 50%; bottom: 0; width: calc(100vw / var(--ui-zoom, 1)); height: var(--scene-h, clamp(120px, calc(15vw / var(--ui-zoom, 1)), max(210px, min(calc(13.9vw / var(--ui-zoom, 1)), 380px)))); transform: translateX(-50%); overflow: hidden; pointer-events: none; }
 .fm-scene svg, .hs-scene svg { display: block; width: 100%; height: 100%; }
 .page-hero[data-scene] .page-hero-inner { position: static; }
 
 /* A page whose picture is in daylight (the Public services pages but Crime, every Economy and tax page, and Farming and food) has a sky-blue heading band all the way across, from the very top to the horizon where the picture
    begins: darker at the top so the white title and text stay easy to read, lighter near the picture. (Browsers without :has() keep the plain dark band.) */
 .page-hero[data-scene]:has(:is(.hs-scene[data-day], .fm-scene)) { --hero-bg: #2A74C4; }
-.page-hero[data-scene]:has(:is(.hs-scene[data-day], .fm-scene))::before { display: block; content: ""; position: absolute; z-index: -1; inset: 0 -100vmax; width: auto; aspect-ratio: auto; opacity: 1; translate: none; animation: none; background: linear-gradient(180deg, #174F96 0%, #2A74C4 62%, #86C0F0 100%); }
+.page-hero[data-scene]:has(:is(.hs-scene[data-day], .fm-scene))::before { display: block; content: ""; position: absolute; z-index: -1; inset: 0 calc(-100vmax / var(--ui-zoom, 1)); width: auto; aspect-ratio: auto; opacity: 1; translate: none; animation: none; background: linear-gradient(180deg, #174F96 0%, #2A74C4 62%, #86C0F0 100%); }
 .page-hero[data-scene]:has(:is(.hs-scene[data-day], .fm-scene)) :is(.page-hero-sub, .crumbs, .crumbs a) { color: #fff; }
 
 /* ---- On a phone ----

@@ -1,3 +1,4 @@
+import { toCss } from "./zoom.js";
 // Cards marked .glow light up under the pointer: this one listener keeps the pointer's place inside the card in two CSS variables.
 export function installGlow() {
   if (typeof document === "undefined") return () => {};
@@ -9,8 +10,8 @@ export function installGlow() {
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
       const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+      el.style.setProperty("--mx", `${toCss(e.clientX - r.left)}px`);
+      el.style.setProperty("--my", `${toCss(e.clientY - r.top)}px`);
     });
   };
   document.addEventListener("pointermove", onMove, { passive: true });

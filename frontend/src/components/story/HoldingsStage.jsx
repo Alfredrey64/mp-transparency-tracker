@@ -9,6 +9,7 @@ import { totals, kindCounts, displayName } from "../../lib/holdingsView";
 import { lookUp } from "../../lib/holdingsLookup";
 import { counted } from "../../lib/format";
 import "../../holdings.css";
+import { toCss, uiZoom } from "../../lib/zoom";
 
 // The opening picture of the Shares and investments page: one dot for every member of both Houses. The dots are rearranged by three buttons (who declares a holding, which
 // parties they sit with, how many each declares), and pointing at or tapping a lit dot says who it is. Every figure in it is also written out as text.
@@ -84,7 +85,7 @@ function Field({ dots, w, h, lit, still, picked, onPick, members, label }) {
     if (!el) return undefined;
     const fit = () => {
       const width = el.clientWidth || w;
-      const dpr = Math.min(2.5, window.devicePixelRatio || 1);
+      const dpr = Math.min(3, (window.devicePixelRatio || 1) * uiZoom());
       el.width = Math.round(width * dpr);
       el.height = Math.round(((width * h) / w) * dpr);
       box.current = { scale: width / w, dpr };
@@ -94,7 +95,9 @@ function Field({ dots, w, h, lit, still, picked, onPick, members, label }) {
     if (typeof ResizeObserver === "undefined") return undefined;
     const watch = new ResizeObserver(fit);
     watch.observe(el);
-    return () => watch.disconnect();
+    // the page's scale (lib/display.js) can change with the window while the picture's own width stays the same
+    window.addEventListener("resize", fit);
+    return () => { watch.disconnect(); window.removeEventListener("resize", fit); };
   }, [w, h, draw]);
 
   useEffect(() => {
@@ -132,8 +135,8 @@ function Field({ dots, w, h, lit, still, picked, onPick, members, label }) {
   // the nearest lit dot to the pointer, if it is close
   const find = (e) => {
     const rect = canvas.current.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / box.current.scale;
-    const y = (e.clientY - rect.top) / box.current.scale;
+    const x = toCss(e.clientX - rect.left) / box.current.scale;
+    const y = toCss(e.clientY - rect.top) / box.current.scale;
     let best = null;
     let near = Infinity;
     for (let i = 0; i < members; i++) {

@@ -4,6 +4,7 @@ import { COLORS, FONT_DISPLAY, FONT_BODY, readable } from "../theme";
 import { IconParliament, IconCabinet, IconDevolved, IconTransport, IconCouncil, IconHome, IconGroup } from "./icons";
 import { NATIONS, TIERS, VOTE_FOR, CHECKS, WHO_TO_CONTACT, contactAnswer, SCENARIOS, scenarioSteps, YOU, visibleTierKeys, linkBetween, flowDown, electedAt } from "../data/governmentTiers";
 import "../tiers.css";
+import { toCss } from "../lib/zoom";
 
 const SECTION_COLOR = "#1E3A6E";
 const DWELL_MS = 3800;
@@ -123,11 +124,11 @@ function VoteRun() {
       const lane = you?.querySelector(".tier-vl");
       if (!first || !you || !lane) { setRun(null); return; }
       const base = stack.getBoundingClientRect();
-      const mid = (el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2 - base.top; };
+      const mid = (el) => { const r = el.getBoundingClientRect(); return toCss(r.top + r.height / 2 - base.top); };
       const l = lane.getBoundingClientRect();
       const top = mid(first) - 1.5;
       const h = Math.max(0, mid(you) - top);
-      const x = l.left + l.width / 2 - base.left - 1.5;
+      const x = toCss(l.left + l.width / 2 - base.left) - 1.5;
       setRun((o) => (o && Math.abs(o.h - h) < 0.5 && Math.abs(o.top - top) < 0.5 && Math.abs(o.x - x) < 0.5 ? o : { x, top, h }));
     };
     measure();

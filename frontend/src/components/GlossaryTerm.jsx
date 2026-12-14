@@ -5,6 +5,7 @@ import { m as motion, AnimatePresence } from "motion/react";
 import { COLORS, FONT_BODY } from "../theme";
 import { findGlossaryEntry } from "../data/glossaryTerms";
 import { GlossBlockedContext } from "../glossJsx/blockContext";
+import { toCss } from "../lib/zoom";
 
 // Kept out of shared.jsx deliberately — shared.jsx is eagerly bundled
 // (Home and Sidebar, the two pages that load before any code-splitting
@@ -76,13 +77,15 @@ export function GlossaryTerm({ term, children }) {
     const gap = 8;
     const width = popover.offsetWidth;
     const height = popover.offsetHeight;
-    const first = rects[0];
-    const last = rects[rects.length - 1];
-    const roomBelow = window.innerHeight - last.bottom - gap - margin;
+    // measured on screen, then written as styles, so turned into the page's own pixels first
+    const css = (r) => ({ top: toCss(r.top), bottom: toCss(r.bottom), left: toCss(r.left), width: toCss(r.width) });
+    const first = css(rects[0]);
+    const last = css(rects[rects.length - 1]);
+    const roomBelow = toCss(window.innerHeight) - last.bottom - gap - margin;
     const roomAbove = first.top - gap - margin;
     const above = height > roomBelow && roomAbove > roomBelow;
     const anchor = above ? first : last;
-    const left = Math.max(margin, Math.min(anchor.left + anchor.width / 2 - width / 2, window.innerWidth - margin - width));
+    const left = Math.max(margin, Math.min(anchor.left + anchor.width / 2 - width / 2, toCss(window.innerWidth) - margin - width));
     const top = Math.max(margin, above ? anchor.top - gap - height : anchor.bottom + gap);
     setPos((p) => (p.left === left && p.top === top && p.above === above ? p : { left, top, above }));
   }, []);
@@ -155,8 +158,8 @@ export function GlossaryTerm({ term, children }) {
               transition={{ duration: 0.15 }}
               style={{
                 position: "fixed", zIndex: 2000, top: pos.top, left: pos.left, pointerEvents: "none",
-                display: "block", width: "max-content", maxWidth: "min(300px, calc(100vw - 24px))",
-                maxHeight: "calc(100dvh - 24px)", overflowY: "auto",
+                display: "block", width: "max-content", maxWidth: "min(300px, calc(calc(100vw / var(--ui-zoom, 1)) - 24px))",
+                maxHeight: "calc(calc(100dvh / var(--ui-zoom, 1)) - 24px)", overflowY: "auto",
                 background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 10,
                 padding: "10px 13px", boxShadow: "0 10px 28px rgba(0,0,0,0.3)", textAlign: "left",
               }}

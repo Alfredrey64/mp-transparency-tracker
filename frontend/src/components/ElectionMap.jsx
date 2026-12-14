@@ -62,7 +62,7 @@ export default function ElectionMap({ seats, flat, paint, selected, onSelect, la
 
   return (
     <div style={{ position: "relative", background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 16, padding: 8 }}>
-      <ScrollBox attach={g.attachScroller} {...scrollRegion("Map, scrollable")} style={{ overflow: "auto", maxHeight: compact ? 360 : "min(78vh, 760px)", borderRadius: 12, touchAction: "pan-x pan-y", WebkitTouchCallout: "none", WebkitUserSelect: "none", userSelect: "none" }}>
+      <ScrollBox attach={g.attachScroller} {...scrollRegion("Map, scrollable")} style={{ overflow: "auto", maxHeight: compact ? 360 : "min(calc(78vh / var(--ui-zoom, 1)), 760px)", borderRadius: 12, touchAction: "pan-x pan-y", WebkitTouchCallout: "none", WebkitUserSelect: "none", userSelect: "none" }}>
         <svg
           role="img"
           aria-label={label}

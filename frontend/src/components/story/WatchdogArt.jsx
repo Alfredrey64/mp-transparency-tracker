@@ -4,6 +4,7 @@ import { useReducedMotion } from "motion/react";
 import { useGo } from "./useGo";
 import { lowData } from "../../lib/lowData";
 import "../../watchdog.css";
+import { toCss } from "../../lib/zoom";
 
 // The picture at the top of the Spending watchdog page: one thing travelling the whole route. Public money is spent, the Office checks where it went, MPs question the people responsible,
 // and the government replies in writing. The same small token changes into what each stage works with (a coin, then a report, then a question, then a letter) and moves from station to
@@ -42,7 +43,7 @@ export default function WatchdogLoop({ stops, why, label, closing }) {
     const box = t.getBoundingClientRect();
     setPos(badges.current.map((b) => {
       const r = b.getBoundingClientRect();
-      return { x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height / 2 };
+      return { x: toCss(r.left - box.left + r.width / 2), y: toCss(r.top - box.top + r.height / 2) };
     }));
   }, []);
   useLayoutEffect(() => {

@@ -32,6 +32,10 @@ import { currentRoute } from "./lib/route";
 import OfflineBanner from "./components/OfflineBanner";
 import { useT } from "./lib/useLang";
 import { glide } from "./lib/scrollBehavior";
+import { toCss } from "./lib/zoom";
+
+// The animation library measures on screen and writes styles, so on a scaled page (lib/zoom.js) it is told to turn one kind of pixel into the other. Without this a sliding tab marker starts from the wrong place.
+const pagePoint = ({ x, y }) => ({ x: toCss(x), y: toCss(y) });
 
 // Framer Motion's animation engine is fetched after the first paint instead of with the page: its components start as plain elements and begin moving once it arrives.
 const loadMotionFeatures = () => import("./motionFeatures.js").then((mod) => mod.default);
@@ -179,7 +183,7 @@ function ExplainerView({ page: Page }) {
 // While a page's code is on its way the footer must stay below the fold: a short placeholder left it half way up the screen, and it then jumped down
 // when the page arrived (the layout shift Lighthouse measured at 0.2 to 0.3).
 function PageLoadingFallback() {
-  return <div className="page-loading" style={{ minHeight: "100vh" }}><Loading /></div>;
+  return <div className="page-loading" style={{ minHeight: "calc(100vh / var(--ui-zoom, 1))" }}><Loading /></div>;
 }
 
 // The "More in this section" links and the page's foot sit under the page, so while its figures are still arriving they used to show right under the
@@ -609,7 +613,7 @@ export default function App() {
 
   return (
     <LazyMotion features={loadMotionFeatures} strict>
-    <MotionConfig reducedMotion={display.calm ? "always" : "user"}>
+    <MotionConfig reducedMotion={display.calm ? "always" : "user"} transformPagePoint={pagePoint}>
     <GuideKeyContext.Provider value={guideKeyFor(view, viewParam)}>
     <div className="mp-app-shell" style={{ display: "flex", flexDirection: "column", background: COLORS.paper, fontFamily: FONT_BODY, "--hemicycle": HEMICYCLE }}>
       <button type="button" className="skip-link" onClick={() => { mainRef.current?.focus(); mainRef.current?.scrollIntoView?.(); }}>{t("Skip to main content")}</button>
@@ -619,7 +623,7 @@ export default function App() {
       <ActiveHeader view={view} onNavigate={handleNavigate} onSelectPolitician={handleViewProfile} />
       {/* The content area is always at least a screen tall, so the footer starts below the first screen. On a slow connection a short, still-loading page would otherwise
             show the footer, which then jumped down the moment the list or table arrived. */}
-      <div style={{ flex: 1, minWidth: 0, width: "100%", minHeight: "100dvh" }}>
+      <div style={{ flex: 1, minWidth: 0, width: "100%", minHeight: "calc(100dvh / var(--ui-zoom, 1))" }}>
         {/* The new page fades in straight away. It used to wait for the old
             one to fade out first, which added a visible pause to every click. */}
         <main

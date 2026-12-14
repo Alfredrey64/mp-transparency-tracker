@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 // Teacher mode's presenter must never move anything when you click Next, Back or answer a question: the picture, the words and the buttons
 // stay exactly where they were from the first slide to the last, on a phone and on a large screen.
-for (const [name, viewport, touch] of [["phone", { width: 390, height: 844 }, true], ["laptop", { width: 1366, height: 768 }, false], ["desktop", { width: 1920, height: 1080 }, false]]) {
+for (const [name, viewport, touch] of [["phone", { width: 390, height: 844 }, true], ["laptop", { width: 1366, height: 768 }, false], ["desktop", { width: 1920, height: 1080 }, false], ["ultrawide", { width: 3440, height: 1440 }, false]]) {
   test.describe(name, () => {
     test.use({ viewport, hasTouch: touch, isMobile: touch });
 
@@ -21,6 +21,12 @@ for (const [name, viewport, touch] of [["phone", { width: 390, height: 844 }, tr
       });
       const first = await boxes();
       expect(first.wide, "the page scrolls sideways").toBe(false);
+      // The presenter hides whatever does not fit, so a panel pushed off the side does not make the page scroll: each is checked to be on the screen.
+      for (const part of ["stage", "caption", "back", "top"]) {
+        const [x, , width] = first[part].split(",").map(Number);
+        expect(x, `the ${part} starts on the screen`).toBeGreaterThanOrEqual(-1);
+        expect(x + width, `the ${part} ends on the screen`).toBeLessThanOrEqual(viewport.width + 1);
+      }
 
       let steps = 0;
       let voted = false;
