@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-13T18:40:08.289Z",
-  "succeededCount": 64,
+  "generatedAt": "2026-12-14T20:13:46.510Z",
+  "succeededCount": 63,
   "totalCount": 64,
   "sources": [
     {
@@ -157,7 +157,7 @@
     },
     {
       "label": "Statutory instruments",
-      "succeeded": true
+      "succeeded": false
     },
     {
       "label": "Backbench bills and early day motions",
