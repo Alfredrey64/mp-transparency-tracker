@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { COLORS, FONT_BODY, numeric, readable, solid } from "../theme";
+import { COLORS, FONT_BODY, numeric, readable, solid, TEXT_WIDTH } from "../theme";
 import { card, cardTitle, pillStyle } from "../lib/onsStyles";
 import { scrollRegion } from "../lib/a11y";
 import { GOVERNMENTS } from "../data/governments";
@@ -16,7 +16,7 @@ import Loading from "./Loading";
 // Your pay through the years: what a person on a given salary would have paid in income tax and National Insurance under each year's rules since
 // 1990. By default the pay is held at the same buying power, so the chart shows what the tax system did, not what inflation did to the salary.
 
-const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 780 };
+const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH };
 const label = { display: "block", fontFamily: FONT_BODY, fontSize: 13, fontWeight: 700, color: COLORS.ink, marginBottom: 6 };
 const PRESETS = [20000, 30000, 50000, 100000];
 const money = (v) => `£${Math.round(v).toLocaleString("en-GB")}`;

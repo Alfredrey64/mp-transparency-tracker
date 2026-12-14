@@ -15,7 +15,7 @@ const list = { margin: "10px 0 0", paddingLeft: 20, display: "grid", gap: 8 };
 
 export default function Corrections({ onNavigate }) {
   return (
-    <div style={{ maxWidth: 1000, margin: "0 auto", padding: PAGE_PADDING }}>
+    <div style={{ maxWidth: 840, margin: "0 auto", padding: PAGE_PADDING }}>
       <PageHeader
         icon={IconMail}
         accent="#B4532A"

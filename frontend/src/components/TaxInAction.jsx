@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, solid } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, solid, TEXT_WIDTH } from "../theme";
 import { getTax, todayIso } from "../lib/taxRates";
 import { buildCards } from "../lib/taxInAction";
 import { pillStyle } from "../lib/onsStyles";
@@ -49,7 +49,7 @@ export default function TaxInAction({ now, onPick }) {
         <h2 id="h-tax-action" style={{ fontFamily: FONT_DISPLAY, fontSize: 19, fontWeight: 700, color: COLORS.ink, margin: 0 }}>What these rates mean in pounds</h2>
         <button type="button" onClick={() => setRun((n) => n + 1)} style={{ ...pillStyle(false), fontSize: 13 }}>Play again</button>
       </div>
-      <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "8px 0 0", maxWidth: 780 }}>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "8px 0 0", maxWidth: TEXT_WIDTH }}>
         A rate is easier to feel against an amount. Each block below is £100 (or a fill-up, or a year), and the coloured squares are what goes in tax.
       </p>
       <div className="txa-cards" key={Math.max(run, 1)}>{/* not re-keyed when the section first scrolls into view (the fill starts from data-run), only on "Play again", so a button is never swapped out from under a tap */}

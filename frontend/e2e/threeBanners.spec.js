@@ -1,4 +1,8 @@
+import fs from "node:fs";
 import { test, expect } from "@playwright/test";
+
+// The register's counts are read from the saved file, so adding a registration does not break the test.
+const FIRS = JSON.parse(fs.readFileSync(new URL("../src/data/firsRegister.json", import.meta.url), "utf8"));
 
 // The banners that each have a picture of their own: the budget map on Spending by department, the campaign spending receipt on Election spending, and the case file and register
 // wall on Foreign influence. Motion is switched off so each is read in its finished state.
@@ -29,8 +33,8 @@ test("the foreign influence banner walks the four steps and shows one sheet for 
   await page.goto("/foreignInfluence");
   const banner = page.getByRole("region", { name: "At a glance" });
   await expect(banner.locator(".hx-rail li")).toHaveCount(4);
-  await expect(banner.getByRole("img", { name: /21 entries on the public register, 2 of which do not display who registered/ })).toBeVisible();
-  await expect(banner.locator(".hx-sheet")).toHaveCount(21);
+  await expect(banner.getByRole("img", { name: new RegExp(`${FIRS.total} entries on the public register, ${FIRS.nameNotDisplayed} of which do not display who registered`) })).toBeVisible();
+  await expect(banner.locator(".hx-sheet")).toHaveCount(FIRS.total);
   await expect(banner.locator(".hx-held")).toContainText("not counted");
 });
 

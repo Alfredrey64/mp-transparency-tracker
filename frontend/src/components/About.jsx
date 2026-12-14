@@ -12,7 +12,7 @@ const link = { color: COLORS.ink, fontWeight: 700 };
 
 export default function About({ onNavigate }) {
   return (
-    <div style={{ maxWidth: 1000, margin: "0 auto", padding: PAGE_PADDING }}>
+    <div style={{ maxWidth: 840, margin: "0 auto", padding: PAGE_PADDING }}>
       <PageHeader
         icon={IconAbout}
         accent="#2F6DB5"

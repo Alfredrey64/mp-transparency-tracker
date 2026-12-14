@@ -6,7 +6,7 @@ import { concentrationMeaning } from "../lib/moneyMeaning";
 import { everydayShort } from "../lib/everyday";
 import { m as motion, AnimatePresence } from "motion/react";
 import { supabase } from "../supabaseClient";
-import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING } from "../theme";
+import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, TEXT_WIDTH } from "../theme";
 import { getDonorSector, sectorColor, donorSectorMetadata, industryOf, labelSource } from "../lib/donorSectors";
 import { partyColour, formatDate } from "../lib/format";
 import { donorKey, bestSpelling } from "../lib/donorIdentity";
@@ -514,7 +514,7 @@ function EducationSection() {
       <h2 style={{ fontFamily: FONT_DISPLAY, fontSize: 23, color: COLORS.ink, marginBottom: 8 }}>
         Money & Influence in Parliament, Explained
       </h2>
-      <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft, marginTop: 0, marginBottom: 18, maxWidth: 760 }}>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft, marginTop: 0, marginBottom: 18, maxWidth: TEXT_WIDTH }}>
         Before the numbers: what these words actually mean, who regulates them, and why they're politically sensitive
         enough to have their own transparency rules.
       </p>

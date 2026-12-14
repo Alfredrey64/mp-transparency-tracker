@@ -5,7 +5,7 @@ import WhatThisMeans from "./WhatThisMeans";
 import { partyConcentrationMeaning } from "../lib/moneyMeaning";
 import { m as motion, AnimatePresence } from "motion/react";
 import { supabase } from "../supabaseClient";
-import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, readable } from "../theme";
+import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, readable, TEXT_WIDTH } from "../theme";
 import { getDonorSector, sectorColor, donorSectorMetadata, industryOf } from "../lib/donorSectors";
 import { getDonorProfile, publicFundDescription } from "../lib/donorProfiles";
 import { donorKey, bestSpelling } from "../lib/donorIdentity";
@@ -482,7 +482,7 @@ function PartyFinanceRulesSection() {
       <h2 style={{ fontFamily: FONT_DISPLAY, fontSize: 21, color: COLORS.ink, marginBottom: 4 }}>
         How Party Funding Is Actually Regulated
       </h2>
-      <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft, marginTop: 0, marginBottom: 18, maxWidth: 760 }}>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft, marginTop: 0, marginBottom: 18, maxWidth: TEXT_WIDTH }}>
         A quick, straightforward guide to the rules behind the numbers below, set out in the Political Parties,
         Elections and Referendums Act 2000 (as amended), and enforced by the Electoral Commission.
       </p>

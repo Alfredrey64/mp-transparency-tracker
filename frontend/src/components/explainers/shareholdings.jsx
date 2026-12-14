@@ -24,7 +24,7 @@ const HEAD = {
   subtitle: "MPs and peers must declare the shares and investments they hold above a set size. This page puts both Houses' registers in one place, so you can look up a company, or a person.",
   icon: IconShares,
   look: "vivid",
-  checked: "10 December 2026", // the two Houses' rules below are hand-written, so the weekly content check asks for them to be read again after 60 days
+  checked: "14 December 2026", // the two Houses' rules below are hand-written, so the weekly content check asks for them to be read again after 60 days
 };
 
 const n = (v) => Number(v ?? 0).toLocaleString("en-GB");
@@ -68,8 +68,8 @@ function build(view, file) {
       blocks: [
         { node: <RuleGates lordsKinds={LORDS_RULES} /> },
         { cards: [
-          { title: "MPs: the Commons register", text: "An MP must register a shareholding of more than 15% of a company's issued share capital, and any other shareholding worth more than £70,000. The register records which of the two applies to each entry. An MP may also have to declare a holding of a partner or dependent child.", colour: "#2C7DA0" },
-          { title: "Peers: the Lords register", text: "A peer must register a shareholding that gives a controlling interest, or one that does not but is worth more than £100,000. They must also register private equity worth more than £100,000 or more than 10% of the fund, and a company bond or other debt worth more than £100,000. Holdings of a spouse, partner or dependent child count, as do share options and some trusts.", colour: "#7B5BD6" },
+          { title: "MPs: the Commons register", text: "An MP must register a shareholding of more than 15% of a company's issued share capital, and any other shareholding worth more than £70,000. The register records which of the two applies to each entry. Shares an MP holds with, or on behalf of, a spouse, partner or dependent child count too.", colour: "#2C7DA0" },
+          { title: "Peers: the Lords register", text: "A peer must register a shareholding that gives a controlling interest, or one that does not but is worth more than £100,000. They must also register private equity worth more than £100,000 or more than 10% of the fund, and a company bond or other debt worth more than £100,000. Holdings a peer has jointly with, or on behalf of, a spouse, partner or dependent child count, as do share options and some trusts.", colour: "#7B5BD6" },
           { title: "What neither register shows", text: "The value of a holding, or the percentage of a company that is owned. The Lords Guide says these are not registrable, and the Commons register does not give them either. Holdings below a House's threshold are not declared, and in the Lords neither are government bonds (gilts) nor holdings in a blind trust. So no entry does not mean no shares.", colour: "#3F7D5C" },
         ] },
         { note: "A count on this page is a count of members who have declared a holding, never an amount of money. Holdings that the register marks as ended are left out of the counts here, and can be added back in the list below." },

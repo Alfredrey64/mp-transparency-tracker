@@ -1,5 +1,5 @@
 // The small building blocks of the Your Council page: cards, headings, stat tiles, chips and bars.
-import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, readable } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, readable, TEXT_WIDTH } from "../theme";
 import "../ycards.css";
 import CountUp from "./CountUp";
 import { fmt, signed, scrollToId } from "./councilsUi";
@@ -21,7 +21,7 @@ export function SectionHead({ kicker, title, blurb, accent = COLORS.accent }) {
         {kicker}
       </div>
       <h2 style={{ fontFamily: FONT_DISPLAY, fontSize: "clamp(22px, 3.4vw, 30px)", color: COLORS.ink, margin: "10px 0 0", letterSpacing: "-0.015em", lineHeight: 1.15 }}>{title}</h2>
-      {blurb && <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft, lineHeight: 1.6, margin: "8px 0 0", maxWidth: 680 }}>{blurb}</p>}
+      {blurb && <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft, lineHeight: 1.6, margin: "8px 0 0", maxWidth: TEXT_WIDTH }}>{blurb}</p>}
     </div>
   );
 }

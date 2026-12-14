@@ -1,6 +1,6 @@
 /** @jsxImportSource react */
 import { useEffect, useRef, useState } from "react";
-import { COLORS, FONT_BODY, PAGE_PADDING, readable, solid } from "../theme";
+import { COLORS, FONT_BODY, PAGE_PADDING, readable, solid, TEXT_WIDTH } from "../theme";
 import { PageHeader } from "./shared";
 import { IconWhoStands } from "./icons";
 import { card, cardTitle } from "../lib/onsStyles";
@@ -18,7 +18,7 @@ import "../myballot.css";
 const ACCENT = "#7A5AF0";
 const ink = readable(ACCENT);
 const field = { fontFamily: FONT_BODY, fontSize: 16, padding: "11px 14px", borderRadius: 12, border: `1.5px solid ${COLORS.hairline}`, background: COLORS.paper, color: COLORS.ink, width: "100%", boxSizing: "border-box" };
-const para = { fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 720 };
+const para = { fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH };
 const initials = (name) => {
   const w = String(name).split(/\s+/).filter(Boolean);
   return ((w[0]?.[0] ?? "") + (w.length > 1 ? w[w.length - 1][0] : "")).toUpperCase();
@@ -225,7 +225,7 @@ export default function MyBallot() {
         )}
       </div>
 
-      <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 28, maxWidth: 780 }}>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 28, maxWidth: TEXT_WIDTH }}>
         {t("Lists come from Democracy Club's open data, built by volunteers from the official notices of who has been nominated, and they can lag behind those notices. Check the notice on your council's website before polling day.")}{" "}
         {t("To vote, you need to be registered:")} <a href="#/howtovote" style={{ color: COLORS.inkSoft }}>{t("How to vote")}</a>.
       </p>

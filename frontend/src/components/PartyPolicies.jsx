@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { m as motion, AnimatePresence } from "motion/react";
 import { supabase } from "../supabaseClient";
-import { COLORS, FONT_DISPLAY, FONT_BODY, FONT_MONO, PAGE_PADDING, readable, chip } from "../theme";
+import { COLORS, FONT_DISPLAY, FONT_BODY, FONT_MONO, PAGE_PADDING, readable, chip, TEXT_WIDTH } from "../theme";
 import { partyColour } from "../lib/format";
 import { isTrackedParty, findManifesto } from "../data/partyManifestos";
 import { PageHeader } from "./shared";
@@ -116,7 +116,7 @@ export default function PartyPolicies({ param }) {
 
       <section aria-labelledby="h-each-party">
         <h2 id="h-each-party" style={{ fontFamily: FONT_DISPLAY, fontSize: "clamp(22px, 4vw, 28px)", fontWeight: 700, color: COLORS.ink, margin: 0, letterSpacing: "-0.01em" }}>Each party's big promises</h2>
-        <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 700 }}>
+        <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH }}>
           The headline pledges from each party's 2024 manifesto. Open a party for the full list and a link to the manifesto itself.
         </p>
         {parties === null ? (

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { m as motion, useReducedMotion } from "motion/react";
-import { COLORS, FONT_BODY, PAGE_PADDING, readable } from "../theme";
+import { COLORS, FONT_BODY, PAGE_PADDING, readable, TEXT_WIDTH } from "../theme";
 import { PageHeader } from "./shared";
 import { IconAsk, IconSearch, IconCoin, IconHouse, IconHealth, IconBriefcase, IconBudget, IconMigration, IconLeaf, IconMortarboard, IconDefence } from "./icons";
 import { ANSWERS, ANSWER_TOPICS, answerById } from "../data/answers";
@@ -118,7 +118,7 @@ function AnswerCard({ answer }) {
         <div style={{ display: "inline-flex", alignItems: "center", gap: 7, fontFamily: FONT_BODY, fontSize: 12.5, fontWeight: 700, color: readable(ACCENT) }}><span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 24, height: 24, borderRadius: 8, background: `${ACCENT}1f` }}><TopicIcon size={14} /></span>{answer.topic}</div>
         <h2 id="h-answer" style={{ ...cardTitle, fontSize: "clamp(22px, 4vw, 30px)", margin: "4px 0 14px" }}>{answer.question}</h2>
         <div style={{ fontFamily: FONT_BODY, fontSize: 12.5, fontWeight: 700, color: COLORS.inkSoft, marginBottom: 4 }}>In short</div>
-        <p style={{ fontFamily: FONT_BODY, fontSize: 16.5, lineHeight: 1.6, color: COLORS.ink, margin: 0, maxWidth: 760 }}>{answer.short}</p>
+        <p style={{ fontFamily: FONT_BODY, fontSize: 16.5, lineHeight: 1.6, color: COLORS.ink, margin: 0, maxWidth: TEXT_WIDTH }}>{answer.short}</p>
         <div style={{ marginTop: 16 }}><EmbedButton spec={{ kind: "answer", id: answer.id }} title={answer.question} /></div>
       </section>
 

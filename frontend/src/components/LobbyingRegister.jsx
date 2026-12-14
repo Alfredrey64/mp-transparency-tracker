@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { Why, Chapter, Show, Pull, Cards } from "./story/Kit";
 import CountUp from "./CountUp";
 import { TwoRoutes, Iceberg } from "./story/LobbyArt";
-import { COLORS, FONT_BODY, readable } from "../theme";
+import { COLORS, FONT_BODY, readable, TEXT_WIDTH } from "../theme";
 import { PageHeader } from "./shared";
 import { GlossaryTerm } from "./GlossaryTerm";
 import { useGo } from "./story/useGo";
@@ -158,7 +158,7 @@ function RegisterSearch() {
   }, [query]);
   return (
     <div>
-      <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft, lineHeight: 1.65, margin: "0 0 16px", maxWidth: 760 }}>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft, lineHeight: 1.65, margin: "0 0 16px", maxWidth: TEXT_WIDTH }}>
         A copy of the official register, refreshed every week from the Registrar's own download. It shows who's registered, not who they lobbied for or when. Where a
         firm's general practice area is well-established public knowledge it is shown under the name: a broad category only, not a claim about a client or issue.
         Most firms are smaller consultancies this site can't confidently categorise, so they're left unlabelled rather than guessed at.

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, solid } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, solid, TEXT_WIDTH } from "../theme";
 import { card, cardTitle, pillStyle } from "../lib/onsStyles";
 import { scrollRegion } from "../lib/a11y";
 import { GOVERNMENTS } from "../data/governments";
@@ -13,7 +13,7 @@ import ChangeList from "./TaxChangeList";
 // does not say which government did better: how many changes were made depends on which rates we follow, and many rates move because of
 // events rather than choices.
 
-const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 780 };
+const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH };
 const yr = (iso) => iso.slice(0, 4);
 const partyColour = (p) => (p === "l" ? PARTY_GROUPS.l.colour : PARTY_GROUPS.c.colour);
 

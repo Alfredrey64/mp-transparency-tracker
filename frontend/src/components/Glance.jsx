@@ -1,4 +1,4 @@
-import { COLORS, FONT_BODY, FONT_DISPLAY, chip } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, chip, TEXT_WIDTH } from "../theme";
 import { card } from "../lib/onsStyles";
 
 // Two small pictures for the top of a list page: a bar divided into shares (who won, why people left) and columns by year. Both grow into
@@ -11,7 +11,7 @@ export function GlanceCard({ id, title, lead, children, style }) {
   return (
     <section aria-labelledby={id} style={{ ...card, marginTop: 20, ...style }}>
       <h2 id={id} style={{ fontFamily: FONT_DISPLAY, fontSize: 21, fontWeight: 700, letterSpacing: "-0.01em", color: COLORS.ink, margin: 0 }}>{title}</h2>
-      {lead && <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 680 }}>{lead}</p>}
+      {lead && <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH }}>{lead}</p>}
       <div style={{ marginTop: 16 }}>{children}</div>
     </section>
   );

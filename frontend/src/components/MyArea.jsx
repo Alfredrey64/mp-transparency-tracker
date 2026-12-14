@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { PartyHemicycle } from "./PartyHemicycle";
 import { supabase } from "../supabaseClient";
-import { COLORS, FONT_BODY, PAGE_PADDING } from "../theme";
+import { COLORS, FONT_BODY, PAGE_PADDING, TEXT_WIDTH } from "../theme";
 import { partyColour } from "../lib/format";
 import { PageHeader } from "./shared";
 import { IconPinHome, IconSearch, IconCouncil, IconVote, IconCalendar, IconPetition } from "./icons";
@@ -275,7 +275,7 @@ export default function MyArea({ param = null }) {
         </>
       )}
       {state.status === "ready" && <Dashboard data={state.data} onForget={forget} view={view} onView={pickView} />}
-      <p style={{ fontFamily: FONT_BODY, fontSize: 12, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 26, maxWidth: 760 }}>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 12, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 26, maxWidth: TEXT_WIDTH }}>
         Constituency and ward names come from postcodes.io (Ordnance Survey and ONS open data). Councils and councillors come from Open Council Data UK, and regional figures from the Office for National Statistics.
       </p>
     </div>

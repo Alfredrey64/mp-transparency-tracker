@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, solid } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, solid, TEXT_WIDTH } from "../theme";
 import { card, cardTitle, pillStyle } from "../lib/onsStyles";
 import { scrollRegion } from "../lib/a11y";
 import { GROUPS } from "../lib/electionHistory";
@@ -11,7 +11,7 @@ import { Reveal } from "./Motion";
 
 // Pick a national figure and see how it moved under each government since 1945. The figures are the ONS series from the Britain in numbers pages.
 
-const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 760 };
+const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH };
 const years = (g) => `${g.from.slice(0, 4)} to ${g.to ? g.to.slice(0, 4) : "now"}`;
 
 export default function MetricExplorer({ selectedId, onSelect }) {

@@ -1,8 +1,8 @@
-import { COLORS, FONT_BODY } from "../theme";
+import { COLORS, FONT_BODY, TEXT_WIDTH } from "../theme";
 
 // Styles and helpers shared by the issue pages (see components/insight.jsx).
 
-export const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 780 };
+export const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH };
 export const strong = { color: COLORS.ink };
 
 // Points for LineChart from a list of years and values. `offset` puts a financial year (April to March) a quarter of the way into its first calendar year.

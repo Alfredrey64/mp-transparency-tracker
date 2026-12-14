@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { COLORS, FONT_BODY, PAGE_PADDING, readable } from "../theme";
+import { COLORS, FONT_BODY, PAGE_PADDING, readable, TEXT_WIDTH } from "../theme";
 import { loadCouncilDetail } from "../lib/councilDetail";
 import { LoadFailedNote } from "./LoadFailedNote";
 import PageGuide from "./PageGuide";
@@ -76,7 +76,7 @@ export default function Councils({ param }) {
           ) : (
             <Overview data={data} />
           )}
-          <p style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, lineHeight: 1.6, marginTop: 28, maxWidth: 800 }}>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, lineHeight: 1.6, marginTop: 28, maxWidth: TEXT_WIDTH }}>
             Councillors, parties and election dates come from{" "}
             <a href="https://opencouncildata.co.uk" target="_blank" rel="noreferrer" style={{ color: COLORS.accentText, fontWeight: 600 }}>Open Council Data UK</a>{" "}
             (CC BY-SA 4.0), updated after each round of elections. Council control and changes of hands are worked out from each council's seats. Parish and town councils, and ward-by-ward election results, aren't included. By-elections can change a council between updates.

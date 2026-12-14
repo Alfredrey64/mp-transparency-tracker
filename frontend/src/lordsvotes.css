@@ -52,7 +52,7 @@
 .lv-side:last-child .lv-bar-line { transform-origin: right; }
 [data-go="1"] .lv-bar-line { transform: none; }
 .lv-bar-line i { display: block; min-width: 2px; }
-.lv-quiet, .lv-notes { margin: 14px 0 0; font: 400 14px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); max-width: 820px; }
+.lv-quiet, .lv-notes { margin: 14px 0 0; font: 400 14px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .lv-notes { margin-top: 24px; padding: 12px 16px; border-radius: 12px; background: var(--c-paper); border-left: 4px solid #A9701F; }
 .lv-quiet strong, .lv-notes strong { color: var(--c-ink); }
 @keyframes lvIn { from { opacity: 0; transform: translateY(14px); } }

@@ -5,7 +5,7 @@ import WhatThisMeans from "./WhatThisMeans";
 import { describeAgainst } from "../lib/interpret";
 import { supabase } from "../supabaseClient";
 import { fetchAllRows } from "../lib/supabasePagination";
-import { COLORS, FONT_BODY, PAGE_PADDING, numeric, readable } from "../theme";
+import { COLORS, FONT_BODY, PAGE_PADDING, numeric, readable, TEXT_WIDTH } from "../theme";
 import { counted, partyColour } from "../lib/format";
 import PartyChangeNote from "./PartyChangeNote";
 import { seatKey, ordinal } from "../lib/constituency";
@@ -298,7 +298,7 @@ export default function ConstituencyHub({ seat, onSelectPolitician }) {
               </button>
             ))}
           </div>
-          <p style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, lineHeight: 1.6, margin: "10px 0 0", maxWidth: 720 }}>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, lineHeight: 1.6, margin: "10px 0 0", maxWidth: TEXT_WIDTH }}>
             {mode.blurb}
             {mode.needsVotes && !rebels ? " Loading the votes…" : ""}
           </p>
@@ -357,7 +357,7 @@ export default function ConstituencyHub({ seat, onSelectPolitician }) {
             </div>
           </div>
 
-          <p style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, lineHeight: 1.6, marginTop: 22, maxWidth: 760 }}>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, lineHeight: 1.6, marginTop: 22, maxWidth: TEXT_WIDTH }}>
             Seats are placed by hand to stay close to where they really are, so the shape is a rough outline of the UK, not a true map, and distances aren't to scale. Layout from Open
             Innovations' hexagon maps (MIT licence). Results are the 2024 general election; MPs and parties are today's.
           </p>

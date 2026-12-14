@@ -1,6 +1,6 @@
 import { memo, useMemo, useState } from "react";
 import { m as motion, useReducedMotion } from "motion/react";
-import { COLORS, FONT_BODY, numeric, readable } from "../theme";
+import { COLORS, FONT_BODY, numeric, readable, TEXT_WIDTH } from "../theme";
 import { periodLabel, periodToT } from "../lib/onsFormat";
 import { monthlyPayment } from "../lib/mortgage";
 import { card, cardTitle } from "../lib/onsStyles";
@@ -49,7 +49,7 @@ function MortgageCard({ points, accent }) {
     >
       <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 5, background: `${accent}` }} />
       <h2 id="h-mortgage-cost" style={cardTitle}>What a mortgage costs each month</h2>
-      <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.55, color: COLORS.ink, margin: "10px 0 18px", maxWidth: 760 }}>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.55, color: COLORS.ink, margin: "10px 0 18px", maxWidth: TEXT_WIDTH }}>
         Choose a loan and see the monthly repayment at today's two-year fixed rate, and at other points in the past. It shows how much of a difference the rate makes.
       </p>
 

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { m as motion, AnimatePresence } from "motion/react";
-import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, readable } from "../theme";
+import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, readable, TEXT_WIDTH } from "../theme";
 import { PageHeader } from "./shared";
 import { IconBudget } from "./icons";
 
@@ -47,7 +47,7 @@ export default function GovernmentBudget({ embedded = false }) {
         />
       )}
       {embedded && (
-        <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.6, color: COLORS.inkSoft, margin: "0 0 4px", maxWidth: 780 }}>
+        <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.6, color: COLORS.inkSoft, margin: "0 0 4px", maxWidth: TEXT_WIDTH }}>
           The UK public sector is due to spend about £1,368bn in 2025-26, roughly £48,000 per household. Tap any slice of the ring, or any category, to explore it.
         </p>
       )}

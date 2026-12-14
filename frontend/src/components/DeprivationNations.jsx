@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useDataFile } from "../lib/useDataFile";
 import { deprivationNations } from "../lib/dataFiles";
-import { COLORS, FONT_BODY, FONT_DISPLAY, numeric } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, TEXT_WIDTH } from "../theme";
 import { card, cardTitle, pillStyle } from "../lib/onsStyles";
 import { HowToRead, Row as Field, Segmented, SelectField } from "./DeprivationControls";
 import { KINDS } from "../data/deprivationKinds";
@@ -126,7 +126,7 @@ function List({ nation, data, domain, domainLabel }) {
   return (
     <section aria-labelledby={`h-${idBase}-areas`} className="regions-wrap" style={{ ...card, marginTop: 20 }}>
       <h2 id={`h-${idBase}-areas`} style={cardTitle}>Council by council, or seat by seat</h2>
-      <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.6, color: COLORS.inkSoft, margin: "6px 0 14px", maxWidth: 780 }}>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.6, color: COLORS.inkSoft, margin: "6px 0 14px", maxWidth: TEXT_WIDTH }}>
         Every council area and every Westminster constituency in {note.place}, from the most deprived to the least, for <strong style={{ color: COLORS.ink }}>{domainLabel.toLowerCase()}</strong>. The big figure says roughly how many of its {data.unit ?? "neighbourhoods"} are in the most deprived tenth of {note.place}: 1 in 10 would be a fair share. Tap one to see more.
       </p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))", gap: "12px 16px", marginBottom: 8, alignItems: "end" }}>
@@ -181,7 +181,7 @@ export default function DeprivationNations({ nation, kind: domain = "imd" }) {
       <section aria-labelledby={`h-dep-${nation}-what`} style={{ ...card, marginTop: 20, position: "relative", overflow: "hidden" }}>
         <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 5, background: `${ACCENT}` }} />
         <h2 id={`h-dep-${nation}-what`} style={cardTitle}>What this shows for {note.place}</h2>
-        <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.6, color: COLORS.ink, margin: "10px 0 0", maxWidth: 780 }}>{note.intro}</p>
+        <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.6, color: COLORS.ink, margin: "10px 0 0", maxWidth: TEXT_WIDTH }}>{note.intro}</p>
         <HowToRead place={note.place} counts={note.counts} unit={note.counts === "wards" ? "ward" : "neighbourhood"} />
         <details className="dep-more" style={{ maxWidth: 780, marginTop: 10 }}>
           <summary className="ons-tap" style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 700, color: COLORS.ink, cursor: "pointer", padding: "6px 0" }}>Three things to keep in mind</summary>
@@ -191,7 +191,7 @@ export default function DeprivationNations({ nation, kind: domain = "imd" }) {
 
       <section aria-labelledby={`h-dep-${nation}-bars`} className="regions-wrap" style={{ ...card, marginTop: 20, background: `${COLORS.paperCard}` }}>
         <h2 id={`h-dep-${nation}-bars`} style={cardTitle}>Where it is worst</h2>
-        <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.55, color: COLORS.ink, margin: "8px 0 16px", maxWidth: 800 }} aria-live="polite">
+        <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.55, color: COLORS.ink, margin: "8px 0 16px", maxWidth: TEXT_WIDTH }} aria-live="polite">
           <strong>{domainLabel}:</strong> in <strong>{ordered[0].name}</strong>, {oneIn(ordered[0].value)} of its {data.unit ?? "neighbourhoods"} ({f1(ordered[0].value)}) are in the most deprived tenth of {note.place}. That is {againstFair(ordered[0].value).text} a fair share (1 in 10), and the most of any council area. In <strong>{ordered.at(-1).name}</strong> it is {oneIn(ordered.at(-1).value)} ({f1(ordered.at(-1).value)}).
         </p>
         <CouncilBars areas={data.areas} domain={domain} place={note.place} />
@@ -199,7 +199,7 @@ export default function DeprivationNations({ nation, kind: domain = "imd" }) {
 
       <List nation={nation} data={data} domain={domain} domainLabel={domainLabel} />
 
-      <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 24, maxWidth: 800 }}>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 24, maxWidth: TEXT_WIDTH }}>
         Source: <a href={data.source.url} style={{ color: "inherit" }}>{data.source.name}</a>, published {data.source.published}. Shares are counted by {data.unit === "wards" ? "ward" : "neighbourhood"}, not by population. Contains public sector information licensed under the Open Government Licence v3.0.
       </p>
     </>

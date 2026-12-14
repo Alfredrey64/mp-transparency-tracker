@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { useDataFile } from "../lib/useDataFile";
 import { lordsVotes } from "../lib/dataFiles";
-import { COLORS, FONT_BODY, PAGE_PADDING } from "../theme";
+import { COLORS, FONT_BODY, PAGE_PADDING, TEXT_WIDTH } from "../theme";
 import { PageHeader } from "./shared";
 import { IconLordsVote } from "./icons";
 import { useGo } from "./story/useGo";
@@ -28,7 +28,7 @@ const fmt = (n) => Math.round(n).toLocaleString("en-GB");
 const brief = (note) => { const t = note.replace(/\s*The House divided:?\s*$/i, ""); return t.length > 150 ? `${t.slice(0, 147).replace(/\s+\S*$/, "")}...` : t; };
 const pct = (x, d = 1) => `${(x * 100).toFixed(d)}%`;
 const heading = { fontFamily: "'Figures', 'Newsreader', Georgia, serif", fontSize: 24, fontWeight: 700, color: COLORS.ink, margin: 0 };
-const lede = { fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 720 };
+const lede = { fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH };
 
 // What a Lords vote is, in three steps, with the latest real vote drawn under them.
 function Explainer({ latest }) {
@@ -326,7 +326,7 @@ export default function LordsVotes() {
             <Turnout data={data} view={view} />
           </section>
           <Unity parties={view.unity} quiet={view.quiet} />
-          <p className="lv-notes"><strong>Two things to keep in mind.</strong> A peer is counted as voting against their party when they take the opposite side to most of their party's peers on a whipped vote. And voting is not the same as attending: peers can be in the House without voting, and some vote remotely, so these figures count recorded votes, not days sat.</p>
+          <div className="lv-notes"><p style={{ margin: 0, maxWidth: TEXT_WIDTH }}><strong>Two things to keep in mind.</strong> A peer is counted as voting against their party when they take the opposite side to most of their party's peers on a whipped vote. And voting is not the same as attending: peers can be in the House without voting, and some vote remotely, so these figures count recorded votes, not days sat.</p></div>
           {view.defeats.length > 0 && (
             <section aria-labelledby="h-defeats" style={{ marginTop: 36 }}>
               <h2 id="h-defeats" style={heading}>When the government lost</h2>
@@ -341,7 +341,7 @@ export default function LordsVotes() {
             <ul className="lv-list">{view.divided.map((d) => <Division key={d.id} d={d} colours={view.colours} />)}</ul>
           </section>
           <Peers rows={view.rows} parties={view.parties} divisions={data.divisions} />
-          <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 28, maxWidth: 780 }}>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 28, maxWidth: TEXT_WIDTH }}>
             Source: <a href="https://lordsvotes-api.parliament.uk" target="_blank" rel="noreferrer" style={{ color: COLORS.accentText, fontWeight: 600 }}>Parliament's Lords Votes API</a>, updated {longDay(data.generatedAt)}. A party needs at least five peers voting in a division to have a line that day, and an even split has none.
           </p>
           <AiNote style={{ marginTop: 8, maxWidth: 780 }} />

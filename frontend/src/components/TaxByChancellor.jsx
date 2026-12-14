@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, solid } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, solid, TEXT_WIDTH } from "../theme";
 import { card, cardTitle, pillStyle } from "../lib/onsStyles";
 import { scrollRegion } from "../lib/a11y";
 import { CHANCELLORS } from "../data/chancellors";
@@ -11,7 +11,7 @@ import ChangeList from "./TaxChangeList";
 // Pick a Chancellor of the Exchequer and see the tax changes decided in their time and the main rates when they started and left. Only changes
 // where the Chancellor can be named with confidence are counted, so the list can be shorter than the real record.
 
-const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 780 };
+const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH };
 const yr = (iso) => iso.slice(0, 4);
 
 function diffText(unit, a, b) {

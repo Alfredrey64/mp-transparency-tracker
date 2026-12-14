@@ -1,6 +1,6 @@
 import { memo, useMemo, useState } from "react";
 import { m as motion } from "motion/react";
-import { COLORS, FONT_BODY, numeric } from "../theme";
+import { COLORS, FONT_BODY, numeric, TEXT_WIDTH } from "../theme";
 import LineChart from "./LineChart";
 import ChartActions from "./ChartActions";
 import { formatValue, formatAxis, stepDigits, sliceRange, periodLabel, periodToT } from "../lib/onsFormat";
@@ -132,7 +132,7 @@ function PlacesChart({ group, sector, series, range, real, deflator, showGovernm
     >
       <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 5, background: `${accent}` }} />
       <h2 id={`h-${group.id}`} style={cardTitle}>{group.title}</h2>
-      <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.55, color: COLORS.ink, margin: "10px 0 14px", maxWidth: 760 }}>{group.blurb}</p>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.55, color: COLORS.ink, margin: "10px 0 14px", maxWidth: TEXT_WIDTH }}>{group.blurb}</p>
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: "10px 16px", alignItems: "center", marginBottom: 12 }}>
         <div role="radiogroup" aria-label="How to show the places" style={{ display: "inline-flex", gap: 6 }}>
@@ -188,7 +188,7 @@ function PlacesChart({ group, sector, series, range, real, deflator, showGovernm
           animateIn
         />
       )}
-      <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.5, color: COLORS.inkSoft, margin: "8px 0 0" }}>{sentence}</p>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.5, color: COLORS.inkSoft, margin: "8px 0 0", maxWidth: TEXT_WIDTH }}>{sentence}</p>
 
       <h3 style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 700, color: COLORS.ink, margin: "22px 0 10px" }}>
         {indexed ? "Growth over the period shown, highest first" : "Latest figure, highest first"}

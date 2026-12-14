@@ -84,7 +84,10 @@ const files = [];
       try {
         const j = JSON.parse(fs.readFileSync(path.join(dir, e.name), "utf8"));
         const stamp = j && typeof j === "object" ? (j.fetchedAt ?? j.generatedAt ?? j.built ?? j.checked ?? null) : null;
-        files.push({ name: `${rel}${e.name}`, stamp: typeof stamp === "string" ? (/^\d{4}-\d{2}-\d{2}$/.test(stamp) ? `${stamp}T12:00:00Z` : stamp) : null });
+        const day = (s) => (typeof s === "string" ? (/^\d{4}-\d{2}-\d{2}$/.test(s) ? `${s}T12:00:00Z` : s) : null);
+        files.push({ name: `${rel}${e.name}`, stamp: day(stamp) });
+        // The NHS page's file has a part collected from a home computer, with a date of its own (scripts/build-health-data.mjs).
+        if (j?.regionsBuilt) files.push({ name: `${rel}${e.name}#regions`, stamp: day(j.regionsBuilt) });
       } catch { /* not a data file this check understands */ }
     }
   }

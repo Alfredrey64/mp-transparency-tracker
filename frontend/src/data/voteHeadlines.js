@@ -17,8 +17,16 @@ const GOV = "The government";
 const CON = "Conservatives";
 const LD = "Liberal Democrats";
 const MP = "A backbench MP";
+const SNP = "The SNP";
 
 export const COMMONS_LINES = {
+  2526: [CON, "Call for the BBC to be reformed before its funding is settled, and against extending the TV licence to streaming services"],
+  2525: [CON, "Keep the Year 6 grammar, punctuation and spelling test compulsory, rather than end that in the curriculum review"],
+  2524: [GOV, "Set up a body to negotiate pay, conditions and training for adult social care workers in England"],
+  2523: [GOV, "Approve the first phase of repairs to Parliament’s building, and choose by mid-2030 between moving everyone out and an enhanced maintenance plan"],
+  2522: [SNP, "Call the £11bn to £39bn cost of restoring Parliament indefensible, seek to change the 2019 law, and give the other UK nations matching money"],
+  2521: [CON, "Spend repair money mainly on urgent safety work, require a Commons vote before any move out, and approve the spending every year"],
+  2520: [MP, "Let in a bill making ministers set out when a vote on Irish unity would be called, and publish the evidence"],
   2519: [GOV, "Back the EU deals bill: ending routine border checks on food and farm goods, and linking UK and EU carbon trading"],
   2518: [CON, "Stop the EU deals bill (food checks and carbon trading), saying it hands control back to the EU"],
   2517: [GOV, "Back the energy bill: no new oil and gas exploration or coal mining, a stronger energy regulator, warmer rented homes and local benefits from power projects"],

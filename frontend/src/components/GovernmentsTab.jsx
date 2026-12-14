@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { COLORS, FONT_BODY, FONT_DISPLAY, numeric } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, TEXT_WIDTH } from "../theme";
 import { card, cardTitle, pillStyle } from "../lib/onsStyles";
 import { scrollRegion } from "../lib/a11y";
 import { GOVERNMENTS } from "../data/governments";
@@ -19,7 +19,7 @@ import pmPortraits from "../data/pmPortraits.json";
 // The Governments tab: every government since 1945 with how it took office, what changed, how some national figures moved while it was in
 // power, and (from 1997) what its party promised and what happened to those promises.
 
-const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 760 };
+const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH };
 const longDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const PARTY_LABEL = { l: "Labour", c: "Conservative", lc: "Conservative and Liberal Democrat coalition" };
 const partyColour = (p) => (p === "l" ? GROUPS.l.colour : GROUPS.c.colour);

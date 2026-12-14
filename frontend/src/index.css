@@ -582,8 +582,16 @@ a[target="_blank"]::after { content: "" / " (opens in a new tab)"; }
 .bal-grid > [data-bal-start] { grid-column: var(--bal-start, auto) / span 2 !important; }
 .bal-grid > [data-bal-full] { grid-column: 1 / -1 !important; }
 
+/* One typeface unless something asks for another. Buttons and boxes to type in do not take the page's typeface on their own, so any that named none showed in the device's system font. */
+body { font-family: "Public Sans", system-ui, sans-serif; }
+button, input, select, textarea, optgroup { font-family: inherit; }
+
+/* Lines that break tidily: a heading is split into even lines, and running text does not leave one word alone on its last line. Browsers without this just wrap as before. */
+:where(h1, h2, h3, h4) { text-wrap: balance; }
+:where(p, li, dd, figcaption, blockquote) { text-wrap: pretty; }
+
 /* A paragraph never runs wider than a comfortable line, however wide the screen or the card it sits in. Centred paragraphs and ones that set their own width are left alone. */
-main p:not([style*="text-align: center"]):not([style*="max-width"]) { max-width: min(100%, 820px); }
+main p:not([style*="text-align: center"]):not([style*="max-width"]):not(:where(.agp-note, .gpw-note, .ac-empty, .off-notes p)) { max-width: min(100%, 820px); }
 
 /* Placeholder text in boxes: dark enough to read on the page, but lighter than what is typed. */
 input::placeholder, textarea::placeholder { color: var(--c-ink-soft); opacity: 0.82; }

@@ -1,7 +1,7 @@
 import { memo, useEffect, useId, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { m as motion, useReducedMotion } from "motion/react";
-import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, numeric, readable, solid } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, numeric, readable, solid, TEXT_WIDTH } from "../theme";
 import { PageHeader } from "./shared";
 import { EconomyScene, JobsScene, FinanceScene, BusinessScene } from "./story/EconArt";
 import { EnvironmentScene } from "./story/EnvArt";
@@ -456,7 +456,7 @@ function KeyPoints({ sector, series, accent, skip }) {
           <li key={p.id} style={{ display: "grid", gridTemplateColumns: "28px 1fr", gap: 12, alignItems: "start" }}>
             <span aria-hidden="true" style={{ width: 26, height: 26, borderRadius: 13, background: solid(accent), color: "#fff", fontFamily: FONT_BODY, fontSize: 13, fontWeight: 700, display: "grid", placeItems: "center", marginTop: 1 }}>{i + 1}</span>
             <div style={{ minWidth: 0 }}>
-              <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.55, color: COLORS.ink, margin: 0 }}>
+              <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.55, color: COLORS.ink, margin: 0, maxWidth: TEXT_WIDTH }}>
                 {p.parts.map((part, j) => (part.strong ? <strong key={j} style={{ fontWeight: 800 }}>{part.text}</strong> : <span key={j}>{part.text}</span>))}
               </p>
               <button type="button" className="ons-linkbtn" onClick={() => scrollToCard(p.id)} style={{ color: COLORS.inkSoft }}>See the chart</button>
@@ -478,7 +478,7 @@ function InParliament({ sector, accent }) {
     <section aria-labelledby="h-in-parliament" style={{ ...card, marginTop: 28, position: "relative", overflow: "hidden" }}>
       <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 5, background: `${accent}` }} />
       <h2 id="h-in-parliament" style={cardTitle}>Where this reaches Parliament</h2>
-      <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "10px 0 18px", maxWidth: 720 }}>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "10px 0 18px", maxWidth: TEXT_WIDTH }}>
         Numbers like these are what MPs argue about. See who is asking ministers about them, how MPs have voted, and what the parties promise.
       </p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))", gap: 22 }}>
@@ -666,7 +666,7 @@ export default function SectorPage({ sector, param = null, embedded = false }) {
             </div>
           </div>
           {showGovernments && (
-            <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "0 0 12px", maxWidth: 780 }}>
+            <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "0 0 12px", maxWidth: TEXT_WIDTH }}>
               The shading shows which prime minister was in office, blue for Conservative and red for Labour. It shows when something changed, not why. Most of what these charts measure is shaped by world events and by decisions made long before.
             </p>
           )}
@@ -695,7 +695,7 @@ export default function SectorPage({ sector, param = null, embedded = false }) {
           {(focusId === null || focusId === "promises") && <PromisesCard sector={def.key} series={loaded.series} accent={def.accent} />}
           {focusId === null && <InParliament sector={def.key} accent={def.accent} />}
 
-          <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 32, maxWidth: 780 }}>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 32, maxWidth: TEXT_WIDTH }}>
             Most figures are from the Office for National Statistics (ONS), published under the Open Government Licence v3.0. House prices come from the UK House Price Index (HM Land Registry with the ONS and others), police recorded crime from the Home Office, and interest rates, mortgage approvals and exchange rates from the Bank of England.
             This site is independent and is not part of any of these bodies. Official statistics are revised as more information arrives, so recent figures can change. We refresh them every day, and they only change when the publishers release them.
           </p>

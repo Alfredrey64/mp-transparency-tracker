@@ -14,8 +14,8 @@ import { HolderFace } from "./HoldingsBits";
 
 const WHO = [
   { key: "ministers", title: "Ministers", text: "The list above. It includes the relevant interests of a spouse, partner or close family member, where the adviser judges them relevant to the minister's job.", colour: "#7C5CD6" },
-  { key: "mps", title: "All MPs", text: "Only two kinds of family entry: a relative the MP employs and pays from Parliament's expenses, and a relative who works in lobbying, if the MP knows of it. There is no general list of what an MP's family do or own, though some shares held by a partner or child must be declared.", colour: "#2C7DA0" },
-  { key: "peers", title: "Peers", text: "The Lords register has no section for family members. Shares held by a spouse, partner or dependent child do count towards its rule on shareholdings.", colour: "#B7791F" },
+  { key: "mps", title: "All MPs", text: "Only two kinds of family entry: a relative the MP employs and pays from Parliament's expenses, and a relative who works in lobbying, if the MP knows of it. There is no general list of what an MP's family do or own, though shares or property an MP holds with, or on behalf of, a partner or child must be declared like the MP's own.", colour: "#2C7DA0" },
+  { key: "peers", title: "Peers", text: "The Lords register has no section for family members. Shares a peer holds with, or on behalf of, a spouse, partner or dependent child count as the peer's, and some gifts to and visits by a spouse or partner must be registered.", colour: "#B7791F" },
 ];
 
 const KINDS = [

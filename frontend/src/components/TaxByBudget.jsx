@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { COLORS, FONT_BODY, FONT_DISPLAY } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, TEXT_WIDTH } from "../theme";
 import { card, cardTitle, pillStyle } from "../lib/onsStyles";
 import { budgetEvents, PARTY_NAMES, whenText } from "../lib/taxRates";
 import { Reveal } from "./Motion";
@@ -8,7 +8,7 @@ import Unfold from "./Unfold";
 
 // Budget by Budget: every tax change we can tie to the Budget or statement where it was decided, newest first.
 
-const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 780 };
+const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH };
 
 export default function TaxByBudget() {
   const [now] = useState(() => Date.now());

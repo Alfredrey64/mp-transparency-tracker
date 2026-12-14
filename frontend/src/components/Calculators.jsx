@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, numeric, solid } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, numeric, solid, TEXT_WIDTH } from "../theme";
 import { PageHeader } from "./shared";
 import { IconCalculator, IconCoin, IconTaxes } from "./icons";
 import { Segmented } from "./DeprivationControls";
@@ -15,7 +15,7 @@ import { taxYearLabel } from "../lib/payCalc";
 // browser and nothing typed in is sent or saved. They use the same published rates as the Taxes pages, and say what they leave out.
 
 const ACCENT = "#1FA97C";
-const para = { fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 720 };
+const para = { fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH };
 const label = { display: "block", fontFamily: FONT_BODY, fontSize: 13, fontWeight: 700, color: COLORS.ink, marginBottom: 6 };
 const money = (v) => `£${Math.round(v).toLocaleString("en-GB")}`;
 const pounds = (v) => (v < 10 && v > 0 ? `£${v.toFixed(2)}` : money(v));
@@ -284,7 +284,7 @@ export default function Calculators({ param, onNavigate }) {
           );
         })}
       </div>
-      <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.55, color: COLORS.inkSoft, margin: "12px 2px 0", maxWidth: 780 }}>{current.blurb}</p>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.55, color: COLORS.inkSoft, margin: "12px 2px 0", maxWidth: TEXT_WIDTH }}>{current.blurb}</p>
       <div key={tab} className="ge-fade" role="tabpanel" id="calc-panel" aria-labelledby={`calc-tab-${tab}`}>
         {tab === "pay" ? <TakeHomePay onNavigate={onNavigate} /> : <StampDuty />}
       </div>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { m as motion } from "motion/react";
-import { COLORS, FONT_BODY, FONT_DISPLAY } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, TEXT_WIDTH } from "../theme";
 import { pillStyle } from "../lib/onsStyles";
 import { groupByTopic } from "../lib/questionTopics";
 import { ANSWERS, ANSWER_TOPICS, answerById } from "../data/answers";
@@ -77,7 +77,7 @@ export default function PromiseExplorer({ initialQuestion }) {
   return (
     <section aria-labelledby="h-promises" style={{ margin: "4px 0 34px" }}>
       <h2 id="h-promises" style={{ fontFamily: FONT_DISPLAY, fontSize: "clamp(22px, 4vw, 28px)", fontWeight: 700, color: COLORS.ink, margin: 0, letterSpacing: "-0.01em" }}>Pick an issue, see who promises what</h2>
-      <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "6px 0 16px", maxWidth: 700 }}>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "6px 0 16px", maxWidth: TEXT_WIDTH }}>
         Choose a topic, then a question. You will see each party that made a clear promise about it, and what the promise was.
       </p>
 

@@ -1,4 +1,4 @@
-import { COLORS, FONT_BODY, FONT_DISPLAY } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, TEXT_WIDTH } from "../theme";
 import { storiesFor } from "../data/taxStories";
 import { whenText } from "../lib/taxRates";
 
@@ -15,7 +15,7 @@ export default function TaxStories({ taxId, accent }) {
           <li key={s.id} style={{ padding: "13px 16px", borderRadius: 16, background: COLORS.paper, border: `1px solid ${COLORS.hairline}`, borderLeft: `4px solid ${accent}` }}>
             <div style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft }}>{whenText({ date: s.date, p: "m" })}</div>
             <div style={{ fontFamily: FONT_DISPLAY, fontSize: 16.5, fontWeight: 700, color: COLORS.ink, marginTop: 2 }}>{s.title}</div>
-            <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.6, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 760 }}>{s.text}</p>
+            <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.6, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH }}>{s.text}</p>
           </li>
         ))}
       </ol>

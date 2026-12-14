@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect } from "react";
 import { m as motion, AnimatePresence } from "motion/react";
 import { supabase } from "../supabaseClient";
-import { COLORS, FONT_DISPLAY, FONT_BODY, FONT_MONO, readable } from "../theme";
+import { COLORS, FONT_DISPLAY, FONT_BODY, FONT_MONO, readable, TEXT_WIDTH } from "../theme";
 import { withScrollPreserved } from "../lib/preserveScroll";
 import { GlossaryTerm } from "./GlossaryTerm";
 import { STATUS, CATEGORIES, LAST_CHECKED, SOURCE_URL } from "../data/promises";
@@ -190,7 +190,7 @@ export default function PromiseTracker() {
           </div>
         </div>
       </div>
-      <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft, marginTop: 18, marginBottom: 0, lineHeight: 1.65, maxWidth: 780 }}>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft, marginTop: 18, marginBottom: 0, lineHeight: 1.65, maxWidth: TEXT_WIDTH }}>
         As the sitting government, Labour's <GlossaryTerm term="Manifesto">manifesto</GlossaryTerm> pledges are the only ones that can be checked against real
         outcomes rather than promises. We don't make these calls ourselves: every status here comes from{" "}
         <a href={SOURCE_URL} target="_blank" rel="noreferrer" style={{ color: readable(LABOUR_RED), fontWeight: 600 }}>

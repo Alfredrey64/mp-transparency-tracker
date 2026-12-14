@@ -3,7 +3,7 @@
 /* ---- The page --------------------------------------------------------------------------------------------------------------------------- */
 .tm-start { display: grid; gap: 22px; margin-top: 8px; padding: clamp(16px, 3vw, 26px); border-radius: 20px; background: linear-gradient(150deg, color-mix(in srgb, #E0365B 10%, var(--c-paper-card)), color-mix(in srgb, #7A5AF0 10%, var(--c-paper-card)) 60%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, #7A5AF0 26%, var(--c-hairline)); box-shadow: var(--shadow-2); }
 @media (min-width: 860px) { .tm-start { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 36px; } }
-.tm-actions .btn { flex: 1 1 190px; max-width: 280px; text-align: center; justify-content: center; }
+.tm-actions .btn { flex: 1 1 240px; max-width: 280px; text-align: center; justify-content: center; }
 .tm-preview { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-3); background: #DCEBFF; }
 .tm-preview svg { display: block; width: 100%; height: 100%; }
 .tm-guide { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15px; line-height: 1.5; color: var(--c-ink-soft); }

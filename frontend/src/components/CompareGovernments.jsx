@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { COLORS, FONT_BODY, FONT_DISPLAY, numeric } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, TEXT_WIDTH } from "../theme";
 import { card, cardTitle } from "../lib/onsStyles";
 import { scrollRegion } from "../lib/a11y";
 import { GOVERNMENTS } from "../data/governments";
@@ -13,7 +13,7 @@ import Loading from "./Loading";
 // Compare two governments side by side: how each came to power, what changed, what its party promised and how the figures moved. It lays the facts
 // next to each other and does not say which did better.
 
-const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 760 };
+const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH };
 const select = { fontFamily: FONT_BODY, fontSize: 15, padding: "9px 12px", borderRadius: 12, border: `1px solid ${COLORS.hairline}`, background: COLORS.paper, color: COLORS.ink, width: "100%", boxSizing: "border-box" };
 const partyColour = (p) => (p === "l" ? GROUPS.l.colour : GROUPS.c.colour);
 const band = (p) => (p === "lc" ? `linear-gradient(110deg, ${partyColour(p)} 0%, ${partyColour(p)} 64%, ${GROUPS.d.colour} 100%)` : `linear-gradient(120deg, ${partyColour(p)} 0%, color-mix(in srgb, ${partyColour(p)} 62%, #000) 100%)`);

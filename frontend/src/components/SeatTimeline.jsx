@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { COLORS, FONT_BODY, FONT_DISPLAY } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, TEXT_WIDTH } from "../theme";
 import { scrollRegion } from "../lib/a11y";
 import { GROUPS, shadeFor } from "../lib/electionHistory";
 import { loadConstituencies, loadSeatBook } from "../lib/electionData";
@@ -9,7 +9,7 @@ import Loading from "./Loading";
 // One seat's winners at every general election since 1950, from the first election it appears in under its present name, with plain facts about
 // how often it has changed hands. Used for the seat lookup and for a seat picked on a map.
 
-const para = { fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.6, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 720 };
+const para = { fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.6, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH };
 const short = (g) => GROUPS[g].short ?? GROUPS[g].label;
 const label = (id) => (id === "1974a" ? "Feb 1974" : id === "1974b" ? "Oct 1974" : id);
 const times = (n) => (n === 1 ? "once" : n === 2 ? "twice" : `${n} times`);

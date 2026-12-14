@@ -2,7 +2,7 @@ import { partyChange } from "../lib/partyChange";
 import { useEffect, useMemo, useState } from "react";
 import { useDataFile } from "../lib/useDataFile";
 import { constituencies } from "../lib/dataFiles";
-import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, numeric } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, numeric, TEXT_WIDTH } from "../theme";
 import { partyColour } from "../lib/format";
 import { searchSeats, seatKey, seatSafety } from "../lib/constituency";
 import { shortParty } from "../lib/seatElections";
@@ -265,7 +265,7 @@ export default function CompareSeats({ param }) {
             </section>
           )}
 
-          <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 22, maxWidth: 760 }}>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 22, maxWidth: TEXT_WIDTH }}>
             Results come from Parliament&apos;s Members API. Boundaries changed in 2024, so each earlier general election is for the old seat of the same name, which may cover different ground. Deprivation comes from the English Indices of Deprivation 2025, the Welsh Index of Multiple Deprivation 2025 the Scottish Index of Multiple Deprivation 2020 and the Northern Ireland Multiple Deprivation Measure 2017.
           </p>
         </>

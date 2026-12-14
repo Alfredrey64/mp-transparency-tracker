@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { m as motion, useReducedMotion } from "motion/react";
-import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, numeric, solid } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, numeric, solid, TEXT_WIDTH } from "../theme";
 import { PageHeader } from "./shared";
 import { LoadFailedNote } from "./LoadFailedNote";
 import LineChart from "./LineChart";
@@ -499,7 +499,7 @@ export default function IndicatorTimeline({ param }) {
               )}
 
               {showGov && (
-                <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "10px 0 0", maxWidth: 760 }}>
+                <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "10px 0 0", maxWidth: TEXT_WIDTH }}>
                   Shading shows who was prime minister: blue for Conservative, red for Labour. It shows when something changed, not why. Most of these figures are shaped by world events, and by decisions made years earlier.
                 </p>
               )}
@@ -545,7 +545,7 @@ export default function IndicatorTimeline({ param }) {
                 </p>
               </section>
 
-              <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 24, maxWidth: 760 }}>
+              <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 24, maxWidth: TEXT_WIDTH }}>
                 All figures are from the Office for National Statistics (ONS), published under the Open Government Licence v3.0. This site is independent and is not part of the ONS.
               </p>
             </>

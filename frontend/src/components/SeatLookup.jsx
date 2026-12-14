@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { COLORS, FONT_BODY } from "../theme";
+import { COLORS, FONT_BODY, TEXT_WIDTH } from "../theme";
 import { card, cardTitle, pillStyle } from "../lib/onsStyles";
 import { loadSeatBook } from "../lib/electionData";
 import { searchSeats } from "../lib/seatNames";
@@ -9,7 +9,7 @@ import { glide } from "../lib/scrollBehavior";
 
 // "Your seat": type a postcode or a seat name and see who has won it at every general election since 1950.
 
-const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 760 };
+const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH };
 const field = { display: "block", width: "100%", boxSizing: "border-box", padding: "10px 14px", borderRadius: 12, border: `1px solid ${COLORS.hairline}`, background: COLORS.paper, color: COLORS.ink, fontFamily: FONT_BODY, fontSize: 15 };
 
 export default function SeatLookup({ picked, initial = null }) {

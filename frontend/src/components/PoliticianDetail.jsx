@@ -254,7 +254,7 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
           committees={myCommittees}
         />
 
-        <PageGuide viewKey="mp" style={{ maxWidth: 760, marginLeft: "auto", marginRight: "auto", marginTop: 20 }} />
+        <PageGuide viewKey="mp" style={{ marginTop: 20 }} />
 
         <ProfileGrid
           leftFull={activeTab === "career"}

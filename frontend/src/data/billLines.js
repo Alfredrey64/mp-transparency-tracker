@@ -235,4 +235,5 @@ export const BILL_LINES = {
   4342: ["sc6g5o", "make water company bosses criminally liable, with jail in some cases, for repeated sewage offences"],
   4343: ["1lut9fb", "replace Ofwat with a Clean Water Authority, change how failing water firms are handled, including mutual ownership, publish flow data and require social tariffs"],
   4344: ["urdvct", "allow peerages to be removed in certain cases, ending the right to sit in the House of Lords"],
+  4345: ["jt7e9g", "ban inciting sexual violence, and make it an offence"],
 };

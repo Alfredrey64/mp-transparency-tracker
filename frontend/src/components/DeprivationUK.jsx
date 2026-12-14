@@ -1,6 +1,6 @@
 import { memo, useEffect, useMemo, useState } from "react";
 import { holdPlace } from "../lib/preserveScroll";
-import { COLORS, FONT_BODY, FONT_DISPLAY, numeric } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, TEXT_WIDTH } from "../theme";
 import { card, cardTitle } from "../lib/onsStyles";
 import { Segmented, HowToRead } from "./DeprivationControls";
 import { KINDS } from "../data/deprivationKinds";
@@ -114,10 +114,10 @@ export default function DeprivationUK({ kind = "imd" }) {
       <section aria-labelledby="h-dep-uk-what" style={{ ...card, marginTop: 24, position: "relative", overflow: "hidden" }}>
         <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 5, background: `${ACCENT}` }} />
         <h2 id="h-dep-uk-what" style={cardTitle}>All four nations on one map</h2>
-        <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.6, color: COLORS.ink, margin: "10px 0 0", maxWidth: 780 }}>
+        <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.6, color: COLORS.ink, margin: "10px 0 0", maxWidth: TEXT_WIDTH }}>
           Each hexagon is one of the 650 Westminster constituencies, all drawn the same size so every seat counts equally. The darker the hexagon, the more of that area is among the most deprived in <strong>its own nation</strong>.
         </p>
-        <p style={{ fontFamily: FONT_BODY, fontSize: 14, lineHeight: 1.6, color: COLORS.inkSoft, margin: "10px 0 0", maxWidth: 780 }}>
+        <p style={{ fontFamily: FONT_BODY, fontSize: 14, lineHeight: 1.6, color: COLORS.inkSoft, margin: "10px 0 0", maxWidth: TEXT_WIDTH }}>
           England, Wales, Scotland and Northern Ireland each publish their own measure and each ranks only itself. So a dark seat in Wales and a dark seat in England are both badly off compared with the rest of their own country, but the two measures are built differently. Read the colours as &ldquo;hardest hit within its nation&rdquo;, not as one nation against another.
         </p>
         <HowToRead place="its nation" counts="areas" unit="area" />
@@ -191,7 +191,7 @@ export default function DeprivationUK({ kind = "imd" }) {
             </li>
           ))}
         </ul>
-        <p style={{ fontFamily: FONT_BODY, fontSize: 12, lineHeight: 1.55, color: COLORS.inkSoft, margin: "14px 0 0", maxWidth: 800 }}>
+        <p style={{ fontFamily: FONT_BODY, fontSize: 12, lineHeight: 1.55, color: COLORS.inkSoft, margin: "14px 0 0", maxWidth: TEXT_WIDTH }}>
           How to read the figures: England&apos;s are the share of a seat&apos;s residents; Wales&apos;s and Scotland&apos;s are the share of its neighbourhoods and Northern Ireland&apos;s of its wards, as each nation publishes them. Each index is from a different year (England 2025, Wales 2025, Scotland 2020, Northern Ireland 2017), and constituencies are matched to neighbourhoods by best fit. The hexagon layout is an outline of the UK, not to scale.
         </p>
       </section>

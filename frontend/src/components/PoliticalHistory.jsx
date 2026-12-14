@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { m as motion, AnimatePresence, useReducedMotion } from "motion/react";
-import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, readable, solid } from "../theme";
+import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, readable, solid, TEXT_WIDTH } from "../theme";
 import { PageHeader } from "./shared";
 import { IconHistory } from "./icons";
 import { LANDMARK_VOTES, OUTCOME_COLOR } from "../lib/politicalHistoryData";
@@ -465,7 +465,7 @@ export default function PoliticalHistory({ initialTab }) {
           <motion.div key="votes" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.22 }}>
             <section aria-labelledby="h-lm-map" style={{ background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 16, padding: "20px clamp(14px, 3vw, 24px) 16px", marginBottom: 26, boxShadow: "var(--shadow-1)" }}>
               <h2 id="h-lm-map" style={{ fontFamily: FONT_DISPLAY, fontSize: 22, color: COLORS.ink, margin: 0 }}>The votes at a glance</h2>
-              <p style={{ fontFamily: FONT_BODY, fontSize: 14, lineHeight: 1.6, color: COLORS.inkSoft, margin: "6px 0 14px", maxWidth: 720 }}>
+              <p style={{ fontFamily: FONT_BODY, fontSize: 14, lineHeight: 1.6, color: COLORS.inkSoft, margin: "6px 0 14px", maxWidth: TEXT_WIDTH }}>
                 Each dot is one vote. Time runs left to right and the rows group votes by theme. The shaded bands are the eras below, given room in proportion to how many votes
                 they hold, so the start year of each era is marked along the bottom. Tap or hover a dot to see what it was.
               </p>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { COLORS, FONT_BODY, FONT_DISPLAY, solid } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, solid, TEXT_WIDTH } from "../theme";
 import RegionCompare from "./RegionCompare";
 import { REGIONS, inSentence } from "../data/regionMetrics";
 import { formatValue } from "../lib/onsFormat";
@@ -39,7 +39,7 @@ export default function RegionalExplorer({ id, title, intro, categories, accent,
     <section id={`s-${id}`} className="ons-anchor" aria-labelledby={`h-${id}`} style={{ ...card, position: "relative", overflow: "hidden", gridColumn: "1 / -1" }}>
       <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 5, background: `${accent}` }} />
       <h2 id={`h-${id}`} style={cardTitle}>{title}</h2>
-      <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.55, color: COLORS.ink, margin: "10px 0 14px", maxWidth: 780 }}>{intro}</p>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.55, color: COLORS.ink, margin: "10px 0 14px", maxWidth: TEXT_WIDTH }}>{intro}</p>
       {!cat && <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft }}>Loading…</p>}
       {cat && group && (
         <>
@@ -51,7 +51,7 @@ export default function RegionalExplorer({ id, title, intro, categories, accent,
               </button>
             ))}
           </div>
-          <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "12px 0 10px", maxWidth: 780 }}>{cat.blurb}</p>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "12px 0 10px", maxWidth: TEXT_WIDTH }}>{cat.blurb}</p>
           {cat.groups.length > 1 && (
             <div role="radiogroup" aria-label="Group" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
               {cat.groups.map((g) => (
@@ -64,7 +64,7 @@ export default function RegionalExplorer({ id, title, intro, categories, accent,
           <h3 style={{ fontFamily: FONT_DISPLAY, fontSize: 19, fontWeight: 700, color: COLORS.ink, margin: "18px 0 4px" }}>
             {cat.kind === "share" ? `${group.label}${cat.of ? `, as a share ${cat.of}` : ""}` : cat.groups.length > 1 ? `${cat.title}: ${group.label}` : group.label}
           </h3>
-          <p style={{ fontFamily: FONT_BODY, fontSize: 14, lineHeight: 1.55, color: COLORS.ink, margin: "0 0 4px", maxWidth: 780 }} aria-live="polite">{sentenceFor(group, cat, whole, wholeValue)}</p>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 14, lineHeight: 1.55, color: COLORS.ink, margin: "0 0 4px", maxWidth: TEXT_WIDTH }} aria-live="polite">{sentenceFor(group, cat, whole, wholeValue)}</p>
           <RegionCompare
             key={`${cat.id}-${group.id}`}
             values={group.values} format={cat.format} accent={accent} noun={`${cat.title}, ${group.label}`}

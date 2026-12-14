@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { LayoutGroup, m as motion, useReducedMotion } from "motion/react";
-import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, numeric, readable, solid } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, numeric, readable, solid, TEXT_WIDTH } from "../theme";
 import { PageHeader } from "./shared";
 import { LoadFailedNote } from "./LoadFailedNote";
 import { rankingShareSpec } from "../lib/shareSpecs";
@@ -333,8 +333,8 @@ export default function RegionsPage({ param }) {
             ))}
           </div>
 
-          <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.55, color: COLORS.ink, margin: "0 0 4px", maxWidth: 800 }}>{metric.blurb}</p>
-          <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "0 0 18px", maxWidth: 800 }}>{metric.why}</p>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.55, color: COLORS.ink, margin: "0 0 4px", maxWidth: TEXT_WIDTH }}>{metric.blurb}</p>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "0 0 18px", maxWidth: TEXT_WIDTH }}>{metric.why}</p>
 
           <div className="regions-wrap">
           <div className="regions-grid">
@@ -407,7 +407,7 @@ export default function RegionsPage({ param }) {
           </div>
           </div>
 
-          <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 24, maxWidth: 800 }}>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 24, maxWidth: TEXT_WIDTH }}>
             House prices are from the UK House Price Index (HM Land Registry with the ONS and others). Jobs figures are from the ONS Labour Force Survey, a sample survey, so differences between regions of a point or two may be noise; they are for the three months ending at the date shown. Pay is from the ONS Annual Survey of Hours and Earnings, each April. Outlines: {geo.attribution} The map shows regions, not the differences inside them: your own area can be very different from its region&apos;s average.
           </p>
         </>

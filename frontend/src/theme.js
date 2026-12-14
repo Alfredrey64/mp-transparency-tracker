@@ -132,6 +132,9 @@ export const COLORS = {
 
 // Type: Newsreader, a serif made for reading on screen, for headings and the big numbers of a page; Public Sans, a plain and legible sans designed
 // for public services, for everything else. IBM Plex Mono is for tabular figures in dense tables.
+// The widest a paragraph of introduction, caption or source runs on the data pages: one figure, so a sentence does not turn early in a wide card on one page and not on the next.
+export const TEXT_WIDTH = "min(100%, 1000px)";
+
 export const FONT_DISPLAY = "'Figures', 'Newsreader', Georgia, serif";
 export const FONT_BODY = "'Public Sans', system-ui, sans-serif"; // running text keeps its own digits; big figures use FONT_DISPLAY or FONT_NUMERIC
 // The wordmark: the same serif, heavier.

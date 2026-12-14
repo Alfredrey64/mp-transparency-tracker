@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useDataFile } from "../lib/useDataFile";
 import { councilsIndex } from "../lib/dataFiles";
-import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, numeric, readable, solid } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, numeric, readable, solid, TEXT_WIDTH } from "../theme";
 import { PageHeader } from "./shared";
 import { LoadFailedNote } from "./LoadFailedNote";
 import { IconCalendar, IconSearch } from "./icons";
@@ -21,7 +21,7 @@ const ACCENT = "#1FA97C";
 const ink = readable(ACCENT);
 const fmt = (n) => Math.round(n).toLocaleString("en-GB");
 const field = { fontFamily: FONT_BODY, fontSize: 16, padding: "11px 14px", borderRadius: 12, border: `1.5px solid ${COLORS.hairline}`, background: COLORS.paper, color: COLORS.ink, width: "100%", boxSizing: "border-box" };
-const para = { fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 720 };
+const para = { fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH };
 
 function When({ council, data }) {
   const a = atStake(council, data.parties);
@@ -221,7 +221,7 @@ export default function LocalElections() {
             </ol>
           </section>
 
-          <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 24, maxWidth: 780 }}>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 24, maxWidth: TEXT_WIDTH }}>
             Dates come from Open Council Data UK (CC BY-SA 4.0), updated {data.generatedAt ? longDate(data.generatedAt.slice(0, 10)) : "regularly"}. Elections can be moved, for example while councils are being merged, so check with your council for the final date. To vote, you need to be registered: see <a href="#/howtovote" style={{ color: COLORS.inkSoft }}>How to vote</a>.
           </p>
         </>

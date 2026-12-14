@@ -6,7 +6,7 @@ import ShareButton from "./ShareButton";
 import { rebelsShareSpec } from "../lib/shareSpecs";
 import { supabase } from "../supabaseClient";
 import { fetchAllRows } from "../lib/supabasePagination";
-import { COLORS, FONT_BODY, PAGE_PADDING, numeric, readable } from "../theme";
+import { COLORS, FONT_BODY, PAGE_PADDING, numeric, readable, TEXT_WIDTH } from "../theme";
 import { partyColour, formatDate } from "../lib/format";
 import { computeRebels, MIN_VOTES } from "../lib/rebels";
 import { commonsLine } from "../lib/voteLines";
@@ -202,7 +202,7 @@ export default function Rebels({ onNavigate }) {
             </Tile>
 
             <Tile span="s12" edge="people" title="How to read this" delay={0.05}>
-              <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, lineHeight: 1.7, color: COLORS.inkSoft, margin: 0, maxWidth: 760 }}>
+              <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, lineHeight: 1.7, color: COLORS.inkSoft, margin: 0, maxWidth: TEXT_WIDTH }}>
                 A rebel here is an MP who voted against the majority of their own party in a recorded vote. A party's whip tells its MPs how to vote, but those instructions are never
                 published, so this is our best available proxy and not a claim about what any MP was told. Some of these are free votes, where MPs are allowed to vote as they choose,
                 and an MP who abstains is not counted as a rebel. Independents and the Speaker sit under no party whip, so they are left out. Voting records come from Parliament's

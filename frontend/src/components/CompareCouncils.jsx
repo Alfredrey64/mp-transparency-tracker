@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useDataFile } from "../lib/useDataFile";
 import { councilsIndex } from "../lib/dataFiles";
-import { COLORS, FONT_BODY, PAGE_PADDING } from "../theme";
+import { COLORS, FONT_BODY, PAGE_PADDING, TEXT_WIDTH } from "../theme";
 import { PageHeader } from "./shared";
 import { LoadFailedNote } from "./LoadFailedNote";
 import { IconCompareAreas, IconSearch } from "./icons";
@@ -242,7 +242,7 @@ export default function CompareCouncils({ param }) {
             </section>
           )}
 
-          <p className="cc-note" style={{ marginTop: 22, maxWidth: 760 }}>
+          <p className="cc-note" style={{ marginTop: 22, maxWidth: TEXT_WIDTH }}>
             {t("Who runs each council and its seats come from Open Council Data UK. Council tax is the Band D bill from the Ministry of Housing, Communities and Local Government, and includes the county, police, fire and any parish charge. Deprivation is from the English Indices of Deprivation 2025. Regional pay and house prices come from the Office for National Statistics. See the data page for the sources in full.")}
           </p>
         </>

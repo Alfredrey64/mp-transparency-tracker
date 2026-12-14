@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useDataFile } from "../lib/useDataFile";
 import { crimePeople } from "../lib/dataFiles";
-import { COLORS, FONT_BODY, FONT_DISPLAY, numeric } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, TEXT_WIDTH } from "../theme";
 import { card, cardTitle } from "../lib/onsStyles";
 import { Segmented } from "./DeprivationControls";
 import { GROUPS, timesPhrase, prisonFigures, offenceMatrix, unknownShare } from "../lib/crimePeople";
@@ -13,8 +13,8 @@ import { scrollRegion } from "../lib/a11y";
 
 const fmt = (n) => Math.round(n).toLocaleString("en-GB");
 const f1 = (n) => `${(Math.round(n * 10) / 10).toFixed(1)}`;
-const para = { fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.6, color: COLORS.ink, margin: "10px 0 0", maxWidth: 780 };
-const small = { fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "8px 0 0", maxWidth: 780 };
+const para = { fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.6, color: COLORS.ink, margin: "10px 0 0", maxWidth: TEXT_WIDTH };
+const small = { fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "8px 0 0", maxWidth: TEXT_WIDTH };
 const h3 = { fontFamily: FONT_DISPLAY, fontSize: 16, fontWeight: 700, color: COLORS.ink, margin: "20px 0 8px" };
 
 // Horizontal bars: label, bar, figure. `mark` draws a dashed line, for the average of everyone.

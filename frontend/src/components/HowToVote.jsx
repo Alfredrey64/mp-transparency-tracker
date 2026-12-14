@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { COLORS, FONT_BODY, PAGE_PADDING } from "../theme";
+import { COLORS, FONT_BODY, PAGE_PADDING, TEXT_WIDTH } from "../theme";
 import { PageHeader } from "./shared";
 import { IconBallot } from "./icons";
 import { canIVote } from "../lib/canIVote";
@@ -20,7 +20,7 @@ const POLLING = "https://www.wheredoivote.co.uk/";
 const COMMISSION = "https://www.electoralcommission.org.uk/i-am-a/voter";
 const NI = "https://www.eoni.org.uk/Register-To-Vote";
 
-const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 720 };
+const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH };
 
 
 
@@ -226,7 +226,7 @@ export default function HowToVote() {
         </StepCard>
 
         <StepCard step={STEPS[2]}>
-          <p style={para}>{t("In Great Britain you need photo ID to vote in person at UK general elections and at council elections in England. A passport or a driving licence is accepted, and so are several other kinds, including some older people's and disabled people's bus passes. Scottish and Welsh parliament and council elections do not need ID. Northern Ireland has its own photo ID rules.")}</p>
+          <p style={para}>{t("In Great Britain you need photo ID to vote in person at UK general elections and at council elections in England. A passport or a driving licence is accepted, and so are several other kinds, including some older people's and disabled people's bus passes. Scottish and Welsh Parliament and council elections do not need ID. Northern Ireland has its own photo ID rules.")}</p>
           <ul className="v-ticks">
             <Tick>{t("It does not have to be in date, as long as it still looks like you.")}</Tick>
             <Tick>{t("No photo ID? You can apply for a free Voter Authority Certificate, and you should do it well before polling day.")}</Tick>
@@ -266,7 +266,7 @@ export default function HowToVote() {
         </div>
       </Reveal>
 
-      <p className="v-small" style={{ marginTop: 22, maxWidth: 760 }}>
+      <p className="v-small" style={{ marginTop: 22, maxWidth: TEXT_WIDTH }}>
         {t("This page is a plain guide to the usual rules. Deadlines and ID rules can change, so always check the official pages before an election:")}{" "}
         <a href={REGISTER} target="_blank" rel="noreferrer">gov.uk</a>,{" "}
         <a href={COMMISSION} target="_blank" rel="noreferrer">{t("the Electoral Commission")}</a> {t("and")}{" "}

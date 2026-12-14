@@ -1,6 +1,6 @@
 import { useState, useLayoutEffect } from "react";
 import { createPortal } from "react-dom";
-import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, readable } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, readable, TEXT_WIDTH } from "../theme";
 import { pillStyle } from "../lib/onsStyles";
 import { card, cardTitle } from "../lib/onsStyles";
 import { bandsBetween, PARTY_COLOURS } from "../lib/governments";
@@ -72,7 +72,7 @@ export function Panel({ title, lead, children, sources, id, style }) {
 
 export function SourceLine({ sources }) {
   return (
-    <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "14px 0 0" }}>
+    <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "14px 0 0", maxWidth: TEXT_WIDTH }}>
       Source:{" "}
       {sources.map((s, i) => (
         <span key={`${s.url}|${s.label}`}>

@@ -1,7 +1,7 @@
 /** @jsxImportSource react */
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { supabase } from "../supabaseClient";
-import { COLORS, FONT_BODY, PAGE_PADDING } from "../theme";
+import { COLORS, FONT_BODY, PAGE_PADDING, TEXT_WIDTH } from "../theme";
 import { PageHeader } from "./shared";
 import { IconFeed } from "./icons";
 import ChangeTiles from "./ChangeTiles";
@@ -162,7 +162,7 @@ export default function ThisWeek({ param = null }) {
               ))}
             </ol>
           )}
-          <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 26, maxWidth: 760 }}>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 26, maxWidth: TEXT_WIDTH }}>
             Votes count the MPs this site tracks. Declared interests are the largest new entries in the Commons register. Bills show their latest stage on Parliament's site. Updated by the daily data refresh, so something that happened today may not be here until tomorrow.
           </p>
         </>

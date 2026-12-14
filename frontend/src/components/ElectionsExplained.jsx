@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { COLORS, FONT_BODY, FONT_DISPLAY, numeric } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, TEXT_WIDTH } from "../theme";
 import { card, cardTitle, pillStyle } from "../lib/onsStyles";
 import { GROUPS, electionLabel } from "../lib/electionHistory";
 import { ELECTIONS } from "../lib/electionSpecs";
@@ -9,7 +9,7 @@ import { Reveal } from "./Motion";
 // How general elections work, in plain steps: how votes turn into seats (with a small made-up example you can switch between systems), why the
 // party with fewer votes sometimes wins more seats (with real examples from the data), and what happens after the votes are counted.
 
-const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 760 };
+const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH };
 const h3 = { fontFamily: FONT_DISPLAY, fontSize: 18, margin: "20px 0 0", color: COLORS.ink };
 
 // Five seats, three parties. The numbers are invented, chosen to show how the two ways of counting can differ.

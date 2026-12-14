@@ -1,11 +1,11 @@
-import { COLORS, FONT_BODY, FONT_DISPLAY } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, TEXT_WIDTH } from "../theme";
 import { card, cardTitle } from "../lib/onsStyles";
 import { GROUPS, NOT_COVERED, TAXES } from "../data/taxCatalogue";
 import { Reveal } from "./Motion";
 
 // How the figures were put together, what is covered and what is not.
 
-const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "8px 0 0", maxWidth: 780 };
+const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "8px 0 0", maxWidth: TEXT_WIDTH };
 const h3 = { fontFamily: FONT_DISPLAY, fontSize: 17, fontWeight: 700, color: COLORS.ink, margin: "20px 0 0" };
 
 export default function TaxAbout() {

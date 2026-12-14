@@ -1,6 +1,6 @@
 import { Fragment, useState, useReducer, useRef, useEffect, useLayoutEffect, useMemo } from "react";
 import { m as motion, useInView, useReducedMotion } from "motion/react";
-import { COLORS, FONT_DISPLAY, FONT_BODY, readable } from "../theme";
+import { COLORS, FONT_DISPLAY, FONT_BODY, readable, TEXT_WIDTH } from "../theme";
 import { IconParliament, IconCabinet, IconDevolved, IconTransport, IconCouncil, IconHome, IconGroup } from "./icons";
 import { NATIONS, TIERS, VOTE_FOR, CHECKS, WHO_TO_CONTACT, contactAnswer, SCENARIOS, scenarioSteps, YOU, visibleTierKeys, linkBetween, flowDown, electedAt } from "../data/governmentTiers";
 import "../tiers.css";
@@ -417,7 +417,7 @@ export default function GovernmentTiers() {
       }}
     >
       <h2 style={{ fontFamily: FONT_DISPLAY, fontSize: 24, color: COLORS.ink, marginTop: 0, marginBottom: 6 }}>Who does what? The tiers of government</h2>
-      <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft, marginTop: 0, marginBottom: 20, maxWidth: 780, lineHeight: 1.6 }}>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft, marginTop: 0, marginBottom: 20, maxWidth: TEXT_WIDTH, lineHeight: 1.6 }}>
         Power in the UK is shared between several tiers, from Parliament down to your village. Each one has its own job and its own voters. This is a map
         of how they connect, not a chain of command: a minister can't tell a councillor what to decide, though they do hold the purse strings.
       </p>
@@ -476,7 +476,7 @@ function Checks() {
   return (
     <div style={{ marginTop: 30 }}>
       <h3 style={{ fontFamily: FONT_DISPLAY, fontSize: 18, fontWeight: 600, color: COLORS.ink, margin: "0 0 4px" }}>Who checks all of them</h3>
-      <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft, lineHeight: 1.6, margin: "0 0 12px", maxWidth: 620 }}>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft, lineHeight: 1.6, margin: "0 0 12px", maxWidth: TEXT_WIDTH }}>
         Voting happens every few years. In between, independent bodies watch every tier.
       </p>
       <dl style={{ margin: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))", gap: "0 32px" }}>
@@ -503,7 +503,7 @@ function WhoToContact({ nation, nationLabel }) {
   return (
     <div style={{ marginTop: 30 }}>
       <h3 style={{ fontFamily: FONT_DISPLAY, fontSize: 18, fontWeight: 600, color: COLORS.ink, margin: "0 0 4px" }}>Who do I contact?</h3>
-      <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft, lineHeight: 1.6, margin: "0 0 12px", maxWidth: 620 }}>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft, lineHeight: 1.6, margin: "0 0 12px", maxWidth: TEXT_WIDTH }}>
         Where to start with common problems{devolvedNation ? `, for ${nationLabel}` : ""}. If you pick the wrong tier, most will point you to the right one.
       </p>
       <div>

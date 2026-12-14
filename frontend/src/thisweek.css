@@ -46,6 +46,8 @@ button.tw-card { width: 100%; text-align: left; font: inherit; cursor: pointer; 
 .ct-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
 .ct-sentence { margin: 0; font: 500 clamp(18px, 2.4vw, 22px)/2.1 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
 .ct-sentence b { font: 800 1.15em "Figures", "Newsreader", Georgia, serif; color: var(--tw-accent); font-variant-numeric: lining-nums tabular-nums; }
+/* On a phone or an upright tablet the choice of days takes a line of its own, and the words around it sit at an ordinary spacing instead of the tall one that made room for it mid-line. */
+@media (max-width: 900px) { .ct-sentence { line-height: 1.4; } .ct-sentence .tw-window { display: flex; width: max-content; margin: 8px 0; } }
 .ct-all { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--c-hairline); background: var(--c-paper-card); font: 700 13.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink); cursor: pointer; }
 .ct-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
 .ct-tiles button { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; align-items: start; gap: 2px 12px; width: 100%; height: 100%; box-sizing: border-box; padding: 16px 18px 16px; text-align: left; border-radius: 20px; border: 1px solid var(--c-hairline); border-top: 5px solid var(--kc); background: var(--c-paper-card); box-shadow: var(--shadow-1); font: inherit; color: inherit; cursor: pointer; transition: box-shadow 0.2s var(--ease-out), transform 0.2s var(--ease-out), background-color 0.2s ease; }

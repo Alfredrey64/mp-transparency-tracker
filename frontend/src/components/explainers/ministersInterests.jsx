@@ -26,6 +26,16 @@ import "../../ministers.css";
 // The government's List of Ministers' Interests (data/ministersInterests.json, fetch-ministers-interests.js, read from GOV.UK each day). It is the one official record that says
 // what a minister's spouse, partner or close family do, where the adviser judges it relevant. The page shows the list's own words and draws no conclusion from them.
 
+// The rules stated on this page (what ministers, MPs and peers must declare) are hand-written, so the weekly content check asks for them to be read again after 60 days. The list of
+// ministers' interests itself is read from GOV.UK every day and needs no date here.
+const RULES = {
+  checked: "14 December 2026",
+  list: [
+    { label: "House of Commons: the Code of Conduct and the Guide to the Rules", url: "https://publications.parliament.uk/pa/cm5803/cmcode/1083/report.html", note: "What an MP must register, including relatives they employ and relatives who work in lobbying." },
+    { label: "Guide to the House of Lords Code of Conduct", url: "https://www.parliament.uk/mps-lords-and-offices/standards-and-financial-interests/house-of-lords-commissioner-for-standards-/code-of-conduct-for-the-house-of-lords/guide-to-the-code-of-conduct/", note: "What a peer must register, and when a spouse or partner comes into it." },
+  ],
+};
+
 const TITLE = "Ministers' interests";
 const SUBTITLE = "What each government minister has declared to the adviser on ministerial standards, including relevant interests of their spouse, partner or close family.";
 const ACCENT = "#7C5CD6";
@@ -125,7 +135,7 @@ function Page({ data }) {
         </Chapter>
       </div>
 
-      <Chapter n={3} title="What ministers must declare" colour="#B7791F" lede="Ministers tell the government anything that might be thought to clash with their job. The Independent Adviser on Ministers' Interests decides what is relevant enough to publish.">
+      <Chapter n={3} title="What ministers must declare" colour="#B7791F" lede="Ministers tell the government anything that might be thought to clash with their job. The Independent Adviser on Ministerial Standards decides what is relevant enough to publish.">
         <Cards
           items={[
             { title: "Their own interests", text: "Money, property, investments, directorships and public appointments that could bear on their work as a minister.", colour: "#B7791F", icon: IconCoin },
@@ -153,6 +163,12 @@ function Page({ data }) {
             <a href={data.url} target="_blank" rel="noreferrer">{`List of Ministers' Interests, ${data.edition}`}</a>
             <span>Published by the Cabinet Office and last updated {dateLong(data.updated)}. The site reads it each day, so a new edition appears here without anyone editing the page.</span>
           </li>
+          {RULES.list.map((s) => (
+            <li key={s.url}>
+              <a href={s.url} target="_blank" rel="noreferrer">{s.label}</a>
+              <span>{s.note} Checked {RULES.checked}.</span>
+            </li>
+          ))}
         </ul>
       </Chapter>
     </>

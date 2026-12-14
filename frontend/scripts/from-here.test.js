@@ -6,7 +6,7 @@ import { FROM_HERE, fromHereDue } from "./from-here.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const now = new Date("2026-12-08T12:00:00Z");
-const filesAged = (days) => FROM_HERE.map(({ file }) => ({ name: file, stamp: new Date(now - days * 86400000).toISOString() }));
+const filesAged = (days) => FROM_HERE.map(({ file, stampName }) => ({ name: stampName ?? file, stamp: new Date(now - days * 86400000).toISOString() }));
 
 describe("the datasets collected from a home computer", () => {
   it("are due after a few days at home, so the weekly task collects them every time", () => {

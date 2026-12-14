@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { COLORS, FONT_BODY, FONT_DISPLAY, numeric } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, TEXT_WIDTH } from "../theme";
 import { card, cardTitle, pillStyle } from "../lib/onsStyles";
 import history from "../data/electionsHistory.json";
 import hexes2019 from "../data/seatHexes2019.json";
@@ -14,7 +14,7 @@ import { counted } from "../lib/format";
 // Compare two elections: the seats that changed hands, where they went, and the swing between Labour and the Conservatives, on the 2010 map.
 // A seat counts when a seat of the same name was fought at both elections.
 
-const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 760 };
+const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH };
 const IDS = [...history.elections.map((e) => e.id).filter((id) => id !== "1945"), "2024"];
 const nameOf = (id) => electionLabel({ id });
 const select = { fontFamily: FONT_BODY, fontSize: 15, padding: "9px 12px", borderRadius: 12, border: `1px solid ${COLORS.hairline}`, background: COLORS.paper, color: COLORS.ink, minWidth: 130 };

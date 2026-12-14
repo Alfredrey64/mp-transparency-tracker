@@ -1,14 +1,14 @@
 {
-  "checked": "2026-11-12",
+  "checked": "2026-12-14",
   "source": "https://foreign-influence-registration-scheme.service.gov.uk/public-register",
-  "total": 21,
-  "nameNotDisplayed": 2,
+  "total": 22,
+  "nameNotDisplayed": 3,
   "countries": [
     { "name": "Bosnia and Herzegovina", "n": 3 },
     { "name": "Qatar", "n": 3 },
+    { "name": "Taiwan", "n": 3 },
     { "name": "Congo (Democratic Republic)", "n": 2 },
     { "name": "Libya", "n": 2 },
-    { "name": "Taiwan", "n": 2 },
     { "name": "Bahrain", "n": 1 },
     { "name": "Congo", "n": 1 },
     { "name": "Guinea", "n": 1 },
@@ -31,6 +31,7 @@
     { "ym": "2026-06", "n": 2 },
     { "ym": "2026-09", "n": 1 },
     { "ym": "2026-10", "n": 2 },
-    { "ym": "2026-11", "n": 1 }
+    { "ym": "2026-11", "n": 1 },
+    { "ym": "2026-12", "n": 1 }
   ]
 }

@@ -1,4 +1,4 @@
-import { COLORS, FONT_BODY, FONT_DISPLAY, numeric } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, TEXT_WIDTH } from "../theme";
 import { card, cardTitle } from "../lib/onsStyles";
 import { scrollRegion } from "../lib/a11y";
 import { NATIONS, PARTIES, devolvedFacts } from "../data/devolvedElections";
@@ -10,7 +10,7 @@ import { devolvedShareSpec } from "../lib/shareSpecs";
 // Elections to the Scottish Parliament, the Senedd and the Northern Ireland Assembly since each began: seats by party, turnout and who led the
 // government. The three bodies elect their members in different ways, which is why each has its own short explanation.
 
-const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 760 };
+const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH };
 const dateText = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const nameOf = (k) => PARTIES[k].short ?? PARTIES[k].label;
 

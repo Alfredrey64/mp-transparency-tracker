@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { m as motion, useReducedMotion } from "motion/react";
 import { supabase } from "../supabaseClient";
-import { COLORS, FONT_DISPLAY, FONT_BODY, FONT_MONO, PAGE_PADDING, readable } from "../theme";
+import { COLORS, FONT_DISPLAY, FONT_BODY, FONT_MONO, PAGE_PADDING, readable, TEXT_WIDTH } from "../theme";
 import { PageHeader } from "./shared";
 import { GlossaryTerm } from "./GlossaryTerm";
 import CommonsChamber from "./CommonsChamber";
@@ -345,7 +345,7 @@ function DiagramSection({ title, intro, stages, color, index = 0, kind = "deck",
     >
       <h2 style={{ fontFamily: FONT_DISPLAY, fontSize: 24, color: COLORS.ink, marginTop: 0, marginBottom: 6 }}>{title}</h2>
       {intro && (
-        <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft, marginTop: 0, marginBottom: 20, maxWidth: 780 }}>
+        <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft, marginTop: 0, marginBottom: 20, maxWidth: TEXT_WIDTH }}>
           {intro}
         </p>
       )}
@@ -399,7 +399,7 @@ function ConstituencyLookup() {
       <h2 style={{ fontFamily: FONT_DISPLAY, fontSize: 24, color: COLORS.ink, marginTop: 0, marginBottom: 6 }}>
         Find your MP
       </h2>
-      <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft, marginTop: 0, marginBottom: 16, maxWidth: 620 }}>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft, marginTop: 0, marginBottom: 16, maxWidth: TEXT_WIDTH }}>
         Enter your postcode to see which constituency you're in, and who currently represents it in Parliament.
       </p>
       <form onSubmit={handleSearch} style={{ display: "flex", flexWrap: "wrap", gap: 10, maxWidth: 420, marginBottom: 16 }}>

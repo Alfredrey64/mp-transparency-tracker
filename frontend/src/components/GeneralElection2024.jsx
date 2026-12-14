@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { COLORS, FONT_BODY, FONT_DISPLAY, numeric } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, TEXT_WIDTH } from "../theme";
 import { card, cardTitle, pillStyle } from "../lib/onsStyles";
 import { partyColourByName } from "../lib/careerTimeline";
 import { summarise2024, resultRows, seats2019, seatChanges, REPLACED_SEAT_WINNERS } from "../lib/generalElection";
@@ -15,7 +15,7 @@ import { GROUPS, NO_MATCH, groupOf2024, seatResults2024, shadeFor } from "../lib
 // The 2024 general election: who won how many seats, how many votes that took, and why the two do not line up. Seats are counted from each
 // seat's own result; votes are the published national figures (data/generalElection2024.js). lib/generalElection.js does the arithmetic.
 
-const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 760 };
+const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH };
 const fmt = (n) => Math.round(n).toLocaleString("en-GB");
 const pct = (n) => (n >= 10 ? Math.round(n) : Math.round(n * 10) / 10).toString();
 const millions = (n) => `${(n / 1e6).toFixed(1)} million`;

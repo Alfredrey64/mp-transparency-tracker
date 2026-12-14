@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, numeric } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, numeric, TEXT_WIDTH } from "../theme";
 import { PageHeader } from "./shared";
 import RegionCompare from "./RegionCompare";
 import DeprivationNations from "./DeprivationNations";
@@ -31,7 +31,7 @@ const ENDS = [
 
 const f1 = (v) => `${(Math.round(v * 10) / 10).toFixed(1)}%`;
 const labelStyle = { fontFamily: FONT_BODY, fontSize: 12.5, fontWeight: 700, color: COLORS.ink, marginBottom: 6, display: "block" };
-const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.6, color: COLORS.ink, margin: "10px 0 0", maxWidth: 780 };
+const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.6, color: COLORS.ink, margin: "10px 0 0", maxWidth: TEXT_WIDTH };
 
 // How the people of one region are spread across the ten steps of the ranking, against an even spread.
 function Deciles({ regionKey, domain, accent }) {
@@ -130,7 +130,7 @@ function AreaList({ domain, domainLabel }) {
   return (
     <section aria-labelledby="h-dep-areas" className="regions-wrap" style={{ ...card, marginTop: 20 }}>
       <h2 id="h-dep-areas" style={cardTitle}>Find your council or constituency</h2>
-      <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.6, color: COLORS.inkSoft, margin: "6px 0 14px", maxWidth: 780 }}>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.6, color: COLORS.inkSoft, margin: "6px 0 14px", maxWidth: TEXT_WIDTH }}>
         Every council and every parliamentary constituency in England, from the most deprived to the least, for <strong style={{ color: COLORS.ink }}>{domainLabel.toLowerCase()}</strong>. The big figure says roughly how many people (or neighbourhoods) are in the most deprived tenth of England: 1 in 10 would be a fair share. Tap a place to see more.
       </p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))", gap: "12px 16px", marginBottom: 8, alignItems: "end" }}>
@@ -217,7 +217,7 @@ export default function DeprivationPage() {
           </Row>
         )}
       </ControlBar>
-      <p style={{ fontFamily: FONT_BODY, fontSize: 14, lineHeight: 1.55, color: COLORS.inkSoft, margin: "12px 0 0", maxWidth: 800 }}>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 14, lineHeight: 1.55, color: COLORS.inkSoft, margin: "12px 0 0", maxWidth: TEXT_WIDTH }}>
         <strong style={{ color: COLORS.ink }}>{kindInfo.label}:</strong> {kindInfo.note}
       </p>
 
@@ -253,13 +253,13 @@ export default function DeprivationPage() {
 
           <section aria-labelledby="h-dep-region" style={{ ...card, marginTop: 20 }}>
             <h2 id="h-dep-region" style={cardTitle}>Rich and poor side by side in one region</h2>
-            <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.6, color: COLORS.inkSoft, margin: "6px 0 14px", maxWidth: 780 }}>
+            <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.6, color: COLORS.inkSoft, margin: "6px 0 14px", maxWidth: TEXT_WIDTH }}>
               Every region has some of the most and some of the least deprived neighbourhoods. Each bar is one of the ten equal groups, from the most deprived (left) to the least (right), and shows how much of the region&apos;s population lives in it, for <strong style={{ color: COLORS.ink }}>{domainLabel.toLowerCase()}</strong>.
             </p>
             <div style={{ maxWidth: 320, marginBottom: 14 }}>
               <SelectField id="dep-pick-region" label="Region" value={regionKey} onChange={setRegionKey} options={Object.keys(data.regions).map((k) => ({ id: k, label: nameOf(k) }))} />
             </div>
-            <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.6, color: COLORS.ink, margin: "0 0 14px", maxWidth: 780 }}>
+            <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.6, color: COLORS.ink, margin: "0 0 14px", maxWidth: TEXT_WIDTH }}>
               In <strong>{inSentence(regionKey)}</strong>, {oneIn(ENDS[0].pick(regionData.deciles[domain]))} people ({f1(ENDS[0].pick(regionData.deciles[domain]))}) live in the most deprived tenth of neighbourhoods, and {oneIn(ENDS[2].pick(regionData.deciles[domain]))} ({f1(ENDS[2].pick(regionData.deciles[domain]))}) in the least deprived tenth.
             </p>
             <Deciles regionKey={regionKey} domain={domain} accent={ACCENT} />
@@ -267,7 +267,7 @@ export default function DeprivationPage() {
 
           <AreaList domain={domain} domainLabel={domainLabel} />
 
-          <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 24, maxWidth: 800 }}>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 24, maxWidth: TEXT_WIDTH }}>
             Source: <a href={data.source.url} style={{ color: "inherit" }}>{data.source.name}</a>, published in November 2025. Regions are worked out here by adding up the people in each region&apos;s neighbourhoods (mid-2022 population estimates), so a region&apos;s figure means the share of its people, not of its neighbourhoods. Council rankings are the Ministry&apos;s own, for the 2024 local authority districts. Contains public sector information licensed under the Open Government Licence v3.0.
           </p>
         </>

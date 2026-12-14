@@ -128,11 +128,27 @@ async function compare() {
   return out;
 }
 
+// NHS England refuses GitHub's servers, so the weekly run there keeps the regional figures already saved and still rebuilds everything else. They are collected from a home computer
+// (scripts/from-here.mjs), which runs this same script. `regionsBuilt` is the day they were last really read, and the weekly content check watches that date, so figures that
+// stop arriving are reported even though the rest of the file keeps being rebuilt.
+async function regions() {
+  try {
+    return { regionsBuilt: new Date().toISOString().slice(0, 10), waitingByRegion: await waitingByRegion() };
+  } catch (e) {
+    const saved = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, "utf8")) : null;
+    if (!saved?.waitingByRegion?.length) throw e;
+    console.warn(`The NHS regional waiting times could not be read (${e.message}), so the saved ones, to ${saved.waitingByRegion.at(-1).label}, are kept.`);
+    // At home this is a failure worth showing; on GitHub it is expected.
+    if (!process.env.GITHUB_ACTIONS) process.exitCode = 1;
+    return { regionsBuilt: saved.regionsBuilt ?? saved.built, waitingByRegion: saved.waitingByRegion };
+  }
+}
+
 async function main() {
   const data = {
     built: new Date().toISOString().slice(0, 10),
     national: nationalSeries(),
-    waitingByRegion: await waitingByRegion(),
+    ...(await regions()),
     population: populations(),
     nhsRegions: Object.values(NHS_REGIONS),
     compare: await compare(),

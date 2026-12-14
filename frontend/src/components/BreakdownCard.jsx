@@ -1,6 +1,6 @@
 import { memo, useMemo, useState } from "react";
 import { m as motion } from "motion/react";
-import { COLORS, FONT_BODY, numeric } from "../theme";
+import { COLORS, FONT_BODY, numeric, TEXT_WIDTH } from "../theme";
 import { formatValue } from "../lib/onsFormat";
 import { breakdownAt } from "../lib/onsBreakdown";
 import { isScrolling } from "../lib/scrollState";
@@ -12,6 +12,11 @@ import { card, cardTitle } from "../lib/onsStyles";
 
 const COLOURS = ["#0E9AA7", "#E07A1F", "#7B5BD6", "#D4577A", "#3E7CD9", "#3F9B3F"];
 const OTHER = "#8A8FA3";
+
+// A row's name as it reads in the middle of a sentence: "Benefits and pensions" becomes "benefits and pensions", while places and names that keep their capitals are left as
+// they are, as is every capital after the first ("to countries in the European Union").
+const PROPER = /^(England|Scotland|Wales|Northern Ireland|London|National Insurance|VAT|UK|EU|NHS)\b/;
+const midSentence = (label) => (PROPER.test(label) ? label : label.charAt(0).toLowerCase() + label.slice(1));
 
 function BreakdownCard({ spec, series, accent }) {
   const [hover, setHover] = useState(null);
@@ -41,7 +46,7 @@ function BreakdownCard({ spec, series, accent }) {
     >
       <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 5, background: `${accent}` }} />
       <h2 id={`h-${spec.id}`} style={cardTitle}>{spec.title}</h2>
-      <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.55, color: COLORS.ink, margin: "10px 0 6px", maxWidth: 760 }}>{spec.blurb}</p>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.55, color: COLORS.ink, margin: "10px 0 6px", maxWidth: TEXT_WIDTH }}>{spec.blurb}</p>
       <p style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, margin: "0 0 18px" }}>
         {spec.summary
           ? spec.summary.replace("{when}", result.refLabel).replace("{total}", formatValue(fmt, result.total))
@@ -87,7 +92,7 @@ function BreakdownCard({ spec, series, accent }) {
       </div>
       {top && (
         <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "16px 0 0" }}>
-          The biggest named part is <strong style={{ color: COLORS.ink }}>{top.label.toLowerCase()}</strong>, at {top.pence}{unit} {unit === "p" ? "in every £1" : "of the total"}.
+          The biggest named part is <strong style={{ color: COLORS.ink }}>{midSentence(top.label)}</strong>, at {top.pence}{unit} {unit === "p" ? "in every £1" : "of the total"}.
         </p>
       )}
     </motion.section>

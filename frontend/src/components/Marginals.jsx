@@ -2,7 +2,7 @@ import { Fragment, useMemo, useState } from "react";
 import Unfold from "./Unfold";
 import { useDataFile } from "../lib/useDataFile";
 import { constituencies } from "../lib/dataFiles";
-import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, numeric, solid } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, numeric, solid, TEXT_WIDTH } from "../theme";
 import { partyColour } from "../lib/format";
 import { seatRows, seatsByParty, uniformSwing, swingCurve, challengers } from "../lib/swing";
 import { PageHeader } from "./shared";
@@ -21,7 +21,7 @@ import Loading from "./Loading";
 
 const labelStyle = { fontFamily: FONT_BODY, fontSize: 12.5, fontWeight: 700, color: COLORS.ink, marginBottom: 6, display: "block" };
 const field = { fontFamily: FONT_BODY, fontSize: 16, padding: "10px 12px", borderRadius: 12, border: `1.5px solid ${COLORS.hairline}`, background: COLORS.paper, color: COLORS.ink, width: "100%", boxSizing: "border-box" };
-const para = { fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.6, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 780 };
+const para = { fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.6, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH };
 const colour = (hex) => partyColour(hex, COLORS.inkSoft);
 const fmt = (n) => Math.round(n).toLocaleString("en-GB");
 const seatHref = (name) => `#/constituency/${encodeURIComponent(name)}`;
@@ -328,7 +328,7 @@ function SwingTool({ rows, parties }) {
         <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft }}>Pick two different parties.</p>
       ) : (
         <>
-          <p aria-live="polite" style={{ fontFamily: FONT_DISPLAY, fontSize: "clamp(20px, 3.4vw, 28px)", lineHeight: 1.25, color: COLORS.ink, margin: "6px 0 4px", maxWidth: 780 }}>
+          <p aria-live="polite" style={{ fontFamily: FONT_DISPLAY, fontSize: "clamp(20px, 3.4vw, 28px)", lineHeight: 1.25, color: COLORS.ink, margin: "6px 0 4px", maxWidth: TEXT_WIDTH }}>
             If {one(points)} in every 100 voters moved from {from} to {to}, <strong style={{ ...numeric, color: toColour }}>{flips.length}</strong> {flips.length === 1 ? "seat" : "seats"} would change hands.
           </p>
           <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, color: COLORS.inkSoft, margin: "0 0 14px" }}>
@@ -475,7 +475,7 @@ export default function Marginals() {
 
           <SeatList rows={rows} parties={parties} />
 
-          <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 24, maxWidth: 800 }}>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 24, maxWidth: TEXT_WIDTH }}>
             Results come from Parliament&apos;s Members API for each seat&apos;s latest election, mostly the 2024 general election (a few seats have had a by-election since). {rows.length} seats have a full result. The what-if tool moves the same share of voters from one party to another in every seat and ignores everyone else, so treat it as a guide.
           </p>
         </>

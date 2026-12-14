@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { YearsMeaning } from "./MpMeaning";
-import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, readable } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, readable, TEXT_WIDTH } from "../theme";
 import { loadCareerDetail } from "../lib/careerDetail";
 import {
   EVENT_KINDS, axisTicks, buildEvents, buildLanes, careerStory, chartRange, duration, monthYear, ms, partyColourByName, summarise,
@@ -287,7 +287,7 @@ export default function CareerTab({ politician, house = "commons" }) {
         <section>
           <h2 style={{ fontFamily: FONT_DISPLAY, fontSize: 21, color: COLORS.ink, margin: "0 0 8px" }}>Career so far</h2>
           {story.map((line) => (
-            <p key={line} style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.65, color: COLORS.ink, margin: "0 0 4px", maxWidth: 720 }}>{line}</p>
+            <p key={line} style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.65, color: COLORS.ink, margin: "0 0 4px", maxWidth: TEXT_WIDTH }}>{line}</p>
           ))}
           {!hasAnything && <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft }}>Parliament's record holds no dated career entries for this MP.</p>}
         </section>

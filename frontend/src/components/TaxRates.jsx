@@ -1,5 +1,5 @@
 import { Suspense, lazy, useRef, useState } from "react";
-import { COLORS, FONT_BODY, PAGE_PADDING, solid } from "../theme";
+import { COLORS, FONT_BODY, PAGE_PADDING, solid, TEXT_WIDTH } from "../theme";
 import { PageHeader } from "./shared";
 import { TaxScene } from "./story/EconArt";
 import { IconBudget, IconCabinet, IconCoin, IconCompareTime, IconQuestion, IconTaxes, IconTrend } from "./icons";
@@ -118,7 +118,7 @@ export default function TaxRates({ param }) {
             );
           })}
         </div>
-        <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.55, color: COLORS.inkSoft, margin: "12px 2px 0", maxWidth: 780 }}>{current.blurb}</p>
+        <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.55, color: COLORS.inkSoft, margin: "12px 2px 0", maxWidth: TEXT_WIDTH }}>{current.blurb}</p>
       </div>
       <div key={nav.tab} className="ge-fade" role="tabpanel" id="tx-panel" aria-labelledby={`tx-tab-${nav.tab}`} style={{ fontFamily: FONT_BODY }}>
         {nav.tab === "overview" && <TaxOverview param={nav.item} onPick={(id) => go("taxes", id)} />}

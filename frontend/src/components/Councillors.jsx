@@ -1,6 +1,6 @@
 /** @jsxImportSource react */
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
-import { COLORS, FONT_BODY, PAGE_PADDING } from "../theme";
+import { COLORS, FONT_BODY, PAGE_PADDING, TEXT_WIDTH } from "../theme";
 import { PageHeader } from "./shared";
 import { IconCouncillor, IconSearch } from "./icons";
 import { GlanceStrip } from "./GlanceStrip";
@@ -175,7 +175,7 @@ export default function Councillors({ param }) {
       {!failed && !prepared && <Loading />}
       {prepared && (target ? <Profile key={param} prepared={prepared} target={target} /> : <Directory prepared={prepared} />)}
       {prepared && (
-        <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 26, maxWidth: 800 }}>
+        <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 26, maxWidth: TEXT_WIDTH }}>
           Councillors, parties and election dates come from <a href="https://opencouncildata.co.uk" target="_blank" rel="noreferrer" style={{ color: COLORS.accentText, fontWeight: 600 }}>Open Council Data UK</a> (CC BY-SA 4.0), updated after each round of elections. Parish and town councillors are not included. Contact details, declared interests and voting records for councillors are not published as open data, so they are not shown here.
         </p>
       )}

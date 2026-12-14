@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, readable, solid } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, readable, solid, TEXT_WIDTH } from "../theme";
 import { card, cardTitle, pillStyle } from "../lib/onsStyles";
 import { GROUPS } from "../data/taxCatalogue";
 import { allTaxes, comingUp, fmt, getTax, nowSummary, pastChanges, toT, valueOn, whenText } from "../lib/taxRates";
@@ -16,7 +16,7 @@ import ChangeList, { ChangeRow } from "./TaxChangeList";
 
 // Pick a tax and see how its rates have moved, with who was in government behind the line and a list of every change.
 
-const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 780 };
+const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH };
 
 const RANGES = [
   { key: "all", label: "Everything we have" },

@@ -1,6 +1,6 @@
 import { memo, useMemo } from "react";
 import { m as motion, useReducedMotion } from "motion/react";
-import { COLORS, FONT_BODY, readable } from "../theme";
+import { COLORS, FONT_BODY, readable, TEXT_WIDTH } from "../theme";
 import { SECTOR_PROMISES } from "../data/onsPromises";
 import { STATUS, pledgeByPromise, LAST_CHECKED, SOURCE_URL } from "../data/promises";
 import { describeMeasure } from "../lib/onsPledge";
@@ -57,7 +57,7 @@ function PromisesCard({ sector, series, accent }) {
     <section id="s-promises" className="ons-anchor" aria-labelledby="h-promises" style={{ ...card, position: "relative", overflow: "hidden", marginTop: 28 }}>
       <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 5, background: `${accent}` }} />
       <h2 id="h-promises" style={cardTitle}>What the government promised</h2>
-      <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "10px 0 6px", maxWidth: 740 }}>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "10px 0 6px", maxWidth: TEXT_WIDTH }}>
         Pledges from Labour's 2024 manifesto and since, with the verdict of the fact-checking charity Full Fact, set against the latest figures where they can measure the promise.
       </p>
       <ul style={{ margin: 0, padding: 0 }}>
@@ -66,7 +66,7 @@ function PromisesCard({ sector, series, accent }) {
           return <Row key={item.promise} item={item} def={s?.def} points={s?.points} accent={accent} />;
         })}
       </ul>
-      <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "6px 0 0" }}>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH }}>
         Verdicts are Full Fact's, last checked {LAST_CHECKED}, and may have changed since. We have not judged them ourselves.{" "}
         <a href={SOURCE_URL} target="_blank" rel="noreferrer" style={{ color: COLORS.inkSoft, textDecoration: "underline" }}>Full Fact's Government Tracker</a>
         {" · "}
