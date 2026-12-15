@@ -10,11 +10,11 @@ import "../../fundingart.css";
 //   PerPupil     stacks of coins, one stack per school stage, as tall as the amount a pupil brings
 //   CouncilLimits  how much a council tax bill can rise without a local vote, for a bill you type in
 
-export function YearBars({ items, colour, label, note, floor = 0 }) {
+export function YearBars({ items, colour, label, note, floor = 0, dense = false }) {
   const [ref, go] = useGo(0.25);
   const top = Math.max(...items.map((i) => i.value));
   return (
-    <figure ref={ref} className="ffc" data-go={go} style={{ "--cc": colour }} aria-label={label}>
+    <figure ref={ref} className="ffc" data-go={go} data-dense={dense ? "" : undefined} style={{ "--cc": colour }} aria-label={label}>
       <div className="ffc-cols" style={{ "--n": items.length }}>
         {items.map((it, i) => (
           <div key={it.label} className="ffc-col" style={{ "--i": i }}>
@@ -102,6 +102,27 @@ export function CouncilLimits({ core, social, start = 2000, label }) {
         <span className="ffc-meter-soc" style={{ flexGrow: social }}><b>{social}%</b><small>adult social care</small><em>{ok ? `+${money(b)}` : "—"}</em></span>
       </div>
       <p className="ffc-limit-sum">{ok ? <>The most a bill of {money(v)} can rise without a local referendum is <b>{money(a + b)}</b> a year, taking it to {money(v + a + b)}, if the council uses the whole adult social care allowance.</> : "Enter a number to see the most a bill can rise."}</p>
+    </figure>
+  );
+}
+
+// A fixed rise in a bill, for a bill you type in: what it comes to as a percentage, and a week.
+//   rise  the pounds a year added to the bill;  start  the bill shown to begin with
+export function FixedRise({ rise, start, colour, label }) {
+  const [v, setV] = useState(String(start));
+  const id = useId();
+  const n = Number.parseFloat(v);
+  const ok = Number.isFinite(n) && n > 0;
+  return (
+    <figure className="ffc ffc-limit" data-fixed="" style={{ "--cc": colour }} aria-label={label}>
+      <label htmlFor={id}><span>The police part of your annual council tax bill (£ a year)</span>
+        <input id={id} type="number" inputMode="decimal" min="0" step="1" value={v} onChange={(e) => setV(e.target.value)} />
+      </label>
+      <div className="ffc-meter" aria-live="polite">
+        <span className="ffc-meter-core" style={{ flexGrow: ok ? n : 1 }}><b>{ok ? `£${n.toFixed(2)}` : "£0"}</b><small>now</small></span>
+        <span className="ffc-meter-soc" style={{ flexGrow: ok ? Math.max(rise, 1) : 1 }}><b>+£{rise}</b><small>a year</small></span>
+      </div>
+      <p className="ffc-limit-sum" aria-live="polite">{ok ? `A £${rise} rise takes the bill from £${n.toFixed(2)} to £${(n + rise).toFixed(2)} a year: ${((rise / n) * 100).toFixed(1)}% more, or ${Math.round((rise / 52) * 100)}p a week.` : "Enter a bill to see the rise."}</p>
     </figure>
   );
 }

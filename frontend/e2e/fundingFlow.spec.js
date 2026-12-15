@@ -11,6 +11,8 @@ for (const [label, size] of [["desktop", { width: 1280, height: 900 }], ["phone"
     await expect(tiles.getByRole("button")).toHaveCount(8);
     await expect(tiles.getByRole("button", { name: /The NHS in England/ })).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator(".ffl-pipe")).toContainText("integrated care board");
+    await expect(page.getByRole("heading", { name: "The NHS pound, tier by tier" })).toBeVisible();
+    await expect(page.locator(".ffd-cascade .ffd-node").first()).toBeVisible();
 
     // The NHS weights add up, and a part can be pressed to read about it.
     const need = page.getByRole("group", { name: /Inside the health-need part/ });
@@ -29,11 +31,15 @@ for (const [label, size] of [["desktop", { width: 1280, height: 900 }], ["phone"
     };
     await pick(/Schools in England/, "From a national formula to a school's budget", "£50.9bn");
     await expect(page.locator(".ffc-stack")).toHaveCount(3);
+    // One school: 210 pupils, a lump sum, and the free school meal factors, all at the formula's own rates.
+    await expect(page.locator(".ffd-school-total")).toContainText("£1,103,580");
     await pick(/Police/, "Where this year's extra money comes from", "£432m");
+    await page.locator(".ffc-limit input").fill("250");
+    await expect(page.locator(".ffc-limit-sum")).toContainText("6.0%");
     await pick(/Roads and transport/, "Five years of road money", "£27bn");
     await pick(/Defence/, "A budget on the rise", "£68.3bn");
     await pick(/Pensions and benefits/, "Money that follows the people who qualify", "£333bn");
-    await expect(page.locator(".ffc-rate")).toContainText("£241.30");
+    await expect(page.locator(".ffc-rate").first()).toContainText("£241.30");
 
     // Council tax: the most a bill can rise without a referendum is 3% plus 2%.
     await pick(/Councils in England/, "What a council can ask residents for", "£180.8bn");

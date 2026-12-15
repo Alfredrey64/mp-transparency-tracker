@@ -49,7 +49,7 @@ export function NhsShares({ need, needShare, curve, label }) {
           </div>
         ))}
       </div>
-      <p className="ffl-curve-key" aria-hidden="true"><i className="ffl-m" /> Men <i className="ffl-f" /> Women</p>
+      <p className="ffl-curve-key" aria-hidden="true"><span><i className="ffl-m" />Men</span><span><i className="ffl-f" />Women</span></p>
     </figure>
   );
 }
