@@ -42,6 +42,17 @@ export const CHECKED_BY_HAND = [
   { name: "PricewaterCoopers", sector: "Business & Professional Services", evidence: wiki("PwC") },
   { name: "All England Lawn Tennis Club", sector: "Hospitality, Arts & Sport", evidence: wiki("All_England_Lawn_Tennis_and_Croquet_Club") },
   { name: "Allwyn Entertainment", sector: "Gambling", evidence: wiki("Allwyn_Entertainment") },
+  // Added 14 December 2026, after looking up every large donor the weekly check had listed.
+  // Files the code for building electricity utility projects; a search result quotes the Open Party, which it funds, calling it a wind energy company.
+  { number: "04599328", name: "Renewable Energy Partnerships", sector: "Energy & Oil/Gas", evidence: "https://find-and-update.company-information.service.gov.uk/company/04599328" },
+  { number: "12456925", name: "Green Britain Group", sector: "Energy & Oil/Gas", evidence: wiki("Ecotricity") },
+  // Owned by Community Wind Power (Holdings) Ltd, the wind developer now trading as CWP Energy.
+  { number: "13697724", name: "Community Wind Power EBT", sector: "Energy & Oil/Gas", evidence: "https://cwpenergy.uk/" },
+  // The parent of A.C. Entertainment Technologies, a wholesaler of stage lighting and sound equipment.
+  { number: "04513462", name: "A.C. Worldwide Group", sector: "Retail & Wholesale", evidence: "https://find-and-update.company-information.service.gov.uk/company/01626564/persons-with-significant-control" },
+  { number: "OC412989", name: "Good Faith Partnership", sector: "Business & Professional Services", evidence: "https://www.prca.global/organisation/prca-member-directory/37036" },
+  { number: "05204672", name: "Investors In Private Capital", sector: "Finance & Banking", evidence: "https://www.desmog.com/2026/10/12/who-funds-reform-uk-the-business-interests-of-nigel-farage-major-donors/" },
+  { number: "15958977", name: "Eldridge Capital Management Services (UK)", sector: "Finance & Banking", evidence: wiki("Eldridge_Industries") },
 ];
 
 const padded = (n) => String(n ?? "").toUpperCase().replace(/\s+/g, "").replace(/^(\d{1,7})$/, (d) => d.padStart(8, "0"));

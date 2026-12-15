@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sortingFindings, bigDonorsWithoutIndustry, donorWord } from "./sorting-checks.mjs";
+import { sortingFindings, bigDonorsWithoutIndustry, donorWord, searchedRecently } from "./sorting-checks.mjs";
 import reviewed from "./reviewed-sorting.json";
 
 const names = (x) => sortingFindings(x).map((f) => f.name);
@@ -56,6 +56,19 @@ describe("bigDonorsWithoutIndustry", () => {
     const rows = [gift("Labour Together Limited", 322000, "Company")];
     expect(bigDonorsWithoutIndustry(rows, {})).toHaveLength(1);
     expect(bigDonorsWithoutIndustry(rows, {}, ["Labour Together Limited"])).toEqual([]);
+  });
+
+  it("counts a register typo as the same donor when told the two are one", () => {
+    const keyOf = (name) => donorWord(name).replace("pricewatercoopers", "pricewaterhousecoopers");
+    const rows = [gift("PricewaterCoopers LLP", 60000, "Limited Liability Partnership")];
+    expect(bigDonorsWithoutIndustry(rows, { "PricewaterhouseCoopers LLP": { sector: "Business & Professional Services" } }, [], 50000, keyOf)).toEqual([]);
+  });
+
+  it("leaves a donor already searched for alone for six months, then lists them again", () => {
+    const reviewed = { donorsNothingPublished: { looked: "2026-12-14", businesses: ["Mystery Capital Ltd"] } };
+    expect(searchedRecently(reviewed, "businesses", new Date("2027-05-01"))).toEqual(["Mystery Capital Ltd"]);
+    expect(searchedRecently(reviewed, "businesses", new Date("2027-07-01"))).toEqual([]);
+    expect(searchedRecently({}, "people")).toEqual([]);
   });
 
   it("is reported by the weekly check", () => {

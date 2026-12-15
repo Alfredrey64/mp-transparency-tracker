@@ -2,10 +2,93 @@
   "_comment": "Items a person has looked at and agreed should stay unsorted. Anything else the site cannot sort is listed by the weekly check. See docs/data-updates.md.",
   "standardsWithoutSummary": {
     "_why": "Reports published before 2020 that Parliament's data service holds no copy of. Their cards link to the report and show no badge.",
-    "ids": [11014, 11353, 12406, 13166, 13595, 14444, 15334, 20763, 21390]
+    "ids": [
+      11014,
+      11353,
+      12406,
+      13166,
+      13595,
+      14444,
+      15334,
+      20763,
+      21390
+    ]
   },
-  "committeesWithoutSubject": ["Liaison Committee", "Petitions Committee", "National Resilience Committee", "Committee of Selection", "Backbench Business Committee", "Procedure Committee"],
-  "officesWithoutDepartment": ["Minister for Women and Equalities"],
-  "donorsWithoutIndustry": ["Labour Together Limited", "The Westminster Foundation for Democracy Limited", "UK ONWARD THINKTANK LTD", "Joseph Rowntree Reform Trust Ltd", "Best for Britain Ltd", "Faith in Public Ltd", "Zarah Sultana Campaigns Ltd", "ROMILEY LIBERAL CLUB AND HALL COMPANY LIMITED", "HEREFORD AND COUNTY LIBERAL CLUB COMPANY LIMITED(THE)"],
-  "_donorsWithoutIndustry": "Looked at 11 December 2026: political clubs and halls, campaign groups, think tanks and a public body. None trades in an industry, so they stay blank on purpose."
+  "committeesWithoutSubject": [
+    "Liaison Committee",
+    "Petitions Committee",
+    "National Resilience Committee",
+    "Committee of Selection",
+    "Backbench Business Committee",
+    "Procedure Committee"
+  ],
+  "officesWithoutDepartment": [
+    "Minister for Women and Equalities"
+  ],
+  "donorsWithoutIndustry": [
+    "Labour Together Limited",
+    "The Westminster Foundation for Democracy Limited",
+    "UK ONWARD THINKTANK LTD",
+    "Joseph Rowntree Reform Trust Ltd",
+    "Best for Britain Ltd",
+    "Faith in Public Ltd",
+    "Zarah Sultana Campaigns Ltd",
+    "ROMILEY LIBERAL CLUB AND HALL COMPANY LIMITED",
+    "HEREFORD AND COUNTY LIBERAL CLUB COMPANY LIMITED(THE)",
+    "MOU Operations Ltd",
+    "TREEMAN ROCKAFELLA LIMITED",
+    "Republican Merchandising",
+    "Access Industries (UK) Ltd"
+  ],
+  "_donorsWithoutIndustry": "Looked at 11 and 14 December 2026: political clubs and halls, campaign groups, think tanks and a public body; a political organisation's own company (MOU Operations), a non-trading company (Treeman Rockafella), Sinn Féin's shop (Republican Merchandising) and a group spread across many industries (Access Industries). None has one industry, so they stay blank on purpose.",
+  "_donorsNothingPublished": "Searched for on the date shown, and no published page said what they are (people) or what they do (businesses), or none tied the name to the donor for certain. The weekly check leaves them alone for six months, then lists them again.",
+  "donorsNothingPublished": {
+    "looked": "2026-12-14",
+    "people": [
+      "Ali Mosawi",
+      "Mary V Doran",
+      "Christopher David Foster",
+      "David Alan Pears",
+      "Arthur Morris Jones",
+      "Professor Christopher Barry Wood",
+      "Lesley Ann Jackson",
+      "Dr Douglas W J Shaw",
+      "Donald F Irwin Houston",
+      "Christopher John Rea",
+      "John Verbeeten",
+      "Donald Stevenson",
+      "Humphrey Battcock",
+      "Ahmed AA Hindawi",
+      "Richard Simon Wilson",
+      "David Elwyn Brian Arnold",
+      "Graeme Morrison Bone",
+      "Alasdair PM Breach",
+      "Andrew Calthorpe",
+      "David G Stevens",
+      "Alison Anne Frost",
+      "Maria Rost",
+      "Richard J Oldfield",
+      "Randolph Howard",
+      "Arthur Nuttall",
+      "Stephen Fitzpatrick",
+      "Ian Armitage",
+      "Suzana Marie Gallagher",
+      "Nicolas Homsy",
+      "Trevor Wilson",
+      "David Haythornthwaite",
+      "Christopher Jones",
+      "George Taylor"
+    ],
+    "businesses": [
+      "Dalglen (No. 1813) Limited",
+      "Cade Hill Investments",
+      "Beacon Rock Ltd",
+      "OPD Group Ltd",
+      "Rocktel Services Limited",
+      "Flow Lloyds HOLDCO Limited",
+      "Morgan Crest Unlimited",
+      "Bryden Capital Ltd",
+      "Jersey House (Developments) Ltd"
+    ]
+  }
 }

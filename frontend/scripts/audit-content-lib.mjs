@@ -127,7 +127,7 @@ export function tradeHeadlineBehind(period, lastQuarter) {
 
 // Individuals who have given a party at least `threshold` pounds in all (their gifts grouped the way the donors page groups them) and have no profile in
 // src/data/donorProfiles.json. `group` turns a raw register name into the name the page shows, so the keys match the file.
-export function donorsWithoutProfile(rows, profiles, group, threshold = 100000) {
+export function donorsWithoutProfile(rows, profiles, group, threshold = 100000, searched = []) {
   const totals = new Map();
   for (const r of rows) {
     if (r.donor_status !== "Individual" || !r.donor_name || !Number.isFinite(r.value)) continue;
@@ -137,7 +137,8 @@ export function donorsWithoutProfile(rows, profiles, group, threshold = 100000) 
     entry.spellings.push(r.donor_name);
     totals.set(key, entry);
   }
-  const described = new Set(Object.keys(profiles).map(group));
+  // Those already searched for with nothing found are treated as dealt with (scripts/reviewed-sorting.json).
+  const described = new Set([...Object.keys(profiles), ...searched].map(group));
   return [...totals]
     .filter(([key, { total }]) => total >= threshold && !described.has(key))
     .map(([, { total, spellings }]) => [bestSpelling(spellings), total])

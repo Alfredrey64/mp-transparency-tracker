@@ -16,8 +16,9 @@ import { DUE } from "./content-ledger.mjs";
 import { PARTIES as TEACHER_PARTIES } from "../src/data/teacherMode.js";
 import { readName } from "../src/lib/donorNameRules.js";
 import { SAME_DONOR } from "../src/data/donorAliases.js";
+import { donorKeyWith } from "../../pipeline/donors/donorLinks.js";
 import { HAND_KEPT } from "./hand-kept.mjs";
-import { sortingFindings } from "./sorting-checks.mjs";
+import { sortingFindings, searchedRecently } from "./sorting-checks.mjs";
 import { fromHereDue } from "./from-here.mjs";
 import { yearlyOnsEditions, pinnedOnsFiles, newestOnsEdition, hbaiEndYear, pinnedHbaiSlug, newestHbaiSlug, pinnedSipriYear, newestSipriYear, editionFinding, citedStatistics, laterEdition } from "./source-editions-lib.mjs";
 
@@ -248,6 +249,7 @@ async function sorting() {
       ...(await rowsFrom(db, "financial_interests?select=donor_name,value_amount,category&category=like.Donations*&order=id.asc")).map((r) => ({ name: r.donor_name, value: r.value_amount })),
     ],
   };
+  input.donorKey = donorKeyWith(json("../src/data/donorLinks.json"), SAME_DONOR);
   for (const [name, load] of Object.entries(sources)) {
     try { input[name] = await load(); } catch (e) { out.push({ name: `Labels: ${name}`, problem: `could not be checked (${e.message}).` }); }
   }
@@ -263,7 +265,8 @@ async function donorGaps() {
     // Grouped as the site groups them, hand-joined spellings included.
     const short = (name) => readName(name, { person: true }).short;
     const joined = new Map(SAME_DONOR.map(([as, is]) => [short(as), short(is)]));
-    return donorsWithoutProfile(rows, JSON.parse(read("donorProfiles.json")), (name) => joined.get(short(name)) ?? short(name));
+    const searched = searchedRecently(JSON.parse(fs.readFileSync(path.join(here, "reviewed-sorting.json"), "utf8")), "people");
+    return donorsWithoutProfile(rows, JSON.parse(read("donorProfiles.json")), (name) => joined.get(short(name)) ?? short(name), 100000, searched);
   } catch (e) { return [{ name: "Donor profiles", problem: `could not be checked (${e.message}).` }]; }
 }
 const donorGapList = process.argv.includes("--no-links") ? [] : await donorGaps();

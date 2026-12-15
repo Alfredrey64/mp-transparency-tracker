@@ -110,6 +110,7 @@ describe("donorsWithoutProfile", () => {
     const out = donorsWithoutProfile(rows, { "Cy Known": { description: "x" } }, id);
     expect(out.map((o) => o.name)).toEqual(["Bo Biggest", "Ann Big"]);
     expect(out[1].problem).toContain("£130,000");
+    expect(donorsWithoutProfile(rows, { "Cy Known": { description: "x" } }, id, 100000, ["Bo Biggest"]).map((o) => o.name)).toEqual(["Ann Big"]);
   });
 });
 
