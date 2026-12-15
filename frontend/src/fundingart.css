@@ -326,12 +326,15 @@
 .ffd-node b { font: 700 15.5px/1.25 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
 .ffd-node strong { font: 800 24px/1 "Figures", "Newsreader", Georgia, serif; color: var(--cc); font-variant-numeric: lining-nums tabular-nums; }
 .ffd-node span { font: 400 13px/1.45 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.ffd-fall { position: relative; display: block; width: 100%; height: 38px; }
-.ffd-fall::before { content: ""; position: absolute; left: 50%; top: 4px; bottom: 6px; width: 2px; margin-left: -1px; background: color-mix(in srgb, var(--cc) 25%, transparent); border-radius: 1px; }
-.ffd-fall i { position: absolute; left: 50%; top: 0; width: 11px; height: 11px; margin-left: -5.5px; box-shadow: inset 0 0 0 2px color-mix(in srgb, #fff 45%, transparent); border-radius: 50%; background: var(--cc); opacity: 0; }
-.ffd[data-go="1"] .ffd-fall i { animation: ffdDrop 1.8s ease-in infinite; }
-.ffd[data-go="1"] .ffd-fall i:nth-child(2) { animation-delay: 0.6s; } .ffd[data-go="1"] .ffd-fall i:nth-child(3) { animation-delay: 1.2s; }
-@keyframes ffdDrop { 0% { transform: translateY(-2px); opacity: 0; } 15% { opacity: 1; } 80% { transform: translateY(24px); opacity: 1; } 100% { transform: translateY(30px); opacity: 0; } }
+/* Coins that look like money: a gold disc with a rim, a shine and a pound sign. They fall in a scatter, each at its own place, speed and turn. */
+.ffd-fall { position: relative; display: block; width: 100%; height: 50px; }
+.ffd-fall i, .ffd-lad-pipe i, .ffd-lad-coins i { position: absolute; top: 0; width: 15px; height: 15px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #FBE7A1 0 18%, #E7B94E 45%, #C48A1C 100%); box-shadow: inset 0 0 0 1.5px #8A5A12, 0 1px 2px rgba(60, 40, 5, 0.3); opacity: 0; }
+.ffd-fall i::after, .ffd-lad-pipe i::after, .ffd-lad-coins i::after { content: "£"; position: absolute; inset: 0; display: grid; place-items: center; font: 800 9px/1 "Public Sans", system-ui, sans-serif; color: #6B430A; }
+.ffd-fall i { left: calc(50% + var(--x) * 1px - 7.5px); }
+.ffd-fall i:nth-child(1) { --x: -78; --d: 0s; --t: 1.9s; --r: -14deg; } .ffd-fall i:nth-child(2) { --x: -44; --d: 0.8s; --t: 1.6s; --r: 18deg; } .ffd-fall i:nth-child(3) { --x: -12; --d: 0.3s; --t: 2.1s; --r: -20deg; }
+.ffd-fall i:nth-child(4) { --x: 20; --d: 1.2s; --t: 1.7s; --r: 12deg; } .ffd-fall i:nth-child(5) { --x: 52; --d: 0.5s; --t: 2s; --r: -16deg; } .ffd-fall i:nth-child(6) { --x: 84; --d: 1s; --t: 1.8s; --r: 20deg; }
+.ffd[data-go="1"] .ffd-fall i { animation: ffdDrop var(--t, 1.8s) ease-in var(--d, 0s) infinite; }
+@keyframes ffdDrop { 0% { transform: translateY(-4px) rotate(0); opacity: 0; } 14% { opacity: 1; } 82% { transform: translateY(32px) rotate(var(--r, 40deg)); opacity: 1; } 100% { transform: translateY(40px) rotate(var(--r, 40deg)); opacity: 0; } }
 
 .ffd-town-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
 .ffd-town-card { display: grid; gap: 8px; justify-items: center; padding: 14px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--cc) 28%, var(--c-hairline)); background: color-mix(in srgb, var(--cc) 5%, var(--c-paper-card)); text-align: center; }
@@ -390,9 +393,9 @@
 .ffd-lad-t b { font: 700 14.5px/1.25 "Figures", "Newsreader", Georgia, serif; }
 .ffd-lad-t small { font: 500 12px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .ffd-lad-pipe { position: relative; display: block; height: 22px; }
-.ffd-lad-pipe::before { content: ""; position: absolute; left: 27px; top: 0; bottom: 0; width: 2px; background: color-mix(in srgb, var(--cc) 25%, transparent); border-radius: 1px; }
-.ffd-lad-pipe i { position: absolute; left: 23px; top: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--cc); opacity: 0; }
-.ffd[data-go="1"] .ffd-lad-pipe i { animation: ffdDrop 1.8s ease-in infinite; } .ffd[data-go="1"] .ffd-lad-pipe i:nth-child(2) { animation-delay: 0.9s; }
+.ffd-lad-pipe i { left: 14px; } .ffd-lad-pipe i:nth-child(2) { left: 34px; }
+.ffd[data-go="1"] .ffd-lad-pipe i { --r: 16deg; animation: ffdDropS 1.7s ease-in infinite; } .ffd[data-go="1"] .ffd-lad-pipe i:nth-child(2) { --r: -14deg; animation-delay: 0.85s; animation-duration: 1.9s; }
+@keyframes ffdDropS { 0% { transform: translateY(-4px) rotate(0); opacity: 0; } 18% { opacity: 1; } 80% { transform: translateY(10px) rotate(var(--r)); opacity: 1; } 100% { transform: translateY(14px) rotate(var(--r)); opacity: 0; } }
 
 .ffd-lad-panels { position: relative; display: grid; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--cc) 30%, var(--c-hairline)); border-top: 5px solid var(--cc); background: var(--c-paper-card); overflow: hidden; }
 .ffd-lad-panel { grid-area: 1 / 1; padding: 18px clamp(14px, 2vw, 24px) 22px; opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0s linear 0.35s; }
@@ -405,9 +408,8 @@
 .ffd-lad-row dd { margin: 0; font: 400 14px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .ffd-lad-money { border-left-color: #C88A1E; background: color-mix(in srgb, #D9A441 12%, transparent); }
 .ffd-lad-money dt { color: #8A5A12; }
-.ffd-lad-coins { position: relative; display: inline-block; width: 40px; height: 14px; margin-left: 10px; vertical-align: middle; }
-.ffd-lad-coins i { position: absolute; top: 0; width: 11px; height: 11px; border-radius: 50%; background: #D9A441; box-shadow: inset 0 0 0 2px rgba(138, 90, 18, 0.55); opacity: 0; }
-.ffd-lad-coins i:nth-child(1) { left: 2px; } .ffd-lad-coins i:nth-child(2) { left: 15px; } .ffd-lad-coins i:nth-child(3) { left: 28px; }
+.ffd-lad-coins { position: relative; display: inline-block; width: 52px; height: 18px; margin-left: 10px; vertical-align: middle; }
+.ffd-lad-coins i:nth-child(1) { left: 0; } .ffd-lad-coins i:nth-child(2) { left: 19px; top: 3px; } .ffd-lad-coins i:nth-child(3) { left: 37px; }
 .ffd-lad-panel[data-on="1"] .ffd-lad-coins i { animation: ffdLadCoin 2.1s ease-in infinite; } .ffd-lad-panel[data-on="1"] .ffd-lad-coins i:nth-child(2) { animation-delay: 0.35s; } .ffd-lad-panel[data-on="1"] .ffd-lad-coins i:nth-child(3) { animation-delay: 0.7s; }
 @keyframes ffdLadCoin { 0% { transform: translateY(-10px); opacity: 0; } 25% { opacity: 1; } 70% { transform: translateY(2px); opacity: 1; } 100% { transform: translateY(4px); opacity: 0; } }
 .ffd-lad-panel[data-on="1"] .ffd-lad-row { animation: ffdLadRow 0.55s var(--ease-out) both; animation-delay: calc(var(--r) * 0.16s + 0.1s); }

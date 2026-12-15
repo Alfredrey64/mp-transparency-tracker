@@ -30,7 +30,7 @@ export function Cascade({ tiers, colour, label, note }) {
                 </div>
               ))}
             </div>
-            {i < tiers.length - 1 && <span className="ffd-fall" aria-hidden="true"><i /><i /><i /></span>}
+            {i < tiers.length - 1 && <span className="ffd-fall" aria-hidden="true"><i /><i /><i /><i /><i /><i /></span>}
           </li>
         ))}
       </ol>
