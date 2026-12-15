@@ -4,7 +4,8 @@ import ExplainerPage from "../story/ExplainerPage";
 import FundingLead from "../story/FundingLead";
 import { NhsShares, BarnettCalc } from "../story/FundingArt";
 import { YearBars, SplitBar, RateRise, PerPupil, CouncilLimits, FixedRise } from "../story/FundingCharts";
-import { Cascade, TownNeed, SchoolBudget, BarnettChain } from "../story/FundingDetail";
+import { Cascade, TownNeed, SchoolBudget, BarnettChain, DecisionLadder } from "../story/FundingDetail";
+import { DECISIONS } from "./fundingDecisions";
 import { IconCoin, IconHealth, IconMortarboard, IconCouncil, IconDevolved } from "../icons";
 import { IconBeacon, IconJet, IconRoad, IconCoinStack } from "../story/fundingIcons";
 import { DEPARTMENT_ROWS, DEPARTMENT_TOTAL } from "../../data/departmentSpending";
@@ -547,8 +548,30 @@ const SOURCES = [
   { label: "HM Treasury: Statement of funding policy, June 2025", url: "https://assets.publishing.service.gov.uk/media/684859e3d0ca5d7801e4e6f6/Statement_of_Funding_Policy.pdf", note: "How the Barnett formula works, and the worked example in the calculator." },
   { label: "HM Treasury: Block Grant Transparency, October 2025", url: "https://assets.publishing.service.gov.uk/media/68e633dc750fcf90fa6ffef9/Block_Grant_Transparency_Explanatory_Note_October_2025.pdf", note: "The extra funding the devolved governments receive through the formula." },
   { label: "HM Treasury: Spending Review 2025", url: "https://www.gov.uk/government/publications/spending-review-2025-document/spending-review-2025-html", note: "The department budgets for 2025-26 and 2028-29." },
+  { label: "NHS England: guidance on integrated care board constitutions and governance", url: "https://www.england.nhs.uk/long-read/guidance-on-integrated-care-board-constitutions-and-governance/", note: "Who is on an integrated care board, how they are appointed, what the board and the integrated care partnership do." },
+  { label: "NHS England: what is integrated care?", url: "https://www.england.nhs.uk/integratedcare/what-is-integrated-care/", note: "What integrated care boards and partnerships are for and how they plan services." },
+  { label: "legislation.gov.uk: Police Reform and Social Responsibility Act 2011, sections 1, 5 and 38", url: "https://www.legislation.gov.uk/ukpga/2011/13/section/1", note: "What a police and crime commissioner must do: hold the chief constable to account, issue a plan, appoint the chief constable." },
+  { label: "legislation.gov.uk: Local Government Act 1972, section 151, and Local Government Act 2003, section 25", url: "https://www.legislation.gov.uk/ukpga/2003/26/section/25", note: "The officer responsible for a council's finances and the report on estimates and reserves." },
+  { label: "legislation.gov.uk: Local Government Finance Act 1988, section 114, and Local Government Finance Act 1992, section 31A", url: "https://www.legislation.gov.uk/ukpga/1988/41/section/114", note: "When a council's finance officer must report, and how its council tax requirement is worked out." },
+  { label: "GOV.UK: Academy trust handbook 2026", url: "https://www.gov.uk/government/publications/academy-trust-handbook/academy-trust-handbook-2026-effective-from-1-october-2026", note: "What the board of trustees, the accounting officer and the Department for Education each do." },
+  { label: "GOV.UK: Road Investment Strategy 3 (RIS3), 2026 to 2031", url: "https://www.gov.uk/government/publications/road-investment-strategy-3-ris3-2026-to-2031", note: "Who sets the strategy and what National Highways must meet." },
+  { label: "National Highways: how we are funded", url: "https://nationalhighways.co.uk/about-us/how-we-are-funded/", note: "How its funding is set and the plans it publishes." },
+  { label: "GOV.UK: Ministry of Defence, about us and our governance", url: "https://www.gov.uk/government/organisations/ministry-of-defence/about/our-governance", note: "The Defence Board, the Defence Council and the Permanent Secretary." },
+  { label: "HM Treasury: Statement of funding policy, November 2023", url: "https://assets.publishing.service.gov.uk/media/655c909b046ed400148b9d2f/Statement_of_Funding_Policy_November_2023__FINAL_.pdf", note: "Who decides how the devolved governments spend their money and who they answer to." },
+  { label: "Government Actuary's Department: report on the draft Social Security Benefits Up-rating Order 2026", url: "https://assets.publishing.service.gov.uk/media/69666e391f94f51fd079cbbc/E03471795_Un_Act_GAD_NIF_Uprating_Report_Jan26_Web_Accessible.pdf", note: "How the yearly rise is reviewed, costed and presented to Parliament, and when the Treasury pays into the National Insurance Fund." },
   { label: "Office for Budget Responsibility: a brief guide to the public finances", url: "https://obr.uk/forecasts-in-depth/brief-guides-and-explainers/public-finances/", note: "The welfare and State Pension totals." },
 ];
+
+const DECISION_LEDES = {
+  nhs: "Money tells you how much. This tells you who chooses what care it buys, and how. Follow it from NHS England, to the board that plans care in your area, to the partnership that sets the strategy, to the hospitals and surgeries.",
+  schools: "Who decides how much a school gets, who decides how it is spent, and who checks it: from the Department for Education, to the council, to the trust that runs a group of schools.",
+  councils: "A council cannot just spend what it likes. Follow how the government's settlement, the council's own choices and a legally required finance officer fit together.",
+  police: "Policing has a government grant, an elected commissioner, and a chief constable who runs the force. Here is who decides what, and who checks them.",
+  roads: "Who sets what the money must achieve, who builds and looks after the roads, and what the money buys.",
+  defence: "From the Secretary of State and the Defence Board, to the civil servant who answers for the money, to the four parts of Defence that spend it.",
+  devolved: "The UK government sets the size of each block grant. After that, the devolved governments decide how to spend it, and answer to their own parliaments.",
+  pensions: "Nobody applies for the State Pension rise: it is set in law each year. Follow who proposes it, who checks the cost, who approves it and where the money sits.",
+};
 
 export default function FundingFlow() {
   const [key, setKey] = useState(ROUTES[0].key);
@@ -561,7 +584,14 @@ export default function FundingFlow() {
     subtitle: "Pick a service to follow its money from the Treasury to the front line. The page, the picture and the explanation change with your choice.",
     lead: <FundingLead routes={ROUTES} active={key} onPick={setKey} label="Pick a service to follow the money from the Treasury to the front line" />,
     chapters: [
-      ...chaptersFor(key),
+      chaptersFor(key)[0],
+      {
+        title: "Who decides, and with what money",
+        lede: DECISION_LEDES[key],
+        colour: route.colour,
+        blocks: [{ node: <DecisionLadder key={key} colour={route.colour} levels={DECISIONS[key]} label={`Who decides about ${route.label}, and with what money: ${DECISIONS[key].map((l) => l.name).join(", then ")}`} note="Each body is described from the official page or law it comes from, listed under Sources." /> }],
+      },
+      ...chaptersFor(key).slice(1),
       {
         title: "Keep following the money",
         lede: "This page shows the routes. These pages show the amounts.",

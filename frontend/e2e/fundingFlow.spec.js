@@ -57,3 +57,19 @@ for (const [label, size] of [["desktop", { width: 1280, height: 900 }], ["phone"
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   });
 }
+
+test("every service has a 'who decides, and with what money' tour, and pressing a body shows how it decides", async ({ page }) => {
+  await page.goto("/fundingFlow");
+  const tiles = page.getByRole("group", { name: "Pick where the money is going" });
+  const tour = page.locator("figure.ffd-lad");
+  await expect(page.getByRole("heading", { name: "Who decides, and with what money" })).toBeVisible();
+  await expect(tour.locator(".ffd-lad-list li")).toHaveCount(4);
+  await tour.getByRole("button", { name: /Integrated care partnership/ }).click();
+  await expect(tour.locator('.ffd-lad-panel[data-on="1"]')).toContainText("long-term strategy");
+  await tour.getByRole("button", { name: /Integrated care board/ }).click();
+  await expect(tour.locator('.ffd-lad-panel[data-on="1"]')).toContainText("equal members of the board");
+  for (const [name, count] of [["Schools", 3], ["Councils", 3], ["Police", 3], ["Roads", 3], ["Defence", 3], ["The devolved", 2], ["Pensions", 4]]) {
+    await tiles.getByRole("button", { name: new RegExp(`^${name}`) }).click();
+    await expect(tour.locator(".ffd-lad-list li")).toHaveCount(count);
+  }
+});

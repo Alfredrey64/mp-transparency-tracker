@@ -1,6 +1,8 @@
 /** @jsxImportSource react */
 import { useId, useState } from "react";
+import { useReducedMotion } from "motion/react";
 import { useGo } from "./useGo";
+import { useStepper } from "./useStepper";
 import "../../fundingart.css";
 
 // The "how it works in detail" pictures on the funding page: the money cascading down from tier to tier, and small workings for one town, one school and one nation.
@@ -9,6 +11,7 @@ import "../../fundingart.css";
 //   TownNeed       two towns side by side: how much more the NHS formula counts a town with more older residents
 //   SchoolBudget   one school's budget built up from the national funding formula's own rates
 //   BarnettChain   the Barnett formula for one nation as a chain of multiplications
+//   DecisionLadder the bodies that decide, one after another: who runs each, what it decides, the money it controls, how it decides and who checks it
 
 export function Cascade({ tiers, colour, label, note }) {
   const [ref, go] = useGo(0.15);
@@ -158,6 +161,58 @@ export function BarnettChain({ nations, change = 100, label }) {
         </li>
       </ol>
       <figcaption>The worked example in the Treasury's Statement of funding policy, for a service that is fully devolved. Try your own figures in the calculator below.</figcaption>
+    </figure>
+  );
+}
+
+const ROWS = [
+  ["who", "Who runs it"],
+  ["decides", "What it decides"],
+  ["money", "The money"],
+  ["why", "What guides it"],
+  ["how", "How it decides"],
+  ["checks", "Who checks it"],
+];
+
+// The deciding bodies for one service, one after another. A list of the bodies sits beside a panel that shows the one in turn: it steps on by itself, and a press on any body stops it there.
+// All the panels share one grid cell, so the picture stays the height of the tallest and nothing below it jumps.
+export function DecisionLadder({ levels, colour, label, note }) {
+  const [ref, go] = useGo(0.2);
+  const still = useReducedMotion();
+  const st = useStepper(levels.length, go, still, 9000);
+  return (
+    <figure ref={ref} className="ffd ffd-lad" data-go={go} data-run={st.running ? "1" : "0"} style={{ "--cc": colour }} aria-label={label}>
+      <div className="ffd-lad-grid">
+        <ol className="ffd-lad-list">
+          {levels.map((l, i) => (
+            <li key={l.name} data-on={i === st.step ? "1" : "0"} data-done={i < st.step ? "1" : "0"}>
+              <button type="button" aria-pressed={i === st.step} onClick={() => st.pick(i)}>
+                <span className="ffd-lad-n">{i + 1}</span>
+                <span className="ffd-lad-t"><b>{l.name}</b><small>{l.level}</small></span>
+              </button>
+              {i < levels.length - 1 && <span className="ffd-lad-pipe" aria-hidden="true"><i /><i /></span>}
+            </li>
+          ))}
+        </ol>
+        <div className="ffd-lad-panels">
+          {levels.map((l, i) => (
+            <section key={l.name} className="ffd-lad-panel" data-on={i === st.step ? "1" : "0"} aria-hidden={i === st.step ? undefined : "true"}>
+              <h3><span>{i + 1}</span>{l.name}</h3>
+              <dl>
+                {ROWS.filter(([k]) => l[k]).map(([k, name], r) => (
+                  <div key={k} className={`ffd-lad-row ffd-lad-${k}`} style={{ "--r": r }}>
+                    <dt>{name}</dt>
+                    <dd>{l[k]}{k === "money" && <span className="ffd-lad-coins" aria-hidden="true"><i /><i /><i /></span>}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          ))}
+          <span className="ffd-lad-timer" key={st.step} aria-hidden="true" />
+        </div>
+      </div>
+      <p className="ffd-lad-ctl"><button type="button" onClick={st.toggle}>{st.running ? "Pause the tour" : "Play the tour"}</button><span>Press any body in the list to see how it decides.</span></p>
+      {note && <figcaption>{note}</figcaption>}
     </figure>
   );
 }
