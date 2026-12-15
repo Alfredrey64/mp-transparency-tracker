@@ -18,6 +18,8 @@ const OUTPUT = "frontend/src/data/ministerialMeetings.json";
 const SEARCH = "https://www.gov.uk/api/search.json";
 const CONTENT = "https://www.gov.uk/api/content";
 const MIN_DEPARTMENTS = 12;
+// Departments that put several quarters on one page, under a title that does not say "ministers" or "meetings", so a search by words does not find them.
+const SPAN_PUBLISHERS = ["attorney-generals-office"];
 const headers = { "User-Agent": "domesday-live (independent, non-commercial)" };
 
 async function get(url) {
@@ -45,6 +47,10 @@ async function publications(quarters) {
   ].flatMap((text) => [0, 100].map((start) => ({ text, start })));
   await mapLimit(searches, 4, async ({ text, start }) => {
     const query = new URLSearchParams({ q: text, count: "100", start: String(start), fields: "title,link", filter_content_store_document_type: "transparency" });
+    for (const r of (await json(`${SEARCH}?${query}`)).results) if (wantedPublication(r.title) && publicationKey(r.title) >= oldest && r.link.startsWith("/government/publications/")) found.add(r.link);
+  });
+  await mapLimit(SPAN_PUBLISHERS, 2, async (organisation) => {
+    const query = new URLSearchParams({ q: "transparency data", count: "50", order: "-public_timestamp", fields: "title,link", filter_organisations: organisation, filter_content_store_document_type: "transparency" });
     for (const r of (await json(`${SEARCH}?${query}`)).results) if (wantedPublication(r.title) && publicationKey(r.title) >= oldest && r.link.startsWith("/government/publications/")) found.add(r.link);
   });
   return [...found];

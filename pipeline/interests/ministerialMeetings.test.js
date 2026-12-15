@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { decodeCsv, fromFile, mergeDepartments, ministerName, parseDate, quarter, quarterOf, readMeetings, readWell, toFile, wantedAttachment, wantedPublication, yearOf, publicationKey, filesByQuarter } from "./ministerialMeetings.js";
+import { decodeCsv, fromFile, mergeDepartments, ministerName, parseDate, quarter, quarterOf, readMeetings, readWell, toFile, wantedAttachment, wantedPublication, yearOf, publicationKey, filesByQuarter, spanOf, quarterOfName } from "./ministerialMeetings.js";
 
 const Q2 = quarter(2026, 1);
 const HEAD = ["Minister", "Date", "Name of Individual or Organisation", "Purpose of Meeting"];
@@ -116,5 +116,34 @@ describe("a year kept on one page", () => {
     expect(split.map((g) => [g.period.label, g.files.length])).toEqual([["January to March 2026", 1], ["April to June 2026", 1]]);
     expect(filesByQuarter("DfT ministerial external meetings, April to June 2026", [loose, q1]).map((g) => [g.period.label, g.files.length])).toEqual([["April to June 2026", 2]]);
     expect(filesByQuarter("Annual report 2026", [q1])).toEqual([]);
+  });
+});
+
+describe("several quarters kept on one page", () => {
+  const AGO = "Attorney General's Office: transparency data - October 2025 to June 2026";
+  const file = { a: { title: "Ministers Overseas Travel Meetings transparency data", url: "https://assets.publishing.service.gov.uk/media/abc/Annex_1_-_Q2_2026_Ministers_Overseas_Travel__Meetings_Transparency.xlsx" }, kind: "xlsx" };
+
+  it("is recognised as a span, and counts as its last quarter", () => {
+    expect(spanOf(AGO)).toEqual({ first: 2025 * 4 + 3, last: 2026 * 4 + 1 });
+    expect(spanOf("DfT ministerial external meetings, April to June 2026")).toBeNull();
+    expect(spanOf("MOD: ministerial overseas travel and meetings, January to December 2026")).toBeNull();
+    expect(publicationKey(AGO)).toBe(2026 * 4 + 1);
+  });
+
+  it("is wanted for a transparency return, and still not for officials or special advisers", () => {
+    expect(wantedPublication(AGO)).toBe(true);
+    expect(wantedPublication("Attorney General's Office: special advisers' transparency data - October 2025 to June 2026")).toBe(false);
+    expect(wantedPublication("Workforce Management Information 2026-27: AGO, GLD, HMCPSI, CPS")).toBe(false);
+  });
+
+  it("reads the quarter a file names for itself", () => {
+    expect(quarterOfName(file.a.url)?.label).toBe("April to June 2026");
+    expect(quarterOfName("Q1 2026-27 return.xlsx")).toBeNull();
+    expect(quarterOfName("Quarterly return.xlsx")).toBeNull();
+  });
+
+  it("is split by the quarter each file's name gives, leaving out files that name none", () => {
+    const loose = { a: { title: "Ministers meetings", url: "https://x/y/return.xlsx" }, kind: "xlsx" };
+    expect(filesByQuarter(AGO, [file, loose]).map((g) => [g.period.label, g.files.length])).toEqual([["April to June 2026", 1]]);
   });
 });

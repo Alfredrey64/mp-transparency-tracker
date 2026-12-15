@@ -31,20 +31,37 @@ export function yearOf(title) {
   return m ? Number(m[1]) : null;
 }
 
-export const wantedPublication = (title) => Boolean(quarterOf(title) || yearOf(title)) && /meeting|ministerial|ministers/i.test(title) && !NOT_MINISTERS.test(title);
+// The Attorney General's Office puts several quarters on one page ("October 2025 to June 2026"), each file named for its quarter ("Q2_2026"). Returns the
+// first and last quarter numbers, or null for a title that does not span more than one.
+export function spanOf(title) {
+  const m = /(January|April|July|October)\s+(\d{4})\s*(?:to|-|–)\s*(March|June|September|December)\s+(\d{4})/i.exec(String(title ?? ""));
+  if (!m) return null;
+  const first = Number(m[2]) * 4 + MONTHS.indexOf(m[1].toLowerCase()) / 3;
+  const last = Number(m[4]) * 4 + (MONTHS.indexOf(m[3].toLowerCase()) - 2) / 3;
+  return last > first ? { first, last } : null;
+}
 
-// How new a publication is, as a quarter number: a year's page counts as that year's last quarter.
-export const publicationKey = (title) => quarterOf(title)?.key ?? (yearOf(title) != null ? yearOf(title) * 4 + 3 : null);
+// A quarter named in a file's own name, such as "Annex_1_-_Q2_2026_Ministers_Overseas_Travel__Meetings.xlsx" (calendar quarters only).
+export function quarterOfName(name) {
+  const m = /(?:^|[^A-Za-z0-9])Q([1-4])[\s_.-]*(\d{4})(?!\d|\s*[-/]\s*\d)/i.exec(decodeURIComponent(String(name ?? "")).split("/").pop());
+  return m ? quarter(Number(m[2]), Number(m[1]) - 1) : null;
+}
 
-// The files a publication holds, grouped by the quarter they cover: all of them for an ordinary quarterly page, one group per quarter for a year's page
-// (files whose own title names no quarter are left out, as their dates could not be checked).
+export const wantedPublication = (title) =>
+  Boolean(quarterOf(title) || yearOf(title) || spanOf(title)) && (/meeting|ministerial|ministers/i.test(title) || (spanOf(title) && /transparency data/i.test(title))) && !NOT_MINISTERS.test(title);
+
+// How new a publication is, as a quarter number: a year's page counts as that year's last quarter, a span as its last.
+export const publicationKey = (title) => quarterOf(title)?.key ?? spanOf(title)?.last ?? (yearOf(title) != null ? yearOf(title) * 4 + 3 : null);
+
+// The files a publication holds, grouped by the quarter they cover: all of them for an ordinary quarterly page, one group per quarter for a year's page or a
+// span of quarters (files that name no quarter, in their title or file name, are left out, as their dates could not be checked).
 export function filesByQuarter(title, files) {
   const whole = quarterOf(title);
   if (whole) return [{ period: whole, files }];
-  if (yearOf(title) == null) return [];
+  if (yearOf(title) == null && !spanOf(title)) return [];
   const groups = new Map();
   for (const file of files) {
-    const period = quarterOf(file.a?.title);
+    const period = quarterOf(file.a?.title) ?? quarterOfName(file.a?.filename ?? file.a?.url);
     if (period) groups.set(period.key, { period, files: [...(groups.get(period.key)?.files ?? []), file] });
   }
   return [...groups.values()];
