@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { tidyInstrument, summariseInstruments, monthsBack, procedureOf, summariseNote, kindOf } from "./statutoryInstruments.js";
+import { tidyInstrument, summariseInstruments, monthsBack, procedureOf, summariseNote, kindOf, readBackTo } from "./statutoryInstruments.js";
 
 const si = (over = {}) => ({ value: { id: "a1", name: "The Widgets Regulations 2026", paperPrefix: "SI", paperNumber: 12, paperYear: "2026", procedure: { name: "Made negative" }, paperMadeDate: "2026-10-01T00:00:00", commonsLayingDate: "2026-10-05T00:00:00", lordsLayingDate: "2026-10-05T00:00:00", ...over } });
 
@@ -115,5 +115,45 @@ describe("kindOf", () => {
   it("is carried with the summary on the newest instruments", () => {
     const out = summariseInstruments([si({ id: "a", name: "The Widgets (Amendment) Regulations 2026" })], {}, { from: "2025-11-04", generated: "2026-11-04", notes: { a: ["It changes widgets."] } });
     expect(out.recent[0]).toMatchObject({ kind: "Changes existing rules", summary: ["It changes widgets."] });
+  });
+});
+
+describe("readBackTo", () => {
+  const row = (date) => ({ value: { commonsLayingDate: `${date}T00:00:00` } });
+  const full = (date) => [row(date), row(date)];
+  const service = (answers) => { const asked = []; return { asked, page: async (skip) => { asked.push(skip); return { items: answers.shift() ?? [], totalResults: 100 }; } }; };
+
+  it("asks again for a short page instead of stopping there", async () => {
+    const s = service([full("2026-12-01"), [], full("2026-06-01"), full("2025-01-01")]);
+    const items = await readBackTo("2026-01-01", s.page, { size: 2 });
+    expect(s.asked).toEqual([0, 2, 2, 4]);
+    expect(items).toHaveLength(6);
+  });
+
+  it("is not stopped by one old instrument out of order", async () => {
+    const s = service([[row("2026-12-01"), row("2024-01-01")], full("2025-01-01")]);
+    await readBackTo("2026-01-01", s.page, { size: 2 });
+    expect(s.asked).toEqual([0, 2]);
+  });
+
+  it("gives up on a page that stays short, keeping what it has", async () => {
+    const s = service([full("2026-12-01")]);
+    const items = await readBackTo("2026-01-01", s.page, { size: 2 });
+    expect(items).toHaveLength(2);
+    expect(s.asked).toEqual([0, 2, 2, 2, 2]);
+  });
+});
+
+describe("an instrument whose record could not be read today", () => {
+  const item = { value: { id: "a1", name: "The Widgets Regulations 2026", procedure: { name: "Made negative" }, commonsLayingDate: "2026-10-05T00:00:00" } };
+  const previous = [{ id: "a1", department: "Department for Widgets", inForce: "2026-11-01", summary: ["It does a thing."], link: "https://www.legislation.gov.uk/uksi/2026/12" }];
+  const run = (details, notes) => summariseInstruments([item], details, { from: "2026-01-01", generated: "2026-12-15", previous, notes }).recent[0];
+
+  it("keeps what was saved about it", () => {
+    expect(run({}, {})).toMatchObject({ department: "Department for Widgets", inForce: "2026-11-01", summary: ["It does a thing."], link: "https://www.legislation.gov.uk/uksi/2026/12" });
+  });
+
+  it("takes today's record over the saved one", () => {
+    expect(run({ a1: { value: { layingBody: { name: "Department for Gadgets" } } } }, {})).toMatchObject({ department: "Department for Gadgets", inForce: null });
   });
 });

@@ -16,7 +16,7 @@ import { PAGE_NAMES } from "../e2e/pageList.mjs";
 const base = process.argv[2] ?? "http://localhost:4178";
 const ONLY = process.env.ONLY?.split(",");
 const OUT = new URL("../src/data/pageHeadings.json", import.meta.url);
-const SKIP = ".page-hero, .sn, [role='dialog'], .site-footer, .t-root, .tm-sheet, .jc-card, .dp-stop";
+const SKIP = ".page-hero, .sn, [role='dialog'], .site-footer, .t-root, .tm-sheet, .jc-card, .dp-stop, .mm-month";
 const PAGES = PAGE_NAMES.filter((p) => !ONLY || ONLY.includes(p));
 
 const browser = await chromium.launch();

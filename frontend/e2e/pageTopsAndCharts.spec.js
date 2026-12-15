@@ -16,8 +16,13 @@ test("the ministers' meetings page leads with one figure and its facts", async (
   await page.goto("/ministerialMeetings");
   const glance = page.getByRole("region", { name: "At a glance" });
   await expect(glance).toContainText("declared meetings");
-  await expect(glance).toContainText("ministers in the sample");
-  await expect(page.getByRole("region", { name: "How to read this page" })).toContainText("Remember it is a sample");
+  await expect(glance).toContainText("ministers");
+  await expect(glance).toContainText("departments");
+  await expect(page.getByRole("region", { name: "How to read this page" })).toContainText("Check the dates");
+  // Forty at a time, so the page stays quick however many there are.
+  await expect(page.locator(".mm-item")).toHaveCount(40);
+  await page.getByRole("button", { name: /^Show 40 more/ }).click();
+  await expect(page.locator(".mm-item")).toHaveCount(80);
 });
 
 test("the departments page has a pie whose slices open, and a chart of who is growing and who is squeezed", async ({ page }) => {

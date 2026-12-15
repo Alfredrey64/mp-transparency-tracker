@@ -104,8 +104,9 @@ export function kindOf(name) {
 }
 
 // `items` are the API's list entries ({ value }); `details` maps an instrument id to the fuller record ({ value }) for the most recent ones; `notes` maps an id to the
-// sentences summariseNote took from its Explanatory Note.
-export function summariseInstruments(items, details, { from, generated, recent = 60, notes = {} }) {
+// sentences summariseNote took from its Explanatory Note. `previous` is the saved list of recent ones: what it knew about an instrument is kept when
+// today's request for it failed.
+export function summariseInstruments(items, details, { from, generated, recent = 60, notes = {}, previous = [] }) {
   const seen = new Set();
   const list = [];
   for (const entry of items) {
@@ -123,16 +124,18 @@ export function summariseInstruments(items, details, { from, generated, recent =
     object: list.filter((t) => monthOf(t.laid) === month && t.route === "object").length,
   }));
 
+  const saved = new Map(previous.map((r) => [r.id, r]));
   const latest = list.slice(0, recent).map((t) => {
+    const old = saved.get(t.id);
     const v = details?.[t.id]?.value;
     const link = /^https:\/\/www\.legislation\.gov\.uk\//.test(v?.link ?? "") ? v.link : null;
     return {
       ...t,
       kind: kindOf(t.name),
-      summary: notes?.[t.id] ?? null,
-      department: clean(v?.layingBody?.name) || null,
-      inForce: day(v?.paperComingIntoForceDate) || null,
-      link,
+      summary: notes?.[t.id] ?? old?.summary ?? null,
+      department: v ? clean(v.layingBody?.name) || null : old?.department ?? null,
+      inForce: v ? day(v.paperComingIntoForceDate) || null : old?.inForce ?? null,
+      link: v ? link : old?.link ?? null,
     };
   });
 
@@ -140,4 +143,24 @@ export function summariseInstruments(items, details, { from, generated, recent =
   const kinds = Object.fromEntries(Object.entries(PROCEDURES).map(([name, p]) => [name, { route: p.route, label: p.label, say: p.say }]));
 
   return { from, generated, total: list.length, procedures, kinds, months, recent: latest };
+}
+
+// Reads pages of the list, newest first, until it has gone past `from`. `fetchPage(skip)` returns { items, totalResults }. The service sometimes answers
+// with a short or empty page when there is more to come, which used to end the read early, so such a page is asked for again. It stops by date only when
+// every instrument on a page is older than `from`, so one out of order does not end it either.
+export async function readBackTo(from, fetchPage, { size = 100, wait = () => {}, log = () => {} } = {}) {
+  const items = [];
+  for (let skip = 0; ; skip += size) {
+    let page;
+    for (let attempt = 1; ; attempt++) {
+      page = await fetchPage(skip);
+      if (page.items.length >= size || skip + page.items.length >= page.totalResults || attempt === 4) break;
+      log(`  only ${page.items.length} came back at ${skip}; asking again`);
+      await wait(attempt * 5000);
+    }
+    items.push(...page.items);
+    const dates = page.items.map((i) => laidOn(i.value));
+    log(`  ${items.length} of ${page.totalResults} instruments, oldest laid ${dates.filter(Boolean).sort()[0] ?? "unknown"}`);
+    if (!page.items.length || items.length >= page.totalResults || dates.every((d) => d && d < from)) return items;
+  }
 }

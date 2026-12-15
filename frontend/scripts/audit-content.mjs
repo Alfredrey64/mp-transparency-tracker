@@ -84,7 +84,7 @@ const files = [];
     else if (e.name.endsWith(".json")) {
       try {
         const j = JSON.parse(fs.readFileSync(path.join(dir, e.name), "utf8"));
-        const stamp = j && typeof j === "object" ? (j.fetchedAt ?? j.generatedAt ?? j.built ?? j.checked ?? null) : null;
+        const stamp = j && typeof j === "object" ? (j.fetchedAt ?? j.generatedAt ?? j.generated ?? j.built ?? j.checked ?? null) : null;
         const day = (s) => (typeof s === "string" ? (/^\d{4}-\d{2}-\d{2}$/.test(s) ? `${s}T12:00:00Z` : s) : null);
         files.push({ name: `${rel}${e.name}`, stamp: day(stamp) });
         // The NHS page's file has a part collected from a home computer, with a date of its own (scripts/build-health-data.mjs).
@@ -273,9 +273,10 @@ const donorGapList = process.argv.includes("--no-links") ? [] : await donorGaps(
 const sortingList = process.argv.includes("--no-links") ? [] : await sorting();
 const editions = process.argv.includes("--no-links") ? [] : await newEditions();
 
+const stopped = [...staleData(files, now), ...fromHereDue(files, now, Boolean(process.env.GITHUB_ACTIONS))];
 const { text, total } = report([
   ["Pages whose figures are due a re-check", staleExplainers(pages, now)],
-  ["Saved data that has stopped refreshing", [...staleData(files, now), ...fromHereDue(files, now, Boolean(process.env.GITHUB_ACTIONS))]],
+  ["Saved data that has stopped refreshing", stopped],
   ["Pages whose hand-written wording is due a re-check", staleCheckedConstants(checkedConstants, now)],
   ["Hand-typed data that is due another look", handKeptDue(HAND_KEPT, now, (r) => { try { return r.stamp ? JSON.parse(read(r.stamp.file))[r.stamp.key] : null; } catch { return null; } })],
   ["Facts with a built-in end date", [...moving, ...dueDates(DUE, now)]],
@@ -285,4 +286,10 @@ const { text, total } = report([
   ["Source links that have gone", brokenLinks(links)],
 ]);
 console.log(text);
+// With --no-links (the daily data run) only data that has stopped refreshing is a failure: everything else is the Monday check's to raise, and would
+// otherwise mark the daily run red every day until someone dealt with it.
+if (process.argv.includes("--no-links")) {
+  if (stopped.length) console.error(`Saved data that has stopped refreshing: ${stopped.map((s) => s.name).join(", ")}`);
+  process.exit(stopped.length ? 1 : 0);
+}
 process.exit(total ? 1 : 0);

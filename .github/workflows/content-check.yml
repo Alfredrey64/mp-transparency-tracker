@@ -6,7 +6,8 @@ name: Content check
 
 on:
   schedule:
-    - cron: "30 7 * * 1"
+    # An odd minute in the small hours: queued on the half hour in the morning, GitHub started it half a day late.
+    - cron: "43 4 * * 1"
   workflow_dispatch:
 
 permissions:

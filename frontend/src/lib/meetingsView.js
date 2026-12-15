@@ -33,3 +33,22 @@ export function tally(items, pick) {
   for (const it of items) counts.set(pick(it), (counts.get(pick(it)) ?? 0) + 1);
   return [...counts.entries()].sort((a, b) => b[1] - a[1]);
 }
+
+// The saved file's rows ([department number, minister, date, who, why]) as meetings, newest first.
+export function meetingsFrom(file) {
+  return file.meetings
+    .map(([d, minister, date, organisation, purpose], id) => ({ id, minister, date, organisation, purpose, department: file.departments[d].name, url: file.departments[d].url }))
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
+
+// The quarter most departments' latest return covers, and the ones whose latest is older than that.
+export function mainQuarter(departments) {
+  if (!departments.length) return null;
+  const [key] = tally(departments, (d) => d.quarter.key).sort((a, b) => b[1] - a[1] || b[0] - a[0])[0];
+  const { label } = departments.find((d) => d.quarter.key === key).quarter;
+  return { label, older: departments.filter((d) => d.quarter.key < key) };
+}
+
+export function longDate(iso) {
+  return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", ...UTC });
+}

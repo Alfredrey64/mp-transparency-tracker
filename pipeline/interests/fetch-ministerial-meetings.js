@@ -1,0 +1,121 @@
+// fetch-ministerial-meetings.js
+//
+// What this does, in plain terms:
+// 1. Searches GOV.UK for the departments' quarterly returns of ministers' meetings for the last five quarters.
+// 2. For each department, reads the meetings files of its newest quarter (see ministerialMeetings.js for what counts and how it is read).
+// 3. Writes frontend/src/data/ministerialMeetings.json. A department whose files cannot be read keeps what was saved, and if too little is found
+//    altogether the file is left alone.
+//
+// Run it with: node pipeline/interests/fetch-ministerial-meetings.js
+
+import { existsSync, readFileSync, writeFileSync } from "fs";
+import { fetchRetry, mapLimit } from "../shared/httpFetch.js";
+import { readXlsx } from "../shared/xlsx-lite.js";
+import { parseCsv } from "../constituencies/councils.js";
+import { decodeCsv, fromFile, mergeDepartments, quarter, quarterOf, readMeetings, readWell, toFile, wantedAttachment, wantedPublication } from "./ministerialMeetings.js";
+
+const OUTPUT = "frontend/src/data/ministerialMeetings.json";
+const SEARCH = "https://www.gov.uk/api/search.json";
+const CONTENT = "https://www.gov.uk/api/content";
+const MIN_DEPARTMENTS = 12;
+const headers = { "User-Agent": "domesday-live (independent, non-commercial)" };
+
+async function get(url) {
+  const res = await fetchRetry(url, { headers });
+  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+  return res;
+}
+const json = async (url) => (await get(url)).json();
+
+// The last five quarters, newest first. A quarter is published a few months after it ends.
+function recentQuarters(today) {
+  const now = today.getUTCFullYear() * 4 + Math.floor(today.getUTCMonth() / 3);
+  return [1, 2, 3, 4, 5].map((n) => quarter(Math.floor((now - n) / 4), (now - n) % 4));
+}
+
+async function publications(quarters) {
+  // The search also returns returns from years ago.
+  const oldest = quarters.at(-1).key;
+  const found = new Set();
+  const searches = quarters.flatMap((q) =>
+    [`ministers meetings ${q.label}`, `ministerial gifts hospitality travel and meetings ${q.label}`, `ministerial transparency data ${q.label}`].flatMap((text) => [0, 100].map((start) => ({ text, start })))
+  );
+  await mapLimit(searches, 4, async ({ text, start }) => {
+    const query = new URLSearchParams({ q: text, count: "100", start: String(start), fields: "title,link", filter_content_store_document_type: "transparency" });
+    for (const r of (await json(`${SEARCH}?${query}`)).results) if (wantedPublication(r.title) && quarterOf(r.title).key >= oldest && r.link.startsWith("/government/publications/")) found.add(r.link);
+  });
+  return [...found];
+}
+
+async function readAttachment(attachment, kind, period) {
+  const bytes = Buffer.from(await (await get(attachment.url)).arrayBuffer());
+  const grids = kind === "csv" ? [parseCsv(decodeCsv(bytes))] : Object.values(readXlsx(bytes));
+  const tables = grids.map((grid) => readMeetings(grid, period)).filter(Boolean);
+  if (!tables.length) return null;
+  return { rows: tables.flatMap((t) => t.rows), rejected: tables.reduce((n, t) => n + t.rejected, 0) };
+}
+
+async function main() {
+  const links = await publications(recentQuarters(new Date()));
+  const pages = await mapLimit(links, 4, async (link) => {
+    try {
+      const page = await json(`${CONTENT}${link}`);
+      const name = page.links?.primary_publishing_organisation?.[0]?.title ?? page.links?.organisations?.[0]?.title;
+      const files = (page.details?.attachments ?? []).map((a) => ({ a, kind: wantedAttachment(a) })).filter((x) => x.kind);
+      const period = quarterOf(page.title);
+      return name && period && files.length ? { name, period, url: `https://www.gov.uk${link}`, files } : null;
+    } catch (e) {
+      console.warn(`  could not read ${link}: ${e.message}`);
+      return null;
+    }
+  });
+
+  const byDepartment = Map.groupBy(pages.filter(Boolean), (p) => p.name);
+  const fresh = [];
+  for (const [name, list] of byDepartment) {
+    // Newest quarter first; an older one is used only if nothing newer can be read.
+    for (const key of [...new Set(list.map((p) => p.period.key))].sort((a, b) => b - a)) {
+      const same = list.filter((p) => p.period.key === key);
+      const rows = [];
+      let ok = true;
+      for (const page of same) {
+        for (const { a, kind } of page.files) {
+          try {
+            const read = await readAttachment(a, kind, page.period);
+            if (read && (read.rows.length || read.rejected)) {
+              if (!readWell(read)) {
+                ok = false;
+                console.warn(`  ${name}: "${a.title}" was not read well (${read.rows.length} read, ${read.rejected} not)`);
+              }
+              rows.push(...read.rows);
+            }
+          } catch (e) {
+            ok = false;
+            console.warn(`  ${name}: could not read "${a.title}": ${e.message}`);
+          }
+        }
+      }
+      if (ok && rows.length) {
+        const unique = [...new Map(rows.map((r) => [r.join("|"), r])).values()].sort((a, b) => b[1].localeCompare(a[1]) || a[0].localeCompare(b[0]));
+        fresh.push({ name, quarter: same[0].period, url: same[0].url, rows: unique });
+        break;
+      }
+    }
+  }
+
+  const saved = existsSync(OUTPUT) ? fromFile(JSON.parse(readFileSync(OUTPUT, "utf8"))) : [];
+  const { departments, notes } = mergeDepartments(saved, fresh);
+  notes.forEach((n) => console.warn(`  ${n}`));
+  if (fresh.length < MIN_DEPARTMENTS) {
+    console.error(`Only ${fresh.length} departments could be read today, so ${OUTPUT} was left as it is.`);
+    process.exit(1);
+  }
+  writeFileSync(OUTPUT, toFile({ generated: new Date().toISOString().slice(0, 10), departments }));
+  for (const d of departments) console.log(`  ${d.name}: ${d.rows.length} meetings, ${d.quarter.label}`);
+  console.log(`Wrote ${OUTPUT}: ${departments.reduce((n, d) => n + d.rows.length, 0)} meetings from ${departments.length} departments.`);
+}
+
+main().catch((error) => {
+  console.error(error.message);
+  process.exit(1);
+});

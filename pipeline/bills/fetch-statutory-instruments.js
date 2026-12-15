@@ -10,20 +10,28 @@
 //
 // Run it with: node pipeline/bills/fetch-statutory-instruments.js
 
-import { writeFileSync } from "fs";
+import { readFileSync, writeFileSync } from "fs";
 import { fetchRetry } from "../shared/httpFetch.js";
-import { summariseInstruments, summariseNote } from "./statutoryInstruments.js";
+import { readBackTo, summariseInstruments, summariseNote } from "./statutoryInstruments.js";
 
 const OUTPUT = "frontend/src/data/statutoryInstruments.json";
 const API = "https://statutoryinstruments-api.parliament.uk/api/v2/StatutoryInstrument";
 const MIN_INSTRUMENTS = 300;
 const RECENT = 60;
 
-async function getJson(url) {
-  const res = await fetchRetry(url, { headers: { Accept: "application/json" } });
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
-  return res.json();
+// The service sometimes answers "not found" for an instrument it has just listed, and answers properly a moment later, so that is asked again too.
+async function getJson(url, tries = 3) {
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetchRetry(url, { headers: { Accept: "application/json" } });
+    if (res.ok) return res.json();
+    if (res.status !== 404 || attempt === tries) throw new Error(`${res.status} ${res.statusText} for ${url}`);
+    await new Promise((done) => setTimeout(done, attempt * 2000));
+  }
 }
+
+const savedRecent = () => {
+  try { return JSON.parse(readFileSync(OUTPUT, "utf8")).recent ?? []; } catch { return []; }
+};
 
 async function main() {
   const end = new Date();
@@ -31,14 +39,10 @@ async function main() {
   const from = new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth() - 11, 1)).toISOString().slice(0, 10);
   const generated = end.toISOString().slice(0, 10);
 
-  const items = [];
-  for (let skip = 0; ; skip += 100) {
-    const page = await getJson(`${API}?Take=100&Skip=${skip}&OrderBy=DateLaid&Descending=true`);
-    items.push(...page.items);
-    const oldest = (page.items.at(-1)?.value?.commonsLayingDate ?? page.items.at(-1)?.value?.lordsLayingDate ?? "").slice(0, 10);
-    console.log(`  ${items.length} of ${page.totalResults} instruments, oldest laid ${oldest}`);
-    if (!page.items.length || items.length >= page.totalResults || (oldest && oldest < from)) break;
-  }
+  const items = await readBackTo(from, (skip) => getJson(`${API}?Take=100&Skip=${skip}&OrderBy=DateLaid&Descending=true`), {
+    wait: (ms) => new Promise((done) => setTimeout(done, ms)),
+    log: (line) => console.log(line),
+  });
 
   // The fuller record of the newest few, five at a time. One that cannot be fetched just goes without its department.
   const first = summariseInstruments(items, {}, { from, generated, recent: RECENT });
@@ -51,9 +55,10 @@ async function main() {
 
   // Each one's Explanatory Note, five at a time. One that cannot be fetched just goes without a summary.
   const notes = {};
+  const saved = new Map(savedRecent().map((r) => [r.id, r]));
   for (let i = 0; i < first.recent.length; i += 5) {
     await Promise.all(first.recent.slice(i, i + 5).map(async (r) => {
-      const link = details[r.id]?.value?.link;
+      const link = details[r.id]?.value?.link ?? saved.get(r.id)?.link;
       if (!/^https:\/\/www\.legislation\.gov\.uk\//.test(link ?? "")) return;
       try {
         const res = await fetchRetry(`${link.replace(/\/$/, "")}/data.xml`, { headers: { Accept: "application/xml" } });
@@ -62,7 +67,7 @@ async function main() {
     }));
   }
 
-  const out = summariseInstruments(items, details, { from, generated, recent: RECENT, notes });
+  const out = summariseInstruments(items, details, { from, generated, recent: RECENT, notes, previous: savedRecent() });
   if (out.total < MIN_INSTRUMENTS) {
     console.error(`Only ${out.total} instruments came back, so ${OUTPUT} was left as it is.`);
     process.exit(1);

@@ -298,11 +298,10 @@ select:focus-visible { outline: 3px solid var(--focus-ring) !important; outline-
 .mm-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 8px; }
 /* Stacked (no room for a side column): the filter lists sit two across so the
    meetings themselves start sooner. */
-.mm-filterlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
+.mm-filterlist .fold-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
 @container (min-width: 760px) {
   .mm-layout { grid-template-columns: 240px minmax(0, 1fr); gap: 44px; align-items: start; }
-  .mm-filterlist { display: block; }
-  .mm-side { position: sticky; top: 16px; }
+  .mm-filterlist .fold-list { display: block; }
 }
 
 /* Printing (handy for classrooms): just the page, no menu, on white. */
@@ -334,7 +333,6 @@ select:focus-visible { outline: 3px solid var(--focus-ring) !important; outline-
   button.ons-tap[role="radio"], a.ons-tap:not(.ons-inline) { display: inline-flex; align-items: center; padding-left: 16px; padding-right: 16px; }
   .ons-inline { display: inline-flex; align-items: center; min-height: 44px; }
   summary.ons-tap { display: flex; align-items: center; }
-  
   
 }
 
@@ -438,7 +436,6 @@ select:focus-visible { outline: 3px solid var(--focus-ring) !important; outline-
 .editorial-body > * { grid-column: 1 / -1; min-width: 0; }
 @container (min-width: 900px) {
   .editorial-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  
 }
 
 /* A run of cards inside an editorial page: one column on a phone, two when there is room. */

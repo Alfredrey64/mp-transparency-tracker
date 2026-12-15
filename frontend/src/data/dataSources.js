@@ -58,6 +58,7 @@ export const DAILY = [
 
   ["money", "Financial interests", row("MPs' declared money, gifts and jobs", INTERESTS)],
   ["money", "Ministers' interests (GOV.UK list)", row("Ministers' interests, including family", ["Cabinet Office", "https://www.gov.uk/government/publications/list-of-ministers-interests"])],
+  ["money", "Ministers' meetings (departments' returns)", row("Who ministers have met", ["GOV.UK: departments' transparency returns", "https://www.gov.uk/government/collections/ministers-transparency-publications"])],
   ["money", "Register entry details and end dates", row("Family, property and shareholding details, and which entries have ended", INTERESTS)],
   ["money", "Shares and investments (Commons and Lords registers)", row("Shares and investments of MPs and peers", INTERESTS)],
   ["money", "MPs' outside payments summary", row("What MPs earn outside Parliament", INTERESTS)],
@@ -132,7 +133,6 @@ export const BY_HAND = [
   { hand: "think-tank-ratings", ...row("How open each think tank is about funding", ["Who Funds You?", "https://whofundsyou.org/the-ratings/"]) },
   { hand: "foreign-influence-register", ...row("Foreign Influence Registration Scheme", ["GOV.UK public register", "https://foreign-influence-registration-scheme.service.gov.uk/public-register"]) },
   { hand: "organisation-notes", ...row("What the organisations named by ministers are", ["Wikipedia, each article matched by hand", "https://en.wikipedia.org"]) },
-  { hand: "ministerial-meetings", ...row("A sample of ministers' meetings", ["GOV.UK transparency releases", "https://www.gov.uk/government/collections/ministers-transparency-publications"]) },
   { hand: "public-inquiries", ...row("Public inquiries", GOVUK) },
   { hand: "office-holder-stories", ...row("Past governments and chancellors", GOVUK) },
   { hand: "spending-plans", ...row("Government spending plans", ["HM Treasury and the OBR", "https://www.gov.uk/government/organisations/hm-treasury"]) },
