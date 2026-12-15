@@ -25,7 +25,7 @@ button.tw-card { width: 100%; text-align: left; font: inherit; cursor: pointer; 
 @media (prefers-reduced-motion: reduce) { .tw-window button { transition: none; } }
 
 /* The three tenses: a line with a stop for the past, today and what is coming, and the line fills up to the one chosen. */
-.tw-time { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 26px 0 6px; }
+.tw-time { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 22px 0 18px; }
 .tw-time::before, .tw-time::after { content: ""; position: absolute; left: 16.667%; top: 11px; height: 4px; border-radius: 2px; }
 .tw-time::before { right: 16.667%; background: var(--c-hairline); }
 .tw-time::after { width: calc(var(--k, 0) * 33.333%); background: linear-gradient(90deg, #E0367A, #1F7A4D 50%, #5A4FCF); transition: width 0.7s cubic-bezier(0.6, 0, 0.2, 1); }
@@ -44,21 +44,20 @@ button.tw-card { width: 100%; text-align: left; font: inherit; cursor: pointer; 
 /* The headline figures: one sentence with the window in it, then four cards that count, explain and filter. */
 .ct { margin-top: 22px; display: grid; gap: 14px; }
 .ct-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
-.ct-sentence { margin: 0; font: 500 clamp(18px, 2.4vw, 22px)/2.1 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
+.ct-sentence { margin: 0; font: 500 clamp(17px, 2vw, 20px)/1.9 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
 .ct-sentence b { font: 800 1.15em "Figures", "Newsreader", Georgia, serif; color: var(--tw-accent); font-variant-numeric: lining-nums tabular-nums; }
 /* On a phone or an upright tablet the choice of days takes a line of its own, and the words around it sit at an ordinary spacing instead of the tall one that made room for it mid-line. */
 @media (max-width: 900px) { .ct-sentence { line-height: 1.4; } .ct-sentence .tw-window { display: flex; width: max-content; margin: 8px 0; } }
 .ct-all { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--c-hairline); background: var(--c-paper-card); font: 700 13.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink); cursor: pointer; }
 .ct-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
-.ct-tiles button { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; align-items: start; gap: 2px 12px; width: 100%; height: 100%; box-sizing: border-box; padding: 16px 18px 16px; text-align: left; border-radius: 20px; border: 1px solid var(--c-hairline); border-top: 5px solid var(--kc); background: var(--c-paper-card); box-shadow: var(--shadow-1); font: inherit; color: inherit; cursor: pointer; transition: box-shadow 0.2s var(--ease-out), transform 0.2s var(--ease-out), background-color 0.2s ease; }
+.ct-tiles button { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto; align-items: start; gap: 2px 12px; width: 100%; height: 100%; box-sizing: border-box; padding: 14px 16px 14px; text-align: left; border-radius: 18px; border: 1px solid var(--c-hairline); border-top: 5px solid var(--kc); background: var(--c-paper-card); box-shadow: var(--shadow-1); font: inherit; color: inherit; cursor: pointer; transition: box-shadow 0.2s var(--ease-out), transform 0.2s var(--ease-out), background-color 0.2s ease; }
 .ct-tiles button:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
 .ct-tiles button[aria-pressed="true"] { background: color-mix(in srgb, var(--kc) 9%, var(--c-paper-card)); border-color: var(--kc); box-shadow: var(--shadow-2), 0 0 0 3px color-mix(in srgb, var(--kc) 20%, transparent); }
 .ct-tiles button:focus-visible { outline: 3px solid var(--c-brand); outline-offset: 2px; }
 .ct-ico { grid-row: 1 / span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: color-mix(in srgb, var(--kc) 14%, var(--c-paper-card)); color: color-mix(in srgb, var(--kc) 80%, var(--c-ink)); }
 .ct-n { font: 700 clamp(34px, 4vw, 42px)/1 "Figures", "Newsreader", Georgia, serif; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; color: var(--c-ink); }
 .ct-label { font: 800 14.5px/1.25 "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--kc) 78%, var(--c-ink)); }
-.ct-plain { grid-column: 1 / -1; margin-top: 8px; font: 400 13.5px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.ct-bar { grid-column: 1 / -1; align-self: end; display: block; height: 6px; margin-top: 10px; border-radius: 3px; background: color-mix(in srgb, var(--kc) 14%, transparent); overflow: hidden; }
+.ct-bar { grid-column: 1 / -1; align-self: end; display: block; height: 4px; margin-top: 10px; border-radius: 3px; background: color-mix(in srgb, var(--kc) 14%, transparent); overflow: hidden; }
 .ct-bar u { display: block; height: 100%; width: calc(var(--w) * 100%); border-radius: 3px; background: var(--kc); transform-origin: left; animation: ctGrow 0.9s var(--ease-out) calc(var(--i, 0) * 120ms + 150ms) backwards; }
 @keyframes ctGrow { from { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) { .ct-bar u { animation: none; } .ct-tiles button { transition: none; } .ct-tiles button:hover { transform: none; } }
@@ -71,3 +70,15 @@ button.tw-card:hover .tw-go { text-decoration: underline; }
 
 /* The subject key sits one standard gap (18px) below the tiles above it, and is as wide as they are. */
 .ct ~ .sx-key, .tw-chips ~ .sx-key, .tw-note ~ .sx-key { margin: 18px 0 10px; }
+
+/* "What do these mean?" under the four figures: the plain sentences, folded away until wanted. */
+.ct-help { margin: 12px 0 4px; }
+.ct-help > summary { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: 999px; cursor: pointer; list-style: none; font: 700 13px/1 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); border: 1px solid var(--c-hairline); background: var(--c-paper-card); }
+.ct-help > summary::-webkit-details-marker { display: none; }
+.ct-help > summary::before { content: "?"; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--c-hairline); font-size: 12px; color: var(--c-ink); }
+.ct-help > summary:hover { color: var(--c-ink); border-color: var(--c-ink-soft); }
+.ct-help > summary:focus-visible { outline: 3px solid var(--c-brand); outline-offset: 2px; }
+.ct-help dl { margin: 12px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
+.ct-help dl > div { padding-left: 12px; border-left: 4px solid var(--kc); }
+.ct-help dt { font: 800 13px/1.3 "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--kc) 78%, var(--c-ink)); }
+.ct-help dd { margin: 2px 0 0; font: 400 13.5px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }

@@ -131,7 +131,7 @@ export default function ThisWeek({ param = null }) {
             </div>
           )}
           {state.failed.length > 0 && <div className="tw-note">Some changes are missing because we couldn't load: {state.failed.join(", ")}.</div>}
-          {groups.length > 0 && <SectorKey entries={shown.filter((i) => i.kind === "bill" || i.kind === "vote").map((i) => (i.official ? { ...i, title: i.official } : i))} label="Bills and votes are coloured by subject" />}
+          {groups.length > 0 && <SectorKey entries={shown.filter((i) => i.kind === "bill" || i.kind === "vote").map((i) => (i.official ? { ...i, title: i.official } : i))} label="Bills and votes are coloured by subject" fold />}
           {groups.length === 0 ? (
             <div className="tw-empty">Nothing new in this window. Parliament may be in recess, or try a longer window.</div>
           ) : (

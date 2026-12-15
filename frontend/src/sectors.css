@@ -8,3 +8,19 @@
 .sx-key-n { margin: 0; font: 400 12px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); max-width: 70ch; }
 .sx-chip { display: inline-flex; align-items: center; gap: 6px; padding: 1px 9px 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--sc) 13%, transparent); font: 700 11.5px/1.6 "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--sc) 72%, var(--c-ink)); }
 .sx-chip i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--sc); }
+
+/* The folded key: one quiet line with a few of the colours, opening in place. */
+.sx-fold { gap: 0; padding: 0; margin: 4px 0 12px; }
+.sx-fold > summary { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; cursor: pointer; list-style: none; font: 700 13px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); border-radius: 14px; }
+.sx-fold > summary::-webkit-details-marker { display: none; }
+.sx-fold > summary::after { content: ""; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--c-ink-soft); border-bottom: 2px solid var(--c-ink-soft); transform: rotate(45deg) translateY(-2px); transition: transform 0.25s var(--ease-out); }
+.sx-fold[open] > summary::after { transform: rotate(225deg) translateY(-2px); }
+.sx-fold > summary small { font: 600 12px/1 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.sx-fold > summary:focus-visible { outline: 3px solid var(--c-brand); outline-offset: 2px; }
+.sx-fold-dots { display: inline-flex; }
+.sx-fold-dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--sc); border: 2px solid var(--c-paper-card); margin-left: -4px; box-sizing: content-box; }
+.sx-fold-dots i:first-child { margin-left: 0; }
+.sx-fold > ul, .sx-fold > p { margin-left: 14px; margin-right: 14px; }
+.sx-fold > .sx-key-l { padding-top: 2px; }
+.sx-fold > .sx-key-n { margin-top: 8px; margin-bottom: 14px; }
+@media (prefers-reduced-motion: reduce) { .sx-fold > summary::after { transition: none; } }

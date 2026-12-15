@@ -23,17 +23,22 @@ export default function ChangeTiles({ total, windows, days, onDays, tiles, activ
           const Icon = t.icon;
           return (
             <li key={t.key} style={{ "--kc": t.colour, "--i": i }}>
-              <button type="button" aria-pressed={active === t.key} onClick={() => onPick(active === t.key ? "all" : t.key)}>
+              <button type="button" title={t.plain} aria-pressed={active === t.key} onClick={() => onPick(active === t.key ? "all" : t.key)}>
                 <span className="ct-ico" aria-hidden="true"><Icon size={22} /></span>
                 <b className="ct-n"><CountValue>{String(t.value)}</CountValue></b>
                 <span className="ct-label">{t.label}</span>
-                <small className="ct-plain">{t.plain}</small>
                 <i className="ct-bar" aria-hidden="true"><u style={{ "--w": Math.max(0.03, Math.min(1, t.share)) }} /></i>
               </button>
             </li>
           );
         })}
       </ul>
+      <details className="ct-help">
+        <summary>What do these mean?</summary>
+        <dl>
+          {tiles.map((t) => <div key={t.key} style={{ "--kc": t.colour }}><dt>{t.label}</dt><dd>{t.plain}</dd></div>)}
+        </dl>
+      </details>
     </section>
   );
 }

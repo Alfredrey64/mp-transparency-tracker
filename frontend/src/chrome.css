@@ -195,6 +195,18 @@
   display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
   background: color-mix(in srgb, var(--g, var(--c-brand)) 13%, var(--c-paper-card)); color: color-mix(in srgb, var(--g, var(--c-brand)) 72%, var(--c-ink)); transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out), transform 0.25s var(--ease-spring);
 }
+/* An entry with several pages: its name, then a chip for each page (the same chips as the phone menu, smaller). */
+.mega-entry > .mega-link { margin: 0; cursor: default; }
+.mega-entry > .mega-link:hover { background: none; }
+.mega-chips { list-style: none; margin: 0 0 8px; padding: 0 10px 0 54px; display: flex; flex-wrap: wrap; gap: 6px; }
+.mega-chips a {
+  display: inline-flex; align-items: center; min-height: 28px; padding: 3px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; line-height: 1.2; text-decoration: none; color: var(--c-ink);
+  border: 1px solid color-mix(in srgb, var(--g) 34%, var(--c-hairline)); background: var(--c-paper-card); transition: background-color 0.15s var(--ease-out), border-color 0.15s var(--ease-out);
+}
+.mega-chips a:hover { border-color: var(--g); background: color-mix(in srgb, var(--g) 12%, var(--c-paper-card)); }
+.mega-chips a[aria-current="page"] { border-color: var(--g); background: color-mix(in srgb, var(--g) 22%, var(--c-paper-card)); color: color-mix(in srgb, var(--g) 55%, var(--c-ink)); box-shadow: inset 0 0 0 1px var(--g); }
+.mega-chips a:focus-visible { outline: 3px solid var(--c-brand); outline-offset: 2px; }
+.mega-entry[data-here] > .mega-link b { color: color-mix(in srgb, var(--g) 70%, var(--c-ink)); }
 .mega-list > li { animation: mega-item 0.35s var(--ease-out) both; animation-delay: calc(var(--n, 0) * 18ms); }
 @keyframes mega-item { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .site-mega section { --g: var(--c-brand); border-top: 3px solid var(--g); padding-top: 18px; }

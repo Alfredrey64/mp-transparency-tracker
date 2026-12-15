@@ -130,3 +130,23 @@ test("Enter opens the page typed, and a name that is no page goes to the full se
   // The results are showing straight away, without another key being pressed.
   await expect(search.getByRole("region", { name: "Search results" })).toBeVisible();
 });
+
+test("on a desktop screen, a page with several tabs lists them as chips in its dropdown, as the phone menu does", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "How it works", exact: true }).click();
+  const panel = page.locator(".site-mega");
+  const chips = panel.getByRole("list", { name: "Questions and jargon" });
+  await expect(chips.getByRole("link")).toHaveText(["Ask a question", "Jargon buster"]);
+  // Every chip sits inside the panel and on one line, so the panel stays tidy.
+  const box = await panel.boundingBox();
+  for (const chip of await chips.getByRole("link").all()) {
+    const b = await chip.boundingBox();
+    expect(b.x).toBeGreaterThanOrEqual(box.x);
+    expect(b.x + b.width).toBeLessThanOrEqual(box.x + box.width);
+    expect(b.height).toBeLessThan(40);
+  }
+  await chips.getByRole("link", { name: "Jargon buster" }).click();
+  await expect(page).toHaveURL(/\/glossary$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/jargon/i);
+});

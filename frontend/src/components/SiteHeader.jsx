@@ -10,8 +10,11 @@ import { solid } from "../theme";
 import LogoMark from "./LogoMark";
 import { IconSearch, IconStar, IconMethodology, IconSettings, IconShield, IconBook, IconHistory, IconClassroom, IconAccess } from "./icons";
 import { MENU, DRAWER_FOOT, menuKeyFor, pathFor } from "../data/siteMenu";
+import { centred } from "../lib/centreIcon";
 import { filterMenu, bestMatch, termsOf, matches, wordsOf, pageCount } from "../lib/menuFilter";
-import { hubLead } from "../data/sidebarSections";
+import { hubLead, HUBS } from "../data/sidebarSections";
+
+const HUB_PAGES = new Map(HUBS.map((h) => [h.key, h.pages]));
 import { ErrorBoundary } from "./ErrorBoundary";
 import { toCss } from "../lib/zoom";
 import { lowData } from "../lib/lowData";
@@ -76,7 +79,7 @@ export function PageLink({ to, onNavigate, onAfter, children, ...rest }) {
   );
 }
 
-function MegaPanel({ menu, activeView, onNavigate, onClose }) {
+function MegaPanel({ menu, activeView, viewHere, onNavigate, onClose }) {
   const t = useT();
   // The section being pointed at or tabbed into: a group's tile can react to it (the curtain on "What's hidden" draws back).
   const [hot, setHot] = useState(null);
@@ -103,17 +106,34 @@ function MegaPanel({ menu, activeView, onNavigate, onClose }) {
           return (
             <section key={group.key} className={Wide ? "mega-wide" : undefined} style={{ "--g": group.accent }} onPointerEnter={() => setHot(group.key)} onPointerLeave={() => setHot(null)} onFocus={() => setHot(group.key)} onBlur={() => setHot(null)}>
               <h2 className="mega-title">
-                {GroupIcon && <i aria-hidden="true" style={{ background: solid(group.accent) }}><GroupIcon size={Math.round(17 * (group.iconBoost ?? 1))} open={hot === group.key} /></i>}
+                {GroupIcon && <i ref={centred} aria-hidden="true" style={{ background: solid(group.accent) }}><GroupIcon size={Math.round(17 * (group.iconBoost ?? 1))} open={hot === group.key} /></i>}
                 {t(group.label)}
               </h2>
               <p className="mega-blurb">{t(group.blurb)}</p>
               <ul className="mega-list">
                 {group.items.map((item, n) => {
                   const Icon = item.icon;
+                  const pages = item.hub ? HUB_PAGES.get(item.hub) : null;
+                  // A page on its own is one link. An entry with tabs is its name, then a chip for each of its pages, as the phone menu shows them.
+                  if (pages) {
+                    return (
+                      <li key={item.key} className="mega-entry" data-here={activeView === item.key || undefined} style={{ "--n": n }}>
+                        <p className="mega-link">
+                          <span ref={centred} className="ico" aria-hidden="true"><Icon size={16} /></span>
+                          <span><b>{t(item.label)}</b>{item.hint && <small>{t(item.hint)}</small>}</span>
+                        </p>
+                        <ul className="mega-chips" aria-label={t(item.label)}>
+                          {pages.map(([key, label]) => (
+                            <li key={key}><PageLink to={key} onNavigate={onNavigate} onAfter={onClose} aria-current={viewHere === key ? "page" : undefined}>{t(label)}</PageLink></li>
+                          ))}
+                        </ul>
+                      </li>
+                    );
+                  }
                   return (
                     <li key={item.key} style={{ "--n": n }}>
                       <PageLink to={item.key} onNavigate={onNavigate} onAfter={onClose} className="mega-link" aria-current={activeView === item.key ? "page" : undefined}>
-                        <span className="ico" aria-hidden="true"><Icon size={16} /></span>
+                        <span ref={centred} className="ico" aria-hidden="true"><Icon size={16} /></span>
                         <span><b>{t(item.label)}</b>{item.hint && <small>{t(item.hint)}</small>}</span>
                       </PageLink>
                     </li>
@@ -269,7 +289,7 @@ function Drawer({ activeView, viewHere, onNavigate, onClose: closeNow, onSearch 
                 return (
                   <li key={k} style={{ "--g": item.accent }}>
                     <PageLink to={k} onNavigate={onNavigate} onAfter={onClose}>
-                      <span className="ico" aria-hidden="true"><Icon size={15} /></span>
+                      <span ref={centred} className="ico" aria-hidden="true"><Icon size={15} /></span>
                       {t(item.label)}
                     </PageLink>
                   </li>
@@ -312,7 +332,7 @@ function Drawer({ activeView, viewHere, onNavigate, onClose: closeNow, onSearch 
                     }
                   }}
                 >
-                  <span className="dg-tile" style={{ background: solid(lead.accent), ...(filtering ? SLIM.tile : null) }} aria-hidden="true">{GroupIcon && <GroupIcon size={Math.round(20 * (lead.iconBoost ?? 1))} open={open} />}</span>
+                  <span ref={centred} className="dg-tile" style={{ background: solid(lead.accent), ...(filtering ? SLIM.tile : null) }} aria-hidden="true">{GroupIcon && <GroupIcon size={Math.round(20 * (lead.iconBoost ?? 1))} open={open} />}</span>
                   <span className="dg-text">{t(menu.label)}{!filtering && <small>{t(menu.blurb)}</small>}</span>
                   <span className="dg-count" aria-hidden="true">{pageCount(menu)}</span>
                   <Chevron />
@@ -329,7 +349,7 @@ function Drawer({ activeView, viewHere, onNavigate, onClose: closeNow, onSearch 
                         return (
                           <li key={key} style={style}>
                             <PageLink {...link(entry.pages[0])}>
-                              <span className="ico" aria-hidden="true"><Icon size={16} /></span>
+                              <span ref={centred} className="ico" aria-hidden="true"><Icon size={16} /></span>
                               <span><b>{t(entry.label)}</b>{entry.hint && <small>{t(entry.hint)}</small>}</span>
                             </PageLink>
                           </li>
@@ -337,7 +357,7 @@ function Drawer({ activeView, viewHere, onNavigate, onClose: closeNow, onSearch 
                       }
                       return (
                         <li key={key} className="dg-entry" style={style}>
-                          <p><span className="ico" aria-hidden="true"><Icon size={16} /></span><b>{t(entry.label)}</b></p>
+                          <p><span ref={centred} className="ico" aria-hidden="true"><Icon size={16} /></span><b>{t(entry.label)}</b></p>
                           <ul aria-label={t(entry.label)}>
                             {entry.pages.map((page) => <li key={page.key}><PageLink {...link(page)}>{t(page.label)}</PageLink></li>)}
                           </ul>
@@ -354,7 +374,7 @@ function Drawer({ activeView, viewHere, onNavigate, onClose: closeNow, onSearch 
           <nav className="drawer-foot" aria-label={t("About the site")}>
             {others.map(([key, label, Icon]) => (
               <PageLink key={key} to={key} onNavigate={onNavigate} onAfter={onClose} aria-current={viewHere === key ? "page" : undefined}>
-                <span className="ico" aria-hidden="true"><Icon size={17} /></span>
+                <span ref={centred} className="ico" aria-hidden="true"><Icon size={17} /></span>
                 <span>{t(label)}</span>
               </PageLink>
             ))}
@@ -518,7 +538,7 @@ export default function SiteHeader({ activeView: viewHere, onNavigate, onSelectP
         <div className="site-progress" aria-hidden="true" />
         {open && (
           <div onPointerEnter={(e) => { if (e.pointerType === "mouse") cancelClose(); }}>
-            <MegaPanel menu={open} activeView={activeView} onNavigate={onNavigate} onClose={() => setOpenKey(null)} />
+            <MegaPanel menu={open} activeView={activeView} viewHere={viewHere} onNavigate={onNavigate} onClose={() => setOpenKey(null)} />
           </div>
         )}
       </header>
