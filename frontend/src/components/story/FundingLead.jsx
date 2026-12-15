@@ -24,7 +24,6 @@ function CarTop({ x, y, tone = 1, flip = false, speed = 5, delay = 0, rest = 100
   );
 }
 
-const star = (cx, cy, r, ri) => Array.from({ length: 10 }, (_, i) => { const a = (-90 + i * 36) * (Math.PI / 180); const d = i % 2 ? ri : r; return `${(cx + d * Math.cos(a)).toFixed(1)},${(cy + d * Math.sin(a)).toFixed(1)}`; }).join(" ");
 
 // Three national flags at their true proportions: the Saltire of Scotland, the Welsh Dragon (the dragon is the public-domain artwork of the flag, simplified to its solid parts) and the Ulster Banner, which is the flag most often used for Northern Ireland.
 function Flag({ kind, x, y }) {
@@ -105,8 +104,8 @@ function Motif({ name }) {
           <Hall x={10} y={70.5} w={36} /><Block x={52} y={72} w={16} h={18} rows={1} />
           <Hall x={205} y={70.5} w={40} /><path d="M225 52v9.500" className="m-stroke" strokeWidth="1.600" /><path d="M225 52l8 2.5-8 2.5z" className="m-fill" />
           {/* guide lines, then the coins that travel along them */}
-          <path d="M130 44L68 26M130 44L192 26M130 44L68 70M130 44L192 70" className="m-guide" />
-          {[[-62, -18], [62, -18], [-62, 26], [62, 26]].map(([dx, dy], i) => <circle key={i} cx="130" cy="44" r="3.6" className="m-fly" style={{ "--dx": `${dx}px`, "--dy": `${dy}px` }} />)}
+          <path d="M130 50L44 28M130 50L208 28M130 50L36 72M130 50L222 72" className="m-guide" />
+          {[[-86, -22], [78, -22], [-94, 22], [92, 22]].map(([dx, dy], i) => <circle key={i} cx="130" cy="50" r="3.6" className="m-fly" style={{ "--dx": `${dx}px`, "--dy": `${dy}px` }} />)}
           {/* the stack */}
           <ellipse cx="130" cy="66" rx="20" ry="5" className="m-fill" opacity=".15" />
           {[0, 1, 2, 3, 4].map((i) => <g key={i} className="m-stackc" style={{ "--k": i }}><ellipse cx="130" cy={62 - i * 5.5} rx="15" ry="4.8" className="m-slab" /><path d={`M115 ${62 - i * 5.5}v2.4a15 4.8 0 0 0 30 0v-2.4`} className="m-slab-side" /></g>)}
@@ -118,16 +117,17 @@ function Motif({ name }) {
         <svg {...base}>
           <path d="M0 88.5h260" className="m-stroke" opacity=".4" />
           <path d="M0 93h260" className="m-stroke m-groundrun" opacity=".4" />
-          {[[8, 45], [16, 57], [4, 69]].map(([x, y], i) => <path key={i} d={`M${x} ${y}h34`} className="m-stroke m-speed" style={{ "--d": `${i * 0.18}s` }} />)}
-          <ellipse cx="140" cy="88" rx="84" ry="3.4" className="m-fill" opacity=".15" />
+          {[[38, 22, 18, 0.5, 0], [48, 34, 6, 0.65, -0.2], [58, 20, 26, 0.45, -0.35], [66, 30, 12, 0.6, -0.5], [72, 16, 30, 0.55, -0.1]].map(([y, len, x, t, d], i) => <path key={i} d={`M${x} ${y}h${len}`} className="m-stroke m-speed" style={{ "--t": `${t}s`, "--d": `${d}s` }} />)}
+          <ellipse cx="133" cy="88" rx="84" ry="3.4" className="m-fill" opacity=".15" />
           <g className="m-pcar">
-            <circle cx="121" cy="21" r="15" className="m-halo a" /><circle cx="145" cy="21" r="15" className="m-halo b" />
-            <path d="M52 74V62c0-6 4-10 12-11l24-4 12-16c3-3 6-4 10-4h44c5 0 9 2 12 6l16 14 22 4c7 1 12 6 12 12v12h-16a14 14 0 0 0-28 0H92a14 14 0 0 0-28 0z" className="m-pbody" />
-            <path d="M104 47l10-13c2-2 4-3 7-3h13v16zM139 31h10c3 0 5 1 7 3l12 13h-29z" className="m-pglass" />
-            <rect x="112" y="23" width="17" height="7" rx="2.5" className="m-light a" /><rect x="134" y="23" width="17" height="7" rx="2.5" className="m-light b" />
-            <rect x="72" y="52" width="128" height="4" className="m-bat b" /><rect x="72" y="56" width="128" height="4" className="m-bat a" />
-            <text x="136" y="70" textAnchor="middle" className="m-ptext">POLICE</text>
-            {[78, 186].map((cx) => (
+            <circle cx="112" cy="21" r="13" className="m-halo a" /><circle cx="128" cy="21" r="13" className="m-halo b" />
+            <path d="M54 76V58q0-6 6-8l14-3 4-13q1-4 5-4h70q4 0 7 3l22 14 22 5q8 2 8 10v14h-18a14 14 0 0 0-28 0H102a14 14 0 0 0-28 0z" className="m-pbody" />
+            <path d="M83 35h25v12H79zM112 35h39q3 0 5 2l17 10H112z" className="m-pglass" />
+            <rect x="103" y="25" width="14" height="6" rx="2" className="m-light a" /><rect x="119" y="25" width="14" height="6" rx="2" className="m-light b" />
+            <rect x="66" y="52" width="134" height="4" className="m-bat b" /><rect x="66" y="56" width="134" height="4" className="m-bat a" />
+            <text x="134" y="71" textAnchor="middle" className="m-ptext">POLICE</text>
+            <rect x="205" y="53" width="4" height="4" rx="1.2" className="m-lamp" /><rect x="54" y="53" width="3" height="4" rx="1" className="m-tail" />
+            {[88, 180].map((cx) => (
               <g key={cx}>
                 <circle cx={cx} cy="76" r="12" className="m-tyre" />
                 <g className="m-spin" style={{ transformOrigin: `${cx}px 76px` }}><circle cx={cx} cy="76" r="6" className="m-hub" /><path d={`M${cx} 71v10M${cx - 5} 76h10`} className="m-spoke" /></g>
@@ -154,21 +154,20 @@ function Motif({ name }) {
     case "defence":
       return (
         <svg {...base}>
-          {/* a crest: a shield with a star and two chevrons, inside a laurel wreath and a turning bezel */}
+          {/* the front of an F-35 inside a turning bezel: it comes in from the distance, grows into the full front view, then the picture starts again */}
           <circle cx="130" cy="48" r="43" className="m-bezel" />
           <circle cx="130" cy="48" r="36" className="m-fill" opacity=".08" />
-          <circle cx="130" cy="48" r="36" className="m-stroke" opacity=".35" />
-          {Array.from({ length: 8 }, (_, i) => {
-            const a = (112 + i * 18.5) * (Math.PI / 180), x = 130 + 30 * Math.cos(a), y = 48 + 30 * Math.sin(a), rot = 112 + i * 18.5 + 90 - 38;
-            return [false, true].map((mirror) => (
-              <ellipse key={`${i}${mirror}`} cx={mirror ? 260 - x : x} cy={y} rx="2.6" ry="6" transform={`rotate(${mirror ? -rot : rot} ${mirror ? 260 - x : x} ${y})`} className="m-leaf" style={{ "--d": `${i * 0.22}s` }} />
-            ));
-          })}
           <circle cx="130" cy="48" r="36" className="m-ring" />
-          <path d="M130 22l19 7v13.500c0 14-7.800 22.500-19 27.500-11.200-5-19-13.500-19-27.500V29z" className="m-shield" />
-          <path d="M130 25.500l16 6v11c0 11.500-6.500 18.500-16 23-9.500-4.500-16-11.500-16-23v-11z" className="m-shield-in" />
-          <polygon points={star(130, 38, 7.500, 3.100)} className="m-star" />
-          <path d="M120 48.500l10 5.500 10-5.500M120 56l10 5.500 10-5.500" className="m-chev" />
+          <g className="m-rays">{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => { const a = (i * 45 + 22.5) * (Math.PI / 180); return <path key={i} d={`M${(130 + 12 * Math.cos(a)).toFixed(1)} ${(48 + 12 * Math.sin(a)).toFixed(1)}L${(130 + 33 * Math.cos(a)).toFixed(1)} ${(48 + 33 * Math.sin(a)).toFixed(1)}`} className="m-ray" />; })}</g>
+          <g className="m-jet">
+            <rect x="55" y="14" width="150" height="68" className="m-jet-box" />
+            <path d="M120 48L113 16l5-1 9 32zM140 48l7-32-5-1-9 32z" className="m-jet-tail" />
+            <path d="M55 57.500L118 53h24l63 4.500v2.500L142 63h-24L55 60z" className="m-jet-wing" />
+            <path d="M130 31c7 0 11 6 12 14 8 4 8 17 2 23-4 4-9 6-14 7-5-1-10-3-14-7-6-6-6-19 2-23 1-8 5-14 12-14z" className="m-jet-body" />
+            <path d="M119 50l5 7-5 8-5-8zM141 50l5 7-5 8-5-8z" className="m-jet-intake" />
+            <ellipse cx="130" cy="43" rx="6.500" ry="9" className="m-jet-canopy" /><ellipse cx="128" cy="39" rx="1.800" ry="4" className="m-jet-glint" />
+            <circle cx="55.500" cy="58.500" r="1.800" className="m-nav r" /><circle cx="204.500" cy="58.500" r="1.800" className="m-nav g" />
+          </g>
         </svg>
       );
     case "devolved":

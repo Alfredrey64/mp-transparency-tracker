@@ -5,7 +5,8 @@ import FundingLead from "../story/FundingLead";
 import { NhsShares, BarnettCalc } from "../story/FundingArt";
 import { YearBars, SplitBar, RateRise, PerPupil, CouncilLimits, FixedRise } from "../story/FundingCharts";
 import { Cascade, TownNeed, SchoolBudget, BarnettChain } from "../story/FundingDetail";
-import { IconCoin, IconHealth, IconMortarboard, IconCouncil, IconDevolved, IconPension, IconShield, IconTransport } from "../icons";
+import { IconCoin, IconHealth, IconMortarboard, IconCouncil, IconDevolved } from "../icons";
+import { IconBeacon, IconJet, IconRoad, IconCoinStack } from "../story/fundingIcons";
 import { DEPARTMENT_ROWS, DEPARTMENT_TOTAL } from "../../data/departmentSpending";
 
 // How government funding works: where the money for the NHS, schools, councils, the devolved governments and pensions goes after the Treasury has set the budget. Every figure comes from a
@@ -65,7 +66,7 @@ const ROUTES = [
     source: { label: "GOV.UK: Local government finance policy statement 2026-27 to 2028-29", url: "https://www.gov.uk/government/publications/local-government-finance-policy-statement-2026-27-to-2028-29/local-government-finance-policy-statement-2026-27-to-2028-29" },
   },
   {
-    key: "police", label: "Police", colour: "#2347A8", icon: IconShield, motif: "police",
+    key: "police", label: "Police", colour: "#2347A8", icon: IconBeacon, motif: "police",
     fig: "£18.4bn", figNote: "Police forces, England and Wales, 2026-27", scale: 18.4 / 333,
     promise: "Police forces are paid partly by a government grant and partly from the police part of your council tax.",
     stages: [
@@ -77,7 +78,7 @@ const ROUTES = [
     source: { label: "Home Office evidence to the Police Remuneration Review Body, 2026 to 2027", url: "https://www.gov.uk/government/publications/home-office-evidence-to-the-police-remuneration-review-body-2026-to-2027/home-office-evidence-to-the-police-remuneration-review-body-2026-to-2027-accessible" },
   },
   {
-    key: "roads", label: "Roads and transport", colour: "#B45309", icon: IconTransport, motif: "roads",
+    key: "roads", label: "Roads and transport", colour: "#B45309", icon: IconRoad, motif: "roads",
     fig: bn(year1(transport)), figNote: "Transport, 2025-26", scale: year1(transport) / 333,
     promise: "Motorways and major A roads in England are paid for from a five-year strategy, and one company is held to its targets.",
     stages: [
@@ -90,7 +91,7 @@ const ROUTES = [
     source: { label: "GOV.UK: Road Investment Strategy 3 (RIS3), 2026 to 2031", url: "https://www.gov.uk/government/publications/road-investment-strategy-3-ris3-2026-to-2031" },
   },
   {
-    key: "defence", label: "Defence", colour: "#3B4A63", icon: IconShield, motif: "defence",
+    key: "defence", label: "Defence", colour: "#3B4A63", icon: IconJet, motif: "defence",
     fig: bn(year1(defence)), figNote: "Defence, 2025-26", scale: year1(defence) / 333,
     promise: "Defence has the fastest rising budget of the big departments, tied to a share of the economy that the government has promised to lift.",
     stages: [
@@ -114,7 +115,7 @@ const ROUTES = [
     source: { label: "HM Treasury: Statement of funding policy, June 2025", url: "https://assets.publishing.service.gov.uk/media/684859e3d0ca5d7801e4e6f6/Statement_of_Funding_Policy.pdf" },
   },
   {
-    key: "pensions", label: "Pensions and benefits", colour: "#B0473E", icon: IconPension, motif: "pensions",
+    key: "pensions", label: "Pensions and benefits", colour: "#B0473E", icon: IconCoinStack, motif: "pensions",
     fig: "£333bn", figNote: "Welfare and pensions, 2025-26", scale: 1,
     promise: "The biggest slice of public spending does not get a fixed budget: it is paid to whoever qualifies, so the bill follows the numbers.",
     stages: [

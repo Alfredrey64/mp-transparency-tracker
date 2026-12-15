@@ -136,8 +136,8 @@
 .m-thick { stroke-width: 4; }
 .m-text { fill: currentColor; font: 800 15px "Public Sans", system-ui, sans-serif; }
 .m-beat { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.ffl[data-go="1"] .m-beat { animation: fflBeat 2.4s ease-in-out infinite; }
-@keyframes fflBeat { 0% { stroke-dashoffset: 1; } 55%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+.ffl[data-go="1"] .m-beat { animation: fflBeat 2.4s linear infinite; }
+@keyframes fflBeat { 0% { stroke-dashoffset: 1; } 45%, 55% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
 .ffl[data-go="1"] .m-pulse { animation: fflPulse 1.6s ease-in-out infinite; animation-delay: var(--d, 0s); transform-box: fill-box; transform-origin: center; }
 @keyframes fflPulse { 50% { transform: scale(1.3); opacity: 0.8; } }
 .ffl[data-go="1"] .m-bob { animation: fflBob 1.4s ease-in-out infinite; animation-delay: var(--d); }
@@ -235,10 +235,11 @@
 .m-ptext { fill: #1B2B4B; font: 800 8.5px "Public Sans", system-ui, sans-serif; letter-spacing: .08em; }
 .m-tyre { fill: #1B2434; } .m-hub { fill: #C9D1DE; } .m-spoke { fill: none; stroke: #1B2434; stroke-width: 1.6; stroke-linecap: round; }
 .ffl[data-go="1"] .m-spin { animation: fflSpin 0.6s linear infinite; } @keyframes fflSpin { to { transform: rotate(360deg); } }
-.ffl[data-go="1"] .m-pcar { animation: fflBounce 0.5s ease-in-out infinite; } @keyframes fflBounce { 50% { transform: translateY(-1.2px); } }
+.ffl[data-go="1"] .m-pcar { animation: fflBounce 0.9s ease-in-out infinite; } @keyframes fflBounce { 50% { transform: translateY(-0.5px); } }
 .m-speed { opacity: 0; }
-.ffl[data-go="1"] .m-speed { animation: fflSpeed 0.7s linear infinite; animation-delay: var(--d); }
-@keyframes fflSpeed { 0% { transform: translateX(12px); opacity: 0; } 30% { opacity: .6; } 100% { transform: translateX(-14px); opacity: 0; } }
+.m-speed { stroke-width: 1.8; }
+.ffl[data-go="1"] .m-speed { animation: fflSpeed var(--t, 0.6s) linear infinite; animation-delay: var(--d); }
+@keyframes fflSpeed { 0% { transform: translateX(0); opacity: 0; } 20% { opacity: .55; } 100% { transform: translateX(-44px); opacity: 0; } }
 .m-groundrun { stroke-dasharray: 12 12; stroke-width: 1.6; }
 .ffl[data-go="1"] .m-groundrun { animation: fflGround 0.7s linear infinite; } @keyframes fflGround { to { stroke-dashoffset: 24; } }
 .m-halo { opacity: 0; } .m-halo.a { fill: #D6362F; } .m-halo.b { fill: #2B5BD6; }
@@ -253,24 +254,39 @@
 
 /* Councils: coins leave the stack in four directions, and each cluster's windows light up when they arrive. */
 .m-guide { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-dasharray: 2 5; stroke-linecap: round; opacity: .4; }
-.m-fly { fill: #D9A441; stroke: #8A5A12; stroke-width: 1; opacity: 0; }
+.m-fly { fill: #D9A441; stroke: #8A5A12; stroke-width: 1; opacity: 0; transform-origin: center; transform-box: fill-box; }
 .ffl[data-go="1"] .m-fly { animation: fflFly 3s ease-in-out infinite; }
-@keyframes fflFly { 0%, 8% { transform: translate(0, 0) scale(.7); opacity: 0; } 18% { opacity: 1; } 68% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 1; } 78%, 100% { transform: translate(var(--dx), var(--dy)) scale(.4); opacity: 0; } }
+@keyframes fflFly { 0%, 6% { transform: translate(0, 0) scale(1); opacity: 1; } 62% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 1; } 80%, 100% { transform: translate(var(--dx), var(--dy)) scale(.3); opacity: 0; } }
 .m-win { fill: #FFD966; opacity: .45; }
-.ffl[data-go="1"] .m-win { animation: fflWin 3s ease-in-out infinite; } @keyframes fflWin { 0%, 55% { opacity: .3; } 75%, 92% { opacity: 1; } 100% { opacity: .3; } }
+.ffl[data-go="1"] .m-win { animation: fflWin 3s ease-in-out infinite; } @keyframes fflWin { 0%, 55% { opacity: .3; } 70%, 92% { opacity: 1; } 100% { opacity: .3; } }
 .m-cross { fill: #fff; opacity: .9; }
 .m-stackc { transform: none; }
 .ffl[data-go="1"] .m-stackc { animation: fflStackc 3s ease-in-out infinite; animation-delay: calc(var(--k) * 0.06s); } @keyframes fflStackc { 0%, 12%, 100% { transform: none; } 6% { transform: translateY(-1.6px); } }
 .m-slab { fill: #D9A441; stroke: #8A5A12; stroke-width: 1; } .m-slab-top { fill: #F0C766; } .m-slab-side { fill: #B5801F; stroke: #8A5A12; stroke-width: 1; }
 .m-coin-text { fill: #fff; font: 800 11px "Public Sans", system-ui, sans-serif; } .m-coin-text-s { fill: #6B430A; font-size: 8px; } .m-coin-dot { fill: #C88A1E; }
 
-/* Defence: a crest, a shield with a star and two chevrons, between a pair of wings, inside a turning bezel. */
+/* Defence: the front of an F-35 inside a turning bezel. It starts small in the distance, grows into the full front view, holds, then rushes past and starts again. */
 .m-bezel { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 1.5 6.2; stroke-linecap: round; transform-box: fill-box; transform-origin: center; }
 .ffl[data-go="1"] .m-bezel { animation: fflSpin 40s linear infinite; }
-.m-leaf { fill: currentColor; opacity: .55; }
-.ffl[data-go="1"] .m-leaf { animation: fflLeaf 3s ease-in-out infinite; animation-delay: var(--d); } @keyframes fflLeaf { 0%, 100% { opacity: .5; } 35% { opacity: 1; } }
-.m-shield { fill: currentColor; stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; } .m-shield-in { fill: #fff; opacity: .14; }
-.m-star { fill: #fff; } .m-chev { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.m-jet-box { fill: none; }
+.m-jet { transform-box: fill-box; transform-origin: 50% 50%; }
+.m-jet-wing, .m-jet-body, .m-jet-tail { fill: currentColor; }
+.m-jet-tail { opacity: .8; } .m-jet-body { stroke: #fff; stroke-width: 1; stroke-opacity: .55; }
+.m-jet-intake { fill: #101826; opacity: .85; } .m-jet-canopy { fill: #8FB4D9; opacity: .9; } .m-jet-glint { fill: #fff; opacity: .55; }
+.m-nav.r { fill: #E5484D; } .m-nav.g { fill: #3DD68C; }
+.m-ray { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+.m-rays { opacity: 0; }
+.ffl[data-go="1"] .m-jet { animation: fflJet 7s linear infinite; }
+.ffl[data-go="1"] .m-rays { animation: fflRays 7s linear infinite; }
+.ffl[data-go="1"] .m-nav { animation: fflFlash 1s steps(1) infinite; }
+@keyframes fflJet {
+  0% { transform: scale(.07); opacity: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .55); }
+  6% { opacity: .85; }
+  60% { transform: scale(1); opacity: 1; }
+  88% { transform: scale(1.02); opacity: 1; animation-timing-function: ease-in; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+@keyframes fflRays { 0%, 40% { opacity: 0; } 58% { opacity: .35; } 100% { opacity: 0; } }
 
 /* Devolved nations: a Treasury bar, three channels of money moving as one, and three real flags. */
 .m-bar { fill: currentColor; opacity: .14; }
@@ -290,7 +306,7 @@
 .m-rise { transform-box: fill-box; transform-origin: center; } .ffl[data-go="1"] .m-rise { animation: fflUp 1.6s ease-in-out infinite; } @keyframes fflUp { 50% { transform: translateY(-6px); } }
 .m-up { fill: #B0473E; font-size: 14px; }
 @media (prefers-reduced-motion: reduce) {
-  .m-car, .m-fly, .m-win, .m-bezel, .m-leaf, .m-flow, .m-wave, .m-pay, .m-stack, .m-stackc, .m-rise, .m-spin, .m-pcar, .m-speed, .m-groundrun, .m-halo { animation: none !important; }
+  .m-car, .m-fly, .m-win, .m-bezel, .m-jet, .m-rays, .m-nav, .m-flow, .m-wave, .m-pay, .m-stack, .m-stackc, .m-rise, .m-spin, .m-pcar, .m-speed, .m-groundrun, .m-halo { animation: none !important; }
   .m-pay, .m-stack { opacity: 1; } .m-win { opacity: .85; } .m-speed { opacity: .5; }
 }
 
@@ -312,12 +328,10 @@
 .ffd-node span { font: 400 13px/1.45 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .ffd-fall { position: relative; display: block; width: 100%; height: 38px; }
 .ffd-fall::before { content: ""; position: absolute; left: 50%; top: 4px; bottom: 6px; width: 2px; margin-left: -1px; background: color-mix(in srgb, var(--cc) 25%, transparent); border-radius: 1px; }
-.ffd-fall::after { content: ""; position: absolute; left: 50%; bottom: 0; margin-left: -7px; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 9px solid var(--cc); }
-.ffd-fall i { position: absolute; left: 50%; top: 0; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--cc); opacity: 0; }
-.ffd-fall i:nth-child(1) { margin-left: -18px; } .ffd-fall i:nth-child(3) { margin-left: 8px; }
+.ffd-fall i { position: absolute; left: 50%; top: 0; width: 11px; height: 11px; margin-left: -5.5px; box-shadow: inset 0 0 0 2px color-mix(in srgb, #fff 45%, transparent); border-radius: 50%; background: var(--cc); opacity: 0; }
 .ffd[data-go="1"] .ffd-fall i { animation: ffdDrop 1.8s ease-in infinite; }
 .ffd[data-go="1"] .ffd-fall i:nth-child(2) { animation-delay: 0.6s; } .ffd[data-go="1"] .ffd-fall i:nth-child(3) { animation-delay: 1.2s; }
-@keyframes ffdDrop { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 80% { transform: translateY(26px); opacity: 1; } 100% { transform: translateY(30px); opacity: 0; } }
+@keyframes ffdDrop { 0% { transform: translateY(-2px); opacity: 0; } 15% { opacity: 1; } 80% { transform: translateY(24px); opacity: 1; } 100% { transform: translateY(30px); opacity: 0; } }
 
 .ffd-town-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
 .ffd-town-card { display: grid; gap: 8px; justify-items: center; padding: 14px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--cc) 28%, var(--c-hairline)); background: color-mix(in srgb, var(--cc) 5%, var(--c-paper-card)); text-align: center; }
