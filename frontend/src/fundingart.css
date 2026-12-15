@@ -327,14 +327,14 @@
 .ffd-node strong { font: 800 24px/1 "Figures", "Newsreader", Georgia, serif; color: var(--cc); font-variant-numeric: lining-nums tabular-nums; }
 .ffd-node span { font: 400 13px/1.45 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 /* Coins that look like money: a gold disc with a rim, a shine and a pound sign. They fall in a scatter, each at its own place, speed and turn. */
-.ffd-fall { position: relative; display: block; width: 100%; height: 50px; }
+.ffd-fall { position: relative; display: block; width: 100%; height: 58px; overflow: hidden; }
 .ffd-fall i, .ffd-lad-pipe i, .ffd-lad-coins i { position: absolute; top: 0; width: 15px; height: 15px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #FBE7A1 0 18%, #E7B94E 45%, #C48A1C 100%); box-shadow: inset 0 0 0 1.5px #8A5A12, 0 1px 2px rgba(60, 40, 5, 0.3); opacity: 0; }
 .ffd-fall i::after, .ffd-lad-pipe i::after, .ffd-lad-coins i::after { content: "£"; position: absolute; inset: 0; display: grid; place-items: center; font: 800 9px/1 "Public Sans", system-ui, sans-serif; color: #6B430A; }
 .ffd-fall i { left: calc(50% + var(--x) * 1px - 7.5px); }
 .ffd-fall i:nth-child(1) { --x: -78; --d: 0s; --t: 1.9s; --r: -14deg; } .ffd-fall i:nth-child(2) { --x: -44; --d: 0.8s; --t: 1.6s; --r: 18deg; } .ffd-fall i:nth-child(3) { --x: -12; --d: 0.3s; --t: 2.1s; --r: -20deg; }
 .ffd-fall i:nth-child(4) { --x: 20; --d: 1.2s; --t: 1.7s; --r: 12deg; } .ffd-fall i:nth-child(5) { --x: 52; --d: 0.5s; --t: 2s; --r: -16deg; } .ffd-fall i:nth-child(6) { --x: 84; --d: 1s; --t: 1.8s; --r: 20deg; }
 .ffd[data-go="1"] .ffd-fall i { animation: ffdDrop var(--t, 1.8s) ease-in var(--d, 0s) infinite; }
-@keyframes ffdDrop { 0% { transform: translateY(-4px) rotate(0); opacity: 0; } 14% { opacity: 1; } 82% { transform: translateY(32px) rotate(var(--r, 40deg)); opacity: 1; } 100% { transform: translateY(40px) rotate(var(--r, 40deg)); opacity: 0; } }
+@keyframes ffdDrop { 0% { transform: translateY(-4px) rotate(0); opacity: 0; } 14% { opacity: 1; } 80% { transform: translateY(30px) rotate(var(--r, 40deg)); opacity: 1; } 100% { transform: translateY(40px) rotate(var(--r, 40deg)); opacity: 0; } }
 
 .ffd-town-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
 .ffd-town-card { display: grid; gap: 8px; justify-items: center; padding: 14px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--cc) 28%, var(--c-hairline)); background: color-mix(in srgb, var(--cc) 5%, var(--c-paper-card)); text-align: center; }
