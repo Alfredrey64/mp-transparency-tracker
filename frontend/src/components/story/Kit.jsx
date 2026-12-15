@@ -114,6 +114,7 @@ export function Cards({ items, min = 260, rich = false }) {
             {Icon && <span className="st-card-icon" aria-hidden="true"><Icon size={22} /></span>}
             <b>{c.title}</b>
             <p>{c.text}</p>
+            {c.example && <div className="st-step-ex"><span>{c.exampleLabel ?? "In real life"}</span><p>{c.example}</p></div>}
           </li>
         );
       })}

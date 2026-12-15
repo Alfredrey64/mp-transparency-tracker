@@ -301,9 +301,9 @@ function chaptersFor(key) {
           blocks: [
             { node: <CouncilLimits key={key} core={3} social={2} label="How much a council tax bill can rise without a referendum" /> },
             { cards: [
-              { title: "Council tax", text: "Set by the council, up to 3% a year without a referendum, plus up to 2% for adult social care in councils that provide it. Shire districts can instead raise it by £5 if that is more than 3%." },
-              { title: "Business rates", text: "Reset in 2026-27. A safety net protects each council at 100% of its baseline funding level in 2026-27." },
-              { title: "Government grants", text: "The settlement uses Revenue Support Grant to smooth the move to the new allocations in steps of one third over the three years." },
+              { title: "Council tax", text: "Set by the council, up to 3% a year without a referendum, plus up to 2% for adult social care in councils that provide it. Shire districts can instead raise it by £5 if that is more than 3%.", example: "On a £2,000 bill, a council that runs adult social care can add up to £100 (3% plus 2%) without a vote. Our arithmetic." },
+              { title: "Business rates", text: "Reset in 2026-27. A safety net protects each council at 100% of its baseline funding level in 2026-27.", example: "If a town loses a big shopping centre and its business rates income falls, the safety net stops its funding dropping below its baseline. An illustration." },
+              { title: "Government grants", text: "The settlement uses Revenue Support Grant to smooth the move to the new allocations in steps of one third over the three years.", example: "If a council's new allocation is £3m lower than its old one, a third of the change (£1m) lands each year over three years, not all at once. An illustration." },
             ], rich: true },
             { note: "The limits are the principles for 2026-27 to 2028-29. Fire and rescue authorities can add £5, and mayoral combined authorities and town and parish councils have no limit." },
           ],
@@ -401,10 +401,10 @@ function chaptersFor(key) {
               { label: "A day, on average", value: "£14.8m", note: "£27 billion over the 1,826 days between April 2026 and March 2031, our arithmetic." },
             ] },
             { cards: [
-              { title: "Growth and housing", text: "Supporting growth and housing." },
-              { title: "Resilience", text: "Making the network more resilient." },
-              { title: "Congestion pinch points", text: "Easing congestion pinch points." },
-              { title: "Renewing life-expired parts", text: "Renewing the parts that are at the end of their life." },
+              { title: "Growth and housing", text: "Supporting growth and housing.", exampleLabel: "Picture it", example: "A new housing estate is planned, so the junction onto the main road is widened to take the extra cars." },
+              { title: "Resilience", text: "Making the network more resilient.", exampleLabel: "Picture it", example: "A road that floods or closes in bad weather is protected so traffic can keep moving." },
+              { title: "Congestion pinch points", text: "Easing congestion pinch points.", exampleLabel: "Picture it", example: "A junction where two busy roads meet and queue every rush hour is reworked to keep traffic flowing." },
+              { title: "Renewing life-expired parts", text: "Renewing the parts that are at the end of their life.", exampleLabel: "Picture it", example: "A bridge or stretch of surface nearing the end of its life is replaced before it fails." },
             ] },
             { note: "A variation to the strategy was added on 26 November 2026. The figures here are those on the strategy's GOV.UK page." },
           ],

@@ -1616,3 +1616,12 @@ html[data-calm] .st-rich li, html[data-calm] .st-rich .st-card-icon { transition
 
 /* A number in a circle: trim the text box to the height of the digits themselves, so the number sits in the exact middle whatever the font's own spacing above and below it (which differs between browsers). */
 .st-step-n, .sa-num, .tm-route-n, .hwk-layer-n, .hwk-node, .dp-node, .dm-th-node, .st-pipe-step, .fm-step-n, .agp-step, .sics-dot, .ffd-lad-n, .ffd-lad-panel h3 > span, .sif-ctl i, .billroute-chips button, .v-q-title > span, .fla-badge i, .fla-r-badge i, .fla-w-stage i, .ap-bd i, .lv-steps li > span, .st-chips li > b, .v-route-icon b { text-box: trim-both cap alphabetic; }
+
+/* An example attached to the foot of a card (an "In real life" or "Picture it" box), as on a step. */
+.st[data-look] .st-cards:not(.st-rich) li:has(> .st-step-ex), .st-cards:not(.st-rich) li:has(> .st-step-ex) { display: flex; flex-direction: column; align-items: stretch; overflow: hidden; padding-bottom: 0; }
+.st[data-look] .st-cards:not(.st-rich) li > .st-step-ex, .st-cards:not(.st-rich) li > .st-step-ex { grid-column: auto; margin: auto -22px 0 -26px; padding: 12px 22px 14px 26px; border-radius: 0; border-top: 1px solid var(--c-hairline); }
+.st[data-look] .st-cards:not(.st-rich) li:has(> .st-step-ex) > p:not(.st-step-ex p) { margin-bottom: 14px; }
+.st-cards li > .st-step-ex p { font-size: 13.5px; line-height: 1.55; padding: 0; color: #2B3340; }
+.st-rich li:has(> .st-step-ex), .st[data-look] .st-rich li:has(> .st-step-ex) { grid-template-rows: auto 1fr auto; overflow: hidden; }
+.st-rich li > .st-step-ex, .st[data-look] .st-rich li > .st-step-ex { grid-area: 3 / 1 / 4 / 3; margin: 0; padding: 12px 20px 14px; }
+.st[data-look] .st-rich li > .st-step-ex p { grid-area: auto; padding: 0; color: #2B3340; }

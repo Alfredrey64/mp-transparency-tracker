@@ -80,3 +80,14 @@ test("the NHS steps each carry a real-life example in a grey box, and every numb
   expect(await page.locator(".st-step-ex").count()).toBeGreaterThanOrEqual(8);
   await expect(page.locator(".ffd-lad-row .ffd-lad-ic").first()).toBeVisible();
 });
+
+test("the council income cards and the road aims each carry an example in a grey box", async ({ page }) => {
+  await page.goto("/fundingFlow");
+  const tiles = page.getByRole("group", { name: "Pick where the money is going" });
+  for (const [name, count, text] of [["Councils", 3, "£2,000 bill"], ["Roads", 4, "housing estate"]]) {
+    await tiles.getByRole("button", { name: new RegExp(`^${name}`) }).click();
+    const cards = page.locator(".st-cards:has(.st-step-ex)").first();
+    await expect(cards.locator("li > .st-step-ex")).toHaveCount(count);
+    await expect(cards).toContainText(text);
+  }
+});
