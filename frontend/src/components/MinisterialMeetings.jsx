@@ -29,8 +29,8 @@ function FilterRow({ label, count, max, color, active, onClick }) {
       }}
     >
       <span style={{ display: "flex", justifyContent: "space-between", gap: 10, fontFamily: FONT_BODY, fontSize: 14, color: active ? COLORS.ink : COLORS.inkSoft, fontWeight: 600 }}>
-        <span>{label}</span>
-        <span style={{ ...numeric, fontSize: 14 }}>{count}</span>
+        <span style={{ minWidth: 0, overflowWrap: "anywhere" }}>{label}</span>
+        <span style={{ ...numeric, fontSize: 14, flexShrink: 0 }}>{count}</span>
       </span>
       {max > 0 && (
         <span style={{ display: "block", height: 3, marginTop: 5, background: COLORS.hairline, borderRadius: 2 }}>
