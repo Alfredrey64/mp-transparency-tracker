@@ -362,9 +362,9 @@ export const PAGE_GUIDES = {
     notShown: "Anything not in the public record. Different MPs have different jobs, so a difference isn't automatically a fault.",
   },
   ministerialMeetings: {
-    what: "Meetings ministers have declared with companies, charities, unions and other groups, from each department's own list.",
-    why: "Access to a minister is a form of influence, and these lists show who gets it.",
-    notShown: "Meetings that weren't declared, and informal contacts. Each department's latest quarter only.",
+    what: "Meetings ministers have declared with companies, charities, unions and other groups, and the trips abroad they have taken and what each cost, from each department's own lists.",
+    why: "Access to a minister is a form of influence, and these lists show who gets it. A trip abroad is public money, and the cost shows how it was spent.",
+    notShown: "Meetings that weren't declared, and informal contacts. Meetings are each department's latest quarter only; trips are its last four.",
   },
   writtenQuestions: {
     what: "Written questions MPs and peers have recently put to ministers, with the answers once they are given.",

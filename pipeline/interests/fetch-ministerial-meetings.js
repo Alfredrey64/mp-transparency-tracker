@@ -5,6 +5,8 @@
 // 2. For each department, reads the meetings files of its newest quarter (see ministerialMeetings.js for what counts and how it is read).
 // 3. Writes frontend/src/data/ministerialMeetings.json. A department whose files cannot be read keeps what was saved, and if too little is found
 //    altogether the file is left alone.
+// 4. From the same pages, reads the tables of overseas trips for the last four quarters (see ministerialTravel.js) into frontend/src/data/ministerialTravel.json,
+//    on the same terms.
 //
 // Run it with: node pipeline/interests/fetch-ministerial-meetings.js
 
@@ -12,9 +14,12 @@ import { existsSync, readFileSync, writeFileSync } from "fs";
 import { fetchRetry, mapLimit } from "../shared/httpFetch.js";
 import { readXlsx } from "../shared/xlsx-lite.js";
 import { parseCsv } from "../constituencies/councils.js";
+import { fromTravelFile, mergeTravel, readTravel, readTripsWell, toTravelFile, wantedTravelAttachment } from "./ministerialTravel.js";
 import { decodeCsv, filesByQuarter, fromFile, mergeDepartments, publicationKey, quarter, quarterOf, readMeetings, readWell, toFile, wantedAttachment, wantedPublication } from "./ministerialMeetings.js";
 
 const OUTPUT = "frontend/src/data/ministerialMeetings.json";
+const TRAVEL_OUTPUT = "frontend/src/data/ministerialTravel.json";
+const MIN_TRAVEL_SOURCES = 12;
 const SEARCH = "https://www.gov.uk/api/search.json";
 const CONTENT = "https://www.gov.uk/api/content";
 const MIN_DEPARTMENTS = 12;
@@ -56,9 +61,19 @@ async function publications(quarters) {
   return [...found];
 }
 
+// A file that holds both meetings and trips is downloaded once.
+const downloads = new Map();
+const download = (url) => {
+  if (!downloads.has(url)) downloads.set(url, get(url).then(async (res) => Buffer.from(await res.arrayBuffer())));
+  return downloads.get(url);
+};
+const gridsOf = async (attachment, kind) => {
+  const bytes = await download(attachment.url);
+  return kind === "csv" ? [parseCsv(decodeCsv(bytes))] : Object.values(readXlsx(bytes));
+};
+
 async function readAttachment(attachment, kind, period) {
-  const bytes = Buffer.from(await (await get(attachment.url)).arrayBuffer());
-  const grids = kind === "csv" ? [parseCsv(decodeCsv(bytes))] : Object.values(readXlsx(bytes));
+  const grids = await gridsOf(attachment, kind);
   const tables = grids.map((grid) => readMeetings(grid, period)).filter(Boolean);
   if (!tables.length) return null;
   return { rows: tables.flatMap((t) => t.rows), rejected: tables.reduce((n, t) => n + t.rejected, 0) };
@@ -66,19 +81,24 @@ async function readAttachment(attachment, kind, period) {
 
 async function main() {
   const links = await publications(recentQuarters(new Date()));
-  const pages = await mapLimit(links, 4, async (link) => {
+  const contents = await mapLimit(links, 4, async (link) => {
     try {
-      const page = await json(`${CONTENT}${link}`);
-      const name = page.links?.primary_publishing_organisation?.[0]?.title ?? page.links?.organisations?.[0]?.title;
-      const files = (page.details?.attachments ?? []).map((a) => ({ a, kind: wantedAttachment(a) })).filter((x) => x.kind);
-      return name ? filesByQuarter(page.title, files).map(({ period, files: group }) => ({ name, period, url: `https://www.gov.uk${link}`, files: group })) : [];
+      return { link, page: await json(`${CONTENT}${link}`) };
     } catch (e) {
       console.warn(`  could not read ${link}: ${e.message}`);
-      return [];
+      return null;
     }
   });
+  // The files of each page that may hold meetings (or trips), grouped by the quarter they cover.
+  const pagesFor = (wanted) =>
+    contents.filter(Boolean).flatMap(({ link, page }) => {
+      const name = page.links?.primary_publishing_organisation?.[0]?.title ?? page.links?.organisations?.[0]?.title;
+      const files = (page.details?.attachments ?? []).map((a) => ({ a, kind: wanted(a) })).filter((x) => x.kind);
+      return name ? filesByQuarter(page.title, files).map(({ period, files: group }) => ({ name, period, url: `https://www.gov.uk${link}`, files: group })) : [];
+    });
+  const pages = pagesFor(wantedAttachment);
 
-  const byDepartment = Map.groupBy(pages.flat().filter((p) => p.files.length), (p) => p.name);
+  const byDepartment = Map.groupBy(pages.filter((p) => p.files.length), (p) => p.name);
   const fresh = [];
   for (const [name, list] of byDepartment) {
     // Newest quarter first; an older one is used only if nothing newer can be read.
@@ -121,6 +141,48 @@ async function main() {
   writeFileSync(OUTPUT, toFile({ generated: new Date().toISOString().slice(0, 10), departments }));
   for (const d of departments) console.log(`  ${d.name}: ${d.rows.length} meetings, ${d.quarter.label}`);
   console.log(`Wrote ${OUTPUT}: ${departments.reduce((n, d) => n + d.rows.length, 0)} meetings from ${departments.length} departments.`);
+
+  if (!(await writeTravel(pagesFor(wantedTravelAttachment)))) process.exit(1);
+}
+
+// One department's one quarter at a time: every file of it that holds a trips table. Returns false when too little could be read to trust.
+async function writeTravel(tripPages) {
+  const bySource = Map.groupBy(tripPages.filter((p) => p.files.length), (p) => `${p.name}|${p.period.key}`);
+  const fresh = [];
+  for (const group of bySource.values()) {
+    const { name, period, url } = group[0];
+    const rows = [];
+    let ok = true;
+    for (const page of group) {
+      for (const { a, kind } of page.files) {
+        try {
+          const tables = (await gridsOf(a, kind)).map((grid) => readTravel(grid, period)).filter(Boolean);
+          const read = { rows: tables.flatMap((t) => t.rows), rejected: tables.reduce((n, t) => n + t.rejected, 0) };
+          if (read.rows.length || read.rejected) {
+            if (!readTripsWell(read)) {
+              ok = false;
+              console.warn(`  ${name}: trips in "${a.title}" were not read well (${read.rows.length} read, ${read.rejected} not)`);
+            }
+            rows.push(...read.rows);
+          }
+        } catch (e) {
+          ok = false;
+          console.warn(`  ${name}: could not read "${a.title}": ${e.message}`);
+        }
+      }
+    }
+    if (ok) fresh.push({ name, quarter: period, url, rows: [...new Map(rows.map((r) => [r.join("|"), r])).values()].sort((a, b) => b[1].localeCompare(a[1]) || a[0].localeCompare(b[0])) });
+  }
+  const saved = existsSync(TRAVEL_OUTPUT) ? fromTravelFile(JSON.parse(readFileSync(TRAVEL_OUTPUT, "utf8"))) : [];
+  const { sources, notes } = mergeTravel(saved, fresh);
+  notes.forEach((n) => console.warn(`  ${n}`));
+  if (fresh.filter((s) => s.rows.length).length < MIN_TRAVEL_SOURCES) {
+    console.error(`Only ${fresh.filter((s) => s.rows.length).length} departments' quarters of trips could be read today, so ${TRAVEL_OUTPUT} was left as it is.`);
+    return false;
+  }
+  writeFileSync(TRAVEL_OUTPUT, toTravelFile({ generated: new Date().toISOString().slice(0, 10), sources }));
+  console.log(`Wrote ${TRAVEL_OUTPUT}: ${sources.reduce((n, s) => n + s.rows.length, 0)} trips from ${sources.length} returns.`);
+  return true;
 }
 
 main().catch((error) => {

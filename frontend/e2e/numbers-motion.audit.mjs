@@ -61,21 +61,26 @@ function watch() {
 
 const browser = await (process.env.BROWSER === "webkit" ? webkit : chromium).launch();
 const failures = [];
+// Pages that hold a second view behind a button are watched a second time with that button pressed.
+const SUBVIEWS = { ministerialMeetings: ["Trips abroad"] };
+const TASKS = PAGES.flatMap((pg) => [{ pg, click: null }, ...(SUBVIEWS[pg] ?? []).map((click) => ({ pg, click }))]);
 let next = 0;
 let checked = 0;
 let readings = 0;
 async function worker() {
   const ctx = await browser.newContext({ viewport: { width: WIDTHS[0], height: 900 } });
   await ctx.addInitScript(watch);
-  while (next < PAGES.length) {
-    const pg = PAGES[next++];
+  while (next < TASKS.length) {
+    const { pg: name, click } = TASKS[next++];
+    const pg = click ? `${name} [${click}]` : name;
     const page = await ctx.newPage();
     for (const width of WIDTHS) {
       try {
         await page.setViewportSize({ width, height: width < 700 ? 800 : 1000 });
-        await page.goto(`${base}/${pg === "home" ? "" : pg}`, { waitUntil: "load", timeout: 30000 });
+        await page.goto(`${base}/${name === "home" ? "" : name}`, { waitUntil: "load", timeout: 30000 });
         await page.waitForSelector("main h1", { timeout: 30000 });
         await page.waitForTimeout(600);
+        if (click) await page.getByRole("button", { name: click, exact: true }).click();
         // Down the page slowly enough for each count to run while it is on screen.
         await page.evaluate(async () => { for (let y = 0; y < Math.min(document.documentElement.scrollHeight, 16000); y += innerHeight * 0.8) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 450)); } });
         await page.waitForTimeout(900);

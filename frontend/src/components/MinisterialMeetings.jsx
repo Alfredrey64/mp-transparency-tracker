@@ -1,10 +1,10 @@
 import PageLead from "./PageLead";
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, lazy, Suspense } from "react";
 import { COLORS, FONT_DISPLAY, FONT_BODY, numeric, readable } from "../theme";
 import { PageHeader } from "./shared";
 import { IconMeeting, IconSearch } from "./icons";
-import FoldList from "./FoldList";
 import Loading from "./Loading";
+import { FilterRow, FilterList } from "./MeetingFilters";
 import { Batches } from "./Unfold";
 import { monthLabel, dayParts, shortDepartment, splitAttendees, tally, meetingsFrom, mainQuarter, longDate } from "../lib/meetingsView";
 
@@ -12,44 +12,13 @@ import { monthLabel, dayParts, shortDepartment, splitAttendees, tally, meetingsF
 const COLLECTION = "https://www.gov.uk/government/collections/ministers-transparency-publications";
 const PAGE = 40;
 
+// The trips view, with its own data file, is fetched only when asked for.
+const MinisterialTrips = lazy(() => import("./MinisterialTrips"));
+
 // One quiet colour per department, used only as a small marker beside the name.
 const DEPARTMENT_PALETTE = ["#B5533C", "#4C6FA6", "#2F6F4E", "#8A5A9E", "#C28A1E", "#5A8A8A"];
 
 const text = { fontFamily: FONT_BODY, color: COLORS.inkSoft, fontSize: 14, lineHeight: 1.6 };
-
-// A filter row: a name, how many meetings it covers, and a thin bar for scale.
-function FilterRow({ label, count, max, color, active, onClick }) {
-  return (
-    <button
-      onClick={onClick}
-      aria-pressed={active}
-      style={{
-        display: "block", width: "100%", textAlign: "left", background: "none", border: "none", cursor: "pointer",
-        padding: "7px 0 7px 12px", borderLeft: `2px solid ${active ? color : "transparent"}`, font: "inherit",
-      }}
-    >
-      <span style={{ display: "flex", justifyContent: "space-between", gap: 10, fontFamily: FONT_BODY, fontSize: 14, color: active ? COLORS.ink : COLORS.inkSoft, fontWeight: 600 }}>
-        <span style={{ minWidth: 0, overflowWrap: "anywhere" }}>{label}</span>
-        <span style={{ ...numeric, fontSize: 14, flexShrink: 0 }}>{count}</span>
-      </span>
-      {max > 0 && (
-        <span style={{ display: "block", height: 3, marginTop: 5, background: COLORS.hairline, borderRadius: 2 }}>
-          <span style={{ display: "block", height: 3, width: `${(count / max) * 100}%`, background: color, borderRadius: 2, opacity: active ? 1 : 0.55 }} />
-        </span>
-      )}
-    </button>
-  );
-}
-
-// Folded to the eight with most meetings until asked for.
-function FilterList({ title, children }) {
-  return (
-    <div style={{ marginTop: 26 }}>
-      <h2 style={{ fontFamily: FONT_DISPLAY, fontSize: 15, fontWeight: 600, color: COLORS.ink, margin: "0 0 6px" }}>{title}</h2>
-      <div className="mm-filterlist"><FoldList count={8} noun={title.toLowerCase()}>{children}</FoldList></div>
-    </div>
-  );
-}
 
 function Meeting({ meeting, color }) {
   const { shown, rest, total } = splitAttendees(meeting.organisation);
@@ -87,6 +56,7 @@ function Meeting({ meeting, color }) {
 export default function MinisterialMeetings() {
   const [file, setFile] = useState(null);
   const [failed, setFailed] = useState(false);
+  const [section, setSection] = useState("meetings");
   useEffect(() => {
     let on = true;
     import("../data/ministerialMeetings.json").then((m) => on && setFile(m.default)).catch(() => on && setFailed(true));
@@ -102,7 +72,11 @@ export default function MinisterialMeetings() {
         subtitle="Ministers have to publish who they meet outside government: companies, charities, unions and industry bodies. These are the meetings in each department's latest quarterly return."
         maxWidth={720}
       />
-      {file ? <Meetings file={file} /> : failed ? (
+      <div className="seg" role="group" aria-label="What to look at" style={{ margin: "4px 0 18px", width: "fit-content" }}>
+        <button type="button" className="seg-btn" aria-pressed={section === "meetings"} onClick={() => setSection("meetings")} style={{ "--c": "#E0367A" }}>Meetings</button>
+        <button type="button" className="seg-btn" aria-pressed={section === "trips"} onClick={() => setSection("trips")} style={{ "--c": "#E0367A" }}>Trips abroad</button>
+      </div>
+      {section === "trips" ? <Suspense fallback={<Loading />}><MinisterialTrips /></Suspense> : file ? <Meetings file={file} /> : failed ? (
         <p style={{ ...text, padding: "20px 0" }}>The meetings did not load. Reload the page, or read them <a href={COLLECTION} target="_blank" rel="noreferrer" style={{ color: COLORS.ink, fontWeight: 600 }}>on GOV.UK</a>.</p>
       ) : <Loading />}
     </div>

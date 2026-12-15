@@ -15,7 +15,9 @@ export function dayParts(dateStr) {
 }
 
 // "Department for Work and Pensions" reads better in a row as "Work and Pensions".
+// The Foreign, Commonwealth & Development Office is the Foreign Office, which also stops its long name breaking mid-word in a narrow column.
 export function shortDepartment(name) {
+  if (/^Foreign, Commonwealth (&|and) Development Office$/i.test(name)) return "Foreign Office";
   return name.replace(/^(Department|Ministry) (for|of) (the )?/i, "");
 }
 

@@ -12,6 +12,7 @@ describe("meetingsView", () => {
     expect(shortDepartment("Department for Business and Trade")).toBe("Business and Trade");
     expect(shortDepartment("Ministry of Justice")).toBe("Justice");
     expect(shortDepartment("HM Treasury")).toBe("HM Treasury");
+    expect(shortDepartment("Foreign, Commonwealth & Development Office")).toBe("Foreign Office");
   });
 
   it("keeps a short attendee list whole and folds a long one", () => {

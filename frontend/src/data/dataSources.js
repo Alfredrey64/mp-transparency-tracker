@@ -58,7 +58,7 @@ export const DAILY = [
 
   ["money", "Financial interests", row("MPs' declared money, gifts and jobs", INTERESTS)],
   ["money", "Ministers' interests (GOV.UK list)", row("Ministers' interests, including family", ["Cabinet Office", "https://www.gov.uk/government/publications/list-of-ministers-interests"])],
-  ["money", "Ministers' meetings (departments' returns)", row("Who ministers have met", ["GOV.UK: departments' transparency returns", "https://www.gov.uk/government/collections/ministers-transparency-publications"])],
+  ["money", "Ministers' meetings and trips abroad (departments' returns)", row("Who ministers have met, and what their trips abroad cost", ["GOV.UK: departments' transparency returns", "https://www.gov.uk/government/collections/ministers-transparency-publications"])],
   ["money", "Register entry details and end dates", row("Family, property and shareholding details, and which entries have ended", INTERESTS)],
   ["money", "Shares and investments (Commons and Lords registers)", row("Shares and investments of MPs and peers", INTERESTS)],
   ["money", "MPs' outside payments summary", row("What MPs earn outside Parliament", INTERESTS)],

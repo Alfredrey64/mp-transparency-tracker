@@ -74,7 +74,7 @@ const SCRIPTS = [
   { id: "fetch_shareholdings", label: "Shares and investments (Commons and Lords registers)" },
   { id: "fetch_register_details", label: "Register entry details and end dates" },
   { id: "fetch_ministers_interests", label: "Ministers' interests (GOV.UK list)" },
-  { id: "fetch_ministerial_meetings", label: "Ministers' meetings (departments' returns)" },
+  { id: "fetch_ministerial_meetings", label: "Ministers' meetings and trips abroad (departments' returns)" },
   { id: "fetch_consultations", label: "Open government consultations" },
   { id: "fetch_local_economy", label: "Constituency jobs and pay (Nomis)" },
   { id: "fetch_house_prices", label: "House prices by council (UK House Price Index)" },

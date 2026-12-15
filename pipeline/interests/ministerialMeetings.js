@@ -106,7 +106,10 @@ export function parseDate(cell) {
 const tidy = (s) => String(s ?? "").replace(/\s+/g, " ").trim();
 
 // Spellings in the departments' files that would split one minister's meetings in two, each checked against the List of Ministers' Interests.
-const SPELLED = { "Kanishka Nayaran": "Kanishka Narayan", "Lord Leong": "Sonny Leong", "Minister Patrick": "Matthew Patrick" };
+const SPELLED = {
+  "Kanishka Nayaran": "Kanishka Narayan", "Lord Leong": "Sonny Leong", "Minister Patrick": "Matthew Patrick",
+  "Dr Zubir Ahmed": "Zubir Ahmed", "Sir Chris Bryant": "Chris Bryant", "Lord Timpson": "James Timpson", "Frederick Ponsosnby": "Frederick Ponsonby",
+};
 
 // Without honours, or the role some departments add in brackets ("(CST)").
 export function ministerName(s) {

@@ -28,7 +28,7 @@ export function staleExplainers(pages, now, limit = 60) {
 // here on purpose. The weekly refresh puts a file back as it was when the source has nothing new (so its "built" date stays put, and a figure published once a year looks
 // "stale" for eleven months), and the refresh workflow itself now opens an issue when a step fails or when new figures wait for a person to read them.
 export const CADENCE = [
-  [/^(ons\/|regionalBreakdowns|benchmarks|representatives|pipelineStatus|mpCareers|councilsIndex|ministerialMeetings)/, 1],
+  [/^(ons\/|regionalBreakdowns|benchmarks|representatives|pipelineStatus|mpCareers|councilsIndex|ministerialMeetings|ministerialTravel)/, 1],
 ];
 
 export function staleData(files, now) {

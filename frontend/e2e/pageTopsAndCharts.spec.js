@@ -25,6 +25,26 @@ test("the ministers' meetings page leads with one figure and its facts", async (
   await expect(page.locator(".mm-item")).toHaveCount(80);
 });
 
+test("the ministers' meetings page also shows the trips abroad and what they cost, and they can be searched and put in order of cost", async ({ page }) => {
+  await page.goto("/ministerialMeetings");
+  await page.getByRole("button", { name: "Trips abroad" }).click();
+  const glance = page.getByRole("region", { name: "At a glance" });
+  await expect(glance).toContainText("spent on ministers' trips abroad", { timeout: 20000 });
+  await expect(glance).toContainText("on RAF and chartered flights");
+  await expect(page.locator(".mm-item").first()).toBeVisible();
+  const cost = async (n) => Number((await page.locator(".mm-item").nth(n).locator("h3 + span").innerText()).replace(/[£,]/g, ""));
+  await page.getByRole("button", { name: "Most expensive first" }).click();
+  expect(await cost(0)).toBeGreaterThanOrEqual(await cost(1));
+  expect(await cost(1)).toBeGreaterThanOrEqual(await cost(2));
+  await page.getByLabel("Search trips").fill("Washington");
+  await expect(page.getByText(/^Showing \d+ of \d+ trips, costing/)).toBeVisible();
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await page.getByRole("button", { name: /^RAF or chartered flight/ }).click();
+  await expect(page.getByText(/^Showing \d+ of \d+ trips, costing/)).toBeVisible();
+  await page.getByRole("button", { name: "Meetings", exact: true }).click();
+  await expect(page.getByRole("region", { name: "At a glance" })).toContainText("declared meetings");
+});
+
 test("the departments page has a pie whose slices open, and a chart of who is growing and who is squeezed", async ({ page }) => {
   await page.goto("/departments");
   const pie = page.locator(".sp");

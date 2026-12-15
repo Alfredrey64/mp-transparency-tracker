@@ -14,13 +14,18 @@ const WORKERS = Number(process.env.WORKERS ?? 3);
 const CHARTS = process.env.CHARTS !== "0";
 const PAGES = partOf(["home", ...PAGE_NAMES].filter((p, i, a) => a.indexOf(p) === i && (!ONLY || ONLY.includes(p))));
 
+// Pages that hold a second view behind a button are opened a second time with that button pressed.
+const SUBVIEWS = { ministerialMeetings: ["Trips abroad"] };
+const TASKS = PAGES.flatMap((pg) => [{ pg, click: null }, ...(SUBVIEWS[pg] ?? []).map((click) => ({ pg, click }))]);
+
 const browser = await chromium.launch();
 const results = [];
 let next = 0;
 async function worker() {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
-  while (next < PAGES.length) {
-    const pg = PAGES[next++];
+  while (next < TASKS.length) {
+    const { pg: name, click } = TASKS[next++];
+    const pg = click ? `${name} [${click}]` : name;
     const page = await ctx.newPage();
     await page.route("**/127.0.0.1:54321/**", (r) => r.abort());
     for (const width of WIDTHS) {
@@ -29,12 +34,13 @@ async function worker() {
         // A busy CI machine now and then leaves a page without its heading for 20 seconds (a different page each time); it is opened afresh once before that counts as a failure.
         for (let attempt = 0; ; attempt += 1) {
           try {
-            await page.goto(`${base}/${pg === "home" ? "" : pg}`, { waitUntil: "load", timeout: 30000 });
+            await page.goto(`${base}/${name === "home" ? "" : name}`, { waitUntil: "load", timeout: 30000 });
             await page.waitForSelector("h1", { timeout: 20000 });
             break;
           } catch (e) { if (attempt >= 1) throw e; }
         }
         await page.waitForTimeout(1200);
+        if (click) { await page.getByRole("button", { name: click, exact: true }).click(); await page.waitForTimeout(1500); }
         // Scroll through so lazily drawn parts exist, then look.
         await page.evaluate(async () => { const h = document.documentElement.scrollHeight; for (let y = 0; y < Math.min(h, 14000); y += 700) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 90)); } window.scrollTo(0, 0); });
         const found = await page.evaluate(({ charts }) => {
@@ -76,7 +82,7 @@ async function worker() {
             }
           }
           return { clipped: clipped.slice(0, 8), repeats: [...new Set(repeats)].slice(0, 5) };
-        }, { charts: CHARTS && width >= 768 && pg !== "teacher" });
+        }, { charts: CHARTS && width >= 768 && name !== "teacher" });
         results.push({ pg, width, ...found });
       } catch (e) { results.push({ pg, width, error: e.message.split("\n")[0] }); }
     }
