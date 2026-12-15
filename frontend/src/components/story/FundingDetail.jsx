@@ -174,6 +174,17 @@ const ROWS = [
   ["checks", "Who checks it"],
 ];
 
+// One small picture for each kind of row, so the six rows can be told apart at a glance.
+function RowIcon({ k }) {
+  const p = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.9, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" };
+  if (k === "who") return <svg {...p}><circle cx="12" cy="8" r="3.6" /><path d="M5 20c0-4 3-6.4 7-6.4s7 2.4 7 6.4" /></svg>;
+  if (k === "decides") return <svg {...p}><path d="M12 4v6" /><path d="M12 10 6 15v5M12 10l6 5v5" /><circle cx="12" cy="4" r="1.2" /></svg>;
+  if (k === "money") return <svg {...p} className="ffd-lad-spin"><circle cx="12" cy="12" r="8.6" /><path d="M14.6 8.6c-.4-.9-1.3-1.4-2.3-1.4-1.4 0-2.4.9-2.4 2.3V12m0 0H8.4m1.5 0v3.1c0 1-.5 1.7-1.6 2.1h7M9.9 12h3" /></svg>;
+  if (k === "why") return <svg {...p}><circle cx="12" cy="12" r="8" /><path d="m15.5 8.5-2 5-5 2 2-5z" /></svg>;
+  if (k === "how") return <svg {...p}><circle cx="8" cy="9" r="2.8" /><circle cx="16.5" cy="9" r="2.8" /><path d="M3 19c0-3 2.2-4.8 5-4.8M21 19c0-3-2.2-4.8-4.5-4.8M8.5 19c0-2.6 1.6-4.2 3.8-4.2" /></svg>;
+  return <svg {...p}><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5 5" /><path className="ffd-lad-tick" d="m8 10.6 1.8 1.8L13.2 8.8" /></svg>;
+}
+
 // The deciding bodies for one service, one after another. A list of the bodies sits beside a panel that shows the one in turn: it steps on by itself, and a press on any body stops it there.
 // All the panels share one grid cell, so the picture stays the height of the tallest and nothing below it jumps.
 export function DecisionLadder({ levels, colour, label, note }) {
@@ -197,11 +208,11 @@ export function DecisionLadder({ levels, colour, label, note }) {
         <div className="ffd-lad-panels">
           {levels.map((l, i) => (
             <section key={l.name} className="ffd-lad-panel" data-on={i === st.step ? "1" : "0"} aria-hidden={i === st.step ? undefined : "true"}>
-              <h3><span>{i + 1}</span>{l.name}</h3>
+              <h3><span>{i + 1}</span>{l.name}<em className="ffd-lad-where" aria-hidden="true">{levels.map((_, q) => <i key={q} data-at={q === i ? "1" : "0"} data-past={q < i ? "1" : "0"} />)}</em></h3>
               <dl>
                 {ROWS.filter(([k]) => l[k]).map(([k, name], r) => (
                   <div key={k} className={`ffd-lad-row ffd-lad-${k}`} style={{ "--r": r }}>
-                    <dt>{name}</dt>
+                    <dt><span className="ffd-lad-ic"><RowIcon k={k} /></span>{name}</dt>
                     <dd>{l[k]}{k === "money" && <span className="ffd-lad-coins" aria-hidden="true"><i /><i /><i /></span>}</dd>
                   </div>
                 ))}

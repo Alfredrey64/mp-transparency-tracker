@@ -129,6 +129,7 @@ export function Steps({ steps }) {
         <li key={s.title} style={{ "--tc": s.colour, "--i": i }}>
           <span className="st-step-n" aria-hidden="true">{i + 1}</span>
           <div><b>{s.title}</b>{s.text && <p>{s.text}</p>}</div>
+          {s.example && <p className="st-step-ex"><span>{s.exampleLabel ?? "In real life"}</span>{s.example}</p>}
         </li>
       ))}
     </ol>

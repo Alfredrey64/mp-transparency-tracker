@@ -159,10 +159,10 @@ const COMPARABLE = [
 ];
 
 const NHS_STEPS = [
-  { title: "Count the patients", text: "Each board's population comes from the projected number of patients registered with its GP practices." },
-  { title: "Weight them by need", text: "Each person counts for more or less according to their age and sex, and for need over and above that." },
-  { title: "Allow for costs and unmet need", text: "Adjustments cover costs that cannot be avoided, such as higher prices in some areas (the market forces factor), emergency ambulance costs, remoteness and some Private Finance Initiative costs. A separate part, 10.2% of the core money, adjusts for unmet need and health inequalities." },
-  { title: "Move towards the target, gradually", text: "A target does not mean an instant change. Every board gets a base growth, then boards furthest above their target get less growth than the base and boards furthest below get more." },
+  { title: "Count the patients", text: "Each board's population comes from the projected number of patients registered with its GP practices.", example: "A board whose GP practices have 1,000,000 patients registered starts from 1,000,000 people. A neighbouring board with 500,000 starts from half that." },
+  { title: "Weight them by need", text: "Each person counts for more or less according to their age and sex, and for need over and above that.", example: `Take 100 men aged 85 or over and 100 men aged 20 to 24. In the general and acute model the first group counts like about ${(100 * OLD_VS_YOUNG).toLocaleString("en-GB")} of the second, because they are expected to need far more hospital care.` },
+  { title: "Allow for costs and unmet need", text: "Adjustments cover costs that cannot be avoided, such as higher prices in some areas (the market forces factor), emergency ambulance costs, remoteness and some Private Finance Initiative costs. A separate part, 10.2% of the core money, adjusts for unmet need and health inequalities.", example: "Staff, buildings and supplies cost more to run in some areas than others, and an ambulance has further to travel across a remote area. The formula adds to the target where those costs cannot be avoided." },
+  { title: "Move towards the target, gradually", text: "A target does not mean an instant change. Every board gets a base growth, then boards furthest above their target get less growth than the base and boards furthest below get more.", example: "A board sitting well below its target does not receive the whole gap in one year. It gets more growth than the base each year, and closes the gap over several." },
 ];
 const link = (href, name, text) => <li key={href}><a href={`#/${href}`}>{name}</a><span>{text}</span></li>;
 const LINKS = {
@@ -221,10 +221,10 @@ function chaptersFor(key) {
           colour: BLUE,
           blocks: [
             { steps: [
-              { title: "Aligned payment and incentives", text: "The mechanism for almost all relationships between a commissioner and an NHS provider, except those on a block payment." },
-              { title: "Low volume activity block payments", text: "For providers whose expected annual value of activity is normally £1.5 million or less: a single fixed value rather than a payment for each item of care." },
-              { title: "Activity-based payment", text: "For services that have national unit prices and are delivered by non-NHS providers." },
-              { title: "Local agreement", text: "For any activity that no other mechanism covers." },
+              { title: "Aligned payment and incentives", text: "The mechanism for almost all relationships between a commissioner and an NHS provider, except those on a block payment.", example: "The usual case: your local NHS hospital trust and the integrated care board that pays for its care agree this kind of payment." },
+              { title: "Low volume activity block payments", text: "For providers whose expected annual value of activity is normally £1.5 million or less: a single fixed value rather than a payment for each item of care.", example: "A small provider doing about £1.5 million or less of NHS care a year is paid one agreed sum, instead of a bill for each appointment or operation." },
+              { title: "Activity-based payment", text: "For services that have national unit prices and are delivered by non-NHS providers.", example: "An independent hospital carrying out NHS-funded operations is paid the national price for each one." },
+              { title: "Local agreement", text: "For any activity that no other mechanism covers.", example: "Where none of the other three fits, the board and the provider agree a payment between themselves." },
             ] },
             { facts: [
               { label: "Cost uplift factor, 2026/27", value: "3.24%", note: "The cost uplift factor set for 2026/27 prices." },

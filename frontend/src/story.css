@@ -1605,3 +1605,13 @@ html[data-calm] .st-rich li, html[data-calm] .st-rich .st-card-icon { transition
   .sa-hand ul { gap: 38px; }
   .sa-hand li > i { margin-bottom: 6px; }
 }
+
+/* A light grey box under a step with a real-world example: attached to the foot of the step's card. */
+.st-step-ex { max-width: none !important; grid-column: 2; margin: 10px 0 0 !important; padding: 10px 14px; border-radius: 10px; background: #EEF0F2; color: #2B3340 !important; font: 400 14px/1.55 "Public Sans", system-ui, sans-serif !important; }
+.st-step-ex span { display: block; margin-bottom: 2px; font: 800 12px/1.3 "Public Sans", system-ui, sans-serif; color: #5A6472; }
+.st[data-look="vivid"] .st-steps li:has(.st-step-ex) { padding-bottom: 0; overflow: hidden; }
+.st[data-look="vivid"] .st-step-ex { grid-column: 1 / -1; margin: 6px -20px 0 -16px !important; padding: 12px 20px 14px calc(16px + 44px + 16px); border-radius: 0; border-top: 1px solid var(--c-hairline); }
+@media (max-width: 560px) { .st[data-look="vivid"] .st-step-ex { padding-left: 16px; } }
+
+/* A number in a circle: trim the text box to the height of the digits themselves, so the number sits in the exact middle whatever the font's own spacing above and below it (which differs between browsers). */
+.st-step-n, .sa-num, .tm-route-n, .hwk-layer-n, .hwk-node, .dp-node, .dm-th-node, .st-pipe-step, .fm-step-n, .agp-step, .sics-dot, .ffd-lad-n, .ffd-lad-panel h3 > span, .sif-ctl i, .billroute-chips button, .v-q-title > span, .fla-badge i, .fla-r-badge i, .fla-w-stage i, .ap-bd i, .lv-steps li > span, .st-chips li > b, .v-route-icon b { text-box: trim-both cap alphabetic; }

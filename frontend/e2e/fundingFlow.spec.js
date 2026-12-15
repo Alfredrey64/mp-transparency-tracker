@@ -73,3 +73,10 @@ test("every service has a 'who decides, and with what money' tour, and pressing 
     await expect(tour.locator(".ffd-lad-list li")).toHaveCount(count);
   }
 });
+
+test("the NHS steps each carry a real-life example in a grey box, and every number sits in its circle", async ({ page }) => {
+  await page.goto("/fundingFlow");
+  await expect(page.locator(".st-step-ex").first()).toContainText("1,000,000 patients");
+  expect(await page.locator(".st-step-ex").count()).toBeGreaterThanOrEqual(8);
+  await expect(page.locator(".ffd-lad-row .ffd-lad-ic").first()).toBeVisible();
+});
