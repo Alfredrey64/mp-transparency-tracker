@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { decodeCsv, fromFile, mergeDepartments, ministerName, parseDate, quarter, quarterOf, readMeetings, readWell, toFile, wantedAttachment, wantedPublication } from "./ministerialMeetings.js";
+import { decodeCsv, fromFile, mergeDepartments, ministerName, parseDate, quarter, quarterOf, readMeetings, readWell, toFile, wantedAttachment, wantedPublication, yearOf, publicationKey, filesByQuarter } from "./ministerialMeetings.js";
 
 const Q2 = quarter(2026, 1);
 const HEAD = ["Minister", "Date", "Name of Individual or Organisation", "Purpose of Meeting"];
@@ -90,5 +90,31 @@ describe("mergeDepartments", () => {
   it("survives being saved and read back", () => {
     const departments = [dept("A", Q2, 2), dept("B", Q2, 1)];
     expect(fromFile(JSON.parse(toFile({ generated: "2026-12-15", departments })))).toEqual(departments);
+  });
+});
+
+describe("a year kept on one page", () => {
+  it("is recognised by its title, and counts as that year's last quarter", () => {
+    expect(yearOf("MOD: ministerial overseas travel and meetings, January to December 2026")).toBe(2026);
+    expect(yearOf("DWP's ministerial meetings, January to March 2026")).toBeNull();
+    expect(publicationKey("MOD: ministerial overseas travel and meetings, January to December 2026")).toBe(2026 * 4 + 3);
+    expect(publicationKey("DfT ministerial external meetings, April to June 2026")).toBe(2026 * 4 + 1);
+    expect(publicationKey("Something else")).toBeNull();
+  });
+
+  it("is wanted when it is about ministers, and not when it is about officials or special advisers", () => {
+    expect(wantedPublication("MOD: ministerial overseas travel and meetings, January to December 2026")).toBe(true);
+    expect(wantedPublication("MOD: senior officials' business expenses, hospitality and meetings, January to December 2026")).toBe(false);
+    expect(wantedPublication("MOD: special advisers' gifts, hospitality and meetings, January to December 2026")).toBe(false);
+  });
+
+  it("is split into quarters by each file's own title, and an ordinary page is left whole", () => {
+    const q1 = { a: { title: "MOD's ministerial meetings, January to March 2026" }, kind: "csv" };
+    const q2 = { a: { title: "MOD's ministerial meetings, April to June 2026" }, kind: "csv" };
+    const loose = { a: { title: "MOD's ministerial meetings" }, kind: "csv" };
+    const split = filesByQuarter("MOD: ministerial overseas travel and meetings, January to December 2026", [q1, q2, loose]);
+    expect(split.map((g) => [g.period.label, g.files.length])).toEqual([["January to March 2026", 1], ["April to June 2026", 1]]);
+    expect(filesByQuarter("DfT ministerial external meetings, April to June 2026", [loose, q1]).map((g) => [g.period.label, g.files.length])).toEqual([["April to June 2026", 2]]);
+    expect(filesByQuarter("Annual report 2026", [q1])).toEqual([]);
   });
 });

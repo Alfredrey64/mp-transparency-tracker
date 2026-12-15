@@ -12,7 +12,7 @@ import { existsSync, readFileSync, writeFileSync } from "fs";
 import { fetchRetry, mapLimit } from "../shared/httpFetch.js";
 import { readXlsx } from "../shared/xlsx-lite.js";
 import { parseCsv } from "../constituencies/councils.js";
-import { decodeCsv, fromFile, mergeDepartments, quarter, quarterOf, readMeetings, readWell, toFile, wantedAttachment, wantedPublication } from "./ministerialMeetings.js";
+import { decodeCsv, filesByQuarter, fromFile, mergeDepartments, publicationKey, quarter, quarterOf, readMeetings, readWell, toFile, wantedAttachment, wantedPublication } from "./ministerialMeetings.js";
 
 const OUTPUT = "frontend/src/data/ministerialMeetings.json";
 const SEARCH = "https://www.gov.uk/api/search.json";
@@ -37,12 +37,15 @@ async function publications(quarters) {
   // The search also returns returns from years ago.
   const oldest = quarters.at(-1).key;
   const found = new Set();
-  const searches = quarters.flatMap((q) =>
-    [`ministers meetings ${q.label}`, `ministerial gifts hospitality travel and meetings ${q.label}`, `ministerial transparency data ${q.label}`].flatMap((text) => [0, 100].map((start) => ({ text, start })))
-  );
+  const years = [...new Set(quarters.map((q) => Number(q.from.slice(0, 4))))];
+  const searches = [
+    ...quarters.flatMap((q) => [`ministers meetings ${q.label}`, `ministerial gifts hospitality travel and meetings ${q.label}`, `ministerial transparency data ${q.label}`]),
+    // A department that keeps a year on one page (the Ministry of Defence).
+    ...years.map((y) => `ministerial overseas travel and meetings January to December ${y}`),
+  ].flatMap((text) => [0, 100].map((start) => ({ text, start })));
   await mapLimit(searches, 4, async ({ text, start }) => {
     const query = new URLSearchParams({ q: text, count: "100", start: String(start), fields: "title,link", filter_content_store_document_type: "transparency" });
-    for (const r of (await json(`${SEARCH}?${query}`)).results) if (wantedPublication(r.title) && quarterOf(r.title).key >= oldest && r.link.startsWith("/government/publications/")) found.add(r.link);
+    for (const r of (await json(`${SEARCH}?${query}`)).results) if (wantedPublication(r.title) && publicationKey(r.title) >= oldest && r.link.startsWith("/government/publications/")) found.add(r.link);
   });
   return [...found];
 }
@@ -62,15 +65,14 @@ async function main() {
       const page = await json(`${CONTENT}${link}`);
       const name = page.links?.primary_publishing_organisation?.[0]?.title ?? page.links?.organisations?.[0]?.title;
       const files = (page.details?.attachments ?? []).map((a) => ({ a, kind: wantedAttachment(a) })).filter((x) => x.kind);
-      const period = quarterOf(page.title);
-      return name && period && files.length ? { name, period, url: `https://www.gov.uk${link}`, files } : null;
+      return name ? filesByQuarter(page.title, files).map(({ period, files: group }) => ({ name, period, url: `https://www.gov.uk${link}`, files: group })) : [];
     } catch (e) {
       console.warn(`  could not read ${link}: ${e.message}`);
-      return null;
+      return [];
     }
   });
 
-  const byDepartment = Map.groupBy(pages.filter(Boolean), (p) => p.name);
+  const byDepartment = Map.groupBy(pages.flat().filter((p) => p.files.length), (p) => p.name);
   const fresh = [];
   for (const [name, list] of byDepartment) {
     // Newest quarter first; an older one is used only if nothing newer can be read.

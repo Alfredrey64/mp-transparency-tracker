@@ -25,7 +25,30 @@ export function quarter(year, q) {
 // Departments publish officials' and special advisers' meetings alongside ministers'. Those are not ministers' meetings.
 const NOT_MINISTERS = /senior official|officials['’]|special adviser|permanent secretar|civil servant|board member|non-executive|chief executive|director general/i;
 
-export const wantedPublication = (title) => Boolean(quarterOf(title)) && /meeting|ministerial|ministers/i.test(title) && !NOT_MINISTERS.test(title);
+// The Ministry of Defence keeps a whole year on one page ("January to December 2026"), with one file per quarter, each named for its quarter.
+export function yearOf(title) {
+  const m = /January\s+(?:to|-|–)\s+December\s+(\d{4})/i.exec(String(title ?? ""));
+  return m ? Number(m[1]) : null;
+}
+
+export const wantedPublication = (title) => Boolean(quarterOf(title) || yearOf(title)) && /meeting|ministerial|ministers/i.test(title) && !NOT_MINISTERS.test(title);
+
+// How new a publication is, as a quarter number: a year's page counts as that year's last quarter.
+export const publicationKey = (title) => quarterOf(title)?.key ?? (yearOf(title) != null ? yearOf(title) * 4 + 3 : null);
+
+// The files a publication holds, grouped by the quarter they cover: all of them for an ordinary quarterly page, one group per quarter for a year's page
+// (files whose own title names no quarter are left out, as their dates could not be checked).
+export function filesByQuarter(title, files) {
+  const whole = quarterOf(title);
+  if (whole) return [{ period: whole, files }];
+  if (yearOf(title) == null) return [];
+  const groups = new Map();
+  for (const file of files) {
+    const period = quarterOf(file.a?.title);
+    if (period) groups.set(period.key, { period, files: [...(groups.get(period.key)?.files ?? []), file] });
+  }
+  return [...groups.values()];
+}
 
 export function wantedAttachment({ title = "", content_type: type = "", filename = "" }) {
   if (!/meeting/i.test(title) || NOT_MINISTERS.test(title)) return null;

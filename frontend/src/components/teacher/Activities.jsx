@@ -67,8 +67,15 @@ export default function Activities({ code = null, pupil = false }) {
   const first = useRef(true);
   useEffect(() => {
     if (first.current) { first.current = false; return; }
-    top.current?.scrollIntoView({ behavior: glide(), block: "start" });
-    top.current?.querySelector("h2")?.focus({ preventScroll: true });
+    const el = top.current;
+    el?.scrollIntoView({ behavior: glide(), block: "start" });
+    el?.querySelector("h2")?.focus({ preventScroll: true });
+    // A glide on a busy device can be cut short when the list above is swapped for the game. If the top has still not arrived a moment later, jump there.
+    const check = setTimeout(() => {
+      const gap = el?.getBoundingClientRect().top;
+      if (gap != null && (gap < 0 || gap > window.innerHeight * 0.4)) el.scrollIntoView({ behavior: "auto", block: "start" });
+    }, 1200);
+    return () => clearTimeout(check);
   }, [picked]);
 
   // The address follows the game and its setup, so a link copied from the browser is the same as the class code.

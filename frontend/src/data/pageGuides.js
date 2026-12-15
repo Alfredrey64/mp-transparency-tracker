@@ -364,7 +364,7 @@ export const PAGE_GUIDES = {
   ministerialMeetings: {
     what: "Meetings ministers have declared with companies, charities, unions and other groups, from each department's own list.",
     why: "Access to a minister is a form of influence, and these lists show who gets it.",
-    notShown: "Meetings that weren't declared, informal contacts, and the Ministry of Defence and Attorney General's Office, which publish in a different form. Each department's latest quarter only.",
+    notShown: "Meetings that weren't declared, informal contacts, and the Attorney General's Office, which publishes in a different form. Each department's latest quarter only.",
   },
   writtenQuestions: {
     what: "Written questions MPs and peers have recently put to ministers, with the answers once they are given.",

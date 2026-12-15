@@ -205,8 +205,7 @@ function Meetings({ file }) {
         <div style={{ minWidth: 0 }}>
           <p style={{ ...text, margin: "0 0 4px", maxWidth: 640 }}>
             Departments publish these returns months after the fact, so this is the newest record there is. It is collected from GOV.UK automatically
-            and was last checked on {longDate(file.generated)}. The Ministry of Defence and the Attorney General's Office publish theirs in a different form
-            and are not included. For earlier quarters, browse{" "}
+            and was last checked on {longDate(file.generated)}. The Attorney General's Office publishes its returns in a different form and is not included. For earlier quarters, browse{" "}
             <a href={COLLECTION} target="_blank" rel="noreferrer" style={{ color: COLORS.ink, fontWeight: 600 }}>each department's own releases</a>.
           </p>
 
