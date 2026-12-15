@@ -486,6 +486,17 @@
    "Funding log"
   ]
  },
+ "fundingFlow": {
+  "title": "How government funding works",
+  "heads": [
+   "Two kinds of money",
+   "Following the NHS pound",
+   "From a national formula to a school's budget",
+   "Scotland, Wales and Northern Ireland: the Barnett formula",
+   "Keep following the money",
+   "Where this comes from"
+  ]
+ },
  "generalElection": {
   "title": "General elections",
   "heads": [

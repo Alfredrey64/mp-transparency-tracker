@@ -139,6 +139,7 @@ const EXPLAINER_LOADERS = {
   howPartyFundingWorks: () => import("./components/explainers/howPartyFundingWorks"),
   howLawMade: () => import("./components/explainers/howLawMade"),
   departments: () => import("./components/explainers/departments"),
+  fundingFlow: () => import("./components/explainers/fundingFlow"),
   committeeReports: withData(() => import("./components/explainers/committeeReports"), () => import("./data/committeeReports.json")),
   statutoryInstruments: withData(() => import("./components/explainers/statutoryInstruments"), () => import("./data/statutoryInstruments.json")),
   backbench: withData(() => import("./components/explainers/backbench"), () => import("./data/backbench.json")),

@@ -26,6 +26,7 @@ export const EXPLAINER_KEYS = [
   "getThingsDone",
   "inquiries",
   "departments",
+  "fundingFlow",
   "speakerWhipsClerks",
   "howElectionsWork",
   "howLawMade",

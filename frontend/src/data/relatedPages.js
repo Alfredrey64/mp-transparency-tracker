@@ -13,7 +13,7 @@ export const RELATED_PAIRS = [
   // How laws and money are made
   ["howLawMade", "backbench"], ["howLawMade", "statutoryInstruments"], ["howLawMade", "voting"], ["backbench", "petitions"],
   ["statutoryInstruments", "committees"], ["statutoryInstruments", "consultations"], ["howBudgetWorks", "taxRates"], ["howBudgetWorks", "publicFinances"],
-  ["howBudgetWorks", "departments"], ["departments", "publicFinances"], ["taxRates", "calculators"], 
+  ["howBudgetWorks", "departments"], ["fundingFlow", "nhs"], ["fundingFlow", "education"], ["fundingFlow", "devolved"], ["fundingFlow", "councilSpending"], ["departments", "publicFinances"], ["taxRates", "calculators"], 
   ["writtenQuestions", "getThingsDone"], ["topics", "howitworks"],
   // Elections and your area
   ["howtovote", "localElections"], ["polling", "spotMisleadingStats"], ["polling", "mediaLiteracy"], ["spotMisleadingStats", "indicators"],

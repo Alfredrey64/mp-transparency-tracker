@@ -561,6 +561,11 @@ export const PAGE_GUIDES = {
     why: "Inquiries are how the state investigates its own failures, so it matters what they achieve.",
     notShown: "Every inquiry. The eight are a selection, and the Institute for Government lists those ongoing. Each running inquiry publishes its cost to date on its own website.",
   },
+  fundingFlow: {
+    what: "How the money gets from the Treasury to the NHS, schools, councils, Scotland, Wales and Northern Ireland, and to people who get a pension or benefit, with the NHS formula and the Barnett formula explained and tried out.",
+    why: "A budget figure tells you how much; this shows who decides how it is shared and how it reaches the front line.",
+    notShown: "Police, transport, defence and other departments' routes, individual hospitals, schools and councils, and any change since the documents listed at the bottom.",
+  },
   departments: {
     what: "The Spending Review 2025 plans for each government department, day-to-day and investment, for 2025-26 and 2028-29, who is growing and who is squeezed, and what the totals leave out.",
     why: "A department's budget is the clearest sign of what the government is putting first.",
