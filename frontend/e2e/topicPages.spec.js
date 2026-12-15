@@ -10,7 +10,7 @@ const pages = [
   ["digital", "Digital and online safety", "89%"],
   ["committeeReports", "Committee reports and government replies", "Typical wait for a reply"],
   ["howBudgetWorks", "How the Budget and the Spending Review work", "28 Oct"],
-  ["fundingFlow", "How government funding works", "Two kinds of money"],
+  ["fundingFlow", "How government funding works", "Sets the health budget"],
   ["getThingsDone", "How to get something done", "12 months"],
   ["inquiries", "Public inquiries", "£1.5bn+"],
   ["departments", "Spending by department", "£648bn"],

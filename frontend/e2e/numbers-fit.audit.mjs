@@ -15,7 +15,7 @@ const CHARTS = process.env.CHARTS !== "0";
 const PAGES = partOf(["home", ...PAGE_NAMES].filter((p, i, a) => a.indexOf(p) === i && (!ONLY || ONLY.includes(p))));
 
 // Pages that hold a second view behind a button are opened a second time with that button pressed.
-const SUBVIEWS = { ministerialMeetings: ["Trips abroad"] };
+const SUBVIEWS = { ministerialMeetings: ["Trips abroad"], fundingFlow: ["Schools in England", "Councils in England", "Police", "Roads and transport", "Defence", "The devolved nations", "Pensions and benefits"] };
 const TASKS = PAGES.flatMap((pg) => [{ pg, click: null }, ...(SUBVIEWS[pg] ?? []).map((click) => ({ pg, click }))]);
 
 const browser = await chromium.launch();
@@ -40,7 +40,7 @@ async function worker() {
           } catch (e) { if (attempt >= 1) throw e; }
         }
         await page.waitForTimeout(1200);
-        if (click) { await page.getByRole("button", { name: click, exact: true }).click(); await page.waitForTimeout(1500); }
+        if (click) { await page.getByRole("button", { name: new RegExp(`^${click}`) }).click(); await page.waitForTimeout(1500); }
         // Scroll through so lazily drawn parts exist, then look.
         await page.evaluate(async () => { const h = document.documentElement.scrollHeight; for (let y = 0; y < Math.min(h, 14000); y += 700) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 90)); } window.scrollTo(0, 0); });
         const found = await page.evaluate(({ charts }) => {

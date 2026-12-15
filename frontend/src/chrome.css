@@ -183,7 +183,7 @@
 .mega-title { margin: 0; font: 700 19px/1.2 "Figures", "Newsreader", Georgia, serif; letter-spacing: -0.01em; color: var(--c-ink); display: flex; align-items: center; gap: 10px; }
 .mega-title i { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 9px; color: #fff; flex-shrink: 0; }
 .mega-blurb { margin: 4px 0 14px; font-size: 14px; line-height: 1.45; color: var(--c-ink-soft); }
-.mega-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.mega-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .mega-wide .mega-list { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; }
 .mega-wide { grid-column: 1 / -1; }
 .mega-link {
@@ -207,6 +207,11 @@
 .mega-chips a[aria-current="page"] { border-color: var(--g); background: color-mix(in srgb, var(--g) 22%, var(--c-paper-card)); color: color-mix(in srgb, var(--g) 55%, var(--c-ink)); box-shadow: inset 0 0 0 1px var(--g); }
 .mega-chips a:focus-visible { outline: 3px solid var(--c-brand); outline-offset: 2px; }
 .mega-entry[data-here] > .mega-link b { color: color-mix(in srgb, var(--g) 70%, var(--c-ink)); }
+/* Each entry is its own card: a quiet tint of the group's colour, an edge in that colour, and space around it, so one entry is never mistaken for the next. */
+.mega-list > li { padding: 4px 6px 6px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--g) 18%, var(--c-hairline)); border-left: 4px solid var(--g); background: color-mix(in srgb, var(--g) 4%, var(--c-paper-card)); transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+.mega-list > li:hover, .mega-list > li:focus-within { background: color-mix(in srgb, var(--g) 9%, var(--c-paper-card)); border-color: color-mix(in srgb, var(--g) 45%, var(--c-hairline)); border-left-color: var(--g); box-shadow: var(--shadow-1); }
+.mega-list > li:has(> a[aria-current="page"]), .mega-list > li[data-here] { background: color-mix(in srgb, var(--g) 13%, var(--c-paper-card)); border-color: color-mix(in srgb, var(--g) 50%, var(--c-hairline)); border-left-color: var(--g); }
+.mega-list > li > .mega-link:hover { background: none; }
 .mega-list > li { animation: mega-item 0.35s var(--ease-out) both; animation-delay: calc(var(--n, 0) * 18ms); }
 @keyframes mega-item { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .site-mega section { --g: var(--c-brand); border-top: 3px solid var(--g); padding-top: 18px; }

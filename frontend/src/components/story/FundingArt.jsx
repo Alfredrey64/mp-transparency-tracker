@@ -3,50 +3,10 @@ import { useId, useState } from "react";
 import { useGo } from "./useGo";
 import "../../fundingart.css";
 
-// Three pictures for the page on how government funding works.
-//   MoneyRoutes   pick a service and the money's route to it is drawn as stages joined by flowing pipes
+// Two pictures for the page on how government funding works.
 //   NhsShares     how NHS England sorts the NHS pound: the weights in the formula, and why an older patient counts for more
 //   BarnettCalc   the Barnett formula as a small calculator, using the numbers in the Treasury's own worked example
 // Every word and number in them is passed in by the page, which takes them from the official documents it lists.
-
-// ---- Routes ---------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-//   routes  [{ key, label, colour, icon, stages: [{ who, title, figure, text }], source: { label, url }, note }]
-export function MoneyRoutes({ routes, label }) {
-  const [ref, go] = useGo(0.2);
-  const [key, setKey] = useState(routes[0].key);
-  const route = routes.find((r) => r.key === key) ?? routes[0];
-  return (
-    <figure ref={ref} className="ffl" data-go={go} style={{ "--rc": route.colour }} aria-label={label}>
-      <div className="ffl-pick" role="group" aria-label="Pick where the money is going">
-        {routes.map((r) => {
-          const Icon = r.icon;
-          return (
-            <button key={r.key} type="button" aria-pressed={r.key === key} style={{ "--tc": r.colour }} onClick={() => setKey(r.key)}>
-              <span className="ffl-pick-ico" aria-hidden="true"><Icon size={18} /></span>
-              {r.label}
-            </button>
-          );
-        })}
-      </div>
-      <ol className="ffl-pipe" key={route.key} style={{ "--n": route.stages.length }}>
-        {route.stages.map((s, i) => (
-          <li key={s.title} className="ffl-stage" style={{ "--i": i }}>
-            <span className="ffl-who">{s.who}</span>
-            <b>{s.title}</b>
-            {s.figure && <strong className="ffl-fig">{s.figure}</strong>}
-            <p>{s.text}</p>
-            {i < route.stages.length - 1 && <span className="ffl-pipe-link" aria-hidden="true"><i /></span>}
-          </li>
-        ))}
-      </ol>
-      <p className="ffl-src">
-        {route.note && <span>{route.note} </span>}
-        {route.source && <a href={route.source.url} target="_blank" rel="noopener noreferrer">{route.source.label}</a>}
-      </p>
-    </figure>
-  );
-}
 
 // ---- NHS ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 

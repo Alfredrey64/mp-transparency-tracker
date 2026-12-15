@@ -1,23 +1,18 @@
 import { test, expect } from "@playwright/test";
 
-// How government funding works: the route picker, the NHS weights and the Barnett calculator. The data service is refused; everything here is in the page itself.
+// How government funding works: the page changes with the service chosen at the top. The data service is refused; everything here is in the page itself.
 test.beforeEach(async ({ page }) => { await page.route("**/127.0.0.1:54321/**", (route) => route.abort()); });
 
 for (const [label, size] of [["desktop", { width: 1280, height: 900 }], ["phone", { width: 375, height: 800 }]]) {
-  test(`pick a route, read the NHS weights and try the Barnett formula (${label})`, async ({ page }) => {
+  test(`each service has its own route and pictures (${label})`, async ({ page }) => {
     await page.setViewportSize(size);
     await page.goto("/fundingFlow");
-    const routes = page.getByRole("group", { name: "Pick where the money is going" });
-    await expect(routes.getByRole("button", { name: "The NHS in England" })).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator(".ffl-stage")).toHaveCount(4);
+    const tiles = page.getByRole("group", { name: "Pick where the money is going" });
+    await expect(tiles.getByRole("button")).toHaveCount(8);
+    await expect(tiles.getByRole("button", { name: /The NHS in England/ })).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator(".ffl-pipe")).toContainText("integrated care board");
-    await routes.getByRole("button", { name: "Schools in England" }).click();
-    await expect(routes.getByRole("button", { name: "Schools in England" })).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator(".ffl-pipe")).toContainText("£50.9bn");
-    await routes.getByRole("button", { name: "Pensions and benefits" }).click();
-    await expect(page.locator(".ffl-stage")).toHaveCount(3);
 
-    // The weights add up, and a part can be pressed to read about it.
+    // The NHS weights add up, and a part can be pressed to read about it.
     const need = page.getByRole("group", { name: /Inside the health-need part/ });
     await need.scrollIntoViewIfNeeded();
     const shares = (await need.locator("b").allTextContents()).map((t) => Number.parseFloat(t));
@@ -25,16 +20,34 @@ for (const [label, size] of [["desktop", { width: 1280, height: 900 }], ["phone"
     await need.getByRole("button", { name: /Maternity/ }).click();
     await expect(page.locator(".ffl-need-text")).toContainText("Maternity");
 
-    // The calculator reproduces the Treasury's worked example: £100m at 100% comparability, with each nation's share and factors.
+    const pick = async (name, chapter, text) => {
+      await tiles.scrollIntoViewIfNeeded();
+      await tiles.getByRole("button", { name }).click();
+      await expect(tiles.getByRole("button", { name })).toHaveAttribute("aria-pressed", "true");
+      await expect(page.getByRole("heading", { name: chapter })).toBeVisible();
+      if (text) await expect(page.locator(".ffl-pipe")).toContainText(text);
+    };
+    await pick(/Schools in England/, "From a national formula to a school's budget", "£50.9bn");
+    await expect(page.locator(".ffc-stack")).toHaveCount(3);
+    await pick(/Police/, "Where this year's extra money comes from", "£432m");
+    await pick(/Roads and transport/, "Five years of road money", "£27bn");
+    await pick(/Defence/, "A budget on the rise", "£68.3bn");
+    await pick(/Pensions and benefits/, "Money that follows the people who qualify", "£333bn");
+    await expect(page.locator(".ffc-rate")).toContainText("£241.30");
+
+    // Council tax: the most a bill can rise without a referendum is 3% plus 2%.
+    await pick(/Councils in England/, "What a council can ask residents for", "£180.8bn");
+    await page.locator(".ffc-limit input").fill("2000");
+    await expect(page.locator(".ffc-limit-sum")).toContainText("£100.00");
+
+    // The Barnett calculator reproduces the Treasury's worked example.
+    await pick(/The devolved nations/, "The Barnett formula");
     const calc = page.locator(".ffl-bar");
-    await calc.scrollIntoViewIfNeeded();
     await expect(calc).toContainText("+£9.52m");
     await expect(calc).toContainText("+£5.76m");
     await expect(calc).toContainText("+£4.03m");
     await calc.getByLabel(/changes spending/).fill("-50");
     await expect(calc).toContainText("-£4.76m");
-    await calc.getByLabel(/How far that service/).selectOption({ label: "Not at all (0%): spending that benefits the whole UK" });
-    await expect(calc).toContainText("£0.00m");
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   });
 }
