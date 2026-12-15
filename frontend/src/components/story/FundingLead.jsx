@@ -1,5 +1,6 @@
 /** @jsxImportSource react */
 import { useGo } from "./useGo";
+import { WALES_DRAGON, WALES_TONGUE, WALES_VIEW } from "./flagArt";
 import "../../fundingart.css";
 
 // The top of the funding page: a row of tiles (one for each service, with a bar for the size of its budget), then a picture that belongs to the service chosen, then the route its money takes.
@@ -8,68 +9,66 @@ import "../../fundingart.css";
 //   active  the key of the chosen route; onPick(key) chooses another
 
 // A small moving picture for each service, drawn in a 260 by 96 box that the page centres in its own panel. They only use transform, opacity and stroke offsets, and stand still for anyone who has asked for calmer motion.
+// Pictures that carry money (the town, the nations) send it on one shared 3 second beat, so every coin and every light moves together.
 
-// A car seen from above, nose to the right: body, bonnet, windscreen, roof, rear window, headlights and tail lights.
+// A car from above, nose to the right, kept simple: a rounded body, a lighter roof and a darker windscreen.
 function CarTop({ x, y, tone = 1, flip = false, speed = 5, delay = 0, rest = 100 }) {
   return (
     <g className={flip ? "m-car back" : "m-car"} style={{ "--t": `${speed}s`, "--d": `${delay}s`, "--sx": `${rest}px` }}>
       <g transform={flip ? `translate(${x + 24} ${y}) scale(-1 1)` : `translate(${x} ${y})`}>
-        <rect x="3" y="-1.2" width="5" height="2" rx="1" className="m-wheel" /><rect x="16" y="-1.2" width="5" height="2" rx="1" className="m-wheel" />
-        <rect x="3" y="10.2" width="5" height="2" rx="1" className="m-wheel" /><rect x="16" y="10.2" width="5" height="2" rx="1" className="m-wheel" />
-        <rect width="24" height="11" rx="4.5" className={`m-body t${tone}`} />
-        <path d="M15.5 1.8l3.2 1.6v4.2l-3.2 1.6z" className="m-glass" />
-        <path d="M5.4 2.4l-1.6 1.4v3.4l1.6 1.4z" className="m-glass" />
-        <rect x="7" y="2" width="7.2" height="7" rx="1.6" className="m-roof" />
-        <rect x="22" y="1.2" width="2" height="2.6" rx="1" className="m-lamp" /><rect x="22" y="7.2" width="2" height="2.6" rx="1" className="m-lamp" />
-        <rect x="0" y="1.4" width="1.4" height="2.4" rx=".7" className="m-tail" /><rect x="0" y="7.2" width="1.4" height="2.4" rx=".7" className="m-tail" />
+        <rect width="24" height="11" rx="5.5" className={`m-body t${tone}`} />
+        <rect x="6" y="1.8" width="9" height="7.4" rx="3" className="m-roof" />
+        <path d="M15.8 2.3l3 1.8v2.8l-3 1.8z" className="m-glass" />
       </g>
     </g>
   );
 }
 
-// Three national flags, drawn small: the Saltire, the Welsh Dragon and the Ulster Banner.
+const star = (cx, cy, r, ri) => Array.from({ length: 10 }, (_, i) => { const a = (-90 + i * 36) * (Math.PI / 180); const d = i % 2 ? ri : r; return `${(cx + d * Math.cos(a)).toFixed(1)},${(cy + d * Math.sin(a)).toFixed(1)}`; }).join(" ");
+
+// Three national flags at their true proportions: the Saltire of Scotland, the Welsh Dragon (the dragon is the public-domain artwork of the flag, simplified to its solid parts) and the Ulster Banner, which is the flag most often used for Northern Ireland.
 function Flag({ kind, x, y }) {
-  const L = -21, R = 21, T = -14, B = 14;
-  return (
-    <g transform={`translate(${x} ${y}) scale(1.3)`}>
+  if (kind === "W") {
+    return (
       <g className="m-wave">
-        {kind === "S" && (
-          <>
-            <rect x={L} y={T} width="42" height="28" rx="2.5" fill="#0A58B5" />
-            <path d={`M${L} ${T}h6L${R} ${B - 4.5}V${B}h-6L${L} ${T + 4.5}z M${R} ${T}h-6L${L} ${B - 4.5}V${B}h6L${R} ${T + 4.5}z`} fill="#fff" />
-          </>
-        )}
-        {kind === "W" && (
-          <>
-            <rect x={L} y={T} width="42" height="14" fill="#fff" />
-            <rect x={L} y="0" width="42" height="14" fill="#1B9A4C" />
-            <g fill="#D3202B" stroke="#D3202B" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M-4 0L-7-9 -2-5 0-11 3-4z" stroke="none" />
-              <path d="M-13 6C-11 1-6 2-3 3S3 2 5-1" fill="none" strokeWidth="2.6" />
-              <path d="M5-1C7-3 8-5 9-8" fill="none" strokeWidth="2.4" />
-              <ellipse cx="10" cy="-8.4" rx="3.3" ry="2" stroke="none" />
-              <path d="M12.5-9l4-1.2M13-7.6l3.4.6M9-10.4l-1.6-2.6" fill="none" strokeWidth="1.1" />
-              <path d="M-3 3L-5 8M3 2L4 7" fill="none" strokeWidth="1.8" />
-              <path d="M-13 6l-3-2" fill="none" strokeWidth="1.8" />
-            </g>
-            <rect x={L} y={T} width="42" height="28" rx="2.5" fill="none" className="m-flag-edge" />
-          </>
-        )}
-        {kind === "NI" && (
-          <>
-            <rect x={L} y={T} width="42" height="28" rx="2.5" fill="#fff" />
-            <rect x={L} y="-2.6" width="42" height="5.2" fill="#C8102E" />
-            <rect x="-2.6" y={T} width="5.2" height="28" fill="#C8102E" />
-            <path d="M0-8.5l2.3 4 4.6-.1-2.3 4 2.3 4-4.6-.1L0 8.5l-2.3-4-4.6.1 2.3-4-2.3-4 4.6.1z" fill="#fff" />
-            <path d="M-2.2 3V-1l1-1.4.8 1.2.8-1.4 1 1.6V3z" fill="#C8102E" />
-            <path d="M-2.6-10.4h5.2l.4-2.2-1.6 1-1.4-1.6-1.4 1.6-1.6-1z" fill="#E8B730" />
-            <rect x={L} y={T} width="42" height="28" rx="2.5" fill="none" className="m-flag-edge" />
-          </>
-        )}
+        <svg x={x - 25} y={y - 15} width="50" height="30" viewBox={`0 0 ${WALES_VIEW[0]} ${WALES_VIEW[1]}`}>
+          <rect width="800" height="240" fill="#fff" /><rect y="240" width="800" height="240" fill="#00B140" />
+          {WALES_DRAGON.map((d, i) => <path key={i} d={d} fill="#D2232A" />)}
+          <path d={WALES_TONGUE} fill="none" stroke="#fff" strokeWidth="9" />
+          <rect width="800" height="480" fill="none" className="m-flag-edge" strokeWidth="14" />
+        </svg>
       </g>
+    );
+  }
+  if (kind === "S") {
+    return (
+      <g className="m-wave">
+        <svg x={x - 25} y={y - 15} width="50" height="30" viewBox="0 0 800 480">
+          <rect width="800" height="480" fill="#0065BD" />
+          <path d="M0 0L800 480M800 0L0 480" stroke="#fff" strokeWidth="96" />
+          <rect width="800" height="480" fill="none" className="m-flag-edge" strokeWidth="14" />
+        </svg>
+      </g>
+    );
+  }
+  return (
+    <g className="m-wave">
+      <svg x={x - 25} y={y - 12.5} width="50" height="25" viewBox="0 0 600 300">
+        <rect width="600" height="300" fill="#fff" />
+        <rect y="120" width="600" height="60" fill="#C8102E" /><rect x="270" width="60" height="300" fill="#C8102E" />
+        <path d="M300 49.9l-19.3 40.1-44.3-3.4 25 36.7-25 36.7 44.3-3.4 19.3 40.1 19.3-40.1 44.3 3.4-25-36.7 25-36.7-44.3 3.4z" transform="translate(0 33) scale(1 1)" fill="#fff" stroke="#C8102E" strokeWidth="5" strokeLinejoin="round" />
+        <g fill="#C8102E"><rect x="278" y="150" width="44" height="40" rx="12" /><rect x="279" y="118" width="9" height="42" rx="4.5" /><rect x="290.5" y="112" width="9" height="46" rx="4.5" /><rect x="302" y="112" width="9" height="46" rx="4.5" /><rect x="313.5" y="118" width="9" height="42" rx="4.5" /><rect x="262" y="148" width="26" height="10" rx="5" transform="rotate(-30 275 153)" /></g>
+        <g fill="#E8B730" stroke="#8A6A12" strokeWidth="3"><path d="M270 66V38l15 13 15-20 15 20 15-13v28z" /><rect x="270" y="64" width="60" height="9" rx="2" /><rect x="296.500" y="14" width="7" height="18" /><rect x="291" y="19" width="18" height="6" /></g>
+        <rect width="600" height="300" fill="none" className="m-flag-edge" strokeWidth="10" />
+      </svg>
     </g>
   );
 }
+
+// Houses, flats and halls for the town picture. Their windows light up on the same beat as the coins.
+const Home = ({ x, y, w = 14, h = 12 }) => (<g><path d={`M${x - 2} ${y}l${w / 2 + 2} -7 ${w / 2 + 2} 7z`} className="m-fill" opacity=".75" /><rect x={x} y={y} width={w} height={h} className="m-fill" opacity=".4" /><rect x={x + w / 2 - 2} y={y + 3} width="4" height="5" rx="1" className="m-win" /></g>);
+const Block = ({ x, y, w, h, rows = 2 }) => (<g><rect x={x} y={y} width={w} height={h} rx="2" className="m-fill" opacity=".4" />{Array.from({ length: rows }, (_, r) => [0, 1].map((c) => <rect key={`${r}${c}`} x={x + 4 + c * ((w - 12) / 2 + 4)} y={y + 4 + r * 9} width={(w - 12) / 2} height="5" rx="1" className="m-win" />))}</g>);
+const Hall = ({ x, y, w }) => (<g><path d={`M${x - 2} ${y}l${w / 2 + 2} -9 ${w / 2 + 2} 9z`} className="m-fill" opacity=".75" />{[0, 1, 2, 3].map((i) => <rect key={i} x={x + 2 + (i * (w - 8)) / 3} y={y + 2} width="3.5" height="14" rx="1" className="m-fill" opacity=".5" />)}<rect x={x - 2} y={y + 16} width={w + 4} height="3.5" rx="1" className="m-fill" opacity=".8" /><circle cx={x + w / 2} cy={y - 3.5} r="2.6" className="m-win" /></g>);
 
 function Motif({ name }) {
   const base = { viewBox: "0 0 260 96", className: "ffl-motif", "aria-hidden": "true", focusable: "false", "data-m": name };
@@ -77,10 +76,11 @@ function Motif({ name }) {
     case "nhs":
       return (
         <svg {...base}>
-          <rect x="6" y="14" width="64" height="64" rx="16" className="m-fill" opacity=".14" />
-          <path d="M38 28v36M20 46h36" className="m-stroke m-thick" />
-          <path d="M80 46h30l9-22 14 46 11-34 8 10h38" className="m-stroke m-beat" pathLength="1" />
-          <circle cx="226" cy="46" r="5" className="m-fill m-pulse" />
+          <circle cx="46" cy="48" r="34" className="m-ring m-ring-n" />
+          <circle cx="46" cy="48" r="30" className="m-disc" /><circle cx="46" cy="48" r="25.500" className="m-inring" />
+          <path d="M46 34v28M32 48h28" className="m-plus" />
+          <path d="M84 48h30l8-19 12 42 9-31 6 8h50" className="m-stroke m-beat" pathLength="1" />
+          <circle cx="207" cy="48" r="4.5" className="m-fill m-pulse" />
         </svg>
       );
     case "schools":
@@ -98,58 +98,39 @@ function Motif({ name }) {
     case "councils":
       return (
         <svg {...base}>
-          {/* three streams of money landing on the town hall's roof: council tax, business rates and grants */}
-          {[[108, "c1"], [130, "c2"], [152, "c3"]].map(([x, c], i) => (
-            <g key={x} className={`m-coin ${c}`} style={{ "--d": `${i * 0.55}s`, "--dy": "20px" }}><circle cx={x} cy="3" r="3.6" /><path d={`M${x - 1.2} 1.6h2.4M${x - 1.2} 4.4h2.4`} className="m-coin-mark" /></g>
-          ))}
-          {/* town hall */}
-          <path d="M82 40L130 17l48 23z" className="m-fill" opacity=".5" />
-          <path d="M82 40L130 17l48 23z" className="m-stroke" />
-          <circle cx="130" cy="31" r="6.2" className="m-clock" />
-          <g className="m-hand m-hour"><path d="M130 31v-3.2" className="m-stroke" /></g>
-          <g className="m-hand m-min"><path d="M130 31v-4.6" className="m-stroke" /></g>
-          <rect x="84" y="40" width="92" height="5" rx="1.5" className="m-fill" opacity=".7" />
-          {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={89 + i * 16.5} y="46" width="6" height="31" rx="1.6" className="m-fill" opacity=".4" />)}
-          <rect x="80" y="77" width="100" height="4.5" rx="1.5" className="m-fill" opacity=".7" />
-          <rect x="76" y="81.5" width="108" height="4.5" rx="1.5" className="m-fill" opacity=".9" />
-          <path d="M120 77V58a10 10 0 0 1 20 0v19z" className="m-door" />
-          <path d="M130 17V6" className="m-stroke" />
-          <path d="M130 6.5l13 3.4-13 3.4z" className="m-fill m-flagwave" />
-          {/* homes on the left, flats on the right, windows that light up in turn */}
-          <path d="M14 60l15-12 15 12z" className="m-fill" opacity=".5" /><rect x="17" y="60" width="24" height="26" className="m-fill" opacity=".3" />
-          <rect x="22" y="66" width="5" height="6" rx="1" className="m-win" style={{ "--d": "0s" }} /><rect x="31" y="66" width="5" height="6" rx="1" className="m-win" style={{ "--d": ".9s" }} />
-          <path d="M46 68l12-9 12 9z" className="m-fill" opacity=".5" /><rect x="48" y="68" width="20" height="18" className="m-fill" opacity=".3" /><rect x="54" y="73" width="5" height="6" rx="1" className="m-win" style={{ "--d": ".4s" }} />
-          <rect x="192" y="40" width="30" height="46" rx="2" className="m-fill" opacity=".3" />
-          {[0, 1, 2].map((r) => [0, 1].map((c) => <rect key={`${r}${c}`} x={198 + c * 12} y={46 + r * 13} width="6" height="7" rx="1" className="m-win" style={{ "--d": `${(r * 2 + c) * 0.35}s` }} />))}
-          <rect x="228" y="58" width="22" height="28" rx="2" className="m-fill" opacity=".22" />
-          <rect x="234" y="64" width="5" height="6" rx="1" className="m-win" style={{ "--d": "1.2s" }} /><rect x="243" y="64" width="5" height="6" rx="1" className="m-win" style={{ "--d": ".2s" }} />
-          <path d="M4 86h252" className="m-stroke" />
+          {/* four clusters of buildings, one in each corner, fed by the stack of money in the middle */}
+          <path d="M4 37h66M190 37h66M4 90h66M190 90h66" className="m-stroke" opacity=".5" />
+          <Home x={8} y={24} /><Home x={27} y={17} w={16} h={19} /><Home x={47} y={26} w={12} h={10} />
+          <Block x={196} y={9} w={22} h={28} rows={3} /><rect x="222" y="20" width="28" height="17" rx="2" className="m-fill" opacity=".4" /><rect x="233" y="23" width="6" height="12" rx="1.5" className="m-cross" /><rect x="230" y="26" width="12" height="6" rx="1.5" className="m-cross" />
+          <Hall x={10} y={70.5} w={36} /><Block x={52} y={72} w={16} h={18} rows={1} />
+          <Hall x={205} y={70.5} w={40} /><path d="M225 52v9.500" className="m-stroke" strokeWidth="1.600" /><path d="M225 52l8 2.5-8 2.5z" className="m-fill" />
+          {/* guide lines, then the coins that travel along them */}
+          <path d="M130 44L68 26M130 44L192 26M130 44L68 70M130 44L192 70" className="m-guide" />
+          {[[-62, -18], [62, -18], [-62, 26], [62, 26]].map(([dx, dy], i) => <circle key={i} cx="130" cy="44" r="3.6" className="m-fly" style={{ "--dx": `${dx}px`, "--dy": `${dy}px` }} />)}
+          {/* the stack */}
+          <ellipse cx="130" cy="66" rx="20" ry="5" className="m-fill" opacity=".15" />
+          {[0, 1, 2, 3, 4].map((i) => <g key={i} className="m-stackc" style={{ "--k": i }}><ellipse cx="130" cy={62 - i * 5.5} rx="15" ry="4.8" className="m-slab" /><path d={`M115 ${62 - i * 5.5}v2.4a15 4.8 0 0 0 30 0v-2.4`} className="m-slab-side" /></g>)}
+          <ellipse cx="130" cy="34.5" rx="15" ry="4.8" className="m-slab m-slab-top" /><text x="130" y="37.5" textAnchor="middle" className="m-coin-text m-coin-text-s">£</text>
         </svg>
       );
     case "police":
       return (
         <svg {...base}>
-          {/* the road, and streaks that show the speed */}
-          <path d="M0 88h260" className="m-stroke" opacity=".5" />
-          <path d="M0 93h260" className="m-stroke m-lane" opacity=".5" />
-          {[[22, 40], [10, 52], [26, 64]].map(([x, y], i) => <path key={i} d={`M${x} ${y}h30`} className="m-stroke m-streak" style={{ "--d": `${i * 0.25}s` }} />)}
-          <ellipse cx="136" cy="87" rx="86" ry="3.6" className="m-fill" opacity=".16" />
+          <path d="M0 88.5h260" className="m-stroke" opacity=".4" />
+          <path d="M0 93h260" className="m-stroke m-groundrun" opacity=".4" />
+          {[[8, 45], [16, 57], [4, 69]].map(([x, y], i) => <path key={i} d={`M${x} ${y}h34`} className="m-stroke m-speed" style={{ "--d": `${i * 0.18}s` }} />)}
+          <ellipse cx="140" cy="88" rx="84" ry="3.4" className="m-fill" opacity=".15" />
           <g className="m-pcar">
-            {/* light bar halos, then the car */}
-            <circle cx="121" cy="22" r="16" className="m-halo a" /><circle cx="143" cy="22" r="16" className="m-halo b" />
-            <path d="M52 74V62c0-6 4-10 12-11l24-4 12-16c3-3 6-4 10-4h44c5 0 9 2 12 6l16 14 22 4c7 1 12 6 12 12v12h-10a14 14 0 0 0-28 0H92a14 14 0 0 0-28 0z" className="m-pbody" />
+            <circle cx="121" cy="21" r="15" className="m-halo a" /><circle cx="145" cy="21" r="15" className="m-halo b" />
+            <path d="M52 74V62c0-6 4-10 12-11l24-4 12-16c3-3 6-4 10-4h44c5 0 9 2 12 6l16 14 22 4c7 1 12 6 12 12v12h-16a14 14 0 0 0-28 0H92a14 14 0 0 0-28 0z" className="m-pbody" />
             <path d="M104 47l10-13c2-2 4-3 7-3h13v16zM139 31h10c3 0 5 1 7 3l12 13h-29z" className="m-pglass" />
-            <rect x="112" y="22" width="18" height="7" rx="2.4" className="m-light a" /><rect x="134" y="22" width="18" height="7" rx="2.4" className="m-light b" />
-            {[0, 1].flatMap((row) => Array.from({ length: 19 }, (_, i) => <rect key={`${row}-${i}`} x={56 + i * 9.2} y={61 + row * 6} width="9.2" height="6" className={(i + row) % 2 ? "m-bat a" : "m-bat b"} />))}
-            <text x="104" y="57" className="m-ptext">POLICE</text>
-            <rect x="226" y="54" width="6" height="5" rx="1.5" className="m-lamp" /><rect x="50" y="56" width="4" height="5" rx="1.5" className="m-tail" />
+            <rect x="112" y="23" width="17" height="7" rx="2.5" className="m-light a" /><rect x="134" y="23" width="17" height="7" rx="2.5" className="m-light b" />
+            <rect x="72" y="52" width="128" height="4" className="m-bat b" /><rect x="72" y="56" width="128" height="4" className="m-bat a" />
+            <text x="136" y="70" textAnchor="middle" className="m-ptext">POLICE</text>
             {[78, 186].map((cx) => (
               <g key={cx}>
                 <circle cx={cx} cy="76" r="12" className="m-tyre" />
-                <g className="m-spin" style={{ transformOrigin: `${cx}px 76px` }}>
-                  <circle cx={cx} cy="76" r="6.4" className="m-hub" />
-                  <path d={`M${cx} 70v12M${cx - 6} 76h12M${cx - 4.3} 71.7l8.6 8.6M${cx + 4.3} 71.7l-8.6 8.6`} className="m-spoke" />
-                </g>
+                <g className="m-spin" style={{ transformOrigin: `${cx}px 76px` }}><circle cx={cx} cy="76" r="6" className="m-hub" /><path d={`M${cx} 71v10M${cx - 5} 76h10`} className="m-spoke" /></g>
               </g>
             ))}
           </g>
@@ -158,50 +139,50 @@ function Motif({ name }) {
     case "roads":
       return (
         <svg {...base}>
-          {/* a dual carriageway from above: hard shoulders, two lanes each way and a barrier between them */}
-          <rect x="0" y="10" width="260" height="76" className="m-fill" opacity=".13" />
-          <path d="M0 14h260M0 82h260" className="m-stroke" opacity=".7" />
-          <rect x="0" y="45" width="260" height="6" className="m-fill" opacity=".5" />
-          <path d="M0 30h260M0 66h260" className="m-stroke m-lane" opacity=".55" />
-          <CarTop x={0} y={17} tone={1} speed={5.2} delay={-1} rest={44} />
-          <CarTop x={0} y={34} tone={2} speed={4.2} delay={-3.2} rest={150} />
-          <CarTop x={0} y={34} tone={3} speed={4.2} delay={-0.5} rest={210} />
-          <CarTop x={0} y={53} tone={4} flip speed={4.6} delay={-2} rest={70} />
-          <CarTop x={0} y={70} tone={2} flip speed={5.6} delay={-4} rest={170} />
-          <CarTop x={0} y={53} tone={1} flip speed={4.6} delay={-0.4} rest={230} />
+          <rect x="0" y="10" width="260" height="76" className="m-fill" opacity=".12" />
+          <path d="M0 14h260M0 82h260" className="m-stroke" opacity=".6" />
+          <rect x="0" y="46" width="260" height="4" rx="2" className="m-fill" opacity=".45" />
+          <path d="M0 29.500h260M0 66.500h260" className="m-stroke m-dash" opacity=".5" />
+          <CarTop x={0} y={16} tone={1} speed={5.4} delay={-1} rest={44} />
+          <CarTop x={0} y={31.500} tone={2} speed={4.4} delay={-3.200} rest={170} />
+          <CarTop x={0} y={53} tone={4} flip speed={4.8} delay={-2} rest={70} />
+          <CarTop x={0} y={68.500} tone={3} flip speed={5.8} delay={-4} rest={190} />
+          <CarTop x={0} y={16} tone={3} speed={6.2} delay={-4.800} rest={200} />
+          <CarTop x={0} y={53} tone={2} flip speed={5.2} delay={-0.500} rest={20} />
         </svg>
       );
     case "defence":
       return (
         <svg {...base}>
-          <defs>
-            <linearGradient id="fflSweep" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stopColor="currentColor" stopOpacity=".55" /><stop offset="1" stopColor="currentColor" stopOpacity="0" /></linearGradient>
-          </defs>
-          {/* a rising budget, as two banks of bars either side of the radar */}
-          {[0, 1, 2, 3, 4].map((i) => <rect key={`l${i}`} x={18 + i * 12} y={86 - (10 + i * 10)} width="8" height={10 + i * 10} rx="2" className="m-eq" style={{ "--d": `${i * 0.2}s` }} />)}
-          {[0, 1, 2, 3, 4].map((i) => <rect key={`r${i}`} x={234 - i * 12} y={86 - (10 + i * 10)} width="8" height={10 + i * 10} rx="2" className="m-eq" style={{ "--d": `${i * 0.2 + 0.1}s` }} />)}
-          {/* the radar */}
-          <circle cx="130" cy="48" r="44" className="m-fill" opacity=".1" />
-          <circle cx="130" cy="48" r="44" className="m-stroke" />
-          <circle cx="130" cy="48" r="30" className="m-stroke" opacity=".5" /><circle cx="130" cy="48" r="16" className="m-stroke" opacity=".5" />
-          <path d="M130 4v88M86 48h88" className="m-stroke" opacity=".3" />
-          <g className="m-sweep"><path d="M130 48L174 48A44 44 0 0 0 167 24z" fill="url(#fflSweep)" /><path d="M130 48L174 48" className="m-stroke m-thick" /></g>
-          {[[156, 28, 0.2], [108, 64, 1.5], [152, 66, 2.7]].map(([x, y, d], i) => <circle key={i} cx={x} cy={y} r="3" className="m-fill m-ping" style={{ "--d": `${d}s` }} />)}
-          <circle cx="130" cy="48" r="44" className="m-ring" />
-          {/* the shield at the centre */}
-          <path d="M130 33l12 4.4v8.5c0 8-5.4 12.6-12 15-6.6-2.4-12-7-12-15v-8.5z" className="m-shield" />
-          <path d="M130 38.6l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6z" className="m-star" />
+          {/* a crest: a shield with a star and two chevrons, inside a laurel wreath and a turning bezel */}
+          <circle cx="130" cy="48" r="43" className="m-bezel" />
+          <circle cx="130" cy="48" r="36" className="m-fill" opacity=".08" />
+          <circle cx="130" cy="48" r="36" className="m-stroke" opacity=".35" />
+          {Array.from({ length: 8 }, (_, i) => {
+            const a = (112 + i * 18.5) * (Math.PI / 180), x = 130 + 30 * Math.cos(a), y = 48 + 30 * Math.sin(a), rot = 112 + i * 18.5 + 90 - 38;
+            return [false, true].map((mirror) => (
+              <ellipse key={`${i}${mirror}`} cx={mirror ? 260 - x : x} cy={y} rx="2.6" ry="6" transform={`rotate(${mirror ? -rot : rot} ${mirror ? 260 - x : x} ${y})`} className="m-leaf" style={{ "--d": `${i * 0.22}s` }} />
+            ));
+          })}
+          <circle cx="130" cy="48" r="36" className="m-ring" />
+          <path d="M130 22l19 7v13.500c0 14-7.800 22.500-19 27.500-11.200-5-19-13.500-19-27.500V29z" className="m-shield" />
+          <path d="M130 25.500l16 6v11c0 11.500-6.500 18.500-16 23-9.500-4.500-16-11.500-16-23v-11z" className="m-shield-in" />
+          <polygon points={star(130, 38, 7.500, 3.100)} className="m-star" />
+          <path d="M120 48.500l10 5.500 10-5.500M120 56l10 5.500 10-5.500" className="m-chev" />
         </svg>
       );
     case "devolved":
       return (
         <svg {...base}>
-          <rect x="22" y="6" width="216" height="16" rx="8" className="m-fill" opacity=".2" />
-          <circle cx="130" cy="14" r="8" className="m-fill" opacity=".9" /><text x="130" y="18" textAnchor="middle" className="m-coin-text">£</text>
-          {[44, 130, 216].map((x, i) => (
+          {/* the Treasury at the top, three channels of money, three flags */}
+          <rect x="26" y="4" width="208" height="19" rx="9.5" className="m-bar" />
+          <rect x="26" y="4" width="208" height="19" rx="9.5" className="m-bar-edge" />
+          {[37, 223].map((x) => (<g key={x}><circle cx={x} cy="13.500" r="7" className="m-fill" /><text x={x} y="16.500" textAnchor="middle" className="m-coin-text m-coin-text-w">£</text></g>))}
+          <text x="130" y="17" textAnchor="middle" className="m-bar-text">HM Treasury</text>
+          {[44, 130, 216].map((x) => (
             <g key={x}>
-              <path d={`M${x} 22v26`} className="m-stroke m-lane" />
-              <circle cx={x} cy="24" r="3.4" className="m-fill m-ship" style={{ "--d": `${i * 0.5}s`, "--dy": "22px" }} />
+              <path d={`M${x} ${x === 130 ? 24 : 22}V47`} className="m-stroke m-flow" />
+              <path d={`M${x - 5} 46l5 6 5-6z`} className="m-fill" />
             </g>
           ))}
           <Flag kind="S" x={44} y={70} /><Flag kind="W" x={130} y={70} /><Flag kind="NI" x={216} y={70} />
