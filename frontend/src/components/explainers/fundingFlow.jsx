@@ -3,11 +3,11 @@ import { useState } from "react";
 import ExplainerPage from "../story/ExplainerPage";
 import FundingLead from "../story/FundingLead";
 import { NhsShares, BarnettCalc } from "../story/FundingArt";
-import { YearBars, SplitBar, RateRise, PerPupil, CouncilLimits, FixedRise } from "../story/FundingCharts";
+import { YearBars, SplitBar, RateRise, PerPupil, CouncilLimits, FixedRise, RentRise, LoanRepay } from "../story/FundingCharts";
 import { Cascade, TownNeed, SchoolBudget, BarnettChain, DecisionLadder } from "../story/FundingDetail";
 import { DECISIONS } from "./fundingDecisions";
 import { IconCoin, IconHealth, IconMortarboard, IconCouncil, IconDevolved } from "../icons";
-import { IconBeacon, IconJet, IconRoad, IconCoinStack } from "../story/fundingIcons";
+import { IconBeacon, IconJet, IconRoad, IconCoinStack, IconScales, IconHouse, IconCollege, IconGlobe } from "../story/fundingIcons";
 import { DEPARTMENT_ROWS, DEPARTMENT_TOTAL } from "../../data/departmentSpending";
 
 // How government funding works: where the money for the NHS, schools, councils, the devolved governments and pensions goes after the Treasury has set the budget. Every figure comes from a
@@ -27,6 +27,7 @@ const DEL_NOW = DEPARTMENT_TOTAL.r[0] + DEPARTMENT_TOTAL.c[0];
 const BLUE = "#005EB8";
 const transport = dept("Transport");
 const defence = dept("Defence");
+const justice = dept("Justice");
 const devolvedTotal = year1(scot) + year1(wales) + year1(ni);
 const ROUTES = [
   {
@@ -127,6 +128,58 @@ const ROUTES = [
     ],
     source: { label: "GOV.UK: Over 12 million pensioners to receive £575 State Pension boost", url: "https://www.gov.uk/government/news/over-12-million-pensioners-to-receive-575-state-pension-boost" },
   },
+  {
+    key: "justice", label: "Courts and prisons", colour: "#7A2E4D", icon: IconScales, motif: "justice",
+    fig: bn(year1(justice)), figNote: "Justice, 2025-26", scale: year1(justice) / 333,
+    promise: "The Ministry of Justice pays for the courts, prisons and probation, and for legal aid. It shares its budget between agencies that each run one part.",
+    stages: [
+      { who: "The Treasury", title: "Sets the justice budget", figure: "£15.6bn", text: "The Spending Review gave the Ministry of Justice total funding of £15.6 billion in 2028-29, up from £13.9 billion in 2025-26." },
+      { who: "The Ministry of Justice", title: "Shares it between its bodies", figure: "35 bodies", text: "The Ministry is supported by 35 agencies and public bodies. Its Executive Committee prioritises and allocates money, and its Investment Committee oversees the release of funds in stages." },
+      { who: "Three big agencies", title: "Run the services", figure: "3 agencies", text: "HM Courts and Tribunals Service runs the courts, HM Prison and Probation Service carries out sentences in prisons and the community, and the Legal Aid Agency administers legal aid." },
+      { who: "New money", title: "Where it is aimed", figure: "£7bn", text: "£7 billion between 2024-25 and 2029-30 for 14,000 new prison places by 2031, up to £700 million more a year for probation and up to £450 million more a year for courts, by 2028-29." },
+    ],
+    note: "The justice figure is the Ministry of Justice's budget. It does not include the police or the Crown Prosecution Service.",
+    source: { label: "GOV.UK: Ministry of Justice, about us", url: "https://www.gov.uk/government/organisations/ministry-of-justice/about" },
+  },
+  {
+    key: "housing", label: "Housing", colour: "#2F7D4F", icon: IconHouse, motif: "housing",
+    fig: "£39bn", figNote: "New homes programme, over 10 years", scale: 0.12,
+    promise: "Government pays for new social and affordable homes through a ten-year programme, while most existing social homes are paid for by the rents tenants pay.",
+    stages: [
+      { who: "The Treasury", title: "Sets the housing budget", figure: "£14.0bn", text: "The Spending Review gave the housing and local government department £12.9 billion in 2025-26 and £14.0 billion in 2026-27, then £13.5 billion a year to 2028-29. The department also covers local government." },
+      { who: "A ten-year programme", title: "Pays for new social and affordable homes", figure: "£39bn", text: "£39 billion for a successor to the Affordable Homes Programme, over ten years from 2026-27, reaching £4 billion a year in 2029-30. The wider aim is 1.5 million new homes in England." },
+      { who: "Homes England and the GLA", title: "Manage the money", figure: "£4.8bn", text: "Homes England, the government's housing and regeneration agency, manages £4.8 billion of financial transactions (loans and investments) from 2026-27 to 2029-30. The Greater London Authority gets an integrated settlement from 2026-27." },
+      { who: "Landlords", title: "Rents pay for the rest", figure: "CPI + 1%", text: "Rents of social homes can rise each year by up to inflation plus one percentage point, under a policy meant to last at least 10 years. A council keeps its rents in a ring-fenced account." },
+    ],
+    note: "The £39 billion is a ten-year total; the department's budget is a yearly figure. They are different things.",
+    source: { label: "GOV.UK: Policy statement on rents for social housing", url: "https://www.gov.uk/government/publications/direction-on-the-rent-standard-2026/policy-statement-on-rents-for-social-housing" },
+  },
+  {
+    key: "universities", label: "Universities and colleges", colour: "#8A5A00", icon: IconCollege, motif: "universities",
+    fig: "£9,790", figNote: "Largest tuition loan, 2026-27", scale: 0.04,
+    promise: "Most of a university's income for teaching comes from students, through loans the graduate repays from their pay. Grants and research money come separately.",
+    stages: [
+      { who: "Students", title: "Take a tuition loan", figure: "£9,790", text: "A full-time student in England can take a Tuition Fee Loan of up to £9,790 for 2026 to 2027 (£9,535 in 2025 to 2026). It is paid directly to the university or college, which sets the fee." },
+      { who: "Graduates", title: "Repay it from their pay", figure: "9%", text: "Graduates repay 9% of what they earn above a threshold: £29,385 on Plan 2 and £25,000 on Plan 5. Nothing is repaid while pay is below the threshold." },
+      { who: "The Office for Students", title: "Adds grants for costly subjects", figure: "340+", text: "The government sends it a guidance letter each year setting the teaching budget. It shares the money, mostly by formula, with more than 340 providers. The grants do not cover a whole course: they support high-cost subjects such as medicine." },
+      { who: "Research England and UKRI", title: "Fund research separately", figure: "7 councils", text: "The Office for Students does not provide annual research funding. UK Research and Innovation covers seven research councils, Research England and Innovate UK." },
+    ],
+    note: "Further education colleges have a different funding route, which this page does not cover.",
+    source: { label: "GOV.UK: Student finance for new full-time students", url: "https://www.gov.uk/student-finance/new-fulltime-students" },
+  },
+  {
+    key: "aid", label: "Overseas aid", colour: "#0B6A8D", icon: IconGlobe, motif: "aid",
+    fig: "£13.1bn", figNote: "UK aid spend, 2025", scale: 13.095 / 333,
+    promise: "Overseas aid is set as a share of national income, not as a fixed sum, and several departments spend it. Most goes through the Foreign Office.",
+    stages: [
+      { who: "Parliament and the Treasury", title: "Set the size as a share of income", figure: "0.44%", text: "A 2015 Act sets a target of 0.7% of national income. Spending was 0.5% from 2021 and 0.44% in 2025, and is due to fall to 0.3% by 2027 to pay for more defence." },
+      { who: "The Foreign Office", title: "Spends most of it", figure: "£9.05bn", text: "The Foreign, Commonwealth and Development Office spent £9,050 million in 2025, 69.1% of the total." },
+      { who: "Other departments", title: "Spend the rest", figure: "£4.0bn", text: "Other departments and bodies spent £4,045 million, 30.9%. The biggest single sector was supporting refugees in the UK: £2.4 billion, 18.4% of all aid." },
+      { who: "Delivery", title: "Directly, or through others", figure: "80 / 20", text: "£10.5 billion (80.2%) was bilateral aid. £2.6 billion (19.8%) was core funding to multilateral organisations, which are run by many countries together." },
+    ],
+    note: "These are calendar-year figures for 2025, from the official statistics. The Spending Review figures elsewhere on this page are for financial years.",
+    source: { label: "GOV.UK: Statistics on International Development, final UK aid spend 2025", url: "https://www.gov.uk/government/statistics/statistics-on-international-development-final-uk-oda-spend-2025" },
+  },
 ];
 
 const NEED = [
@@ -174,6 +227,10 @@ const LINKS = {
   defence: [link("defence", "Defence", "Spending, forces and equipment.")],
   devolved: [link("devolved", "Devolution", "Who decides what in each nation.")],
   pensions: [link("welfare", "Welfare and benefits", "What is spent, and who gets it.")],
+  justice: [link("justice", "Courts and prisons", "Crime, courts and prisons.")],
+  housing: [link("housing", "Housing", "Homes, rents and house prices.")],
+  universities: [link("education", "Education", "Schools, pupils and results.")],
+  aid: [link("foreignPolicy", "Foreign policy", "Treaties, the UK abroad and who decides.")],
 };
 
 // The chapters that belong to the chosen service: each has its own pictures, going from the big picture (who passes the money on to whom) down to one school, one town or one nation. The same chapter is never shown for two services.
@@ -486,6 +543,146 @@ function chaptersFor(key) {
           ],
         },
       ];
+    case "justice":
+      return [
+        {
+          title: "The justice pound, tier by tier",
+          lede: "The Ministry of Justice gets one budget from the Treasury and shares it between the agencies that run the courts, the prisons and probation, and legal aid.",
+          colour: "#7A2E4D",
+          blocks: [
+            { node: (
+              <Cascade key={key} colour="#7A2E4D" label="Justice money passes from the Treasury to the Ministry of Justice, and from there to the courts, prisons and probation, and legal aid agencies" tiers={[
+                { label: "Sets the total", nodes: [{ name: "The Treasury", figure: "£15.6bn", text: "Total funding for the Ministry of Justice in 2028-29, up from £13.9 billion in 2025-26" }] },
+                { label: "Shares it out", nodes: [{ name: "The Ministry of Justice", text: "Led by the Lord Chancellor, who is also the Secretary of State for Justice. Its Executive Committee allocates money between its 35 agencies and public bodies" }] },
+                { label: "Runs the services", nodes: [{ name: "HM Courts and Tribunals Service", figure: "18,500 staff", text: "Runs the criminal, civil and family courts in England and Wales" }, { name: "HM Prison and Probation Service", text: "Carries out sentences in prison and in the community" }, { name: "Legal Aid Agency", figure: "1,250 staff", text: "Administers legal aid in England and Wales" }] },
+              ]} note="The Crown Prosecution Service is not part of the Ministry of Justice. It has its own funding, £1 billion in 2028-29." />
+            ) },
+          ],
+        },
+        {
+          title: "A budget on the rise",
+          lede: "The Ministry of Justice's budget rises every year to 2028-29, and the new money is aimed at prison places, probation and courts.",
+          colour: "#7A2E4D",
+          blocks: [
+            { node: <YearBars key={`${key}-y`} colour="#7A2E4D" floor={9} label="The Ministry of Justice's total budget, 2023-24 to 2028-29" items={[{ label: "2023-24", value: 11.9, text: "£11.9bn" }, { label: "2024-25", value: 12.9, text: "£12.9bn" }, { label: "2025-26", value: 13.9, text: "£13.9bn" }, { label: "2026-27", value: 14.9, text: "£14.9bn" }, { label: "2027-28", value: 15.3, text: "£15.3bn" }, { label: "2028-29", value: 15.6, text: "£15.6bn" }]} note="Day-to-day spending plus investment, in the money of each year. The bars start at £9bn, not zero, so the rise is easier to see. 2023-24 is what was spent; the later years are plans." /> },
+            { facts: [
+              { label: "New prison places", value: "14,000", note: "By 2031, for £7 billion between 2024-25 and 2029-30." },
+              { label: "More for probation", value: "£700m", note: "A year by 2028-29, compared with 2025-26." },
+              { label: "More for courts", value: "£450m", note: "A year by 2028-29, compared with 2025-26." },
+            ] },
+            { note: "The Ministry has also identified £360 million of technical efficiencies by 2028-29." },
+          ],
+        },
+      ];
+    case "housing":
+      return [
+        {
+          title: "The housing pound, tier by tier",
+          lede: "New social and affordable homes are paid for from a ten-year government programme. Homes that already exist are mostly paid for by their rents.",
+          colour: "#2F7D4F",
+          blocks: [
+            { node: (
+              <Cascade key={key} colour="#2F7D4F" label="Housing money passes from the Treasury to a ten-year homes programme, to Homes England and the Greater London Authority, and to landlords, whose rents pay for the rest" tiers={[
+                { label: "Sets the total", nodes: [{ name: "The Treasury", figure: "£13.5bn", text: "A year for housing and local government together in 2027-28 and 2028-29 (£14.0 billion in 2026-27)" }] },
+                { label: "Sets the homes plan", nodes: [{ name: "The housing department", figure: "1.5 million", text: "Homes it is committed to building in England" }, { name: "A ten-year programme", figure: "£39bn", text: "Successor to the Affordable Homes Programme, from 2026-27" }] },
+                { label: "Pays it out", nodes: [{ name: "Homes England", figure: "£4.8bn", text: "Financial transactions (loans and investments) it manages to 2029-30" }, { name: "Greater London Authority", text: "Gets an integrated settlement from 2026-27" }, { name: "Social housing providers", figure: "£2.5bn", text: "Of low-interest loans over the Spending Review" }] },
+                { label: "Rents pay for the rest", nodes: [{ name: "Council landlords", text: "Rents and service charges go into a ring-fenced Housing Revenue Account" }, { name: "Housing associations", text: "Follow the same rent policy" }] },
+              ]} note="The £39 billion is a ten-year total, announced in the Spending Review." />
+            ) },
+          ],
+        },
+        {
+          title: "How social rents are set",
+          lede: "A social rent is not set freely. A national policy says how much it can rise each year, and it is meant to stay in place for at least ten years.",
+          colour: "#2F7D4F",
+          blocks: [
+            { node: <RentRise key={`${key}-r`} colour="#2F7D4F" label="The most a social rent can rise in a year: inflation plus one percentage point" /> },
+            { facts: [
+              { label: "The yearly limit", value: "CPI + 1", note: "Percentage points. Inflation is the September figure of the year before." },
+              { label: "How long the policy lasts", value: "10+ years", note: "The policy statement says it is to remain in effect for at least 10 years." },
+              { label: "Above the formula rent", value: "5%", note: "A provider may set a rent up to 5% above the formula rent, or 10% for supported housing." },
+            ] },
+            { note: "Rents that would be charged are limited by caps that rise by inflation plus 1.5 percentage points a year." },
+          ],
+        },
+        {
+          title: "The council's housing account",
+          lede: "A council's own homes are paid for from a ring-fenced account, so rent from tenants cannot be spent on other council services.",
+          colour: "#2F7D4F",
+          blocks: [
+            { cards: [
+              { title: "Ring-fenced", text: "The Housing Revenue Account is not a separate fund but a ring-fenced account of certain defined transactions. A council has no general discretion to breach the ring-fence.", exampleLabel: "In real life", example: "Rent paid by a council tenant is spent on council homes and cannot be used to fill a gap in the library budget." },
+              { title: "No deficit", text: "A council cannot budget for a deficit on the account. Its main income is rents and service charges from tenants.", exampleLabel: "In real life", example: "If repairs will cost more than rents bring in, the plan has to change, because the account must balance." },
+              { title: "Can borrow", text: "Since 29 October 2018 councils have been able to borrow against their expected rental income, because the borrowing cap on the account was abolished.", exampleLabel: "In real life", example: "A council can borrow to build homes, and repay the loan from the rents the new homes bring in." },
+            ], rich: true },
+            { note: "Local Housing Allowance rates, based on private rents by area and number of bedrooms, are used by the Department for Work and Pensions to calculate Housing Benefit." },
+          ],
+        },
+      ];
+    case "universities":
+      return [
+        {
+          title: "The university pound, tier by tier",
+          lede: "Universities are paid mostly by students' loans for teaching. The government adds grants for costly subjects and pays for research through separate bodies.",
+          colour: "#8A5A00",
+          blocks: [
+            { node: (
+              <Cascade key={key} colour="#8A5A00" label="University money comes from tuition loans paid for students, from teaching grants from the Office for Students, and from research funding, and loans are repaid by graduates" tiers={[
+                { label: "Sets the rules", nodes: [{ name: "The Department for Education", text: "Sends the Office for Students a guidance letter each year, setting the teaching funding budget and its strategic priorities" }] },
+                { label: "Pays for teaching", nodes: [{ name: "Tuition Fee Loans", figure: "£9,790", text: "The most a student can borrow for 2026 to 2027, paid straight to the university or college" }, { name: "Office for Students grants", figure: "340+", text: "Providers share the money, mostly by formula. It supports high-cost subjects such as medicine" }] },
+                { label: "Pays for research", nodes: [{ name: "Research England", text: "Responsible for research funding that the Office for Students does not provide" }, { name: "UK Research and Innovation", figure: "7 councils", text: "Runs the research councils, Research England and Innovate UK" }] },
+                { label: "Is paid back", nodes: [{ name: "Graduates", figure: "9%", text: "Of pay above a threshold, by plan: £29,385 on Plan 2 and £25,000 on Plan 5" }] },
+              ]} note="The Office for Students' grants do not meet the entire teaching costs of a course." />
+            ) },
+          ],
+        },
+        {
+          title: "What a graduate repays",
+          lede: "A student loan is repaid from earnings, not from a fixed monthly bill. Choose your plan and type what you earn to see what is taken.",
+          colour: "#8A5A00",
+          blocks: [
+            { node: <LoanRepay key={`${key}-l`} colour="#8A5A00" label="What a graduate repays each year on each student loan plan, for earnings you type in" /> },
+            { facts: [
+              { label: "The repayment rate", value: "9%", note: "Of income over the threshold, on Plans 1, 2, 4 and 5." },
+              { label: "New loans from 1 January 2027", value: "£25,000", note: "The threshold at which repayment starts. Loans are written off 40 years after the April the first repayment is due." },
+              { label: "A lifetime allowance", value: "£39,160", note: "The most in Tuition Fee Loans under the new Lifelong Learning Entitlement, about four years of full-time study." },
+            ] },
+            { note: "Interest is 4.1% on Plans 1, 4 and 5. Plan 2 interest is linked to inflation (RPI) plus up to 3%, capped at 6%, and depends on income." },
+          ],
+        },
+      ];
+    case "aid":
+      return [
+        {
+          title: "The aid pound, tier by tier",
+          lede: "Overseas aid is set as a share of the country's income. A law sets the target, the government decides the level, and several departments spend it.",
+          colour: "#0B6A8D",
+          blocks: [
+            { node: (
+              <Cascade key={key} colour="#0B6A8D" label="Overseas aid is set by law and by the government as a share of national income, spent by the Foreign Office and other departments, and delivered directly or through international organisations" tiers={[
+                { label: "Sets the target", nodes: [{ name: "Parliament", figure: "0.7%", text: "The 2015 Act's target, with a statement to Parliament if it is not met" }, { name: "The government", figure: "0.3%", text: "By 2027, to pay for more defence, with a promise to return to 0.7% when it can afford to" }] },
+                { label: "Spends it", nodes: [{ name: "The Foreign Office", figure: "£9.05bn", text: "69.1% of UK aid in 2025" }, { name: "Other departments", figure: "£4.0bn", text: "30.9%, including refugee costs in the UK" }] },
+                { label: "Delivers it", nodes: [{ name: "Bilateral aid", figure: "£10.5bn", text: "80.2%: country-to-country and projects the UK chooses" }, { name: "Multilateral aid", figure: "£2.6bn", text: "19.8%: core funding to organisations run by many countries" }] },
+                { label: "Checks it", nodes: [{ name: "The aid watchdog", text: "The Independent Commission for Aid Impact reports to Parliament through the Commons International Development Committee" }] },
+              ]} note="The figures are for the calendar year 2025." />
+            ) },
+          ],
+        },
+        {
+          title: "Aid as a share of the country's income",
+          lede: "The target is a share of national income, so the amount rises and falls with the economy as well as with decisions.",
+          colour: "#0B6A8D",
+          blocks: [
+            { node: <YearBars key={`${key}-y`} colour="#0B6A8D" label="UK aid as a share of national income, 2022 to 2025, and the planned level by 2027" items={[{ label: "2022", value: 0.51, text: "0.51%" }, { label: "2023", value: 0.58, text: "0.58%" }, { label: "2024", value: 0.5, text: "0.50%" }, { label: "2025", value: 0.44, text: "0.44%" }, { label: "By 2027", value: 0.3, text: "0.30%", sub: "the plan" }]} note="The law's target is 0.7%. In 2022 and 2023 the share rose because of extra costs of supporting refugees in the UK." /> },
+            { node: <SplitBar key={`${key}-s`} label="Who spent UK aid in 2025" parts={[{ label: "Foreign, Commonwealth and Development Office", value: 9050, text: "£9.05bn", colour: "#0B6A8D" }, { label: "Other departments and bodies", value: 4045, text: "£4.05bn", colour: "#C88A1E" }]} note="Total £13.1 billion, 0.44% of national income, £987 million less than in 2024." /> },
+            { bars: { items: [
+              { label: "Supporting refugees in the UK", value: 2403, text: "£2.4bn", colour: "#0B6A8D" },
+              { label: "Humanitarian aid", value: 1324, text: "£1.3bn", colour: "#7B5BD6" },
+              { label: "Multisector and cross-cutting", value: 1243, text: "£1.2bn", colour: "#C88A1E" },
+            ], max: 2403, note: "The three biggest sectors of bilateral aid in 2025. Africa received 51.5% of the aid that is tied to a region." } },
+          ],
+        },
+      ];
     default:
       return [
         {
@@ -560,6 +757,21 @@ const SOURCES = [
   { label: "HM Treasury: Statement of funding policy, November 2023", url: "https://assets.publishing.service.gov.uk/media/655c909b046ed400148b9d2f/Statement_of_Funding_Policy_November_2023__FINAL_.pdf", note: "Who decides how the devolved governments spend their money and who they answer to." },
   { label: "Government Actuary's Department: report on the draft Social Security Benefits Up-rating Order 2026", url: "https://assets.publishing.service.gov.uk/media/69666e391f94f51fd079cbbc/E03471795_Un_Act_GAD_NIF_Uprating_Report_Jan26_Web_Accessible.pdf", note: "How the yearly rise is reviewed, costed and presented to Parliament, and when the Treasury pays into the National Insurance Fund." },
   { label: "Office for Budget Responsibility: a brief guide to the public finances", url: "https://obr.uk/forecasts-in-depth/brief-guides-and-explainers/public-finances/", note: "The welfare and State Pension totals." },
+  { label: "GOV.UK: Ministry of Justice, about us and our governance", url: "https://www.gov.uk/government/organisations/ministry-of-justice/about/our-governance", note: "The Departmental Board, the Executive Committee and the Investment Committee." },
+  { label: "GOV.UK: HM Courts and Tribunals Service, our governance", url: "https://www.gov.uk/government/organisations/hm-courts-and-tribunals-service/about/our-governance", note: "The board and the aims set by the Lord Chancellor, the Lady Chief Justice and the Senior President of Tribunals." },
+  { label: "GOV.UK: HM Prison and Probation Service, about us", url: "https://www.gov.uk/government/organisations/her-majestys-prison-and-probation-service/about", note: "What the service runs and what it contract-manages." },
+  { label: "GOV.UK: Legal Aid Agency, about us", url: "https://www.gov.uk/government/organisations/legal-aid-agency/about", note: "What the agency administers." },
+  { label: "GOV.UK: Homes England, about us", url: "https://www.gov.uk/government/organisations/homes-england/about", note: "What Homes England is." },
+  { label: "GOV.UK: Housing Revenue Account", url: "https://www.gov.uk/guidance/housing-revenue-account", note: "The ring-fence, the ban on a deficit and the end of the borrowing cap." },
+  { label: "GOV.UK: Local Housing Allowance rates", url: "https://www.gov.uk/guidance/local-housing-allowance", note: "How rates are used to calculate Housing Benefit." },
+  { label: "GOV.UK: Student finance for new full-time students", url: "https://www.gov.uk/student-finance/new-fulltime-students", note: "The Tuition Fee Loan maximums and who sets the fee." },
+  { label: "GOV.UK: Repaying your student loan, what you pay", url: "https://www.gov.uk/repaying-your-student-loan/what-you-pay", note: "The repayment rate, thresholds and interest." },
+  { label: "GOV.UK: Student finance on or after 1 January 2027", url: "https://www.gov.uk/student-finance-on-or-after-1-january-2027", note: "The new threshold, the 40-year write-off and the Lifelong Learning Entitlement." },
+  { label: "Office for Students: about us, and recurrent funding", url: "https://www.officeforstudents.org.uk/for-providers/finance-and-funding/recurrent-funding/", note: "How teaching grants are shared and what they cover." },
+  { label: "UK Research and Innovation: about", url: "https://www.ukri.org/who-we-are/about-uk-research-and-innovation/", note: "What UKRI is and what it includes." },
+  { label: "legislation.gov.uk: International Development (Official Development Assistance Target) Act 2015", url: "https://www.legislation.gov.uk/ukpga/2015/12/section/1", note: "The 0.7% duty." },
+  { label: "GOV.UK: Statistics on International Development, final UK aid spend 2025", url: "https://www.gov.uk/government/statistics/statistics-on-international-development-final-uk-oda-spend-2025", note: "The total, the share of national income, who spent it and how it was delivered." },
+  { label: "Independent Commission for Aid Impact: about us", url: "https://icai.independent.gov.uk/about-us/", note: "What it checks and who it reports to." },
 ];
 
 const DECISION_LEDES = {
@@ -570,6 +782,10 @@ const DECISION_LEDES = {
   roads: "Who sets what the money must achieve, who builds and looks after the roads, and what the money buys.",
   defence: "From the Secretary of State and the Defence Board, to the civil servant who answers for the money, to the four parts of Defence that spend it.",
   devolved: "The UK government sets the size of each block grant. After that, the devolved governments decide how to spend it, and answer to their own parliaments.",
+  justice: "Courts, prisons and legal aid are run by separate agencies. Follow who gets the budget, who runs each part, and who sets what they must achieve.",
+  housing: "Who decides how many homes are built, who lends the money, and who sets the rent a tenant pays.",
+  universities: "Who sets the rules for universities, who shares out the grants, who sets the fee and who repays the loan.",
+  aid: "A law sets the target, the government chooses the level, departments spend it and an independent body checks the results.",
   pensions: "Nobody applies for the State Pension rise: it is set in law each year. Follow who proposes it, who checks the cost, who approves it and where the money sits.",
 };
 
@@ -606,7 +822,7 @@ export default function FundingFlow() {
       },
     ],
     sources: SOURCES,
-    checked: "15 December 2026",
+    checked: "16 December 2026",
   };
   return <ExplainerPage {...page} />;
 }

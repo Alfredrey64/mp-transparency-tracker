@@ -126,3 +126,54 @@ export function FixedRise({ rise, start, colour, label }) {
     </figure>
   );
 }
+
+// The most a social rent can rise in a year: inflation plus one percentage point. For a weekly rent and an inflation figure you type in.
+export function RentRise({ colour, label, extra = 1, start = 100, cpi = 3 }) {
+  const [rent, setRent] = useState(String(start));
+  const [inflation, setInflation] = useState(String(cpi));
+  const idR = useId();
+  const idC = useId();
+  const r = Number.parseFloat(rent);
+  const c = Number.parseFloat(inflation);
+  const ok = Number.isFinite(r) && r > 0 && Number.isFinite(c) && c >= 0;
+  const pct = ok ? c + extra : 0;
+  const rise = ok ? (r * pct) / 100 : 0;
+  return (
+    <figure className="ffc ffc-limit" data-fixed="" style={{ "--cc": colour }} aria-label={label}>
+      <label htmlFor={idR}><span>A social rent (£ a week)</span><input id={idR} type="number" inputMode="decimal" min="0" step="1" value={rent} onChange={(e) => setRent(e.target.value)} /></label>
+      <label htmlFor={idC}><span>Inflation (CPI) for the year, in per cent</span><input id={idC} type="number" inputMode="decimal" min="0" step="0.1" value={inflation} onChange={(e) => setInflation(e.target.value)} /></label>
+      <div className="ffc-meter" aria-live="polite">
+        <span className="ffc-meter-core" style={{ flexGrow: ok ? r : 1 }}><b>{ok ? `£${r.toFixed(2)}` : "£0"}</b><small>now, a week</small></span>
+        <span className="ffc-meter-soc" style={{ flexGrow: ok ? Math.max(rise, r / 20) : 1 }}><b>{ok ? `+£${rise.toFixed(2)}` : "+£0"}</b><small>{ok ? `at most (${pct.toFixed(1)}%)` : "at most"}</small></span>
+      </div>
+      <p className="ffc-limit-sum" aria-live="polite">{ok ? `Inflation of ${c}% plus ${extra} percentage point lets a rent of £${r.toFixed(2)} rise by at most ${pct.toFixed(1)}%: £${rise.toFixed(2)} a week, taking it to £${(r + rise).toFixed(2)}. That is about £${(rise * 52).toFixed(0)} more over a year.` : "Enter a rent and an inflation figure to see the most it can rise."}</p>
+    </figure>
+  );
+}
+
+// What a graduate repays: 9% of earnings above the threshold for their loan plan. For earnings you type in.
+const PLANS = [{ key: "p1", label: "Plan 1", threshold: 26900 }, { key: "p2", label: "Plan 2", threshold: 29385 }, { key: "p4", label: "Plan 4", threshold: 33795 }, { key: "p5", label: "Plan 5", threshold: 25000 }];
+export function LoanRepay({ colour, label, rate = 9 }) {
+  const [plan, setPlan] = useState("p2");
+  const [pay, setPay] = useState("40000");
+  const id = useId();
+  const pl = PLANS.find((x) => x.key === plan);
+  const n = Number.parseFloat(pay);
+  const ok = Number.isFinite(n) && n >= 0;
+  const over = ok ? Math.max(0, n - pl.threshold) : 0;
+  const year = (over * rate) / 100;
+  const money = (v) => `£${Math.round(v).toLocaleString("en-GB")}`;
+  return (
+    <figure className="ffc ffc-limit" data-fixed="" style={{ "--cc": colour }} aria-label={label}>
+      <div className="ffc-plans" role="group" aria-label="Your student loan plan">
+        {PLANS.map((x) => <button key={x.key} type="button" aria-pressed={x.key === plan} onClick={() => setPlan(x.key)}>{x.label}</button>)}
+      </div>
+      <label htmlFor={id}><span>What you earn in a year (£)</span><input id={id} type="number" inputMode="decimal" min="0" step="500" value={pay} onChange={(e) => setPay(e.target.value)} /></label>
+      <div className="ffc-meter" aria-live="polite">
+        <span className="ffc-meter-core" style={{ flexGrow: ok ? Math.max(pl.threshold, 1) : 1 }}><b>{money(pl.threshold)}</b><small>{pl.label} threshold</small></span>
+        <span className="ffc-meter-soc" style={{ flexGrow: Math.max(over, ok ? n / 12 : 1) }}><b>{ok ? money(over) : "—"}</b><small>earned above it</small></span>
+      </div>
+      <p className="ffc-limit-sum" aria-live="polite">{ok ? (over > 0 ? `On ${money(n)} a year, ${rate}% of the ${money(over)} above the ${pl.label} threshold is ${money(year)} a year, or about ${money(year / 12)} a month.` : `On ${money(n)} a year, nothing is repaid: it is below the ${pl.label} threshold.`) : "Enter what you earn to see what is repaid."}</p>
+    </figure>
+  );
+}

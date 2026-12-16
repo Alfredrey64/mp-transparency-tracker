@@ -39,3 +39,43 @@ export function IconCoinStack({ size = 17 }) {
     </svg>
   );
 }
+
+export function IconScales({ size = 17 }) {
+  return (
+    <svg {...base} width={size} height={size}>
+      <path d="M12 4v16M8 20h8M5 7.500h14" />
+      <path d="M5 7.500 2.500 14h5zM19 7.500 16.500 14h5z" />
+      <path d="M2.500 14a2.500 2 0 0 0 5 0M16.500 14a2.500 2 0 0 0 5 0" />
+    </svg>
+  );
+}
+
+export function IconHouse({ size = 17 }) {
+  return (
+    <svg {...base} width={size} height={size}>
+      <path d="M3.500 11 12 4l8.500 7" />
+      <path d="M5.500 10v9.500h13V10" />
+      <path d="M10 19.500v-5h4v5" />
+    </svg>
+  );
+}
+
+export function IconCollege({ size = 17 }) {
+  return (
+    <svg {...base} width={size} height={size}>
+      <path d="M3 9.500 12 4l9 5.500" />
+      <path d="M5.500 10.500v6M9.800 10.500v6M14.200 10.500v6M18.500 10.500v6" />
+      <path d="M3 19.500h18M3.800 17h16.400" />
+    </svg>
+  );
+}
+
+export function IconGlobe({ size = 17 }) {
+  return (
+    <svg {...base} width={size} height={size}>
+      <circle cx="12" cy="12" r="8.500" />
+      <path d="M3.500 12h17" />
+      <path d="M12 3.500c2.500 2.400 3.800 5.300 3.800 8.500s-1.300 6.100-3.800 8.500c-2.500-2.400-3.800-5.300-3.800-8.500S9.500 5.900 12 3.500z" />
+    </svg>
+  );
+}

@@ -187,6 +187,82 @@ function Motif({ name }) {
           <Flag kind="S" x={44} y={70} /><Flag kind="W" x={130} y={70} /><Flag kind="NI" x={216} y={70} />
         </svg>
       );
+    case "justice":
+      return (
+        <svg {...base}>
+          {/* a balance: a coin lands in one pan and the beam tips, then settles again */}
+          <path d="M130 20V82" className="m-stroke" />
+          <path d="M104 86h52" className="m-stroke m-thick" />
+          <circle cx="130" cy="16" r="4.500" className="m-fill" />
+          <g className="m-beam">
+            <path d="M60 22h140" className="m-stroke m-thick" />
+            <g className="m-pan l">
+              <path d="M60 22L43 54M60 22L77 54" className="m-stroke" strokeWidth="1.600" />
+              <path d="M38 54h44a22 9 0 0 1-44 0z" className="m-fill" opacity=".75" />
+              <ellipse cx="60" cy="52" rx="10" ry="3.200" className="m-slab" /><ellipse cx="60" cy="48.500" rx="10" ry="3.200" className="m-slab m-slab-top" />
+              <g className="m-jcoin"><circle cx="60" cy="30" r="5.500" className="m-slab m-slab-top" /><text x="60" y="33" textAnchor="middle" className="m-coin-text m-coin-text-s">£</text></g>
+            </g>
+            <g className="m-pan r">
+              <path d="M200 22L183 54M200 22L217 54" className="m-stroke" strokeWidth="1.600" />
+              <path d="M178 54h44a22 9 0 0 1-44 0z" className="m-fill" opacity=".75" />
+              <rect x="190" y="41" width="20" height="13" rx="1.500" className="m-fill" opacity=".5" /><path d="M200 41v13M193 45h4M203 45h4" className="m-stroke" strokeWidth="1.200" opacity=".7" />
+            </g>
+          </g>
+        </svg>
+      );
+    case "housing":
+      return (
+        <svg {...base}>
+          {/* three homes with lit windows, and a fourth going up under a crane */}
+          <path d="M0 84h260" className="m-stroke" opacity=".4" />
+          {[[14, 26, 22], [50, 32, 28], [98, 24, 20]].map(([x, w, h], i) => (
+            <g key={x}>
+              <path d={`M${x - 3} ${84 - h}l${w / 2 + 3} -10 ${w / 2 + 3} 10z`} className="m-fill" opacity=".8" />
+              <rect x={x} y={84 - h} width={w} height={h} className="m-fill" opacity=".38" />
+              <rect x={x + w / 2 - 3} y="75" width="6" height="9" rx="1" className="m-fill" opacity=".85" />
+              <rect x={x + 3} y={84 - h + 5} width="5.500" height="5.500" className="m-win" style={{ "--d": `${i * 0.4}s` }} />
+              <rect x={x + w - 8.500} y={84 - h + 5} width="5.500" height="5.500" className="m-win" style={{ "--d": `${i * 0.4}s` }} />
+            </g>
+          ))}
+          <path d="M150 84V64l17-11 17 11v20z" className="m-stroke m-build" pathLength="1" />
+          <path d="M150 84V64l17-11 17 11v20z" className="m-fill m-built" />
+          <path d="M226 84V12M200 16h52M252 16v9" className="m-stroke" strokeWidth="2" />
+          <g className="m-hook"><path d="M208 16v26" className="m-stroke" strokeWidth="1.400" /><rect x="202" y="42" width="12" height="8" rx="1.500" className="m-fill" /></g>
+        </svg>
+      );
+    case "universities":
+      return (
+        <svg {...base}>
+          {/* a stack of books, a graduation cap thrown up and caught, and the repayment rule */}
+          <path d="M26 86h118" className="m-stroke" opacity=".4" />
+          <rect x="34" y="72" width="96" height="13" rx="2.500" className="m-fill" opacity=".75" />
+          <rect x="43" y="59" width="78" height="13" rx="2.500" className="m-fill" opacity=".55" />
+          <rect x="52" y="46" width="60" height="13" rx="2.500" className="m-fill" opacity=".4" />
+          <path d="M40 78.500h84M49 65.500h66M58 52.500h48" className="m-stroke" stroke="#fff" strokeWidth="1.200" opacity=".6" />
+          <g className="m-toss">
+            <path d="M82 14l27 9.500-27 9.500-27-9.500z" className="m-fill" />
+            <path d="M67 29v8c0 3.500 7 6 15 6s15-2.500 15-6v-8" className="m-fill" opacity=".8" />
+            <path d="M109 23.500v13" className="m-stroke" strokeWidth="1.600" /><circle cx="109" cy="38.500" r="2.400" className="m-fill" />
+          </g>
+          <path d="M162 12v72" className="m-stroke m-lane" opacity=".5" />
+          <text x="206" y="50" textAnchor="middle" className="m-text m-big">9%</text>
+          <text x="206" y="64" textAnchor="middle" className="m-text m-sm">of pay above</text>
+          <text x="206" y="74" textAnchor="middle" className="m-text m-sm">the threshold</text>
+        </svg>
+      );
+    case "aid":
+      return (
+        <svg {...base}>
+          {/* money leaving the UK for places around a globe */}
+          <circle cx="184" cy="48" r="38" className="m-fill" opacity=".1" /><circle cx="184" cy="48" r="38" className="m-ring-still" />
+          <ellipse cx="184" cy="48" rx="15" ry="38" className="m-ring-still" /><path d="M146 48h76M152 30h64M152 66h64" className="m-ring-still" />
+          <circle cx="42" cy="48" r="8" className="m-fill" opacity=".25" /><circle cx="42" cy="48" r="4" className="m-fill m-pulse" />
+          <text x="42" y="70" textAnchor="middle" className="m-text m-sm">UK</text>
+          <path d="M42 48L168 30M42 48L196 68M42 48L214 44" className="m-guide" />
+          {[[126, -18, 0], [154, 20, 0.5], [172, -4, 1]].map(([dx, dy, d], i) => <circle key={i} cx="42" cy="48" r="3.600" className="m-fly" style={{ "--dx": `${dx}px`, "--dy": `${dy}px`, animationDelay: `${d}s` }} />)}
+          {[[168, 30], [196, 68], [214, 44]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3" className="m-fill m-pulse" style={{ "--d": `${i * 0.5}s` }} />)}
+        </svg>
+      );
     default: // pensions
       return (
         <svg {...base}>

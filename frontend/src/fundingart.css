@@ -452,3 +452,32 @@
   .ffd-lad-tick { stroke-dashoffset: 0; }
   .ffd-lad-coins i { opacity: 1; position: static; display: inline-block; margin-right: 3px; }
 }
+
+/* Justice, housing, universities and overseas aid. */
+.m-beam, .m-pan { transform-origin: 130px 22px; }
+.m-pan.l { transform-origin: 60px 22px; } .m-pan.r { transform-origin: 200px 22px; }
+.ffl[data-go="1"] .m-beam { animation: fflBeam 5s ease-in-out infinite; }
+.ffl[data-go="1"] .m-pan.l { animation: fflBeamInv 5s ease-in-out infinite; } .ffl[data-go="1"] .m-pan.r { animation: fflBeamInv 5s ease-in-out infinite; }
+@keyframes fflBeam { 0%, 12% { transform: rotate(3deg); } 42%, 82% { transform: rotate(-4deg); } 100% { transform: rotate(3deg); } }
+@keyframes fflBeamInv { 0%, 12% { transform: rotate(-3deg); } 42%, 82% { transform: rotate(4deg); } 100% { transform: rotate(-3deg); } }
+.m-jcoin { opacity: 0; } .ffl[data-go="1"] .m-jcoin { animation: fflJcoin 5s ease-in infinite; }
+@keyframes fflJcoin { 0% { transform: translateY(-22px); opacity: 0; } 8% { opacity: 1; } 34% { transform: translateY(14px); opacity: 1; } 44%, 100% { transform: translateY(14px); opacity: 0; } }
+.m-build { stroke-dasharray: 1; stroke-dashoffset: 1; } .m-built { opacity: 0; }
+.ffl[data-go="1"] .m-build { animation: fflBuild 4.5s ease-in-out infinite; } .ffl[data-go="1"] .m-built { animation: fflBuilt 4.5s ease-in-out infinite; }
+@keyframes fflBuild { 0% { stroke-dashoffset: 1; } 45%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes fflBuilt { 0%, 40% { opacity: 0; } 60%, 85% { opacity: .38; } 100% { opacity: 0; } }
+.m-hook { transform-origin: 208px 16px; } .ffl[data-go="1"] .m-hook { animation: fflHook 2.6s ease-in-out infinite; } @keyframes fflHook { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+.m-toss { transform-box: fill-box; transform-origin: center; } .ffl[data-go="1"] .m-toss { animation: fflToss 2.4s ease-in-out infinite; }
+@keyframes fflToss { 0%, 100% { transform: translateY(6px) rotate(0); } 45% { transform: translateY(-8px) rotate(-14deg); } 70% { transform: translateY(-2px) rotate(8deg); } }
+.m-big { font-size: 22px; } .m-sm { font-size: 8.5px; font-weight: 700; opacity: .85; }
+.m-ring-still { fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .55; }
+@media (prefers-reduced-motion: reduce) {
+  .m-beam, .m-pan, .m-jcoin, .m-build, .m-built, .m-hook, .m-toss { animation: none !important; }
+  .m-build { stroke-dashoffset: 0; } .m-built { opacity: .38; } .m-jcoin { opacity: 0; }
+}
+
+.ffc-plans { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.ffc-plans button { padding: 7px 14px; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--cc) 40%, var(--c-hairline)); background: var(--c-paper-card); color: var(--c-ink); font: 700 13.5px/1 "Public Sans", system-ui, sans-serif; cursor: pointer; }
+.ffc-plans button[aria-pressed="true"] { background: var(--cc); border-color: var(--cc); color: #fff; }
+.ffc-plans button:focus-visible { outline: 3px solid var(--c-brand); outline-offset: 2px; }
+.ffc-limit label + label { margin-top: 10px; }

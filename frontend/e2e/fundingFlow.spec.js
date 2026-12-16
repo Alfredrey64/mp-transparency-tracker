@@ -8,7 +8,7 @@ for (const [label, size] of [["desktop", { width: 1280, height: 900 }], ["phone"
     await page.setViewportSize(size);
     await page.goto("/fundingFlow");
     const tiles = page.getByRole("group", { name: "Pick where the money is going" });
-    await expect(tiles.getByRole("button")).toHaveCount(8);
+    await expect(tiles.getByRole("button")).toHaveCount(12);
     await expect(tiles.getByRole("button", { name: /The NHS in England/ })).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator(".ffl-pipe")).toContainText("integrated care board");
     await expect(page.getByRole("heading", { name: "The NHS pound, tier by tier" })).toBeVisible();
@@ -68,7 +68,7 @@ test("every service has a 'who decides, and with what money' tour, and pressing 
   await expect(tour.locator('.ffd-lad-panel[data-on="1"]')).toContainText("long-term strategy");
   await tour.getByRole("button", { name: /Integrated care board/ }).click();
   await expect(tour.locator('.ffd-lad-panel[data-on="1"]')).toContainText("equal members of the board");
-  for (const [name, count] of [["Schools", 3], ["Councils", 3], ["Police", 3], ["Roads", 3], ["Defence", 3], ["The devolved", 2], ["Pensions", 4]]) {
+  for (const [name, count] of [["Schools", 3], ["Councils", 3], ["Police", 3], ["Roads", 3], ["Defence", 3], ["The devolved", 2], ["Pensions", 4], ["Courts", 4], ["Housing", 4], ["Universities", 5], ["Overseas", 4]]) {
     await tiles.getByRole("button", { name: new RegExp(`^${name}`) }).click();
     await expect(tour.locator(".ffd-lad-list li")).toHaveCount(count);
   }
@@ -90,4 +90,24 @@ test("the council income cards and the road aims each carry an example in a grey
     await expect(cards.locator("li > .st-step-ex")).toHaveCount(count);
     await expect(cards).toContainText(text);
   }
+});
+
+test("the four newer services each show their picture, their route and their own chapter, and the calculators work", async ({ page }) => {
+  await page.goto("/fundingFlow");
+  const tiles = page.getByRole("group", { name: "Pick where the money is going" });
+  await tiles.getByRole("button", { name: /^Courts and prisons/ }).click();
+  await expect(page.locator(".ffl-promise")).toContainText("Ministry of Justice");
+  await expect(page.getByText("The justice pound, tier by tier")).toBeVisible();
+  await tiles.getByRole("button", { name: /^Housing/ }).click();
+  const rent = page.getByLabel("A social rent (£ a week)");
+  await rent.fill("100");
+  await page.getByLabel("Inflation (CPI) for the year, in per cent").fill("3");
+  await expect(page.getByText("lets a rent of £100.00 rise by at most 4.0%")).toBeVisible();
+  await tiles.getByRole("button", { name: /^Universities/ }).click();
+  await page.getByLabel("What you earn in a year (£)").fill("40000");
+  await expect(page.getByText("is £955 a year")).toBeVisible();
+  await page.getByRole("button", { name: "Plan 5" }).click();
+  await expect(page.getByText("is £1,350 a year")).toBeVisible();
+  await tiles.getByRole("button", { name: /^Overseas aid/ }).click();
+  await expect(page.getByText("The aid pound, tier by tier")).toBeVisible();
 });
