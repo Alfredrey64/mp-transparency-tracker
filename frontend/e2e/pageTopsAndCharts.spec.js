@@ -31,6 +31,7 @@ test("the ministers' meetings page also shows the trips abroad and what they cos
   const glance = page.getByRole("region", { name: "At a glance" });
   await expect(glance).toContainText("spent on ministers' trips abroad", { timeout: 20000 });
   await expect(glance).toContainText("on RAF and chartered flights");
+  await expect(page.getByText("ministers' trips abroad: where they went")).toBeVisible();
   await expect(page.locator(".mm-item").first()).toBeVisible();
   const cost = async (n) => Number((await page.locator(".mm-item").nth(n).locator("h3 + span").innerText()).replace(/[£,]/g, ""));
   await page.getByRole("button", { name: "Most expensive first" }).click();

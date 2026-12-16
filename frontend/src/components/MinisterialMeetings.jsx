@@ -69,7 +69,9 @@ export default function MinisterialMeetings() {
         icon={IconMeeting}
         kicker="Who ministers meet"
         title="Who's getting a minister's time"
-        subtitle="Ministers have to publish who they meet outside government: companies, charities, unions and industry bodies. These are the meetings in each department's latest quarterly return."
+        subtitle={section === "trips"
+          ? "Departments also have to publish ministers' trips abroad: where they went, why, how they travelled and what the trip cost. These are the trips in each department's latest quarterly return."
+          : "Ministers have to publish who they meet outside government: companies, charities, unions and industry bodies. These are the meetings in each department's latest quarterly return."}
         maxWidth={720}
       />
       <div className="seg" role="group" aria-label="What to look at" style={{ margin: "4px 0 18px", width: "fit-content" }}>
