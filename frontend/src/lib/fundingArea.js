@@ -16,10 +16,17 @@ export function bandDFor(tax, code) {
 }
 
 const NATION = {
-  Scotland: { gov: "the Scottish Government", health: "NHS Scotland", police: "Police Scotland" },
-  Wales: { gov: "the Welsh Government", health: "NHS Wales", police: null },
-  "Northern Ireland": { gov: "the Northern Ireland Executive", health: "the health and social care service in Northern Ireland", police: "the Police Service of Northern Ireland" },
+  Scotland: { gov: "the Scottish Government", health: "NHS Scotland" },
+  Wales: { gov: "the Welsh Government", health: "NHS Wales" },
+  "Northern Ireland": { gov: "the Northern Ireland Executive", health: "Health and Social Care in Northern Ireland" },
 };
+
+// The local health board postcodes.io gives for Wales and Scotland ("Lothian" becomes "NHS Lothian"; Wales already gives the full name). Northern Ireland's field names a body that no longer exists, so it is not used.
+export function healthBoardName(r) {
+  const n = (r.nhs_ha ?? "").trim();
+  if (!n || (r.country !== "Wales" && r.country !== "Scotland")) return null;
+  return /^NHS\b/i.test(n) ? n : r.country === "Scotland" ? `NHS ${n}` : n;
+}
 
 export function areaFundingCards({ r, police, mayor, tax }) {
   const cards = [];
@@ -34,14 +41,16 @@ export function areaFundingCards({ r, police, mayor, tax }) {
     key: "council", kicker: "Your council", name: county ? `${district} and ${county}` : (district ?? "Your council"),
     text: county
       ? `Two councils cover your address: ${district} (the district) and ${county} (the county). Their money comes from government grants, business rates and council tax.`
-      : "Its money comes from government grants, business rates and council tax. It decides how much to charge, within the limits the government sets.",
+      : r.country === "Northern Ireland"
+        ? "Its money comes from rates charged on homes and businesses, and from government grants."
+        : "Its money comes from government grants, business rates and council tax. It decides how much to charge, within the limits the government sets.",
   };
   if (band) {
     council.fig = { value: money(band.last), label: `Band D council tax, ${band.year} to ${String(band.year + 1).slice(2)}: the whole bill, including the police and fire parts` };
     const diff = band.last - band.middle;
     council.more = `The middle council in England charges ${money(band.middle)}, so yours is ${money(Math.abs(diff))} ${diff >= 0 ? "above" : "below"} it.${band.before ? ` Five years ago it was ${money(band.before)}.` : ""}`;
   } else if (nation) {
-    council.more = `Council tax is set up differently in ${r.country}, and this page does not have its figures.`;
+    council.more = `Local taxes are set up differently in ${r.country}, and this page does not have their figures.`;
   }
   cards.push(council);
 
@@ -49,7 +58,8 @@ export function areaFundingCards({ r, police, mayor, tax }) {
   if (england) {
     cards.push({ key: "nhs", kicker: "Your NHS", name: r.icb ?? "Your integrated care board", text: "The integrated care board plans and pays for NHS care in your area. It gets its money from NHS England, which shares out the health budget by a formula based on how many patients are registered and how much care they need." });
   } else if (nation) {
-    cards.push({ key: "nhs", kicker: "Your NHS", name: nation.health, text: `Health is run by ${nation.gov}, which decides how to spend its block grant from the UK government. The Barnett formula sets how that grant changes.` });
+    const board = healthBoardName(r);
+    cards.push({ key: "nhs", kicker: "Your NHS", name: board ?? nation.health, text: `${board ? `${board} is your local health board. ` : ""}Health is run by ${nation.gov}, which decides how to spend its block grant from the UK government. The Barnett formula sets how that grant changes.` });
   }
 
   // The police
@@ -57,7 +67,7 @@ export function areaFundingCards({ r, police, mayor, tax }) {
     const who = police.kind === "commissioner" ? (police.person?.name ? `The police and crime commissioner is ${police.person.name}.` : "A police and crime commissioner oversees the force.")
       : police.kind === "mayor" ? (police.person?.name ? `${police.post ?? "The mayor"}, ${police.person.name}, oversees the force.` : "A mayor oversees the force.")
         : police.kind === "city" ? "The City of London has its own police force."
-          : `It answers to ${nation?.gov ?? "the devolved government"}.`;
+          : "Policing is devolved here, so it is not paid through the Home Office grant used in England and Wales.";
     const paid = england || r.country === "Wales" ? " In England and Wales a force is paid by a Home Office grant plus the police part of council tax." : "";
     cards.push({ key: "police", kicker: "Your police", name: police.force, text: `${who}${paid}` });
   }

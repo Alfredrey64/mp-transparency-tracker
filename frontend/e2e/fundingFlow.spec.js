@@ -144,3 +144,17 @@ test("each step of a 'who decides' tour has a Next button that moves to the foll
   await page.locator('.ffd-lad-panel[data-on="1"]').getByRole("button", { name: /^(Next|Back to the start):/ }).click();
   await expect(page.locator('.ffd-lad-panel[data-on="1"] h3')).toContainText("NHS England");
 });
+
+test("the postcode chapter says so plainly when the postcode is unknown or the service is down", async ({ page }) => {
+  await page.goto("/fundingFlow");
+  const box = page.getByLabel("Your postcode");
+  await box.scrollIntoViewIfNeeded();
+  await page.route("https://api.postcodes.io/postcodes/**", (route) => route.fulfill({ status: 404, json: { status: 404, error: "Postcode not found" } }));
+  await box.fill("ZZ99 9ZZ");
+  await page.getByRole("button", { name: "Show who handles the money" }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "could not find that postcode" })).toBeVisible();
+  await page.unroute("https://api.postcodes.io/postcodes/**");
+  await page.route("https://api.postcodes.io/postcodes/**", (route) => route.abort());
+  await page.getByRole("button", { name: "Show who handles the money" }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "could not be reached" })).toBeVisible();
+});

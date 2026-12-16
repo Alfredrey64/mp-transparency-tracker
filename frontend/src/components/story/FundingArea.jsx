@@ -1,5 +1,5 @@
 /** @jsxImportSource react */
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import Loading from "../Loading";
 import { policeFor, mayorFor } from "../../lib/areaReps";
 import { areaFundingCards } from "../../lib/fundingArea";
@@ -13,8 +13,9 @@ function saved() { try { return localStorage.getItem(KEY) ?? ""; } catch { retur
 
 async function lookUp(postcode) {
   const res = await fetch(`https://api.postcodes.io/postcodes/${encodeURIComponent(postcode.trim())}`);
+  if (res.status === 404 || res.status === 400) throw new Error("postcode");
   const json = await res.json();
-  if (!res.ok || json.status !== 200) throw new Error("postcode");
+  if (!res.ok || json.status !== 200) throw new TypeError("service");
   return json.result;
 }
 
@@ -22,17 +23,20 @@ export default function FundingArea({ colour }) {
   const id = useId();
   const [value, setValue] = useState(saved);
   const [state, setState] = useState({ phase: "idle" });
+  const latest = useRef(0); // only the newest lookup may update the cards
   const go = async (e) => {
     e.preventDefault();
-    if (value.trim().length < 5) { setState({ phase: "error", text: "Enter a full postcode, for example SW1A 1AA." }); return; }
+    if (value.trim().length < 5) { latest.current++; setState({ phase: "error", text: "Enter a full postcode, for example SW1A 1AA." }); return; }
+    const mine = ++latest.current;
     setState({ phase: "loading" });
     try {
       const [r, reps, tax] = await Promise.all([lookUp(value), import("../../data/representatives.json").then((m) => m.default), import("../../data/councilTaxByCouncil.json").then((m) => m.default)]);
       const police = policeFor({ pfa: r.pfa, country: r.country }, reps);
       const mayor = mayorFor({ country: r.country, districtCode: r.codes?.admin_district }, reps);
-      setState({ phase: "done", cards: areaFundingCards({ r, police, mayor, tax }) });
-    } catch {
-      setState({ phase: "error", text: "We could not find that postcode. Check it and try again." });
+      if (mine === latest.current) setState({ phase: "done", cards: areaFundingCards({ r, police, mayor, tax }) });
+    } catch (err) {
+      const missing = err instanceof Error && err.message === "postcode";
+      if (mine === latest.current) setState({ phase: "error", text: missing ? "We could not find that postcode. Check it and try again." : "The postcode service could not be reached. Check your connection and try again." });
     }
   };
   return (
