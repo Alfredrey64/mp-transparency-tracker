@@ -51,6 +51,7 @@ export const LOGO_FILES = {
   "bt-com": "png",
   "bunzl-com": "png",
   "burfordcapital-com": "png",
+  "cae-com": "png",
   "cambridgemechatronics-com": "png",
   "cameco-com": "png",
   "centrica-com": "jpg",
