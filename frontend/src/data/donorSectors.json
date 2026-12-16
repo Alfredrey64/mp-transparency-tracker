@@ -34,15 +34,11 @@
     "described": "Literary Agency"
   },
   "A.C. WORLDWIDE GROUP LTD": {
-    "sector": "Other / Uncategorised",
-    "source": "companies-house-crn",
-    "companyName": "A.C. WORLDWIDE GROUP LIMITED",
+    "sector": "Retail & Wholesale",
+    "source": "checked-by-hand",
+    "evidence": "https://find-and-update.company-information.service.gov.uk/company/01626564/persons-with-significant-control",
     "companyNumber": "04513462",
-    "sicCode": "70100",
-    "sicCodes": [
-      "70100"
-    ],
-    "companyType": "ltd"
+    "companyName": "A.C. Worldwide Group"
   },
   "ABERYSTWYTH LIBERAL ASSOCIATION LIMITED": {
     "sector": "Other / Uncategorised",
@@ -1414,15 +1410,11 @@
     "source": "donor-status"
   },
   "Community Wind Power EBT Limited": {
-    "sector": "Other / Uncategorised",
-    "source": "companies-house-crn",
-    "companyName": "COMMUNITY WIND POWER EBT LIMITED",
+    "sector": "Energy & Oil/Gas",
+    "source": "checked-by-hand",
+    "evidence": "https://cwpenergy.uk/",
     "companyNumber": "13697724",
-    "sicCode": "82990",
-    "sicCodes": [
-      "82990"
-    ],
-    "companyType": "ltd"
+    "companyName": "Community Wind Power EBT"
   },
   "Compass - Together for a Good Society Ltd": {
     "sector": "Other / Uncategorised",
@@ -1941,15 +1933,11 @@
     "described": "National newspaper in Spain"
   },
   "Eldridge Capital Management Services (UK) LTD": {
-    "sector": "Other / Uncategorised",
-    "source": "companies-house-crn",
-    "companyName": "ELDRIDGE CAPITAL MANAGEMENT SERVICES (UK) LIMITED",
+    "sector": "Finance & Banking",
+    "source": "checked-by-hand",
+    "evidence": "https://en.wikipedia.org/wiki/Eldridge_Industries",
     "companyNumber": "15958977",
-    "sicCode": "64209",
-    "sicCodes": [
-      "64209"
-    ],
-    "companyType": "ltd"
+    "companyName": "Eldridge Capital Management Services (UK)"
   },
   "Elite Mobile Ltd": {
     "sector": "Retail & Wholesale",
@@ -2611,12 +2599,11 @@
     "described": "Investment Bank"
   },
   "Good Faith Partnership LLP": {
-    "sector": "Other / Uncategorised",
-    "source": "companies-house-crn",
-    "companyName": "THE GOOD FAITH PARTNERSHIP LLP",
+    "sector": "Business & Professional Services",
+    "source": "checked-by-hand",
+    "evidence": "https://www.prca.global/organisation/prca-member-directory/37036",
     "companyNumber": "OC412989",
-    "sicCodes": [],
-    "companyType": "llp"
+    "companyName": "Good Faith Partnership"
   },
   "Good Faith Solutions Limited": {
     "sector": "Business & Professional Services",
@@ -2704,15 +2691,11 @@
     "companyType": "ltd"
   },
   "Green Britain Group Ltd": {
-    "sector": "Other / Uncategorised",
-    "source": "companies-house-crn",
-    "companyName": "GREEN BRITAIN GROUP LIMITED",
+    "sector": "Energy & Oil/Gas",
+    "source": "checked-by-hand",
+    "evidence": "https://en.wikipedia.org/wiki/Ecotricity",
     "companyNumber": "12456925",
-    "sicCode": "70100",
-    "sicCodes": [
-      "70100"
-    ],
-    "companyType": "ltd"
+    "companyName": "Green Britain Group"
   },
   "Green Catalysis Ltd": {
     "sector": "Business & Professional Services",
@@ -3167,15 +3150,11 @@
     "companyType": "ltd"
   },
   "Investors in Private Capital": {
-    "sector": "Other / Uncategorised",
-    "source": "companies-house-crn",
-    "companyName": "INVESTORS IN PRIVATE CAPITAL LIMITED",
+    "sector": "Finance & Banking",
+    "source": "checked-by-hand",
+    "evidence": "https://www.desmog.com/2026/10/12/who-funds-reform-uk-the-business-interests-of-nigel-farage-major-donors/",
     "companyNumber": "05204672",
-    "sicCode": "82990",
-    "sicCodes": [
-      "82990"
-    ],
-    "companyType": "ltd"
+    "companyName": "Investors In Private Capital"
   },
   "IPGL Ltd": {
     "sector": "Finance & Banking",
@@ -5161,17 +5140,11 @@
     "companyType": "ltd"
   },
   "Renewable Energy Partnerships Ltd": {
-    "sector": "Other / Uncategorised",
-    "source": "companies-house-crn",
-    "companyName": "RENEWABLE ENERGY PARTNERSHIPS LIMITED",
+    "sector": "Energy & Oil/Gas",
+    "source": "checked-by-hand",
+    "evidence": "https://find-and-update.company-information.service.gov.uk/company/04599328",
     "companyNumber": "04599328",
-    "sicCode": "42220",
-    "sicCodes": [
-      "42220",
-      "70229",
-      "91012"
-    ],
-    "companyType": "ltd"
+    "companyName": "Renewable Energy Partnerships"
   },
   "Reset Tech UK": {
     "sector": "Other / Uncategorised",

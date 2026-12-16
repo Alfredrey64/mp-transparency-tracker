@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-14T20:13:46.510Z",
-  "succeededCount": 63,
-  "totalCount": 64,
+  "generatedAt": "2026-12-16T00:04:23.714Z",
+  "succeededCount": 65,
+  "totalCount": 65,
   "sources": [
     {
       "label": "Financial interests",
@@ -157,7 +157,7 @@
     },
     {
       "label": "Statutory instruments",
-      "succeeded": false
+      "succeeded": true
     },
     {
       "label": "Backbench bills and early day motions",
@@ -217,6 +217,10 @@
     },
     {
       "label": "Ministers' interests (GOV.UK list)",
+      "succeeded": true
+    },
+    {
+      "label": "Ministers' meetings and trips abroad (departments' returns)",
       "succeeded": true
     },
     {
