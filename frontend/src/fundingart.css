@@ -385,14 +385,14 @@
 .ffd-lad-list li { position: relative; display: flex; flex-direction: column; align-items: stretch; }
 .ffd-lad-list li:not(:last-child) { flex: 1 1 0; }
 .ffd-lad-list li:last-child { flex: 1 1 0; }
-.ffd-lad-list button { flex: 1 1 auto; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 12px; border-radius: 14px; border: 1.5px solid color-mix(in srgb, var(--cc) 22%, var(--c-hairline)); background: var(--c-paper-card); color: var(--c-ink); text-align: left; cursor: pointer; transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s var(--ease-out); }
+.ffd-lad-list button { flex: 1 1 auto; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 14px 8px 12px; border-radius: 16px; border: 1.5px solid color-mix(in srgb, var(--cc) 26%, var(--c-hairline)); border-left: 6px solid color-mix(in srgb, var(--cc) 45%, var(--c-hairline)); background: linear-gradient(100deg, color-mix(in srgb, var(--cc) 10%, var(--c-paper-card)), color-mix(in srgb, var(--cc) 3%, var(--c-paper-card))); color: var(--c-ink); text-align: left; cursor: pointer; transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s var(--ease-out); }
 .ffd-lad-list button:hover { border-color: var(--cc); }
 .ffd-lad-list button:focus-visible { outline: 3px solid var(--c-brand); outline-offset: 2px; }
-.ffd-lad-list li[data-on="1"] button { background: color-mix(in srgb, var(--cc) 12%, var(--c-paper-card)); border-color: var(--cc); box-shadow: 0 6px 18px color-mix(in srgb, var(--cc) 22%, transparent); transform: translateX(4px); }
+.ffd-lad-list li[data-on="1"] button { background: linear-gradient(100deg, color-mix(in srgb, var(--cc) 24%, var(--c-paper-card)), color-mix(in srgb, var(--cc) 9%, var(--c-paper-card))); border-color: var(--cc); box-shadow: 0 6px 18px color-mix(in srgb, var(--cc) 22%, transparent); transform: translateX(4px); }
 .ffd-lad-n { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--cc) 14%, var(--c-paper-card)); color: var(--cc); font: 800 14px/1 "Public Sans", system-ui, sans-serif; transition: background-color 0.3s ease, color 0.3s ease; }
 .ffd-lad-list li[data-on="1"] .ffd-lad-n { background: var(--cc); color: #fff; }
 .ffd-lad-t { display: grid; gap: 2px; min-width: 0; }
-.ffd-lad-t b { font: 700 14.5px/1.25 "Figures", "Newsreader", Georgia, serif; }
+.ffd-lad-t b { font: 700 15.5px/1.25 "Figures", "Newsreader", Georgia, serif; }
 .ffd-lad-t small { font: 500 12px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .ffd-lad-pipe { position: relative; display: block; flex: none; height: 26px; }
 .ffd-lad-pipe i { left: calc(50% - 17px); } .ffd-lad-pipe i:nth-child(2) { left: calc(50% + 2px); }
@@ -404,17 +404,22 @@
 .ffd-lad-panel[data-on="1"] { opacity: 1; visibility: visible; transition: opacity 0.35s ease; }
 .ffd-lad-panel h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font: 800 clamp(18px, 2vw, 22px)/1.2 "Figures", "Newsreader", Georgia, serif; color: color-mix(in srgb, var(--cc) 80%, var(--c-ink)); }
 .ffd-lad-panel h3 span { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--cc); color: #fff; font: 800 14px/1 "Public Sans", system-ui, sans-serif; }
-.ffd-lad-panel dl { display: grid; grid-auto-rows: 1fr; flex: 1 1 auto; gap: 10px; margin: 0; }
+.ffd-lad-panel dl { display: flex; flex-direction: column; flex: 1 1 auto; gap: 10px; margin: 0; }
+.ffd-lad-next { align-self: stretch; display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin: 12px 0 0; padding: 12px 6px 0; border: 0; border-top: 1.5px dashed color-mix(in srgb, var(--cc) 35%, var(--c-hairline)); background: none; color: color-mix(in srgb, var(--cc) 85%, var(--c-ink)); font: 800 14px/1.3 "Public Sans", system-ui, sans-serif; cursor: pointer; text-align: right; }
+.ffd-lad-next b { font-family: "Figures", "Newsreader", Georgia, serif; font-size: 15.5px; }
+.ffd-lad-next svg { flex: none; width: 20px; height: 20px; transition: transform 0.2s var(--ease-out); }
+.ffd-lad-next:hover svg { transform: translateX(4px); }
+.ffd-lad-next:focus-visible { outline: 3px solid var(--c-brand); outline-offset: 2px; border-radius: 8px; }
 .ffd-lad-where { display: inline-flex; gap: 5px; margin-left: auto; padding-left: 12px; }
 .ffd-lad-where i { width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--cc) 20%, transparent); }
 .ffd-lad-where i[data-past="1"] { background: color-mix(in srgb, var(--cc) 55%, transparent); }
 .ffd-lad-where i[data-at="1"] { background: var(--cc); transform: scale(1.35); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cc) 25%, transparent); }
-.ffd-lad-row { --k: #4A6FA5; display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 4px 14px; align-items: center; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--k) 7%, var(--c-paper-card)); border-left: 5px solid var(--k); }
+.ffd-lad-row { --k: #4A6FA5; position: relative; flex: 1 1 0; min-height: 80px; max-height: 170px; display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 4px 18px; align-items: center; padding: 12px 18px 12px 16px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--k) 30%, var(--c-hairline)); border-left: 6px solid var(--k); background: linear-gradient(100deg, color-mix(in srgb, var(--k) 19%, var(--c-paper-card)) 0%, color-mix(in srgb, var(--k) 8%, var(--c-paper-card)) 62%, var(--c-paper-card) 100%); box-shadow: 0 6px 14px -12px color-mix(in srgb, var(--k) 70%, transparent); }
 .ffd-lad-who { --k: #4A6FA5; } .ffd-lad-decides { --k: #7A5BA6; } .ffd-lad-money { --k: #C88A1E; } .ffd-lad-why { --k: #2E8B6E; } .ffd-lad-how { --k: #C2603A; } .ffd-lad-checks { --k: #B03A5B; }
-.ffd-lad-row dt { display: flex; align-items: center; gap: 10px; font: 800 13px/1.3 "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--k) 70%, var(--c-ink)); }
-.ffd-lad-ic { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--k); color: #fff; box-shadow: 0 4px 10px -4px color-mix(in srgb, var(--k) 80%, transparent); }
-.ffd-lad-ic svg { width: 19px; height: 19px; display: block; }
-.ffd-lad-row dd { margin: 0; font: 400 14px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.ffd-lad-row dt { display: flex; align-items: center; gap: 12px; font: 800 14px/1.3 "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--k) 70%, var(--c-ink)); }
+.ffd-lad-ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--k); color: #fff; box-shadow: 0 0 0 4px color-mix(in srgb, var(--k) 20%, transparent), 0 6px 12px -5px color-mix(in srgb, var(--k) 80%, transparent); }
+.ffd-lad-ic svg { width: 21px; height: 21px; display: block; }
+.ffd-lad-row dd { margin: 0; font: 400 15px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .ffd-lad-spin { animation: ffdLadSpin 3.2s ease-in-out infinite; } @keyframes ffdLadSpin { 0%, 55% { transform: rotateY(0); } 80%, 100% { transform: rotateY(360deg); } }
 .ffd-lad-tick { stroke-dasharray: 12; stroke-dashoffset: 12; } .ffd-lad-panel[data-on="1"] .ffd-lad-tick { animation: ffdLadTick 2.4s ease-out 1.2s infinite; } @keyframes ffdLadTick { 0% { stroke-dashoffset: 12; } 25%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 12; } }
 .ffd-lad-panel[data-on="1"] .ffd-lad-ic { animation: ffdLadPop 0.5s var(--ease-out) both; animation-delay: calc(var(--r) * 0.16s + 0.1s); }
@@ -440,7 +445,7 @@
   .ffd-lad-t small { display: none; }
   .ffd-lad-list li[data-on="1"] button { transform: none; }
   .ffd-lad-row { grid-template-columns: 1fr; }
-  .ffd-lad-panel dl { grid-auto-rows: auto; flex: none; }
+  .ffd-lad-panel dl { flex: none; } .ffd-lad-row { flex: none; min-height: 0; max-height: none; }
   .ffd-lad-panels { height: auto; display: block; }
   .ffd-lad-panel { display: none; padding-bottom: 18px; }
   .ffd-lad-panel[data-on="1"] { display: flex; }
@@ -501,3 +506,4 @@
 .ffd-area-fig small { font: 500 12.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .ffd-area-cards p { margin: 0; font: 400 14px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink); overflow-wrap: anywhere; }
 .ffd-area-more { color: var(--c-ink-soft) !important; }
+.ffd-lad-list li[data-done="1"] button { border-left-color: var(--cc); }

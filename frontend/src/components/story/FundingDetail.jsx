@@ -219,6 +219,10 @@ export function DecisionLadder({ levels, colour, label, note }) {
                   </div>
                 ))}
               </dl>
+              <button type="button" className="ffd-lad-next" tabIndex={i === st.step ? 0 : -1} onClick={() => st.pick(i < levels.length - 1 ? i + 1 : 0)}>
+                {i < levels.length - 1 ? <>Next: <b>{levels[i + 1].name}</b></> : <>Back to the start: <b>{levels[0].name}</b></>}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </button>
             </section>
           ))}
           <span className="ffd-lad-timer" key={st.step} aria-hidden="true" />

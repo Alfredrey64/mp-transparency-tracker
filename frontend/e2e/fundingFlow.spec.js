@@ -133,3 +133,14 @@ test("a postcode shows the council, NHS board and police force that handle the m
   await expect(cards).toContainText("Metropolitan Police");
   await expect(cards).toContainText("Band D council tax");
 });
+
+test("each step of a 'who decides' tour has a Next button that moves to the following body, and the last one goes back to the start", async ({ page }) => {
+  await page.goto("/fundingFlow");
+  const on = page.locator('.ffd-lad-panel[data-on="1"]');
+  await expect(on.locator("h3")).toContainText("NHS England");
+  await on.getByRole("button", { name: /^Next:/ }).click();
+  await expect(page.locator('.ffd-lad-panel[data-on="1"] h3')).toContainText("Integrated care board");
+  for (let i = 0; i < 2; i++) await page.locator('.ffd-lad-panel[data-on="1"]').getByRole("button", { name: /^(Next|Back to the start):/ }).click();
+  await page.locator('.ffd-lad-panel[data-on="1"]').getByRole("button", { name: /^(Next|Back to the start):/ }).click();
+  await expect(page.locator('.ffd-lad-panel[data-on="1"] h3')).toContainText("NHS England");
+});
