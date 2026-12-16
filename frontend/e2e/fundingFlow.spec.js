@@ -111,3 +111,25 @@ test("the four newer services each show their picture, their route and their own
   await tiles.getByRole("button", { name: /^Overseas aid/ }).click();
   await expect(page.getByText("The aid pound, tier by tier")).toBeVisible();
 });
+
+test("the last chapter shows where the government's money comes from, worked out from the latest official figures", async ({ page }) => {
+  await page.goto("/fundingFlow");
+  const chapter = page.locator(".st-facts", { hasText: "Collected" });
+  await expect(chapter).toContainText("Spent", { timeout: 20000 });
+  await expect(chapter).toContainText(/£[\d,]+bn/);
+  await expect(page.getByText("Income tax", { exact: true }).last()).toBeVisible();
+});
+
+test("a postcode shows the council, NHS board and police force that handle the money there", async ({ page }) => {
+  await page.route("https://api.postcodes.io/postcodes/**", (route) => route.fulfill({ json: { status: 200, result: { country: "England", admin_district: "Westminster", admin_county: null, icb: "NHS North West London Integrated Care Board", pfa: "Metropolitan Police", region: "London", codes: { admin_district: "E09000033" } } } }));
+  await page.goto("/fundingFlow");
+  const box = page.getByLabel("Your postcode");
+  await box.scrollIntoViewIfNeeded();
+  await box.fill("SW1A 1AA");
+  await page.getByRole("button", { name: "Show who handles the money" }).click();
+  const cards = page.locator(".ffd-area-cards");
+  await expect(cards).toContainText("Westminster");
+  await expect(cards).toContainText("NHS North West London Integrated Care Board");
+  await expect(cards).toContainText("Metropolitan Police");
+  await expect(cards).toContainText("Band D council tax");
+});

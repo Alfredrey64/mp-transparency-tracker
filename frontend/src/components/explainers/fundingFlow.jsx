@@ -1,10 +1,13 @@
 /** @jsxImportSource react */
-import { useState } from "react";
+import { Suspense, lazy, useState } from "react";
+import Loading from "../Loading";
 import ExplainerPage from "../story/ExplainerPage";
 import FundingLead from "../story/FundingLead";
 import { NhsShares, BarnettCalc } from "../story/FundingArt";
 import { YearBars, SplitBar, RateRise, PerPupil, CouncilLimits, FixedRise, RentRise, LoanRepay } from "../story/FundingCharts";
 import { Cascade, TownNeed, SchoolBudget, BarnettChain, DecisionLadder } from "../story/FundingDetail";
+import FundingMoneyIn from "../story/FundingMoneyIn";
+const FundingArea = lazy(() => import("../story/FundingArea"));
 import { DECISIONS } from "./fundingDecisions";
 import { IconCoin, IconHealth, IconMortarboard, IconCouncil, IconDevolved } from "../icons";
 import { IconBeacon, IconJet, IconRoad, IconCoinStack, IconScales, IconHouse, IconCollege, IconGlobe } from "../story/fundingIcons";
@@ -757,6 +760,7 @@ const SOURCES = [
   { label: "HM Treasury: Statement of funding policy, November 2023", url: "https://assets.publishing.service.gov.uk/media/655c909b046ed400148b9d2f/Statement_of_Funding_Policy_November_2023__FINAL_.pdf", note: "Who decides how the devolved governments spend their money and who they answer to." },
   { label: "Government Actuary's Department: report on the draft Social Security Benefits Up-rating Order 2026", url: "https://assets.publishing.service.gov.uk/media/69666e391f94f51fd079cbbc/E03471795_Un_Act_GAD_NIF_Uprating_Report_Jan26_Web_Accessible.pdf", note: "How the yearly rise is reviewed, costed and presented to Parliament, and when the Treasury pays into the National Insurance Fund." },
   { label: "Office for Budget Responsibility: a brief guide to the public finances", url: "https://obr.uk/forecasts-in-depth/brief-guides-and-explainers/public-finances/", note: "The welfare and State Pension totals." },
+  { label: "Office for National Statistics: public sector finances", url: "https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance", note: "The monthly receipts and spending in the 'Where the Treasury's money comes from' chapter, taken from the series the Taxes pages use." },
   { label: "GOV.UK: Ministry of Justice, about us and our governance", url: "https://www.gov.uk/government/organisations/ministry-of-justice/about/our-governance", note: "The Departmental Board, the Executive Committee and the Investment Committee." },
   { label: "GOV.UK: HM Courts and Tribunals Service, our governance", url: "https://www.gov.uk/government/organisations/hm-courts-and-tribunals-service/about/our-governance", note: "The board and the aims set by the Lord Chancellor, the Lady Chief Justice and the Senior President of Tribunals." },
   { label: "GOV.UK: HM Prison and Probation Service, about us", url: "https://www.gov.uk/government/organisations/her-majestys-prison-and-probation-service/about", note: "What the service runs and what it contract-manages." },
@@ -808,6 +812,21 @@ export default function FundingFlow() {
         blocks: [{ node: <DecisionLadder key={key} colour={route.colour} levels={DECISIONS[key]} label={`Who decides about ${route.label}, and with what money: ${DECISIONS[key].map((l) => l.name).join(", then ")}`} note="Each body is described from the official page or law it comes from, listed under Sources." /> }],
       },
       ...chaptersFor(key).slice(1),
+      {
+        title: "Who handles the money where you live",
+        lede: "Every service on this page reaches you through a local body. Type your postcode to see which council, NHS board and police force cover it, and who answers for each.",
+        colour: route.colour,
+        blocks: [{ node: <Suspense fallback={<div style={{ minHeight: 160 }}><Loading compact /></div>}><FundingArea colour={route.colour} /></Suspense> }],
+      },
+      {
+        title: "Where the Treasury's money comes from",
+        lede: "Every budget on this page is paid for by what the government collects, plus what it borrows. This is the last twelve months, from the latest official figures.",
+        colour: route.colour,
+        blocks: [
+          { node: <FundingMoneyIn key={`${key}-in`} colour={route.colour} /> },
+          { note: "Income tax and National Insurance are both taken from pay. VAT is the tax on most things people buy. Corporation tax is the tax on company profits. The page for each is under Taxes." },
+        ],
+      },
       {
         title: "Keep following the money",
         lede: "This page shows the routes. These pages show the amounts.",
