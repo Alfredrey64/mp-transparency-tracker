@@ -21,7 +21,7 @@ export const smallTitle = { fontFamily: FONT_BODY, fontSize: 13, fontWeight: 700
 
 export const pillStyle = (on) => ({
   fontFamily: FONT_BODY, fontSize: 13.5, fontWeight: on ? 700 : 600, padding: "7px 14px", borderRadius: 8, cursor: "pointer",
-  border: `1px solid ${on ? "color-mix(in srgb, var(--page-accent, var(--c-brand)) 80%, #000)" : COLORS.hairline}`, background: on ? "color-mix(in srgb, var(--page-accent, var(--c-brand)) 80%, #000)" : "transparent", color: on ? "#fff" : COLORS.inkSoft,
+  border: `1px solid ${on ? "color-mix(in srgb, var(--page-accent, var(--c-brand)) 72%, #000)" : COLORS.hairline}`, background: on ? "color-mix(in srgb, var(--page-accent, var(--c-brand)) 72%, #000)" : "transparent", color: on ? "#fff" : COLORS.inkSoft,
   transition: "background 0.15s, color 0.15s, border-color 0.15s",
 });
 
