@@ -17,7 +17,8 @@ for (const theme of ["light", "dark"]) {
       await page.waitForTimeout(300);
       const low = await page.evaluate(() => {
         const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
-        const parse = (s) => { const m = (s.match(/[\d.]+/g) || []).map(Number); return s.startsWith("color(") ? [m[0] * 255, m[1] * 255, m[2] * 255, m[3] ?? 1] : m; };
+        const cv = document.createElement("canvas"); cv.width = cv.height = 1; const cx = cv.getContext("2d", { willReadFrequently: true });
+        const parse = (s) => { cx.clearRect(0, 0, 1, 1); cx.fillStyle = "#000"; cx.fillStyle = s; cx.fillRect(0, 0, 1, 1); const d = cx.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
         const bgOf = (el) => { let e = el; while (e) { const cs = getComputedStyle(e); if (cs.backgroundImage !== "none") return null; const m = parse(cs.backgroundColor); if (m.length >= 3 && (m[3] ?? 1) > 0.9) return m.slice(0, 3); e = e.parentElement; } return null; };
         const out = [];
         const w = document.createTreeWalker(document.querySelector("main") ?? document.body, NodeFilter.SHOW_TEXT);

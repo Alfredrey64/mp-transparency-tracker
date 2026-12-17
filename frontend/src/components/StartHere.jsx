@@ -43,7 +43,7 @@ function Step({ n, title, children }) {
     >
       <div
         style={{
-          width: 40, height: 40, borderRadius: "50%", background: c, boxShadow: `0 0 0 5px color-mix(in srgb, ${c} 20%, transparent)`,
+          width: 40, height: 40, borderRadius: "50%", background: `color-mix(in srgb, ${c} 82%, #000)`, boxShadow: `0 0 0 5px color-mix(in srgb, ${c} 20%, transparent)`,
           display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT_DISPLAY, fontSize: 19, fontWeight: 700, color: "#fff", textBox: "trim-both cap alphabetic",
         }}
       >

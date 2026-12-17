@@ -17,7 +17,7 @@
 .sp-name { font: 700 16px/1.25 var(--font-body, "Public Sans", system-ui, sans-serif); }
 .sp-val { display: contents; }
 .sp-val b { justify-self: end; font: 700 18px/1.1 var(--font-display, "Newsreader", Georgia, serif); font-variant-numeric: lining-nums tabular-nums; }
-.sp-val small { min-width: 46px; text-align: center; padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, var(--c) 13%, transparent); color: color-mix(in srgb, var(--c) 70%, var(--c-ink)); font: 800 12.5px/1.2 var(--font-body, "Public Sans", system-ui, sans-serif); font-variant-numeric: tabular-nums; }
+.sp-val small { min-width: 46px; text-align: center; padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, var(--c) 13%, transparent); color: color-mix(in srgb, var(--c) 52%, var(--c-ink)); font: 800 12.5px/1.2 var(--font-body, "Public Sans", system-ui, sans-serif); font-variant-numeric: tabular-nums; }
 .sp-chev { width: 9px; height: 9px; border-right: 2.5px solid var(--c-ink-soft); border-bottom: 2.5px solid var(--c-ink-soft); transform: rotate(45deg); transition: transform 0.25s var(--ease-out, ease-out); margin: 0 4px 3px 2px; }
 .sp-row[data-open="1"] .sp-chev { transform: rotate(-135deg) translate(-2px, -2px); }
 /* The track is the whole; the bar is this slice's share of it, the same share the ring shows. */

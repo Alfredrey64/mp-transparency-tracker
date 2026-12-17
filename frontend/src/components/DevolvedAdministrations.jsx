@@ -91,7 +91,7 @@ function Leader({ holder }) {
     <div style={{ display: "flex", alignItems: "center", gap: 14, minWidth: 0 }}>
       {photo}
       <div style={{ minWidth: 0 }}>
-        <div style={{ fontFamily: FONT_BODY, fontSize: 12.5, fontWeight: 700, color: ring }}>{holder.role}</div>
+        <div style={{ fontFamily: FONT_BODY, fontSize: 12.5, fontWeight: 700, color: `color-mix(in srgb, ${ring} 40%, var(--c-ink))` }}>{holder.role}</div>
         <div style={{ fontFamily: FONT_DISPLAY, fontSize: 19, fontWeight: 700, color: COLORS.ink, lineHeight: 1.2 }}>{holder.name}</div>
         <div style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft, marginTop: 2 }}>{holder.party}, in post since {holder.since}</div>
       </div>
