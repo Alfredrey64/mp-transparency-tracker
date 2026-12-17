@@ -137,7 +137,7 @@ export default function ElectionsExplained({ onOpen }) {
         <h3 style={h3}>It has happened in real elections</h3>
         <Examples />
         <p style={{ ...para, fontSize: 13.5, marginTop: 10 }}>
-          Supporters of first past the post say it gives clear results and one local MP for each area. Critics say it leaves many votes without a voice. Scotland, Wales and Northern Ireland elect their own parliaments in other ways: see <button type="button" onClick={() => onOpen("devolved")} style={{ all: "unset", cursor: "pointer", color: COLORS.ink, fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>Devolved elections</button>.
+          Supporters of first past the post say it gives clear results and one local MP for each area. Critics say it leaves many votes without a voice. Scotland, Wales and Northern Ireland elect their own parliaments in other ways: see <button type="button" onClick={() => onOpen("devolved")} className="ring-after-unset" style={{ all: "unset", cursor: "pointer", color: COLORS.ink, fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>Devolved elections</button>.
         </p>
       </Reveal>
 
@@ -160,7 +160,7 @@ export default function ElectionsExplained({ onOpen }) {
           <li><strong>2010.</strong> The Conservatives were the largest party, 20 seats short. They formed a coalition with the Liberal Democrats, the first since the Second World War.</li>
           <li><strong>2017.</strong> The Conservatives lost their majority. They stayed in government as a minority, with a deal under which the DUP's ten MPs backed them on key votes.</li>
         </ul>
-        <p style={{ ...para, fontSize: 13.5, marginTop: 10 }}>See <button type="button" onClick={() => onOpen("history", "1974a")} style={{ all: "unset", cursor: "pointer", color: COLORS.ink, fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>February 1974</button>, <button type="button" onClick={() => onOpen("history", "2010")} style={{ all: "unset", cursor: "pointer", color: COLORS.ink, fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>2010</button> and <button type="button" onClick={() => onOpen("history", "2017")} style={{ all: "unset", cursor: "pointer", color: COLORS.ink, fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>2017</button> in Past elections.</p>
+        <p style={{ ...para, fontSize: 13.5, marginTop: 10 }}>See <button type="button" onClick={() => onOpen("history", "1974a")} className="ring-after-unset" style={{ all: "unset", cursor: "pointer", color: COLORS.ink, fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>February 1974</button>, <button type="button" onClick={() => onOpen("history", "2010")} className="ring-after-unset" style={{ all: "unset", cursor: "pointer", color: COLORS.ink, fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>2010</button> and <button type="button" onClick={() => onOpen("history", "2017")} className="ring-after-unset" style={{ all: "unset", cursor: "pointer", color: COLORS.ink, fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>2017</button> in Past elections.</p>
       </Reveal>
 
       <Reveal as="section" aria-labelledby="h-ex-faq" style={{ ...card, marginTop: 18 }}>
