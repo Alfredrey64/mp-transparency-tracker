@@ -157,6 +157,7 @@
 .st-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; margin: 0; }
 .st-facts > div { padding: 20px 20px 18px 26px; border-radius: 16px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1), inset 5px 0 0 var(--tc); }
 .st-facts dt { font: 700 13.5px/1.35 "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--tc) 75%, var(--c-ink)); }
+[data-theme="dark"] .st-facts dt, [data-theme="dark"] .st-bars li b { color: color-mix(in srgb, var(--tc) 50%, var(--c-ink)); }
 .st-facts dd { margin: 4px 0 0; }
 .st-v { display: block; font: 700 clamp(38px, 5vw, 58px)/1.05 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
 /* Every figure in a row is one size, chosen so the longest fits its card on one line, so a long figure never wraps and leaves the others floating above a gap. */
@@ -180,6 +181,7 @@
 .st-sources a { padding-block: 3px; }
 .st-sources li { display: grid; gap: 2px; padding: 12px 16px; border-radius: 16px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); }
 .st-sources a { font: 700 15px/1.4 "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, #1E4FB8 85%, var(--c-ink)); overflow-wrap: anywhere; }
+[data-theme="dark"] .st-sources a { color: var(--c-brand); }
 .st-sources span { font: 400 14px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 /* On a phone the value column may take at most 55% of the row and wrap, so a long value ("19.3 per 100,000 (similar: 10.2)") cannot squeeze the name to nothing and print over it. */
 @media (max-width: 760px) { .st-bars li { grid-template-columns: minmax(0, 1fr) fit-content(55%); } .st-bars li > b { white-space: normal; } .st-bars-track { grid-column: 1 / -1; order: 3; } .st-compare { grid-template-columns: minmax(0, 1fr); } }
@@ -1607,9 +1609,9 @@ html[data-calm] .st-rich li, html[data-calm] .st-rich .st-card-icon { transition
 }
 
 /* A light grey box under a step with a real-world example: attached to the foot of the step's card. */
-.st-step-ex { grid-column: 2; margin: 10px 0 0; padding: 10px 14px; border-radius: 10px; background: #EEF0F2; }
-.st-step-ex span { display: block; margin-bottom: 2px; font: 800 12px/1.3 "Public Sans", system-ui, sans-serif; color: #5A6472; }
-.st-step-ex p { margin: 0; font: 400 14px/1.55 "Public Sans", system-ui, sans-serif; color: #2B3340; }
+.st-step-ex { grid-column: 2; margin: 10px 0 0; padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--c-ink) 7%, var(--c-paper-card)); }
+.st-step-ex span { display: block; margin-bottom: 2px; font: 800 12px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.st-step-ex p { margin: 0; font: 400 14px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .st[data-look="vivid"] .st-steps li:has(.st-step-ex) { padding-bottom: 0; overflow: hidden; }
 .st[data-look="vivid"] .st-step-ex { grid-column: 1 / -1; margin: 6px -20px 0 -16px; padding: 12px 20px 14px calc(16px + 44px + 16px); border-radius: 0; border-top: 1px solid var(--c-hairline); }
 @media (max-width: 560px) { .st[data-look="vivid"] .st-step-ex { padding-left: 16px; } }
@@ -1621,7 +1623,7 @@ html[data-calm] .st-rich li, html[data-calm] .st-rich .st-card-icon { transition
 .st[data-look] .st-cards:not(.st-rich) li:has(> .st-step-ex), .st-cards:not(.st-rich) li:has(> .st-step-ex) { display: flex; flex-direction: column; align-items: stretch; overflow: hidden; padding-bottom: 0; }
 .st[data-look] .st-cards:not(.st-rich) li > .st-step-ex, .st-cards:not(.st-rich) li > .st-step-ex { grid-column: auto; margin: auto -22px 0 -26px; padding: 12px 22px 14px 26px; border-radius: 0; border-top: 1px solid var(--c-hairline); }
 .st[data-look] .st-cards:not(.st-rich) li:has(> .st-step-ex) > p:not(.st-step-ex p) { margin-bottom: 14px; }
-.st-cards li > .st-step-ex p { font-size: 13.5px; line-height: 1.55; padding: 0; color: #2B3340; }
+.st-cards li > .st-step-ex p { font-size: 13.5px; line-height: 1.55; padding: 0; color: var(--c-ink); }
 .st-rich li:has(> .st-step-ex), .st[data-look] .st-rich li:has(> .st-step-ex) { grid-template-rows: auto 1fr auto; overflow: hidden; }
 .st-rich li > .st-step-ex, .st[data-look] .st-rich li > .st-step-ex { grid-area: 3 / 1 / 4 / 3; margin: 0; padding: 12px 20px 14px; }
-.st[data-look] .st-rich li > .st-step-ex p { grid-area: auto; padding: 0; color: #2B3340; }
+.st[data-look] .st-rich li > .st-step-ex p { grid-area: auto; padding: 0; color: var(--c-ink); }

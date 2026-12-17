@@ -5,7 +5,7 @@
 .hubtabs ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .hubtabs-tab { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--c-hairline); background: var(--c-paper); color: var(--c-ink); font: 600 14px "Public Sans", system-ui, sans-serif; text-decoration: none; }
 .hubtabs-tab:hover { border-color: var(--hc); background: color-mix(in srgb, var(--hc) 8%, var(--c-paper)); }
-.hubtabs-tab[aria-current="page"] { background: var(--hc); border-color: var(--hc); color: #fff; }
+.hubtabs-tab[aria-current="page"] { background: color-mix(in srgb, var(--hc) 62%, #000); border-color: color-mix(in srgb, var(--hc) 62%, #000); color: #fff; }
 /* On a phone the tabs wrap onto a second or third line under the group's name, so every tab is on screen and nothing has to be scrolled to. The row is held to the width of the screen. */
 @media (max-width: 640px) {
   .hubtabs { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 8px; min-width: 0; }

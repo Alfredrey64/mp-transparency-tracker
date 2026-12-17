@@ -389,7 +389,7 @@
 .ffd-lad-list button:hover { border-color: var(--cc); }
 .ffd-lad-list button:focus-visible { outline: 3px solid var(--c-brand); outline-offset: 2px; }
 .ffd-lad-list li[data-on="1"] button { background: linear-gradient(100deg, color-mix(in srgb, var(--cc) 24%, var(--c-paper-card)), color-mix(in srgb, var(--cc) 9%, var(--c-paper-card))); border-color: var(--cc); box-shadow: 0 6px 18px color-mix(in srgb, var(--cc) 22%, transparent); transform: translateX(4px); }
-.ffd-lad-n { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--cc) 14%, var(--c-paper-card)); color: var(--cc); font: 800 14px/1 "Public Sans", system-ui, sans-serif; transition: background-color 0.3s ease, color 0.3s ease; }
+.ffd-lad-n { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--cc) 14%, var(--c-paper-card)); color: color-mix(in srgb, var(--cc) 55%, var(--c-ink)); font: 800 14px/1 "Public Sans", system-ui, sans-serif; transition: background-color 0.3s ease, color 0.3s ease; }
 .ffd-lad-list li[data-on="1"] .ffd-lad-n { background: var(--cc); color: #fff; }
 .ffd-lad-t { display: grid; gap: 2px; min-width: 0; }
 .ffd-lad-t b { font: 700 15.5px/1.25 "Figures", "Newsreader", Georgia, serif; }
@@ -402,10 +402,10 @@
 .ffd-lad-panels { position: relative; display: grid; height: 100%; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--cc) 30%, var(--c-hairline)); border-top: 5px solid var(--cc); background: var(--c-paper-card); overflow: hidden; }
 .ffd-lad-panel { grid-area: 1 / 1; display: flex; flex-direction: column; padding: 18px clamp(14px, 2vw, 24px) 24px; opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0s linear 0.35s; }
 .ffd-lad-panel[data-on="1"] { opacity: 1; visibility: visible; transition: opacity 0.35s ease; }
-.ffd-lad-panel h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font: 800 clamp(18px, 2vw, 22px)/1.2 "Figures", "Newsreader", Georgia, serif; color: color-mix(in srgb, var(--cc) 80%, var(--c-ink)); }
+.ffd-lad-panel h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font: 800 clamp(18px, 2vw, 22px)/1.2 "Figures", "Newsreader", Georgia, serif; color: color-mix(in srgb, var(--cc) 55%, var(--c-ink)); }
 .ffd-lad-panel h3 span { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--cc); color: #fff; font: 800 14px/1 "Public Sans", system-ui, sans-serif; }
 .ffd-lad-panel dl { display: flex; flex-direction: column; flex: 1 1 auto; gap: 10px; margin: 0; }
-.ffd-lad-next { align-self: stretch; display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin: 12px 0 0; padding: 12px 6px 0; border: 0; border-top: 1.5px dashed color-mix(in srgb, var(--cc) 35%, var(--c-hairline)); background: none; color: color-mix(in srgb, var(--cc) 85%, var(--c-ink)); font: 800 14px/1.3 "Public Sans", system-ui, sans-serif; cursor: pointer; text-align: right; }
+.ffd-lad-next { align-self: stretch; display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin: 12px 0 0; padding: 12px 6px 0; border: 0; border-top: 1.5px dashed color-mix(in srgb, var(--cc) 35%, var(--c-hairline)); background: none; color: color-mix(in srgb, var(--cc) 55%, var(--c-ink)); font: 800 14px/1.3 "Public Sans", system-ui, sans-serif; cursor: pointer; text-align: right; }
 .ffd-lad-next b { font-family: "Figures", "Newsreader", Georgia, serif; font-size: 15.5px; }
 .ffd-lad-next svg { flex: none; width: 20px; height: 20px; transition: transform 0.2s var(--ease-out); }
 .ffd-lad-next:hover svg { transform: translateX(4px); }
@@ -499,7 +499,7 @@
 .ffd-area-err { margin: 0; padding: 10px 14px; border-radius: 10px; background: #FBEAEA; color: #7A1F1F; font: 600 14px/1.45 "Public Sans", system-ui, sans-serif; }
 .ffd-area-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
 .ffd-area-cards li { display: grid; align-content: start; gap: 8px; padding: 18px 20px 20px; border-radius: 16px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-top: 4px solid var(--cc); box-shadow: var(--shadow-1); }
-.ffd-area-k { font: 800 12px/1.3 "Public Sans", system-ui, sans-serif; color: var(--cc); }
+.ffd-area-k { font: 800 12px/1.3 "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--cc) 55%, var(--c-ink)); }
 .ffd-area-cards b { font: 700 19px/1.25 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); overflow-wrap: anywhere; }
 .ffd-area-fig { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--cc) 10%, var(--c-paper-card)); }
 .ffd-area-fig strong { font: 800 26px/1.1 "Figures", "Newsreader", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; color: var(--c-ink); }
@@ -507,3 +507,10 @@
 .ffd-area-cards p { margin: 0; font: 400 14px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink); overflow-wrap: anywhere; }
 .ffd-area-more { color: var(--c-ink-soft) !important; }
 .ffd-lad-list li[data-done="1"] button { border-left-color: var(--cc); }
+
+/* Dark theme: service colours used as text are lightened so they read on the dark surfaces (at least 4.5 to 1 for small text, 3 to 1 for big figures). */
+[data-theme="dark"] .ffl-fig { color: color-mix(in srgb, var(--rc) 55%, var(--c-ink)); }
+[data-theme="dark"] .ffl-who { color: color-mix(in srgb, var(--rc) 50%, var(--c-ink)); }
+[data-theme="dark"] .ffl-bar-name { color: color-mix(in srgb, var(--tc) 50%, var(--c-ink)); }
+[data-theme="dark"] .ffd-tier { color: color-mix(in srgb, var(--cc) 50%, var(--c-ink)); }
+[data-theme="dark"] .ffd-node strong, [data-theme="dark"] .ffd-town-fig, [data-theme="dark"] .ffd-chip:not(.ffd-chip-out) b { color: color-mix(in srgb, var(--cc) 55%, var(--c-ink)); }
