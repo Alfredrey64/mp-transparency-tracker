@@ -163,3 +163,6 @@
 @media (max-width: 779px) { .tier-panel { height: 400px; } }
 
 @media (prefers-reduced-motion: reduce) { .tier-slab, .tier-tick { transition: none; } .tier-slab:hover { transform: none; } }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .tier-chip { color: color-mix(in srgb, var(--vote) 32%, var(--c-ink)); }

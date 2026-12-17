@@ -295,3 +295,8 @@
 .t-further { margin: 14px 0 0; padding: 10px 14px; border-radius: 12px; background: color-mix(in srgb, var(--tc) 12%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--tc) 40%, var(--c-hairline)); font: 500 clamp(15px, 1.6vw, 18px)/1.45 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .t-level-chip { position: absolute; right: 18px; bottom: calc(var(--bot) + 6px); padding: 3px 10px; border-radius: 999px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); font: 700 12px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); pointer-events: none; }
 .t-notes ul, .t-notes li { font-family: "Public Sans", system-ui, sans-serif; }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .t-chap-n { color: color-mix(in srgb, var(--c) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .t-kicker { color: color-mix(in srgb, var(--tc) 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .t-term { color: color-mix(in srgb, var(--tc) 35%, var(--c-ink)); }

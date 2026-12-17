@@ -33,3 +33,7 @@
 }
 @media (prefers-reduced-motion: reduce) { .billroute-halo, .billroute-title { animation: none; } }
 @media print { .billroute-caption { display: none; } }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .billroute-facts dt { color: color-mix(in srgb, var(--c) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .billroute-chips button { color: color-mix(in srgb, var(--c) 24%, var(--c-ink)); }

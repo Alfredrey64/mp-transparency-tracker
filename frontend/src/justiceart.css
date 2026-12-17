@@ -144,3 +144,5 @@ html[data-calm] .jc *, html[data-calm] .jq *, html[data-calm] .jp *, html[data-c
 html[data-calm] .jc-link b { display: none; }
 /* On the narrowest phones the bars are slimmer than the numbers in them, so every other number sits higher up. */
 @media (max-width: 360px) { .jp-col:nth-of-type(odd) b { bottom: 32px; } }
+
+[data-theme="dark"] .jq-big b { color: color-mix(in srgb, #9C3B3B 45%, var(--c-ink)); }

@@ -169,3 +169,7 @@ html[data-calm] .mw-wall li { animation: none; }
   .fam-line { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px; }
   .fam-line p { padding-left: 58px; }
 }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .mi-more { color: color-mix(in srgb, var(--k) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .org-box a { color: color-mix(in srgb, var(--ec) 27%, var(--c-ink)); }

@@ -33,3 +33,7 @@
 }
 @media (prefers-reduced-motion: reduce) { .cy-track i { transition: none; } }
 html[data-calm] .cy-track i { transition: none; }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .cy-chg[data-dir="up"] { color: color-mix(in srgb, var(--tc) 28%, var(--c-ink)); }
+:where([data-theme="dark"]) .cy-chg[data-dir="down"] { color: color-mix(in srgb, var(--tc) 28%, var(--c-ink)); }

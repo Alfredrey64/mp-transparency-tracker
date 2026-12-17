@@ -172,3 +172,7 @@
   .bl-more { padding-left: 24px; }
 }
 .en-box > .sx-chip { justify-self: start; margin-top: -6px; font-size: 12.5px; }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .en-label { color: color-mix(in srgb, var(--ec) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .en-box h3 { color: color-mix(in srgb, var(--ec) 34%, var(--c-ink)); }

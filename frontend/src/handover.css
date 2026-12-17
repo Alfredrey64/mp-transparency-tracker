@@ -55,3 +55,6 @@
 @media (prefers-reduced-motion: reduce) {
   .ho *, .ho *::before, .ho *::after { transition: none !important; }
 }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .ho-chip { color: color-mix(in srgb, var(--tc) 32%, var(--c-ink)); }

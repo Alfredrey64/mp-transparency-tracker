@@ -70,3 +70,6 @@
 @media (prefers-reduced-motion: reduce) {
   .agp-squares i, .agp-week li::after, .agp-step, .agp-doors li, .agp-story li::after { transition: none; }
 }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .agp-label b { color: color-mix(in srgb, var(--who) 26%, var(--c-ink)); }

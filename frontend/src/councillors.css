@@ -41,3 +41,6 @@
 .cl-ticks li::before { content: ""; position: absolute; left: 0; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--pc); opacity: 0.85; }
 .cl-ticks li::after { content: ""; position: absolute; left: 5px; top: 9px; width: 6px; height: 3px; border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
 .cl-interests { padding: 16px 18px; border-radius: 18px; background: color-mix(in srgb, var(--pc) 6%, var(--c-paper)); border: 1.5px dashed color-mix(in srgb, var(--pc) 40%, var(--c-hairline)); }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .cl-chip { color: color-mix(in srgb, var(--pc) 34%, var(--c-ink)); }

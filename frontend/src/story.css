@@ -1628,3 +1628,59 @@ html[data-calm] .st-rich li, html[data-calm] .st-rich .st-card-icon { transition
 .st-rich li:has(> .st-step-ex), .st[data-look] .st-rich li:has(> .st-step-ex) { grid-template-rows: auto 1fr auto; overflow: hidden; }
 .st-rich li > .st-step-ex, .st[data-look] .st-rich li > .st-step-ex { grid-area: 3 / 1 / 4 / 3; margin: 0; padding: 12px 20px 14px; }
 .st[data-look] .st-rich li > .st-step-ex p { grid-area: auto; padding: 0; color: var(--c-ink); }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .st-why strong { color: color-mix(in srgb, var(--tc) 25%, var(--c-ink)); }
+:where([data-theme="dark"]) .st-card-icon { color: color-mix(in srgb, var(--tc) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .st-case header p { color: color-mix(in srgb, var(--tc) 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .st-prose a { color: color-mix(in srgb, var(--tc, #1E4FB8) 27%, var(--c-ink)); }
+:where([data-theme="dark"]) .st-compare h3 { color: color-mix(in srgb, var(--tc) 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .st-timeline b { color: color-mix(in srgb, var(--tc) 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .st-pipe-step { color: color-mix(in srgb, var(--tc) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .st-pipe b { color: color-mix(in srgb, var(--tc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .st-meter-label b { color: color-mix(in srgb, var(--tc) 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .st[data-look="ledger"] .st-tile-label { color: color-mix(in srgb, var(--tc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .st[data-look="ledger"] .st-n { color: color-mix(in srgb, var(--tc) 38%, var(--c-ink)); }
+:where([data-theme="dark"]) .st[data-look="poster"] .st-cards b { color: color-mix(in srgb, var(--tc) 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .st[data-look="field"] .st-tile > b { color: color-mix(in srgb, var(--tc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .st[data-look="field"] .st-n { color: color-mix(in srgb, var(--tc) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .st[data-look="water"] .st-tile-label { color: color-mix(in srgb, #1B6FA8 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .cs-age b { color: color-mix(in srgb, var(--tc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .sa-ico { color: color-mix(in srgb, var(--tc) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .sa-seats-head b { color: color-mix(in srgb, #5A7FA6 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .sa-journey b { color: color-mix(in srgb, var(--tc) 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .na-lane em { color: color-mix(in srgb, var(--tc) 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .na-rules summary { color: color-mix(in srgb, var(--tc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .na-case-list summary { color: color-mix(in srgb, var(--tc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .vv-vs-fig.s b { color: color-mix(in srgb, var(--tc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .dm-th-note { color: color-mix(in srgb, #C93A55 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .st[data-look="vivid"] .st-card-icon { color: color-mix(in srgb, var(--tc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .st[data-look="vivid"] .sa-ico { color: color-mix(in srgb, var(--tc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .sa-div-root .sa-ico { color: color-mix(in srgb, var(--tc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .vv-dotcard > b { color: color-mix(in srgb, var(--tc) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .st[data-look="vivid"] .na-lane em { color: color-mix(in srgb, var(--tc) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .na-ruleico { color: color-mix(in srgb, var(--tc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .sa-lay-ico { color: color-mix(in srgb, var(--tc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .sa-lay-tag { color: color-mix(in srgb, var(--tc) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .na-chips i { color: color-mix(in srgb, var(--fc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .na-outlets dt { color: color-mix(in srgb, var(--tc) 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .st-timeline li a { color: color-mix(in srgb, var(--tc) 25%, var(--c-ink)); }
+:where([data-theme="dark"]) .vv-why strong { color: color-mix(in srgb, var(--h2) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .vv-figs b { color: color-mix(in srgb, var(--h2) 28%, var(--c-ink)); }
+:where([data-theme="dark"]) .na-facts dt { color: color-mix(in srgb, var(--tc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .ib-chip { color: color-mix(in srgb, var(--sc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .ib-body h4 { color: color-mix(in srgb, var(--sc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .ib-orig summary { color: color-mix(in srgb, var(--sc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .ib-card[data-topic] .ib-body h4 { color: color-mix(in srgb, var(--tc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .rb-now em { color: color-mix(in srgb, var(--sc) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .ib-link a { color: color-mix(in srgb, var(--sc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .tt-rung-label { color: color-mix(in srgb, var(--tc) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .vg-gap b { color: color-mix(in srgb, var(--tc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .lrc-time p { color: color-mix(in srgb, var(--tc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .st-rich b { color: color-mix(in srgb, var(--tc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .st[data-look] .st-rich b { color: color-mix(in srgb, var(--tc) 32%, var(--c-ink)); }
+
+:where([data-theme="dark"]) .st-firm span { color: color-mix(in srgb, #3F5F85 45%, var(--c-ink)); }
+/* Dark theme: these fills turn pale or the accent is light, so white text on them is dark ink / the fill is deepened. */
+[data-theme="dark"] .na-case-badge, [data-theme="dark"] .na-split span, [data-theme="dark"] .na-pill { color: var(--c-paper); }
+[data-theme="dark"] .st-n { background: color-mix(in srgb, var(--tc) 72%, #000); }

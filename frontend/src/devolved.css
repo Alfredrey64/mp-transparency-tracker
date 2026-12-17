@@ -9,3 +9,6 @@
 .dv-seats[data-go="1"] .dv-seats-dots i { opacity: 1; transform: none; }
 @media (max-width: 560px) { .dv-seats { grid-template-columns: minmax(0, 1fr); } .dv-seats-n { grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: baseline; } .dv-seats-n small { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { .dv-seats-dots i { transition: none; opacity: 1; transform: none; } }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .dv-seats-n b { color: color-mix(in srgb, var(--ac) 28%, var(--c-ink)); }

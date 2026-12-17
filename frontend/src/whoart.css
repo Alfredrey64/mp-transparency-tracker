@@ -86,3 +86,6 @@
 .wta-rib-key b { font-weight: 800; }
 @media (prefers-reduced-motion: reduce) { .wta-top *, .wta-rings-fig *, .wta-rib-fig * { animation: none !important; transition: none !important; } }
 html[data-calm] .wta-top *, html[data-calm] .wta-rings-fig *, html[data-calm] .wta-rib-fig * { animation: none !important; transition: none !important; }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .wta-num { color: color-mix(in srgb, var(--c) 37%, var(--c-ink)); }

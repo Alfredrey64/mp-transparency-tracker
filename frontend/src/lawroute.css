@@ -68,3 +68,6 @@
 }
 html[data-calm] .lwr-prog, html[data-calm] .lwr-token, html[data-calm] .lwr-dot, html[data-calm] .lwr-panel { transition: none; }
 html[data-calm] .lwr-hop { animation: none; }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .lwr-real b { color: color-mix(in srgb, var(--c) 34%, var(--c-ink)); }

@@ -17,3 +17,6 @@
 .howread li b { font: 700 14.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .howread p { margin: 2px 0 0; font: 400 13.5px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 @media (prefers-reduced-motion: reduce) { .glance-tile, .glance-tile::after { animation: none; transition: none; } .glance-tile:hover { transform: none; } }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .glance-tile > b { color: color-mix(in srgb, var(--gc) 37%, var(--c-ink)); }

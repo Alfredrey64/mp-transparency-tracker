@@ -98,3 +98,10 @@
   .mg-art, .mg-links { display: none; }
   .mg-tile::after { display: none; }
 }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .mg-tile::after { color: color-mix(in srgb, var(--tc) 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .mg-tile-top { color: color-mix(in srgb, var(--tc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .mg-tile-icon { color: color-mix(in srgb, var(--tc) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .mg-step { color: color-mix(in srgb, var(--gc) 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .mg-art { color: color-mix(in srgb, var(--gc) 32%, var(--c-ink)); }

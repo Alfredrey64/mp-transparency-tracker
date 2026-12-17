@@ -47,3 +47,7 @@
 .le-more a > span { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .le-more a:hover { text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { .le-hero::before, .le-col-track > i, .le-date, .le-meter > i { animation: none; } }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .le-date-days { color: color-mix(in srgb, var(--sc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .le-more summary { color: color-mix(in srgb, var(--sc) 32%, var(--c-ink)); }

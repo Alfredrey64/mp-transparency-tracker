@@ -57,3 +57,10 @@
 .cm-chip-link:focus-visible { outline: 3px solid var(--c-brand); outline-offset: 2px; }
 .cm-chip-face { box-shadow: 0 0 0 1.5px var(--pc) !important; }
 @media (prefers-reduced-motion: reduce) { .cm-chip-link { transition: none; } }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .cm-card:hover .cm-name { color: color-mix(in srgb, var(--hc) 29%, var(--c-ink)); }
+:where([data-theme="dark"]) .cm-card[data-open="1"] .cm-name { color: color-mix(in srgb, var(--hc) 29%, var(--c-ink)); }
+:where([data-theme="dark"]) .cm-house { color: color-mix(in srgb, var(--hs) 37%, var(--c-ink)); }
+:where([data-theme="dark"]) .cm-inq { color: color-mix(in srgb, var(--hs) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .cm-more { color: color-mix(in srgb, var(--hc) 35%, var(--c-ink)); }

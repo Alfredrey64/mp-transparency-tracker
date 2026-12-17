@@ -127,3 +127,7 @@ html[data-calm] .slx * { transition: none !important; }
   .slx-grid { grid-template-columns: minmax(0, 1fr); }
   .slx-frame { height: 140px; }
 }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .nfn-badge { color: color-mix(in srgb, var(--tc) 25%, var(--c-ink)); }
+:where([data-theme="dark"]) .slx-read em { color: color-mix(in srgb, var(--tc) 25%, var(--c-ink)); }

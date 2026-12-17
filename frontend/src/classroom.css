@@ -166,3 +166,6 @@
 .cm-nations li { display: grid; gap: 4px; padding: 14px 16px; border-radius: 16px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); }
 .cm-nations b { font: 700 16px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .cr-note a { color: var(--c-ink); }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .cm-tag { color: color-mix(in srgb, var(--c) 34%, var(--c-ink)); }

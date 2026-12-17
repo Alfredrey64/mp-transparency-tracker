@@ -32,3 +32,7 @@
 @keyframes cbRise { from { opacity: 0; transform: translateY(8px); } }
 @media (max-width: 640px) { .cb li { grid-template-columns: minmax(0, 1fr); gap: 6px; } .cb-group { padding-inline: 12px; } }
 @media (prefers-reduced-motion: reduce) { .cb *, .cb { animation: none !important; } .cb[data-go="0"] .cb-bar { transform: none; } .cb[data-go="0"] .cb-val, .cb[data-go="0"] li { opacity: 1; } }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .cb-group h3 { color: color-mix(in srgb, var(--g) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .cb-val { color: color-mix(in srgb, var(--g) 38%, var(--c-ink)); }

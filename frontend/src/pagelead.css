@@ -42,3 +42,7 @@
 .mm-item { animation: plIn 0.5s var(--ease-out) backwards; transition: background-color 0.2s; }
 .mm-item:hover { background: linear-gradient(90deg, color-mix(in srgb, #E0367A 6%, transparent), transparent 70%); }
 @media (prefers-reduced-motion: reduce) { .mm-item { animation: none; } }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .pl-fig { color: color-mix(in srgb, var(--pc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .pl-facts li > b { color: color-mix(in srgb, var(--pc) 32%, var(--c-ink)); }

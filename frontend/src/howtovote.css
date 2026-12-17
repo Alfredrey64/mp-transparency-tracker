@@ -108,3 +108,11 @@
 .v-choice[aria-checked="true"] .v-choice-dot::after { opacity: 1; }
 .v-choice:focus-visible { outline: 2px solid #E0367A; outline-offset: 2px; }
 @media (max-width: 560px) { .v-choice { min-height: 48px; } }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .v-link { color: color-mix(in srgb, var(--sc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .v-route-icon b { color: color-mix(in srgb, var(--sc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .v-ticket-result { color: color-mix(in srgb, var(--rc) 37%, var(--c-ink)); }
+:where([data-theme="dark"]) .v-step-fact b { color: color-mix(in srgb, var(--sc) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .v-ticks li > span:first-child { color: color-mix(in srgb, var(--sc) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .v-after-grid b { color: color-mix(in srgb, var(--ac) 36%, var(--c-ink)); }

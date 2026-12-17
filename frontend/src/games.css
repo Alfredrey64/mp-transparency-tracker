@@ -443,3 +443,7 @@ a.act-back { text-decoration: none; }
 @media (max-width: 520px) { .gm-choices[data-n="4"] { grid-template-columns: minmax(0, 1fr); } }
 .gm-bb .gm-choice[data-state="right"] .gm-bb-bar { background: rgba(255, 255, 255, 0.3); }
 .gm-bb .gm-choice[data-state="right"] .gm-bb-bar i { background: #fff; }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .gm-howto > b { color: color-mix(in srgb, var(--ac) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .gm-seat-card small { color: color-mix(in srgb, var(--gc) 32%, var(--c-ink)); }

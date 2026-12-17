@@ -296,3 +296,6 @@
 .sir-again { display: block; margin-left: auto; margin-right: auto; }
 .sir-say { text-align: center; max-width: 62ch; margin-left: auto; margin-right: auto; }
 @media (max-width: 520px) { .sir-seg { grid-template-columns: minmax(0, 1fr); } }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .sif-power { color: color-mix(in srgb, var(--tc) 25%, var(--c-ink)); }

@@ -104,3 +104,10 @@
 .gf-options button { will-change: transform; backface-visibility: hidden; }
 .gf-options button:hover, .gf-options button:focus-visible { z-index: 1; }
 .gf:has(.gf-options button:hover)::before, .gf:has(.gf-options button:hover) .gf-badge::after { animation-play-state: paused; }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .gf-q-answer { color: color-mix(in srgb, var(--gc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .gf-ico { color: color-mix(in srgb, var(--gc) 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .gf-node { color: color-mix(in srgb, var(--gc) 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .gf-facts dt { color: color-mix(in srgb, var(--gc) 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .gf-step-tag { color: color-mix(in srgb, var(--gc) 34%, var(--c-ink)); }

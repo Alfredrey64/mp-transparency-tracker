@@ -54,3 +54,7 @@
 @media (prefers-reduced-motion: reduce) { .cha *, .cha *::after { animation: none !important; } .cha-pk { display: none; } }
 html[data-calm] .cha *, html[data-calm] .cha *::after { animation: none !important; }
 html[data-calm] .cha-pk { display: none; }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .cha-stay { color: color-mix(in srgb, var(--tc) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .cha-svc i { color: color-mix(in srgb, var(--tc) 38%, var(--c-ink)); }

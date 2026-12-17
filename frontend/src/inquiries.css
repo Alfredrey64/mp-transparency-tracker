@@ -104,3 +104,9 @@
   .iq .iq-card, .iq .iq-card::before, .iq .iq-leaf, .iq .iq-tl::before, .iq .iq-tl > li > *, .iq .iq-steps li, .iq .iq-dots i { transition: none !important; opacity: 1 !important; transform: none !important; }
   .iq-card[data-st="reporting"] .iq-status::before { animation: none; }
 }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .iq-status { color: color-mix(in srgb, var(--c) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .iq-leaf b { color: color-mix(in srgb, var(--c) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .iq-recs-n b { color: color-mix(in srgb, var(--c) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .iq-src a { color: color-mix(in srgb, var(--c) 32%, var(--c-ink)); }

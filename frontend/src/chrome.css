@@ -914,3 +914,19 @@ html:not([data-nav]) #main-content > :not(.page-loading) { animation: page-in 0.
   /* overflow:hidden also kept the margins of what is inside from leaking out; flow-root keeps that for the three that are ordinary blocks */
   html .vv-hero, html .find-card, html .le-hero { display: flow-root; }
 }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .mega-chips a[aria-current="page"] { color: color-mix(in srgb, var(--g) 25%, var(--c-ink)); }
+:where([data-theme="dark"]) .mega-entry[data-here] > .mega-link b { color: color-mix(in srgb, var(--g) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .mega-link[aria-current="page"] .ico { color: color-mix(in srgb, var(--g) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .mega-link[aria-current="page"] b { color: color-mix(in srgb, var(--g) 29%, var(--c-ink)); }
+:where([data-theme="dark"]) .dg-count { color: color-mix(in srgb, var(--g) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .drawer-list .dg-sub h3 { color: color-mix(in srgb, var(--g) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .drawer-list a[aria-current="page"] b { color: color-mix(in srgb, var(--g) 29%, var(--c-ink)); }
+:where([data-theme="dark"]) .drawer-list .ico { color: color-mix(in srgb, var(--g) 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .dg-entry > ul a[aria-current="page"] { color: color-mix(in srgb, var(--g) 25%, var(--c-ink)); }
+:where([data-theme="dark"]) .feature-icon { color: color-mix(in srgb, var(--f) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .lm-bandname { color: color-mix(in srgb, var(--a) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .lm-lanelabel { color: color-mix(in srgb, var(--c) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .lm-erayears { color: color-mix(in srgb, var(--a) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .lm-year { color: color-mix(in srgb, var(--a) 32%, var(--c-ink)); }

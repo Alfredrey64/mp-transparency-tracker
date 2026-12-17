@@ -17,3 +17,7 @@
 .mpact-edms a { font: 700 14.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink); text-decoration: none; }
 .mpact-edms a:hover { text-decoration: underline; }
 .mpact-edms span { font: 500 12.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .mpact-said small { color: color-mix(in srgb, var(--ac) 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .mpact-link { color: color-mix(in srgb, var(--ac) 36%, var(--c-ink)); }

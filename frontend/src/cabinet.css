@@ -47,3 +47,8 @@
 .cab-node[data-compact="1"] .cab-faces > div { width: 22px !important; height: 22px !important; }
 .cab-node[data-compact="1"] .cab-node-count { font-size: 11.5px; }
 @media (max-width: 360px) { .cab-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .cab-faces i { color: color-mix(in srgb, var(--ca) 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .cab-rank[data-rank="0"] { color: color-mix(in srgb, var(--page-accent, #2F80ED) 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .cab-rank[data-rank="1"] { color: color-mix(in srgb, var(--page-accent, #2F80ED) 34%, var(--c-ink)); }

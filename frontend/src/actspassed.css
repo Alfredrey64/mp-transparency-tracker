@@ -96,3 +96,5 @@
 .acs-ico { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: color-mix(in srgb, #8A5A1F 14%, var(--c-paper-card)); color: #8A5A1F; }
 .acs-head a { color: var(--c-accent-ink, inherit); text-decoration: underline; text-underline-offset: 2px; }
 html[data-calm] .acp-dot { animation: none !important; }
+
+[data-theme="dark"] .acp-list time { color: color-mix(in srgb, #8A5A1F 45%, var(--c-ink)); }

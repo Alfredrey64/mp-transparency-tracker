@@ -42,3 +42,12 @@
 /* The panel that opens under a row of petitions. */
 .pet-panel { border-left-width: 1px; border-color: var(--pc); box-shadow: var(--shadow-1), inset 0 4px 0 var(--pc); }
 .pet-panel .pet-more { border-top: 0; padding-top: 22px; }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .pet-how li b { color: color-mix(in srgb, var(--hc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .pet-stats b { color: color-mix(in srgb, var(--sc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .pet-rank { color: color-mix(in srgb, var(--pc) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .pet-chip { color: color-mix(in srgb, var(--pc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .pet-sigs b { color: color-mix(in srgb, var(--pc) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .pet-note b { color: color-mix(in srgb, var(--nc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .pet-link { color: color-mix(in srgb, var(--pc) 34%, var(--c-ink)); }

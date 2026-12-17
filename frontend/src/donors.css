@@ -44,3 +44,7 @@
 .dn-row span { display: inline-flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dn-row i { width: 7px; height: 7px; border-radius: 50%; background: var(--pc); flex: none; }
 .dn-row b { color: var(--c-ink); flex: none; }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .dn-ico { color: color-mix(in srgb, var(--sc) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .dn-more { color: color-mix(in srgb, var(--sc) 35%, var(--c-ink)); }

@@ -32,3 +32,8 @@
 .txt-tile:hover .txt-open, .txt-tile:focus-visible .txt-open { opacity: 1; }
 @media (hover: none) { .txt-open { display: none; } }
 @media (prefers-reduced-motion: reduce) { .txt-open { transition: none; } }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .txa-more { color: color-mix(in srgb, var(--tc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .txt-fig { color: color-mix(in srgb, var(--tc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .txt-open { color: color-mix(in srgb, var(--tc) 35%, var(--c-ink)); }

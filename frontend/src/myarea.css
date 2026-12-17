@@ -758,3 +758,34 @@
 .ma-retry { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; border: 0; background: none; cursor: pointer; font: 700 inherit/1.4 inherit; color: var(--c-link, inherit); text-decoration: underline; }
 .ma-rep-img { display: block; object-fit: cover; object-position: 50% 18%; background: var(--c-paper); }
 .ma-rep-credits { font-size: 11.5px; line-height: 1.45; }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .ma-icon { color: color-mix(in srgb, var(--mc) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-link { color: color-mix(in srgb, var(--mc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-todo a { color: color-mix(in srgb, var(--mc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-dates span { color: color-mix(in srgb, var(--mc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-card h4 { color: color-mix(in srgb, var(--mc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-g > span { color: color-mix(in srgb, var(--mc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-roles small { color: color-mix(in srgb, var(--mc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-rank-value { color: color-mix(in srgb, var(--fc) 28%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-contest-list time span { color: color-mix(in srgb, var(--mc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-helplist a { color: color-mix(in srgb, var(--mc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-steps li::before { color: color-mix(in srgb, var(--mc) 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-track-list li::before { color: color-mix(in srgb, var(--mc) 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-doing-stats b { color: color-mix(in srgb, var(--mc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-feed-date { color: color-mix(in srgb, var(--mc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-feed-meta i.aye { color: color-mix(in srgb, #2F9E6E 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-feed-meta i.no { color: color-mix(in srgb, #D9453B 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-feed-meta i.against { color: color-mix(in srgb, #E8741A 29%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-feed h5 { color: color-mix(in srgb, var(--mc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-ctx h6 { color: color-mix(in srgb, var(--mc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-src { color: color-mix(in srgb, var(--mc) 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-id-years { color: color-mix(in srgb, var(--pc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-tiles3 dt { color: color-mix(in srgb, var(--pc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-money-figs b { color: color-mix(in srgb, var(--mc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-indep-big b { color: color-mix(in srgb, var(--mc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-reps h4 { color: color-mix(in srgb, var(--mc) 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-rep-av { color: color-mix(in srgb, var(--pc) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-homes-grid h4 { color: color-mix(in srgb, var(--fc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-wk-pill { color: color-mix(in srgb, #9C3B3B 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .ma-wk-pill[data-on="1"] { color: color-mix(in srgb, #2F6F4E 36%, var(--c-ink)); }

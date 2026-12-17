@@ -223,3 +223,12 @@ html[data-calm] .fla-g-link u { display: none; }
 html[data-calm] .fla-bs, html[data-calm] .fla-seg::after, html[data-calm] .fla-rail-fill, html[data-calm] .fla-tok, html[data-calm] .fla-stop::before { transition: none; }
 html[data-calm] .fla-tok-in, html[data-calm] .fla-r-tok-in, html[data-calm] .fla-r-st .fla-r-arrow u, html[data-calm] .fla-r-st .fla-r-fx em, html[data-calm] .fla-r-st .fla-r-bar u, html[data-calm] .fla-r-st .fla-r-svc { animation: none !important; }
 html[data-calm] .fla-r-tile, html[data-calm] .fla-r-tok { transition: none; }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .fla-who { color: color-mix(in srgb, var(--tc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .fla-r-who { color: color-mix(in srgb, var(--tc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .fla-r-fx em.ok { color: color-mix(in srgb, #2F7D55 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .fla-r-fx em.no { color: color-mix(in srgb, #B3261E 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .fla-w-card b { color: color-mix(in srgb, var(--tc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .fla-g-hd b { color: color-mix(in srgb, var(--tc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .fla-g-duty b { color: color-mix(in srgb, var(--tc) 32%, var(--c-ink)); }

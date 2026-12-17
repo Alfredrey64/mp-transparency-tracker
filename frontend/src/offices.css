@@ -51,3 +51,9 @@
   .off-when { grid-column: 2; justify-items: start; text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) { .off-card, .off-icon { transition: none; } .off-holders { animation: none; } }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .off-stats b { color: color-mix(in srgb, var(--sc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .off-tags i { color: color-mix(in srgb, var(--kc) 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .off-count b { color: color-mix(in srgb, var(--oc) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .off-notes strong { color: color-mix(in srgb, var(--oc) 35%, var(--c-ink)); }

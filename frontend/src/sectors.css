@@ -24,3 +24,7 @@
 .sx-fold > .sx-key-l { padding-top: 2px; }
 .sx-fold > .sx-key-n { margin-top: 8px; margin-bottom: 14px; }
 @media (prefers-reduced-motion: reduce) { .sx-fold > summary::after { transition: none; } }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .sx-key-l li b { color: color-mix(in srgb, var(--sc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .sx-chip { color: color-mix(in srgb, var(--sc) 32%, var(--c-ink)); }

@@ -139,3 +139,6 @@ button.td-next:hover { box-shadow: 0 0 0 4px rgba(92, 224, 160, 0.35); transform
 .dtv-dot[data-next="1"] i { box-shadow: 0 0 0 2px var(--sc, var(--lc)), 0 0 0 6px color-mix(in srgb, var(--sc, var(--lc)) 25%, transparent); }
 .dtv-now { position: absolute; left: 44px; right: 0; height: 0; border-top: 2.5px solid var(--c-navy); z-index: 2; pointer-events: none; }
 .dtv-now span { position: absolute; left: -44px; top: 0; transform: translateY(-50%); padding: 1px 8px; border-radius: 999px; background: var(--c-navy); color: #fff; font: 700 11px "Public Sans", system-ui, sans-serif; }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .td-group h2 span { color: color-mix(in srgb, var(--tc) 34%, var(--c-ink)); }

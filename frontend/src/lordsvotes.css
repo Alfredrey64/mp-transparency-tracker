@@ -124,3 +124,7 @@
 .lv-div-note { font: 400 13.5px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .lv-div-plain { display: block; font: 600 15px/1.45 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .lv-div-plain em { display: block; font-style: normal; font-weight: 700; font-size: 12px; color: var(--c-ink-soft); }
+
+[data-theme="dark"] .lv-pill[data-tone="ok"] { color: color-mix(in srgb, #1F7A6E 45%, var(--c-ink)); }
+[data-theme="dark"] .lv-pill[data-tone="no"] { color: color-mix(in srgb, #9A3F55 45%, var(--c-ink)); }
+[data-theme="dark"] .lv-pill[data-tone="warn"] { color: color-mix(in srgb, #8A5A14 45%, var(--c-ink)); }

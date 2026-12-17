@@ -2,7 +2,7 @@ import { Fragment, useMemo, useState } from "react";
 import Unfold from "./Unfold";
 import { useDataFile } from "../lib/useDataFile";
 import { constituencies } from "../lib/dataFiles";
-import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, numeric, solid, TEXT_WIDTH } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, numeric, solid, TEXT_WIDTH, readable } from "../theme";
 import { partyColour } from "../lib/format";
 import { seatRows, seatsByParty, uniformSwing, swingCurve, challengers } from "../lib/swing";
 import { PageHeader } from "./shared";
@@ -329,7 +329,7 @@ function SwingTool({ rows, parties }) {
       ) : (
         <>
           <p aria-live="polite" style={{ fontFamily: FONT_DISPLAY, fontSize: "clamp(20px, 3.4vw, 28px)", lineHeight: 1.25, color: COLORS.ink, margin: "6px 0 4px", maxWidth: TEXT_WIDTH }}>
-            If {one(points)} in every 100 voters moved from {from} to {to}, <strong style={{ ...numeric, color: toColour }}>{flips.length}</strong> {flips.length === 1 ? "seat" : "seats"} would change hands.
+            If {one(points)} in every 100 voters moved from {from} to {to}, <strong style={{ ...numeric, color: readable(toColour) }}>{flips.length}</strong> {flips.length === 1 ? "seat" : "seats"} would change hands.
           </p>
           <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, color: COLORS.inkSoft, margin: "0 0 14px" }}>
             {from} would go from {fromTotal} to {fromTotal - flips.length} of its seats, and {to} from {toTotal} to {toTotal + flips.length}.

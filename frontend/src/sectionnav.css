@@ -39,3 +39,8 @@
 @media print { .sn { display: none; } }
 .sn { animation: sn-in 0.5s var(--ease-out) 1s backwards; }
 @keyframes sn-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .sn-step:not(.sn-next) small { color: color-mix(in srgb, var(--sc) 28%, var(--c-ink)); }
+:where([data-theme="dark"]) .sn-icon { color: color-mix(in srgb, var(--sc) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .sn-where { color: color-mix(in srgb, var(--sc) 32%, var(--c-ink)); }

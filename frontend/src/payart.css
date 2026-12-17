@@ -176,3 +176,6 @@ html[data-calm] .pw-board *, html[data-calm] .pw-ladder *, html[data-calm] .pw-s
 .pw-rise { padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--c) 22%, var(--c-hairline)); }
 .pw-rise p { margin-top: 8px; font: 500 13.5px/1.45 "Public Sans", system-ui, sans-serif; }
 .pw-rise strong { font-weight: 800; }
+
+[data-theme="dark"] .pw-lnext { color: color-mix(in srgb, #8A5A12 45%, var(--c-ink)); }
+[data-theme="dark"] .pw-avg span { color: color-mix(in srgb, #C2410C 55%, var(--c-ink)); }

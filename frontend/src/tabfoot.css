@@ -16,3 +16,6 @@
 .tabfoot .tabfoot-next:hover { box-shadow: 0 16px 26px -14px var(--c); }
 @media (max-width: 640px) { .tabfoot { grid-template-columns: 1fr; } }
 @media print { .tabfoot { display: none; } }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .tabfoot .tabfoot-prev small { color: color-mix(in srgb, var(--c) 35%, var(--c-ink)); }

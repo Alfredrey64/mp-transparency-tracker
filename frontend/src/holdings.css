@@ -338,3 +338,5 @@ html[data-calm] :is(.hx-people > li, .hxb-ind-art, .hx-chev) { animation: none; 
 }
 @media (prefers-reduced-motion: reduce) { .hxs * { transition: none !important; } }
 html[data-calm] .hxs * { transition: none !important; }
+
+[data-theme="dark"] .hx-chips button[aria-pressed="true"]:not([style*="--c"]) { color: var(--c-paper); }

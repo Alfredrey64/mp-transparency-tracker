@@ -20,3 +20,7 @@
 .pl-card-foot a { font-weight: 700; color: var(--c-ink); }
 .pl-more { display: flex; justify-content: center; margin-top: 16px; }
 @media (max-width: 640px) { .pl-tools { grid-template-columns: minmax(0, 1fr); } }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .pl-chip b { color: color-mix(in srgb, var(--sc) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .pl-status { color: color-mix(in srgb, var(--sc) 36%, var(--c-ink)); }

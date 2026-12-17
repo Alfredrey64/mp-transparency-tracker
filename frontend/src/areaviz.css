@@ -155,3 +155,6 @@
   .av-cols li > small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .av-cols-key { display: block; }
 }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .av-stat-label { color: color-mix(in srgb, var(--mc) 32%, var(--c-ink)); }

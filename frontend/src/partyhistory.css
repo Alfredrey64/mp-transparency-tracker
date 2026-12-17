@@ -163,3 +163,10 @@
   .ph-card:hover { transform: none; }
 }
 @media print { .ph-panel { grid-template-rows: 1fr !important; } .ph-panel > div { visibility: visible !important; } }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .ph-founded { color: color-mix(in srgb, var(--c) 37%, var(--c-ink)); }
+:where([data-theme="dark"]) .ph-node time { color: color-mix(in srgb, var(--c) 38%, var(--c-ink)); }
+:where([data-theme="dark"]) .ph-more { color: color-mix(in srgb, var(--c) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .ph-time b { color: color-mix(in srgb, var(--c) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .ph-leaders li { color: color-mix(in srgb, var(--c) 34%, var(--c-ink)); }

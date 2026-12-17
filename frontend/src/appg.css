@@ -117,3 +117,10 @@ html[data-calm] .ap-steps li .ap-scene * { animation: none !important; }
   .ap-grid:not(.ap-grid-wide) > .ap-card > :not(:last-child) { margin-bottom: 10px; }
   .ap-grid:not(.ap-grid-wide) > .ap-card .ap-sub { margin-top: 0; padding-top: 0; align-self: end; }
 }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .ap-tag { color: color-mix(in srgb, var(--gc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .ap-run b { color: color-mix(in srgb, var(--gc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .ap-src { color: color-mix(in srgb, var(--gc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .ap-rules b { color: color-mix(in srgb, var(--rc) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .ap-run-ico { color: color-mix(in srgb, var(--gc) 36%, var(--c-ink)); }

@@ -109,3 +109,5 @@ html[data-calm] .hwk-panel, html[data-calm] .hwk-card, html[data-calm] .hwk-hous
   .hwk-layer { padding: 16px 14px 18px; border-left-width: 4px; }
   .hwk-layer-n { width: 38px; height: 38px; font-size: 17px; }
 }
+
+[data-theme="dark"] .hwk-layer-n { background: color-mix(in srgb, var(--c) 72%, #000); }

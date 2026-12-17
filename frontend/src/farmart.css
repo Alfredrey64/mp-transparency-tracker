@@ -197,3 +197,9 @@ figure.fm-land figcaption, .fm-cap, figure.fm-gate figcaption { font-size: 13.5p
 @media (prefers-reduced-motion: reduce) {
   .fm-plot rect, .fm-plot path, .fm-crate-row i u, .fm-bar-fill, .fm-col-fill, .fm-col-ico, .fm-ring-fg, .fm-fund-bar span, .fm-seg, .fm-relief-track i, .fm-limit-badge, .fm-stake, .fm-ring-chip { transition: none; }
 }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .fm-crate-val { color: color-mix(in srgb, var(--tc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .fm-bars li b { color: color-mix(in srgb, var(--tc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .fm-cols li b { color: color-mix(in srgb, var(--tc) 35%, var(--c-ink)); }
+:where([data-theme="dark"]) .fm-relief-name { color: color-mix(in srgb, var(--k) 35%, var(--c-ink)); }

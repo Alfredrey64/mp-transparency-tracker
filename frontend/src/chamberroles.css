@@ -56,3 +56,7 @@ html[data-calm] .swr * { animation: none !important; transition: none !important
 @media (max-width: 480px) { .swr-card { padding: 12px 12px; gap: 11px; } .swr-ico { width: 38px; height: 38px; } }
 /* On a phone the plan is drawn at under half size, so the two side names are set larger to stay readable. */
 @media (max-width: 600px) { .swr-side { font-size: 23px; } }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .swr-ico { color: color-mix(in srgb, var(--c) 37%, var(--c-ink)); }
+:where([data-theme="dark"]) .swr-txt em { color: color-mix(in srgb, var(--c) 35%, var(--c-ink)); }

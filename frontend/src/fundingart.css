@@ -514,3 +514,12 @@
 [data-theme="dark"] .ffl-bar-name { color: color-mix(in srgb, var(--tc) 50%, var(--c-ink)); }
 [data-theme="dark"] .ffd-tier { color: color-mix(in srgb, var(--cc) 50%, var(--c-ink)); }
 [data-theme="dark"] .ffd-node strong, [data-theme="dark"] .ffd-town-fig, [data-theme="dark"] .ffd-chip:not(.ffd-chip-out) b { color: color-mix(in srgb, var(--cc) 55%, var(--c-ink)); }
+
+/* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
+:where([data-theme="dark"]) .ffl-need b { color: color-mix(in srgb, var(--tc) 34%, var(--c-ink)); }
+:where([data-theme="dark"]) .ffl-promise b { color: color-mix(in srgb, var(--rc) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .ffd-lad-n { color: color-mix(in srgb, var(--cc) 25%, var(--c-ink)); }
+:where([data-theme="dark"]) .ffd-lad-panel h3 { color: color-mix(in srgb, var(--cc) 25%, var(--c-ink)); }
+:where([data-theme="dark"]) .ffd-lad-next { color: color-mix(in srgb, var(--cc) 25%, var(--c-ink)); }
+:where([data-theme="dark"]) .ffd-lad-row dt { color: color-mix(in srgb, var(--k) 32%, var(--c-ink)); }
+:where([data-theme="dark"]) .ffd-area-k { color: color-mix(in srgb, var(--cc) 25%, var(--c-ink)); }
