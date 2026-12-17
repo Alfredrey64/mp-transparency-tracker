@@ -12,222 +12,8 @@ X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:03ba601207d95d1e@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
-DTSTART:20261216T093000Z
-DTEND:20261216T103000Z
-SUMMARY:Scotland’s economy
-LOCATION:Commons\, Westminster Hall
-DESCRIPTION:A debate in the House or Westminster Hall.\nParliament lists a 
- start time but not an end time\, so this is shown as one hour.\nMore on Do
- mesday Live: https://domesdaylive.co.uk/thisWeek/ahead
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:9282155433429656@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
-DTSTART:20261216T110000Z
-DTEND:20261216T120000Z
-SUMMARY:International debt relief and the role of multilateral development 
- organisations
-LOCATION:Commons\, Westminster Hall
-DESCRIPTION:A debate in the House or Westminster Hall.\nParliament lists a 
- start time but not an end time\, so this is shown as one hour.\nMore on Do
- mesday Live: https://domesdaylive.co.uk/thisWeek/ahead
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:bd5412faa76e4983@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
-DTSTART:20261216T113000Z
-DTEND:20261216T123000Z
-SUMMARY:Women and Equalities (including Topical Questions)
-LOCATION:Commons
-DESCRIPTION:Questions put to ministers.\nParliament lists a start time but 
- not an end time\, so this is shown as one hour.\nMore on Domesday Live: ht
- tps://domesdaylive.co.uk/thisWeek/ahead
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:edb5f3bb58033508@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
-DTSTART:20261216T120000Z
-DTEND:20261216T130000Z
-SUMMARY:Prime Minister's Questions
-LOCATION:Commons
-DESCRIPTION:Questions put to ministers.\nParliament lists a start time but 
- not an end time\, so this is shown as one hour.\nMore on Domesday Live: ht
- tps://domesdaylive.co.uk/thisWeek/ahead
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:dfe0c805cc46d801@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
-DTSTART:20261216T143000Z
-DTEND:20261216T153000Z
-SUMMARY:No debate
-LOCATION:Commons\, Westminster Hall
-DESCRIPTION:A debate in the House or Westminster Hall.\nParliament lists a 
- start time but not an end time\, so this is shown as one hour.\nMore on Do
- mesday Live: https://domesdaylive.co.uk/thisWeek/ahead
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:36b9fa42585a1ba0@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
-DTSTART:20261216T150000Z
-DTEND:20261216T160000Z
-SUMMARY:Implementing an Animal Welfare Strategy for England
-LOCATION:Lords
-DESCRIPTION:Questions put to ministers.\nParliament lists a start time but 
- not an end time\, so this is shown as one hour.\nMore on Domesday Live: ht
- tps://domesdaylive.co.uk/thisWeek/ahead
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:e4da36d6804d69cb@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
-DTSTART:20261216T160000Z
-DTEND:20261216T170000Z
-SUMMARY:Future of tidal energy in the UK
-LOCATION:Commons\, Westminster Hall
-DESCRIPTION:A debate in the House or Westminster Hall.\nParliament lists a 
- start time but not an end time\, so this is shown as one hour.\nMore on Do
- mesday Live: https://domesdaylive.co.uk/thisWeek/ahead
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:fca8fcfab6a84c70@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
-DTSTART:20261216T163000Z
-DTEND:20261216T173000Z
-SUMMARY:Block-booking of care home beds during the covid-19 pandemic
-LOCATION:Commons\, Westminster Hall
-DESCRIPTION:A debate in the House or Westminster Hall.\nParliament lists a 
- start time but not an end time\, so this is shown as one hour.\nMore on Do
- mesday Live: https://domesdaylive.co.uk/thisWeek/ahead
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:7d122794eff54dd2@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
-DTSTART;VALUE=DATE:20261216
-DTEND;VALUE=DATE:20261217
-SUMMARY:BBC Charter Review White Paper
-LOCATION:Lords
-DESCRIPTION:A minister reports to the House.\nMore on Domesday Live: https:
- //domesdaylive.co.uk/thisWeek/ahead
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:77a6a323e0731f8f@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
-DTSTART;VALUE=DATE:20261216
-DTEND;VALUE=DATE:20261217
-SUMMARY:Civil Aviation (Consumer Protection and Regulatory Reform) Bill [HL
- ]: Remaining stages
-LOCATION:Commons
-DESCRIPTION:A stage of a bill in this House.\nBill page: https://bills.parl
- iament.uk/Bills/4125\nMore on Domesday Live: https://domesdaylive.co.uk/th
- isWeek/ahead
-TRANSP:TRANSPARENT
-URL:https://bills.parliament.uk/Bills/4125
-END:VEVENT
-BEGIN:VEVENT
-UID:9679507aad2b32c4@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
-DTSTART;VALUE=DATE:20261216
-DTEND;VALUE=DATE:20261217
-SUMMARY:Defence spending
-LOCATION:Commons
-DESCRIPTION:A debate in the House or Westminster Hall.\nMore on Domesday Li
- ve: https://domesdaylive.co.uk/thisWeek/ahead
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:6d5037dbbff729c0@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
-DTSTART;VALUE=DATE:20261216
-DTEND;VALUE=DATE:20261217
-SUMMARY:Government support for a southern rail link to Heathrow
-LOCATION:Commons
-DESCRIPTION:A debate in the House or Westminster Hall.\nMore on Domesday Li
- ve: https://domesdaylive.co.uk/thisWeek/ahead
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:3ea2f8e525657fbc@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
-DTSTART;VALUE=DATE:20261216
-DTEND;VALUE=DATE:20261217
-SUMMARY:Impact of the cuts to television and radio services announced by th
- e BBC
-LOCATION:Lords
-DESCRIPTION:Questions put to ministers.\nMore on Domesday Live: https://dom
- esdaylive.co.uk/thisWeek/ahead
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:4666ba171259a2eb@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
-DTSTART;VALUE=DATE:20261216
-DTEND;VALUE=DATE:20261217
-SUMMARY:National register of asylum accommodation
-LOCATION:Commons
-DESCRIPTION:A debate in the House or Westminster Hall.\nMore on Domesday Li
- ve: https://domesdaylive.co.uk/thisWeek/ahead
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:5ae162a43bebe8e8@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
-DTSTART;VALUE=DATE:20261216
-DTEND;VALUE=DATE:20261217
-SUMMARY:Outcomes were secured by the UK at the G20 Leaders’ Summit
-LOCATION:Lords
-DESCRIPTION:Questions put to ministers.\nMore on Domesday Live: https://dom
- esdaylive.co.uk/thisWeek/ahead
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:dca4c8bf1f31fc33@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
-DTSTART;VALUE=DATE:20261216
-DTEND;VALUE=DATE:20261217
-SUMMARY:Plans to ensure the Post Office makes a profit
-LOCATION:Lords
-DESCRIPTION:Questions put to ministers.\nMore on Domesday Live: https://dom
- esdaylive.co.uk/thisWeek/ahead
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:a43a331f96b078cc@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
-DTSTART;VALUE=DATE:20261216
-DTEND;VALUE=DATE:20261217
-SUMMARY:Representation of the People Bill: committee stage (day 7)
-LOCATION:Lords
-DESCRIPTION:A stage of a bill in this House.\nBill page: https://bills.parl
- iament.uk/Bills/4080\nMore on Domesday Live: https://domesdaylive.co.uk/th
- isWeek/ahead
-TRANSP:TRANSPARENT
-URL:https://bills.parliament.uk/Bills/4080
-END:VEVENT
-BEGIN:VEVENT
-UID:2b76a509bdfeb586@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
-DTSTART;VALUE=DATE:20261216
-DTEND;VALUE=DATE:20261217
-SUMMARY:The BBC Charter Review White Paper - Our National Broadcaster: Pers
- onal\, Local\, Universal
-LOCATION:Commons
-DESCRIPTION:A minister reports to the House.\nMore on Domesday Live: https:
- //domesdaylive.co.uk/thisWeek/ahead
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:9929dfad7b4df9b1@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20261217T093000Z
 DTEND:20261217T103000Z
 SUMMARY:Digital\, Culture\, Media and Sport (including Topical Questions)
@@ -239,7 +25,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:1593e44023047330@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20261217T110000Z
 DTEND:20261217T120000Z
 SUMMARY:AI-generated representations: planning decisions delays
@@ -251,7 +37,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:3101e1ac9aa543e1@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20261217T133000Z
 DTEND:20261217T143000Z
 SUMMARY:Future of the BBC
@@ -263,7 +49,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:1ff4d11548f3b72a@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20261217T150000Z
 DTEND:20261217T160000Z
 SUMMARY:Priorities for the next National Autism Strategy
@@ -274,8 +60,19 @@ DESCRIPTION:A debate in the House or Westminster Hall.\nParliament lists a
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:11f4f53f01595309@domesdaylive.co.uk
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:a Ten Year Plan to Take Back Control
+LOCATION:Commons
+DESCRIPTION:A minister reports to the House.\nMore on Domesday Live: https:
+ //domesdaylive.co.uk/thisWeek/ahead
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:5d0e494fac0d4aee@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Business Questions to the Leader of the House
@@ -286,7 +83,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:70a82a2a1242e80f@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Department for Environment\, Food and Rural Affairs and Natural Eng
@@ -298,7 +95,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:1816cb16e0a8cdcc@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Deployment of AI agents and potential to increase interactions betw
@@ -310,7 +107,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:3b203cbd9f9118ce@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:General debate on matters to be raised before the Christmas Adjourn
@@ -322,7 +119,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:c03a845bc6acd3ac@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Local and national charities: national resilience and democracy
@@ -333,7 +130,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:bd9914e7fd43948b@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Measures in the government's Ten-Year Plan
@@ -344,7 +141,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:82611170f51871b5@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:NEET policy and programme
@@ -354,8 +151,19 @@ DESCRIPTION:Questions put to ministers.\nMore on Domesday Live: https://dom
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:bd8b0d78eeae11dc@domesdaylive.co.uk
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:Provisional Local Government Finance Settlement 2027-28
+LOCATION:Commons
+DESCRIPTION:A minister reports to the House.\nMore on Domesday Live: https:
+ //domesdaylive.co.uk/thisWeek/ahead
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:48c533c96d7c1c03@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Self-inflicted and other non-natural deaths at HMP Woodhill
@@ -366,7 +174,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:dea0206a1c8f24d9@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270105T113000Z
 DTEND:20270105T123000Z
 SUMMARY:Government support for homeowners impacted by restrictive covenants
@@ -379,7 +187,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:f46894d0d3cc9f0e@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270105T130000Z
 DTEND:20270105T140000Z
 SUMMARY:Government support for local authorities for storm-driven coastal e
@@ -392,7 +200,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:a6ff20c8ef3b4de6@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270105T143000Z
 DTEND:20270105T153000Z
 SUMMARY:Energy Security and Net Zero (including Topical Questions)
@@ -404,7 +212,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:24ff941fd0bb68f0@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270105T143000Z
 DTEND:20270105T153000Z
 SUMMARY:Outcome of the COP31 conference
@@ -416,7 +224,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:6de24f67313b3aa3@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270105T163000Z
 DTEND:20270105T173000Z
 SUMMARY:Impact of mandatory advice and guidance on patients
@@ -428,7 +236,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:58cf76c3e9ea1fcf@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270105T180000Z
 DTEND:20270105T190000Z
 SUMMARY:Government support for access to sport in Bracknell Forest
@@ -440,7 +248,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:59d138d93a939111@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270105T183000Z
 DTEND:20270105T193000Z
 SUMMARY:Attendance enforcement and children with special educational needs
@@ -452,7 +260,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:414f3a12ed28fe36@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Highways (Financing) Bill: second reading
@@ -465,7 +273,7 @@ URL:https://bills.parliament.uk/Bills/4290
 END:VEVENT
 BEGIN:VEVENT
 UID:698302b5d1849213@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Impact of the price of gluten-free foods on the household bills of 
@@ -477,7 +285,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:37aee2e78406bc3d@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Implementation of Sir David Bell’s review of antisemitism in scho
@@ -489,7 +297,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:28f3e90618888732@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Public data licensing
@@ -500,7 +308,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:5d0692991ed71ff6@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270106T093000Z
 DTEND:20270106T103000Z
 SUMMARY:Role of youth workers in reducing levels of people not in education
@@ -513,7 +321,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:7df2d8d524513d5f@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270106T110000Z
 DTEND:20270106T120000Z
 SUMMARY:Potential merits of a national health plan for arthritis
@@ -525,7 +333,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:1eecb82b9e7b5b8d@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270106T113000Z
 DTEND:20270106T123000Z
 SUMMARY:Attorney General’s Office
@@ -537,7 +345,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:3f0e4e7a9813c545@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270106T120000Z
 DTEND:20270106T130000Z
 SUMMARY:Prime Minister's Questions
@@ -549,7 +357,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:47795eb7535ae6e1@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270106T143000Z
 DTEND:20270106T153000Z
 SUMMARY:Implementation of the animal welfare strategy for England
@@ -561,7 +369,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:edfb6dfc9ab3fc79@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270106T150000Z
 DTEND:20270106T160000Z
 SUMMARY:UK's potential participation in the EU's internal electricity marke
@@ -574,7 +382,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:1b42659c1566555b@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270106T160000Z
 DTEND:20270106T170000Z
 SUMMARY:Economic growth and inward investment in Northern Ireland
@@ -586,7 +394,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:331ccdb8ead71839@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270106T163000Z
 DTEND:20270106T173000Z
 SUMMARY:Lessons from the war in Ukraine
@@ -598,7 +406,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:5ac82a7c013622f8@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Current business hiring intentions and their implications for the w
@@ -610,7 +418,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:8db3d3b2f3cb6429@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Immigration and Asylum Bill: second reading and associated motions
@@ -623,7 +431,7 @@ URL:https://bills.parliament.uk/Bills/4254
 END:VEVENT
 BEGIN:VEVENT
 UID:05ef095e35d9ae3c@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Street motor racing (prohibition)
@@ -634,7 +442,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:f12220fca409fbb2@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Upgrading the Resilient Voice System
@@ -645,7 +453,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:25b8624dea7498e3@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270107T093000Z
 DTEND:20270107T103000Z
 SUMMARY:Cabinet Office (including Topical Questions)
@@ -657,7 +465,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ba707bc8b522fe80@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270107T100000Z
 DTEND:20270107T110000Z
 SUMMARY:Decision not to extend the Holiday Activities and Food programme to
@@ -670,7 +478,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:9ea7540baa66995d@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270107T133000Z
 DTEND:20270107T143000Z
 SUMMARY:Government support for healthy homes and buildings
@@ -682,7 +490,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:59e0b7a91f4a1999@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270107T150000Z
 DTEND:20270107T160000Z
 SUMMARY:Impact of the illegal use of e-bikes and conversion kits on communi
@@ -695,7 +503,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:91ef485075536386@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Business Questions to the Leader of the House
@@ -706,7 +514,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:0ef74c877ae939a6@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Entry-level employment in the United Kingdom and its implications f
@@ -718,7 +526,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:3257784fde5f027e@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Impact of maintaining the Local Housing Allowance at its current le
@@ -730,7 +538,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:30352a51cc20db2b@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:National Water Safety Forum and consideration to providing further 
@@ -742,7 +550,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:0a21fd579ebd46db@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Opportunity for the BBC to build UK resilience and provide trusted 
@@ -755,7 +563,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:055827476874ad3b@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270108T100000Z
 DTEND:20270108T110000Z
 SUMMARY:Infant (Born Alive) Protection Bill [HL]
@@ -769,7 +577,7 @@ URL:https://bills.parliament.uk/Bills/4147
 END:VEVENT
 BEGIN:VEVENT
 UID:cb04d2b7532ff378@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Citizenship Education Bill [HL]: second reading
@@ -782,7 +590,7 @@ URL:https://bills.parliament.uk/Bills/4158
 END:VEVENT
 BEGIN:VEVENT
 UID:75f57f5fb872619a@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Local Elections (Proportional Representation) Bill [HL]: second rea
@@ -796,7 +604,7 @@ URL:https://bills.parliament.uk/Bills/4153
 END:VEVENT
 BEGIN:VEVENT
 UID:780dcba235306d47@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Short-term Leases (Disclosure of Information) Bill [HL]: second rea
@@ -810,7 +618,7 @@ URL:https://bills.parliament.uk/Bills/4174
 END:VEVENT
 BEGIN:VEVENT
 UID:b862cae4082896dd@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270111T143000Z
 DTEND:20270111T153000Z
 SUMMARY:Cutting the interest rate on Plan 2 student loans
@@ -822,7 +630,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:30e8c303d5cacae6@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270111T143000Z
 DTEND:20270111T153000Z
 SUMMARY:Education (including Topical Questions)
@@ -834,7 +642,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:bd8dad5516f8dcec@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270111T163000Z
 DTEND:20270111T173000Z
 SUMMARY:e-petition 760461 relating to access to Omaveloxolone for NHS patie
@@ -847,7 +655,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:d788c4083e0ffa4a@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270111T180000Z
 DTEND:20270111T190000Z
 SUMMARY:e-petition 775267 relating to retrospective changes to eligibility 
@@ -860,7 +668,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:5a23b5e78d4a838a@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:Health Bill: report stage (day 1 )
@@ -873,7 +681,7 @@ URL:https://bills.parliament.uk/Bills/4124
 END:VEVENT
 BEGIN:VEVENT
 UID:a34e0bbf1799fe1d@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:Infrastructure needed to bring hydrogen power onto the grid
@@ -884,7 +692,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:0dbea6e26f44d987@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:Review by the UK Sports Councils of the Transgender Inclusion in Do
@@ -896,7 +704,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cbc7ff13111e2fc0@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:Role of UK businesses in the international effort to rebuild Ukrain
@@ -908,7 +716,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:128d2fb2e72985c0@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270112T093000Z
 DTEND:20270112T103000Z
 SUMMARY:UK relations with the Republic of Korea
@@ -920,7 +728,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:56d16477ab72f0fe@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270112T113000Z
 DTEND:20270112T123000Z
 SUMMARY:Health and Social Care (including Topical Questions)
@@ -932,7 +740,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:651b66b5e2401283@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART:20270112T143000Z
 DTEND:20270112T153000Z
 SUMMARY:Independent Review of Public Order and Hate Crime Legislation
@@ -944,7 +752,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:22b018bb60434c3f@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 SUMMARY:Arrangements to unloop households with a shared or multiple electri
@@ -956,7 +764,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:90cf525eb33a91fd@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 SUMMARY:Household preparedness in the event of the loss of functioning sewe
@@ -967,8 +775,21 @@ DESCRIPTION:Questions put to ministers.\nMore on Domesday Live: https://dom
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:52673841b315a04d@domesdaylive.co.uk
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Resale of Tickets Bill [HL]: second reading
+LOCATION:Lords
+DESCRIPTION:A stage of a bill in this House.\nBill page: https://bills.parl
+ iament.uk/Bills/4346\nMore on Domesday Live: https://domesdaylive.co.uk/th
+ isWeek/ahead
+TRANSP:TRANSPARENT
+URL:https://bills.parliament.uk/Bills/4346
+END:VEVENT
+BEGIN:VEVENT
 UID:b490f0c2d694f3d6@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 SUMMARY:That leave be given to bring in a Bill under SO No. 23 [details to 
@@ -979,8 +800,95 @@ DESCRIPTION:A debate in the House or Westminster Hall.\nMore on Domesday Li
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:fdf1c1c887bc05e8@domesdaylive.co.uk
+DTSTAMP:20261217T000000Z
+DTSTART:20270113T113000Z
+DTEND:20270113T123000Z
+SUMMARY:Northern Ireland
+LOCATION:Commons
+DESCRIPTION:Questions put to ministers.\nParliament lists a start time but 
+ not an end time\, so this is shown as one hour.\nMore on Domesday Live: ht
+ tps://domesdaylive.co.uk/thisWeek/ahead
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:c0f83f9d61d33407@domesdaylive.co.uk
+DTSTAMP:20261217T000000Z
+DTSTART:20270113T120000Z
+DTEND:20270113T130000Z
+SUMMARY:Prime Minister's Questions
+LOCATION:Commons
+DESCRIPTION:Questions put to ministers.\nParliament lists a start time but 
+ not an end time\, so this is shown as one hour.\nMore on Domesday Live: ht
+ tps://domesdaylive.co.uk/thisWeek/ahead
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:c2b77138ef98d8b3@domesdaylive.co.uk
+DTSTAMP:20261217T000000Z
+DTSTART:20270113T150000Z
+DTEND:20270113T160000Z
+SUMMARY:Support to the government of Zambia\, including in partnership with
+  the World Bank\, to address the continuing health effects of lead contami
+ nation in Kabwe
+LOCATION:Lords
+DESCRIPTION:Questions put to ministers.\nParliament lists a start time but 
+ not an end time\, so this is shown as one hour.\nMore on Domesday Live: ht
+ tps://domesdaylive.co.uk/thisWeek/ahead
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:56e016ffb611e299@domesdaylive.co.uk
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:Ensuring that NHS staff who use artificial intelligence at work hav
+ e received formal training in its use
+LOCATION:Lords
+DESCRIPTION:Questions put to ministers.\nMore on Domesday Live: https://dom
+ esdaylive.co.uk/thisWeek/ahead
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:42350395fa1e70f2@domesdaylive.co.uk
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:Health Bill: report stage (day 2)
+LOCATION:Lords
+DESCRIPTION:A stage of a bill in this House.\nBill page: https://bills.parl
+ iament.uk/Bills/4124\nMore on Domesday Live: https://domesdaylive.co.uk/th
+ isWeek/ahead
+TRANSP:TRANSPARENT
+URL:https://bills.parliament.uk/Bills/4124
+END:VEVENT
+BEGIN:VEVENT
+UID:02812399be7b18ef@domesdaylive.co.uk
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:Reaching the target of building 1.5 million new homes in this Parli
+ ament
+LOCATION:Lords
+DESCRIPTION:Questions put to ministers.\nMore on Domesday Live: https://dom
+ esdaylive.co.uk/thisWeek/ahead
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:b345cb49475dd930@domesdaylive.co.uk
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:That leave be given to bring in a Bill under SO No. 23 [details to 
+ be provided]
+LOCATION:Commons
+DESCRIPTION:A debate in the House or Westminster Hall.\nMore on Domesday Li
+ ve: https://domesdaylive.co.uk/thisWeek/ahead
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:60a6c4517549a0e1@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20270105
 SUMMARY:Commons: recess
@@ -990,7 +898,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:f10fc29d81ef254e@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20270105
 SUMMARY:Lords: recess
@@ -1000,7 +908,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ccefae7afc594b41@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Commons: bank holiday
@@ -1010,7 +918,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:c7ed3420187b4934@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Commons: bank holiday
@@ -1020,7 +928,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:86f281a603683322@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Commons: bank holiday
@@ -1030,7 +938,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:5509cb55359b28b0@domesdaylive.co.uk
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Commons: not sitting
