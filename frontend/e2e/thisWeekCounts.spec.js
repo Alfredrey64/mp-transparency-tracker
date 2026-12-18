@@ -34,3 +34,20 @@ test("the declared-interests figure follows the window, reads 0 when there are n
   await page.locator(".ct-tiles li").nth(2).locator("button").click();
   await expect(page.locator(".tw-note", { hasText: "12 biggest of the 15" })).toBeVisible();
 });
+
+test("the figures still end on their true values when the browser draws no animation frames", async ({ page }) => {
+  await page.route("**/127.0.0.1:54321/**", (route) => {
+    const url = route.request().url();
+    const body = url.includes("/financial_interests") ? ROWS : url.includes("/politicians") ? [{ id: 1, name: "Test Member", party: "Labour", party_colour: "d50000" }] : [];
+    return route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*", "content-range": "0-0/1" }, body: JSON.stringify(body) });
+  });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/thisWeek");
+  await expect(page.locator(".ct-tiles")).toBeVisible({ timeout: 30000 });
+  await page.waitForTimeout(1800);
+  // from here on no animation frame is ever drawn, as in a tab that is hidden or very busy
+  await page.evaluate(() => { window.requestAnimationFrame = () => 0; });
+  await page.locator(".tw-window button", { hasText: "30 days" }).click();
+  await expect(page.locator(".ct-tiles li").nth(2).locator(".ct-n")).toHaveText("18", { timeout: 6000 });
+  await expect(page.locator(".ct-sentence b").first()).toHaveText("18", { timeout: 6000 });
+});

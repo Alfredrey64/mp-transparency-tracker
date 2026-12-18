@@ -35,16 +35,23 @@ export default function CountUp({ value, format = (n) => Math.round(n).toLocaleS
 
   const places = Number.isInteger(value) ? 0 : Math.min(2, (String(value).split(".")[1] ?? "").length);
 
+  // The figure last on screen: a new value (a filter pressed, a window changed) counts on from there, and only the first time up is from nought.
+  const last = useRef(0);
   useEffect(() => {
     if (!inView || reduce) return;
     const step = 10 ** places;
-    const controls = tween(0, value, {
+    let done = false;
+    let controls;
+    const land = () => { if (done) return; done = true; controls?.stop(); last.current = value; setFrame({ shown: value, landed: value }); };
+    controls = tween(last.current, value, {
       duration,
       ease: "easeOut",
-      onUpdate: (v) => setFrame({ shown: Math.round(v * step) / step, landed: null }),
-      onComplete: () => setFrame({ shown: value, landed: value }),
+      onUpdate: (v) => { last.current = v; setFrame({ shown: Math.round(v * step) / step, landed: null }); },
+      onComplete: land,
     });
-    return () => controls.stop();
+    // A hidden, busy or slowed tab may not draw the frames; the figure still ends on its true value.
+    const guard = setTimeout(land, duration * 1000 + 500);
+    return () => { clearTimeout(guard); controls.stop(); };
   }, [inView, reduce, value, duration, places]);
 
   const final = format(value, places);
