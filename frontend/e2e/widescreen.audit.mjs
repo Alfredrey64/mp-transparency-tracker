@@ -34,8 +34,14 @@ async function worker() {
       page.on("pageerror", (e) => errors.push(e.message.slice(0, 160)));
       try {
         await page.setViewportSize({ width, height });
-        await page.goto(`${base}/${pg === "home" ? "" : pg}`, { waitUntil: "load", timeout: 30000 });
-        await page.waitForSelector("main h1", { timeout: 30000 });
+        // A busy CI machine now and then leaves a page without its heading for 30 seconds (a different page each time); it is opened afresh once before that counts as a failure.
+        for (let attempt = 0; ; attempt += 1) {
+          try {
+            await page.goto(`${base}/${pg === "home" ? "" : pg}`, { waitUntil: "load", timeout: 30000 });
+            await page.waitForSelector("main h1", { timeout: 30000 });
+            break;
+          } catch (e) { if (attempt >= 1) throw e; }
+        }
         await page.waitForTimeout(1500);
         await page.evaluate(async () => { const h = document.documentElement.scrollHeight; for (let y = 0; y < Math.min(h, 24000); y += innerHeight) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 90)); } window.scrollTo(0, 0); });
         const zoom = await page.evaluate(() => Number(document.documentElement.style.zoom || 1));

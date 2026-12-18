@@ -433,13 +433,16 @@ export default function SiteHeader({ activeView: viewHere, onNavigate, onSelectP
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Fetch the search box's code when the browser has a quiet moment after the first screen, unless the reader is saving data.
+  // Fetch the search box's code in a quiet moment once the page has been still for a few seconds, unless the reader is saving data. Its word lists are large and run when they arrive, so
+  // fetching them right after the first screen held the page up (the speed check's blocking time on the tax pages). Hovering, touching or focusing the search button, or pressing the
+  // shortcut, fetches it at once, so nobody waits for it.
   useEffect(() => {
     if (lowData()) return undefined;
-    const idle = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 3000));
+    const idle = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 1000));
     const cancel = window.cancelIdleCallback ?? clearTimeout;
-    const id = idle(preloadSearch);
-    return () => cancel(id);
+    let id = 0;
+    const wait = setTimeout(() => { id = idle(preloadSearch); }, 6000);
+    return () => { clearTimeout(wait); cancel(id); };
   }, []);
 
   // "/" or Ctrl/Cmd+K opens search from anywhere (unless you are typing in a box).

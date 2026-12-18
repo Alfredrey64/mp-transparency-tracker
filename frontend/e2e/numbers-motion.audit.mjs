@@ -77,8 +77,14 @@ async function worker() {
     for (const width of WIDTHS) {
       try {
         await page.setViewportSize({ width, height: width < 700 ? 800 : 1000 });
-        await page.goto(`${base}/${name === "home" ? "" : name}`, { waitUntil: "load", timeout: 30000 });
-        await page.waitForSelector("main h1", { timeout: 30000 });
+        // A busy CI machine now and then leaves a page without its heading for 30 seconds (a different page each time); it is opened afresh once before that counts as a failure.
+        for (let attempt = 0; ; attempt += 1) {
+          try {
+            await page.goto(`${base}/${name === "home" ? "" : name}`, { waitUntil: "load", timeout: 30000 });
+            await page.waitForSelector("main h1", { timeout: 30000 });
+            break;
+          } catch (e) { if (attempt >= 1) throw e; }
+        }
         await page.waitForTimeout(600);
         if (click) await page.getByRole("button", { name: new RegExp(`^${click}`) }).click();
         // Down the page slowly enough for each count to run while it is on screen.
