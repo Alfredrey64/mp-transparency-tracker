@@ -17,7 +17,7 @@ export const CHECKED_BY_HAND = [
   { number: "03521776", name: "Ecotricity Group", sector: "Energy & Oil/Gas", evidence: "https://ecotricity.co.uk/" },
   { number: "01004502", name: "Trailfinders", sector: "Hospitality, Arts & Sport", evidence: "https://www.trailfinders.com/" },
   { number: "02011009", name: "IPGL", sector: "Finance & Banking", evidence: wiki("Michael_Spencer") },
-  { number: "04987694", name: "The Cayzer Trust Company", sector: "Finance & Banking", evidence: "https://www.caledonia.com/wp-content/uploads/2024/06/5.-CTC-Signed-Accounts-2022.pdf" },
+  { number: "04987694", name: "The Cayzer Trust Company", sector: "Finance & Banking", evidence: "https://find-and-update.company-information.service.gov.uk/company/04987694" },
   { number: "OC306074", name: "Fenchurch Advisory Partners", sector: "Finance & Banking", evidence: "https://fenchurchadvisory.com/" },
   { number: "OC354497", name: "Greybull Capital", sector: "Finance & Banking", evidence: "https://mergr.com/investor/greybull-capital" },
   { number: "OC372774", name: "Marriott Harrison", sector: "Legal Services", evidence: "https://www.sra.org.uk/consumers/register/organisation/?sraNumber=567237" },
