@@ -39,8 +39,11 @@
   .pl-read ol { gap: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .pl-card, .pl-facts li, .pl-read li, .pl-read li::after, .pl-bar u, .pl-rings i { animation: none !important; } }
-.mm-item { animation: plIn 0.5s var(--ease-out) backwards; transition: background-color 0.2s; }
-.mm-item:hover { background: linear-gradient(90deg, color-mix(in srgb, #E0367A 6%, transparent), transparent 70%); }
+.mm-item { position: relative; isolation: isolate; animation: plIn 0.5s var(--ease-out) backwards; }
+/* The hover tint sits behind the entry and reaches past the date on the left, so the date never touches its edge. */
+.mm-item::before { content: ""; position: absolute; inset: 2px -14px 0 -16px; z-index: -1; border-radius: 12px; pointer-events: none; transition: background-color 0.2s; }
+.mm-item:hover::before { background: linear-gradient(90deg, color-mix(in srgb, #E0367A 8%, transparent), color-mix(in srgb, #E0367A 3%, transparent) 70%, transparent); }
+@media (max-width: 520px) { .mm-item::before { inset: 2px -8px 0 -8px; } }
 @media (prefers-reduced-motion: reduce) { .mm-item { animation: none; } }
 
 /* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
