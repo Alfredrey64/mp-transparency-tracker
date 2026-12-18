@@ -339,14 +339,26 @@ export default function App() {
   // The destination and the "code on its way" flag live in lib/navState (read by NavProgress and ActiveHeader), so a click does not redraw this page.
 
   // Once a page has settled and the browser is idle, the other pages of its group (the tabs along its top) are fetched quietly, so moving between them is as quick as
-  // moving to a page already seen.
+  // moving to a page already seen. Each tab's code runs when it arrives, so they go one at a time, each in a moment of idle, and not until the page has been still for a few
+  // seconds: all at once, right after the page appeared, they held the screen up (the speed check's blocking time on the tax pages).
   useEffect(() => {
     const tabs = HUB_BY_PAGE.get(view)?.pages.map(([key]) => key) ?? [];
     if (!tabs.length || lowData()) return;
-    const run = () => tabs.forEach(preloadView);
-    if (window.requestIdleCallback) { const id = window.requestIdleCallback(run, { timeout: 4000 }); return () => window.cancelIdleCallback(id); }
-    const id = setTimeout(run, 1500);
-    return () => clearTimeout(id);
+    let gone = false;
+    let timer = 0;
+    let idle = 0;
+    const next = (i) => {
+      if (gone || i >= tabs.length) return;
+      preloadView(tabs[i]);
+      timer = setTimeout(() => step(i + 1), 400);
+    };
+    const step = (i) => {
+      if (gone) return;
+      if (window.requestIdleCallback) idle = window.requestIdleCallback(() => next(i), { timeout: 2000 });
+      else next(i);
+    };
+    timer = setTimeout(() => step(0), 6000);
+    return () => { gone = true; clearTimeout(timer); if (window.cancelIdleCallback) window.cancelIdleCallback(idle); };
   }, [view]);
   // Once the page has settled, a link that is touched, rested on or focused fetches its page ahead of the press (lib/intentPrefetch.js, a separate file so it is not part of the first visit).
   useEffect(() => {
