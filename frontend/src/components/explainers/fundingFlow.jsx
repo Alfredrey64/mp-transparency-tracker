@@ -9,8 +9,8 @@ import { Cascade, TownNeed, SchoolBudget, BarnettChain, DecisionLadder } from ".
 import FundingMoneyIn from "../story/FundingMoneyIn";
 const FundingArea = lazy(() => import("../story/FundingArea"));
 import { DECISIONS } from "./fundingDecisions";
-import { IconCoin, IconHealth, IconMortarboard, IconCouncil, IconDevolved } from "../icons";
-import { IconBeacon, IconJet, IconRoad, IconCoinStack, IconScales, IconHouse, IconCollege, IconGlobe } from "../story/fundingIcons";
+import { IconCoin, IconHealth, IconCouncil, IconDevolved } from "../icons";
+import { IconBeacon, IconJet, IconRoad, IconCoinStack, IconScales, IconHouse, IconCollege, IconSchool, IconGlobe } from "../story/fundingIcons";
 import { DEPARTMENT_ROWS, DEPARTMENT_TOTAL } from "../../data/departmentSpending";
 
 // How government funding works: where the money for the NHS, schools, councils, the devolved governments and pensions goes after the Treasury has set the budget. Every figure comes from a
@@ -47,7 +47,7 @@ const ROUTES = [
     source: { label: "NHS England: allocations", url: "https://www.england.nhs.uk/allocations/" },
   },
   {
-    key: "schools", label: "Schools in England", colour: "#7B5BD6", icon: IconMortarboard, motif: "schools",
+    key: "schools", label: "Schools in England", colour: "#7B5BD6", icon: IconSchool, motif: "schools",
     fig: bn(year1(education)), figNote: "Education, 2025-26", scale: year1(education) / 333,
     promise: "A national formula adds up what each school would get, mostly from how many pupils it has, and councils then pass the money on.",
     stages: [

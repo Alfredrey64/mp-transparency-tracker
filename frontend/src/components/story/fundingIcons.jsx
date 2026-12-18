@@ -61,11 +61,12 @@ export function IconHouse({ size = 17 }) {
 }
 
 export function IconCollege({ size = 17 }) {
+  // A graduate's cap: the flat board, the cap beneath it and the tassel.
   return (
     <svg {...base} width={size} height={size}>
-      <path d="M3 9.500 12 4l9 5.500" />
-      <path d="M5.500 10.500v6M9.800 10.500v6M14.200 10.500v6M18.500 10.500v6" />
-      <path d="M3 19.500h18M3.800 17h16.400" />
+      <path d="M2 9.500 12 5l10 4.500-10 4.500z" />
+      <path d="M6.500 12.200v4c0 1.300 2.500 2.800 5.500 2.800s5.500-1.500 5.500-2.800v-4" />
+      <path d="M22 9.500v5.500" />
     </svg>
   );
 }
@@ -76,6 +77,16 @@ export function IconGlobe({ size = 17 }) {
       <circle cx="12" cy="12" r="8.500" />
       <path d="M3.500 12h17" />
       <path d="M12 3.500c2.500 2.400 3.800 5.300 3.800 8.500s-1.300 6.100-3.800 8.500c-2.500-2.400-3.800-5.300-3.800-8.500S9.500 5.900 12 3.500z" />
+    </svg>
+  );
+}
+
+export function IconSchool({ size = 17 }) {
+  // An open book, so schools read differently from the graduate's cap used for universities and from the house used for housing.
+  return (
+    <svg {...base} width={size} height={size}>
+      <path d="M12 6.500C10.300 5.200 7.600 4.700 3.500 5v12.800c4.100-.3 6.800.2 8.500 1.500 1.700-1.300 4.400-1.800 8.500-1.500V5c-4.100-.3-6.800.2-8.500 1.500z" />
+      <path d="M12 6.500v12.800" />
     </svg>
   );
 }
