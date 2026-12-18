@@ -385,7 +385,6 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
           cards={[
             <MpMoneyProfile key="MpMoneyProfile" interests={interests} loading={loading} />,
             <MinisterBox key="MinisterBox" memberId={politician.parliament_member_id} />,
-            <Suspense key="MinisterTripsBox" fallback={null}><MinisterTripsBox name={politician.name} /></Suspense>,
             <MpSharesBox key="MpSharesBox" politician={politician} />,
             <BiographyBox key="BiographyBox" politician={politician} />,
             <CurrentRolesBox key="CurrentRolesBox" interests={interests} />,
@@ -399,6 +398,8 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
             <RecentActivityBox key="RecentActivityBox" politician={politician} onNavigate={onNavigate} />,
             <StandardsBox key="StandardsBox" politician={politician} />,
             <NewsBox key="NewsBox" politician={politician} />,
+            // Last but one: it appears only once its data has arrived and so pushes down whatever follows it, which here is only the contact card.
+            <Suspense key="MinisterTripsBox" fallback={null}><MinisterTripsBox name={politician.name} /></Suspense>,
             <ContactBox key="ContactBox" politician={politician} />,
           ]}
         />

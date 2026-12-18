@@ -18,13 +18,14 @@ function useMine(politician, key) {
 
 // Total declared value: set against a day-to-day sum and against other MPs.
 export function DeclaredMeaning({ politician, total }) {
-  const { value, sorted } = useMine(politician, "declared");
+  const { bench, value, sorted } = useMine(politician, "declared");
   const result = sorted && value != null ? describeAmongMps({
     value, sorted, format: gbp, zero: "have declared nothing with a value",
     lead: (v) => `This MP has declared ${v} in total`, typical: (v) => `The typical MP has declared ${v}`, zeroSelf: "This MP has declared nothing with a value",
   }) : null;
   return (
-    <div style={{ marginTop: 8, textAlign: "left", maxWidth: 560, marginLeft: "auto", marginRight: "auto" }}>
+    // While the benchmarks file is on its way the box's room is kept, so the profile below does not jump down when it arrives.
+    <div style={{ marginTop: 8, textAlign: "left", maxWidth: 560, marginLeft: "auto", marginRight: "auto", minHeight: bench ? undefined : "7.9rem" }} aria-busy={!bench}>
       <div style={{ textAlign: "center" }}><Everyday amount={total} style={{ display: "inline" }} /></div>
       <WhatThisMeans result={result} caveat="Declaring something is simply what the rules require. It does not mean anything is wrong." />
     </div>
