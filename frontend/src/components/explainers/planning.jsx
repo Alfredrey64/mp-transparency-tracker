@@ -9,9 +9,9 @@ const PAGE = {
   title: "Planning: who decides what gets built",
   subtitle: "Almost anything built in England needs permission from a local council. This page explains who decides, how often the answer is yes, and what a new law passed in December 2025 changes.",
   tiles: [
-    { label: "Planning applications received, April to June 2026", value: "78,700", colour: "#6FB1FF", sub: "by councils at district level in England" },
-    { label: "Decisions that were a yes", value: "88%", colour: "#3F7D5C", sub: "65,200 granted out of 74,500 decided" },
-    { label: "Big developments decided within 13 weeks", value: "19%", colour: "#FFB45E", sub: "91% were decided in that time or an agreed longer one" },
+    { label: "Planning applications received, July to September 2026", value: "77,300", colour: "#6FB1FF", sub: "by councils at district level in England" },
+    { label: "Decisions that were a yes", value: "88%", colour: "#3F7D5C", sub: "64,800 granted out of 73,900 decided" },
+    { label: "Big developments decided within 13 weeks", value: "17%", colour: "#FFB45E", sub: "90% were decided in that time or an agreed longer one" },
   ],
   why: { colour: "#5A7FA6", text: "Planning is where housing targets, local objections and national policy meet. Most people only find out how it works when something is proposed next door." },
   chapters: [
@@ -31,16 +31,16 @@ const PAGE = {
     },
     {
       title: "What the latest figures show",
-      lede: "From the official statistics published on 24 September 2026, covering April to June 2026.",
+      lede: "From the official statistics published on 17 December 2026, covering July to September 2026.",
       colour: "#3F7D5C",
       blocks: [
         { facts: [
-          { label: "Decided in the quarter", value: "74,500", note: "Down 8% on the same quarter a year earlier." },
-          { label: "Householder applications", value: "51%", note: "37,700 of the decisions: extensions, loft conversions and similar. This is the single largest group." },
-          { label: "Homes: applications granted", value: "6,900", note: "Residential applications granted in the quarter, down 2% on a year earlier." },
-          { label: "Shops and offices", value: "1,400", note: "Commercial applications granted, down 6%." },
+          { label: "Decided in the quarter", value: "73,900", note: "Down 3% on the same quarter a year earlier." },
+          { label: "Householder applications", value: "50%", note: "36,800 of the decisions: extensions, loft conversions and similar. This is the single largest group." },
+          { label: "Homes: applications granted", value: "6,700", note: "Residential applications granted in the quarter, down 6% on a year earlier." },
+          { label: "Shops and offices", value: "1,300", note: "Commercial applications granted, down 5%." },
         ] },
-        { text: ["Over the year to June 2026 district-level councils granted about 254,100 applications of all kinds. A grant means permission was given. It does not tell you how many homes will be built, because permissions are not all built, and one application can cover many homes."] },
+        { text: ["Over the year to September 2026 district-level councils granted about 252,400 applications of all kinds. A grant means permission was given. It does not tell you how many homes will be built, because permissions are not all built, and one application can cover many homes."] },
         { note: "Figures are for district-level planning authorities in England and cover applications for planning permission." },
       ],
     },
@@ -60,7 +60,7 @@ const PAGE = {
     },
   ],
   sources: [
-    { label: "GOV.UK: Planning applications in England, April to June 2026 (statistical release, 24 September 2026)", url: "https://www.gov.uk/government/statistics/planning-applications-in-england-april-to-june-2026/planning-applications-in-england-april-to-june-2026-statistical-release", note: "Every figure in the second chapter." },
+    { label: "GOV.UK: Planning applications in England, July to September 2026 (statistical release, 17 December 2026)", url: "https://www.gov.uk/government/statistics/planning-applications-in-england-july-to-september-2026", note: "Every figure in the second chapter." },
     { label: "Planning and Infrastructure Act 2025 (c. 34)", url: "https://www.legislation.gov.uk/ukpga/2025/34/contents", note: "The parts of the Act and what each covers." },
     { label: "English Devolution and Community Empowerment Act 2026, section 33", url: "https://www.legislation.gov.uk/ukpga/2026/23/section/33", note: "Mayors and planning applications of potential strategic importance." },
   ],
