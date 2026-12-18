@@ -113,6 +113,7 @@ export const LOGO_FILES = {
   "jpmorgan-com": "png",
   "jpmorganchase-com": "jpg",
   "kbc-com": "png",
+  "keyence-com": "png",
   "kfc-com": "png",
   "kimberly-clark-com": "png",
   "kraftheinz-com": "png",

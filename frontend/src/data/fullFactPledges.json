@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17",
+ "generatedAt": "2026-12-18",
  "source": "https://fullfact.org/government-tracker/",
  "pledges": [
   {
@@ -84,14 +84,7 @@
    "area": "Crime, police and justice",
    "pledge": "Neighbourhood policing teams will crack down on shop theft, street theft and assaults against retail workers, so local people can take back their streets from thugs and thieves.",
    "status": "in-progress",
-   "updated": "2026-06-19"
-  },
-  {
-   "slug": "crackdown-on-anti-social-behaviour",
-   "area": "Crime, police and justice",
-   "pledge": "Neighbourhood policing teams will have tougher powers, and be supported by other agencies, to tackle persistent anti-social behaviour. This includes [...] a dedicated lead officer in every force working with communities to develop a local anti-social behaviour action plan.",
-   "status": "appears-off-track",
-   "updated": "2026-07-27"
+   "updated": "2026-12-17"
   },
   {
    "slug": "neighbourhood-policing-performance-standards",
@@ -213,13 +206,6 @@
    "updated": "2026-05-12"
   },
   {
-   "slug": "house-of-lords-retirement-age",
-   "area": "Democracy",
-   "pledge": "Labour will also introduce a mandatory retirement age. At the end of the Parliament in which a member reaches 80 years of age, they will be required to retire from the House of Lords",
-   "status": "in-progress",
-   "updated": "2026-07-22"
-  },
-  {
    "slug": "house-of-lords-hereditary-peers",
    "area": "Democracy",
    "pledge": "The next Labour government will therefore bring about an immediate modernisation, by introducing legislation to remove the right of hereditary peers to sit and vote in the House of Lords",
@@ -239,13 +225,6 @@
    "pledge": "We will establish a new independent Ethics and Integrity Commission, with its own independent Chair, to ensure probity in government",
    "status": "achieved",
    "updated": "2026-06-01"
-  },
-  {
-   "slug": "house-of-lords-participation",
-   "area": "Democracy",
-   "pledge": "We will introduce a new participation requirement [for House of Lords members]",
-   "status": "in-progress",
-   "updated": "2026-07-24"
   },
   {
    "slug": "national-wealth-fund-capital",
@@ -273,7 +252,7 @@
    "area": "Economy",
    "pledge": "Labour will [implement] ‘Labour’s Plan to Make Work Pay: Delivering a New Deal for Working People’ in full – introducing legislation within 100 days",
    "status": "not-kept",
-   "updated": "2026-09-24"
+   "updated": "2026-12-17"
   },
   {
    "slug": "corporation-tax-cap",
@@ -367,13 +346,6 @@
    "updated": "2026-12-03"
   },
   {
-   "slug": "75-percent-ready-to-learn",
-   "area": "Education",
-   "pledge": "Giving children the best start in life, with a record 75% of 5-year-olds in England ready to learn when they start school",
-   "status": "wait-and-see",
-   "updated": "2026-07-13"
-  },
-  {
    "slug": "vat-business-rates-private-schools",
    "area": "Education",
    "pledge": "Labour will end the VAT exemption and business rates relief for private schools",
@@ -435,13 +407,6 @@
    "pledge": "We will not issue new licences to explore new [oil and gas] fields",
    "status": "appears-on-track",
    "updated": "2026-11-20"
-  },
-  {
-   "slug": "national-forests-woodlands-england",
-   "area": "Environment",
-   "pledge": "[Labour will] establish three new National Forests in England, whilst planting millions of trees and creating new woodlands",
-   "status": "appears-on-track",
-   "updated": "2026-09-08"
   },
   {
    "slug": "diesel-petrol-new-cars-ban",
@@ -521,13 +486,6 @@
    "updated": "2025-07-16"
   },
   {
-   "slug": "national-care-service-nhs",
-   "area": "Health and social care",
-   "pledge": "Labour will undertake a programme of reform to create a National Care Service, underpinned by national standards, delivering consistency of care across the country",
-   "status": "in-progress",
-   "updated": "2026-10-19"
-  },
-  {
    "slug": "supervised-tooth-brushing-scheme",
    "area": "Health and social care",
    "pledge": "We will also introduce a supervised tooth-brushing scheme for 3- to 5-year-olds, targeting the areas of highest need",
@@ -566,8 +524,8 @@
    "slug": "end-rough-sleeping",
    "area": "Housing",
    "pledge": "I will soon go through that door behind me and issue my first instruction: to end rough sleeping in our country.",
-   "status": "wait-and-see",
-   "updated": "2026-10-26"
+   "status": "in-progress",
+   "updated": "2026-12-17"
   },
   {
    "slug": "1-5-million-homes",

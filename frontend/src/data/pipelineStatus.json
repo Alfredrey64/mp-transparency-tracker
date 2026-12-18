@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-17T10:48:32.421Z",
-  "succeededCount": 64,
+  "generatedAt": "2026-12-18T10:29:02.389Z",
+  "succeededCount": 65,
   "totalCount": 65,
   "sources": [
     {
@@ -85,7 +85,7 @@
     },
     {
       "label": "Written questions",
-      "succeeded": false
+      "succeeded": true
     },
     {
       "label": "Standards reports",
