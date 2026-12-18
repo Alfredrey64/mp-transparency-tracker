@@ -48,9 +48,16 @@ export function voteItems(rows, since) {
   return [...by.values()].map((d) => ({ ...d, title: commonsLine({ division_id: d.divisionId, title: d.title }).line, official: d.title, detail: `${d.aye.toLocaleString("en-GB")} MPs voted for this and ${d.no.toLocaleString("en-GB")} against.${d.aye > d.no ? " It passed." : d.aye < d.no ? " It fell." : ""}` }));
 }
 
-export function moneyItems(rows, politicians, since, limit = 12) {
+// The register entries that count as "new declared interests" in a window: money with a value, from a named donor.
+const countsAsMoney = (since) => (r) => dayOf(r.date_registered) >= since && r.value_amount > 0 && isDonorName(r.donor_name);
+
+// How many there are, all of them. The feed lists only the biggest `limit` (so the page is not a wall of entries), so the tile has to count them here, not from the list.
+export const MONEY_LISTED = 12;
+export const moneyTotal = (rows, since) => uniqueEntries(rows).filter(countsAsMoney(since)).length;
+
+export function moneyItems(rows, politicians, since, limit = MONEY_LISTED) {
   const who = new Map((politicians ?? []).map((p) => [p.id, p]));
-  return uniqueEntries(rows).filter((r) => dayOf(r.date_registered) >= since && r.value_amount > 0 && isDonorName(r.donor_name))
+  return uniqueEntries(rows).filter(countsAsMoney(since))
     .sort((a, b) => b.value_amount - a.value_amount).slice(0, limit).map((r, i) => {
       const p = who.get(r.politician_id);
       return {

@@ -9,7 +9,7 @@ import { explainStage } from "../lib/billExplain";
 import { IconVote, IconBills, IconDarkMoney, IconPetition } from "./icons";
 import Loading from "./Loading";
 import { fetchAllRows } from "../lib/supabasePagination";
-import { KINDS, sinceDate, billItems, voteItems, moneyItems, petitionItems, standardsItems, electionItems, buildFeed, collapseBills, countByKind, dayLabel, groupByDay } from "../lib/thisWeek";
+import { KINDS, sinceDate, billItems, voteItems, moneyItems, petitionItems, standardsItems, electionItems, buildFeed, collapseBills, countByKind, moneyTotal, dayLabel, groupByDay } from "../lib/thisWeek";
 import TodayInParliament from "./story/TodayInParliament";
 import SectorKey, { SectorChip } from "./story/SectorKey";
 import { sectorOf } from "../lib/sectors";
@@ -61,7 +61,7 @@ export default function ThisWeek({ param = null }) {
     const ok = ({ data, error }) => { if (error) throw error; return data ?? []; };
     (async () => {
       const [bills, votes, interests, politicians, petitions, standards, elections] = await Promise.all([
-        attempt("bills", async () => ok(await supabase.from("bills").select("*").gte("last_updated", since).order("last_updated", { ascending: false }).limit(200)), failures),
+        attempt("bills", async () => ok(await supabase.from("bills").select("*").gte("last_updated", since).order("last_updated", { ascending: false }).limit(1000)), failures),
         attempt("votes", () => fetchAllRows(() => supabase.from("voting_records").select("division_id, title, date, voted_aye").gte("date", since)), failures),
         attempt("declared money", () => fetchAllRows(() => supabase.from("financial_interests").select("id, politician_id, donor_name, value_amount, category, date_registered, source_url").gte("date_registered", since)), failures),
         attempt("MP names", () => fetchAllRows(() => supabase.from("politicians").select("id, name, party, party_colour")), failures),
@@ -81,7 +81,11 @@ export default function ThisWeek({ param = null }) {
     const ahead = sinceDate(-30);
     return buildFeed([billItems(stillListed(r.bills), since), voteItems(r.votes, since), moneyItems(r.interests, r.politicians, since), petitionItems(r.petitions, since), standardsItems(r.standards, since), electionItems(r.elections, since, ahead)]);
   }, [state.raw, since]);
-  const counts = useMemo(() => countByKind(feed), [feed]);
+  // The list shows only the biggest declared interests, so the tile counts them from the rows, not from the list. Everything else is counted from the list.
+  const moneyAll = useMemo(() => (state.raw ? moneyTotal(state.raw.interests, since) : 0), [state.raw, since]);
+  const moneyListed = useMemo(() => feed.filter((i) => i.kind === "money").length, [feed]);
+  const counts = useMemo(() => ({ ...countByKind(feed), money: moneyAll }), [feed, moneyAll]);
+  const total = feed.length - moneyListed + moneyAll;
   const shown = kind === "all" ? collapseBills(feed) : feed.filter((i) => (kind === "other" ? OTHER.includes(i.kind) : i.kind === kind));
   const groups = useMemo(() => groupByDay(shown), [shown]);
   const otherCount = counts.petition + counts.standards + counts.election;
@@ -117,12 +121,12 @@ export default function ThisWeek({ param = null }) {
       {state.raw && !allFailed && (
         <>
           <ChangeTiles
-            total={feed.length} windows={WINDOWS} days={days} onDays={setDays} active={kind} onPick={setKind}
+            total={total} windows={WINDOWS} days={days} onDays={setDays} active={kind} onPick={setKind}
             tiles={[
-              { key: "vote", value: fmt(counts.vote), label: counts.vote === 1 ? "vote held" : "votes held", plain: "Moments when MPs lined up to vote for or against a proposal.", colour: KINDS.vote.colour, icon: IconVote, share: counts.vote / Math.max(1, feed.length) },
-              { key: "bill", value: fmt(counts.bill), label: counts.bill === 1 ? "bill moved" : "bills moved", plain: "Proposed new laws that reached a new stage or were changed.", colour: KINDS.bill.colour, icon: IconBills, share: counts.bill / Math.max(1, feed.length) },
-              { key: "money", value: fmt(counts.money), label: counts.money === 1 ? "new declared interest" : "new declared interests", plain: "Gifts, donations and earnings MPs have added to the public register. The biggest are shown.", colour: KINDS.money.colour, icon: IconDarkMoney, share: counts.money / Math.max(1, feed.length) },
-              { key: "other", value: fmt(otherCount), label: otherCount === 1 ? "other change" : "other changes", plain: "Petitions answered, conduct reports and by-elections.", colour: KINDS.petition.colour, icon: IconPetition, share: otherCount / Math.max(1, feed.length) },
+              { key: "vote", value: fmt(counts.vote), label: counts.vote === 1 ? "vote held" : "votes held", plain: "Moments when MPs lined up to vote for or against a proposal.", colour: KINDS.vote.colour, icon: IconVote, share: counts.vote / Math.max(1, total) },
+              { key: "bill", value: fmt(counts.bill), label: counts.bill === 1 ? "bill moved" : "bills moved", plain: "Proposed new laws that reached a new stage or were changed.", colour: KINDS.bill.colour, icon: IconBills, share: counts.bill / Math.max(1, total) },
+              { key: "money", value: fmt(counts.money), label: counts.money === 1 ? "new declared interest" : "new declared interests", plain: "Gifts, donations and earnings MPs have added to the public register. The list shows the biggest.", colour: KINDS.money.colour, icon: IconDarkMoney, share: counts.money / Math.max(1, total) },
+              { key: "other", value: fmt(otherCount), label: otherCount === 1 ? "other change" : "other changes", plain: "Petitions answered, conduct reports and by-elections.", colour: KINDS.petition.colour, icon: IconPetition, share: otherCount / Math.max(1, total) },
             ]}
           />
           {kind === "other" && (
@@ -130,6 +134,7 @@ export default function ThisWeek({ param = null }) {
               {OTHER.map((k) => <span key={k} className="tw-chip" style={{ "--kc": KINDS[k].colour }}><i />{KINDS[k].label} <b>{fmt(counts[k])}</b></span>)}
             </div>
           )}
+          {kind === "money" && moneyAll > moneyListed && <div className="tw-note">The {moneyListed} biggest of the {fmt(moneyAll)} new declared interests are listed. The rest are on each MP's page.</div>}
           {state.failed.length > 0 && <div className="tw-note">Some changes are missing because we couldn't load: {state.failed.join(", ")}.</div>}
           {groups.length > 0 && <SectorKey entries={shown.filter((i) => i.kind === "bill" || i.kind === "vote").map((i) => (i.official ? { ...i, title: i.official } : i))} label="Bills and votes are coloured by subject" fold />}
           {groups.length === 0 ? (

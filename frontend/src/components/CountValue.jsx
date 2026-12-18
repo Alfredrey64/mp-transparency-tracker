@@ -28,15 +28,26 @@ export default function CountValue({ children }) {
   const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
   const [text, setText] = useState(children);
   const [landed, setLanded] = useState(null);
+  // The figure last on screen, so a change (a new time window, say) counts on from there and not from nought again.
+  const from = useRef(0);
 
   useEffect(() => {
-    if (!active || !inView) return undefined;
-    const controls = tween(0, parts.value, { duration: 1.1, ease: [0.22, 1, 0.36, 1], onUpdate: (v) => setText(show(parts, v)), onComplete: () => setLanded(children) });
-    return () => controls.stop();
+    if (!active) { from.current = 0; return undefined; }
+    if (!inView) return undefined;
+    const start = from.current;
+    if (start === parts.value) { setLanded(children); return undefined; }
+    let controls;
+    let done = false;
+    const finish = () => { if (done) return; done = true; controls?.stop(); from.current = parts.value; setLanded(children); };
+    controls = tween(start, parts.value, { duration: 1.1, ease: [0.22, 1, 0.36, 1], onUpdate: (v) => { from.current = v; setText(show(parts, v)); }, onComplete: finish });
+    // A hidden, busy or slowed tab may not draw the frames. Whatever happens, the figure ends on the value it was given.
+    const guard = setTimeout(finish, 1600);
+    return () => { clearTimeout(guard); controls.stop(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active, inView, children]);
 
-  if (!active) return <span ref={ref}>{text}</span>;
+  // Not counting (zero, text, reduced motion): always the value it was given, never a leftover from an earlier count.
+  if (!active) return <span ref={ref}>{children}</span>;
   // Once it has landed it is drawn afresh as ordinary text, so nothing left over from the count can stay on screen.
   if (landed === children) return <span ref={ref} style={{ display: "inline-grid" }}><span key="landed">{children}</span></span>;
   return (
