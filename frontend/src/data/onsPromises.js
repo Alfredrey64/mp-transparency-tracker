@@ -14,7 +14,6 @@ export const SECTOR_PROMISES = {
     { promise: "Double the number of NHS CT and MRI scanners" },
     { promise: "700,000 more urgent dental appointments" },
     { promise: "Recruit 8,500 additional mental health staff" },
-    { promise: "A National Care Service for England" },
   ],
   immigration: [
     { promise: "Reduce net migration", measure: { series: "migration-net", mode: "peak" } },

@@ -89,12 +89,6 @@ const CURATED = [
         reality: "Appointment slots are being added but the full total isn't reached yet.",
       },
       {
-        promise: "A National Care Service for England",
-        slug: "national-care-service-nhs",
-        status: "in_progress",
-        reality: "Full Fact rates this in progress. An independent commission under Baroness Casey is due to report in summer 2027, and the government says the service will be introduced in phases in the next Parliament.",
-      },
-      {
         promise: "Recruit 8,500 additional mental health staff",
         slug: "mental-health-8500-additional-staff",
         status: "achieved",
