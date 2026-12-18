@@ -17,6 +17,7 @@ import { withScrollPreserved } from "../lib/preserveScroll";
 // The Career tab pulls in a chart and a chunk of career data, so it loads
 // only when someone opens it.
 const CareerTab = lazy(() => import("./CareerTab"));
+const MinisterTripsBox = lazy(() => import("./MinisterTripsBox"));
 import MpSummary from "./MpSummary";
 import MpMoneyProfile from "./MpMoneyProfile";
 import { topSources } from "../lib/mpMoney";
@@ -384,6 +385,7 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
           cards={[
             <MpMoneyProfile key="MpMoneyProfile" interests={interests} loading={loading} />,
             <MinisterBox key="MinisterBox" memberId={politician.parliament_member_id} />,
+            <Suspense key="MinisterTripsBox" fallback={null}><MinisterTripsBox name={politician.name} /></Suspense>,
             <MpSharesBox key="MpSharesBox" politician={politician} />,
             <BiographyBox key="BiographyBox" politician={politician} />,
             <CurrentRolesBox key="CurrentRolesBox" interests={interests} />,

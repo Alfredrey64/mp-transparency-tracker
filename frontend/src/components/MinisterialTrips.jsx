@@ -6,7 +6,9 @@ import Loading from "./Loading";
 import { Batches } from "./Unfold";
 import { FilterRow, FilterList } from "./MeetingFilters";
 import { monthLabel, dayParts, shortDepartment, longDate } from "../lib/meetingsView";
-import { KINDS, kindLabel, tripsFrom, costTally, poundsExact, shortMoney, span, tripDates } from "../lib/tripsView";
+import { KINDS, tripsFrom, costTally, poundsExact, shortMoney, span, tripDates, fellowTravellers } from "../lib/tripsView";
+import { useMpFaces } from "../lib/memberLookup";
+import TripDetail from "./story/TripDetail";
 
 // The overseas-trip tables in every department's quarterly return, collected daily from GOV.UK (pipeline/interests/ministerialTravel.js).
 const COLLECTION = "https://www.gov.uk/government/collections/ministers-transparency-publications";
@@ -19,11 +21,9 @@ const DEPARTMENT_PALETTE = ["#B5533C", "#4C6FA6", "#2F6F4E", "#8A5A9E", "#C28A1E
 const text = { fontFamily: FONT_BODY, color: COLORS.inkSoft, fontSize: 14, lineHeight: 1.6 };
 const count = (n) => n.toLocaleString("en-GB");
 
-function Trip({ trip, color }) {
+function Trip({ trip, color, others, found }) {
   const { day, weekday } = dayParts(trip.start);
   const month = new Date(trip.start).toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" });
-  // What the return wrote for transport is shown when it says more than the plain label does.
-  const written = trip.how && trip.how.toLowerCase() !== kindLabel(trip.kind).toLowerCase() ? trip.how : "";
   return (
     <article className="mm-item" style={{ display: "grid", gridTemplateColumns: "56px minmax(0, 1fr)", gap: 14, padding: "18px 0", borderTop: `1px solid ${COLORS.hairline}` }}>
       <time dateTime={trip.start} style={{ textAlign: "left" }}>
@@ -36,17 +36,12 @@ function Trip({ trip, color }) {
           <h3 style={{ fontFamily: FONT_DISPLAY, fontSize: 18, fontWeight: 600, lineHeight: 1.35, color: COLORS.ink, margin: 0, minWidth: 0, overflowWrap: "anywhere" }}>{trip.where}</h3>
           <span style={{ ...numeric, fontSize: 18, color: COLORS.ink, whiteSpace: "nowrap" }}>{poundsExact(trip.cost)}</span>
         </div>
-        <div style={{ ...text, fontSize: 13.5, marginTop: 2 }}>
+        <div style={{ ...text, fontSize: 13.5, margin: "2px 0 12px" }}>
           <span aria-hidden="true" style={{ display: "inline-block", width: 8, height: 8, borderRadius: 2, background: color, marginRight: 7 }} />
-          {trip.minister}, {shortDepartment(trip.department)}
+          {trip.minister}, {shortDepartment(trip.department)}. {tripDates(trip.start, trip.end)}.
         </div>
-        <p style={{ ...text, margin: "8px 0 0", color: COLORS.ink, opacity: 0.85 }}>{trip.why}</p>
-        <p style={{ ...text, fontSize: 13.5, margin: "8px 0 0" }}>
-          {tripDates(trip.start, trip.end)}. {kindLabel(trip.kind)}{written ? ` (${written})` : ""}.
-          {trip.officials > 0 && ` ${count(trip.officials)} ${trip.officials === 1 ? "official" : "officials"} went too.`}
-          {trip.spouse && " A spouse or partner travelled at public expense."}
-        </p>
-        <a href={trip.url} target="_blank" rel="noreferrer" style={{ display: "inline-block", margin: "2px 0 -6px", padding: "6px 0", fontFamily: FONT_BODY, fontSize: 13, fontWeight: 600, color: readable(color) }}>
+        <TripDetail trip={trip} others={others} found={found} />
+        <a href={trip.url} target="_blank" rel="noreferrer" style={{ display: "inline-block", margin: "8px 0 -6px", padding: "6px 0", fontFamily: FONT_BODY, fontSize: 13, fontWeight: 600, color: readable(color) }}>
           Read the official return
         </a>
       </div>
@@ -105,6 +100,9 @@ function Trips({ file }) {
   const inMonth = useMemo(() => Object.fromEntries(costTally(filtered, (t) => monthLabel(t.start))), [filtered]);
   const filteredCost = useMemo(() => filtered.reduce((n, t) => n + t.cost, 0), [filtered]);
 
+  const visible = useMemo(() => filtered.slice(0, shown).map((trip) => ({ trip, others: fellowTravellers(trip, all) })), [filtered, shown, all]);
+  const found = useMpFaces(useMemo(() => [...new Set(visible.flatMap((v) => [v.trip.minister, ...v.others.map((o) => o.minister)]))], [visible]));
+  const othersOf = (t) => visible.find((v) => v.trip.id === t.id)?.others ?? [];
   const filtering = Boolean(query || department || minister || kind);
   const clear = () => { setQuery(""); setDepartment(null); setMinister(null); setKind(null); };
   const maxMinister = byMinister[0]?.[1].cost ?? 0;
@@ -213,7 +211,7 @@ function Trips({ file }) {
                       {month} <span style={{ ...numeric, fontSize: 15, fontWeight: 400, color: COLORS.inkSoft }}>{count(inMonth[month].trips)}</span>
                     </h2>
                   )}
-                  <Trip trip={t} color={colorOf[t.department]} />
+                  <Trip trip={t} color={colorOf[t.department]} others={othersOf(t)} found={found} />
                 </div>
               );
             }}

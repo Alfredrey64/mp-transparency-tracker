@@ -14,6 +14,7 @@ import { PartyHemicycleSection } from "./PartyHemicycle";
 import { IconLords } from "./icons";
 import { PeerInterestCards } from "./HoldingsBox";
 import MinisterBox from "./MinisterBox";
+const MinisterTripsBox = lazy(() => import("./MinisterTripsBox"));
 import PeerInterestVotes from "./PeerInterestVotes";
 import { withScrollPreserved, swapView } from "../lib/preserveScroll";
 
@@ -153,6 +154,7 @@ function PeerDetail({ peer, onBack, formerMp }) {
 
         <div style={{ paddingTop: 24, display: tab === "career" ? "none" : "flex", flexDirection: "column", gap: 16 }}>
           <MinisterBox key={`minister-${peer.id}`} memberId={peer.id} />
+          <Suspense fallback={null}><MinisterTripsBox key={`trips-${peer.id}`} name={peer.name} /></Suspense>
           <PeerInterestCards peer={peer} />
 
           <CardShell title="Biography">
