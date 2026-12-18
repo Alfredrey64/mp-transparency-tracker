@@ -1,6 +1,8 @@
 {
   "name": "frontend",
   "private": true,
+  "author": "Alfred Reynolds",
+  "license": "UNLICENSED",
   "version": "0.0.0",
   "type": "module",
   "scripts": {

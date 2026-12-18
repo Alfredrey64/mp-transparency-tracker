@@ -16,7 +16,7 @@ function Section({ title, children }) {
 export default function TermsConditions() {
   return (
     <div style={{ padding: PAGE_PADDING }}>
-      <PageHeader icon={IconBook} title="Terms & Conditions" subtitle="Last updated 2 November 2026." maxWidth={760} />
+      <PageHeader icon={IconBook} title="Terms & Conditions" subtitle="Last updated 18 December 2026." maxWidth={760} />
 
       <div style={{ maxWidth: 760, margin: "0 auto" }}>
         <Section title="What this site is">
@@ -49,10 +49,28 @@ export default function TermsConditions() {
           wrongdoing, correlation is not causation.
         </Section>
 
+        <Section title="Who owns this site">
+          <p>
+            Domesday Live, including its name, design, source code, diagrams, illustrations, original writing, plain-English explanations and the way the
+            data is gathered, checked and put together, is the work of Alfred Reynolds and is © 2026 Alfred Reynolds. All rights are reserved.
+          </p>
+          <p>
+            You may not copy, mirror, re-host, republish, sell or build a copy or lookalike of this site or any substantial part of it, and you may not
+            present its work as your own, without written permission. A short quotation or a screenshot with a clear credit to Domesday Live and a link
+            to the page is welcome for news, study and comment. The code can be read on GitHub so that anyone can check how the figures are put together. Reading it does not give
+            anyone a licence to reuse it.
+          </p>
+          <p style={{ marginBottom: 0 }}>
+            The official data underneath belongs to its publishers and stays under their licences, such as the Open Parliament Licence and the Open
+            Government Licence. Anyone can use that data straight from its source. To ask for permission to reuse anything of ours, write to{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: COLORS.accentText, fontWeight: 600 }}>{CONTACT_EMAIL}</a>.
+          </p>
+        </Section>
+
         <Section title="Acceptable use">
           You may browse and reference this site for personal, educational, or journalistic purposes. You may not
           use it to harass, defame, or make unfounded accusations against any individual named on it. Heavy automated
-          scraping of this site is discouraged, for bulk data needs, please go to the original official registers
+          scraping or copying of this site is not allowed. For bulk data, please go to the original official registers
           directly.
         </Section>
 

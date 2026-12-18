@@ -42,7 +42,13 @@ export default function About({ onNavigate }) {
           Companies House, and the page says which. How each one is gathered, and what it leaves out, is on the{" "}
           <PageLink to="methodology" onNavigate={onNavigate} style={link}>data and methodology page</PageLink>. The site's code is public on{" "}
           <a href={REPO_URL} target="_blank" rel="noreferrer" style={link}>GitHub<span className="sr-only"> (opens in a new tab)</span></a>, so anyone can see how the
-          figures are put together.
+          figures are put together. Being readable does not make it free to copy: see who owns the site, below.
+        </Section>
+
+        <Section title="Who owns it">
+          The name, design, code, diagrams and original writing are © 2026 Alfred Reynolds, all rights reserved. They may not be copied, re-hosted or reused
+          without written permission, and the official data underneath stays under its publishers' own licences. The details are in the{" "}
+          <PageLink to="terms" onNavigate={onNavigate} style={link}>terms and conditions</PageLink>.
         </Section>
 
         <Section title="Get in touch">

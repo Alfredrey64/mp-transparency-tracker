@@ -16,7 +16,7 @@ function Section({ title, children }) {
 export default function PrivacyPolicy({ onNavigate }) {
   return (
     <div style={{ padding: PAGE_PADDING }}>
-      <PageHeader icon={IconShield} title="Privacy Policy" subtitle="Last updated 12 December 2026." maxWidth={760} />
+      <PageHeader icon={IconShield} title="Privacy Policy" subtitle="Last updated 18 December 2026." maxWidth={760} />
 
       <div style={{ maxWidth: 760, margin: "0 auto" }}>
         <Section title="The short version">
@@ -60,6 +60,25 @@ export default function PrivacyPolicy({ onNavigate }) {
           browser sends the postcode straight to the service that answers it, and we never see it and do not keep it. The services are postcodes.io (which
           turns a postcode into the areas it sits in) and, only on the Who is on my ballot page, Democracy Club (which says which elections a postcode votes in
           and who is standing). Each has its own privacy policy, and they may keep ordinary request logs. We do not send your name or anything else with the postcode.
+        </Section>
+
+        <Section title="Other services your browser contacts">
+          <p style={{ marginTop: 0 }}>
+            A page that shows something near you turns your postcode into a point on the map (a latitude and longitude) in your browser, and the cards below ask these
+            services about that point. The postcode itself is not sent to them. Each may keep ordinary request logs, and each has its own privacy policy.
+          </p>
+          <ul style={{ margin: "0 0 12px", paddingLeft: 20 }}>
+            <li style={{ marginBottom: 8 }}>data.police.uk (street crime within about a mile).</li>
+            <li style={{ marginBottom: 8 }}>The Food Standards Agency's ratings service (food hygiene ratings nearby).</li>
+            <li style={{ marginBottom: 8 }}>The Environment Agency (flood warnings near the point).</li>
+            <li>Map layers hosted on ArcGIS (Scottish Parliament constituencies, and water company sewage overflow records).</li>
+          </ul>
+          <p>
+            Two more are used whether or not you give a postcode. Our database host, Supabase, answers the requests for MP and peer records, so it sees the
+            same technical details any web host does, such as your IP address. The Carbon Intensity service supplies the live electricity figures on the pages that show them. Where a photograph
+            is not stored on this site, a picture may be fetched from UK Parliament's Members' service or from Wikimedia.
+          </p>
+          <p style={{ marginBottom: 0 }}>We do not add your name or anything that identifies you to any of these requests.</p>
         </Section>
 
         <Section title="Visit counts">

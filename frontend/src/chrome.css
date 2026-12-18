@@ -384,7 +384,7 @@ dialog[open]::backdrop { animation: fade-in 0.15s ease both; }
 
 /* ---- Footer ------------------------------------------------------------------------------------------------------------------------------------- */
 .site-footer { background: var(--c-navy); color: var(--c-on-navy-soft); margin-top: 72px; }
-.site-footer-inner { max-width: 1360px; margin: 0 auto; padding: 56px 32px 36px; }
+.site-footer-inner { max-width: 1360px; margin: 0 auto; padding: 56px 32px 92px; } /* the foot has room under the last line for the floating page buttons */
 .footer-top { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)); gap: 40px 56px; }
 .footer-brand { display: inline-flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font: 700 22px/1 "Figures", "Newsreader", Georgia, serif; letter-spacing: -0.02em; }
 .footer-about { margin: 18px 0 0; max-width: 340px; font-size: 15px; line-height: 1.65; color: var(--c-on-navy-soft); }
@@ -399,7 +399,7 @@ dialog[open]::backdrop { animation: fade-in 0.15s ease both; }
   .footer-brandcol { grid-column: 1 / -1; }
 }
 @media (max-width: 520px) {
-  .site-footer-inner { padding: 40px 20px 28px; }
+  .site-footer-inner { padding: 40px 20px 92px; }
   .footer-top { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
   .footer-col:last-of-type { grid-column: 1 / -1; }
   .footer-col:last-of-type ul { grid-template-columns: 1fr 1fr; column-gap: 20px; align-items: start; }

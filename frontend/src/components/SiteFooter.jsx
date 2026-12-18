@@ -31,6 +31,7 @@ export default function SiteFooter({ onNavigate }) {
         </div>
         <div className="footer-bottom">
           <p>{t("Independent and unofficial. Not affiliated with Parliament, the government or any political party. Every figure comes from an official source and is dated where it appears.")}</p>
+          <p>{t("© 2026 Alfred Reynolds. All rights reserved. The design, code and writing may not be copied or reused without written permission; official data stays under its own licences.")}</p>
         </div>
       </div>
     </footer>

@@ -8,7 +8,7 @@ import { CONTACT_EMAIL, REPO_URL, mailLink } from "../lib/contact";
 // Corrections and contact: the one address, how to report a mistake, what happens to a report, and the public log of changes made because of one. The log at
 // the foot is the one place corrections are recorded, so a reader can see it change.
 
-export const CORRECTIONS_REVIEWED = "2 November 2026";
+export const CORRECTIONS_REVIEWED = "18 December 2026";
 
 const link = { color: COLORS.ink, fontWeight: 700 };
 const list = { margin: "10px 0 0", paddingLeft: 20, display: "grid", gap: 8 };

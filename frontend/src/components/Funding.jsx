@@ -8,7 +8,7 @@ import { CONTACT_EMAIL } from "../lib/contact";
 // Funding and independence: who pays for the site, and the rules that hold whatever the funding is. A site about who funds politicians should say plainly
 // who funds it. The log at the foot is the one place any money is recorded, so a reader can see it change.
 
-export const FUNDING_REVIEWED = "2 November 2026";
+export const FUNDING_REVIEWED = "18 December 2026";
 
 const list = { margin: 0, paddingLeft: 20, display: "grid", gap: 8 };
 
