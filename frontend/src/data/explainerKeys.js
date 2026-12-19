@@ -28,6 +28,7 @@ export const EXPLAINER_KEYS = [
   "departments",
   "fundingFlow",
   "speakerWhipsClerks",
+  "watching",
   "howElectionsWork",
   "howLawMade",
   "howPartyFundingWorks",

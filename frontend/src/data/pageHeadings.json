@@ -1394,6 +1394,15 @@
    "Where this comes from"
   ]
  },
+ "watching": {
+  "title": "Watching Parliament, decoded",
+  "heads": [
+   "What did you just see?",
+   "Prime Minister’s Questions, turn by turn",
+   "When to switch on",
+   "Where this comes from"
+  ]
+ },
  "watchlist": {
   "title": "What's changed for MPs and bills you follow",
   "heads": []

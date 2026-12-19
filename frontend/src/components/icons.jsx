@@ -20,6 +20,16 @@ export function IconFlow({ size = 17 }) {
   );
 }
 
+// A screen with a play mark: watching the Commons.
+export function IconWatch({ size = 17 }) {
+  return (
+    <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="4" width="18" height="13" rx="2.5" />
+      <path d="M10 8v5l4.5-2.5zM8 21h8" />
+    </svg>
+  );
+}
+
 export function IconCalculator({ size = 17 }) {
   return (
     <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">

@@ -1,6 +1,6 @@
 import {
   IconGiftBox, IconShares, IconFamilyLinks,
-  IconFlow, IconCoin, IconVote, IconGroup, IconInfluence, IconManifesto, IconTracker,
+  IconWatch, IconFlow, IconCoin, IconVote, IconGroup, IconInfluence, IconManifesto, IconTracker,
   IconGlossary, IconHistory, IconDevolved, IconFormerMP, IconCabinet, IconScales, IconEuStars, IconDefence, IconMortarboard, IconClassroom, IconElder, IconBolt, IconHeart, IconTransport, IconTimeline,
   IconPartyFinance, IconByElection, IconLords, IconPetition, IconCompass, IconCommittee, IconCompare, IconMeeting,
   IconQuestion, IconGavel, IconRankings, IconDarkMoney, IconCurtain, IconThinkTank, IconDoor, IconRegister,
@@ -43,6 +43,7 @@ export const SECTIONS = [
       { key: "howitworks", label: "How Parliament works", icon: IconFlow, hint: "From idea to law, step by step", essential: true, aka: ["parliament", "laws", "agenda", "timetable", "who sets the schedule", "programme motion"] },
       { key: "howBudgetWorks", label: "How the Budget works", icon: IconBudget, hint: "What the Chancellor announces, who checks it, and what changed", essential: true, aka: ["budget", "autumn budget", "spring statement", "spending review", "chancellor", "obr", "office for budget responsibility", "finance bill", "tax changes", "budget 2026", "fiscal rules", "headroom", "forecast"] },
       { key: "howLawMade", label: "How a law is made", icon: IconBook, hint: "Every stage in both Houses, following one real Act from first reading to Royal Assent", aka: ["bill", "act", "how a bill becomes law", "first reading", "second reading", "committee stage", "report stage", "third reading", "royal assent", "ping pong", "legislation", "how laws are made", "lords amendments"] },
+      { key: "watching", label: "Watching the Commons", icon: IconWatch, hint: "What you see and hear on TV, explained", aka: ["watching parliament", "parliament tv", "on tv", "order order", "the ayes have it", "honourable friend", "division bell", "pmqs", "prime minister's questions", "shouting", "bobbing", "when does parliament sit"] },
       { key: "speakerWhipsClerks", label: "The Speaker, whips and clerks", icon: IconGavel, hint: "Who keeps the Commons running, and what the law gives them", aka: ["speaker", "mr speaker", "whips", "chief whip", "clerk of the house", "clerks", "usual channels", "three line whip", "serjeant at arms", "house of commons commission", "pairing", "tellers"] },
       { key: "numbers", label: "Parliament in numbers", icon: IconChartBars, hint: "Who sits there, and who they are", essential: true, aka: ["statistics", "stats", "women", "lords", "mp backgrounds", "diversity", "private school", "women mps", "who mps are", "how many mps", "how many peers", "size of the commons", "age of mps", "gender of mps"] },
       { key: "civilService", label: "The Civil Service", icon: IconCivilService, hint: "Who runs the departments", aka: ["civil servants", "special advisers", "whitehall", "permanent secretary"] },
@@ -294,7 +295,7 @@ export const SECTION_LABEL_BY_KEY = new Map([
 export const HUBS = [
   // Understand it
   { key: "qa", label: "Questions and jargon", hint: "Plain answers, and what the words mean", pages: [["answers", "Ask a question"], ["glossary", "Jargon buster"]] },
-  { key: "parliament", label: "How Parliament works", hint: "From idea to law, the Budget, the Speaker and who sits there", pages: [["howitworks", "How it works"], ["howLawMade", "How a law is made"], ["howBudgetWorks", "The Budget"], ["speakerWhipsClerks", "Speaker, whips, clerks"], ["numbers", "In numbers"]] },
+  { key: "parliament", label: "How Parliament works", hint: "From idea to law, the Budget, the Speaker and who sits there", pages: [["howitworks", "How it works"], ["watching", "Watching it"], ["howLawMade", "How a law is made"], ["howBudgetWorks", "The Budget"], ["speakerWhipsClerks", "Speaker, whips, clerks"], ["numbers", "In numbers"]] },
   { key: "state", label: "How the state works", hint: "The Civil Service, courts, the Crown, the nations, watchdogs and inquiries", pages: [["civilService", "Civil Service"], ["constitution", "Courts"], ["monarchy", "Monarchy"], ["devolved", "Devolution"], ["watchdogs", "Watchdogs"], ["inquiries", "Public inquiries"]] },
   { key: "spin", label: "Telling fact from spin", hint: "How the news is regulated, and how true numbers can mislead", pages: [["mediaLiteracy", "News regulation"], ["spotMisleadingStats", "Misleading statistics"]] },
   { key: "past", label: "History", hint: "Landmark votes and every government", pages: [["history", "Landmark votes"], ["timeline", "Every government"], ["formerMps", "Recent departures"]] },

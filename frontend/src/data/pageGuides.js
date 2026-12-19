@@ -496,6 +496,11 @@ export const PAGE_GUIDES = {
     why: "Seeing the whole route shows why laws take months, where changes can be made, and why both Houses must agree.",
     notShown: "What the Act followed here does in detail, how bills are timetabled, private members' bills, and laws made by ministers, which are on their own page.",
   },
+  watching: {
+    what: "What you see and hear when you watch the House of Commons, from “Order!” to a vote, with each moment acted out in a drawing of the Chamber.",
+    why: "Much of what happens in the Chamber is custom that nobody stops to explain, and it is easy to switch off before the part that matters.",
+    notShown: "Live footage, today’s business, or what happens in the House of Lords and in committees.",
+  },
   speakerWhipsClerks: {
     what: "What the Speaker does in the Chamber and in law, how a Speaker is chosen, what party whips do, and what the Clerk of the House does.",
     why: "Votes, rebellions and rulings make more sense when you know who is meant to stay neutral and who works the votes.",

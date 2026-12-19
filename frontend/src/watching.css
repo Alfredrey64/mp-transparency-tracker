@@ -1,0 +1,158 @@
+/* "Watching Parliament, decoded": the broadcast and its running order (components/story/CommonsPlayer.jsx, CommonsStage.jsx) and the two pictures under it (CommonsExtras.jsx).
+   Unique prefix: wp-. Layouts follow the width of their own box, not the screen's, so larger text never squeezes them. */
+.wp { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin: 10px 0 30px; }
+
+/* the set: the picture, its controls and the caption under it */
+.wp-tv { min-width: 0; border: 1px solid var(--c-hairline); border-radius: 18px; overflow: clip; background: var(--c-paper-card); box-shadow: var(--shadow-1); scroll-margin-top: calc(var(--header-h, 64px) + 8px); }
+.wp-screen { position: relative; background: #10231b; }
+.wp-screen svg { display: block; width: 100%; height: auto; }
+.wp-wall { fill: #10231b; }
+.wp-floor { fill: #223f31; }
+.wp-side { fill: #152c22; }
+.wp-rail { fill: #8a6a32; }
+.wp-window { fill: #1d3b2d; stroke: #6f5a30; stroke-width: 1.5; }
+.wp-line { fill: #c4554c; }
+.wp-chair { fill: #5b4120; stroke: #a87c3a; stroke-width: 2; }
+.wp-chair-seat { fill: #3f2c16; }
+.wp-chair-back { fill: #8f3430; stroke: #e0b45a; stroke-width: 1.5; }
+.wp-collar { fill: #fff; }
+.wp-table { fill: #7a5530; } .wp-table-front { fill: #573b20; } .wp-box { fill: #b88a44; }
+.wp-mace { stroke: #e0b45a; stroke-width: 3.5; stroke-linecap: round; fill: none; } .wp-mace-top { fill: #e0b45a; }
+.wp-back { fill: #2f6648; stroke: #10231b; stroke-width: 1; }
+.wp-seat { fill: #4a8f68; } .wp-riser { fill: #35704f; } .wp-end { fill: #27543c; }
+
+/* the people: placed by a transform, so they glide from seat to despatch box and out of the doors */
+.wp-p { transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease 0.45s; }
+.wp-p[data-gone] { opacity: 0; transition: transform 2.4s cubic-bezier(0.45, 0, 0.7, 1), opacity 0.6s ease 1.4s; }
+.wp-body { fill: #86aee0; }
+.wp-head { fill: #ecd9bb; }
+.wp-legs { fill: #86aee0; opacity: 0; }
+.wp-p[data-kind="o"] :is(.wp-body, .wp-legs) { fill: #e2929f; }
+.wp-p[data-kind="speaker"] :is(.wp-body, .wp-legs) { fill: #0d0b09; stroke: #f2c14e; stroke-width: 0.06; }
+.wp-p[data-kind="clerk"] :is(.wp-body, .wp-legs), .wp-p[data-kind="teller"] :is(.wp-body, .wp-legs) { fill: #ded6c0; }
+.wp-p[data-kind="winner"] :is(.wp-body, .wp-legs) { fill: #f2c14e; }
+.wp-p[data-dim] :is(.wp-body, .wp-legs) { fill: #52708f; }
+.wp-p[data-kind="o"][data-dim] :is(.wp-body, .wp-legs) { fill: #8a5f69; }
+.wp-p[data-dim] .wp-head { fill: #a4977e; }
+.wp-p[data-lit] .wp-body { stroke: #fff9e8; stroke-width: 0.07; }
+.wp-p[data-lit] .wp-head { stroke: #fff9e8; stroke-width: 0.05; }
+.wp-body, .wp-head { transition: fill 0.35s; }
+.wp-legs { transition: fill 0.35s, opacity 0.3s; }
+.wp-top { transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.wp-p[data-up] .wp-top { transform: translateY(-0.45px); }
+.wp-p[data-up] .wp-legs { opacity: 1; }
+.wp-shout { animation: wpShout 0.42s ease-in-out infinite alternate; }
+.wp-ring { fill: rgba(242, 193, 78, 0.18); stroke: #f2c14e; stroke-width: 0.09; animation: wpRing 1.4s ease-in-out infinite alternate; }
+@keyframes wpShout { from { transform: translateY(0); } to { transform: translateY(-0.11px); } }
+@keyframes wpRing { from { opacity: 0.55; } to { opacity: 1; } }
+
+/* words laid over the picture */
+.wp-bubble { position: absolute; transform: translate(-50%, -100%); max-width: min(46%, 260px); width: max-content; margin-top: -8px; padding: 7px 12px 8px; border-radius: 12px; background: #fff9e8; color: #1c1a15; font: 700 clamp(12.5px, 2.1cqw, 16px)/1.25 "Figures", "Newsreader", Georgia, serif; text-align: center; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4); animation: wpPop 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) both; animation-delay: calc(0.25s + var(--i) * 0.2s); z-index: 2; }
+.wp-bubble::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; background: inherit; transform: translateX(-50%) rotate(45deg); }
+@keyframes wpPop { from { opacity: 0; transform: translate(-50%, -88%) scale(0.85); } to { opacity: 1; transform: translate(-50%, -100%) scale(1); } }
+.wp-label, .wp-tag { position: absolute; border: 1px solid rgba(217, 171, 85, 0.75); border-radius: 999px; background: rgba(8, 18, 13, 0.86); color: #fbf6e6; font: 600 clamp(11px, 1.7cqw, 13px)/1.3 "Public Sans", system-ui, sans-serif; padding: 3px 9px; white-space: nowrap; animation: wpFade 0.5s ease both; }
+.wp-label { transform: translate(-50%, -50%); }
+.wp-tag { top: 10px; max-width: calc(100% - 20px); white-space: normal; text-align: center; }
+.wp-tag[data-at="tl"] { left: 10px; }
+.wp-tag[data-at="tc"] { left: 50%; transform: translateX(-50%); width: max-content; }
+@keyframes wpFade { from { opacity: 0; } to { opacity: 1; } }
+.wp-offair { position: absolute; inset: 0; margin: 0; display: grid; place-content: center; gap: 4px; text-align: center; background: rgba(6, 12, 9, 0.82); color: #fbf6e6; animation: wpFade 0.8s ease both; }
+.wp-offair b { font: 700 clamp(20px, 4.4cqw, 32px)/1.15 "Figures", "Newsreader", Georgia, serif; }
+.wp-offair span { font: 500 clamp(12px, 2.2cqw, 15px)/1.4 "Public Sans", system-ui, sans-serif; color: #d9d2bd; }
+.wp-bell { position: absolute; top: 12px; color: #f2c14e; transform-origin: 50% 0; animation: wpSwing 0.32s ease-in-out infinite alternate; }
+.wp-bell[data-at="tl"] { left: 6%; } .wp-bell[data-at="tr"] { right: 6%; animation-delay: -0.16s; }
+.wp-bell svg { fill: currentColor; }
+@keyframes wpSwing { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+.wp-score { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); margin: 0; display: grid; grid-template-columns: auto auto; justify-content: center; column-gap: 18px; padding: 6px 16px 5px; border-radius: 12px; background: rgba(8, 18, 13, 0.9); border: 1px solid rgba(217, 171, 85, 0.75); color: #fbf6e6; font: 600 13px/1.3 "Public Sans", system-ui, sans-serif; white-space: nowrap; animation: wpFade 0.6s ease 0.4s both; }
+.wp-score b { font: 700 clamp(18px, 3.4cqw, 24px) "Figures", "Newsreader", Georgia, serif; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.wp-score small { grid-column: 1 / -1; text-align: center; font-size: 10.5px; color: #c8c1ac; }
+
+/* controls */
+.wp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px 12px; background: #0a1712; color: #f3efe0; }
+.wp-bar button { min-height: 40px; padding: 8px 14px; border: 1px solid rgba(243, 239, 224, 0.3); border-radius: 999px; background: transparent; color: inherit; font: 600 13.5px "Public Sans", system-ui, sans-serif; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+.wp-bar button:hover:not(:disabled) { background: rgba(243, 239, 224, 0.12); }
+.wp-bar button:disabled { opacity: 0.45; cursor: default; }
+.wp-bar button.wp-play { background: #d9ab55; border-color: #d9ab55; color: #1c1508; }
+.wp-bar button.wp-play:hover { background: #e8bd69; }
+.wp-bar button:focus-visible { outline: 3px solid #f2c14e; outline-offset: 2px; }
+@container (max-width: 460px) { .wp-bar { gap: 6px; padding-inline: 8px; } .wp-bar button { padding: 8px 11px; font-size: 13px; } }
+.wp-count { margin-left: auto; font: 500 12.5px "Public Sans", system-ui, sans-serif; color: #c8c1ac; font-variant-numeric: tabular-nums; }
+.wp-progress { flex: 1 0 100%; display: flex; gap: 3px; }
+.wp-progress i { flex: 1; height: 4px; border-radius: 2px; background: rgba(243, 239, 224, 0.18); overflow: hidden; }
+.wp-progress i[data-done] { background: #a87c3a; }
+.wp-progress i[data-now] { background: #f3efe0; }
+.wp[data-playing] .wp-progress i[data-now] { background: linear-gradient(#d9ab55, #d9ab55) left / 0 100% no-repeat rgba(243, 239, 224, 0.3); animation: wpHold var(--hold) linear forwards; }
+@keyframes wpHold { to { background-size: 100% 100%; } }
+
+/* the caption: every moment's words sit in the same space, so the page never jumps as they change */
+.wp-captions { display: grid; }
+.wp-caption { grid-area: 1 / 1; visibility: hidden; opacity: 0; padding: 18px clamp(16px, 3cqw, 26px) 20px; }
+.wp-caption[data-on] { visibility: visible; opacity: 1; transition: opacity 0.35s ease; }
+.wp-heard { margin: 0; padding-left: 12px; border-left: 5px solid #a87c3a; font: 700 clamp(20px, 3.6cqw, 27px)/1.2 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); text-wrap: balance; }
+.wp-who { margin: 6px 0 0; padding-left: 17px; font: 600 13px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.wp-means { max-width: 66ch; margin: 12px 0 0; font: 400 15.5px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+
+/* the running order */
+.wp-order { min-width: 0; }
+.wp-order h2 { margin: 0 0 10px; font: 700 20px/1.25 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
+.wp-part h3 { margin: 12px 0 6px; font: 600 12.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.wp-part ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.wp-part button { min-height: 40px; padding: 8px 13px; border: 1px solid var(--c-hairline); border-radius: 10px; background: var(--c-paper-card); color: var(--c-ink); font: 600 13.5px/1.3 "Public Sans", system-ui, sans-serif; text-align: left; cursor: pointer; transition: background 0.2s, border-color 0.2s, color 0.2s; }
+.wp-part button:hover { border-color: #a87c3a; }
+.wp-part button[aria-current] { background: #1f4a36; border-color: #1f4a36; color: #fbf6e6; }
+.wp-part button:focus-visible { outline: 3px solid #a87c3a; outline-offset: 2px; }
+@container (min-width: 860px) {
+  .wp-tv { grid-column: 1; grid-row: 1; }
+  .wp { grid-template-columns: minmax(0, 1fr) 236px; }
+  .wp-order { grid-column: 2; grid-row: 1; }
+  .wp-part ul { display: grid; gap: 4px; }
+  .wp-part button { width: 100%; min-height: 34px; padding: 6px 11px; }
+}
+
+/* Prime Minister's Questions, in order */
+.wp-pmqs, .wp-week { container-type: inline-size; margin: 6px 0; }
+.wp-clock { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font: 700 15px "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
+.wp-clock span { flex: 1; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #2c5f9e, #9a3f55); transform-origin: left; transform: scaleX(0); transition: transform 3s ease; }
+.wp-pmqs[data-go="1"] .wp-clock span { transform: none; }
+.wp-pmqs ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.wp-pmqs li { --wp-tone: #2c5f9e; min-width: 0; padding: 14px 16px; border: 1px solid var(--c-hairline); border-top: 4px solid var(--wp-tone); border-radius: 12px; background: var(--c-paper-card); }
+.wp-pmqs li[data-tone="opp"] { --wp-tone: #9a3f55; } .wp-pmqs li[data-tone="third"] { --wp-tone: #a9701f; }
+.wp-pmqs h3 { margin: 2px 0 8px; font: 700 18px/1.25 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
+.wp-pmqs p { margin: 0; font: 400 14px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.wp-pmqs .wp-turn-who { font-weight: 700; font-size: 12.5px; color: var(--c-ink); }
+.wp-pmqs .wp-pips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 10px; min-height: 16px; }
+.wp-pips i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--wp-tone); background: transparent; }
+.wp-pmqs[data-go="1"] .wp-pips i { animation: wpPip 0.3s ease forwards; animation-delay: calc(var(--n) * 0.22s); }
+.wp-pips em { font-style: normal; color: var(--c-ink-soft); }
+@keyframes wpPip { to { background: var(--wp-tone); } }
+@container (min-width: 620px) { .wp-pmqs ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 900px) { .wp-pmqs ol { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* the sitting week */
+.wp-week ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.wp-week li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 14px; }
+.wp-day { font: 700 14px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.wp-hours { text-align: right; font: 600 13.5px/1.35 "Public Sans", system-ui, sans-serif; color: var(--c-ink); font-variant-numeric: tabular-nums; }
+.wp-hours em { display: block; font-style: normal; font-weight: 400; font-size: 12.5px; color: var(--c-ink-soft); }
+.wp-track { grid-column: 1 / -1; grid-row: 2; position: relative; height: 18px; border-radius: 9px; background: color-mix(in srgb, var(--c-ink) 7%, transparent); }
+.wp-track i, .wp-track b { position: absolute; top: 0; bottom: 0; border-radius: 9px; }
+.wp-track i { background: #1f7a6e; transform-origin: left; transform: scaleX(0); transition: transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) calc(var(--i) * 0.12s); }
+.wp-track i[data-some] { background: repeating-linear-gradient(135deg, #1f7a6e 0 6px, #5aa396 6px 12px); }
+.wp-track b { background: #d9ab55; border-radius: 3px; top: -4px; bottom: -4px; opacity: 0; transition: opacity 0.4s ease 1.2s; }
+.wp-week[data-go="1"] .wp-track i { transform: none; }
+.wp-week[data-go="1"] .wp-track b { opacity: 1; }
+@container (min-width: 700px) {
+  .wp-week li { grid-template-columns: 92px minmax(0, 1fr) 232px; }
+  .wp-track { grid-column: 2; grid-row: 1; }
+  .wp-hours { text-align: left; }
+}
+.wp-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 4px 0 0; font: 600 14.5px "Public Sans", system-ui, sans-serif; }
+
+/* calmer motion, from the device or the site's own setting: every picture is shown finished */
+.wp[data-calm="1"] *, html[data-calm] :is(.wp, .wp-pmqs, .wp-week) * { animation: none !important; transition: none !important; }
+html[data-calm] .wp-pips i { background: var(--wp-tone); }
+html[data-calm] .wp-track i { transform: none; } html[data-calm] .wp-track b { opacity: 1; } html[data-calm] .wp-clock span { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .wp-pmqs *, .wp-week * { animation: none !important; transition: none !important; }
+  .wp-pips i { background: var(--wp-tone); }
+}

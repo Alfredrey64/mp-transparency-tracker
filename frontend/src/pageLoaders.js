@@ -134,6 +134,7 @@ const EXPLAINER_LOADERS = {
   getThingsDone: () => import("./components/explainers/getThingsDone"),
   inquiries: () => import("./components/explainers/inquiries"),
   speakerWhipsClerks: () => import("./components/explainers/speakerWhipsClerks"),
+  watching: () => import("./components/explainers/watching"),
   howElectionsWork: () => import("./components/explainers/howElectionsWork"),
   spotMisleadingStats: () => import("./components/explainers/spotMisleadingStats"),
   howPartyFundingWorks: () => import("./components/explainers/howPartyFundingWorks"),
