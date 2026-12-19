@@ -13,7 +13,7 @@
 export const LAST_CHECKED = "December 2026";
 // The day the "reality" sentences below were last read against Full Fact's pages. Full Fact moves a verdict or rewrites its explanation after that day and the
 // weekly content check says which pledge to re-read (scripts/audit-content.mjs).
-export const EXPLANATIONS_READ = "2026-12-06";
+export const EXPLANATIONS_READ = "2026-12-19";
 export const SOURCE_URL = "https://fullfact.org/government-tracker/";
 
 import fullFact from "./fullFactPledges.json";
@@ -184,8 +184,8 @@ const CURATED = [
       {
         promise: "End rough sleeping",
         slug: "end-rough-sleeping",
-        status: "wait_see",
-        reality: "Programme is in its early stages; too soon for Full Fact to assess delivery.",
+        status: "in_progress",
+        reality: "Estimates of people sleeping rough each month have fallen since the Prime Minister took office (9,798 in July 2026, 9,369 in September), but Full Fact says it is too early to know whether the fall will last.",
       },
     ],
   },
