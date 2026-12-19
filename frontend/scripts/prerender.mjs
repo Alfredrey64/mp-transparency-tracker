@@ -13,7 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadEnv } from "vite";
-import { routeEntries, ogImageUrl, SITE } from "./build-seo-pages.mjs";
+import { routeEntries, footerEntries, ogImageUrl, SITE } from "./build-seo-pages.mjs";
 import { fetchMps, mpEntries, mpLinks, sitemapWith } from "./mp-pages.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -74,6 +74,11 @@ export function prerender(distDir, sidebarSource) {
   let written = 0;
   for (const entry of routeEntries(sidebarSource)) {
     entry.image = ogImageUrl(entry, path.join(root, "public"));
+    write(distDir, template, entry);
+    written += 1;
+  }
+  // The footer pages: their own title and description, the site's usual share picture.
+  for (const entry of footerEntries()) {
     write(distDir, template, entry);
     written += 1;
   }

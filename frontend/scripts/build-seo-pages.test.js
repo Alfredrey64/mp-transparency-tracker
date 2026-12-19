@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { buildSeoPages, readSidebarPages, pageList, routeEntries, clip, ogFileName, ogImageUrl, SITE } from "./build-seo-pages.mjs";
+import { buildSeoPages, readSidebarPages, pageList, routeEntries, footerEntries, clip, ogFileName, ogImageUrl, SITE } from "./build-seo-pages.mjs";
 import { prerender, render } from "./prerender.mjs";
 import { SECTIONS } from "../src/data/sidebarSections";
 import { ANSWERS } from "../src/data/answers";
@@ -60,11 +60,24 @@ describe("prerendered pages", () => {
     expect(html.match(/<h1>/g)).toHaveLength(1);
     expect(html).not.toContain("content=\"old\"");
   });
+  it("give each footer page its own title and description in its built copy, and keep them out of the sitemap", () => {
+    const dist = fs.mkdtempSync(path.join(os.tmpdir(), "dist-"));
+    fs.writeFileSync(path.join(dist, "index.html"), template);
+    prerender(dist, source);
+    for (const e of footerEntries()) {
+      const html = fs.readFileSync(path.join(dist, e.path.slice(1), "index.html"), "utf8");
+      expect(html).toContain(`<title>${e.title.replace(/&/g, "&amp;")}</title>`);
+      expect(html).not.toContain("A simple breakdown of UK politics. See who your MP is");
+      expect(e.description.length).toBeGreaterThan(50);
+      expect(e.description.length).toBeLessThanOrEqual(175);
+    }
+    expect(routeEntries(source).map((e) => e.path)).not.toContain("/privacy");
+  });
   it("write a copy of the built page for every address", () => {
     const dist = fs.mkdtempSync(path.join(os.tmpdir(), "dist-"));
     fs.writeFileSync(path.join(dist, "index.html"), template);
     const n = prerender(dist, source);
-    expect(n).toBe(routeEntries(source).length);
+    expect(n).toBe(routeEntries(source).length + footerEntries().length);
     expect(fs.readFileSync(path.join(dist, "taxRates", "vat", "index.html"), "utf8")).toContain("<h1>VAT: how the rate has changed</h1>");
     expect(fs.readFileSync(path.join(dist, "answers", "what-is-gdp", "index.html"), "utf8")).toContain("What is GDP?");
     expect(fs.readFileSync(path.join(dist, "index.html"), "utf8")).toContain("A simple breakdown of UK politics");

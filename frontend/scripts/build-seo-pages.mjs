@@ -100,6 +100,18 @@ export function routeEntries(sidebarSource) {
   return out;
 }
 
+// The footer pages. They have a copy of the built page of their own (so a search result or a link preview shows their own title and description, not the home page's), but they
+// are left out of the sitemap and have no share picture drawn: they are not pages to bring people in. Wording is from each page's own opening lines.
+export function footerEntries() {
+  return [
+    { path: "/methodology", title: "Data & Methodology | Domesday Live", heading: "Where our data comes from", description: "Every figure on this site traces back to an official or independent public source. Which sources we use, how often they update, and where automated matching can go wrong." },
+    { path: "/privacy", title: "Privacy Policy | Domesday Live", heading: "Privacy Policy", description: "No accounts, no log-in, and no names, emails or payment details collected from visitors. How Domesday Live handles data." },
+    { path: "/terms", title: "Terms & Conditions | Domesday Live", heading: "Terms & Conditions", description: "The terms for using Domesday Live, an independent, non-commercial project built on public UK Parliament data. Not affiliated with Parliament, any party or Companies House." },
+    { path: "/accessibility", title: "Accessibility | Domesday Live", heading: "Accessibility", description: "Change how the site looks and sounds, hear a page read aloud, and read how we check that it works for everyone." },
+    { path: "/whatsnew", title: "What's new | Domesday Live", heading: "What's new", description: "New pages and changes to the site, newest first, in plain words." },
+  ].map((e) => ({ ...e, bodyHtml: "", priority: "0.3", freq: "monthly" }));
+}
+
 function pageHtml({ url, title, description, heading, bodyHtml, go, image }) {
   return `<!doctype html>
 <html lang="en" data-go="${esc(go)}">
