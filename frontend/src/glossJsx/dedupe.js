@@ -13,8 +13,9 @@ export function startGlossDedupe(root) {
   function run() {
     scheduled = false;
     const seen = new Set();
-    for (const el of root.querySelectorAll("[data-gloss-term]")) {
-      if (!el.getClientRects().length) continue;
+    // Which mentions are on screen is read for all of them before any is changed: changing one and then asking about the next would lay the page out again each time.
+    const shown = [...root.querySelectorAll("[data-gloss-term]")].filter((el) => el.getClientRects().length);
+    for (const el of shown) {
       const term = el.dataset.glossTerm;
       const duplicate = seen.has(term);
       seen.add(term);

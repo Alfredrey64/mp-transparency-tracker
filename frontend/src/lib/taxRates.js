@@ -40,8 +40,11 @@ export const todayIso = (now = Date.now()) => new Date(now).toISOString().slice(
 
 const COLOURS = ["#0E9AA7", "#E07A1F", "#7B5BD6", "#D4577A", "#3E8E41", "#B58A1A"];
 
-const longDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-const monthDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+// One formatter each, made once: toLocaleDateString builds a new one on every call, and the rate charts ask for hundreds of dates.
+const LONG = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const MONTH = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+const longDate = (iso) => LONG.format(new Date(`${iso}T00:00:00Z`));
+const monthDate = (iso) => MONTH.format(new Date(`${iso}T00:00:00Z`));
 export const whenText = (point) => (point.p === "m" ? monthDate(point.date) : longDate(point.date));
 
 // ----- who was in charge -----

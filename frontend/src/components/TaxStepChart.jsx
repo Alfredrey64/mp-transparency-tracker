@@ -11,7 +11,8 @@ import { watchWidth } from "../lib/watchWidth";
 // shaded behind it. Touch or hover shows the rate on that day.
 
 const DEFAULT_W = 640;
-const dateLabel = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+const SHORT_MONTH = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+const dateLabel = (iso) => SHORT_MONTH.format(new Date(`${iso}T00:00:00Z`));
 const isoFromT = (t) => {
   const y = Math.floor(t);
   const start = Date.UTC(y, 0, 1);

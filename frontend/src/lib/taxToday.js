@@ -4,7 +4,8 @@ import { changesOf, fmt, toT } from "./taxRates";
 export const W = 200;
 export const H = 44;
 
-export const monthYear = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+const MONTH_YEAR = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+export const monthYear = (iso) => MONTH_YEAR.format(new Date(`${iso}T00:00:00Z`));
 
 // The steps of a rate as a line: it holds a value, then jumps. Returns the path, the area under it, and where today sits. A gap (the tax did not exist) is skipped.
 export function stepShape(line, iso, w = W, h = H, pad = 5) {

@@ -16,12 +16,14 @@ function slug(text, used) {
 function scan(main) {
   const used = new Set();
   const found = [];
-  for (const h of main.querySelectorAll("h2")) {
-    if (h.closest(SKIP) || h.offsetParent === null) continue;
+  // Every heading is read first and written to afterwards. Asking whether one is shown makes the browser lay the page out, and writing to one makes that layout out of date,
+  // so doing both in turn laid the page out again for every heading (the tax page spent longer here than on anything else in the page tools).
+  const shown = [...main.querySelectorAll("h2")].filter((h) => !h.closest(SKIP) && h.offsetParent !== null);
+  for (const h of shown) {
     const text = h.textContent.replace(/\s+/g, " ").trim();
     if (text.length < 3 || text.length > 80) continue;
     if (!h.id || h.id.startsWith("pt-")) h.id = slug(text, used); else used.add(h.id);
-    h.style.scrollMarginTop = "92px";
+    if (h.style.scrollMarginTop !== "92px") h.style.scrollMarginTop = "92px";
     found.push({ id: h.id, text });
   }
   return found;

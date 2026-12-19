@@ -110,7 +110,9 @@ export function startBalancingBoxes() {
     queued = true;
     requestAnimationFrame(() => { queued = false; balanceBoxes(root); });
   };
-  new MutationObserver(run).observe(root, { childList: true, subtree: true });
+  // Only a box appearing or going can change how a row divides. A figure counting up changes text many times a second, and looking over the whole page each time was wasted work.
+  const boxesChanged = (records) => records.some((r) => [...r.addedNodes, ...r.removedNodes].some((n) => n.nodeType === 1));
+  new MutationObserver((records) => { if (boxesChanged(records)) run(); }).observe(root, { childList: true, subtree: true });
   window.addEventListener("resize", run);
   run();
 }
