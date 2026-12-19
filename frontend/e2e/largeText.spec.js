@@ -43,3 +43,19 @@ test("at the default size a wide screen still gets the side-by-side ring", async
   await figure.scrollIntoViewIfNeeded();
   expect(await figure.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(2);
 });
+
+test("on a phone, the big figures in a card and the long buttons stay on the screen", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [path, selector] of [["/water", ".st-v"], ["/accessibility", ".ax-foot .btn"]]) {
+    await page.goto(path);
+    const first = page.locator(selector).first();
+    await expect(first).toBeAttached({ timeout: 30000 });
+    await page.waitForTimeout(600);
+    for (const el of await page.locator(selector).all()) {
+      await el.scrollIntoViewIfNeeded();
+      // what the letters themselves cover, not just the box that holds them
+      const over = await el.evaluate((e) => { const range = document.createRange(); range.selectNodeContents(e); return Math.max(...[...range.getClientRects()].map((r) => r.right), 0) - innerWidth; });
+      expect(over, `${path} ${selector}: "${(await el.textContent()).trim()}" past the edge`).toBeLessThanOrEqual(1);
+    }
+  }
+});

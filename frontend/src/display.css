@@ -38,3 +38,9 @@ html[data-compact] .site-brand { font-size: 21px; }
   html[data-readable] .site-bar, html[data-text-size="1"] .site-bar, html[data-text-size="2"] .site-bar { gap: 4px; padding: 0 10px; }
   html[data-readable] .site-icon-btn, html[data-text-size="1"] .site-icon-btn, html[data-text-size="2"] .site-icon-btn, html[data-readable] .site-search-btn, html[data-text-size="1"] .site-search-btn, html[data-text-size="2"] .site-search-btn { width: 40px; min-width: 40px; }
 }
+
+/* Easy-to-read letters and roomier spacing make every character wider. The big figures in a card are sized on the number face's narrower digits and kept to one line,
+   so they ran off the card ("40% to 70%" on a phone). They are sized for the wider letters here, and may wrap if even that is not enough. */
+html[data-readable] .st-v, html[data-spacing] .st-v { font-size: clamp(22px, calc(100cqi / (var(--vl, 6) * 0.78)), 58px); white-space: normal; overflow-wrap: anywhere; }
+/* A button keeps to one line normally; with larger or wider letters a long one ("Put everything back to standard") ran off a phone screen, so it may take two. */
+html[data-readable] .btn, html[data-spacing] .btn, html[data-text-size="1"] .btn, html[data-text-size="2"] .btn { white-space: normal; max-width: 100%; text-align: center; line-height: 1.3; padding-top: 10px; padding-bottom: 10px; }
