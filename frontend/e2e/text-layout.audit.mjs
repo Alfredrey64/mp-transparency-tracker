@@ -2,8 +2,8 @@
 // nothing sticking out past the edge of the screen, no heading squeezed into a sliver of a column. Prints what it finds, worst first. It cannot judge looks, so use
 // `npm run shots` for pictures of the pages it names.
 //
-// Usage: node e2e/text-layout.audit.mjs [width] [height] [baseUrl]      (ONLY=page,page limits it; MIN_FONT=11 sets the smallest text size)
-import { webkit } from "@playwright/test";
+// Usage: node e2e/text-layout.audit.mjs [width] [height] [baseUrl]      (ONLY=page,page limits it; MIN_FONT=11 sets the smallest text size; ENGINE=chromium uses Chromium instead of WebKit; ACCESS=1 turns on every choice on the Accessibility page: largest text, easy-read letters, roomier spacing, contrast, underlined links)
+import { webkit, chromium } from "@playwright/test";
 import { PAGE_NAMES } from "./pageList.mjs";
 import { TABS } from "./pageTabs.mjs";
 import fs from "node:fs";
@@ -54,8 +54,9 @@ function audit({ minFont }) {
   return out;
 }
 
-const b = await webkit.launch();
+const b = await (process.env.ENGINE === "chromium" ? chromium : webkit).launch();
 const ctx = await b.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+if (process.env.ACCESS) await ctx.addInitScript(() => localStorage.setItem("simple-politics-display", JSON.stringify({ size: 2, readable: true, spacing: true, contrast: true, links: true, calm: false })));
 const results = [];
 for (const view of PAGES) {
   const page = await ctx.newPage();
