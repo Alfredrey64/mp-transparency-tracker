@@ -59,8 +59,14 @@ for (const view of [...PAGES, ...(ONLY ? TABS.filter((t) => ONLY.includes(t)) : 
   await page.route("**/127.0.0.1:54321/**", (r) => r.abort());
   await page.route("**/api.postcodes.io/**", (r) => r.abort());
   try {
-    await page.goto(`${base}/${view === "home" ? "" : view}`, { waitUntil: "load" });
-    await page.waitForSelector("h1", { timeout: 15000 });
+    // A busy CI machine now and then leaves a page without its heading for a long while (a different page each time); it is opened afresh once before that counts as a failure.
+    for (let attempt = 0; ; attempt += 1) {
+      try {
+        await page.goto(`${base}/${view === "home" ? "" : view}`, { waitUntil: "load" });
+        await page.waitForSelector("h1", { timeout: 15000 });
+        break;
+      } catch (e) { if (attempt >= 1) throw e; }
+    }
     await page.waitForTimeout(500);
     await page.evaluate(() => window.dispatchEvent(new Event("ons-show-all-cards")));
     // Scroll through so charts that draw on arrival are drawn and measured.

@@ -24,8 +24,14 @@ async function worker() {
     const page = await ctx.newPage();
     await page.route("**/127.0.0.1:54321/**", (r) => r.abort());
     try {
-      await page.goto(`${base}/${pg === "home" ? "" : pg}`, { waitUntil: "load", timeout: 30000 });
-      await page.waitForSelector("h1", { timeout: 20000 });
+      // A busy CI machine now and then leaves a page without its heading for a long while (a different page each time); it is opened afresh once before that counts as a failure.
+      for (let attempt = 0; ; attempt += 1) {
+        try {
+          await page.goto(`${base}/${pg === "home" ? "" : pg}`, { waitUntil: "load", timeout: 30000 });
+          await page.waitForSelector("h1", { timeout: 20000 });
+          break;
+        } catch (e) { if (attempt >= 1) throw e; }
+      }
       await page.waitForTimeout(1200);
       const count = await page.evaluate(() => [...document.querySelectorAll("svg")].filter((s) => s.querySelector(".dmx-in, .ttm-card") && s.getBoundingClientRect().width > 0).length);
       for (let i = 0; i < count; i++) {

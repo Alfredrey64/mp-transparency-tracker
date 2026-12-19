@@ -62,8 +62,14 @@ for (const view of PAGES) {
   await page.route("**/127.0.0.1:54321/**", (r) => r.abort());
   await page.route("**/api.postcodes.io/**", (r) => r.abort());
   try {
-    await page.goto(`${base}/${view === "home" ? "" : view}`, { waitUntil: "load" });
-    await page.waitForSelector("h1", { timeout: 15000 });
+    // A busy CI machine now and then leaves a page without its heading for a long while (a different page each time); it is opened afresh once before that counts as a failure.
+    for (let attempt = 0; ; attempt += 1) {
+      try {
+        await page.goto(`${base}/${view === "home" ? "" : view}`, { waitUntil: "load" });
+        await page.waitForSelector("h1", { timeout: 15000 });
+        break;
+      } catch (e) { if (attempt >= 1) throw e; }
+    }
     await page.waitForTimeout(400);
     await page.evaluate(() => window.dispatchEvent(new Event("ons-show-all-cards")));
     await page.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 50)); } window.scrollTo(0, 0); });
