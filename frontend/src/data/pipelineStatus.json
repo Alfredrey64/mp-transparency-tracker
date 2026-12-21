@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-20T10:10:25.475Z",
-  "succeededCount": 64,
+  "generatedAt": "2026-12-21T11:30:44.578Z",
+  "succeededCount": 65,
   "totalCount": 65,
   "sources": [
     {
@@ -241,7 +241,7 @@
     },
     {
       "label": "Acts of Parliament made law this year (legislation.gov.uk)",
-      "succeeded": false
+      "succeeded": true
     },
     {
       "label": "Plain-English rewrites of committee reports and statutory instruments (AI, from the official wording)",
