@@ -55,8 +55,8 @@ function Payment() {
           <g key={band} style={{ "--i": i }} opacity={gets ? 1 : 0.38}>
             {gets && (
               <g className="bh-drop">
-                <circle cx={x + 22} cy="62" r="21" fill="#f2c14e" />
-                <T x={x + 22} y={67} size={13} fill="#3b2a08">£100</T>
+                <circle cx={x + 22} cy="80" r="17" fill="#f2c14e" />
+                <T x={x + 22} y={86} size={17} fill="#3b2a08">£</T>
               </g>
             )}
             <path d={`M${x} 142L${x + 22} 112L${x + 44} 142v50h-44z`} className={gets ? "bh-fill" : "bh-grey"} />
@@ -65,6 +65,7 @@ function Payment() {
           </g>
         );
       })}
+      <T x={118} y={42} size={28}>£100 each</T>
       <path d="M20 232h197" stroke="var(--ac)" strokeWidth="4" strokeLinecap="round" />
       <T x={118} y={248} size={13} weight={600} fill="var(--soft)">these bands get it</T>
     </Frame>
