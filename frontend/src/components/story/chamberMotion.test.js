@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aim, climb, isMoving, linear, still, stride, valueAt } from "./chamberMotion";
+import { aim, isMoving, linear, still, stride, valueAt, walk } from "./chamberMotion";
 
 describe("moving things in the chamber", () => {
   it("waits, travels, then stays put", () => {
@@ -18,15 +18,17 @@ describe("moving things in the chamber", () => {
   it("jumps straight there when there is no time to move", () => {
     expect(valueAt(aim(still(3), 8, 0), 0)).toBe(8);
   });
-  it("climbs without ever stopping, stepping back or jumping", () => {
-    let last = 0;
-    for (let i = 1; i <= 1000; i += 1) {
-      const at = climb(i / 1000);
-      expect(at, `at ${i}`).toBeGreaterThan(last);
-      expect(at - last, `at ${i}`).toBeLessThan(0.004);
+  it("walks at an even pace with a soft start and stop, never stopping, stepping back or jumping on the way", () => {
+    const moved = [];
+    for (let i = 1, last = 0; i <= 1000; i += 1) {
+      const at = walk(i / 1000);
+      moved.push(at - last);
       last = at;
     }
-    expect(last).toBe(1);
+    expect(Math.min(...moved)).toBeGreaterThan(0);
+    expect(Math.max(...moved)).toBeLessThan(0.0013);
+    expect(moved.slice(200, 800).every((d) => Math.abs(d - moved[500]) < 1e-9)).toBe(true);
+    expect(walk(1)).toBe(1);
   });
   it("starts and ends a walk with feet on the floor", () => {
     const t = { from: 0, to: 1, t0: 100, dur: 1500, ease: linear };

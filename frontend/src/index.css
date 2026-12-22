@@ -561,15 +561,26 @@ a[target="_blank"]::after { content: "" / " (opens in a new tab)"; }
 .ge-fadein { animation: geFadeIn 0.5s ease-out backwards; }
 .ge-tab { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease; }
 .ge-tab:hover { transform: scale(1.012); }
-.ge-col { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease; }
-.ge-col:hover { transform: scale(1.016); }
+/* The strip of elections on Past elections: each column is a bar and its year, and the chosen one has a box round the two with the same room on every side. */
+.eh-strip { display: flex; align-items: flex-start; gap: 1px; overflow-x: auto; margin-top: 8px; padding: 10px 2px 8px; }
+.eh-col { flex: 1 0 44px; display: flex; justify-content: center; margin: 0; padding: 0; border: 0; background: none; color: var(--c-ink); cursor: pointer; }
+.eh-pill { display: flex; flex-direction: column; align-items: center; gap: 6px; box-sizing: border-box; width: 44px; padding: 6px 0; border: 2px solid transparent; border-radius: 13px; transition: background-color 0.2s ease, border-color 0.2s ease; }
+.eh-col:hover .eh-pill { background: var(--c-paper-sunk); }
+.eh-col[aria-pressed="true"] .eh-pill { border-color: var(--gc); background: color-mix(in srgb, var(--gc) 10%, var(--c-paper-card)); }
+.eh-col:focus-visible { outline: none; }
+.eh-col:focus-visible .eh-pill { outline: 3px solid var(--c-brand); outline-offset: 2px; }
+.eh-bar { display: flex; flex-direction: column-reverse; width: 24px; height: 76px; border-radius: 7px; overflow: hidden; background: var(--c-paper); }
+.eh-bar > span { display: block; min-height: 1px; }
+.eh-year { display: grid; justify-items: center; font: 700 13px/16px "Public Sans", system-ui, sans-serif; font-variant-numeric: lining-nums tabular-nums; color: var(--c-ink-soft); }
+.eh-year small { font: 600 11px/14px "Public Sans", system-ui, sans-serif; }
+.eh-col[aria-pressed="true"] .eh-year { color: var(--c-ink); }
 .ge-pop { animation: gePop 0.5s var(--ease-out) backwards; }
 @keyframes gePop { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   .hemi-dot, .ge-fade, .ge-fadein, .ge-pop { animation: none; }
-  .ge-tab, .ge-col { transition: none; }
-  .ge-tab:hover, .ge-col:hover { transform: none; }
+  .ge-tab, .eh-pill { transition: none; }
+  .ge-tab:hover { transform: none; }
 }
 
 /* The ring that travels through the bill stages (BillJourney.jsx). It slides from stage to stage, glows softly, and changes colour with the House. */

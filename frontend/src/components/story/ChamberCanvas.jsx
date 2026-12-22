@@ -1,7 +1,7 @@
 /** @jsxImportSource react */
 import { useEffect, useRef } from "react";
 import { CHAIR, placeOf, SEATS, tellerSpot, VIEW } from "./commonsScene";
-import { aim, climb, easeInOut, isMoving, linear, overshoot, still, stride, valueAt } from "./chamberMotion";
+import { aim, easeInOut, isMoving, overshoot, still, stride, valueAt, walk } from "./chamberMotion";
 import { paintBench, paintCall, paintPerson, paintRoom, paintShade, paintTable, TIERS_BACK_FIRST } from "./chamberPaint";
 
 // The moving picture of the Chamber: who should be where (from the scene), eased there frame by frame and painted. The loop stops once everything has come to rest.
@@ -47,8 +47,8 @@ function retarget(store, people, cam, s, now, calm) {
     const t = (ms) => (calm ? 0 : ms);
     const delay = calm ? 0 : p.delay ?? 0;
     const move = p.procession ? p.leg : p.gone ? 2200 : 1200;
-    const ease = p.procession ? linear : easeInOut;
-    for (const axis of ["x", "y", "z"]) f[axis] = aim(f[axis], p[axis], now, t(move), delay, p.climbing && axis === "y" ? climb : ease);
+    const ease = p.procession ? walk : easeInOut;
+    for (const axis of ["x", "y", "z"]) f[axis] = aim(f[axis], p[axis], now, t(move), delay, ease);
     // The Speaker reaches the chair and only then sits, gently; MPs spring to their feet.
     const sits = p.procession && !p.up;
     f.up = aim(f.up, p.up ? 1 : 0, now, t(sits ? 700 : 450), sits ? t(p.leg) : delay, sits ? easeInOut : overshoot);
@@ -66,6 +66,7 @@ function retarget(store, people, cam, s, now, calm) {
 // One frame. Says whether anything is still moving.
 function paint(ctx, store, crop, now, calm) {
   let busy = false;
+  const zoom = valueAt(store.cam.zoom, now);
   const live = [...store.figures.values()].map((f) => {
     const p = f.spec;
     const moving = isMoving(f.x, now) || isMoving(f.y, now) || isMoving(f.z, now);
@@ -74,11 +75,11 @@ function paint(ctx, store, crop, now, calm) {
     const talking = since >= 0 && since < TALKING[1];
     if (talking || ((p.noise || p.ring) && !calm)) busy = true;
     let bob = 0;
-    // on the stairs the steps themselves give the rhythm
+    // on the stairs he goes up in one even line, with no bounce on top of the climb
     if (!calm && moving && p.walk) bob = p.climbing ? 0 : -0.07 * stride([f.x, f.z, f.y].find((axis) => isMoving(axis, now)) ?? f.x, now);
     else if (!calm && p.noise) bob = -0.13 * Math.abs(Math.sin((Math.PI * (now + (p.delay ?? 0))) / 380));
     return {
-      ...p, x: valueAt(f.x, now), y: valueAt(f.y, now), z: valueAt(f.z, now), up: valueAt(f.up, now), turn: valueAt(f.turn, now), dim: valueAt(f.dim, now), alpha: valueAt(f.alpha, now), bob,
+      ...p, zoom, x: valueAt(f.x, now), y: valueAt(f.y, now), z: valueAt(f.z, now), up: valueAt(f.up, now), turn: valueAt(f.turn, now), dim: valueAt(f.dim, now), alpha: valueAt(f.alpha, now), bob,
       talk: talking && since > TALKING[0] ? -0.07 * Math.abs(Math.sin((Math.PI * (since - TALKING[0])) / 340)) : 0,
       pulse: calm ? 1 : 0.75 + 0.25 * Math.sin((Math.PI * now) / 1200),
       marks: p.marks ? (calm ? 1 : 0.7 + 0.3 * Math.sin((Math.PI * now) / 500)) : 0,
@@ -91,7 +92,6 @@ function paint(ctx, store, crop, now, calm) {
   ctx.setTransform(scale, 0, 0, scale, -crop.x * scale, 0);
   ctx.clearRect(crop.x, 0, crop.w, VIEW.h);
   ctx.save();
-  const zoom = valueAt(store.cam.zoom, now);
   ctx.translate(valueAt(store.cam.x, now), valueAt(store.cam.y, now));
   ctx.scale(zoom, zoom);
   paintRoom(ctx);

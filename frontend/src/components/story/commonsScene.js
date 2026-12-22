@@ -86,7 +86,8 @@ export function scene(key, beat) {
     s.mace = laid;
     s.tag = startTag(beat);
     if (prayers) { for (const p of SEATS) s.up.add(p.id); s.turned = true; }
-    if (climbing || i >= SEATED_AT) s.cam = look(-0.8, 1.9, 15.5, 1.9);
+    // the camera is already on the chair while the Speaker walks to the stairs, so it is still while they climb
+    if (i >= SEATED_AT - 2) s.cam = look(-0.8, 1.9, 15.5, 1.9);
   } else if (key === "number") {
     actor("mp", "o1-4"); actor("minister", "g0-4");
     if (beat === 1) { toBox("g0-4"); s.cam = ON_BOXES; s.tag = FROM_BOX; } else { s.up.add("o1-4"); s.cam = onSeat("o1-4", 1.4); s.tag = FROM_SEAT; }

@@ -81,25 +81,25 @@ function ResultTable({ e, prev }) {
 // election. The colours are the parties', so the swings between Labour and Conservative years are visible at once.
 function ElectionStrip({ selected, onPick }) {
   return (
-    <div {...scrollRegion("Elections, pick one")} role="group" aria-label="Choose an election" style={{ display: "flex", gap: 6, overflowX: "auto", padding: "10px 4px 8px", marginTop: 8 }}>
+    <div {...scrollRegion("Elections, pick one")} role="group" aria-label="Choose an election" className="eh-strip">
       {ELECTIONS.map((x, i) => {
-        const on = x.id === selected;
         const parts = GROUP_ORDER.filter((k) => (x.seatsWon[k] ?? 0) > 0);
+        const month = x.id === "1974a" ? "Feb" : x.id === "1974b" ? "Oct" : null;
         return (
           <button
             key={x.id}
             type="button"
-            aria-pressed={on}
+            aria-pressed={x.id === selected}
             aria-label={`${electionLabel(x)}: ${x.majority ? `${GROUPS[x.leader].label} majority` : "no majority"}`}
             onClick={() => onPick(x.id)}
-            className="ge-col ge-fadein"
-            style={{ animationDelay: `${i * 28}ms`, flex: "1 0 38px", maxWidth: 64, minWidth: 38, display: "flex", flexDirection: "column", alignItems: "center", gap: 5, padding: "6px 3px 7px", borderRadius: 12, cursor: "pointer", background: on ? `color-mix(in srgb, ${GROUPS[x.leader].colour} 14%, ${COLORS.paperCard})` : "transparent", border: `1.5px solid ${on ? GROUPS[x.leader].colour : "transparent"}`, color: COLORS.ink }}
+            className="eh-col ge-fadein"
+            style={{ animationDelay: `${i * 28}ms`, "--gc": GROUPS[x.leader].colour }}
           >
-            <span aria-hidden="true" style={{ display: "flex", flexDirection: "column-reverse", width: 22, height: 74, borderRadius: 6, overflow: "hidden", background: COLORS.paper, boxShadow: on ? `0 6px 14px -8px ${GROUPS[x.leader].colour}` : "none" }}>
-              {parts.map((k) => <span key={k} style={{ height: `${(x.seatsWon[k] / x.seats) * 100}%`, background: GROUPS[k].colour, minHeight: 1 }} />)}
-            </span>
-            <span style={{ fontFamily: FONT_BODY, fontSize: 11.5, fontWeight: 600, lineHeight: 1.1, textAlign: "center" }}>
-              {x.id === "1974a" ? "Feb" : x.id === "1974b" ? "Oct" : ""}{x.id.startsWith("1974") ? <br /> : null}{x.id.startsWith("1974") ? "1974" : x.id}
+            <span className="eh-pill">
+              <span aria-hidden="true" className="eh-bar">
+                {parts.map((k) => <span key={k} style={{ height: `${(x.seatsWon[k] / x.seats) * 100}%`, background: GROUPS[k].colour }} />)}
+              </span>
+              <span className="eh-year">{month ? "1974" : x.id}{month && <small>{month}</small>}</span>
             </span>
           </button>
         );

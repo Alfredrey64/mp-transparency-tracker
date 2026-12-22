@@ -34,11 +34,29 @@ export function paintRoom(ctx) {
   quad(ctx, [[-0.6, 1.9, 15.7], [-0.6, 3.1, 15.7], [0.6, 3.1, 15.7], [0.6, 1.9, 15.7]], "#8f3430", "#e0b45a", 1.5);
 }
 
+// A despatch box: dark wood with a sloping lid, brass corners, a strap, a lock and two hinges. The side facing the middle of the Table is the one in view.
+function paintBox(ctx, x) {
+  const w = 0.27, near = 10.15, far = 10.75, base = 0.85, lip = 1.13, back = 1.22;
+  const inner = x < 0 ? x + w : x - w;
+  quad(ctx, [[inner, base, near], [inner, base, far], [inner, back, far], [inner, lip, near]], "#4a2c14", "#120a04", 1);
+  quad(ctx, [[x - w, lip, near], [x + w, lip, near], [x + w, back, far], [x - w, back, far]], "#8a5a28", "#120a04", 1);
+  quad(ctx, [[x - w, base, near], [x + w, base, near], [x + w, lip, near], [x - w, lip, near]], "#6b421d", "#120a04", 1);
+  const brass = "#e7bd63";
+  quad(ctx, [[x - w, lip - 0.045, near], [x + w, lip - 0.045, near], [x + w, lip, near], [x - w, lip, near]], brass);
+  for (const [cx, dir] of [[x - w, 1], [x + w, -1]]) {
+    quad(ctx, [[cx, base, near], [cx + 0.09 * dir, base, near], [cx, base + 0.09, near]], brass);
+    quad(ctx, [[cx, lip - 0.045, near], [cx + 0.09 * dir, lip - 0.045, near], [cx, lip - 0.135, near]], brass);
+  }
+  quad(ctx, [[x - 0.055, lip - 0.15, near], [x + 0.055, lip - 0.15, near], [x + 0.055, lip - 0.02, near], [x - 0.055, lip - 0.02, near]], brass, "#120a04", 0.8);
+  quad(ctx, [[x - 0.012, lip - 0.12, near], [x + 0.012, lip - 0.12, near], [x + 0.012, lip - 0.07, near], [x - 0.012, lip - 0.07, near]], "#120a04");
+  for (const hx of [x - 0.15, x + 0.15]) quad(ctx, [[hx - 0.035, back - 0.015, far - 0.1], [hx + 0.035, back - 0.015, far - 0.1], [hx + 0.035, back, far], [hx - 0.035, back, far]], brass);
+}
+
 // the Table, the two despatch boxes and, once it has been laid there, the Mace
 export function paintTable(ctx, mace) {
   quad(ctx, [[-0.78, 0.85, 8.8], [0.78, 0.85, 8.8], [0.78, 0.85, 13.2], [-0.78, 0.85, 13.2]], "#4c2f18", "#b88a44", 1.5);
   quad(ctx, [[-0.78, 0, 8.8], [0.78, 0, 8.8], [0.78, 0.85, 8.8], [-0.78, 0.85, 8.8]], "#35200f", "#b88a44", 1.5);
-  for (const x of [-0.5, 0.5]) quad(ctx, [[x - 0.2, 0.85, 10.2], [x + 0.2, 0.85, 10.2], [x + 0.2, 1.15, 10.2], [x - 0.2, 1.15, 10.2]], "#8a6630", "#0a1812", 1);
+  for (const x of [-0.5, 0.5]) paintBox(ctx, x);
   if (mace > 0) {
     const [x, y] = project(0, 0.95, 9.2);
     ctx.save();
@@ -68,7 +86,7 @@ export function paintBench(ctx, side, k) {
 
 // One person, in metres about their own feet. Seated and standing are two outlines of their own, so the edge round whoever is talking runs unbroken from head to foot.
 const SITTING = "M-.29 0V-.36Q-.29-.64 0-.64Q.29-.64.29-.36V0Z";
-// `rise` is how far up they are, 0 to 1: the legs lengthen with it, so sitting down and standing up have no frame where the figure changes shape.
+// `rise` is how far up they are, 0 to 1 (a little over while they spring up): the legs lengthen with it, so sitting down and standing up have no frame where the figure changes shape.
 const standing = (rise) => `M-.29 0V-.36Q-.29-.64 0-.64Q.29-.64.29-.36V0H.22V${(0.45 * rise).toFixed(3)}H.04V${(0.09 * rise).toFixed(3)}H-.04V${(0.45 * rise).toFixed(3)}H-.22V0Z`;
 let shapes = null;
 const outline = () => shapes ?? (shapes = { sit: new Path2D(SITTING), stand: new Path2D(standing(1)), collar: new Path2D("M-.1-.63 0-.4.1-.63Z") });
@@ -87,41 +105,41 @@ export function paintPerson(ctx, p) {
   const [sx, sy] = project(p.x, p.y, p.z);
   const k = scaleAt(p.z);
   const shape = outline();
-  const rise = Math.max(0, Math.min(1, p.up));
+  const rise = Math.max(0, p.up);
   ctx.save();
   ctx.translate(sx, sy);
   ctx.scale(k, k);
   ctx.lineJoin = "round";
-  if (p.up > 0.01) {
-    ctx.globalAlpha = p.alpha * Math.min(1, p.up);
+  if (rise > 0.01) {
+    ctx.globalAlpha = p.alpha * Math.min(1, rise);
     ctx.fillStyle = "rgba(0,0,0,.38)";
     ctx.beginPath(); ctx.ellipse(0, 0, 0.36, 0.09, 0, 0, Math.PI * 2); ctx.fill();
   }
   ctx.translate(0, p.bob);
   if (p.ring) {
     ctx.globalAlpha = p.alpha * p.pulse;
-    circle(ctx, 0, -0.5 - 0.45 * rise, 0.8);
+    circle(ctx, 0, -0.5 - 0.45 * Math.min(1, rise), 0.8);
     ctx.fillStyle = "rgba(242,193,78,.18)"; ctx.fill();
     ctx.strokeStyle = "#f2c14e"; ctx.lineWidth = 0.1; ctx.stroke();
   }
   ctx.globalAlpha = p.alpha;
-  ctx.translate(0, -0.45 * p.up);
-  const edge = p.lit ? "#fffdf4" : p.kind === "speaker" ? "#f2c14e" : "#0a1812";
-  const width = p.lit ? 0.085 : p.kind === "speaker" ? 0.07 : 0.042;
+  ctx.translate(0, -0.45 * rise);
   // turned to face their own bench: seen a little side on, with the head towards the wall
   const lean = (p.x < 0 ? -1 : 1) * p.turn;
-  ctx.save();
-  ctx.scale(1 - 0.2 * p.turn, 1);
-  const body = rise <= 0 ? shape.sit : rise >= 1 ? shape.stand : new Path2D(standing(rise));
+  const body = new Path2D();
+  body.addPath(rise <= 0 ? shape.sit : rise === 1 ? shape.stand : new Path2D(standing(rise)), { a: 1 - 0.2 * p.turn, d: 1 });
+  const head = new Path2D();
+  head.arc(0.09 * lean, -0.82 + p.talk, 0.17, 0, Math.PI * 2);
+  // The edge is drawn first, under both shapes, so it runs round the outside of the whole figure and is the same width on everyone, near or far, however close the camera is.
+  ctx.strokeStyle = p.lit ? "#fffdf4" : p.kind === "speaker" ? "#f2c14e" : "#030806";
+  ctx.lineWidth = (2 * (p.lit ? 2.2 : p.kind === "speaker" ? 1.4 : 1)) / (k * (p.zoom ?? 1));
+  ctx.stroke(body);
+  ctx.stroke(head);
   ctx.fillStyle = DIM[p.kind] ? mix(BODY[p.kind], DIM[p.kind], p.dim) : BODY[p.kind];
   ctx.fill(body);
-  ctx.strokeStyle = edge; ctx.lineWidth = width; ctx.stroke(body);
-  ctx.restore();
   if (p.kind === "speaker" || p.kind === "chaplain") { ctx.fillStyle = "#fff"; ctx.fill(shape.collar); }
-  circle(ctx, 0.09 * lean, -0.82 + p.talk, 0.17);
   ctx.fillStyle = mix("#f1dfbd", "#9a8d74", p.dim);
-  ctx.fill();
-  ctx.strokeStyle = p.lit ? "#fffdf4" : "#0a1812"; ctx.lineWidth = p.lit ? 0.085 : 0.042; ctx.stroke();
+  ctx.fill(head);
   if (p.carry) {
     // the Mace, held upright at the Serjeant's side
     ctx.strokeStyle = ctx.fillStyle = "#f2c14e";
