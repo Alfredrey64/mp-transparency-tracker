@@ -1,5 +1,5 @@
 /** @jsxImportSource react */
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { useSeen } from "../../lib/useSeen";
 import Track from "./Track";
@@ -26,6 +26,7 @@ const HISTORY = [["1999", "Most hereditary peers lose their seats"], ["April 202
 
 export default function SenateStage({ progress }) {
   const [ref, seen] = useSeen();
+  const arc = useId();
   const still = useReducedMotion() || (typeof document !== "undefined" && document.documentElement.hasAttribute("data-calm"));
   const [view, setView] = useState("now");
   const [touched, setTouched] = useState(false);
@@ -56,7 +57,9 @@ export default function SenateStage({ progress }) {
           </g>
           <g className="nw-senate-seats">
             <path className="nw-band" d={band(124, 188)} />
-            <text x={CX} y={CY - 151} textAnchor="middle">Size not yet set</text>
+            {/* the words follow the horseshoe, along the middle of the band */}
+            <path id={arc} d={`M${CX - 151} ${CY}A151 151 0 0 1 ${CX + 151} ${CY}`} fill="none" />
+            <text><textPath href={`#${arc}`} startOffset="50%" textAnchor="middle">Size not yet set</textPath></text>
           </g>
           <g className="nw-ballot">
             {[-92, -46, 46, 92].map((dx, i) => <rect key={dx} className="nw-paper" x={CX - 9} y={CY - 4} width="18" height="13" rx="2" style={{ "--dx": `${dx}px`, "--i": i }} />)}

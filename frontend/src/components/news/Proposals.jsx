@@ -13,14 +13,16 @@ import PlanArt from "./PlanArt";
 import Track from "./Track";
 import BillCards from "./BillCards";
 import Announcements from "./Announcements";
+import { useEntryDialog } from "../story/useEntryDialog";
 import { Out } from "./bits";
 import { day } from "./words";
 
 export default function Proposals({ news, people }) {
   const [bills, setBills] = useState(null);
+  const [openEntry, entryDialog] = useEntryDialog();
   useEffect(() => {
     let alive = true;
-    supabase.from("bills").select("bill_id, short_title, current_stage, current_house, sponsoring_department, last_updated, is_act, is_defeated, source_url").order("last_updated", { ascending: false }).limit(1000)
+    supabase.from("bills").select("bill_id, short_title, long_title, current_stage, current_house, sponsoring_department, last_updated, is_act, is_defeated, source_url").order("last_updated", { ascending: false }).limit(1000)
       .then(({ data, error }) => { if (alive) setBills(error ? false : data ?? []); }, () => { if (alive) setBills(false); });
     return () => { alive = false; };
   }, []);
@@ -63,7 +65,7 @@ export default function Proposals({ news, people }) {
         <>
           <h2 className="nw-h">Government bills that have moved most recently</h2>
           <p className="nw-intro">Each block is one step on the way to becoming law. The one outlined is where the bill is now.</p>
-          <BillCards bills={current} people={people.list} />
+          <BillCards bills={current} people={people.list} open={openEntry} />
           <p><a className="nw-go" href="#/howLawMade">How a bill becomes law</a></p>
         </>
       )}
@@ -71,9 +73,11 @@ export default function Proposals({ news, people }) {
       {announced.length > 0 && (
         <>
           <h2 className="nw-h">Just announced by the government</h2>
-          <Announcements items={announced} head={people.head} />
+          <Announcements items={announced} head={people.head} open={openEntry} />
         </>
       )}
+
+      {entryDialog}
 
       <p className="nw-ask"><a className="nw-btn" href="#/consultations">{open} consultations are open for your view</a></p>
       <p className="nw-note">The plan’s wording was checked against GOV.UK on {CHECKED}. A proposal is not law until Parliament passes it, and plans can change or be dropped.</p>

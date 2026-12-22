@@ -113,6 +113,12 @@ const ENTRY = {
 const BILL_MORE = "A bill is a proposed law. To become an Act it has to pass through several stages in both Houses, and the stage named here is where this one is.";
 
 const FEED = {
+  announcement: () => ({
+    label: "Government announcement",
+    doesTitle: "What it changes",
+    what: "A press release: the government’s own account of something it has done, decided or plans to do. It is written to put the government’s side.",
+    does: "An announcement does not change the law by itself. A plan that needs a new law still has to go through Parliament as a bill, and money for it has to be found in the government’s budgets.",
+  }),
   bill: (e) => {
     const s = explainStage(e.stage ?? e.detail, { isAct: /became law/i.test(e.detail ?? ""), isDefeated: /^defeated/i.test(e.detail ?? "") });
     return {

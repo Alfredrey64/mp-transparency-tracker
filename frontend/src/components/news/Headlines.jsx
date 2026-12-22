@@ -4,9 +4,10 @@ import Loading from "../Loading";
 import { SOURCES } from "../../lib/newsFeeds";
 import { sectorOf, sectorsIn, NO_SECTOR } from "../../lib/sectors";
 import { Out, OutletMark, People } from "./bits";
+import Desks from "./Desks";
 import { ago, NAMES } from "./words";
 
-// The headlines: the stories carried in the most places set out large, then everything else as cards. An outlet's logo can be pressed to read only that outlet.
+// The headlines: the stories carried in the most places set out large, then everything else by subject or newest first. An outlet's logo can be pressed to read only that outlet.
 
 // A headline whose words name no subject is just general politics here: "Not sorted" suits a register, and reads as unfinished on a front page.
 const named = (s) => (s.key === NO_SECTOR.key ? { ...s, label: "General politics" } : s);
@@ -67,6 +68,7 @@ export default function Headlines({ news, people }) {
   const [subject, setSubject] = useState("all");
   const [outlet, setOutlet] = useState(null);
   const [count, setCount] = useState(18);
+  const [order, setOrder] = useState("subject");
   const stories = useMemo(() => (news.data?.stories ?? []).map((s) => ({ ...s, sector: named(sectorOf(titleOf(s))) })), [news.data]);
   const subjects = useMemo(() => sectorsIn(stories.map(titleOf)).map(named), [stories]);
 
@@ -115,13 +117,25 @@ export default function Headlines({ news, people }) {
         </>
       )}
 
-      <h2 className="nw-h">{outlet ? `${NAMES[outlet]}, newest first` : big.length ? "Everything else, newest first" : "Newest first"}</h2>
+      <div className="nw-restbar">
+        <h2 className="nw-h">{outlet ? `${NAMES[outlet]}, newest first` : big.length ? "Everything else" : "The headlines"}</h2>
+        {!outlet && (
+          <div className="nw-switch nw-order" role="group" aria-label="Arrange the headlines">
+            <button type="button" aria-pressed={order === "subject"} onClick={() => setOrder("subject")}>By subject</button>
+            <button type="button" aria-pressed={order === "new"} onClick={() => setOrder("new")}>Newest first</button>
+          </div>
+        )}
+      </div>
       {outlet && <p className="nw-intro"><button type="button" className="nw-link" onClick={() => pick(null)}>Back to every outlet</button></p>}
       {rest.length === 0 && <p className="nw-intro">No headlines on that subject here.</p>}
-      <ul className="nw-list nw-cards">
-        {rest.slice(0, count).map((s) => <Card key={s.items[0].link} story={s} people={people.about} only={outlet} />)}
-      </ul>
-      {rest.length > count && <button type="button" className="nw-btn" onClick={() => setCount((n) => n + 18)}>Show more headlines</button>}
+      {!outlet && order === "subject" ? <Desks stories={rest} people={people.about} /> : (
+        <>
+          <ul className="nw-list nw-cards">
+            {rest.slice(0, count).map((s) => <Card key={s.items[0].link} story={s} people={people.about} only={outlet} />)}
+          </ul>
+          {rest.length > count && <button type="button" className="nw-btn" onClick={() => setCount((n) => n + 18)}>Show more headlines</button>}
+        </>
+      )}
       <p className="nw-note">Each headline is the outlet’s own wording, shown as published and not checked by this site. A story carried by more outlets is more widely covered, not more true or more important. Stories are matched by the words in their headlines, so two can occasionally be joined or kept apart by mistake. A face means the headline names that MP. Logos belong to the outlets.</p>
     </>
   );

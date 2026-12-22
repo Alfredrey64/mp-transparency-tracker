@@ -14,12 +14,3 @@ export function ago(at, now = Date.now()) {
 }
 
 export const day = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-
-// The short form people know a department by; for one not listed, its initials.
-const SHORT = [[/^prime minister/i, "No 10"], [/health/i, "DHSC"], [/ministry of justice/i, "MoJ"], [/defence/i, "MoD"], [/home office/i, "HO"], [/treasury/i, "HMT"], [/foreign/i, "FCDO"], [/transport/i, "DfT"], [/education/i, "DfE"], [/work and pensions/i, "DWP"], [/environment/i, "Defra"], [/housing/i, "HCLG"], [/energy/i, "ESNZ"], [/cabinet office/i, "CO"]];
-export function shortFor(name) {
-  const known = SHORT.find(([re]) => re.test(name));
-  if (known) return known[1];
-  const words = String(name).replace(/\b(department|ministry|office|of|for|the|and)\b/gi, " ").split(/[\s,&]+/).filter(Boolean);
-  return words.map((w) => w[0].toUpperCase()).slice(0, 4).join("") || "UK";
-}

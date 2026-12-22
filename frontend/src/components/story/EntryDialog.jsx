@@ -53,6 +53,7 @@ function Facts({ entry }) {
   if (entry.h) rows.push(["House", houseName(entry.h)]);
   if (entry.date) rows.push(["Date", `${dayLong(entry.date)}${entry.time ? `, ${clock(entry.time)}` : ""}`]);
   if (entry.where) rows.push(["Where", entry.where]);
+  if (entry.from) rows.push(["From", entry.from]);
   if (entry.about) rows.push(["Subject", entry.about]);
   if (entry.stage && !entry.stages) rows.push(["Stage", entry.stage]);
   if (entry.detail && entry.kind !== "bill") rows.push(["Detail", entry.detail]);
@@ -129,7 +130,7 @@ export default function EntryDialog({ entry, depth, onOpen, onBack, onClose, ret
   const x = isDay ? { label: "Day", doesTitle: "", what: "", does: "" } : explainEntry(entry);
   const href = entry.href ?? entry.url ?? (entry.kind === "bill" ? billSearchUrl(entry.title) : null);
   const external = entry.href ? Boolean(entry.external) : Boolean(href);
-  const linkText = !external ? "See more on this site" : entry.kind === "bill" ? "Read the bill on Parliament's site" : "Read more on Parliament's site";
+  const linkText = entry.linkText ? entry.linkText : !external ? "See more on this site" : entry.kind === "bill" ? "Read the bill on Parliament's site" : "Read more on Parliament's site";
 
   return (
     <div className="en-layer" data-closing={closing || undefined} onMouseDown={(ev) => { if (ev.target === ev.currentTarget) close(); }}>
@@ -145,7 +146,9 @@ export default function EntryDialog({ entry, depth, onOpen, onBack, onClose, ret
         {isDay ? <DayList entry={entry} open={onOpen} /> : (
           <>
             <Facts entry={entry} />
+            {entry.summary && <section><h3>In the government’s words</h3><p>{entry.summary}</p></section>}
             <section><h3>What this is</h3><p>{x.what}</p></section>
+            {entry.dept && <section><h3>What the department looks after</h3><p>{entry.dept}</p></section>}
             <RecordNote entry={entry} />
             {entry.kind === "bill" && <section><h3>What the bill proposes</h3><BillPurpose entry={entry} /></section>}
             {entry.stages && <section><h3>When it is due</h3><Stages stages={entry.stages} /></section>}

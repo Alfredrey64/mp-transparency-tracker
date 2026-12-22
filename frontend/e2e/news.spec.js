@@ -10,9 +10,9 @@ const NEWS = {
     { at: now - 60000, outlets: 3, items: [item("bbc", "Rail fares to be capped", 1), item("sky", "Cap on rail fares announced", 5), item("mirror", "Train fare cap for millions", 9)] },
     { at: now - 120000, outlets: 1, items: [item("guardian", "Hospital waiting times figures published", 2)] },
   ],
-  government: [{ title: "A new thing is announced", link: "https://www.gov.uk/government/news/x", at: now - 3600000, by: "HM Treasury" }],
+  government: [{ title: "A new thing is announced", link: "https://www.gov.uk/government/news/x", at: now - 3600000, by: "HM Treasury", about: "The government has set out a new thing." }],
 };
-const bills = [{ bill_id: 1, short_title: "Senate of the Nations and Regions Bill", current_stage: "2nd reading", current_house: "Commons", sponsoring_department: "Cabinet Office", last_updated: "2027-03-01", is_act: false, is_defeated: false, source_url: "https://bills.parliament.uk/bills/1" }];
+const bills = [{ bill_id: 1, short_title: "Senate of the Nations and Regions Bill", current_stage: "2nd reading", current_house: "Commons", long_title: "A Bill to establish a Senate of the Nations and Regions.", sponsoring_department: "Cabinet Office", last_updated: "2027-03-01", is_act: false, is_defeated: false, source_url: "https://bills.parliament.uk/bills/1" }];
 
 test.use({ serviceWorkers: "block" });
 test.beforeEach(async ({ page }) => {
@@ -67,7 +67,18 @@ test("the proposals view draws the Senate and moves a stage on from the bill rec
   await expect(senate.locator("[aria-current='step']")).toHaveText("Bill in Parliament");
   await expect(senate.getByRole("link", { name: "Senate of the Nations and Regions Bill: 2nd reading, Commons" })).toBeVisible();
   await expect(page.locator(".nw-plan")).toHaveCount(9);
-  await expect(page.getByRole("link", { name: "A new thing is announced" })).toBeAttached();
+  // a bill and an announcement each open the same kind of plain-English pop-up
+  await page.locator(".nw-billcards").getByRole("button", { name: "Senate of the Nations and Regions Bill" }).click();
+  const box = page.getByRole("dialog");
+  await expect(box.getByRole("heading", { name: "What the bill proposes" })).toBeVisible();
+  await expect(box.getByRole("link", { name: /Read the bill on Parliament/ })).toHaveAttribute("href", "https://bills.parliament.uk/bills/1");
+  await box.getByRole("button", { name: "Close" }).click();
+  await expect(box).toHaveCount(0);
+  await page.getByRole("button", { name: "A new thing is announced" }).click();
+  await expect(box).toContainText("The government has set out a new thing.");
+  await expect(box).toContainText("Looks after the public money");
+  await expect(box.getByRole("link", { name: /on GOV\.UK/ })).toHaveAttribute("href", "https://www.gov.uk/government/news/x");
+  await box.getByRole("button", { name: "Close" }).click();
   await senate.getByRole("button", { name: "The Senate proposed" }).click();
   await expect(senate).toContainText("Size not yet set");
   await senate.getByRole("button", { name: "The Lords today" }).click();

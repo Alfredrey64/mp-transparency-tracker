@@ -4,10 +4,11 @@ import STAGES from "../../data/billStages.json";
 import SPONSORS from "../../data/billSponsors.json";
 import { routeOf, STEPS } from "../../lib/billRouteShort";
 import { sectorOf, NO_SECTOR } from "../../lib/sectors";
-import { Out } from "./bits";
+import { summariseBill } from "../../lib/billSummary";
 import { day } from "./words";
 
-// The government bills that moved most recently, each with who is in charge of it and how far along the road to law it is.
+// The government bills that moved most recently, each with what it would do, who is in charge of it and how far along the road to law it is. Pressing a card opens the
+// same plain-English pop-up a bill has everywhere else on the site.
 
 const stageWords = (b) => {
   if (/royal assent/i.test(b.current_stage ?? "")) return "Passed by both Houses: Royal Assent";
@@ -30,7 +31,10 @@ function Road({ bill, today }) {
   );
 }
 
-export default function BillCards({ bills, people }) {
+// what the pop-up is given for a bill
+const billEntry = (b) => ({ id: `bill-${b.bill_id}`, kind: "bill", title: b.short_title, bill: b, h: b.current_house === "Commons" ? "C" : b.current_house === "Lords" ? "L" : undefined, stage: b.current_stage, url: b.source_url });
+
+export default function BillCards({ bills, people, open }) {
   const today = new Date().toISOString().slice(0, 10);
   return (
     <ul className="nw-billcards">
@@ -47,10 +51,12 @@ export default function BillCards({ bills, people }) {
               </p>
               <span className="nw-date">{day(String(b.last_updated).slice(0, 10))}</span>
             </div>
-            <h3><Out href={b.source_url}>{b.short_title}</Out></h3>
+            <h3><button type="button" className="nw-open" aria-haspopup="dialog" onClick={(e) => open(billEntry(b), e.currentTarget)}>{b.short_title}</button></h3>
+            <p className="nw-does">{summariseBill(b).summary}</p>
             <p className="nw-from">{b.sponsoring_department}<span className="nw-tag">{sector.key === NO_SECTOR.key ? "General politics" : sector.label}</span></p>
             <p className="nw-stage">{stageWords(b)}</p>
             <Road bill={b} today={today} />
+            <span className="nw-more" aria-hidden="true">What it proposes, in plain English</span>
           </li>
         );
       })}

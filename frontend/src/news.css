@@ -89,6 +89,32 @@
 .nw-also > span { display: inline-flex; gap: 3px; }
 .nw-also small { font-size: 12px; color: var(--c-ink-soft); }
 
+/* everything else, by subject: one panel for each, in columns so that a short one leaves no gap under it */
+.nw-restbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 26px 0 12px; }
+.nw-restbar .nw-h { margin: 0; }
+.nw-order { margin: 0; }
+.nw-order.nw-switch { background: var(--c-paper-card); border: 1px solid var(--c-hairline); }
+.nw-order.nw-switch button { color: var(--c-ink); }
+.nw-order.nw-switch button[aria-pressed="true"] { background: var(--c-brand); color: var(--c-paper-card); }
+.nw-desks { columns: 2 440px; column-gap: 14px; }
+.nw-desk { display: inline-block; width: 100%; vertical-align: top; break-inside: avoid; margin: 0 0 14px; border-radius: 18px; overflow: hidden; background: var(--c-paper-card); border: 1px solid var(--c-hairline); }
+.nw-desk > header { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: linear-gradient(100deg, var(--sc), color-mix(in srgb, var(--sc) 62%, #0b1530)); color: #fff; }
+.nw-deskicon { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 12px; background: rgba(255, 255, 255, 0.18); }
+.nw-desk h3 { flex: 1; min-width: 0; margin: 0; font-family: 'Figures', 'Newsreader', Georgia, serif; font-size: 19px; line-height: 1.25; color: #fff; }
+.nw-desk > header > b { flex: none; min-width: 30px; padding: 2px 9px; border-radius: 999px; background: rgba(9, 22, 45, 0.4); font-size: 14px; text-align: center; }
+.nw-deskrows { list-style: none; margin: 0; padding: 0; }
+.nw-deskrows > li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 16px; }
+.nw-deskrows > li + li { border-top: 1px solid var(--c-hairline); }
+.nw-rowby { display: flex; flex-wrap: wrap; gap: 0 8px; margin: 0 0 2px; font-size: 12px; color: var(--c-ink-soft); }
+.nw-deskrows .nw-title { display: block; font-size: 15px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.nw-deskrows .nw-people { margin: 0; flex-wrap: nowrap; gap: 0; }
+.nw-deskrows .nw-people li + li { margin-left: -12px; }
+.nw-deskrows > li[data-lead] { grid-template-columns: minmax(0, 1fr) auto; padding: 18px 16px; background: linear-gradient(170deg, color-mix(in srgb, var(--sc) 15%, var(--c-paper-card)), var(--c-paper-card) 85%); }
+.nw-deskrows > li[data-lead] > .nw-mark { display: none; }
+.nw-deskrows > li[data-lead] .nw-title { font-family: 'Figures', 'Newsreader', Georgia, serif; font-size: 20px; font-weight: 700; line-height: 1.3; }
+.nw-deskrows > li[data-lead] .nw-rowby { margin-bottom: 6px; }
+.nw-deskmore { display: block; width: 100%; min-height: 44px; border: 0; border-top: 1px solid var(--c-hairline); background: color-mix(in srgb, var(--sc) 8%, var(--c-paper-card)); color: var(--c-brand); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+
 /* the Senate */
 .nw-senate { border-radius: 20px; overflow: hidden; background: var(--c-paper-card); border: 1px solid var(--c-hairline); }
 .nw-senate-head { padding: 24px 24px 6px; background: #0f2147; color: #f4f1e6; text-align: center; }
@@ -104,7 +130,7 @@
 .nw-lords circle[data-bishop] { fill: #ffd166; }
 .nw-senate[data-view="then"] .nw-lords circle { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
 .nw-band { fill: rgba(167, 139, 250, 0.3); stroke: #c4b5fd; stroke-width: 3; stroke-dasharray: 10 8; }
-.nw-senate-seats text { fill: #fff; font: 800 19px/1 "Figures", "Public Sans", system-ui, sans-serif; }
+.nw-senate-seats text { fill: #fff; font: 700 15px/1 "Public Sans", system-ui, sans-serif; letter-spacing: 0.06em; }
 .nw-senate-seats, .nw-ballot { opacity: 0; transition: opacity 0.6s ease; }
 .nw-senate[data-view="then"] .nw-senate-seats, .nw-senate[data-view="then"] .nw-ballot { opacity: 1; transition-delay: 0.7s; }
 .nw-senate[data-view="then"] .nw-band { animation: nw-march 1.4s linear infinite; }
@@ -116,7 +142,7 @@
 .nw-slot { fill: #0f2147; }
 .nw-boxtick { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .nw-num { fill: #fff; font: 800 34px/1 "Figures", "Newsreader", Georgia, serif; }
-.nw-sub { fill: #c9d4ee; font: 600 14px/1 "Figures", "Public Sans", system-ui, sans-serif; }
+.nw-sub { fill: #c9d4ee; font: 600 15px/1 "Public Sans", system-ui, sans-serif; }
 .nw-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin: 10px 0 0; font-size: 13px; color: #c9d4ee; }
 .nw-legend span { display: inline-flex; align-items: center; gap: 8px; }
 .nw-legend i { flex: none; width: 11px; height: 11px; border-radius: 50%; background: #e9eefc; }
@@ -149,7 +175,7 @@
 .nw-plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); column-gap: 14px; row-gap: 0; }
 .nw-plan { display: grid; grid-row: span 8; grid-template-rows: subgrid; row-gap: 0; min-width: 0; margin-bottom: 14px; padding: 0 0 12px; border-radius: 18px; overflow: hidden; background: var(--c-paper-card); border: 1px solid var(--c-hairline); }
 .nw-plan > :not(.nw-art) { margin-left: 18px; margin-right: 18px; }
-.nw-art { display: block; width: 100%; height: 112px; background: linear-gradient(150deg, var(--sc), color-mix(in srgb, var(--sc) 55%, #0b1530)); }
+.nw-art { display: block; width: 100%; height: 128px; background: linear-gradient(150deg, var(--sc), color-mix(in srgb, var(--sc) 55%, #0b1530)); }
 .nw-plan .nw-meta { margin-top: 14px; margin-bottom: 8px; }
 .nw-plan h3 { margin-top: 0; margin-bottom: 8px; font-family: 'Figures', 'Newsreader', Georgia, serif; font-size: 20px; line-height: 1.28; }
 .nw-what { margin-top: 0; margin-bottom: 14px; line-height: 1.55; font-size: 14.5px; }
@@ -159,6 +185,9 @@
 .nw-seen a { color: inherit; }
 .nw-plan .nw-go { justify-self: start; }
 .nw-art .pa-wave { animation: nw-wave 5s linear infinite; }
+.nw-art .pa-wave2 { animation-duration: 3.6s; animation-direction: reverse; }
+.nw-art .pa-track { animation: nw-track 1.6s linear infinite; }
+@keyframes nw-track { to { stroke-dashoffset: 64px; } }
 .nw-art .pa-drop { animation: nw-drip 2.2s ease-in infinite; }
 .nw-art .pa-swing { animation: nw-bob 3.6s ease-in-out infinite; }
 .nw-art .pa-ride { animation: nw-ride 4s ease-in-out infinite; }
@@ -192,8 +221,6 @@
 .nw-who small { font-size: 12.5px; color: var(--c-ink-soft); }
 .nw-date { margin-left: auto; align-self: flex-start; padding: 3px 9px; border-radius: 999px; background: var(--c-paper-sunk); font-size: 12px; font-weight: 600; white-space: nowrap; }
 .nw-billcards h3 { margin: 0 0 6px; font-family: 'Figures', 'Newsreader', Georgia, serif; font-size: 20px; line-height: 1.28; overflow-wrap: anywhere; }
-.nw-billcards h3 a { color: inherit; text-decoration: none; }
-.nw-billcards h3 a:hover { text-decoration: underline; }
 .nw-from { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 12px; font-size: 13px; color: var(--c-ink-soft); }
 .nw-stage { margin: auto 0 8px; font-size: 14px; font-weight: 700; }
 .nw-road { display: flex; gap: 8px; align-items: flex-start; }
@@ -209,18 +236,26 @@
 .nw-news { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
 .nw-news > li { display: flex; flex-direction: column; min-width: 0; border-radius: 18px; overflow: hidden; background: var(--c-paper-card); border: 1px solid var(--c-hairline); }
 .nw-news > li:first-child { grid-column: 1 / -1; }
-.nw-dept { display: flex; align-items: center; gap: 11px; margin: 0 0 10px; padding: 12px 16px; background: linear-gradient(100deg, color-mix(in srgb, var(--sc) 24%, var(--c-paper-card)), color-mix(in srgb, var(--sc) 7%, var(--c-paper-card))); }
-.nw-dept > span:last-child { display: grid; line-height: 1.3; min-width: 0; }
+.nw-dept { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; padding: 12px 16px; background: linear-gradient(100deg, color-mix(in srgb, var(--sc) 24%, var(--c-paper-card)), color-mix(in srgb, var(--sc) 7%, var(--c-paper-card))); }
+.nw-dept p { display: grid; margin: 0; line-height: 1.3; min-width: 0; }
 .nw-dept b { font-size: 13.5px; }
 .nw-dept small { font-size: 12px; color: var(--c-ink-soft); }
-.nw-crest { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50% 50% 46% 46%; background: var(--sc); color: #fff; font-size: 12px; font-weight: 800; }
-.nw-news .nw-title { display: block; padding: 0 16px; font-family: 'Figures', 'Newsreader', Georgia, serif; font-size: 18px; font-weight: 700; line-height: 1.34; overflow-wrap: anywhere; }
-.nw-news > li:first-child .nw-title { font-size: 24px; }
-.nw-boss { display: flex; align-items: center; gap: 10px; margin: auto 0 0; padding: 14px 16px; }
-.nw-boss span:last-child { display: grid; line-height: 1.3; }
-.nw-boss small { font-size: 12px; color: var(--c-ink-soft); }
-.nw-boss b { font-size: 13.5px; }
-.nw-news > li > .nw-title:last-child { padding-bottom: 16px; }
+.nw-crest { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--sc); color: #fff; }
+.nw-news h3 { margin: 0; padding: 0 16px; font-family: 'Figures', 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.34; overflow-wrap: anywhere; }
+.nw-news > li:first-child h3 { font-size: 24px; }
+.nw-about { margin: 8px 0 0; padding: 0 16px; font-size: 14.5px; line-height: 1.55; color: var(--c-ink-soft); }
+.nw-news .nw-more { margin: auto 16px 0; padding: 12px 0 14px; }
+
+/* a whole card opens its pop-up: the heading is the button, stretched over the card */
+.nw-billcards > li, .nw-news > li { position: relative; cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.nw-billcards > li:hover, .nw-news > li:hover { transform: translateY(-2px); box-shadow: 0 10px 26px color-mix(in srgb, var(--sc) 22%, transparent); }
+.nw-open { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.nw-open::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
+.nw-open:focus-visible { outline: none; }
+.nw-open:focus-visible::after { outline: 3px solid var(--c-brand); outline-offset: -3px; }
+.nw-does { margin: 0 0 10px; font-size: 14.5px; line-height: 1.55; }
+.nw-more { display: block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--c-brand); }
+.nw-billcards > li:hover .nw-more, .nw-news > li:hover .nw-more { text-decoration: underline; }
 .nw-ask { margin: 26px 0 0; }
 
 @media (max-width: 860px) {
@@ -244,7 +279,7 @@
   .nw-senate-head h2 { font-size: 25px; }
   .nw-chamber { padding: 4px 6px 12px; }
   .nw-sub { font-size: 17px; }
-  .nw-senate-seats text { font-size: 22px; }
+  .nw-senate-seats text { font-size: 19px; }
   .nw-compare { padding: 8px 10px 0; }
   .nw-compare table, .nw-compare tbody, .nw-compare tr { display: block; }
   .nw-compare thead { display: none; }
@@ -260,7 +295,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .nw-art *, .nw-senate .nw-band, .nw-senate .nw-paper { animation: none !important; }
-  .nw-lords circle, .nw-senate-seats, .nw-ballot, .nw-cards > li, .nw-outlets button { transition: none !important; }
+  .nw-lords circle, .nw-senate-seats, .nw-ballot, .nw-cards > li, .nw-billcards > li, .nw-news > li, .nw-outlets button { transition: none !important; }
 }
 html[data-calm] .nw-art *, html[data-calm] .nw-senate .nw-band, html[data-calm] .nw-senate .nw-paper { animation: none !important; }
 /* Larger text zooms the page, but a media query still sees the whole screen, so the same changes are made at wider widths. */
