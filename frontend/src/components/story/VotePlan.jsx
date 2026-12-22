@@ -24,7 +24,7 @@ function useSeconds(end, active, calm) {
 }
 
 // A phone shows the plan a little further back than the Chamber, so that the rooms are whole and the step has space above them. The shape of the picture stays the same.
-const PHONE = { x: 40, y: -74, w: 720, h: 514 }, FULL = { x: 0, y: 0, w: VIEW.w, h: VIEW.h };
+const PHONE = { x: 40, y: -74, w: 720, h: 514 }, FULL = { x: -18, y: -32, w: 836, h: 460 };
 
 const LABELS = [
   { text: "Government", x: 340, y: 120, bench: true }, { text: "Opposition", x: 460, y: 120, bench: true },
@@ -43,18 +43,18 @@ function Figure({ p, t }) {
   );
 }
 
-export default function VotePlan({ stage, crop, active, calm }) {
+export default function VotePlan({ stage, crop, active, calm, record }) {
   const { steps, people, end, first, clock } = STAGES[stage];
   const t = useSeconds(end, active, calm);
   const i = stepAt(stage, t);
   const step = steps[i];
   const phone = crop.w < VIEW.w;
   const view = phone ? PHONE : FULL;
-  const cam = camera(calm || phone ? null : step.cam, FULL);
+  const cam = camera(calm || phone ? null : step.cam, { x: 0, w: VIEW.w });
   const place = (x, y) => ({ left: `${(((x * cam.zoom + cam.x - view.x) / view.w) * 100).toFixed(2)}%`, top: `${(((y * cam.zoom + cam.y - view.y) / view.h) * 100).toFixed(2)}%` });
   const locked = stage === "lobbies" && t >= LOCKED_AT;
   const ringing = stage === "bells" && i >= 1 && i < 3;
-  const count = stage === "lobbies" ? counted(t) : null;
+  const count = stage === "lobbies" ? counted(t, record ?? undefined) : null;
   const late = stage === "lobbies" ? where(people[people.length - 1].frames, t) : null;
   const c = PLAN.chamber;
   return (
@@ -94,7 +94,7 @@ export default function VotePlan({ stage, crop, active, calm }) {
       {count && t > 3 && t < LOCKED_AT && <span className="wp-mark" data-wide="1" style={place(176, 208)}>Pass reader</span>}
       {count && t > 4 && <span className="wp-mark" style={place(628, PLAN.tellersAt)}>Tellers</span>}
       {locked && !late.moving && <span className="wp-mark" data-say="1" style={place(340, 126)}>Too late!</span>}
-      <span className="wp-planote">{count ? "Numbers made up" : "Seen from above"}</span>
+      <span className="wp-planote">{record && count ? <>Real count<span data-wide="1">, colours illustrative</span></> : count ? "Numbers made up" : "Seen from above"}</span>
     </>
   );
 }

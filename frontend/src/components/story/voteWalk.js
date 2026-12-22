@@ -113,7 +113,7 @@ export const LOCKED_AT = STAGES.lobbies.steps[2].at;
 export const stepAt = (stage, t) => STAGES[stage].steps.reduce((n, s, i) => (t >= s.at ? i : n), 0);
 
 // How many of each side have passed the tellers, scaled to the made-up result.
-export function counted(t) {
+export function counted(t, totals = { ayes: AYES, noes: NOES }) {
   const passed = (side) => STAGES.lobbies.people.filter((p) => p.voter && p.side === side && where(p.frames, t).y >= PLAN.tellersAt).length;
-  return { aye: Math.round((passed("g") / BENCH.g.length) * AYES), no: Math.round((passed("o") / BENCH.o.length) * NOES) };
+  return { aye: Math.round((passed("g") / BENCH.g.length) * totals.ayes), no: Math.round((passed("o") / BENCH.o.length) * totals.noes) };
 }

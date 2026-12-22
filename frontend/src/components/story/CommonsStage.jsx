@@ -2,6 +2,7 @@
 import { anchor, camera, CHAIR, DOOR_Z, placeOf, project, ROWS, scaleAt, scene, SEATS, STAIR, STAIRS, tellerSpot, TIERS, tierX, tierY, VIEW } from "./commonsScene";
 import VotePlan from "./VotePlan";
 import { STAGES } from "./voteWalk";
+import { longDate, realSay } from "./realWords";
 
 // The picture of the Commons Chamber, seen from the camera end: not to scale and not a count of seats. Everyone in it is placed by commonsScene; this only draws them.
 
@@ -76,18 +77,20 @@ function bubbleAt(point, words, crop, cam) {
   return { "--p": `${Math.min(94, Math.max(6, left)).toFixed(1)}%`, top: `max(${top.toFixed(1)}%, ${room})` };
 }
 
-export default function CommonsStage({ moment, beat, run, crop, active, calm }) {
+// `record` is undefined for the usual words; in real examples it is this moment's entry from the record, or null if there is none.
+export default function CommonsStage({ moment, beat, run, crop, active, calm, record }) {
   // The vote is drawn from above instead: see VotePlan.
   if (moment.key in STAGES) {
     return (
       <div className="wp-screen" data-moment={moment.key} data-beat={beat} data-plan="1">
-        <VotePlan key={`${moment.key}:${run}`} stage={moment.key} crop={crop} active={active} calm={calm} />
+        <VotePlan key={`${moment.key}:${run}`} stage={moment.key} crop={crop} active={active} calm={calm} record={record} />
       </div>
     );
   }
   const s = scene(moment.key, beat);
   const cam = camera(s.cam, crop);
-  const say = moment.beats[beat]?.say ?? [];
+  const usual = moment.beats[beat]?.say ?? [];
+  const say = record ? realSay(moment, beat, record) : usual;
   const mace = project(0, 0.95, 9.2);
   // While an MP has the floor, they are outlined and everyone else is dimmed, so it is plain who is talking.
   const talking = new Set(say.map(([who]) => s.actors[who]).filter(Boolean));
@@ -163,7 +166,7 @@ export default function CommonsStage({ moment, beat, run, crop, active, calm }) 
       {s.off && <div className="wp-offair"><b>Not broadcast</b><span>Prayers are held in private</span></div>}
       {moment.key === "bobbing" && (beat === 1 || beat === 3) && <span className="wp-tag" data-at="tc">Only MPs who want to speak stand up</span>}
       {moment.key === "pmqs" && <span className="wp-tag" data-at="bl">Leader of the Opposition: {beat >= 2 ? 2 : 1} of 6</span>}
-      {moment.key === "result" && beat >= 1 && <div className="wp-score"><span>Ayes <b>312</b></span><span>Noes <b>240</b></span><small>Made-up numbers</small></div>}
+      {moment.key === "result" && beat >= 1 && <div className="wp-score"><span>Ayes <b>{record?.ayes ?? 312}</b></span><span>Noes <b>{record?.noes ?? 240}</b></span><small>{record ? `Real vote, ${longDate(record.date)}` : "Made-up numbers"}</small></div>}
     </div>
   );
 }

@@ -118,7 +118,7 @@
 .wp-mark[data-say], .wp-mark[data-count] { padding: 2px 9px; border-radius: 10px; background: #fff9e8; color: #1c1a15; text-shadow: none; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); }
 .wp-mark[data-count] b { font-size: 1.25em; font-variant-numeric: tabular-nums; margin-left: 2px; }
 .wp-planote { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); white-space: nowrap; color: #a9b7ae; font: 500 clamp(9.5px, 1.4cqw, 11.5px)/1.3 "Public Sans", system-ui, sans-serif; }
-@container (max-width: 600px) { .wp-mark[data-wide] { display: none; } .wp-step { top: 5px; padding: 4px 12px 4px 5px; gap: 8px; } .wp-step small { font-size: 10px; } }
+@container (max-width: 600px) { .wp-mark[data-wide], .wp-planote [data-wide] { display: none; } .wp-step { top: 5px; padding: 4px 12px 4px 5px; gap: 8px; } .wp-step small { font-size: 10px; } }
 
 /* controls */
 .wp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px 12px; background: #0a1712; color: #f3efe0; }
@@ -136,6 +136,18 @@
 .wp-progress i[data-now] { background: #f3efe0; }
 .wp[data-playing] .wp-progress i[data-now] { background: linear-gradient(#d9ab55, #d9ab55) left / 0 100% no-repeat rgba(243, 239, 224, 0.3); animation: wpHold var(--hold) linear forwards; }
 @keyframes wpHold { to { background-size: 100% 100%; } }
+
+/* the switch between the usual words and real ones */
+.wp-mode { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; padding: 14px 12px 0; }
+.wp-mode button { min-height: 36px; margin: 0; padding: 7px 16px; border: 1px solid var(--c-hairline); border-radius: 999px; background: var(--c-paper); color: var(--c-ink); font: 600 13px "Public Sans", system-ui, sans-serif; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.wp-mode button[aria-pressed="true"] { background: #1f4a36; border-color: #1f4a36; color: #fbf6e6; }
+.wp-mode button:focus-visible { outline: 3px solid #a87c3a; outline-offset: 2px; }
+/* real examples differ a lot in length, so only the open one takes up room */
+.wp-captions[data-real] .wp-caption:not([data-on]) { display: none; }
+.wp-record { width: 100%; max-width: 760px; margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; text-align: left; }
+.wp-record li { display: grid; gap: 2px; padding: 9px 14px 10px; border-left: 4px solid #a87c3a; border-radius: 0 10px 10px 0; background: var(--c-paper-sunk); font: 400 14.5px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.wp-record b { font-size: 12.5px; color: var(--c-ink-soft); }
+.wp-source { margin-top: 12px; font: 600 13.5px "Public Sans", system-ui, sans-serif; }
 
 /* the caption: every moment's words sit in the same space, so the page never jumps as they change */
 .wp-captions { display: grid; }

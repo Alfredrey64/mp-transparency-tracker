@@ -45,6 +45,18 @@ test("with calmer motion each moment is shown already finished", async ({ page }
   await expect(page.locator(".wp-score")).toBeVisible();
 });
 
+test("real examples swap in words from the record, with a link to it", async ({ page }) => {
+  await page.goto("/watching");
+  await page.getByRole("button", { name: "“Order! Order!”" }).click();
+  await page.getByRole("button", { name: "Real, recent examples" }).click();
+  await expect(page.locator(".wp-caption[data-on] .wp-record li").first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "Read it in Hansard" })).toHaveAttribute("href", /^https:\/\/hansard\.parliament\.uk\//);
+  await page.getByRole("button", { name: "Prayers" }).click();
+  await expect(page.locator(".wp-caption[data-on]")).toContainText("nothing to quote");
+  await page.getByRole("button", { name: "The usual words" }).click();
+  await expect(page.locator(".wp-caption[data-on] .wp-means").first()).toContainText("procession");
+});
+
 test("on a phone nothing spills sideways, and a moment chosen below the picture brings it back into view", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 700 });
   await page.goto("/watching");

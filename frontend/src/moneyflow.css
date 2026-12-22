@@ -25,6 +25,8 @@
 .mfl-labels li[data-state="off"] { opacity: 0.55; }
 .mfl-labels[data-side="in"] li { left: 0; text-align: right; }
 .mfl-labels[data-side="out"] li { right: 0; text-align: left; }
+/* the right-hand words sit on the ribbons: a halo of the card colour keeps the moving dashes off them */
+.mfl-labels[data-side="out"] :is(b, span) { text-shadow: 0 0 3px var(--c-paper-card), 0 0 6px var(--c-paper-card), 0 0 10px var(--c-paper-card); }
 .mfl-labels b { display: block; font: 800 clamp(13px, 1.7vw, 18px)/1.15 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); font-variant-numeric: lining-nums tabular-nums; }
 .mfl-labels span { display: block; font: 600 clamp(10.5px, 1.3vw, 12.5px)/1.25 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .mfl-labels button { display: block; width: 100%; min-height: 34px; margin: 0; padding: 1px 4px; border: 0; border-radius: 6px; background: none; text-align: left; cursor: pointer; }

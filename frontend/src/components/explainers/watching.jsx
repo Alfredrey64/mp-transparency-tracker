@@ -39,6 +39,8 @@ const PAGE = {
     { label: "Politics.co.uk: Divisions", url: "https://www.politics.co.uk/education/divisions/", note: "How a vote is called and the result given." },
     { label: "Open University OpenLearn: The House of Commons", url: "https://www.open.edu/openlearn/society-politics-law/the-law-making-process-england-and-wales/content-section-3.1.1", note: "The seats in the Chamber and the red lines." },
     { label: "Hansard Society: The role and powers of the Speaker", url: "https://www.hansardsociety.org.uk/publications/guides/the-role-and-powers-of-the-speaker-of-the-house-of-commons", note: "An independent charity. Keeping order, naming and suspending, and the casting vote." },
+    { label: "Hansard, Parliament’s official record", url: "https://hansard.parliament.uk/", note: "The real examples: what was said, cut short where marked with …. Passages about death or violence are not used. Refreshed daily while the House is sitting." },
+    { label: "UK Parliament: Commons votes", url: "https://votes.parliament.uk/", note: "The real vote and its tellers." },
   ],
   checked: "22 December 2026",
 };

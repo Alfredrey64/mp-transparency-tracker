@@ -4,6 +4,9 @@ import { useReducedMotion } from "motion/react";
 import { MOMENTS, PARTS } from "../../data/watchingMoments";
 import { lowData } from "../../lib/lowData";
 import CommonsStage from "./CommonsStage";
+import CommonsRecord from "./CommonsRecord";
+import data from "../../data/watchingExamples.json";
+import { recordFor } from "./realWords";
 import "../../watching.css";
 
 // The "broadcast" at the top of "Watching Parliament, decoded": the Chamber acts out one moment at a time, with a caption under it saying what you just heard and what it means.
@@ -42,6 +45,7 @@ export default function CommonsPlayer() {
   const [at, setAt] = useState(0);
   const [run, setRun] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [real, setReal] = useState(false);
   const [onScreen, setOnScreen] = useState(false);
   const tv = useRef(null);
   const calm = useReducedMotion() || lowData() || document.documentElement.hasAttribute("data-calm");
@@ -87,7 +91,7 @@ export default function CommonsPlayer() {
   return (
     <section className="wp" aria-label="A sitting day in the Commons, one moment at a time" data-calm={calm ? "1" : "0"} data-playing={playing ? "1" : undefined}>
       <div className="wp-tv" ref={tv}>
-        <CommonsStage moment={moment} beat={beat} run={run} crop={crop} active={onScreen} calm={calm} />
+        <CommonsStage moment={moment} beat={beat} run={run} crop={crop} active={onScreen} calm={calm} record={real ? recordFor(moment.key, data) : undefined} />
         <div className="wp-bar" onKeyDown={keys}>
           <button type="button" onClick={() => go(at - 1)} disabled={at === 0}>Back</button>
           <button type="button" className="wp-play" onClick={play} aria-pressed={playing}>{playing ? "Pause" : "Play the day"}</button>
@@ -96,12 +100,20 @@ export default function CommonsPlayer() {
           <span className="wp-count">{at + 1} of {MOMENTS.length}</span>
           <span className="wp-progress" aria-hidden="true">{MOMENTS.map((m, i) => <i key={m.key} data-done={i < at ? "1" : undefined} data-now={i === at ? "1" : undefined} style={i === at && playing ? { "--hold": `${m.hold}s` } : undefined} />)}</span>
         </div>
-        <div className="wp-captions" aria-live={playing ? "off" : "polite"}>
+        <div className="wp-mode" role="group" aria-label="Which words to show">
+          <button type="button" aria-pressed={!real} onClick={() => { setReal(false); setRun((r) => r + 1); }}>The usual words</button>
+          <button type="button" aria-pressed={real} onClick={() => { setReal(true); setRun((r) => r + 1); }}>Real, recent examples</button>
+        </div>
+        <div className="wp-captions" data-real={real ? "1" : undefined} aria-live={playing ? "off" : "polite"}>
           {MOMENTS.map((m, i) => (
             <div key={m.key} className="wp-caption" data-on={i === at ? "1" : undefined}>
               <p className="wp-heard">{m.heard}</p>
-              {m.who && <p className="wp-who">{m.who}</p>}
-              {m.means.map((p) => <p key={p} className="wp-means">{p}</p>)}
+              {real ? <CommonsRecord moment={m.key} record={recordFor(m.key, data)} /> : (
+                <>
+                  {m.who && <p className="wp-who">{m.who}</p>}
+                  {m.means.map((p) => <p key={p} className="wp-means">{p}</p>)}
+                </>
+              )}
             </div>
           ))}
         </div>
