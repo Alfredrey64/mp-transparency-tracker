@@ -25,12 +25,37 @@ test("headlines come grouped by story, say who is running them and can be narrow
   await expect(page.locator(".nw-story")).toHaveCount(1);
   await expect(page.locator(".nw-story .nw-cover b")).toHaveText("3 of 4 outlets");
   await expect(page.locator(".nw-story li")).toHaveCount(2);
+  // Every outlet that is named has its logo, and each one really loads.
+  await expect(page.locator(".nw-story .nw-mark")).not.toHaveCount(0);
+  await page.locator(".nw-rail").scrollIntoViewIfNeeded();
+  await expect.poll(() => page.locator("img.nw-mark").evaluateAll((all) => all.filter((i) => i.complete && !i.naturalWidth).length)).toBe(0);
   const link = page.getByRole("link", { name: "Rail fares to be capped" });
   await expect(link).toHaveAttribute("href", "https://example.org/bbc/1");
   await expect(link).toHaveAttribute("rel", "noopener noreferrer");
   await page.getByRole("button", { name: /Health and care/ }).click();
   await expect(page.locator(".nw-story")).toHaveCount(0);
-  await expect(page.locator(".nw-list li")).toHaveCount(1);
+  await expect(page.locator("ul.nw-list > li")).toHaveCount(1);
+});
+
+test("an MP named in a headline has their picture beside it, and a logo narrows the list to that outlet", async ({ page }) => {
+  await page.route("**/127.0.0.1:54321/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: r.request().url().includes("/politicians") ? JSON.stringify([{ id: 1, name: "Alex Example", party_colour: "#000000", thumbnail_url: null, cabinet_role: "Chancellor of the Exchequer" }]) : "[]" }));
+  await page.route("**/api/news", (r) => r.fulfill({ json: { ...NEWS, stories: [...NEWS.stories, { at: now - 180000, outlets: 1, items: [item("sky", "Chancellor sets out plans for bus fares", 3)] }] } }));
+  await page.goto("/news");
+  await expect(page.locator("ul.nw-list > li", { hasText: "bus fares" }).locator(".nw-people")).toContainText("Alex Example");
+  await expect(page.locator("ul.nw-list > li", { hasText: "waiting times" }).locator(".nw-people")).toHaveCount(0);
+  await page.locator(".nw-outlets").getByRole("button", { name: /Guardian/ }).click();
+  await expect(page.locator("ul.nw-list > li")).toHaveCount(1);
+});
+
+test("keeps the last headlines it read when the service stops answering", async ({ page }) => {
+  let down = false;
+  await page.route("**/api/news", (r) => (down ? r.fulfill({ status: 502, json: { error: "x" } }) : r.fulfill({ json: NEWS })));
+  await page.goto("/news");
+  await expect(page.locator(".nw-story")).toHaveCount(1);
+  down = true;
+  await page.reload();
+  await expect(page.getByText("The live read failed just now")).toBeVisible();
+  await expect(page.locator(".nw-story")).toHaveCount(1);
 });
 
 test("the proposals view draws the Senate and moves a stage on from the bill records", async ({ page }) => {
@@ -43,6 +68,10 @@ test("the proposals view draws the Senate and moves a stage on from the bill rec
   await expect(senate.getByRole("link", { name: "Senate of the Nations and Regions Bill: 2nd reading, Commons" })).toBeVisible();
   await expect(page.locator(".nw-plan")).toHaveCount(9);
   await expect(page.getByRole("link", { name: "A new thing is announced" })).toBeAttached();
+  await senate.getByRole("button", { name: "The Senate proposed" }).click();
+  await expect(senate).toContainText("Size not yet set");
+  await senate.getByRole("button", { name: "The Lords today" }).click();
+  await expect(senate).toContainText("About 800");
 });
 
 test("says so, and points to the outlets, when the headlines cannot be loaded", async ({ page }) => {

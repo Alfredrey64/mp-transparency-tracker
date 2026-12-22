@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { shapeStages } from "./billStages";
+import { shapeSponsor, shapeStages } from "./billStages";
 
 describe("shapeStages", () => {
   it("lists the stages in order with their sitting days, oldest first within a stage", () => {
@@ -23,5 +23,16 @@ describe("shapeStages", () => {
     ];
     expect(shapeStages(items)).toEqual([{ house: "Commons", stage: "3rd reading", dates: [] }]);
     expect(shapeStages(null)).toEqual([]);
+  });
+});
+
+describe("shapeSponsor", () => {
+  it("takes the first member named and the department", () => {
+    const detail = { sponsors: [{ sortOrder: 2, member: { memberId: 2, name: "Second" } }, { sortOrder: 1, member: { memberId: 1, name: "First", party: "Labour", house: "Commons" }, organisation: { name: "Home Office" } }] };
+    expect(shapeSponsor(detail)).toEqual({ id: 1, name: "First", party: "Labour", house: "Commons", department: "Home Office" });
+  });
+  it("says nothing when no member is named", () => {
+    expect(shapeSponsor({ sponsors: [{ organisation: { name: "Home Office" } }] })).toBeNull();
+    expect(shapeSponsor(null)).toBeNull();
   });
 });

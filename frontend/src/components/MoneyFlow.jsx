@@ -8,7 +8,7 @@ import MoneyPopup from "./MoneyPopup";
 import "../moneyflow.css";
 
 // Money in on the left, money out on the right, as flowing ribbons whose thickness is the amount. Press a ribbon or its label and a box says what it is (MoneyPopup).
-// The amounts can be read three ways, and whatever is pointed at or pressed is spelled out in a sentence under the picture.
+// The amounts can be read three ways.
 
 const SCALE = { total: TOTAL_BN, household: PER_HOUSEHOLD };
 const UNITS = [["bn", "£ billions"], ["pence", "Out of each £1"], ["household", "For each household"]];
@@ -64,9 +64,6 @@ export default function MoneyFlow() {
   const bar = narrow ? 4 : 7, core = narrow ? 8 : 12;
   const xl = labelW, xr = width - labelW - bar, xm = Math.round(width / 2 - core / 2);
   const lit = open ?? hover;
-  const source = IN.find((s) => s.key === lit);
-  const spend = OUT.find((s) => s.key === lit);
-  const told = source ?? spend;
   const nameOf = (s) => (s.key === "borrowing" ? "Borrowing" : SHORT[s.key] ?? s.label);
   const opened = [...IN, ...OUT].find((s) => s.key === open);
   const state = (key) => (lit ? (lit === key ? "on" : "off") : undefined);
@@ -88,7 +85,7 @@ export default function MoneyFlow() {
     <figure className="mfl" data-still={still ? "1" : undefined} data-run={!still && !paused && seen ? "1" : "0"}>
       <figcaption className="mfl-head">
         <b>Income tax and National Insurance pay for about {PENCE}p of every £1 spent</b>
-        <span>Money in and money out, the whole UK public sector, {YEAR} forecast. The thicker the ribbon, the more money.</span>
+        <span>Money in and money out, the whole UK public sector, {YEAR} forecast. The thicker the ribbon, the more money. Press a ribbon or a label to find out what it is.</span>
       </figcaption>
       <div className="mfl-units" role="group" aria-label="Show the amounts as">
         {UNITS.map(([key, label]) => <button key={key} type="button" aria-pressed={unit === key} onClick={() => setUnit(key)}>{label}</button>)}
@@ -126,20 +123,11 @@ export default function MoneyFlow() {
           </>
         )}
       </div>
-      <p className="mfl-told" style={told ? { "--c": told.color } : undefined} data-on={told ? "1" : undefined}>
-        {told ? (
-          <>
-            <b>{nameOf(told)}</b>
-            {told.key === "borrowing" ? " makes up " : source ? " brings in " : " takes "}
-            {bn(told.amountBn)}: {inUnit("pence", told.amountBn, SCALE)} of every £1, or about {inUnit("household", told.amountBn, SCALE)} for each household.
-          </>
-        ) : "Press any ribbon or label to find out what it is."}
-      </p>
       <div className="mfl-foot">
         <p>{bn(RECEIPTS_BN)} is collected. The other {bn(BORROWING_BN)} is borrowed.</p>
         {!still && <button type="button" onClick={() => setPaused((p) => !p)}>{paused ? "Play the flow" : "Pause the flow"}</button>}
       </div>
-      {opened && <MoneyPopup item={{ ...opened, name: nameOf(opened) }} side={source ? "in" : "out"} onClose={() => setOpen(null)} returnFocusRef={opener} />}
+      {opened && <MoneyPopup item={{ ...opened, name: nameOf(opened) }} side={IN.some((s) => s.key === open) ? "in" : "out"} onClose={() => setOpen(null)} returnFocusRef={opener} />}
     </figure>
   );
 }

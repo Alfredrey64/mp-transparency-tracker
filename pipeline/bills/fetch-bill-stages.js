@@ -4,6 +4,7 @@
 // 1. Takes every bill the Bills page lists (see billList.js): the most recently updated ones and all those kept in Supabase.
 // 2. For each, asks the Bills API for the stages it has been through and the days each was sat on.
 // 3. Writes them to frontend/src/data/billStages.json, keyed by bill id, so a bill card can show its real journey.
+// 4. For the most recently updated bills, notes who is taking each through Parliament in frontend/src/data/billSponsors.json.
 //
 // It also picks one recent Act with a full journey (see lawExample.js) and writes it to frontend/src/data/lawExample.json, for the "How a law is made" page.
 //
@@ -14,13 +15,15 @@
 import "dotenv/config";
 import { readFileSync, writeFileSync, existsSync } from "fs";
 import { fetchRetry } from "../shared/httpFetch.js";
-import { shapeStages } from "./billStages.js";
+import { shapeSponsor, shapeStages } from "./billStages.js";
 import { billIdsToCover } from "./billList.js";
 import { pickLawExample } from "./lawExample.js";
 
 const API = "https://bills-api.parliament.uk/api/v1";
 const OUTPUT = "frontend/src/data/billStages.json";
 const LAW_OUTPUT = "frontend/src/data/lawExample.json";
+const SPONSOR_OUTPUT = "frontend/src/data/billSponsors.json";
+const SPONSORS_TO_KEEP = 40; // the "In the news" page shows the bills that moved most recently, so only those are needed
 const ACTS_TO_CONSIDER = 12;
 const BILLS_TO_FETCH = 100;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -49,7 +52,30 @@ async function main() {
   const text = `${JSON.stringify(out)}\n`;
   if (!existsSync(OUTPUT) || readFileSync(OUTPUT, "utf8") !== text) writeFileSync(OUTPUT, text);
   console.log(`Stages for ${Object.keys(out).length} of ${ids.length} bills in ${OUTPUT} (${failed} failed).`);
+  await writeSponsors().catch((err) => console.error(`The sponsors were not updated, so ${SPONSOR_OUTPUT} was kept: ${err.message}`));
   await writeLawExample().catch((err) => console.error(`The law example was not updated, so ${LAW_OUTPUT} was kept: ${err.message}`));
+}
+
+// Sponsors of the bills that moved most recently. A bill whose record cannot be read this time keeps what it had.
+async function writeSponsors() {
+  const before = existsSync(SPONSOR_OUTPUT) ? JSON.parse(readFileSync(SPONSOR_OUTPUT, "utf8")) : {};
+  const res = await fetchRetry(`${API}/Bills?SortOrder=DateUpdatedDescending&Take=${SPONSORS_TO_KEEP}`);
+  if (!res.ok) throw new Error(`Bills list API error: ${res.status}`);
+  const out = {};
+  for (const { billId } of (await res.json()).items ?? []) {
+    try {
+      const detail = await fetchRetry(`${API}/Bills/${billId}`);
+      if (!detail.ok) throw new Error(`${detail.status}`);
+      const sponsor = shapeSponsor(await detail.json());
+      if (sponsor) out[billId] = sponsor;
+    } catch {
+      if (before[billId]) out[billId] = before[billId];
+    }
+    await sleep(120);
+  }
+  if (!Object.keys(out).length) throw new Error("no sponsor could be read");
+  const text = `${JSON.stringify(out)}\n`;
+  if (!existsSync(SPONSOR_OUTPUT) || readFileSync(SPONSOR_OUTPUT, "utf8") !== text) writeFileSync(SPONSOR_OUTPUT, text);
 }
 
 // The Act the "How a law is made" page follows. Looks at the Acts among the 200 most recently updated bills, reads each one's stages, and writes the fullest journey.

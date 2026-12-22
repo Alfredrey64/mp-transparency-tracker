@@ -1,0 +1,128 @@
+/** @jsxImportSource react */
+import { useMemo, useState } from "react";
+import Loading from "../Loading";
+import { SOURCES } from "../../lib/newsFeeds";
+import { sectorOf, sectorsIn, NO_SECTOR } from "../../lib/sectors";
+import { Out, OutletMark, People } from "./bits";
+import { ago, NAMES } from "./words";
+
+// The headlines: the stories carried in the most places set out large, then everything else as cards. An outlet's logo can be pressed to read only that outlet.
+
+// A headline whose words name no subject is just general politics here: "Not sorted" suits a register, and reads as unfinished on a front page.
+const named = (s) => (s.key === NO_SECTOR.key ? { ...s, label: "General politics" } : s);
+const titleOf = (s) => ({ title: s.items.map((i) => i.title).join(". ") });
+
+// Every outlet read, as its logo: the ones running the story in colour, the rest faded.
+function Coverage({ story, answered }) {
+  const running = new Set(story.items.map((i) => i.source));
+  return (
+    <div className="nw-cover">
+      <span aria-hidden="true">{answered.map((k) => <i key={k} data-on={running.has(k) ? "1" : undefined}><OutletMark source={k} size={22} /></i>)}</span>
+      <b>{story.outlets} of {answered.length} outlets</b>
+    </div>
+  );
+}
+
+function BigStory({ story, answered, people, lead }) {
+  const [first, ...rest] = story.items;
+  const [all, setAll] = useState(false);
+  const shown = all ? rest : rest.slice(0, lead ? 4 : 3);
+  const faces = people(story.items.map((i) => i.title).join(" . "), 3);
+  return (
+    <article className="nw-story" data-lead={lead ? "1" : undefined} style={{ "--sc": story.sector.colour }}>
+      <div className="nw-top">
+        <p className="nw-meta"><span className="nw-tag">{story.sector.label}</span><span>{ago(story.at)}</span></p>
+        <h3><Out href={first.link}>{first.title}</Out></h3>
+        <p className="nw-by"><OutletMark source={first.source} size={26} />{NAMES[first.source]}</p>
+        <People people={faces} size={lead ? 56 : 40} />
+        <Coverage story={story} answered={answered} />
+      </div>
+      <div className="nw-others">
+        <h4>How others put it</h4>
+        <ul>
+          {shown.map((i) => <li key={i.link}><OutletMark source={i.source} size={30} /><span><b>{NAMES[i.source]}</b><Out href={i.link}>{i.title}</Out></span></li>)}
+        </ul>
+        {rest.length > shown.length && <button type="button" className="nw-more" onClick={() => setAll(true)}>Show {rest.length - shown.length} more</button>}
+      </div>
+    </article>
+  );
+}
+
+function Card({ story, people, only }) {
+  const item = only ? story.items.find((i) => i.source === only) : story.items[0];
+  const also = story.items.filter((i) => i !== item);
+  return (
+    <li style={{ "--sc": story.sector.colour }}>
+      <div className="nw-src"><OutletMark source={item.source} size={30} /><span><b>{NAMES[item.source]}</b><small>{ago(item.at)}</small></span><People people={people(item.title, 2)} size={44} names={false} /></div>
+      <Out href={item.link} className="nw-title">{item.title}</Out>
+      <p className="nw-foot">
+        <span className="nw-tag">{story.sector.label}</span>
+        {also.length > 0 && <span className="nw-also"><span aria-hidden="true">{also.slice(0, 5).map((i) => <OutletMark key={i.source} source={i.source} size={18} />)}</span><small>also in {also.length}<span className="nw-sr">: {also.map((i) => NAMES[i.source]).join(", ")}</span></small></span>}
+      </p>
+    </li>
+  );
+}
+
+export default function Headlines({ news, people }) {
+  const [subject, setSubject] = useState("all");
+  const [outlet, setOutlet] = useState(null);
+  const [count, setCount] = useState(18);
+  const stories = useMemo(() => (news.data?.stories ?? []).map((s) => ({ ...s, sector: named(sectorOf(titleOf(s))) })), [news.data]);
+  const subjects = useMemo(() => sectorsIn(stories.map(titleOf)).map(named), [stories]);
+
+  if (!news.data && !news.failed) return <div className="nw-wait"><Loading compact /></div>;
+  if (!news.data) {
+    return (
+      <div className="nw-empty">
+        <h2>The headlines can’t be loaded just now</h2>
+        <p>Try again in a minute, or go straight to the outlets:</p>
+        <ul>{SOURCES.map((s) => <li key={s.key}><OutletMark source={s.key} size={20} /><Out href={s.home}>{s.name}</Out></li>)}</ul>
+        <button type="button" className="nw-btn" onClick={news.again}>Try again</button>
+      </div>
+    );
+  }
+
+  const answered = news.data.answered;
+  const shown = stories.filter((s) => (subject === "all" || s.sector.key === subject) && (!outlet || s.items.some((i) => i.source === outlet)));
+  const big = outlet ? [] : shown.filter((s) => s.outlets > 1).slice(0, 3);
+  const rest = shown.filter((s) => !big.includes(s)).sort((a, b) => b.at - a.at);
+  const pick = (next) => { setOutlet(next); setCount(18); };
+  return (
+    <>
+      <div className="nw-rail">
+        <p className="nw-status">
+          {news.failed
+            ? <><b>The live read failed just now.</b> These are the headlines read {ago(news.data.at)}. </>
+            : <>Read from {answered.length} of {SOURCES.length} outlets {ago(news.data.at)}. Press a logo to read just that one. </>}
+          <button type="button" className="nw-link" onClick={news.again}>Check again</button>
+        </p>
+        <div className="nw-outlets" role="group" aria-label="Read one outlet">
+          {answered.map((k) => <button key={k} type="button" aria-pressed={outlet === k} aria-label={NAMES[k]} title={NAMES[k]} onClick={() => pick(outlet === k ? null : k)}><OutletMark source={k} size={34} /></button>)}
+        </div>
+      </div>
+      <div className="nw-subjects" role="group" aria-label="Show headlines about">
+        <button type="button" aria-pressed={subject === "all"} onClick={() => { setSubject("all"); setCount(18); }}>Everything <b>{stories.length}</b></button>
+        {subjects.map((s) => <button key={s.key} type="button" aria-pressed={subject === s.key} style={{ "--sc": s.colour }} onClick={() => { setSubject(s.key); setCount(18); }}><i aria-hidden="true" />{s.label} <b>{s.n}</b></button>)}
+      </div>
+
+      {big.length > 0 && (
+        <>
+          <h2 className="nw-h">Running in the most places</h2>
+          <div className="nw-big">
+            <BigStory key={big[0].items[0].link} story={big[0]} answered={answered} people={people.about} lead />
+            {big.length > 1 && <div className="nw-pair" data-n={big.length - 1}>{big.slice(1).map((s) => <BigStory key={s.items[0].link} story={s} answered={answered} people={people.about} />)}</div>}
+          </div>
+        </>
+      )}
+
+      <h2 className="nw-h">{outlet ? `${NAMES[outlet]}, newest first` : big.length ? "Everything else, newest first" : "Newest first"}</h2>
+      {outlet && <p className="nw-intro"><button type="button" className="nw-link" onClick={() => pick(null)}>Back to every outlet</button></p>}
+      {rest.length === 0 && <p className="nw-intro">No headlines on that subject here.</p>}
+      <ul className="nw-list nw-cards">
+        {rest.slice(0, count).map((s) => <Card key={s.items[0].link} story={s} people={people.about} only={outlet} />)}
+      </ul>
+      {rest.length > count && <button type="button" className="nw-btn" onClick={() => setCount((n) => n + 18)}>Show more headlines</button>}
+      <p className="nw-note">Each headline is the outlet’s own wording, shown as published and not checked by this site. A story carried by more outlets is more widely covered, not more true or more important. Stories are matched by the words in their headlines, so two can occasionally be joined or kept apart by mistake. A face means the headline names that MP. Logos belong to the outlets.</p>
+    </>
+  );
+}

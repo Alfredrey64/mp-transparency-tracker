@@ -16,3 +16,13 @@ export function shapeStages(items) {
   }
   return out;
 }
+
+// Who is taking a bill through Parliament, from the bill's own record: the first member named as its sponsor and the department, for the picture beside it on the "In the
+// news" page. Null when the record names no one.
+export function shapeSponsor(detail) {
+  const list = [...(detail?.sponsors ?? [])].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+  const member = list.find((s) => s?.member?.memberId && s.member.name)?.member;
+  if (!member) return null;
+  const department = list.find((s) => s?.organisation?.name)?.organisation.name;
+  return { id: member.memberId, name: member.name, party: member.party ?? null, house: member.house ?? null, ...(department ? { department } : {}) };
+}
