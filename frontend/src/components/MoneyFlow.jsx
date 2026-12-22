@@ -1,8 +1,10 @@
 /** @jsxImportSource react */
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { BORROWING_BN, CATEGORIES, MONEY_IN, PER_HOUSEHOLD, RECEIPTS_BN, TOTAL_BN, YEAR } from "../data/publicSpending";
-import { flowLayout, inUnit, lane, ribbon } from "../lib/flowLayout";
+import { flowLayout, inUnit, ribbon } from "../lib/flowLayout";
+import { useStage } from "../lib/useStage";
+import FlowDashes from "./FlowDashes";
 import { lowData } from "../lib/lowData";
 import MoneyPopup from "./MoneyPopup";
 import "../moneyflow.css";
@@ -17,34 +19,6 @@ const IN = MONEY_IN;
 const OUT = [...CATEGORIES].sort((a, b) => b.amountBn - a.amountBn);
 const SHORT = { welfare: "Welfare and pensions", otherAme: "Other managed spending", otherDept: "Other departments", capital: "Investment", debt: "Debt interest" };
 const PENCE = Math.round((MONEY_IN[0].amountBn / TOTAL_BN) * 100);
-
-// The width the picture has to work with, and whether it is on screen.
-function useStage() {
-  const ref = useRef(null);
-  const [width, setWidth] = useState(0);
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-    setWidth(el.clientWidth);
-    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => setWidth(el.clientWidth));
-    ro?.observe(el);
-    let io = null;
-    if (typeof IntersectionObserver === "undefined") setSeen(true);
-    else { io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting)); io.observe(el); }
-    return () => { ro?.disconnect(); io?.disconnect(); };
-  }, []);
-  return [ref, width, seen];
-}
-
-// Little dashes that travel along a ribbon: a few lanes of them, more in a thicker ribbon.
-function Dashes({ x0, y0, x1, y1, h, seed }) {
-  const n = Math.max(1, Math.floor(h / 13));
-  return Array.from({ length: n }, (_, i) => {
-    const at = ((i + 0.5) / n) * h;
-    return <path key={i} className="mfl-dash" d={lane(x0, y0 + at, x1, y1 + at)} strokeWidth={Math.min(2.4, Math.max(1, h * 0.6))} style={{ animationDelay: `${-(((seed * 7 + i * 13) % 29) / 29) * 3.2}s` }} />;
-  });
-}
 
 export default function MoneyFlow() {
   const [ref, width, seen] = useStage();
@@ -75,7 +49,7 @@ export default function MoneyFlow() {
       <g key={s.key} className="mfl-flow" data-state={state(s.key)} data-borrowed={s.key === "borrowing" ? "1" : undefined} style={{ "--c": s.color }}
         onPointerEnter={() => setHover(s.key)} onPointerLeave={() => setHover(null)} onClick={() => show(s.key)}>
         <path className="mfl-ribbon" d={ribbon(x0, y0, x1, y1, node.h)} />
-        <Dashes x0={x0} y0={y0} x1={x1} y1={y1} h={node.h} seed={i + (from === "in" ? 0 : 20)} />
+        <FlowDashes x0={x0} y0={y0} x1={x1} y1={y1} h={node.h} seed={i + (from === "in" ? 0 : 20)} />
         <rect className="mfl-bar" x={from === "in" ? xl : xr} y={node.y} width={bar} height={node.h} rx="1.5" />
       </g>
     );

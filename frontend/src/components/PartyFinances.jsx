@@ -29,6 +29,7 @@ import { addFact, dateSpan, typeSummary, ecRecordUrl, companiesHouseUrl } from "
 import LEADERS from "../data/partyLeaders.json";
 import "../partyfinances.css";
 import { byDonorType, typeOfStatus } from "../lib/donorTypes";
+import PartyFlow from "./PartyFlow";
 
 // The Electoral Commission's own party names don't always match the short
 // forms used elsewhere on this site (party_colour on politicians comes from
@@ -280,7 +281,7 @@ export default function PartyFinances() {
 
     const publicValue = parties.reduce((n, p) => n + p.publicMoney.reduce((m, x) => m + x.total, 0), 0);
     const types = byDonorType(year.rows.filter((row) => !isPublicMoney(row) && donorKey(row.donor_name.trim())));
-    return { totalValue, publicValue, taggedValue, companyValue, companyTagged, parties, sectorBars, types, to: year.to };
+    return { totalValue, publicValue, taggedValue, companyValue, companyTagged, parties, sectorBars, types, to: year.to, yearRows: year.rows };
   }, [rows]);
 
   if (!stats) {
@@ -322,6 +323,8 @@ export default function PartyFinances() {
           { title: "Open a party", text: "The list further down opens to name that party's biggest donors, with what is known about each." },
         ]}
       />
+
+      <PartyFlow rows={stats.yearRows} to={stats.to} colourOf={ecPartyColor} />
 
       {/* The actual numbers, first — this used to sit below a rules
           explainer and three separate text boxes, most of which just
