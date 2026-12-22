@@ -27,6 +27,7 @@ const SCRIPTS = [
   { id: "check_records", label: "Votes and bills checked against Parliament's own records" },
   { id: "fetch_mp_news", label: "MP news" },
   { id: "fetch_donor_sectors", label: "Donor sector tagging" },
+  { id: "fetch_company_records", label: "Company donors' records" },
   { id: "fetch_party_donations", label: "Party donations" },
   { id: "build_donor_links", label: "Which donor spellings are the same donor" },
   { id: "build_register_facts", label: "Which money records to count, and how" },

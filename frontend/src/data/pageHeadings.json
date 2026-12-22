@@ -339,6 +339,8 @@
   "heads": [
    "How to read this page",
    "Money & Influence in Parliament, Explained",
+   "Declared value by sector",
+   "Largest donors overall",
    "Who Receives the Most, By Sector",
    "How This Works, and Its Limits"
   ]
@@ -989,7 +991,11 @@
  },
  "partyFinances": {
   "title": "Who funds the parties",
-  "heads": []
+  "heads": [
+   "Given by donors, by party",
+   "Who the money came from",
+   "Money by industry"
+  ]
  },
  "partymatch": {
   "title": "Which party matches you?",

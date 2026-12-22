@@ -57,12 +57,13 @@ export const HAND_KEPT = [
 // Files a scheduled job rewrites (daily or weekly), so nobody types them.
 export const AUTOMATIC = [
   /^(ageing|care|defence|education|health|inequality|transport|trust|brexit|devolution|energy)Data\.json$/, /^(inequalityAbroad|inequalityPlace)\.json$/, /^ons\//,
-  /^(acts|gpAppointments|aeNearYou|auditReports|backbench|bathingWater|consultations|latestBudget|localEconomy|housePrices|roadCasualties|rttWaits|benchmarks|billAmendments|billSponsors|shareholdings|payWork|billStages|committeeReports|constituencies|constituencyHistory|constituencySummary|councilsIndex|donorLinks|donorSectors|donorSectorsMeta|edms|mpCosts|secondJobs|entryNotes|fullFactPledges|lawExample|lordsCareers|lordsVotes|lordsPeerVotes|ministerialMeetings|ministerialTravel|voteNotes|mpCareers|parliamentCalendar|registerFacts|ministersInterests|partyLeaders|pipelineStatus|plainEnglish|registerDetails|regionalBreakdowns|representatives|standardsReportAuto|mpSpeaking|specialAdvisers|thinkTankCharities|standardsReportDetails|statutoryInstruments|taxSeries|treaties)\.json$/,
+  /^(acts|gpAppointments|aeNearYou|auditReports|backbench|bathingWater|companyRecords|consultations|latestBudget|localEconomy|housePrices|roadCasualties|rttWaits|benchmarks|billAmendments|billSponsors|shareholdings|payWork|billStages|committeeReports|constituencies|constituencyHistory|constituencySummary|councilsIndex|donorLinks|donorSectors|donorSectorsMeta|edms|mpCosts|secondJobs|entryNotes|fullFactPledges|lawExample|lordsCareers|lordsVotes|lordsPeerVotes|ministerialMeetings|ministerialTravel|voteNotes|mpCareers|parliamentCalendar|registerFacts|ministersInterests|partyLeaders|pipelineStatus|plainEnglish|registerDetails|regionalBreakdowns|representatives|standardsReportAuto|mpSpeaking|specialAdvisers|thinkTankCharities|standardsReportDetails|statutoryInstruments|taxSeries|treaties)\.json$/,
   /^(careerDetail|councilDetail|lordsCareerDetail|lordsInterests|registerLines)\//, /^(devolvedLeaders|pmPortraits|repPortraits|repLinks|consultantLobbyists|blankPortraits)\.json$/,
 ];
 
 // Files that are history, structure or wording that cannot go stale, or that carry their own date in CHECKED / `checked:` (the weekly check reads those separately).
 export const FIXED = [
+  /^sicCodes\.json$/, // Companies House's list of business codes, set by the 2007 standard classification
   /^(ageing|care|defence|education|health|inequality|transport|trust|brexit|devolution|energy)\.js$/, // the page's own CHECKED date is watched (45 days); inequality.js is also a row above
   /^(generalElection2024|spending2024|electionHistory|boundaryChanges|electionMargins|electionSeatNames|electionsHistory|seatHexes|seatHexes2019|regionMap|regionalProfile)\.(js|json)$/,
   /^(glossary\w*|pageGuides|siteMenu|menuGroups|sidebarSections|siteUpdates|explainerKeys|hubs|relatedPages|voteSteps|governmentTiers|compareStories|answers|landmarkExplainers|teacherExtras|teacherMode)\.js$/,

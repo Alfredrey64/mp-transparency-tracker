@@ -23,6 +23,7 @@
 import { readName } from "../../frontend/src/lib/donorNameRules.js";
 import { alike } from "./donorLinks.js";
 import { mainType } from "../../frontend/src/lib/donorTypes.js";
+import { companyNumberOf } from "../../frontend/src/lib/companyNumber.js";
 import { industryFromDescriptions, namedAsBody } from "./businessDescriptions.js";
 import { checkedByHand } from "./donorIndustriesChecked.js";
 import { fetchRetry } from "../shared/httpFetch.js";
@@ -244,12 +245,7 @@ export function sameCompanyName(donorName, companyTitle) {
   return a.length > 0 && a === normalise(companyTitle);
 }
 
-// As Companies House writes it: eight characters, "SC" and six digits for a Scottish company. null if it is not one.
-export function companyNumberOf(value) {
-  const match = /^([A-Z]{2})?(\d{1,8})$/.exec(String(value ?? "").toUpperCase().replace(/\s+/g, ""));
-  if (!match) return null;
-  return match[1] ? match[1] + match[2].padStart(6, "0") : match[2].padStart(8, "0");
-}
+export { companyNumberOf };
 
 // A lookup that fails (busy, or the key refused) throws, so it is never mistaken for "there is no such company".
 export async function searchCompany(name, fetcher = fetchRetry) {

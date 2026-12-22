@@ -2,6 +2,7 @@
 // Public money is not from a donor, so it is left out. No drawing here.
 import { DONOR_TYPES, typeOfStatus } from "./donorTypes";
 import { donorKey, bestSpelling } from "./donorIdentity";
+import { addFact } from "./donorFacts";
 import { isPublicMoney } from "./moneyKinds";
 
 export const OTHER_PARTIES = "Other parties";
@@ -17,7 +18,7 @@ export function partyFlow(rows) {
     if (!key || value <= 0 || isPublicMoney(row)) continue;
     if (!spellings.has(key)) spellings.set(key, []);
     spellings.get(key).push(row.donor_name.trim());
-    given.push({ key, value, party: row.party_name, type: typeOfStatus(row.donor_status) ?? "other" });
+    given.push({ key, value, party: row.party_name, type: typeOfStatus(row.donor_status) ?? "other", row });
   }
   const sum = (list) => list.reduce((n, g) => n + g.value, 0);
   const total = sum(given);
@@ -43,9 +44,24 @@ export function partyFlow(rows) {
       by.set(g.key, d);
     }
     const all = [...by.values()].sort((a, b) => b.total - a.total);
-    return { count: all.length, top: all.slice(0, 5).map((d) => ({ name: bestSpelling(spellings.get(d.key)), total: d.total, parties: [...d.parties] })) };
+    return { count: all.length, top: all.slice(0, 5).map((d) => ({ key: d.key, name: bestSpelling(spellings.get(d.key)), total: d.total, parties: [...d.parties] })) };
   };
-  return { total, types, parties, links, donors };
+
+  // everything the register says one donor gave in the year, to every party
+  const donor = (key) => {
+    const own = given.filter((g) => g.key === key);
+    if (!own.length) return null;
+    const by = new Map();
+    for (const g of own) by.set(g.party, (by.get(g.party) ?? 0) + g.value);
+    return {
+      name: bestSpelling(spellings.get(key)),
+      total: sum(own),
+      status: own.find((g) => g.row.donor_status)?.row.donor_status ?? null,
+      parties: [...by].sort((a, b) => b[1] - a[1]),
+      facts: own.reduce((f, g) => addFact(f, g.row), null),
+    };
+  };
+  return { total, types, parties, links, donors, donor };
 }
 
 // Where each ribbon starts and ends, in pixels: nodes stacked down each side, and each node shared out among its ribbons in the order of the other side.

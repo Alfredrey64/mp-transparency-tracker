@@ -6,6 +6,10 @@ import { useDataFile } from "../lib/useDataFile";
 import { shareholdings } from "../lib/dataFiles";
 import { expand, byCompany } from "../lib/holdingsView";
 import { aboutEntity } from "../lib/aboutEntity";
+import { donorAbout } from "../lib/donorAbout";
+import { getDonorSector } from "../lib/donorSectors";
+import records from "../data/companyRecords.json";
+import codes from "../data/sicCodes.json";
 import { INDUSTRY_COLOURS } from "../lib/companyIndustry";
 import { CompanyMark, FaceStack } from "./story/HoldingsBits";
 import CloseX from "./CloseX";
@@ -14,7 +18,7 @@ import "../entries.css";
 // The floating box that opens when a name is pressed in "Where the money came from" or "Shares and investments": what the name is, how the site decided its industry, who else declares it,
 // and where to read more. Every line comes from a saved official record or a hand-written profile (lib/aboutEntity.js); nothing is written by a model, and the box says where each part
 // comes from. A name the site knows nothing about says so, and still shows what the register itself says and a link to trace it.
-//   about: { name, kind: "donor" | "company", description, register: [[label, text]], more: [{ text, href }] }
+//   about: { name, kind: "donor" | "company", description, status, number, register: [[label, text]], more: [{ text, href }] }
 
 const HOUSE_WORD = { C: "MP", L: "peer" };
 
@@ -49,6 +53,9 @@ export default function AboutDialog({ about, onClose, returnFocusRef }) {
   useDialog({ open: true, onClose: close, panelRef, returnFocusRef, initialFocusRef: closeRef });
   const info = useMemo(() => aboutEntity(about.name, { kind: about.kind, description: about.description }), [about]);
   const colour = info.industry ? INDUSTRY_COLOURS[info.industry] : null;
+  const known = info.blurb || info.describedAs;
+  const plain = !known && about.kind === "donor" ? donorAbout({ name: about.name, status: about.status, number: about.number ?? getDonorSector(about.name)?.companyNumber }, { records, codes }) : null;
+  const links = [...info.links, ...(about.more ?? [])].filter((l, i, all) => all.findIndex((x) => x.href === l.href) === i);
   return (
     <div className="en-layer" data-closing={closing || undefined} onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
       <div ref={panelRef} className="en-box" role="dialog" aria-modal="true" aria-labelledby="ab-h" tabIndex={-1}>
@@ -61,7 +68,14 @@ export default function AboutDialog({ about, onClose, returnFocusRef }) {
           <span style={{ minWidth: 0, overflowWrap: "anywhere" }}>{about.name}</span>
         </h2>
         {info.industry && <p><span className="en-chip" style={{ background: `${colour}1f`, color: "var(--c-ink)", border: `1px solid ${colour}66`, borderRadius: 999, padding: "3px 12px", fontWeight: 700, fontSize: 13 }}>{info.industry}</span></p>}
-        {(info.blurb || info.describedAs) && (
+        {plain && (
+          <section>
+            <h3>What it is</h3>
+            <p>{plain.text}</p>
+            <p className="en-sub">{plain.from}</p>
+          </section>
+        )}
+        {known && (
           <section>
             <h3>What it is</h3>
             <p>{info.blurb ?? `${info.describedAs[0].toUpperCase()}${info.describedAs.slice(1)}.`}</p>
@@ -74,13 +88,15 @@ export default function AboutDialog({ about, onClose, returnFocusRef }) {
             <dl className="en-facts">{about.register.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
           </section>
         )}
-        <section>
-          <h3>Its industry</h3>
-          <p>{info.industry ? (info.label ?? "Placed by the site's rules.") : info.government ? "None is shown: this is a government body, not a business." : "The registers do not say what this body does, and the site has not been able to confirm it from a published source, so it shows no industry rather than a guess."}</p>
-        </section>
+        {about.status !== "Individual" && (
+          <section>
+            <h3>Its industry</h3>
+            <p>{info.industry ? (info.label ?? "Placed by the site's rules.") : info.government ? "None is shown: this is a government body, not a business." : known || plain ? "The site does not put it in an industry: what it holds is not enough to place it, so it does not guess." : "The registers do not say what this body does, and the site has not been able to confirm it from a published source, so it shows no industry rather than a guess."}</p>
+          </section>
+        )}
         {about.kind === "company" && <Holders keyOf={info.key} />}
         <div className="en-link" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-          {[...info.links, ...(about.more ?? [])].map((l) => (
+          {links.map((l) => (
             <a key={l.href} href={l.href} {...(/^https?:/.test(l.href) ? { target: "_blank", rel: "noreferrer" } : { onClick: onClose })}>{l.text}{/^https?:/.test(l.href) && <span className="sr-only"> (opens in a new tab)</span>}</a>
           ))}
         </div>

@@ -18,6 +18,7 @@ import { IconInfluence } from "./icons";
 import SectorIcon from "./SectorIcon";
 import { shortParty } from "../lib/seatElections";
 import "../donors.css";
+import "../boards.css";
 import ExpandGrid from "./ExpandGrid";
 import { CompanyDonorsView } from "./CompanyDonorsView";
 import { withScrollPreserved } from "../lib/preserveScroll";
@@ -248,105 +249,64 @@ export default function DonorsLobbying() {
       </motion.div>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", gap: 24, marginBottom: 28 }}>
-        <div style={{ background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 14, padding: 20 }}>
-          <div style={{ fontFamily: FONT_BODY, fontWeight: 600, fontSize: 15, color: COLORS.ink, marginBottom: 14 }}>
-            Declared Value by Sector
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+        <section className="pf-board" data-no-balance="">
+          <h2 className="pf-board-h">Declared value by sector</h2>
+          <ul className="pf-types">
             {stats.sectorBars.map((s) => (
-              <div key={s.sector}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.ink, marginBottom: 4 }}>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 8, minWidth: 0 }}>
-                    <span className="dn-ico" style={{ "--sc": s.color }}><SectorIcon sector={s.sector === UNTAGGED_LABEL ? "Individuals" : s.sector} size={15} /></span>
-                    <span>{s.sector}</span>
-                  </span>
-                  <span style={{ fontFamily: FONT_BODY, fontWeight: 700, color: COLORS.ink, flexShrink: 0 }}>£{Math.round(s.total).toLocaleString()}</span>
-                </div>
-                <div style={{ height: 8, borderRadius: 999, background: COLORS.paper, overflow: "hidden" }}>
-                  <div style={{ width: `${(s.total / maxSectorBar) * 100}%`, height: "100%", borderRadius: 999, background: s.color }} />
-                </div>
-              </div>
+              <li key={s.sector}>
+                <span className="pf-types-name" data-icon="">
+                  <span className="dn-ico" style={{ "--sc": s.color }}><SectorIcon sector={s.sector === UNTAGGED_LABEL ? "Individuals" : s.sector} size={15} /></span>
+                  <span>{s.sector}</span>
+                </span>
+                <span className="pf-types-sum">
+                  <strong>£{Math.round(s.total).toLocaleString()}</strong>
+                  <small>{s.total / Math.max(1, stats.totalValue) < 0.005 ? "under 1%" : `${Math.round((s.total / Math.max(1, stats.totalValue)) * 100)}%`}</small>
+                </span>
+                <span className="pf-types-track" aria-hidden="true"><span style={{ width: `${(s.total / maxSectorBar) * 100}%`, background: s.color }} /></span>
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+        </section>
 
-        <div style={{ background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 14, padding: 20 }}>
-          <div style={{ fontFamily: FONT_BODY, fontWeight: 600, fontSize: 15, color: COLORS.ink, marginBottom: 4 }}>
-            Largest Donors Overall
-          </div>
-          <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 12 }}>
-            By total declared value, across all MPs
-          </div>
+        <section className="pf-board" data-no-balance="">
+          <h2 className="pf-board-h">Largest donors overall</h2>
+          <p className="pf-board-note">By total declared value, across all MPs. Press a name to see who they gave to.</p>
           <WhatThisMeans result={concentrationMeaning({ top: stats.topDonors.slice(0, 10).map((d) => d.total), total: stats.totalValue, count: 10 })} caveat="One donor giving to several MPs counts once here." style={{ marginTop: 0, marginBottom: 14 }} />
-          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-            {stats.topDonors.map((d, i) => {
+          <ul className="pf-gifts">
+            {stats.topDonors.map((d) => {
               const isOpen = expandedDonor === d.key;
               return (
-                <motion.div
-                  key={d.key}
-                  initial={{ opacity: 0, y: 6 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.3, delay: i * 0.03 }}
-                  style={{
-                    paddingBottom: 8,
-                    borderBottom: i < stats.topDonors.length - 1 && !isOpen ? `1px solid ${COLORS.hairline}` : "none",
-                  }}
-                >
-                  <button
-                    onClick={() => withScrollPreserved(() => setExpandedDonor(isOpen ? null : d.key))}
-                    style={{
-                      display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, width: "100%",
-                      background: "none", border: "none", padding: 0, cursor: "pointer", textAlign: "left",
-                    }}
-                    title={labelSource(d.tag)}
-                  >
-                    <div style={{ minWidth: 0 }}>
-                      <div style={{ display: "flex", alignItems: "baseline", gap: 6, fontFamily: FONT_DISPLAY, fontSize: 14, color: COLORS.ink }}>
-                        <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{d.name}</span>
-                        <span style={{ flexShrink: 0, color: COLORS.inkSoft, fontSize: 11 }}>{isOpen ? "▾" : "▸"}</span>
-                      </div>
-                      <div style={{ display: "flex", alignItems: "center", gap: 5, marginTop: 1 }}>
-                        <span style={{ width: 6, height: 6, borderRadius: "50%", background: industryOf(d.tag) ? sectorColor(d.tag.sector) : UNTAGGED_COLOR, flexShrink: 0 }} />
-                        <span style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft }}>
-                          {industryOf(d.tag) ?? "Individual or unclassified"} · {d.mpCount} MP{d.mpCount === 1 ? "" : "s"}
-                          {everydayShort(d.total) ? ` · ${everydayShort(d.total)}` : ""}
-                        </span>
-                      </div>
-                    </div>
-                    <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, fontWeight: 700, color: COLORS.ink, flexShrink: 0 }}>
-                      £{Math.round(d.total).toLocaleString()}
-                    </div>
+                <li key={d.key} style={{ "--sc": industryOf(d.tag) ? sectorColor(d.tag.sector) : UNTAGGED_COLOR }}>
+                  <button type="button" className="pf-gift" aria-expanded={isOpen} title={labelSource(d.tag)} onClick={() => withScrollPreserved(() => setExpandedDonor(isOpen ? null : d.key))}>
+                    <span>
+                      <b>{d.name}</b>
+                      <small>
+                        {industryOf(d.tag) ?? "Individual or unclassified"} · {d.mpCount} MP{d.mpCount === 1 ? "" : "s"}
+                        {everydayShort(d.total) ? ` · ${everydayShort(d.total)}` : ""}
+                      </small>
+                    </span>
+                    <strong>£{Math.round(d.total).toLocaleString()}</strong>
+                    <i aria-hidden="true" />
                   </button>
-                  <AnimatePresence>
+                  <AnimatePresence initial={false}>
                     {isOpen && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.2 }}
-                        style={{ overflow: "hidden" }}
-                      >
-                        <div style={{ padding: "8px 0 4px 4px", display: "flex", flexDirection: "column", gap: 6 }}>
+                      <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.2 }} style={{ overflow: "hidden" }}>
+                        <ul className="pf-gift-to">
                           {d.recipients.map((r, ri) => (
-                            <div key={ri} style={{ display: "flex", justifyContent: "space-between", gap: 8, fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft }}>
-                              <span style={{ display: "flex", alignItems: "center", gap: 5, overflow: "hidden" }}>
-                                <span style={{ width: 6, height: 6, borderRadius: "50%", background: r.partyColor, flexShrink: 0 }} />
-                                <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.mpName}</span>
-                                {r.date && <span style={{ opacity: 0.85, flexShrink: 0 }}>· {formatDate(r.date)}</span>}
-                              </span>
-                              <span style={{ fontFamily: FONT_BODY, fontWeight: 700, color: COLORS.ink, flexShrink: 0 }}>£{Math.round(r.amount).toLocaleString()}</span>
-                            </div>
+                            <li key={ri} style={{ "--pc": r.partyColor }}>
+                              <span>{r.mpName}{r.date ? ` · ${formatDate(r.date)}` : ""}</span>
+                              <strong>£{Math.round(r.amount).toLocaleString()}</strong>
+                            </li>
                           ))}
-                        </div>
+                        </ul>
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </motion.div>
+                </li>
               );
             })}
-          </div>
-        </div>
+          </ul>
+        </section>
       </div>
 
       <div style={{ marginBottom: 8 }}>

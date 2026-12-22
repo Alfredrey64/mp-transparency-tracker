@@ -65,6 +65,7 @@ export const DAILY = [
   ["money", "MPs' outside payments summary", row("What MPs earn outside Parliament", INTERESTS)],
   ["money", "Party donations", row("Donations to political parties", ["Electoral Commission", "https://search.electoralcommission.org.uk/"])],
   ["money", "Donor sector tagging", row("What industry each donor is in", ["Companies House and pages checked by hand", "https://www.gov.uk/government/organisations/companies-house"])],
+  ["money", "Company donors' records", row("When each company that gives was registered and what business it has on file", ["Companies House", "https://find-and-update.company-information.service.gov.uk/"])],
   ["money", "IPSA business cost claims", row("MPs' business cost claims", IPSA)],
   ["money", "What MPs cost (IPSA total spend)", row("What each MP costs in total", IPSA)],
   ["money", "Ministerial gifts & hospitality", row("Ministers' gifts and hospitality", GOVUK)],

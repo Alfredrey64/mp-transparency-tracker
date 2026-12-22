@@ -10,6 +10,8 @@ import { formatDate } from "../lib/format";
 import { lowData } from "../lib/lowData";
 import { useStage } from "../lib/useStage";
 import { useDialog } from "../lib/useDialog";
+import { companiesHouseUrl, dateSpan, ecRecordUrl, typeSummary } from "../lib/donorFacts";
+import { useAbout } from "./useAbout";
 import { useExit } from "../lib/useExit";
 import FlowDashes from "./FlowDashes";
 import CloseX from "./CloseX";
@@ -26,58 +28,82 @@ const WHO = {
   association: "Gifts from unincorporated associations: clubs and groups that are not set up as companies.",
   other: "Gifts from trusts, friendly societies, other parties and anything else the register lists.",
 };
-const shortName = (name) => (name === OTHER_PARTIES ? name : (canonicalParty(name) ?? name).replace(/^The /, "").replace(/ (Party|and Unionist Party)$/, ""));
+// "Party" is dropped only from the names that read well without it: "Your Party" must not become "Your".
+const shortName = (name) => (name === OTHER_PARTIES ? name : (canonicalParty(name) ?? name).replace(/^The /, "").replace(/^(Labour|Conservative|Green|Co-operative)( and Unionist)? Party$/, "$1"));
 const pence = (share) => { const p = share * 100; return p < 1 ? "under 1p" : `${Math.round(p)}p`; };
 const pounds = (n) => `£${Math.round(n).toLocaleString("en-GB")}`;
 
-function Box({ item, onClose, returnFocusRef }) {
+// The box for one part of the picture. Pressing a party or a kind of donor opens a narrower box on top; pressing a donor opens what is known about them.
+function Box({ at, tools, onClose, returnFocusRef }) {
+  const item = tools.boxFor(at);
   const panelRef = useRef(null);
   const closeRef = useRef(null);
   const [closing, close] = useExit(onClose);
   useDialog({ open: true, onClose: close, panelRef, returnFocusRef, initialFocusRef: closeRef });
+  const [openAbout, about] = useAbout();
+  const [deeper, setDeeper] = useState(null);
+  const deeperOpener = useRef(null);
   const most = Math.max(...item.parts.map((p) => p.total), 1);
-  return createPortal(
-    <div className="mp-layer" data-closing={closing || undefined} onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
-      <div ref={panelRef} className="mp-box" role="dialog" aria-modal="true" aria-labelledby="pfl-h" tabIndex={-1} style={{ "--c": item.colour }}>
-        <header className="mp-top">
-          <div><p className="mp-side">{item.kicker}</p><h2 id="pfl-h">{item.title}</h2></div>
-          <button ref={closeRef} type="button" className="mp-x" aria-label="Close" onClick={close}><CloseX size={16} /></button>
-        </header>
-        <div className="mp-body">
-          <dl className="mp-figures">{item.figures.map(([dt, dd]) => <div key={dt}><dt>{dt}</dt><dd>{dd}</dd></div>)}</dl>
-          {item.about && <p>{item.about}</p>}
-          {item.parts.length > 1 && (
-            <section>
-              <h3>{item.partsTitle}</h3>
-              <ul className="mp-parts">
-                {item.parts.map((p) => (
-                  <li key={p.label}>
-                    <span className="mp-part"><span>{p.label}</span><b>{shortMoney(p.total)}</b></span>
-                    <span className="mp-track" aria-hidden="true"><i style={{ width: `${(p.total / most) * 100}%`, background: p.colour }} /></span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-          <section>
-            <h3>{item.donors.count > item.donors.top.length ? `The ${item.donors.top.length} biggest of ${item.donors.count} donors` : item.donors.count === 1 ? "The donor" : "The donors"}</h3>
-            <ul className="mp-parts">
-              {item.donors.top.map((d) => (
-                <li key={d.name}>
-                  <span className="mp-part"><span>{d.name}</span><b>{pounds(d.total)}</b></span>
-                  {item.showParties && <small>To {d.parties.map(shortName).join(", ")}</small>}
-                </li>
-              ))}
-            </ul>
-          </section>
-          <footer className="mp-sources">
-            <h3>Where this comes from</h3>
-            <ul><li><a href="https://search.electoralcommission.org.uk/" target="_blank" rel="noreferrer">The Electoral Commission’s register of donations<span className="sr-only"> (opens in a new tab)</span></a></li></ul>
-          </footer>
-        </div>
-      </div>
-    </div>,
-    document.body,
+  return (
+    <>
+      {createPortal(
+        <div className="mp-layer" data-no-balance="" data-closing={closing || undefined} onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
+          <div ref={panelRef} className="mp-box" role="dialog" aria-modal="true" aria-label={item.title} tabIndex={-1} style={{ "--c": item.colour }}>
+            <header className="mp-top">
+              <div><p className="mp-side">{item.kicker}</p><h2>{item.title}</h2></div>
+              <button ref={closeRef} type="button" className="mp-x" aria-label="Close" onClick={close}><CloseX size={16} /></button>
+            </header>
+            <div className="mp-body">
+              <dl className="mp-figures">{item.figures.map(([dt, dd]) => <div key={dt}><dt>{dt}</dt><dd>{dd}</dd></div>)}</dl>
+              {item.about && <p>{item.about}</p>}
+              {item.parts.length > 1 && (
+                <section>
+                  <h3>{item.partsTitle}</h3>
+                  <ul className="mp-entries">
+                    {item.parts.map((p) => (
+                      <li key={p.label}>
+                        <button type="button" className="mp-entry" aria-haspopup="dialog" style={{ "--pc": p.colour }} onClick={(e) => { deeperOpener.current = e.currentTarget; setDeeper(p.at); }}>
+                          <span className="mp-who"><b>{p.label}</b></span>
+                          <span className="mp-sum">{shortMoney(p.total)}</span>
+                          <i className="mp-chev" aria-hidden="true" />
+                          <span className="mp-track" aria-hidden="true"><i style={{ width: `${(p.total / most) * 100}%`, background: p.colour }} /></span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              <section>
+                <h3>{item.donors.count > item.donors.top.length ? `The ${item.donors.top.length} biggest of ${item.donors.count} donors` : item.donors.count === 1 ? "The donor" : "The donors"}</h3>
+                <p className="mp-small">Press a name to see who they are and what the register records.</p>
+                <ul className="mp-entries" data-ranked="">
+                  {item.donors.top.map((d, i) => (
+                    <li key={d.key}>
+                      <button type="button" className="mp-entry" aria-haspopup="dialog" style={{ "--pc": tools.colour(d.parties[0]) }} onClick={(e) => openAbout(tools.aboutFor(d), e.currentTarget)}>
+                        <span className="mp-rank" aria-hidden="true">{i + 1}</span>
+                        <span className="mp-who">
+                          <b>{d.name}</b>
+                          {item.showParties && <span className="mp-chips">{d.parties.map((p) => <em key={p} style={{ "--pc": tools.colour(p) }}>{shortName(p)}</em>)}</span>}
+                        </span>
+                        <span className="mp-sum">{pounds(d.total)}</span>
+                        <i className="mp-chev" aria-hidden="true" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+              <footer className="mp-sources">
+                <h3>Where this comes from</h3>
+                <ul><li><a href="https://search.electoralcommission.org.uk/" target="_blank" rel="noreferrer">The Electoral Commission’s register of donations<span className="sr-only"> (opens in a new tab)</span></a></li></ul>
+              </footer>
+            </div>
+          </div>
+        </div>,
+        document.body,
+      )}
+      {deeper && <Box at={deeper} tools={tools} onClose={() => setDeeper(null)} returnFocusRef={deeperOpener} />}
+      {about}
+    </>
   );
 }
 
@@ -123,12 +149,37 @@ export default function PartyFlow({ rows, to, colourOf }) {
       about: type ? WHO[type.key] : party.key === OTHER_PARTIES ? "Every party with too small a share to draw on its own." : null,
       partsTitle: type ? "Which parties it went to" : "Which kind of donor it came from",
       parts: type && party ? [] : flow.links.filter((l) => touches(l, at)).sort((a, b) => b.total - a.total).map((l) => (type
-        ? { label: shortName(l.party), total: l.total, colour: colour(l.party) }
-        : { label: flow.types.find((t) => t.key === l.type).label, total: l.total, colour: colour(party.key) })),
+        ? { at: { type: l.type, party: l.party }, label: shortName(l.party), total: l.total, colour: colour(l.party) }
+        : { at: { type: l.type, party: l.party }, label: flow.types.find((t) => t.key === l.type).label, total: l.total, colour: colour(party.key) })),
       donors,
       showParties: !party || party.key === OTHER_PARTIES,
     };
   };
+
+  // what the box about one donor shows from the register, across every party they gave to
+  const aboutFor = (d) => {
+    const all = flow.donor(d.key);
+    const f = all.facts;
+    const entry = ecRecordUrl(f.ref);
+    const company = all.status === "Individual" ? null : companiesHouseUrl(f.company);
+    return {
+      name: d.name,
+      kind: "donor",
+      status: all.status,
+      number: f.company,
+      register: [
+        ["Given in these 12 months", pounds(all.total)],
+        ["Out of each £1 given", pence(all.total / flow.total)],
+        ["Gave to", all.parties.map(([p, total]) => `${shortName(p)} ${pounds(total)}`).join(", ")],
+        ["Gifts", String(f.count)],
+        ["Accepted", dateSpan(f)],
+        ["Recorded as", all.status],
+        ["Made as", typeSummary(f.types)],
+      ].filter(([, value]) => value),
+      more: [entry && { text: f.count > 1 ? "The register entry for the largest gift" : "The register entry", href: entry }, company && { text: "Its record at Companies House", href: company }].filter(Boolean),
+    };
+  };
+  const tools = { boxFor, aboutFor, colour: (p) => colour(p) };
 
   const labels = (nodes, side, keyName, text) => (
     <ul className="mfl-labels" data-side={side} aria-label={side === "in" ? "Kind of donor" : "Party"}>
@@ -182,7 +233,7 @@ export default function PartyFlow({ rows, to, colourOf }) {
         <p>{shortMoney(flow.total)} given by donors in all. Public money paid to parties is not included.</p>
         {!still && <button type="button" onClick={() => setPaused((p) => !p)}>{paused ? "Play the flow" : "Pause the flow"}</button>}
       </div>
-      {open && <Box item={boxFor(open)} onClose={() => setOpen(null)} returnFocusRef={opener} />}
+      {open && <Box at={open} tools={tools} onClose={() => setOpen(null)} returnFocusRef={opener} />}
     </figure>
   );
 }

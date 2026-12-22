@@ -15,6 +15,9 @@ export function focusableIn(panel) {
   });
 }
 
+// Boxes can open on top of one another: only the one on top answers Escape and holds Tab.
+const stack = [];
+
 export function useDialog({ open, onClose, panelRef, returnFocusRef, initialFocusRef, lockScroll = true }) {
   const closeRef = useRef(onClose);
   useEffect(() => { closeRef.current = onClose; });
@@ -27,7 +30,10 @@ export function useDialog({ open, onClose, panelRef, returnFocusRef, initialFocu
     const before = document.body.style.overflow;
     if (lockScroll) document.body.style.overflow = "hidden";
 
+    const own = {};
+    stack.push(own);
     function onKey(event) {
+      if (stack[stack.length - 1] !== own) return;
       if (event.key === "Escape") {
         event.stopPropagation();
         closeRef.current?.();
@@ -57,6 +63,7 @@ export function useDialog({ open, onClose, panelRef, returnFocusRef, initialFocu
     document.addEventListener("keydown", onKey, true);
     return () => {
       document.removeEventListener("keydown", onKey, true);
+      stack.splice(stack.indexOf(own), 1);
       if (lockScroll) document.body.style.overflow = before;
       opener?.focus?.({ preventScroll: true });
     };

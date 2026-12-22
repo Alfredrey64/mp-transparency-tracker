@@ -17,8 +17,16 @@ describe("who gave to which party", () => {
     expect(flow.parties.map((p) => p.key)).toEqual(["Red", "Blue", OTHER_PARTIES]);
   });
   it("names the biggest donors behind a ribbon, and everyone they gave to", () => {
-    expect(flow.donors({ type: "person", party: "Red" })).toEqual({ count: 1, top: [{ name: "Ann Example", total: 600, parties: ["Red"] }] });
-    expect(flow.donors({ type: "person" }).top[0]).toEqual({ name: "Ann Example", total: 605, parties: ["Red", "Blue"] });
+    expect(flow.donors({ type: "person", party: "Red" })).toEqual({ count: 1, top: [{ key: expect.any(String), name: "Ann Example", total: 600, parties: ["Red"] }] });
+    expect(flow.donors({ type: "person" }).top[0]).toEqual({ key: expect.any(String), name: "Ann Example", total: 605, parties: ["Red", "Blue"] });
+  });
+  it("gives everything one donor gave, to every party, for the box about them", () => {
+    const [ann] = flow.donors({ type: "person" }).top;
+    const all = flow.donor(ann.key);
+    expect(all.total).toBe(605);
+    expect(all.parties).toEqual([["Red", 600], ["Blue", 5]]);
+    expect(all.facts.count).toBeGreaterThanOrEqual(2);
+    expect(flow.donor("nobody")).toBeNull();
   });
   it("shares each node out among its ribbons without overlap or gap", () => {
     const { types, ribbons } = flowNodes(flow, { solid: 100, slot: 20, gap: 4 });

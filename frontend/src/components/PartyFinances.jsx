@@ -28,6 +28,7 @@ import { canonicalParty } from "../lib/donorParty";
 import { addFact, dateSpan, typeSummary, ecRecordUrl, companiesHouseUrl } from "../lib/donorFacts";
 import LEADERS from "../data/partyLeaders.json";
 import "../partyfinances.css";
+import "../boards.css";
 import { byDonorType, typeOfStatus } from "../lib/donorTypes";
 import PartyFlow from "./PartyFlow";
 
