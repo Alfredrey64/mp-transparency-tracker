@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MOMENTS, PARTS } from "../../data/watchingMoments";
-import { anchor, camera, placeOf, project, scene, SEATS, VIEW } from "./commonsScene";
+import { anchor, camera, placeOf, project, scene, SEATED_AT, SEATS, STAIRS, VIEW } from "./commonsScene";
 
 describe("the picture of the Commons", () => {
   it("has a heading for every moment, and keeps the moments in the order of the day", () => {
@@ -33,21 +33,31 @@ describe("the picture of the Commons", () => {
     for (const p of SEATS) expect(project(p.x, p.y, p.z)[0] < 400).toBe(p.side === "g");
   });
 
-  it("empties the benches for a vote and brings tellers to the Table for the result", () => {
-    expect(scene("lobbies", 1).gone.size).toBe(SEATS.length);
+  it("brings tellers to the Table for the result", () => {
     expect(scene("result", 0).tellers).toBe(0);
     expect(scene("result", 2).tellers).toBe(4);
   });
 
-  it("keeps the procession out of the Table, and lays the Mace on it only once it has arrived", () => {
-    for (let beat = 0; beat < 4; beat += 1) {
+  it("keeps the procession out of the Table, and lays the Mace on it only once the Speaker is in the chair", () => {
+    for (let beat = 0; beat <= SEATED_AT; beat += 1) {
       const { walkers, mace } = scene("prayers", beat);
       for (const p of [walkers.speaker, walkers.serjeant]) {
         const inTable = Math.abs(p.x) < 0.8 && p.z > 8.8 && p.z < 13.2;
         expect(inTable, `beat ${beat}`).toBe(false);
       }
-      expect(mace).toBe(beat >= 3);
+      expect(mace).toBe(beat >= SEATED_AT);
     }
+  });
+
+  it("takes the Speaker up the stairs a step at a time, with no floating from the floor to the chair", () => {
+    let height = 0;
+    for (let beat = 0; beat <= SEATED_AT; beat += 1) {
+      const next = scene("prayers", beat).walkers.speaker.y;
+      expect(next - height, `beat ${beat}`).toBeGreaterThanOrEqual(0);
+      expect(next - height, `beat ${beat}`).toBeLessThanOrEqual(0.4);
+      height = next;
+    }
+    expect(height).toBe(STAIRS.at(-1).top);
   });
 
   it("never lets the camera stray outside the picture, on a wide screen or a phone", () => {

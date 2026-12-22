@@ -1,5 +1,7 @@
 /** @jsxImportSource react */
-import { anchor, camera, CHAIR, DOOR_Z, placeOf, project, ROWS, scaleAt, scene, SEATS, tellerSpot, TIERS, tierX, tierY, VIEW } from "./commonsScene";
+import { anchor, camera, CHAIR, DOOR_Z, placeOf, project, ROWS, scaleAt, scene, SEATS, STAIR, STAIRS, tellerSpot, TIERS, tierX, tierY, VIEW } from "./commonsScene";
+import VotePlan from "./VotePlan";
+import { STAGES } from "./voteWalk";
 
 // The picture of the Commons Chamber, seen from the camera end: not to scale and not a count of seats. Everyone in it is placed by commonsScene; this only draws them.
 
@@ -74,7 +76,15 @@ function bubbleAt(point, words, crop, cam) {
   return { "--p": `${Math.min(94, Math.max(6, left)).toFixed(1)}%`, top: `max(${top.toFixed(1)}%, ${room})` };
 }
 
-export default function CommonsStage({ moment, beat, run, crop }) {
+export default function CommonsStage({ moment, beat, run, crop, active, calm }) {
+  // The vote is drawn from above instead: see VotePlan.
+  if (moment.key in STAGES) {
+    return (
+      <div className="wp-screen" data-moment={moment.key} data-beat={beat} data-plan="1">
+        <VotePlan key={`${moment.key}:${run}`} stage={moment.key} crop={crop} active={active} calm={calm} />
+      </div>
+    );
+  }
   const s = scene(moment.key, beat);
   const cam = camera(s.cam, crop);
   const say = moment.beats[beat]?.say ?? [];
@@ -108,6 +118,12 @@ export default function CommonsStage({ moment, beat, run, crop }) {
           {[-1.75, 1.75].map((x) => <Quad key={x} c="wp-line" p={[[x - 0.04, 0, 5.6], [x + 0.04, 0, 5.6], [x + 0.04, 0, 15], [x - 0.04, 0, 15]]} />)}
           <Quad c="wp-chair" p={[[-1, 0, 15.9], [-1, 3, 15.9], [0, 3.7, 15.9], [1, 3, 15.9], [1, 0, 15.9]]} />
           <Quad c="wp-chair-seat" p={[[-0.55, 0, 15.6], [-0.55, 1.9, 15.6], [0.55, 1.9, 15.6], [0.55, 0, 15.6]]} />
+          {STAIRS.map(({ x, top }) => (
+            <g key={x} className="wp-stair">
+              <Quad c="wp-riser-stair" p={[[x, 0, 15.45], [x, top, 15.45], [x + STAIR, top, 15.45], [x + STAIR, 0, 15.45]]} />
+              <Quad c="wp-tread" p={[[x, top, 15.45], [x, top, 15.85], [x + STAIR, top, 15.85], [x + STAIR, top, 15.45]]} />
+            </g>
+          ))}
           <Quad c="wp-chair-back" p={[[-0.6, 1.9, 15.7], [-0.6, 3.1, 15.7], [0.6, 3.1, 15.7], [0.6, 1.9, 15.7]]} />
           {moment.key === "order" && beat >= 1 && [0, 1, 2].map((i) => { const [cx, cy] = project(0, 2.5, 15.6); return <circle key={i} className="wp-wave" cx={cx} cy={cy} r="26" style={{ "--i": i }} />; })}
           {!s.walkers && <Person key="speaker" spot={CHAIR} up={s.speakerUp} arm={s.speakerArm} kind="speaker" />}
@@ -131,7 +147,7 @@ export default function CommonsStage({ moment, beat, run, crop }) {
           {Array.from({ length: s.tellers }, (_, i) => <Person key={i} spot={tellerSpot(i)} up kind={i >= 2 ? "winner" : "teller"} delay={i * 120} />)}
           {s.walkers && (
             // Drawn last, in front of the Table, and afresh each time the moment is played, so they always come in from the near end.
-            <g key={run} className="wp-procession">
+            <g key={run} className="wp-procession" style={{ "--leg": `${s.walkers.leg}s` }} data-climb={s.walkers.climbing ? "1" : undefined}>
               <Person spot={s.walkers.serjeant} up walk={!s.walkers.arrived} gone={false} carry={!s.walkers.arrived} dim={false} kind="clerk" />
               <Person spot={s.walkers.speaker} up walk={!s.walkers.arrived} kind="speaker" />
             </g>
@@ -147,17 +163,7 @@ export default function CommonsStage({ moment, beat, run, crop }) {
       {s.off && <div className="wp-offair"><b>Not broadcast</b><span>Prayers are held in private</span></div>}
       {moment.key === "bobbing" && (beat === 1 || beat === 3) && <span className="wp-tag" data-at="tc">Only MPs who want to speak stand up</span>}
       {moment.key === "pmqs" && <span className="wp-tag" data-at="bl">Leader of the Opposition: {beat >= 2 ? 2 : 1} of 6</span>}
-      {moment.key === "bells" && <><Bell at="tl" /><Bell at="tr" /></>}
-      {moment.key === "lobbies" && beat >= 1 && <span className="wp-tag" data-at="tc">Doors lock after about eight to ten minutes</span>}
       {moment.key === "result" && beat >= 1 && <div className="wp-score"><span>Ayes <b>312</b></span><span>Noes <b>240</b></span><small>Made-up numbers</small></div>}
     </div>
-  );
-}
-
-function Bell({ at }) {
-  return (
-    <span className="wp-bell" data-at={at} aria-hidden="true">
-      <svg viewBox="0 0 32 32" width="34" height="34"><path d="M16 4c-5 0-8 4-8 9v6l-3 4h22l-3-4v-6c0-5-3-9-8-9z" /><circle cx="16" cy="27" r="3" /></svg>
-    </span>
   );
 }

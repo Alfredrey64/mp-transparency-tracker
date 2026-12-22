@@ -1,0 +1,100 @@
+/** @jsxImportSource react */
+import { useEffect, useState } from "react";
+import { camera, VIEW } from "./commonsScene";
+import { counted, LOCKED_AT, PLAN, stepAt, STAGES, TOTAL_STEPS, where } from "./voteWalk";
+
+// The bells and the walk through the lobbies, drawn as a plan seen from above so that leaving the room can be watched. See voteWalk.js for who walks where.
+
+// Seconds since the stage began: it runs once, only while the picture is on screen, and is already over for anyone who has asked for calmer motion.
+function useSeconds(end, active, calm) {
+  const [t, setT] = useState(0);
+  useEffect(() => {
+    if (calm || !active || typeof requestAnimationFrame !== "function") return undefined;
+    let frame, last = null, seen = 0;
+    const tick = (now) => {
+      seen = Math.min(end, seen + (last === null ? 0 : Math.min(0.1, (now - last) / 1000)));
+      last = now;
+      setT(seen);
+      if (seen < end) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [end, active, calm]);
+  return calm ? end : t;
+}
+
+// A phone shows the plan a little further back than the Chamber, so that the rooms are whole and the step has space above them. The shape of the picture stays the same.
+const PHONE = { x: 40, y: -74, w: 720, h: 514 }, FULL = { x: 0, y: 0, w: VIEW.w, h: VIEW.h };
+
+const LABELS = [
+  { text: "Government", x: 340, y: 120, bench: true }, { text: "Opposition", x: 460, y: 120, bench: true },
+  { text: "Aye lobby", x: 250, y: 68, strong: true }, { text: "No lobby", x: 550, y: 68, strong: true },
+];
+
+function Figure({ p, t }) {
+  const at = where(p.frames, t);
+  if (at.y >= 418) return null; // out of the picture, gone about their day
+  const turn = at.moving ? Math.sin(t * 16 + p.frames[0].t * 9) * 16 : 0;
+  return (
+    <g className="wp-dot" data-side={p.side} data-late={p.late ? "1" : undefined} transform={`translate(${at.x.toFixed(1)} ${at.y.toFixed(1)})`} opacity={at.y > 394 ? Math.max(0, 1 - (at.y - 394) / 24) : 1}>
+      <ellipse rx="8" ry="5.4" transform={`rotate(${turn.toFixed(1)})`} />
+      <circle r="4" />
+    </g>
+  );
+}
+
+export default function VotePlan({ stage, crop, active, calm }) {
+  const { steps, people, end, first, clock } = STAGES[stage];
+  const t = useSeconds(end, active, calm);
+  const i = stepAt(stage, t);
+  const step = steps[i];
+  const phone = crop.w < VIEW.w;
+  const view = phone ? PHONE : FULL;
+  const cam = camera(calm || phone ? null : step.cam, FULL);
+  const place = (x, y) => ({ left: `${(((x * cam.zoom + cam.x - view.x) / view.w) * 100).toFixed(2)}%`, top: `${(((y * cam.zoom + cam.y - view.y) / view.h) * 100).toFixed(2)}%` });
+  const locked = stage === "lobbies" && t >= LOCKED_AT;
+  const ringing = stage === "bells" && i >= 1 && i < 3;
+  const count = stage === "lobbies" ? counted(t) : null;
+  const late = stage === "lobbies" ? where(people[people.length - 1].frames, t) : null;
+  const c = PLAN.chamber;
+  return (
+    <>
+      <svg className="wp-plan" viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`} role="img" aria-label="A plan of the Commons seen from above: the Chamber in the middle with the Speaker at the top, the Aye lobby on the left, the No lobby on the right, and rooms elsewhere in Parliament around them.">
+        <rect className="wp-ground" x={view.x} y={view.y} width={view.w} height={view.h} />
+        <g className="wp-cam" style={{ transform: `translate(${cam.x.toFixed(1)}px, ${cam.y.toFixed(1)}px) scale(${cam.zoom})` }}>
+          {PLAN.rooms.map((r) => <rect key={r.key} className="wp-room-plan" x={r.x} y={r.y} width={r.w} height={r.h} rx="8" />)}
+          {PLAN.lobbies.map((l) => <rect key={l.key} className="wp-lobby" data-lit={stage === "lobbies" || undefined} x={l.x} y={l.y} width={l.w} height={l.h} rx="8" />)}
+          <rect className="wp-hall" x={c.x} y={c.y} width={c.w} height={c.h} rx="6" />
+          <rect className="wp-passage" x="286" y={PLAN.door - 13} width="16" height="26" /><rect className="wp-passage" x="498" y={PLAN.door - 13} width="16" height="26" />
+          <rect className="wp-passage" x="381" y={c.y + c.h - 2} width="38" height="4" />
+          {[0, 1, 2, 3].map((k) => <rect key={`g${k}`} className="wp-bench-plan" x={306 + k * 18} y="128" width="16" height="136" rx="4" />)}
+          {[0, 1, 2, 3].map((k) => <rect key={`o${k}`} className="wp-bench-plan" x={424 + k * 18} y="128" width="16" height="136" rx="4" />)}
+          <rect className="wp-table-plan" x="386" y="132" width="28" height="120" rx="4" />
+          <rect className="wp-chair-plan" x="386" y="80" width="28" height="12" rx="3" />
+          <g className="wp-dot" data-side="s" transform={`translate(${PLAN.chair.x} ${PLAN.chair.y})`}><ellipse rx="10" ry="6.6" /><circle r="4.8" /></g>
+          {stage === "lobbies" && [[250, "aye"], [550, "no"]].map(([x, key]) => <rect key={key} className="wp-reader" x={x - 34} y="201" width="6" height="14" rx="2" data-on={t > 2.4 && t < 10.6 && Math.sin(t * 14) > 0 ? "1" : undefined} />)}
+          {stage === "lobbies" && <path className="wp-countline" d={`M214 ${PLAN.tellersAt}h72M514 ${PLAN.tellersAt}h72`} />}
+          {[293, 507].map((x) => <rect key={x} className="wp-gate" data-shut={locked ? "1" : undefined} x={x - 4} y={PLAN.door - 14} width="8" height="28" rx="3" />)}
+          {ringing && PLAN.rooms.map((r, n) => (
+            <g key={r.key} className="wp-ringing" transform={`translate(${r.x + r.w / 2} ${r.y + r.h - 20})`}>
+              <circle r="14" style={{ "--i": n % 2 }} />
+              <path d="M0-9c-4 0-6 3-6 7v4l-3 4h18l-3-4v-4c0-4-2-7-6-7z M-2 8a2 2 0 0 0 4 0z" />
+            </g>
+          ))}
+          {people.map((p) => <Figure key={p.id} p={p} t={t} />)}
+        </g>
+      </svg>
+      <p className="wp-step" key={step.say}><b aria-hidden="true">{first + i}</b><span><small>Step {first + i} of {TOTAL_STEPS}, minute {clock(t)} of about 8</small>{step.say}</span></p>
+      {PLAN.rooms.map((r) => <span key={r.key} className="wp-mark" style={place(r.x + r.w / 2, r.y + 14)}>{r.name}</span>)}
+      {LABELS.filter((l) => !(l.bench && locked)).map((l) => <span key={l.text} className="wp-mark" data-strong={l.strong ? "1" : undefined} style={place(l.x, l.y)}>{l.text}</span>)}
+      {stage === "bells" && i === 0 && <span className="wp-mark" data-say="1" style={place(400, 150)}>Clear the lobby!</span>}
+      {stage === "bells" && i === 3 && <span className="wp-mark" data-strong="1" style={place(400, 312)}>Four tellers</span>}
+      {count && <span className="wp-mark" data-count="1" style={place(232, 399)}>Ayes <b>{count.aye}</b></span>}
+      {count && <span className="wp-mark" data-count="1" style={place(568, 399)}>Noes <b>{count.no}</b></span>}
+      {count && t > 3 && t < LOCKED_AT && <span className="wp-mark" data-wide="1" style={place(176, 208)}>Pass reader</span>}
+      {count && t > 4 && <span className="wp-mark" style={place(628, PLAN.tellersAt)}>Tellers</span>}
+      {locked && !late.moving && <span className="wp-mark" data-say="1" style={place(340, 126)}>Too late!</span>}
+      <span className="wp-planote">{count ? "Numbers made up" : "Seen from above"}</span>
+    </>
+  );
+}

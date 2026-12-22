@@ -40,7 +40,7 @@ const PAGE = {
     { label: "Open University OpenLearn: The House of Commons", url: "https://www.open.edu/openlearn/society-politics-law/the-law-making-process-england-and-wales/content-section-3.1.1", note: "The seats in the Chamber and the red lines." },
     { label: "Hansard Society: The role and powers of the Speaker", url: "https://www.hansardsociety.org.uk/publications/guides/the-role-and-powers-of-the-speaker-of-the-house-of-commons", note: "An independent charity. Keeping order, naming and suspending, and the casting vote." },
   ],
-  checked: "19 December 2026",
+  checked: "22 December 2026",
 };
 
 export default function Watching() {

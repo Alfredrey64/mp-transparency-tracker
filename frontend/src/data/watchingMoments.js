@@ -20,11 +20,11 @@ export const MOMENTS = [
     beats: [{ at: 0 }],
   },
   {
-    key: "prayers", part: "start", label: "Prayers", heard: "Nothing: the cameras are not on yet", who: null, hold: 10,
+    key: "prayers", part: "start", label: "Prayers", heard: "Nothing: the cameras are not on yet", who: null, hold: 12,
     means: [
       "The Speaker walks into the Chamber in a short procession and the day begins with three minutes of prayers. They are held in private and are not broadcast.",
     ],
-    beats: [{ at: 0 }, { at: 0.3 }, { at: 1.8 }, { at: 3.3 }, { at: 5.2 }],
+    beats: [0, 0.3, 1.8, 3.2, 4.5, 4.95, 5.4, 5.85, 6.3, 6.75, 8.4].map((at) => ({ at })),
   },
   {
     key: "number", part: "questions", label: "“Number three!”", heard: "“Number three!”", who: "A backbencher", hold: 14,
@@ -111,20 +111,20 @@ export const MOMENTS = [
     ],
   },
   {
-    key: "bells", part: "vote", label: "Bells ring", heard: "“Clear the lobby!” and bells", who: "The Speaker", hold: 13,
+    key: "bells", part: "vote", label: "Bells ring", heard: "“Clear the lobby!” and bells", who: "The Speaker", hold: 14,
     means: [
-      "The shouting has been challenged, so there will be a count, called a division. Bells ring across the parliamentary buildings so that MPs elsewhere know to come.",
-      "Two minutes later the Speaker puts the question again, to check both sides still want the vote.",
+      "The shouting has been challenged, so MPs will be counted. This is called a division. The lobbies the Speaker means are the two corridors beside the Chamber, where MPs are about to vote.",
+      "Bells ring across the parliamentary buildings so that MPs elsewhere know to come. Two minutes later the Speaker puts the question again, and if it is still opposed, names four tellers to count.",
     ],
-    beats: [{ at: 0.2, say: [["speaker", "Clear the lobby!"]] }, { at: 1.8, say: [["speaker", "Clear the lobby!"]] }],
+    beats: [{ at: 0 }],
   },
   {
-    key: "lobbies", part: "vote", label: "MPs walk out", heard: "The chamber empties, and nothing seems to happen", who: null, hold: 15,
+    key: "lobbies", part: "vote", label: "MPs walk out", heard: "The chamber empties, and nothing seems to happen", who: null, hold: 16,
     means: [
-      "MPs vote by walking through one of two corridors beside the Chamber, the aye lobby or the no lobby, where a pass reader records their name. Four tellers, usually whips, count them.",
+      "MPs vote by leaving the Chamber through the aye lobby, on the Speaker’s right, or the no lobby on the other side. A pass reader records each name, and the tellers, usually whips, count them out.",
       "The doors are locked after about eight to ten minutes, and anyone too late does not vote. Walking through both lobbies is usually understood as abstaining.",
     ],
-    beats: [{ at: 0 }, { at: 0.8 }],
+    beats: [{ at: 0 }],
   },
   {
     key: "result", part: "vote", label: "Four MPs at the Table", heard: "“So the ayes have it!”", who: "After the tellers read out the numbers", hold: 13,

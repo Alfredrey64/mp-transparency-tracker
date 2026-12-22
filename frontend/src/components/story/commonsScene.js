@@ -27,13 +27,22 @@ const TELLER_X = [-0.95, -0.35, 0.35, 0.95];
 // A steady scatter: the same seats come out every time, so the picture does not reshuffle when it is drawn again.
 const pick = (n, share) => ((n * 37 + 11) % 100) < share * 100;
 
-// The procession before prayers: [the Speaker, the Serjeant at Arms with the Mace] at each stage. They come in at the near end and pass up beside the Table, never through it.
+// The stairs up to the Speaker's chair, on the government side of it.
+export const STAIR = 0.28;
+export const STAIRS = [0, 1, 2, 3, 4].map((i) => ({ x: -1.95 + i * STAIR, top: Math.round((i + 1) * 0.38 * 100) / 100 }));
+
+// The procession before prayers: the Speaker and the Serjeant at Arms with the Mace, stage by stage. They come in at the near end and pass up beside the Table, never through it;
+// the Speaker then climbs the stairs a step at a time. `leg` is how long, in seconds, the walk into each stage takes.
+const SERJEANT_END = { x: -2, y: 0, z: 11.6 };
 const PROCESSION = [
-  [{ x: -0.45, y: 0, z: 6.5 }, { x: 0.45, y: 0, z: 7.2 }],
-  [{ x: -1.15, y: 0, z: 9 }, { x: -1.72, y: 0, z: 10.4 }],
-  [{ x: -1.15, y: 0, z: 12.2 }, { x: -1.72, y: 0, z: 13.8 }],
-  [CHAIR, { x: -1.72, y: 0, z: 13.8 }],
+  { speaker: { x: -0.45, y: 0, z: 6.5 }, serjeant: { x: 0.45, y: 0, z: 7.2 }, leg: 0.3 },
+  { speaker: { x: -1.15, y: 0, z: 9 }, serjeant: { x: -1.75, y: 0, z: 8 }, leg: 1.5 },
+  { speaker: { x: -1.2, y: 0, z: 12.6 }, serjeant: { x: -2, y: 0, z: 10.6 }, leg: 1.4 },
+  { speaker: { x: -2.15, y: 0, z: 15.4 }, serjeant: SERJEANT_END, leg: 1.3 },
+  ...STAIRS.map((s) => ({ speaker: { x: s.x + STAIR / 2, y: s.top, z: 15.45 }, serjeant: SERJEANT_END, leg: 0.45 })),
+  { speaker: CHAIR, serjeant: SERJEANT_END, leg: 0.6 },
 ];
+export const SEATED_AT = PROCESSION.length - 1; // the stage at which the Speaker is in the chair
 
 // Where the camera points, like the coverage on television: `zoom` times closer, centred on a spot in the room.
 const look = (x, y, z, zoom) => { const [fx, fy] = project(x, y, z); return { x: fx, y: fy, zoom }; };
@@ -50,12 +59,14 @@ export function scene(key, beat) {
   const rise = () => { s.speakerUp = true; s.speakerArm = true; };
 
   if (key === "prayers") {
-    const [speaker, serjeant] = PROCESSION[Math.min(beat, 3)];
+    const i = Math.min(beat, SEATED_AT);
+    const { speaker, serjeant, leg } = PROCESSION[i];
     s.speakerAt = speaker;
     s.speakerUp = true;
-    s.walkers = { speaker, serjeant, arrived: beat >= 3 };
-    s.mace = beat >= 3;
-    s.off = beat >= 4;
+    s.walkers = { speaker, serjeant, leg, climbing: i >= 4 && i < SEATED_AT, arrived: i >= SEATED_AT };
+    s.mace = i >= SEATED_AT;
+    s.off = beat > SEATED_AT;
+    if (i >= 3) s.cam = look(-0.8, 1.9, 15.5, 1.9);
   } else if (key === "number") {
     actor("mp", "o1-4"); actor("minister", "g0-4");
     if (beat === 1) { toBox("g0-4"); s.cam = ON_BOXES; } else { s.up.add("o1-4"); s.cam = onSeat("o1-4", 1.4); }
@@ -84,11 +95,6 @@ export function scene(key, beat) {
   } else if (key === "voice") {
     for (const p of SEATS) if ((beat === 0 && p.side === "g") || beat === 1) s.noise.add(p.id);
     if (beat >= 2) { rise(); s.cam = { ...ON_SPEAKER, zoom: 1.45 }; }
-  } else if (key === "bells") {
-    if (beat === 0) for (const p of SEATS) if (pick(p.tier * 10 + p.row + (p.side === "g" ? 0 : 50), 0.55)) s.gone.add(p.id);
-    s.speakerUp = true;
-  } else if (key === "lobbies") {
-    if (beat >= 1) for (const p of SEATS) s.gone.add(p.id);
   } else if (key === "result") {
     s.tellers = beat >= 1 ? 4 : 0;
     if (beat >= 1) s.cam = look(0, 1.45, 9.4, 1.1);
