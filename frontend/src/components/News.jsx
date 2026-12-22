@@ -6,7 +6,7 @@ import { IconNews } from "./icons";
 import SenatePlan from "./SenatePlan";
 import { PAGE_PADDING } from "../theme";
 import { SOURCES } from "../lib/newsFeeds";
-import { sectorOf, sectorByKey, sectorsIn } from "../lib/sectors";
+import { sectorOf, sectorByKey, sectorsIn, NO_SECTOR } from "../lib/sectors";
 import { progressOf } from "../lib/proposals";
 import { isGovernmentBill } from "../lib/bills";
 import { governmentOn } from "../data/governments";
@@ -64,6 +64,9 @@ function Coverage({ count, total }) {
   );
 }
 
+// A headline whose words name no subject is just general politics here: "Not sorted" suits a register, and reads as unfinished on a front page.
+const named = (s) => (s.key === NO_SECTOR.key ? { ...s, label: "General politics" } : s);
+
 function BigStory({ story, total, sector, lead }) {
   const [first, ...rest] = story.items;
   const [all, setAll] = useState(false);
@@ -85,8 +88,8 @@ function BigStory({ story, total, sector, lead }) {
 function Headlines({ news }) {
   const [subject, setSubject] = useState("all");
   const [count, setCount] = useState(20);
-  const stories = useMemo(() => (news.data?.stories ?? []).map((s) => ({ ...s, sector: sectorOf({ title: s.items.map((i) => i.title).join(". ") }) })), [news.data]);
-  const subjects = useMemo(() => sectorsIn(stories.map((s) => ({ title: s.items.map((i) => i.title).join(". ") }))), [stories]);
+  const stories = useMemo(() => (news.data?.stories ?? []).map((s) => ({ ...s, sector: named(sectorOf({ title: s.items.map((i) => i.title).join(". ") })) })), [news.data]);
+  const subjects = useMemo(() => sectorsIn(stories.map((s) => ({ title: s.items.map((i) => i.title).join(". ") }))).map(named), [stories]);
 
   if (!news.data && !news.failed) return <div className="nw-wait"><Loading compact /></div>;
   if (!news.data) {
@@ -189,7 +192,7 @@ function Proposals({ news }) {
           <h2 className="nw-h">Government bills that have moved most recently</h2>
           <ul className="nw-list nw-bills">
             {current.map((b) => {
-              const s = sectorOf({ title: b.short_title, bill: b });
+              const s = named(sectorOf({ title: b.short_title, bill: b }));
               return (
                 <li key={b.bill_id} style={{ "--sc": s.colour }}>
                   <span className="nw-when">{day(String(b.last_updated).slice(0, 10))}</span>
