@@ -35,11 +35,12 @@ const PAGE = {
   sources: [
     { label: "GOV.UK: Guide to Parliamentary Work", url: "https://www.gov.uk/government/publications/guide-to-parliamentary-work/guide-to-parliamentary-work-html", note: "The government’s own guide: sitting times, prayers, questions, Prime Minister’s Questions, urgent questions, points of order and the adjournment." },
     { label: "Institute for Government: Votes in the House of Commons", url: "https://www.instituteforgovernment.org.uk/explainer/votes-house-commons", note: "An independent charity. Voice votes, bells, lobbies, pass readers and tellers. Written in 2019, and it gives ten minutes for a first vote where others say eight." },
+    { label: "Politics.co.uk: House of Commons sitting hours", url: "https://www.politics.co.uk/education/house-of-commons-sitting-hours/", note: "The Speaker’s procession, the Mace, prayers read by the Speaker’s Chaplain with MPs standing, and the adjournment debate." },
     { label: "Politics.co.uk: The House of Commons", url: "https://www.politics.co.uk/education/the-house-of-commons/", note: "A news site’s guide, not an official one. Where each side sits, how MPs address each other, and the call of “Order!”." },
     { label: "Politics.co.uk: Divisions", url: "https://www.politics.co.uk/education/divisions/", note: "How a vote is called and the result given." },
     { label: "Open University OpenLearn: The House of Commons", url: "https://www.open.edu/openlearn/society-politics-law/the-law-making-process-england-and-wales/content-section-3.1.1", note: "The seats in the Chamber and the red lines." },
     { label: "Hansard Society: The role and powers of the Speaker", url: "https://www.hansardsociety.org.uk/publications/guides/the-role-and-powers-of-the-speaker-of-the-house-of-commons", note: "An independent charity. Keeping order, naming and suspending, and the casting vote." },
-    { label: "Hansard, Parliament’s official record", url: "https://hansard.parliament.uk/", note: "The real examples: what was said, cut short where marked with …. Passages about death or violence are not used. Refreshed daily while the House is sitting." },
+    { label: "Hansard, Parliament’s official record", url: "https://hansard.parliament.uk/", note: "The real examples, picked by hand on 22 December 2026: what was said, cut short where marked with …, with our own note or added words in square brackets." },
     { label: "UK Parliament: Commons votes", url: "https://votes.parliament.uk/", note: "The real vote and its tellers." },
   ],
   checked: "22 December 2026",

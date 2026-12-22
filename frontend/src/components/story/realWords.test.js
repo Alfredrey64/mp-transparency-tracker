@@ -34,7 +34,7 @@ describe("the real examples", () => {
           expect(b.words || b.note, `${m.key} ${beat}`).toBeTruthy();
           expect((b.words ?? "").length, `${m.key} ${beat}`).toBeLessThanOrEqual(95);
           expect((b.note ?? "").length, `${m.key} ${beat}`).toBeLessThanOrEqual(60);
-          if (b.as === "speaker" || /^(gov|opp)side/.test(b.as)) continue;
+          if (b.as === "speaker" || b.as === "teller" || /^(gov|opp)side/.test(b.as)) continue;
           expect(s.actors[b.as], `${m.key} ${beat}: ${b.as} is not in the scene`).toBeTruthy();
           expect(anchor(b.as, s).every(Number.isFinite)).toBe(true);
         }

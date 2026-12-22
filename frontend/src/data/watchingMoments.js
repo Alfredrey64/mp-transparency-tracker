@@ -20,17 +20,18 @@ export const MOMENTS = [
     beats: [{ at: 0 }],
   },
   {
-    key: "prayers", part: "start", label: "Prayers", heard: "Nothing: the cameras are not on yet", who: null, hold: 12,
+    key: "prayers", part: "start", label: "Prayers", heard: "Nothing: the cameras are not on yet", who: null, hold: 16,
     means: [
-      "The Speaker walks into the Chamber in a short procession and the day begins with three minutes of prayers. They are held in private and are not broadcast.",
+      "The Speaker walks into the Chamber in a short procession behind the Serjeant at Arms, who carries the Mace and places it on the Table. The Mace shows that the House is sitting.",
+      "The day then begins with three minutes of prayers, read by the Speaker’s Chaplain, with MPs standing to face the benches. Prayers are held in private and are not broadcast.",
     ],
-    beats: [0, 0.3, 1.8, 3.2, 4.5, 4.95, 5.4, 5.85, 6.3, 6.75, 8.4].map((at) => ({ at })),
+    beats: [0, 0.3, 2, 3, 4.6, 8, 9.6, 10.05, 10.5, 10.95, 11.4, 11.85, 13].map((at) => ({ at })),
   },
   {
     key: "number", part: "questions", label: "“Number three!”", heard: "“Number three!”", who: "A backbencher", hold: 14,
     means: [
       "The day’s questions to ministers are already printed, so the MP does not read one out. They call out its number.",
-      "The minister answers, and the same MP then asks one follow-up that was not printed in advance. It has to be on the same subject.",
+      "The minister answers from the despatch box, and the same MP then asks one follow-up that was not printed in advance. It has to be on the same subject. Backbenchers speak from their own place; only front-benchers use the despatch boxes.",
     ],
     beats: [
       { at: 0.3, say: [["mp", "Number three!"]] },
@@ -129,10 +130,10 @@ export const MOMENTS = [
   {
     key: "result", part: "vote", label: "The result is read out", heard: "“So the ayes have it!”", who: "After the tellers read out the numbers", hold: 13,
     means: [
-      "The four tellers line up at the Table and read out the result.",
+      "The four tellers line up facing the Speaker, and one from the winning side reads out the numbers. The Speaker then reads them again.",
       "The tellers for the winning side stand on the Speaker’s left, on your right in this picture. So you can tell who won before a single number is read.",
     ],
-    beats: [{ at: 0 }, { at: 1.6 }, { at: 3.4, say: [["speaker", "So the ayes have it!"]] }],
+    beats: [{ at: 0 }, { at: 1.6 }, { at: 3.4, say: [["teller", "Ayes 312, Noes 240."]] }, { at: 6.4, say: [["speaker", "So the ayes have it!"]] }],
   },
   {
     key: "adjourn", part: "end", label: "“Do now adjourn”", heard: "“That this House do now adjourn.”", who: "The last half hour", hold: 13,
@@ -140,6 +141,6 @@ export const MOMENTS = [
       "This sounds like home time, but it starts one more debate: half an hour on any subject a backbencher has chosen, with a minister to reply.",
       "Main business stops at 10pm on Monday, 7pm on Tuesday and Wednesday and 5pm on Thursday, unless the House has agreed to carry on.",
     ],
-    beats: [{ at: 0.3, say: [["speaker", "That this House do now adjourn."]] }, { at: 2.8, say: [["mp", "A matter I want to raise…"]] }],
+    beats: [{ at: 0.3, say: [["speaker", "That this House do now adjourn."]] }, { at: 3, say: [["mp", "A matter I want to raise…"]] }, { at: 6.2, say: [["minister", "…the minister’s reply."]] }],
   },
 ];

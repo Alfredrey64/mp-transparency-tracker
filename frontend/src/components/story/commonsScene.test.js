@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MOMENTS, PARTS } from "../../data/watchingMoments";
-import { anchor, camera, placeOf, project, scene, SEATED_AT, SEATS, STAIRS, VIEW } from "./commonsScene";
+import { anchor, camera, placeOf, PRAYERS_AT, project, scene, SEATED_AT, SEATS, STAIRS, VIEW } from "./commonsScene";
 
 describe("the picture of the Commons", () => {
   it("has a heading for every moment, and keeps the moments in the order of the day", () => {
@@ -15,7 +15,7 @@ describe("the picture of the Commons", () => {
       m.beats.forEach((b, beat) => {
         const s = scene(m.key, beat);
         for (const [who] of b.say ?? []) {
-          if (who === "speaker" || /^(gov|opp)side/.test(who)) continue;
+          if (who === "speaker" || who === "teller" || /^(gov|opp)side/.test(who)) continue;
           expect(s.actors[who], `${m.key} ${beat}: ${who} is not in the scene`).toBeTruthy();
           const seat = SEATS.find((p) => p.id === s.actors[who]);
           expect(placeOf(seat, s).gone, `${m.key} ${beat}: ${who} has left the room`).toBeFalsy();
@@ -38,36 +38,48 @@ describe("the picture of the Commons", () => {
     expect(scene("result", 2).tellers).toBe(4);
   });
 
-  it("keeps the procession out of the Table, and lays the Mace on it only once the Speaker is in the chair", () => {
-    for (let beat = 0; beat <= SEATED_AT; beat += 1) {
-      const { walkers, mace } = scene("prayers", beat);
-      for (const p of [walkers.speaker, walkers.serjeant]) {
-        const inTable = Math.abs(p.x) < 0.8 && p.z > 8.8 && p.z < 13.2;
-        expect(inTable, `beat ${beat}`).toBe(false);
-      }
-      expect(mace).toBe(beat >= SEATED_AT);
+  const stages = () => Array.from({ length: SEATED_AT + 1 }, (_, beat) => scene("prayers", beat));
+
+  it("keeps the procession out of the Table, and has the Serjeant lay the Mace on it before prayers", () => {
+    for (const [beat, { walkers, mace }] of stages().entries()) {
+      for (const p of [walkers.speaker, walkers.serjeant, walkers.chaplain]) expect(Math.abs(p.x) < 0.8 && p.z > 8.8 && p.z < 13.2, `beat ${beat}`).toBe(false);
+      expect(mace).toBe(beat >= 2);
     }
+    expect(PRAYERS_AT).toBeGreaterThan(2);
   });
 
-  it("has the Serjeant lead on the bench side, so the two never cross", () => {
-    for (let beat = 0; beat <= SEATED_AT; beat += 1) {
-      const { speaker, serjeant } = scene("prayers", beat).walkers;
-      // side by side they keep their sides; once the Speaker has gone past, they are well apart in depth instead
-      if (speaker.z - serjeant.z < 3) expect(serjeant.x, `beat ${beat}`).toBeLessThan(speaker.x);
-      // and neither walks into the government front bench, whose inner edge is 2.15 from the middle
-      if (speaker.z < 13) for (const p of [speaker, serjeant]) expect(p.x - 0.29, `beat ${beat}`).toBeGreaterThanOrEqual(-2.15);
+  it("has every MP stand and face their bench for prayers, and only then", () => {
+    stages().forEach((s, beat) => {
+      expect(s.turned, `beat ${beat}`).toBe(beat === PRAYERS_AT);
+      expect(s.up.size, `beat ${beat}`).toBe(beat === PRAYERS_AT ? SEATS.length : 0);
+    });
+  });
+
+  it("never walks two of the procession into each other, or into the front bench", () => {
+    for (const [beat, { walkers }] of stages().entries()) {
+      const all = [walkers.speaker, walkers.serjeant, walkers.chaplain];
+      for (let i = 0; i < all.length; i += 1) {
+        for (let j = i + 1; j < all.length; j += 1) expect(Math.abs(all[i].x - all[j].x) > 0.5 || Math.abs(all[i].z - all[j].z) > 0.6, `beat ${beat}: ${i} and ${j}`).toBe(true);
+        if (all[i].z < 13) expect(Math.abs(all[i].x) + 0.29, `beat ${beat}`).toBeLessThanOrEqual(2.15);
+      }
     }
   });
 
   it("takes the Speaker up the stairs a step at a time, with no floating from the floor to the chair", () => {
     let height = 0;
-    for (let beat = 0; beat <= SEATED_AT; beat += 1) {
-      const next = scene("prayers", beat).walkers.speaker.y;
+    for (const [beat, { walkers }] of stages().entries()) {
+      const next = walkers.speaker.y;
       expect(next - height, `beat ${beat}`).toBeGreaterThanOrEqual(0);
       expect(next - height, `beat ${beat}`).toBeLessThanOrEqual(0.4);
       height = next;
     }
     expect(height).toBe(STAIRS.at(-1).top);
+  });
+
+  it("lets a backbencher speak from their own place, and sends only front-benchers to the despatch box", () => {
+    for (const key of ["number", "urgent", "pmqs", "adjourn"]) {
+      for (let beat = 0; beat < 4; beat += 1) for (const id of scene(key, beat).at.keys()) expect(SEATS.find((p) => p.id === id).tier, `${key} ${id}`).toBe(0);
+    }
   });
 
   it("never lets the camera stray outside the picture, on a wide screen or a phone", () => {

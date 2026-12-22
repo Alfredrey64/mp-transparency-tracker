@@ -125,14 +125,16 @@ export const EXAMPLES = {
     say: [
       [{ as: "speaker", words: "That this House do now adjourn." }],
       [{ as: "mp", words: "…now D1 minibus driving licences require an additional test.", note: "Why charities are short of drivers" }],
+      [{ as: "minister", words: "…community transport can provide a real lifeline…", note: "The transport minister replies" }],
     ],
     lines: [
       { who: "The motion, moved by a government whip", words: "That this House do now adjourn." },
       { who: "Freddie van Mierlo", words: "In 1997, that changed, and now D1 minibus driving licences require an additional test." },
+      { who: "Simon Lightwood, the transport minister, replying", words: "On a more serious note, community transport can provide a real lifeline, particularly for older and disabled people, those who are vulnerable or isolated and people living in rural areas where other public transport options are limited." },
     ],
   },
   result: {
-    say: [[], [], [{ as: "speaker", note: "MPs back the first stage of repairing Parliament" }]],
+    say: [[], [], [{ as: "teller", note: "324 for, 112 against" }], [{ as: "speaker", note: "MPs back the first stage of repairing Parliament" }]],
   },
 };
 

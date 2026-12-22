@@ -58,6 +58,9 @@ export default function VotePlan({ stage, crop, active, calm, record }) {
   const locked = stage === "lobbies" && t >= LOCKED_AT;
   const ringing = stage === "bells" && i >= 1 && i < 3;
   const count = stage === "lobbies" ? counted(t, record ?? undefined) : null;
+  // the bar fills towards the final total, with a mark half way: whoever reaches past it has won
+  const final = stage === "lobbies" ? counted(end, record ?? undefined) : null;
+  const total = final ? final.aye + final.no : 0;
   const late = stage === "lobbies" ? where(people[people.length - 1].frames, t) : null;
   const c = PLAN.chamber;
   return (
@@ -101,9 +104,12 @@ export default function VotePlan({ stage, crop, active, calm, record }) {
       {/* Under the plan, never over it: the running count during the vote, and before that a key to who is who. */}
       {count ? (
         <div className="wp-strip" data-count="1">
-          <span data-vote="aye">Ayes <b>{count.aye}</b></span>
-          <small>{record ? <>{record.short}<span data-wide="1">: the real count</span></> : "Numbers made up"}</small>
-          <span data-vote="no">Noes <b>{count.no}</b></span>
+          <span data-vote="aye"><b>{count.aye}</b>Ayes</span>
+          <span className="wp-tally">
+            <span className="wp-tallybar" aria-hidden="true"><i style={{ width: `${(count.aye / total) * 100}%` }} /><i style={{ width: `${(count.no / total) * 100}%` }} /></span>
+            <small>{record ? <>{record.short}<span data-wide="1">: the real count</span></> : "Numbers made up"}</small>
+          </span>
+          <span data-vote="no">Noes<b>{count.no}</b></span>
         </div>
       ) : (
         <div className="wp-strip">
