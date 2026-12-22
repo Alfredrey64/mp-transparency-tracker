@@ -651,3 +651,6 @@ input::placeholder, textarea::placeholder { color: var(--c-ink-soft); opacity: 0
    The drawing itself is still magnified with the page. A drawing inside a drawing is already held, so it is not held twice. */
 :root[data-svg-unzoom] svg > * { zoom: var(--svg-unzoom, 1); }
 :root[data-svg-unzoom] svg svg > * { zoom: 1; }
+
+/* A figure that has not been scrolled to yet has not counted: on paper it prints its real value, never "0". */
+@media print { [data-counting] { display: none !important; } [data-count-final] { visibility: visible !important; } }

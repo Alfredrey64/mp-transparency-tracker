@@ -25,7 +25,8 @@ export default function CountValue({ children }) {
   const parts = parse(children);
   const calm = typeof window === "undefined" || !window.matchMedia || typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const active = Boolean(parts) && !calm;
-  const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
+  // As soon as any of it shows, so a figure at the bottom edge of the screen never stands there reading "0".
+  const inView = useInView(ref, { once: true });
   const [text, setText] = useState(children);
   const [landed, setLanded] = useState(null);
   // The figure last on screen, so a change (a new time window, say) counts on from there and not from nought again.
@@ -52,8 +53,8 @@ export default function CountValue({ children }) {
   if (landed === children) return <span ref={ref} style={{ display: "inline-grid" }}><span key="landed">{children}</span></span>;
   return (
     <span ref={ref} style={{ display: "inline-grid" }}>
-      <span aria-hidden="true" style={{ gridArea: "1 / 1", visibility: "hidden" }}>{children}</span>
-      <span aria-hidden="true" style={{ gridArea: "1 / 1" }}>{!inView ? show(parts, 0) : text}</span>
+      <span data-count-final="" aria-hidden="true" style={{ gridArea: "1 / 1", visibility: "hidden" }}>{children}</span>
+      <span data-counting="" aria-hidden="true" style={{ gridArea: "1 / 1" }}>{!inView ? show(parts, 0) : text}</span>
       <span className="sr-only">{children}</span>
     </span>
   );

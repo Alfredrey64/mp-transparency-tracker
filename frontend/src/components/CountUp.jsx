@@ -29,7 +29,8 @@ function takesTwoLines(el) {
 
 export default function CountUp({ value, format = (n) => Math.round(n).toLocaleString("en-GB"), duration = 1.1, anchor = "start" }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
+  // It starts as soon as any of it shows: held back until it was well inside the screen, a figure at the bottom edge stood there reading "0".
+  const inView = useInView(ref, { once: true });
   const reduce = useReducedMotion();
   const [frame, setFrame] = useState({ shown: 0, landed: null });
 
@@ -68,7 +69,7 @@ export default function CountUp({ value, format = (n) => Math.round(n).toLocaleS
         <span key="landed" style={{ gridArea: "1 / 1" }}>{final}</span>
       ) : (
         <>
-          <span key="space" ref={space} aria-hidden="true" style={{ gridArea: "1 / 1", visibility: "hidden" }}>{final}</span>
+          <span key="space" ref={space} data-count-final="" aria-hidden="true" style={{ gridArea: "1 / 1", visibility: "hidden" }}>{final}</span>
           <span key="counting" data-counting="" aria-label={final} style={{ position: "absolute", top: 0, ...(wraps ? { left: 0, right: 0, textAlign: PLACE[anchor].textAlign } : { ...PLACE[anchor], width: "max-content", whiteSpace: "nowrap" }) }}>{format(frame.shown, places)}</span>
         </>
       )}
