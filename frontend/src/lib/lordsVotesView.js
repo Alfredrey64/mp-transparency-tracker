@@ -88,13 +88,6 @@ export function typicalTurnout(data) {
   return t.length % 2 ? t[mid] : Math.round((t[mid - 1] + t[mid]) / 2);
 }
 
-// How many peers took part in each tenth of the votes: [{ from, to, n }] for 0-10% up to 90-100%, so how often peers vote can be drawn as a histogram.
-export function turnoutBands(rows, bands = 10) {
-  const out = Array.from({ length: bands }, (_, i) => ({ from: Math.round((i * 100) / bands), to: Math.round(((i + 1) * 100) / bands), n: 0 }));
-  for (const p of rows) out[Math.min(bands - 1, Math.floor(Math.min(0.9999, p.share) * bands))].n += 1;
-  return out;
-}
-
 // One vote drawn as two sides: the parties on the Content side and on the Not content side, biggest first, so who stood with whom can be seen.
 export function sidesOf(d, colours) {
   const mk = (i) => d.splits.filter((s) => s[i] > 0).map((s) => ({ party: s[0], n: s[i], colour: colours[s[0]] ?? "#8A94A6" })).sort((a, b) => b.n - a.n);
@@ -104,4 +97,28 @@ export function sidesOf(d, colours) {
   const other = [Math.max(0, d.content - named(1)), Math.max(0, d.notContent - named(2))];
   sides.forEach((s, i) => { if (other[i] > 0) s.push({ party: "Other peers", n: other[i], colour: "#8A94A6" }); });
   return sides;
+}
+
+// The votes worth drawing at the top of the page: the newest, the government's heaviest defeat, the closest and the biggest party revolt. A vote that is two of these is
+// listed once, under the first.
+export function featuredVotes(data) {
+  const margin = (d) => Math.abs(d.content - d.notContent);
+  const best = (list, better) => list.reduce((top, d) => (!top || better(d, top) ? d : top), null);
+  const picks = [
+    { key: "latest", label: "Newest vote", d: data.list[0] },
+    { key: "defeat", label: "Heaviest defeat", d: best(data.list.filter((d) => d.govWin === false), (a, b) => margin(a) > margin(b)) },
+    { key: "close", label: "Closest vote", d: best(data.list, (a, b) => margin(a) < margin(b)) },
+    { key: "revolt", label: "Biggest revolt", d: best(data.list.filter((d) => d.rebels > 0), (a, b) => a.rebels > b.rebels) },
+  ];
+  return picks.filter((p, i) => p.d && !picks.slice(0, i).some((q) => q.d?.id === p.d.id));
+}
+
+// One sentence on how a vote came out, from the government's point of view where it took a side.
+export function verdictOf(d) {
+  const by = Math.abs(d.content - d.notContent);
+  const votes = `${by.toLocaleString("en-GB")} ${by === 1 ? "vote" : "votes"}`;
+  if (by === 0) return { tone: "none", text: "A tie." };
+  if (d.govWin === false) return { tone: "lost", text: `The government lost by ${votes}.` };
+  if (d.govWin === true) return { tone: "won", text: `The government won by ${votes}.` };
+  return { tone: "none", text: `${d.content > d.notContent ? "Passed" : "Rejected"} by ${votes}.` };
 }

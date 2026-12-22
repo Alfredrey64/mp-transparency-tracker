@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { peerRows, partyUnity, mostDivided, governmentDefeats, filterPeers, hexOf, perMonth, regulars, monthlyOutcomes, typicalTurnout, turnoutBands, sidesOf } from "./lordsVotesView";
+import { peerRows, partyUnity, mostDivided, governmentDefeats, filterPeers, hexOf, perMonth, regulars, monthlyOutcomes, typicalTurnout, sidesOf, featuredVotes, verdictOf } from "./lordsVotesView";
 
 const data = {
   divisions: 10,
@@ -74,17 +74,23 @@ describe("matching a Lords vote to its bill", () => {
     expect(typicalTurnout({ list: [{ content: 10, notContent: 0 }, { content: 20, notContent: 10 }, { content: 5, notContent: 5 }] })).toBe(10);
     expect(typicalTurnout({ list: [] })).toBe(0);
   });
-  it("counts peers in each tenth of the votes", () => {
-    const b = turnoutBands(peerRows(data));
-    expect(b).toHaveLength(10);
-    expect(b[9].n).toBe(1);
-    expect(b[4].n).toBe(1);
-    expect(b.reduce((t, x) => t + x.n, 0)).toBe(2);
-  });
   it("lays a vote out as two sides, with the rest as other peers", () => {
     const [yes, no] = sidesOf({ content: 100, notContent: 60, splits: [["Labour", 0, 50], ["Conservative", 80, 0]] }, { Labour: "#d50000" });
     expect(yes.map((s) => [s.party, s.n])).toEqual([["Conservative", 80], ["Other peers", 20]]);
     expect(no.map((s) => [s.party, s.n])).toEqual([["Labour", 50], ["Other peers", 10]]);
     expect(no[0].colour).toBe("#d50000");
+  });
+});
+
+describe("the votes drawn at the top", () => {
+  const vote = (id, content, notContent, govWin, rebels = 0) => ({ id, date: "2026-12-01", title: `V${id}`, content, notContent, govWin, rebels, splits: [] });
+  const data = { list: [vote(1, 196, 115, true, 3), vote(2, 100, 300, false), vote(3, 150, 149, true, 15)] };
+  it("picks each kind once", () => {
+    expect(featuredVotes(data).map((p) => [p.key, p.d.id])).toEqual([["latest", 1], ["defeat", 2], ["close", 3]]);
+  });
+  it("says how it came out", () => {
+    expect(verdictOf(data.list[1])).toEqual({ tone: "lost", text: "The government lost by 200 votes." });
+    expect(verdictOf(data.list[2]).text).toBe("The government won by 1 vote.");
+    expect(verdictOf(vote(4, 10, 20, null)).text).toBe("Rejected by 10 votes.");
   });
 });
