@@ -10,6 +10,7 @@
 //
 // Format: billId: [fingerprint, line]
 export const BILL_LINES = {
+  3523: ["718jct", "ban some new long leases on houses, help leaseholders buy the freehold, extend, manage or cut ground rent, and change estate charge and building safety rules"],
   3094: ["1ck2ng3", "allow a high-speed railway from south of Crewe to Manchester, with a link to the West Coast Main Line near Wigan"],
   3381: ["1al63fk", "change the Royal Albert Hall’s 1966 law on what its Members pay each year and on excluding them from the hall"],
   3887: ["1jccjda", "charge large business premises higher business rates and shops, hospitality and leisure lower ones, and end private schools’ charity relief on rates, in England"],
@@ -236,4 +237,9 @@ export const BILL_LINES = {
   4343: ["1lut9fb", "replace Ofwat with a Clean Water Authority, change how failing water firms are handled, including mutual ownership, publish flow data and require social tariffs"],
   4344: ["urdvct", "allow peerages to be removed in certain cases, ending the right to sit in the House of Lords"],
   4345: ["jt7e9g", "ban inciting sexual violence, and make it an offence"],
+  4346: ["lydqyz", "regulate the resale of tickets for live events"],
+  4347: ["1mobooe", "provide for countries to be co-ordinated on artificial superintelligence"],
+  4348: ["1syjc4v", "let plans be made to name the Acropolis Museum in Athens an authorised repository of the British Museum"],
+  4349: ["qph932", "remove Northern Ireland ministers who are convicted of certain offences or break the pledge of office, and limit who can be nominated to be a minister"],
+  4350: ["1mktcrb", "set up a national register of properties used for asylum accommodation, with rules on notifying them"],
 };

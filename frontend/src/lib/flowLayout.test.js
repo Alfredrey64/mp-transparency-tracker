@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { flowLayout } from "./flowLayout";
+import { flowLayout, inUnit } from "./flowLayout";
 import { BORROWING_BN, CATEGORIES, MONEY_IN, RECEIPTS_BN, TOTAL_BN } from "../data/publicSpending";
 
 const sum = (list) => list.reduce((n, s) => n + s.amountBn, 0);
@@ -26,4 +26,13 @@ describe("money in and money out", () => {
       }
     });
   }
+});
+
+describe("one amount, three ways", () => {
+  const scale = { total: 1449, household: 50000 };
+  it("says it in billions, pence and pounds a household", () => {
+    expect(["bn", "pence", "household"].map((u) => inUnit(u, 580, scale))).toEqual(["£580bn", "40p", "£20,000"]);
+    expect(inUnit("pence", 24, scale)).toBe("1.7p");
+    expect(inUnit("household", 24, scale)).toBe("£800");
+  });
 });

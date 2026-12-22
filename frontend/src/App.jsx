@@ -133,6 +133,7 @@ const About = lazyPage(LOADERS.about);
 const Corrections = lazyPage(LOADERS.corrections);
 const MyArea = lazyPage(LOADERS.myArea);
 const ThisWeek = lazyPage(LOADERS.thisWeek);
+const News = lazyPage(LOADERS.news);
 const Councillors = lazyPage(LOADERS.councillors);
 const LordsVotes = lazyPage(LOADERS.lordsVotes);
 const SECTOR_VIEWS = new Set(["economy", "prices", "jobs", "publicFinances", "population", "health", "housing", "crime", "trade", "environment", "tax", "rates", "immigration", "business"]);
@@ -227,7 +228,7 @@ const VALID_VIEWS = new Set([
   "committees", "compare", "ministerialMeetings", "writtenQuestions", "standards", "rankings", "myMP",
   "mediaLiteracy", "methodology", "glossary", "settings", "privacy", "terms", "accessibility", "whatsnew", "list",
   "darkMoney", "revolvingDoor", "thinkTanks", "lobbyingRegister", "followTheMoney", "watchlist", "numbers", "topics", "constituency", "start", "rebels", "offices", "councils",
-  "economy", "prices", "jobs", "publicFinances", "population", "health", "housing", "crime", "trade", "environment", "tax", "rates", "immigration", "business", "regions", "answers", "deprivation", "indicators", "marginals", "compareSeats", "compareCouncils", "howtovote", "myBallot", "teacher", "localElections", "generalElection", "taxRates", "inequality", "brexit", "defence", "education", "ageing", "nhs", "energy", "trust", "care", "transport", "union", "calculators", "funding", "about", "corrections", "myArea", "thisWeek", "councillors", "lordsVotes",
+  "economy", "prices", "jobs", "publicFinances", "population", "health", "housing", "crime", "trade", "environment", "tax", "rates", "immigration", "business", "regions", "answers", "deprivation", "indicators", "marginals", "compareSeats", "compareCouncils", "howtovote", "myBallot", "teacher", "localElections", "generalElection", "taxRates", "inequality", "brexit", "defence", "education", "ageing", "nhs", "energy", "trust", "care", "transport", "union", "calculators", "funding", "about", "corrections", "myArea", "thisWeek", "news", "councillors", "lordsVotes",
 ]);
 
 // The tab title, bookmark name and browser-history entry for every view —
@@ -252,7 +253,7 @@ Object.assign(PAGE_TITLES, {
 
 // Pages whose address carries a parameter that makes a poor tab title (a peer's id, a series code, a seat or council name, a tab): they keep the page's own title.
 // Any other page with a parameter is titled with it first.
-const PLAIN_TITLE_VIEWS = new Set(["myArea", "thisWeek", "lords", "numbers", "councils", "indicators", "regions", "answers", "deprivation", "compareSeats", "compareCouncils", "parties", "generalElection", "taxRates", "inequality", "brexit", "defence", "education", "ageing", "nhs", "energy", "trust", "care", "transport", "union", "calculators", "teacher", "history"]);
+const PLAIN_TITLE_VIEWS = new Set(["myArea", "thisWeek", "news", "lords", "numbers", "councils", "indicators", "regions", "answers", "deprivation", "compareSeats", "compareCouncils", "parties", "generalElection", "taxRates", "inequality", "brexit", "defence", "education", "ageing", "nhs", "energy", "trust", "care", "transport", "union", "calculators", "teacher", "history"]);
 
 function titleForState(view, selected, param, tr = (x) => x) {
   const base = "Domesday Live";
@@ -726,6 +727,7 @@ export default function App() {
             {view === "corrections" && <Corrections onNavigate={handleNavigate} />}
             {view === "myArea" && <MyArea param={viewParam} />}
             {view === "thisWeek" && <ThisWeek param={viewParam} />}
+            {view === "news" && <News param={viewParam} />}
             {view === "councillors" && <Councillors param={viewParam} />}
             {view === "lordsVotes" && <LordsVotes />}
             {view === "list" && !selected && missingMp && (

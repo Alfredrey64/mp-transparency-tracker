@@ -1,0 +1,65 @@
+import { test, expect } from "@playwright/test";
+
+// "In the news": headlines grouped by story from the site's own live service, the proposals drawn from records, and a plain way on when the service is not answering.
+const now = Date.now();
+const item = (source, title, mins) => ({ source, title, at: now - mins * 60000, link: `https://example.org/${source}/${mins}` });
+const NEWS = {
+  at: now,
+  answered: ["bbc", "sky", "guardian", "mirror"],
+  stories: [
+    { at: now - 60000, outlets: 3, items: [item("bbc", "Rail fares to be capped", 1), item("sky", "Cap on rail fares announced", 5), item("mirror", "Train fare cap for millions", 9)] },
+    { at: now - 120000, outlets: 1, items: [item("guardian", "Hospital waiting times figures published", 2)] },
+  ],
+  government: [{ title: "A new thing is announced", link: "https://www.gov.uk/government/news/x", at: now - 3600000, by: "HM Treasury" }],
+};
+const bills = [{ bill_id: 1, short_title: "Senate of the Nations and Regions Bill", current_stage: "2nd reading", current_house: "Commons", sponsoring_department: "Cabinet Office", last_updated: "2027-03-01", is_act: false, is_defeated: false, source_url: "https://bills.parliament.uk/bills/1" }];
+
+test.use({ serviceWorkers: "block" });
+test.beforeEach(async ({ page }) => {
+  await page.route("**/127.0.0.1:54321/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: r.request().url().includes("/bills") ? JSON.stringify(bills) : "[]" }));
+});
+
+test("headlines come grouped by story, say who is running them and can be narrowed by subject", async ({ page }) => {
+  await page.route("**/api/news", (r) => r.fulfill({ json: NEWS }));
+  await page.goto("/news");
+  await expect(page.locator(".nw-story")).toHaveCount(1);
+  await expect(page.locator(".nw-story .nw-cover b")).toHaveText("3 of 4 outlets");
+  await expect(page.locator(".nw-story li")).toHaveCount(2);
+  const link = page.getByRole("link", { name: "Rail fares to be capped" });
+  await expect(link).toHaveAttribute("href", "https://example.org/bbc/1");
+  await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  await page.getByRole("button", { name: /Health and care/ }).click();
+  await expect(page.locator(".nw-story")).toHaveCount(0);
+  await expect(page.locator(".nw-list li")).toHaveCount(1);
+});
+
+test("the proposals view draws the Senate and moves a stage on from the bill records", async ({ page }) => {
+  await page.route("**/api/news", (r) => r.fulfill({ json: NEWS }));
+  await page.goto("/news");
+  await page.getByRole("button", { name: /What’s being proposed/ }).click();
+  await expect(page).toHaveURL(/\/news\/proposals$/);
+  const senate = page.locator(".nw-senate");
+  await expect(senate.locator("[aria-current='step']")).toHaveText("Bill in Parliament");
+  await expect(senate.getByRole("link", { name: "Senate of the Nations and Regions Bill: 2nd reading, Commons" })).toBeVisible();
+  await expect(page.locator(".nw-plan")).toHaveCount(9);
+  await expect(page.getByRole("link", { name: "A new thing is announced" })).toBeAttached();
+});
+
+test("says so, and points to the outlets, when the headlines cannot be loaded", async ({ page }) => {
+  await page.route("**/api/news", (r) => r.fulfill({ status: 502, json: { error: "x" } }));
+  await page.goto("/news");
+  await expect(page.getByRole("heading", { name: "The headlines can’t be loaded just now" })).toBeVisible();
+  await expect(page.locator(".nw-empty li")).toHaveCount(17);
+  await page.goto("/news/proposals");
+  await expect(page.locator(".nw-plan")).toHaveCount(9);
+});
+
+test("fits a phone without sideways scrolling", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.route("**/api/news", (r) => r.fulfill({ json: NEWS }));
+  for (const path of ["/news", "/news/proposals"]) {
+    await page.goto(path);
+    await expect(page.locator(".nw-wait")).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBeLessThanOrEqual(0);
+  }
+});

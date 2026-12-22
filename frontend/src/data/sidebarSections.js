@@ -5,7 +5,7 @@ import {
   IconPartyFinance, IconByElection, IconLords, IconPetition, IconCompass, IconCommittee, IconCompare, IconMeeting,
   IconQuestion, IconGavel, IconRankings, IconDarkMoney, IconCurtain, IconThinkTank, IconDoor, IconRegister,
   IconSearch, IconBook, IconChartBars, IconTopic, IconRoute, IconSplit, IconHexMap, IconCouncil,
-  IconTaxes, IconCalculator, IconRates, IconMigration, IconMap, IconAsk, IconDeprivation, IconSwing, IconSeatCompare, IconFactory, IconTrend, IconBasket, IconBriefcase, IconLedger, IconPopulation, IconHeartbeat, IconBallot, IconCalendar, IconHouse, IconGlobe, IconLeaf, IconCompareTime, IconShield, IconLordsVote, IconCouncillor, IconFeed, IconPinHome, IconWhoStands, IconCompareAreas, IconAbout, IconMail,
+  IconTaxes, IconCalculator, IconRates, IconMigration, IconMap, IconAsk, IconDeprivation, IconSwing, IconSeatCompare, IconFactory, IconTrend, IconBasket, IconBriefcase, IconLedger, IconPopulation, IconHeartbeat, IconBallot, IconCalendar, IconHouse, IconGlobe, IconLeaf, IconCompareTime, IconShield, IconLordsVote, IconCouncillor, IconFeed, IconNews, IconPinHome, IconWhoStands, IconCompareAreas, IconAbout, IconMail,
   IconBills, IconMethodology, IconComplaint, IconPin,
 } from "../components/icons";
 import {
@@ -37,7 +37,8 @@ export const SECTIONS = [
     accent: "#2F80ED",
     items: [
       { key: "start", label: "Take the guided tour", icon: IconRoute, hint: "5 minutes, no jargon", essential: true },
-      { key: "thisWeek", label: "What changed this week", icon: IconFeed, hint: "The past, today and the next four weeks in Parliament", essential: true, aka: ["news", "latest", "this week", "new", "updates", "what happened", "recent", "upcoming", "coming up", "what is on", "whats on", "today", "recess", "parliament calendar", "when does parliament sit", "this week in parliament", "next week", "debates", "bills due", "committee hearings", "pmqs", "prime ministers questions", "sitting days", "summer recess", "christmas recess"] },
+      { key: "thisWeek", label: "What changed this week", icon: IconFeed, hint: "The past, today and the next four weeks in Parliament", essential: true, aka: ["latest", "this week", "new", "updates", "what happened", "recent", "upcoming", "coming up", "what is on", "whats on", "today", "recess", "parliament calendar", "when does parliament sit", "this week in parliament", "next week", "debates", "bills due", "committee hearings", "pmqs", "prime ministers questions", "sitting days", "summer recess", "christmas recess"] },
+      { key: "news", label: "In the news", icon: IconNews, hint: "Today’s headlines, and what is being proposed", essential: true, aka: ["news", "headlines", "latest news", "politics today", "proposals", "what is proposed", "policy", "ten-year plan", "senate", "lords reform", "bbc", "sky", "newspapers", "announcements"] },
       { key: "answers", label: "Ask a question", icon: IconAsk, hint: "Why is housing so expensive?", essential: true, aka: ["why", "how", "explain", "question", "questions", "answers", "faq", "ask"] },
       { key: "glossary", label: "Jargon buster", icon: IconGlossary, hint: "Plain meanings of political words", essential: true, aka: ["glossary", "terms", "definitions"] },
       { key: "howitworks", label: "How Parliament works", icon: IconFlow, hint: "From idea to law, step by step", essential: true, aka: ["parliament", "laws", "agenda", "timetable", "who sets the schedule", "programme motion"] },

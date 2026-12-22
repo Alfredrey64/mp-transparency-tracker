@@ -2,16 +2,21 @@
 
 const UTC = { timeZone: "UTC" };
 
+// One formatter for each shape, made once: the page labels thousands of meetings by month, and asking a date to format itself builds a new formatter every time (half a second on a phone).
+const MONTH = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", ...UTC });
+const DAY = new Intl.DateTimeFormat("en-GB", { day: "numeric", ...UTC });
+const WEEKDAY = new Intl.DateTimeFormat("en-GB", { weekday: "short", ...UTC });
+const months = new Map();
+
 export function monthLabel(dateStr) {
-  return new Date(dateStr).toLocaleDateString("en-GB", { month: "long", year: "numeric", ...UTC });
+  const key = dateStr.slice(0, 7);
+  if (!months.has(key)) months.set(key, MONTH.format(new Date(dateStr)));
+  return months.get(key);
 }
 
 export function dayParts(dateStr) {
   const d = new Date(dateStr);
-  return {
-    day: d.toLocaleDateString("en-GB", { day: "numeric", ...UTC }),
-    weekday: d.toLocaleDateString("en-GB", { weekday: "short", ...UTC }),
-  };
+  return { day: DAY.format(d), weekday: WEEKDAY.format(d) };
 }
 
 // "Department for Work and Pensions" reads better in a row as "Work and Pensions".

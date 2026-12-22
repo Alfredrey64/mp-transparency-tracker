@@ -70,3 +70,4 @@
 .bh[data-still] *, html[data-calm] .bh * { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .bh * { animation: none !important; transition: none !important; } }
 @media print { .bh-say { grid-area: auto; visibility: visible; opacity: 1; } .bh-picks, .bh-ctl { display: none; } }
+.bh-over { font-weight: 700; }

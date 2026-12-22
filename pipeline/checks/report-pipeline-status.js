@@ -58,6 +58,7 @@ const SCRIPTS = [
   { id: "fetch_parliament_calendar", label: "Parliament calendar (what is coming up)" },
   { id: "fetch_entry_notes", label: "Background notes for calendar entries (committee purposes, earlier debates)" },
   { id: "fetch_watching_examples", label: "Real examples on Watching Parliament" },
+  { id: "fetch_latest_budget", label: "The newest Budget or fiscal statement" },
   { id: "fetch_committee_reports", label: "Committee reports and government replies" },
   { id: "fetch_statutory_instruments", label: "Statutory instruments" },
   { id: "fetch_backbench", label: "Backbench bills and early day motions" },

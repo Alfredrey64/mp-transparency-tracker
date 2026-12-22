@@ -40,3 +40,17 @@ export function lane(x0, y0, x1, y1) {
   const m = (x0 + x1) / 2;
   return `M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}`;
 }
+
+// One amount, three ways: in billions, as pence out of every pound, or as a share for each household. `total` is everything, in billions, and `household` what that
+// total comes to for each household, in pounds.
+export function inUnit(unit, amountBn, { total, household }) {
+  if (unit === "pence") {
+    const p = (amountBn / total) * 100;
+    return `${p < 10 ? p.toFixed(1) : Math.round(p)}p`;
+  }
+  if (unit === "household") {
+    const pounds = (amountBn / total) * household;
+    return `£${(Math.round(pounds / 100) * 100).toLocaleString("en-GB")}`;
+  }
+  return `£${amountBn.toLocaleString("en-GB")}bn`;
+}

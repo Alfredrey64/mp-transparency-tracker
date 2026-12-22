@@ -3,6 +3,9 @@
 
 // The key two spellings of one company share, for "who else holds this one". Lower case, no punctuation, no company ending, "&" read as "and".
 const ENDINGS = /\b(plc|ltd|limited|llp|lp|inc|incorporated|corp|corporation|co|company|com|sa|se|ag|nv|bv|gmbh|holdings?|group|the)\b/g;
+// One comparer, made once: asking a name to compare itself with options builds a new one every time, thousands of times in a sort.
+const NAMES = new Intl.Collator("en", { sensitivity: "base" });
+
 export function companyKey(name) {
   return String(name ?? "")
     .toLowerCase()
@@ -61,7 +64,7 @@ export function byCompany(rows, people, query = "") {
     const holders = [...new Set(g.rows.map((r) => r.p))];
     out.push({ key: g.key, name, description, rows: g.rows, holders: holders.length, mps: holders.filter((i) => people[i].house === "C").length, peers: holders.filter((i) => people[i].house === "L").length });
   }
-  return out.sort((a, b) => b.holders - a.holders || a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+  return out.sort((a, b) => b.holders - a.holders || NAMES.compare(a.name, b.name));
 }
 
 // One entry for each person, with their holdings, most holdings first.
@@ -72,9 +75,9 @@ export function byPerson(rows, people, query = "") {
   const out = [];
   for (const [p, list] of groups) {
     if (needle && !people[p].name.toLowerCase().includes(needle)) continue;
-    out.push({ person: people[p], rows: list.sort((a, b) => a.company.localeCompare(b.company, "en", { sensitivity: "base" })) });
+    out.push({ person: people[p], rows: list.sort((a, b) => NAMES.compare(a.company, b.company)) });
   }
-  return out.sort((a, b) => b.rows.length - a.rows.length || a.person.name.localeCompare(b.person.name, "en", { sensitivity: "base" }));
+  return out.sort((a, b) => b.rows.length - a.rows.length || NAMES.compare(a.person.name, b.person.name));
 }
 
 // The parties that have at least one holder in a House, for the party filter.
@@ -133,7 +136,7 @@ export function biggestPortfolios({ rows, people }, n = 6) {
   for (const r of rows) if (!r.ended) per.set(r.p, (per.get(r.p) ?? 0) + 1);
   return [...per.entries()]
     .map(([p, count]) => ({ person: people[p], count, rows: rows.filter((r) => r.p === p && !r.ended) }))
-    .sort((a, b) => b.count - a.count || a.person.name.localeCompare(b.person.name, "en", { sensitivity: "base" }))
+    .sort((a, b) => b.count - a.count || NAMES.compare(a.person.name, b.person.name))
     .slice(0, n);
 }
 

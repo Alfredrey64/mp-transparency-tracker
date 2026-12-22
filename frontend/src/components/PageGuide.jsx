@@ -1,5 +1,5 @@
 import Collapse from "./Collapse";
-import { pageGuideData, loadPageGuides, guideFor } from "../lib/pageGuideData";
+import { pageGuideData, loadPageGuides, guideFor, NO_GUIDE } from "../lib/pageGuideData";
 import { useState, useEffect } from "react";
 import { COLORS, FONT_BODY } from "../theme";
 import { useT } from "../lib/useLang";
@@ -39,6 +39,7 @@ export default function PageGuide({ viewKey, style }) {
     return () => { cancelled = true; };
   }, [data, viewKey]);
 
+  if (NO_GUIDE.has(viewKey)) return null;
   if (viewKey && !data) return <div aria-hidden="true" style={{ height: 50, marginTop: 0, marginBottom: 28, ...style }} />;
   const guide = data && viewKey ? guideFor(data, viewKey) : null;
   if (!guide) return null;

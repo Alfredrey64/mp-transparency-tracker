@@ -6,6 +6,8 @@ import { IconBudget } from "./icons";
 
 import { CATEGORIES, PER_HOUSEHOLD, TOTAL_BN } from "../data/publicSpending";
 import MoneyFlow from "./MoneyFlow";
+import DatedPicture from "./DatedPicture";
+import { BUDGET_SHOWN } from "../lib/dated";
 
 function formatBn(n) {
   return `£${n.toLocaleString()}bn`;
@@ -56,7 +58,9 @@ export default function GovernmentBudget({ embedded = false }) {
         spending" and "all other taxes and income" are our own arithmetic remainders, not published lines. See <strong style={{ color: COLORS.ink }}>Data & Methodology</strong> for the full picture.
       </div>
 
-      <MoneyFlow selected={activeKey} onSelect={select} />
+      <DatedPicture shown={BUDGET_SHOWN} name="the Budget 2026 forecast" ends="2027-04-05" endedSay="The 2026-27 tax year has ended. These are the forecast figures for that year, made in October 2026, not this year’s.">
+        <MoneyFlow selected={activeKey} onSelect={select} />
+      </DatedPicture>
 
       <AnimatePresence mode="wait">
         {active ? (

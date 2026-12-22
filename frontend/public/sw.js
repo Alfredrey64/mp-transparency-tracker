@@ -59,6 +59,8 @@ self.addEventListener("fetch", (event) => {
 
   if (url.origin === self.location.origin) {
     if (url.pathname.startsWith("/_vercel/")) return;
+    // Live answers (the headlines): a saved copy here would show old news as if it were new. The host already keeps each answer for fifteen minutes.
+    if (url.pathname.startsWith("/api/")) return;
     // Asked for fresh, on purpose (the check for a newer version): leave it to the network and keep no copy.
     if (request.cache === "no-store") return;
     if (request.mode === "navigate") return event.respondWith(page(request, url, event));

@@ -104,6 +104,7 @@ export const LOADERS = {
   ageing: () => import("./components/Ageing"),
   myArea: withData(() => import("./components/MyArea"), () => import("./data/councilsIndex.json")),
   thisWeek: () => import("./components/ThisWeek"),
+  news: withData(() => import("./components/News"), () => import("./data/consultations.json")),
   councillors: () => import("./components/Councillors"),
   lordsVotes: withData(() => import("./components/LordsVotes"), () => import("./data/lordsVotes.json")),
 };

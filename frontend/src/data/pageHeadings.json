@@ -943,6 +943,12 @@
    "Where this comes from"
   ]
  },
+ "news": {
+  "title": "In the news",
+  "heads": [
+   "The headlines can’t be loaded just now"
+  ]
+ },
  "nhs": {
   "title": "The NHS",
   "heads": [

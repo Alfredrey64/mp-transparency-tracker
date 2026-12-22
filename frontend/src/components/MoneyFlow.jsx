@@ -1,14 +1,17 @@
 /** @jsxImportSource react */
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
-import { BORROWING_BN, CATEGORIES, MONEY_IN, RECEIPTS_BN, TOTAL_BN, YEAR } from "../data/publicSpending";
-import { flowLayout, lane, ribbon } from "../lib/flowLayout";
+import { BORROWING_BN, CATEGORIES, MONEY_IN, PER_HOUSEHOLD, RECEIPTS_BN, TOTAL_BN, YEAR } from "../data/publicSpending";
+import { flowLayout, inUnit, lane, ribbon } from "../lib/flowLayout";
 import { lowData } from "../lib/lowData";
 import "../moneyflow.css";
 
 // Money in on the left, money out on the right, as flowing ribbons whose thickness is the amount. Press a kind of spending to open it below (the page does that).
+// The amounts can be read three ways, and whatever is pointed at or pressed is spelled out in a sentence under the picture.
 
-const bn = (n) => `£${n.toLocaleString("en-GB")}bn`;
+const SCALE = { total: TOTAL_BN, household: PER_HOUSEHOLD };
+const UNITS = [["bn", "£ billions"], ["pence", "Out of each £1"], ["household", "For each household"]];
+const bn = (n) => inUnit("bn", n, SCALE);
 const IN = MONEY_IN;
 const OUT = [...CATEGORIES].sort((a, b) => b.amountBn - a.amountBn);
 const SHORT = { welfare: "Welfare and pensions", otherAme: "Other managed spending", otherDept: "Other departments", capital: "Investment", debt: "Debt interest" };
@@ -46,6 +49,11 @@ export default function MoneyFlow({ selected, onSelect }) {
   const [ref, width, seen] = useStage();
   const [hover, setHover] = useState(null);
   const [paused, setPaused] = useState(false);
+  const [unit, setUnit] = useState("bn");
+  const [pinned, setPinned] = useState(null); // a source of money that has been pressed, to keep it lit on a touch screen
+  const amount = (n) => inUnit(unit, n, SCALE);
+  const choose = (key) => { setPinned(null); onSelect(key); };
+  const pin = (key) => { setPinned((k) => (k === key ? null : key)); };
   const still = useReducedMotion() || lowData() || (typeof document !== "undefined" && document.documentElement.hasAttribute("data-calm"));
   const narrow = width < 640;
   const size = narrow ? { solid: 340, slot: 48, gap: 4 } : { solid: 520, slot: 40, gap: 6 };
@@ -53,7 +61,10 @@ export default function MoneyFlow({ selected, onSelect }) {
   const labelW = narrow ? Math.round(width * 0.31) : Math.min(230, Math.round(width * 0.22));
   const bar = narrow ? 4 : 7, core = narrow ? 8 : 12;
   const xl = labelW, xr = width - labelW - bar, xm = Math.round(width / 2 - core / 2);
-  const lit = hover ?? selected;
+  const lit = hover ?? pinned ?? selected;
+  const source = IN.find((s) => s.key === lit);
+  const spend = OUT.find((s) => s.key === lit);
+  const told = source ?? spend;
   const state = (key) => (lit ? (lit === key ? "on" : "off") : undefined);
 
   const side = (items, nodes, from) => items.map((s, i) => {
@@ -61,7 +72,7 @@ export default function MoneyFlow({ selected, onSelect }) {
     const [x0, y0, x1, y1] = from === "in" ? [xl + bar, node.y, xm, node.mid] : [xm + core, node.mid, xr, node.y];
     return (
       <g key={s.key} className="mfl-flow" data-state={state(s.key)} data-borrowed={s.key === "borrowing" ? "1" : undefined} style={{ "--c": s.color }}
-        onPointerEnter={() => setHover(s.key)} onPointerLeave={() => setHover(null)} onClick={from === "out" ? () => onSelect(s.key) : undefined}>
+        onPointerEnter={() => setHover(s.key)} onPointerLeave={() => setHover(null)} onClick={() => (from === "out" ? choose(s.key) : pin(s.key))}>
         <path className="mfl-ribbon" d={ribbon(x0, y0, x1, y1, node.h)} />
         <Dashes x0={x0} y0={y0} x1={x1} y1={y1} h={node.h} seed={i + (from === "in" ? 0 : 20)} />
         <rect className="mfl-bar" x={from === "in" ? xl : xr} y={node.y} width={bar} height={node.h} rx="1.5" />
@@ -75,9 +86,12 @@ export default function MoneyFlow({ selected, onSelect }) {
         <b>Income tax and National Insurance pay for about {PENCE}p of every £1 spent</b>
         <span>Money in and money out, the whole UK public sector, {YEAR} forecast. The thicker the ribbon, the more money.</span>
       </figcaption>
+      <div className="mfl-units" role="group" aria-label="Show the amounts as">
+        {UNITS.map(([key, label]) => <button key={key} type="button" aria-pressed={unit === key} onClick={() => setUnit(key)}>{label}</button>)}
+      </div>
       <div className="mfl-totals">
-        <span>In: {bn(TOTAL_BN)}</span>
-        <span>Out: {bn(TOTAL_BN)}</span>
+        <span>In: {amount(TOTAL_BN)}</span>
+        <span>Out: {amount(TOTAL_BN)}</span>
       </div>
       <div ref={ref} className="mfl-stage" style={{ height: layout.height }}>
         {width > 0 && (
@@ -90,15 +104,17 @@ export default function MoneyFlow({ selected, onSelect }) {
             <ul className="mfl-labels" data-side="in" aria-label="Money in">
               {IN.map((s, i) => (
                 <li key={s.key} data-state={state(s.key)} style={{ top: layout.left[i].y + layout.left[i].h / 2, width: labelW - 8, "--c": s.color }} onPointerEnter={() => setHover(s.key)} onPointerLeave={() => setHover(null)}>
-                  <b>{bn(s.amountBn)}</b> <span>{narrow ? s.short : s.label}</span>
+                  <button type="button" aria-pressed={pinned === s.key} onClick={() => pin(s.key)} onFocus={() => setHover(s.key)} onBlur={() => setHover(null)}>
+                    <b>{amount(s.amountBn)}</b> <span>{narrow ? s.short : s.label}</span>
+                  </button>
                 </li>
               ))}
             </ul>
             <ul className="mfl-labels" data-side="out" aria-label="Money out">
               {OUT.map((s, i) => (
                 <li key={s.key} data-state={state(s.key)} style={{ top: layout.right[i].y + layout.right[i].h / 2, width: labelW - 8, "--c": s.color }}>
-                  <button type="button" aria-pressed={selected === s.key} onClick={() => onSelect(s.key)} onPointerEnter={() => setHover(s.key)} onPointerLeave={() => setHover(null)} onFocus={() => setHover(s.key)} onBlur={() => setHover(null)}>
-                    <b>{bn(s.amountBn)}</b> <span>{SHORT[s.key] ?? s.label}</span>
+                  <button type="button" aria-pressed={selected === s.key} onClick={() => choose(s.key)} onPointerEnter={() => setHover(s.key)} onPointerLeave={() => setHover(null)} onFocus={() => setHover(s.key)} onBlur={() => setHover(null)}>
+                    <b>{amount(s.amountBn)}</b> <span>{SHORT[s.key] ?? s.label}</span>
                   </button>
                 </li>
               ))}
@@ -106,6 +122,15 @@ export default function MoneyFlow({ selected, onSelect }) {
           </>
         )}
       </div>
+      <p className="mfl-told" style={told ? { "--c": told.color } : undefined} data-on={told ? "1" : undefined}>
+        {told ? (
+          <>
+            <b>{told.key === "borrowing" ? "Borrowing" : SHORT[told.key] ?? told.label}</b>
+            {told.key === "borrowing" ? " makes up " : source ? " brings in " : " takes "}
+            {bn(told.amountBn)}: {inUnit("pence", told.amountBn, SCALE)} of every £1, or about {inUnit("household", told.amountBn, SCALE)} for each household.
+          </>
+        ) : "Point at or press any ribbon to see it spelled out."}
+      </p>
       <div className="mfl-foot">
         <p>{bn(RECEIPTS_BN)} is collected. The other {bn(BORROWING_BN)} is borrowed.</p>
         {!still && <button type="button" onClick={() => setPaused((p) => !p)}>{paused ? "Play the flow" : "Pause the flow"}</button>}

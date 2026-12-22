@@ -122,7 +122,8 @@ function Extra({ name }) {
   return null;
 }
 
-export default function BudgetHome({ measures }) {
+// `ends` on a measure is the last day it runs, as announced. After that day it is marked as ended rather than left reading as current.
+export default function BudgetHome({ measures, today = new Date().toISOString().slice(0, 10) }) {
   const [ref, go] = useGo(0.3);
   const still = useReducedMotion() || lowData() || (typeof document !== "undefined" && document.documentElement.hasAttribute("data-calm"));
   const st = useStepper(measures.length, go, still, 6000);
@@ -135,7 +136,7 @@ export default function BudgetHome({ measures }) {
         {measures.map((m, i) => (
           <button key={m.key} type="button" aria-pressed={i === st.step} onClick={() => st.pick(i)}>
             <b>{m.figure}</b>
-            <span>{m.label}</span>
+            <span>{m.label}{m.ends && today > m.ends ? " (ended)" : ""}</span>
           </button>
         ))}
       </div>
@@ -145,6 +146,7 @@ export default function BudgetHome({ measures }) {
             <div>
               <h3>{m.title}</h3>
               <p>{m.text}</p>
+              {m.ends && today > m.ends && <p className="bh-over">The date announced for the end of this has passed. It may have been extended since.</p>}
               {m.when && <When when={m.when} />}
             </div>
             <Extra name={m.key} />

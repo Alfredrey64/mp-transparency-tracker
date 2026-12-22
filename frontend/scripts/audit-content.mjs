@@ -21,6 +21,8 @@ import { HAND_KEPT } from "./hand-kept.mjs";
 import { sortingFindings, searchedRecently } from "./sorting-checks.mjs";
 import { fromHereDue } from "./from-here.mjs";
 import { yearlyOnsEditions, pinnedOnsFiles, newestOnsEdition, hbaiEndYear, pinnedHbaiSlug, newestHbaiSlug, pinnedSipriYear, newestSipriYear, editionFinding, citedStatistics, laterEdition } from "./source-editions-lib.mjs";
+import { fetchFeeds, silentFeeds } from "../src/lib/newsFeeds.js";
+import { BUDGET_SHOWN, datedState } from "../src/lib/dated.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const data = path.join(here, "../src/data");
@@ -273,6 +275,11 @@ const donorGapList = process.argv.includes("--no-links") ? [] : await donorGaps(
 const sortingList = process.argv.includes("--no-links") ? [] : await sorting();
 const editions = process.argv.includes("--no-links") ? [] : await newEditions();
 
+const quietFeeds = process.argv.includes("--no-links") ? [] : silentFeeds(await fetchFeeds(fetch, 20000));
+
+const budget = datedState({ shown: BUDGET_SHOWN, latest: JSON.parse(read("latestBudget.json")), today: now.toISOString().slice(0, 10) }).newer;
+const overtaken = budget ? [{ name: "The Budget pictures", problem: `${budget.name} (${budget.date}) is newer than the Budget they were drawn for, so visitors now see them folded away: redraw howBudgetWorks.jsx, BudgetHome and publicSpending.js, then move BUDGET_SHOWN in src/lib/dated.js` }] : [];
+
 const stopped = [...staleData(files, now), ...fromHereDue(files, now, Boolean(process.env.GITHUB_ACTIONS))];
 const { text, total } = report([
   ["Pages whose figures are due a re-check", staleExplainers(pages, now)],
@@ -283,6 +290,8 @@ const { text, total } = report([
   ["Newer editions the site is not reading yet", editions],
   ["Big individual donors with no profile yet", donorGapList],
   ["Labels and categories to check", sortingList],
+  ["Pictures overtaken by a newer Budget", overtaken],
+  ["Headline feeds on In the news that have gone quiet", quietFeeds],
   ["Source links that have gone", brokenLinks(links)],
 ]);
 console.log(text);

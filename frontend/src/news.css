@@ -1,0 +1,126 @@
+/* "In the news" (components/News.jsx). Prefix nw-. Loaded with the page. */
+.nw-views { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 22px; }
+.nw-views button { text-align: left; padding: 14px 18px; border-radius: 14px; border: 2px solid var(--c-hairline); background: var(--c-paper-card); color: var(--c-ink); cursor: pointer; font: inherit; display: grid; gap: 2px; }
+.nw-views button b { font-size: 17px; }
+.nw-views button span { font-size: 13px; color: var(--c-ink-soft); }
+.nw-views button[aria-pressed="true"] { border-color: var(--sc); background: color-mix(in srgb, var(--sc) 12%, var(--c-paper-card)); box-shadow: inset 0 -4px 0 var(--sc); }
+.nw-wait { min-height: calc(110vh / var(--ui-zoom, 1)); }
+.nw-status { font-size: 14px; color: var(--c-ink-soft); margin: 0 0 12px; }
+.nw-link { border: 0; background: none; padding: 4px 2px; min-height: 28px; font: inherit; color: var(--c-brand); text-decoration: underline; cursor: pointer; }
+.nw-subjects { display: flex; flex-wrap: wrap; gap: 8px; }
+.nw-subjects button { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--c-hairline); background: var(--c-paper-card); color: var(--c-ink); font: inherit; font-size: 14px; cursor: pointer; }
+.nw-subjects i { width: 10px; height: 10px; border-radius: 3px; background: var(--sc); }
+.nw-subjects b { color: var(--c-ink-soft); font-weight: 600; }
+.nw-subjects button[aria-pressed="true"] { border-color: var(--sc, var(--c-ink)); background: color-mix(in srgb, var(--sc, #2F80ED) 14%, var(--c-paper-card)); }
+.nw-h { font-family: 'Figures', 'Newsreader', Georgia, serif; font-size: 25px; line-height: 1.2; margin: 34px 0 14px; }
+.nw-intro { margin: 0 0 16px; line-height: 1.55; color: var(--c-ink-soft); }
+.nw-intro a, .nw-list a, .nw-story a, .nw-seen a, .nw-empty a { color: inherit; }
+.nw-intro a { color: var(--c-brand); }
+
+.nw-big { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; }
+.nw-big[data-n="1"] { grid-template-columns: 1fr; }
+.nw-story[data-lead] { grid-row: span 2; }
+.nw-story { display: flex; flex-direction: column; min-width: 0; padding: 18px 20px; border-radius: 16px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-top: 6px solid var(--sc); }
+.nw-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 13px; color: var(--c-ink-soft); }
+.nw-tag { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
+.nw-tag::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--sc); }
+.nw-story h3 { font-family: 'Figures', 'Newsreader', Georgia, serif; font-size: 20px; line-height: 1.28; margin: 0 0 4px; overflow-wrap: anywhere; }
+.nw-story[data-lead] h3 { font-size: 30px; }
+.nw-story h3 a { text-decoration: none; }
+.nw-story h3 a:hover, .nw-list a:hover { text-decoration: underline; }
+.nw-by { margin: 0 0 12px; font-size: 13px; font-weight: 600; color: var(--c-ink-soft); }
+.nw-story ul { list-style: none; margin: 0 0 12px; padding: 0; }
+.nw-story li { padding: 9px 0; border-top: 1px solid var(--c-hairline); line-height: 1.4; font-size: 15px; overflow-wrap: anywhere; }
+.nw-story li b { display: block; font-size: 12px; color: var(--c-ink-soft); }
+.nw-story li a { text-decoration: none; }
+.nw-story li a:hover { text-decoration: underline; }
+.nw-more { align-self: flex-start; border: 0; background: none; padding: 0; min-height: 32px; color: var(--c-brand); font: inherit; font-size: 14px; cursor: pointer; }
+.nw-cover { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: auto; padding-top: 10px; font-size: 13px; }
+.nw-cover span { display: flex; flex-wrap: wrap; gap: 3px; }
+.nw-cover i { width: 9px; height: 16px; border-radius: 3px; background: color-mix(in srgb, var(--c-ink) 12%, transparent); }
+.nw-cover i[data-on] { background: var(--sc); }
+
+.nw-list { list-style: none; margin: 0 0 16px; padding: 0; border-radius: 16px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); overflow: hidden; }
+.nw-list li { display: grid; grid-template-columns: 128px 1fr; gap: 14px; padding: 12px 16px; border-left: 5px solid var(--sc, transparent); }
+.nw-list li + li { border-top: 1px solid var(--c-hairline); }
+.nw-when { font-size: 13px; color: var(--c-ink-soft); padding-top: 2px; }
+.nw-line { min-width: 0; line-height: 1.45; overflow-wrap: anywhere; }
+.nw-line a { text-decoration: none; font-weight: 600; }
+.nw-line small { display: block; font-size: 13px; color: var(--c-ink-soft); }
+.nw-note { font-size: 13px; line-height: 1.55; color: var(--c-ink-soft); margin: 22px 0 0; }
+.nw-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 2px solid var(--c-brand); background: var(--c-paper-card); color: var(--c-brand); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.nw-empty { min-height: calc(40vh / var(--ui-zoom, 1)); }
+.nw-empty ul { columns: 3 180px; padding-left: 18px; line-height: 2; }
+.nw-warning { padding: 12px 16px; border-radius: 12px; border: 2px solid #C9962A; background: color-mix(in srgb, #C9962A 14%, var(--c-paper-card)); }
+
+.nw-senate { padding: 22px; border-radius: 18px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); }
+.nw-senate h2 { font-family: 'Figures', 'Newsreader', Georgia, serif; font-size: 28px; line-height: 1.2; margin: 0 0 8px; }
+.nw-houses { display: grid; grid-template-columns: 1fr 56px 1fr; align-items: stretch; }
+.nw-then, .nw-after { display: grid; grid-template-rows: auto auto 1fr; gap: 10px; min-width: 0; }
+.nw-houses h3 { margin: 0; font-size: 16px; }
+.nw-house { padding: 14px; border-radius: 14px; background: var(--c-paper-sunk); }
+.nw-house p { margin: 0 0 10px; line-height: 1.4; }
+.nw-house p b { display: block; }
+.nw-house p span { font-size: 13.5px; color: var(--c-ink-soft); }
+.nw-seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(11px, 1fr)); gap: 4px; }
+.nw-seats i { aspect-ratio: 1; max-width: 14px; border-radius: 50%; background: #1F7A4D; animation: nw-in 0.4s ease-out backwards; animation-delay: calc(var(--i) * 6ms); }
+.nw-house[data-kind="lords"] .nw-seats i { background: transparent; border: 2.5px solid #B3364A; }
+.nw-house[data-kind="senate"] { background: color-mix(in srgb, #7A5AF0 12%, var(--c-paper-card)); }
+.nw-unset { display: grid; place-items: center; min-height: 74px; border-radius: 12px; border: 3px dashed #7A5AF0; font-weight: 700; text-align: center; padding: 10px; }
+.nw-arrow { align-self: center; justify-self: center; width: 0; height: 0; border-block: 16px solid transparent; border-left: 22px solid #7A5AF0; }
+.nw-key { font-size: 12.5px; color: var(--c-ink-soft); margin: 10px 0 16px; }
+.nw-still { font-size: 14px; line-height: 1.55; margin: 14px 0 0; color: var(--c-ink-soft); }
+@keyframes nw-in { from { opacity: 0; transform: scale(0.3); } }
+
+.nw-plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.nw-plan { display: flex; flex-direction: column; min-width: 0; padding: 18px; border-radius: 16px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-top: 6px solid var(--sc); }
+.nw-plan h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.3; }
+.nw-plan p { margin: 0 0 10px; line-height: 1.5; font-size: 15px; }
+.nw-plan .nw-meta { margin: 0 0 8px; font-size: 13px; }
+.nw-plan .nw-due { font-weight: 600; font-size: 14px; margin-top: auto; }
+.nw-track { display: flex; list-style: none; margin: 0 0 10px; padding: 0; }
+.nw-track li { flex: 1 1 0; min-width: 0; position: relative; text-align: center; font-size: 12px; line-height: 1.3; color: var(--c-ink-soft); }
+.nw-track li::before { content: ""; position: absolute; top: 7px; right: 50%; width: 100%; height: 3px; background: var(--c-hairline); }
+.nw-track li:first-child::before { display: none; }
+.nw-track li[data-done]::before { background: var(--sc, #7A5AF0); }
+.nw-track i { position: relative; display: block; width: 17px; height: 17px; margin: 0 auto 5px; border-radius: 50%; border: 3px solid var(--c-hairline); background: var(--c-paper-card); box-sizing: border-box; }
+.nw-track li[data-done] i { border-color: var(--sc, #7A5AF0); background: var(--sc, #7A5AF0); }
+.nw-track li[aria-current] { color: var(--c-ink); font-weight: 700; }
+.nw-track span { display: block; padding: 0 3px; }
+.nw-plan .nw-seen, .nw-seen { font-size: 13.5px; }
+.nw-go { display: inline-flex; align-items: center; min-height: 32px; font-size: 14px; font-weight: 600; color: var(--c-brand); }
+.nw-ask { margin: 24px 0 0; }
+
+@media (max-width: 800px) {
+  .nw-big { grid-template-columns: 1fr; }
+  .nw-story[data-lead] { grid-row: auto; }
+  .nw-story[data-lead] h3 { font-size: 23px; }
+}
+@media (max-width: 640px) {
+  .nw-views button { padding: 10px 12px; }
+  .nw-views button span { display: none; }
+  .nw-senate { padding: 16px; }
+  .nw-houses { grid-template-columns: 1fr; gap: 10px; }
+  .nw-arrow { transform: rotate(90deg); }
+  .nw-list li { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .nw-seats i { animation: none; } }
+/* Larger text zooms the page, but a media query still sees the whole screen, so the same changes are made at wider widths. */
+@media (max-width: 920px) {
+  html[data-text-size="1"] .nw-big { grid-template-columns: 1fr; }
+  html[data-text-size="1"] .nw-story[data-lead] { grid-row: auto; }
+}
+@media (max-width: 1040px) {
+  html[data-text-size="2"] .nw-big { grid-template-columns: 1fr; }
+  html[data-text-size="2"] .nw-story[data-lead] { grid-row: auto; }
+}
+@media (max-width: 736px) {
+  html[data-text-size="1"] .nw-houses { grid-template-columns: 1fr; gap: 10px; }
+  html[data-text-size="1"] .nw-arrow { transform: rotate(90deg); }
+  html[data-text-size="1"] .nw-list li { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (max-width: 832px) {
+  html[data-text-size="2"] .nw-houses { grid-template-columns: 1fr; gap: 10px; }
+  html[data-text-size="2"] .nw-arrow { transform: rotate(90deg); }
+  html[data-text-size="2"] .nw-list li { grid-template-columns: 1fr; gap: 2px; }
+}

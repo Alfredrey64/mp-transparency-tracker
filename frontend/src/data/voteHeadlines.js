@@ -20,6 +20,16 @@ const MP = "A backbench MP";
 const SNP = "The SNP";
 
 export const COMMONS_LINES = {
+  2537: [GOV, "Back the plan to spend nearly £300bn on defence over four years, 3% of GDP by 2030 and £500m of air defence aid for Ukraine"],
+  2536: [CON, "Call for defence spending of 3% of GDP by 2030, and for private investment not to count towards the 3.5% NATO target"],
+  2535: [CON, "Make the review of airport drop-off charges look at how public transport targets have affected them"],
+  2534: [CON, "Require ministers to weigh growth, investment and costs to airlines and airports when making new air passenger rules"],
+  2533: [LD, "Require a passengers’ charter for air travel covering value, service, seating, punctuality and reliability"],
+  2532: [LD, "Set up an independent ombudsman for air travel, paid for by a levy on aircraft operators and airports"],
+  2531: ["A Reform UK MP", "Let in a bill to set up a national register of properties used for asylum accommodation"],
+  2530: [LD, "Require automatic toll refunds for drivers badly delayed by roadworks"],
+  2529: [CON, "Limit the new toll-funded road model to the Lower Thames Crossing"],
+  2528: [CON, "Bar toll road licence holders from ruling out diesel machinery unless they show a strong value-for-money case"],
   2526: [CON, "Call for the BBC to be reformed before its funding is settled, and against extending the TV licence to streaming services"],
   2525: [CON, "Keep the Year 6 grammar, punctuation and spelling test compulsory, rather than end that in the curriculum review"],
   2524: [GOV, "Set up a body to negotiate pay, conditions and training for adult social care workers in England"],

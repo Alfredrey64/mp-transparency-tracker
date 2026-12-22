@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { MOMENTS, PARTS } from "../../data/watchingMoments";
 import { lowData } from "../../lib/lowData";
+import { useGlideHeight } from "../../lib/useGlideHeight";
 import CommonsStage from "./CommonsStage";
 import CommonsRecord from "./CommonsRecord";
 import data from "../../data/watchingExamples.json";
@@ -52,6 +53,8 @@ export default function CommonsPlayer() {
   const crop = useCrop();
   const moment = MOMENTS[at];
   const beat = useBeat(moment, run, onScreen, calm);
+  // Real examples differ in length, so there the words change height: the box glides to it, and what is below moves rather than jumps.
+  const glide = useGlideHeight(`${at}:${real}`, calm);
 
   useEffect(() => {
     const el = tv.current;
@@ -104,7 +107,7 @@ export default function CommonsPlayer() {
           <button type="button" aria-pressed={!real} onClick={() => { setReal(false); setRun((r) => r + 1); }}>The usual words</button>
           <button type="button" aria-pressed={real} onClick={() => { setReal(true); setRun((r) => r + 1); }}>Real, recent examples</button>
         </div>
-        <div className="wp-captions" data-real={real ? "1" : undefined} aria-live={playing ? "off" : "polite"}>
+        <div ref={glide} className="wp-captions" data-real={real ? "1" : undefined} aria-live={playing ? "off" : "polite"}>
           {MOMENTS.map((m, i) => (
             <div key={m.key} className="wp-caption" data-on={i === at ? "1" : undefined}>
               <p className="wp-heard">{m.heard}</p>

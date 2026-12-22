@@ -2,6 +2,10 @@
 // already has its words and does not pop in afterwards.
 export let pageGuideData = null;
 
+// Pages with a heading band and no box. Listed here, ahead of the words, so no space is held for a box that will never come: holding it and then taking it away made
+// these pages jump as they loaded. A test keeps this in step with data/pageGuides.js.
+export const NO_GUIDE = new Set(["start", "settings", "privacy", "terms", "accessibility", "whatsnew", "tax"]);
+
 export function loadPageGuides() {
   return import("../data/pageGuides").then((m) => { pageGuideData = m; return m; });
 }

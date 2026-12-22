@@ -32,9 +32,18 @@
 .mfl-labels button { display: block; width: 100%; min-height: 34px; margin: 0; padding: 1px 4px; border: 0; border-radius: 6px; background: none; text-align: left; cursor: pointer; }
 .mfl-labels button[aria-pressed="true"] { background: color-mix(in srgb, var(--c) 16%, transparent); }
 
+.mfl-units { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.mfl-units button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--c-hairline); background: var(--c-paper); color: var(--c-ink); font: 600 13px "Figures", "Public Sans", system-ui, sans-serif; cursor: pointer; }
+.mfl-units button[aria-pressed="true"] { border-color: var(--c-ink); background: var(--c-ink); color: var(--c-paper-card); }
+/* room for two lines is kept, so pointing at a ribbon never moves what is below */
+.mfl-told { min-height: 3em; margin: 14px 0 0; padding: 8px 14px; border-left: 6px solid var(--c-hairline); border-radius: 8px; background: var(--c-paper-sunk); font: 500 15px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); display: flow-root; }
+.mfl-told[data-on] { border-left-color: var(--c); }
+.mfl-labels[data-side="in"] button { text-align: right; }
+
 .mfl-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
 .mfl-foot p { margin: 0; font: 700 clamp(15px, 1.8vw, 19px)/1.3 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
 .mfl-foot button { min-height: 34px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--c-hairline); background: var(--c-paper); color: var(--c-ink); font: 600 13px "Public Sans", system-ui, sans-serif; cursor: pointer; }
 html[data-calm] .mfl * { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .mfl-dash { animation: none; } .mfl-flow, .mfl-labels li { transition: none; } }
-@media print { .mfl-foot button { display: none; } }
+@media (max-width: 640px) { .mfl-told { min-height: 6em; } }
+@media print { .mfl-foot button, .mfl-units { display: none; } }
