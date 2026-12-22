@@ -97,3 +97,11 @@ html[data-calm] .cl-tip { transition: none; transform: none; }
 :where([data-theme="dark"]) .cg-ico { color: color-mix(in srgb, var(--tc) 36%, var(--c-ink)); }
 :where([data-theme="dark"]) .cg-num small { color: color-mix(in srgb, var(--tc) 34%, var(--c-ink)); }
 :where([data-theme="dark"]) .cl-tip-lane { color: color-mix(in srgb, var(--tc) 32%, var(--c-ink)); }
+
+/* Each entry in "Every step, in order" opens a box saying what it was. */
+.cl-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; box-sizing: border-box; width: calc(100% + 8px); margin: 0 -8px; padding: 9px 8px; text-align: left; font: inherit; color: inherit; background: transparent; border: 0; border-radius: 10px; cursor: pointer; transition: background-color 0.16s var(--ease-out); }
+.cl-row:hover, .cl-row:focus-visible { background: color-mix(in srgb, var(--rc) 9%, var(--c-paper-card)); }
+.cl-row-main { min-width: 0; }
+.cl-what { flex: none; padding: 4px 11px; border-radius: 999px; font: 700 11.5px "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--rc) 55%, var(--c-ink)); border: 1px solid color-mix(in srgb, var(--rc) 45%, var(--c-hairline)); background: var(--c-paper-card); }
+.cl-row:hover .cl-what, .cl-row:focus-visible .cl-what { background: color-mix(in srgb, var(--rc) 16%, var(--c-paper-card)); }
+@media (max-width: 480px) { .cl-what { width: 9px; height: 9px; padding: 0; overflow: hidden; color: transparent; border: 0; border-top: 2.5px solid var(--rc); border-right: 2.5px solid var(--rc); border-radius: 0; background: none; rotate: 45deg; } .cl-row:hover .cl-what { background: none; } }

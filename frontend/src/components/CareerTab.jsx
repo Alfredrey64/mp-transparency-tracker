@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { YearsMeaning } from "./MpMeaning";
 import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, readable, TEXT_WIDTH } from "../theme";
@@ -11,6 +11,9 @@ import CareerGlance from "./CareerGlance";
 import CareerBands from "./CareerBands";
 import { useGo } from "./story/useGo";
 import { toCss } from "../lib/zoom";
+
+// The box that says what an entry was, and the committee record it reads, are fetched when first needed.
+const RolePopup = lazy(() => import("./RolePopup"));
 
 // The Career tab on a profile: how an MP's career has progressed. A short
 // story, headline figures, a swimlane chart of every spell (seats, parties,
@@ -58,7 +61,7 @@ function BarCard({ tip }) {
   );
 }
 
-function Swimlanes({ detail, now }) {
+function Swimlanes({ detail, now, onPick }) {
   const lanes = useMemo(() => buildLanes(detail, now), [detail, now]);
   const range = useMemo(() => chartRange(lanes, now), [lanes, now]);
   const ticks = useMemo(() => axisTicks(range), [range]);
@@ -120,8 +123,14 @@ function Swimlanes({ detail, now }) {
                     role="img" aria-label={tipText}
                     onPointerEnter={(e) => { if (e.pointerType === "mouse") open(e, item, lane, colour); }}
                     onPointerLeave={(e) => { if (e.pointerType === "mouse") setTip(null); }}
-                    onPointerUp={(e) => { if (e.pointerType !== "mouse") open(e, item, lane, colour); }}
+                    onClick={(e) => {
+                      setTip(null);
+                      const day = (t) => new Date(t).toISOString().slice(0, 10);
+                      const seat = lane.key === "seat";
+                      onPick({ kind: lane.key, title: seat ? `MP for ${item.label}` : item.label, name: item.label, sub: item.note || null, start: day(item.from), end: item.ongoing ? null : day(item.to) }, e.currentTarget);
+                    }}
                     style={{
+                      cursor: "pointer",
                       position: "absolute", left: pos(item.from), width: `${Math.max(widthPct, 0.5)}%`, top: item.row * ROW + 2, height: ROW - 6,
                       background: colour, color: textOn(colour), borderRadius: item.ongoing ? "4px 10px 10px 4px" : 4, padding: "0 6px", boxSizing: "border-box",
                       fontFamily: FONT_BODY, fontSize: 11, fontWeight: 600, lineHeight: `${ROW - 6}px`, overflow: "hidden", whiteSpace: "nowrap", textOverflow: "ellipsis",
@@ -158,7 +167,7 @@ function Swimlanes({ detail, now }) {
   );
 }
 
-function Log({ events, now }) {
+function Log({ events, now, onPick }) {
   const [hidden, setHidden] = useState(() => new Set());
   const [newestFirst, setNewestFirst] = useState(false);
   const counts = useMemo(() => {
@@ -220,18 +229,23 @@ function Log({ events, now }) {
               const k = kind(e.kind);
               const single = e.kind === "lost" || e.start === e.end;
               return (
-                <div key={`${e.kind}-${e.title}-${e.start}-${i}`} style={{ position: "relative", padding: "9px 0", borderBottom: i === g.items.length - 1 ? "none" : `1px solid ${COLORS.hairline}` }}>
+                <div key={`${e.kind}-${e.title}-${e.start}-${i}`} style={{ position: "relative", borderBottom: i === g.items.length - 1 ? "none" : `1px solid ${COLORS.hairline}` }}>
                   <span aria-hidden="true" style={{ position: "absolute", left: -23, top: 15, width: 10, height: 10, borderRadius: "50%", background: k.colour, border: `2px solid ${COLORS.paper}` }} />
-                  <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "2px 10px" }}>
+                  <button type="button" className="cl-row" style={{ "--rc": k.colour }} aria-haspopup="dialog" onClick={(ev) => onPick(e, ev.currentTarget)}>
+                  <span className="cl-row-main">
+                  <span style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "2px 10px" }}>
                     <span style={{ fontFamily: FONT_BODY, fontSize: 14.5, fontWeight: 600, color: COLORS.ink }}>{e.title}</span>
                     <span style={{ fontFamily: FONT_BODY, fontSize: 11, fontWeight: 700, color: readable(k.colour) }}>{k.label}</span>
-                  </div>
-                  {e.sub && <div style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft, marginTop: 1 }}>{e.sub}</div>}
-                  <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft, marginTop: 2 }}>
+                  </span>
+                  {e.sub && <span style={{ display: "block", fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft, marginTop: 1 }}>{e.sub}</span>}
+                  <span style={{ display: "block", fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft, marginTop: 2 }}>
                     {single ? monthYear(e.start) : `${monthYear(e.start)} to ${e.ongoing ? "now" : monthYear(e.end)}`}
                     {!single && ` · ${duration(e.start, e.end, now)}`}
                     {e.ongoing && !single && <strong style={{ color: COLORS.accentText }}> · current</strong>}
-                  </div>
+                  </span>
+                  </span>
+                  <span className="cl-what" aria-hidden="true">What is this?</span>
+                  </button>
                 </div>
               );
             })}
@@ -268,6 +282,12 @@ export default function CareerTab({ politician, house = "commons" }) {
   const summary = useMemo(() => (detail ? summarise(detail, now) : null), [detail, now]);
   const story = useMemo(() => (detail ? careerStory(politician.name, detail, now) : []), [detail, politician.name, now]);
   const events = useMemo(() => (detail ? buildEvents(detail) : []), [detail]);
+  const [picked, setPicked] = useState(null);
+  const fromRef = useRef(null);
+  const pick = (event, from) => {
+    fromRef.current = from;
+    setPicked(event);
+  };
 
   if (memberId == null || (!loading && !detail)) {
     return (
@@ -306,17 +326,17 @@ export default function CareerTab({ politician, house = "commons" }) {
         <section>
           <h2 style={{ fontFamily: FONT_DISPLAY, fontSize: 21, color: COLORS.ink, margin: "0 0 4px" }}>The career on one chart</h2>
           <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft, lineHeight: 1.55, margin: "0 0 12px", maxWidth: 640 }}>
-            <span className="cl-say-wide">Each bar is a spell in a seat, a party, a post or a committee. A rounded right end means it is still going. Point at a bar for its dates.</span>
+            <span className="cl-say-wide">Each bar is a spell in a seat, a party, a post or a committee. A rounded right end means it is still going. Point at a bar for its dates, or press it to see what it was.</span>
             <span className="cl-say-phone">When they held each kind of role. A filled stretch means they held at least one then; every one is named and dated in the list below.</span>
           </p>
-          <Swimlanes detail={detail} now={now} />
+          <Swimlanes detail={detail} now={now} onPick={pick} />
         </section>
       )}
 
       {hasAnything && (
         <section>
           <h2 style={{ fontFamily: FONT_DISPLAY, fontSize: 21, color: COLORS.ink, margin: "0 0 12px" }}>Every step, in order</h2>
-          <Log events={events} now={now} />
+          <Log events={events} now={now} onPick={pick} />
         </section>
       )}
 
@@ -324,6 +344,11 @@ export default function CareerTab({ politician, house = "commons" }) {
         From Parliament's Members API biography record. It lists the posts and committees Parliament has recorded, so informal or party-only roles may be missing, and dates can be a
         few days either side of an announcement.
       </p>
+      {picked && (
+        <Suspense fallback={null}>
+          <RolePopup event={picked} person={politician.name} now={now} onClose={() => setPicked(null)} returnFocusRef={fromRef} />
+        </Suspense>
+      )}
     </div>
   );
 }

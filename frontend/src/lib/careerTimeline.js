@@ -182,11 +182,11 @@ export function buildEvents(detail) {
 
   for (const [start, end] of detail.lords ?? []) add("lords", start, end, "Member of the House of Lords", null);
   for (const seat of mergeSeats(detail.s)) {
-    add("seat", seat.start, seat.end, `MP for ${seat.name}`, seat.elected ? `Elected ${seat.elected} time${seat.elected === 1 ? "" : "s"} in this spell` : null);
+    add("seat", seat.start, seat.end, `MP for ${seat.name}`, seat.elected ? `Elected ${seat.elected} time${seat.elected === 1 ? "" : "s"} in this spell` : null, { name: seat.name });
   }
   detail.p.forEach(([party, start, end], i) => {
     const prev = detail.p[i - 1];
-    add("party", start, end, i === 0 ? `Joined ${party}` : party === "Independent" ? "Became an independent" : `Became ${party}`, prev ? `Previously ${prev[0]}` : null);
+    add("party", start, end, i === 0 ? `Joined ${party}` : party === "Independent" ? "Became an independent" : `Became ${party}`, prev ? `Previously ${prev[0]}` : null, { name: party });
   });
   for (const [post, dept, start, end] of detail.g) add("gov", start, end, post, dept);
   for (const [post, dept, start, end] of detail.o) add("opp", start, end, post, dept);
