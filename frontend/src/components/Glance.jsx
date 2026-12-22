@@ -52,16 +52,17 @@ export function StackBar({ items, label }) {
 
 // Columns by year. `years` is [{ year, parts: [{ label, value, colour }] }]: one part per column for a single series, several to stack.
 export function YearColumns({ years, label, height = 150 }) {
-  const slim = years.length <= 6;
+  // every year takes an equal share of the box; a handful of years get more air between them
+  const gap = years.length <= 6 ? "clamp(10px, 3vw, 28px)" : "clamp(3px, 1vw, 8px)";
   const top = Math.max(...years.map((y) => total(y.parts)), 1);
   const keys = [...new Map(years.flatMap((y) => y.parts).map((p) => [p.label, p.colour])).entries()];
   return (
     <div>
-      <div role="img" aria-label={label} style={{ display: "flex", alignItems: "flex-end", gap: "clamp(3px, 1vw, 8px)", height, paddingTop: 18 }}>
+      <div role="img" aria-label={label} style={{ display: "flex", alignItems: "flex-end", gap, height, paddingTop: 18 }}>
         {years.map((y, i) => {
           const sum = total(y.parts);
           return (
-            <div key={y.year} title={`${y.year}: ${sum}`} style={{ flex: slim ? "0 1 110px" : "1 1 0", minWidth: 0, height: "100%", display: "flex", flexDirection: "column", justifyContent: "flex-end", alignItems: "center" }}>
+            <div key={y.year} title={`${y.year}: ${sum}`} style={{ flex: "1 1 0", minWidth: 0, height: "100%", display: "flex", flexDirection: "column", justifyContent: "flex-end", alignItems: "center" }}>
               <span style={{ font: `700 12px/1 ${FONT_BODY}`, color: COLORS.inkSoft, marginBottom: 4, fontVariantNumeric: "tabular-nums" }}>{sum}</span>
               <div className="col-grow" style={{ width: "100%", height: `${(sum / top) * 100}%`, minHeight: 3, display: "flex", flexDirection: "column-reverse", gap: 1, borderRadius: "5px 5px 2px 2px", overflow: "hidden", "--rv-d": `${i * 45}ms` }}>
                 {y.parts.map((p) => <span key={p.label} style={{ flex: `${p.value} 1 0`, background: p.colour }} />)}
@@ -70,8 +71,8 @@ export function YearColumns({ years, label, height = 150 }) {
           );
         })}
       </div>
-      <div aria-hidden="true" style={{ display: "flex", gap: "clamp(3px, 1vw, 8px)", marginTop: 6, borderTop: `1px solid ${COLORS.hairline}`, paddingTop: 6 }}>
-        {years.map((y) => <span key={y.year} style={{ flex: slim ? "0 1 110px" : "1 1 0", minWidth: 0, textAlign: "center", font: `600 11.5px/1 ${FONT_BODY}`, color: COLORS.inkSoft }}>{years.length > 9 ? `’${String(y.year).slice(-2)}` : y.year}</span>)}
+      <div aria-hidden="true" style={{ display: "flex", gap, marginTop: 6, borderTop: `1px solid ${COLORS.hairline}`, paddingTop: 6 }}>
+        {years.map((y) => <span key={y.year} style={{ flex: "1 1 0", minWidth: 0, textAlign: "center", font: `600 11.5px/1 ${FONT_BODY}`, color: COLORS.inkSoft }}>{years.length > 9 ? `’${String(y.year).slice(-2)}` : y.year}</span>)}
       </div>
       {keys.length > 1 && (
         <ul style={{ listStyle: "none", margin: "12px 0 0", padding: 0, display: "flex", flexWrap: "wrap", gap: "6px 18px", fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft }}>
