@@ -14,6 +14,7 @@ export function rankOf(role) {
 // department's head is the one whose job is the department's own, so within a rank the lower number here leads. Without it, whoever came first in the list led.
 function within(role) {
   const r = String(role ?? "");
+  if (/deputy chief whip/i.test(r)) return 6;
   if (/chief secretary to the treasury|attorney general|chief whip|leader of the house/i.test(r)) return 5;
   if (/lord chancellor|chancellor of the duchy/i.test(r)) return 2;
   return 0;

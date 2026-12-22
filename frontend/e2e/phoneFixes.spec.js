@@ -54,21 +54,22 @@ test("How Parliament works keeps the scrolling line on a wide screen", async ({ 
   await ctx.close();
 });
 
-test("the Cabinet chart on a phone is a two-column grid of departments", async ({ page }) => {
-  const rows = ["Prime Minister", "Chancellor of the Exchequer", "Home Secretary", "Secretary of State for Health and Social Care", "Secretary of State for Education", "Secretary of State for Transport"]
-    .map((cabinet_role, id) => ({ id, name: `Person ${id}`, party: "Labour", party_colour: "C8102E", constituency: "X", thumbnail_url: null, cabinet_role, cabinet_role_start_date: "2024-07-05", biography: null }));
+test("the Cabinet table on a phone seats every department and shows one team at a time", async ({ page }) => {
+  const rows = ["Prime Minister", "Chancellor of the Exchequer", "Home Secretary", "Secretary of State for Health and Social Care", "Secretary of State for Education", "Secretary of State for Defence", "Foreign Secretary", "Minister of State (Ministry of Defence)"]
+    .map((cabinet_role, id) => ({ id, name: `Person Number${id}`, party: "Labour", party_colour: "C8102E", constituency: "X", thumbnail_url: null, cabinet_role, cabinet_role_start_date: "2024-07-05", biography: null }));
   await page.route("**/127.0.0.1:54321/**", (r) => (r.request().url().includes("politicians")
     ? r.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(rows) })
     : r.abort()));
   await page.goto("/cabinet");
-  const grid = page.locator(".cab-grid");
-  await expect(grid).toBeVisible({ timeout: 15000 });
-  const boxes = await grid.locator(".cab-node").evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return { top: Math.round(r.top + scrollY), left: Math.round(r.left), width: Math.round(r.width) }; }));
-  expect(boxes.length).toBeGreaterThan(3);
-  expect(boxes[1].top, "the first two departments share a row").toBe(boxes[0].top);
-  expect(boxes[2].top, "the third starts the next row").toBeGreaterThan(boxes[0].top + 50);
-  expect(boxes[0].width, "two to a row").toBeLessThan(200);
-  expect(await page.locator(".cab-chart").evaluate((c) => c.scrollWidth <= c.clientWidth + 1), "nothing wider than the chart").toBe(true);
+  const table = page.locator(".cab-chart");
+  await expect(table.locator(".ct-seat")).toHaveCount(7, { timeout: 15000 });
+  await expect(table.locator(".ct-panel h3")).toHaveText("Person Number0");
+  await table.getByRole("button", { name: /^Foreign/ }).click();
+  await expect(table.locator(".ct-panel h3")).toHaveText("Person Number6");
+  await expect(table.locator(".ct-person"), "the Defence minister does not work for the Foreign Secretary").toHaveCount(0);
+  await table.getByRole("button", { name: /^Defence/ }).click();
+  await expect(table.locator(".ct-person")).toHaveText(["Person Number7"]);
+  expect(await table.evaluate((c) => c.scrollWidth <= c.clientWidth + 1), "nothing wider than the table").toBe(true);
 });
 
 for (const [name, size] of [["a phone", { width: 390, height: 844 }], ["a desktop", { width: 1280, height: 900 }]]) {

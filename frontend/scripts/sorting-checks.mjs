@@ -3,7 +3,7 @@
 import { billKey, categoriseBill } from "../src/lib/bills.js";
 import { explainDivision } from "../src/lib/divisionExplainer.js";
 import { committeeColour } from "../src/lib/committeeColour.js";
-import { inferArea } from "../src/lib/cabinetArea.js";
+import { departmentOf } from "../src/lib/cabinetSeats.js";
 import { mpGiftKind, partyGiftKind } from "../src/lib/giftPurpose.js";
 
 // A donor spelt two ways ("J C Bamford" and "JC Bamford Excavators Ltd") must count once, so spaces, punctuation and company endings are dropped.
@@ -61,7 +61,7 @@ export function sortingFindings({ bills = [], reviewedBills: ledger = {}, standa
 
   const plain = committeeColour("");
   const greyCommittees = unique(committees.filter((n) => committeeColour(n) === plain && !(reviewed.committeesWithoutSubject ?? []).includes(n)));
-  const looseOffices = unique(offices.filter((o) => inferArea(o) === "Other Cabinet Roles" && !(reviewed.officesWithoutDepartment ?? []).includes(o)));
+  const looseOffices = unique(offices.filter((o) => departmentOf(o).key === "other" && !(reviewed.officesWithoutDepartment ?? []).includes(o)));
   const newKinds = unique([
     ...categories.filter((c) => c && mpGiftKind(c).key === "other" && !/^Miscellaneous/i.test(c)),
     ...donationTypes.filter((t) => t && partyGiftKind(t).key === "party-other"),
@@ -77,7 +77,7 @@ export function sortingFindings({ bills = [], reviewedBills: ledger = {}, standa
     ...finding("Votes the site cannot explain", unknownVotes, "Add the kind of vote to src/lib/divisionExplainer.js with a test using the real title. Check which way round Aye points."),
     ...finding("Large donors with no industry", blankDonors, "Each has given 50,000 pounds or more across the two registers and shows as Other. Look up what the business does; if a published account says, add it to pipeline/donors/donorIndustriesChecked.js with the page as evidence. If it is a campaign, think tank or holding vehicle with no trade, add its name to donorsWithoutIndustry in scripts/reviewed-sorting.json."),
     ...finding("Committees with no subject colour", greyCommittees, "Add a word to src/lib/committeeColour.js, or list the committee in scripts/reviewed-sorting.json if it has no one subject."),
-    ...finding("Ministerial offices with no department", looseOffices, "Add a rule to src/lib/cabinetArea.js, or list the office in scripts/reviewed-sorting.json."),
+    ...finding("Ministerial offices with no department", looseOffices, "Add a rule to src/lib/cabinetSeats.js, or list the office in scripts/reviewed-sorting.json."),
     ...finding("New kinds of register entry or donation", newKinds, "Name each one in src/lib/giftPurpose.js."),
   ];
 }
