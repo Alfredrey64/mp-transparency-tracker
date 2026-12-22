@@ -92,6 +92,17 @@
     ],
     "companyType": "ltd"
   },
+  "Actia ACP Holdings Limited": {
+    "sector": "Other / Uncategorised",
+    "source": "companies-house",
+    "companyName": "ACTIA ACP HOLDINGS LIMITED",
+    "companyNumber": "16799748",
+    "sicCode": "64209",
+    "sicCodes": [
+      "64209"
+    ],
+    "companyType": "ltd"
+  },
   "ADAM MANAGEMENT HOLDINGS LTD": {
     "sector": "Business & Professional Services",
     "source": "companies-house-crn",
@@ -886,6 +897,17 @@
     ],
     "companyType": "ltd"
   },
+  "Brentford FC Limited": {
+    "sector": "Hospitality, Arts & Sport",
+    "source": "companies-house-crn",
+    "companyName": "BRENTFORD FC LIMITED",
+    "companyNumber": "03642327",
+    "sicCode": "93120",
+    "sicCodes": [
+      "93120"
+    ],
+    "companyType": "ltd"
+  },
   "Brevan Howard": {
     "sector": "Finance & Banking",
     "source": "register-description",
@@ -1135,7 +1157,7 @@
     "companyType": "llp",
     "described": "Global Macro Hedge Fund"
   },
-  "Ceftus Ltd": {
+  "CEFTUS": {
     "sector": "Other / Uncategorised",
     "source": "companies-house-crn",
     "companyName": "CEFTUS LTD",
@@ -1729,6 +1751,17 @@
     ],
     "companyType": "ltd"
   },
+  "Diversity Umbrella Limited": {
+    "sector": "Other / Uncategorised",
+    "source": "companies-house-crn",
+    "companyName": "DIVERSITY UMBRELLA LTD",
+    "companyNumber": "13534335",
+    "sicCode": "96090",
+    "sicCodes": [
+      "96090"
+    ],
+    "companyType": "ltd"
+  },
   "Dods Group Ltd": {
     "sector": "Media & Publishing",
     "source": "companies-house",
@@ -1826,6 +1859,18 @@
     "sicCodes": [
       "68209",
       "70100"
+    ],
+    "companyType": "ltd"
+  },
+  "E.ON UK Ltd": {
+    "sector": "Energy & Oil/Gas",
+    "source": "companies-house-crn",
+    "companyName": "E.ON UK LIMITED",
+    "companyNumber": "02366970",
+    "sicCode": "35110",
+    "sicCodes": [
+      "35110",
+      "64209"
     ],
     "companyType": "ltd"
   },
@@ -2112,6 +2157,18 @@
     "sicCode": "47910",
     "sicCodes": [
       "47910"
+    ],
+    "companyType": "ltd"
+  },
+  "Farmpoint Limited": {
+    "sector": "Other / Uncategorised",
+    "source": "companies-house-crn",
+    "companyName": "FARMPOINT LIMITED",
+    "companyNumber": "03473738",
+    "sicCode": "01470",
+    "sicCodes": [
+      "01470",
+      "68209"
     ],
     "companyType": "ltd"
   },
@@ -3221,6 +3278,17 @@
     "sector": "Chemicals & Manufacturing",
     "source": "checked-by-hand",
     "evidence": "https://en.wikipedia.org/wiki/JCB_(company)"
+  },
+  "J Marr Limited": {
+    "sector": "Other / Uncategorised",
+    "source": "companies-house-crn",
+    "companyName": "J. MARR LIMITED",
+    "companyNumber": "00073874",
+    "sicCode": "70100",
+    "sicCodes": [
+      "70100"
+    ],
+    "companyType": "ltd"
   },
   "J. T. LEAVESLEY (ALREWAS) LIMITED": {
     "sector": "Other / Uncategorised",
@@ -4454,6 +4522,18 @@
     ],
     "companyType": "ltd"
   },
+  "Orange Aero Limited": {
+    "sector": "Retail & Wholesale",
+    "source": "companies-house-crn",
+    "companyName": "ORANGE AERO LIMITED",
+    "companyNumber": "02990055",
+    "sicCode": "46180",
+    "sicCodes": [
+      "46180",
+      "82990"
+    ],
+    "companyType": "ltd"
+  },
   "Orion Publishing Group LTD": {
     "sector": "Media & Publishing",
     "source": "companies-house",
@@ -5605,6 +5685,17 @@
     "companyNumber": "01471066",
     "companyName": "Sony Music Entertainment UK"
   },
+  "Southbank Centre": {
+    "sector": "Other / Uncategorised",
+    "source": "companies-house-crn",
+    "companyName": "SOUTHBANK CENTRE LIMITED",
+    "companyNumber": "02238415",
+    "sicCode": "90040",
+    "sicCodes": [
+      "90040"
+    ],
+    "companyType": "private-limited-guarant-nsc"
+  },
   "Southwark Cathedral": {
     "sector": "Other / Uncategorised",
     "source": "companies-house-crn",
@@ -5638,6 +5729,18 @@
     "sector": "Energy & Oil/Gas",
     "source": "register-description",
     "described": "Space Based Solar Power"
+  },
+  "Speakers Corner (London) Ltd": {
+    "sector": "Retail & Wholesale",
+    "source": "companies-house",
+    "companyName": "SPEAKERS CORNER (LONDON) LIMITED",
+    "companyNumber": "06763241",
+    "sicCode": "47990",
+    "sicCodes": [
+      "47990",
+      "96090"
+    ],
+    "companyType": "ltd"
   },
   "Speaking Office Limited": {
     "sector": "Other / Uncategorised",
@@ -5987,6 +6090,17 @@
     ],
     "companyType": "ltd"
   },
+  "The Association of the British Pharmaceutical Industry": {
+    "sector": "Other / Uncategorised",
+    "source": "companies-house-crn",
+    "companyName": "THE ASSOCIATION OF THE BRITISH PHARMACEUTICAL INDUSTRY",
+    "companyNumber": "09826787",
+    "sicCode": "94110",
+    "sicCodes": [
+      "94110"
+    ],
+    "companyType": "private-limited-guarant-nsc-limited-exemption"
+  },
   "THE BATEMAN BROWN TRUSTEES LIMITED": {
     "sector": "Other / Uncategorised",
     "source": "companies-house-crn",
@@ -6185,6 +6299,17 @@
     ],
     "companyType": "private-limited-guarant-nsc-limited-exemption"
   },
+  "The Lions Prep Limited": {
+    "sector": "Agriculture & Food",
+    "source": "companies-house-crn",
+    "companyName": "THE LIONS PREP LTD",
+    "companyNumber": "10540589",
+    "sicCode": "10850",
+    "sicCodes": [
+      "10850"
+    ],
+    "companyType": "ltd"
+  },
   "The London Standard": {
     "sector": "Media & Publishing",
     "source": "register-description",
@@ -6240,6 +6365,17 @@
     "sicCode": "93199",
     "sicCodes": [
       "93199"
+    ],
+    "companyType": "ltd"
+  },
+  "The Random House Group Limited": {
+    "sector": "Media & Publishing",
+    "source": "companies-house",
+    "companyName": "THE RANDOM HOUSE GROUP LIMITED",
+    "companyNumber": "00954009",
+    "sicCode": "58110",
+    "sicCodes": [
+      "58110"
     ],
     "companyType": "ltd"
   },
@@ -6305,6 +6441,17 @@
       "58130"
     ],
     "companyType": "ltd"
+  },
+  "The Sustainable Markets Initiative Ltd": {
+    "sector": "Other / Uncategorised",
+    "source": "companies-house",
+    "companyName": "SUSTAINABLE MARKETS INITIATIVE LIMITED",
+    "companyNumber": "14752095",
+    "sicCode": "82990",
+    "sicCodes": [
+      "82990"
+    ],
+    "companyType": "private-limited-guarant-nsc"
   },
   "The Telegraph": {
     "sector": "Media & Publishing",
