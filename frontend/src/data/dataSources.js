@@ -46,7 +46,6 @@ export const DAILY = [
   ["parliament", "Early day motions MPs signed", row("Early day motions each MP signed", ["UK Parliament early day motions", "https://edm.parliament.uk/"])],
   ["parliament", "MP activity", row("Each MP's recent activity", HANSARD)],
   ["parliament", "The newest Budget or fiscal statement", row("Which Budget is the latest, so older pictures of one say so", ["GOV.UK: HM Treasury", "https://www.gov.uk/government/organisations/hm-treasury"])],
-  ["parliament", "Real examples on Watching Parliament", row("Recent real questions, points of order and votes", HANSARD)],
   ["parliament", "How often MPs speak (Hansard)", row("How often each MP speaks", HANSARD)],
   ["parliament", "MP careers (terms, posts, party changes)", row("MPs' careers", MEMBERS)],
   ["parliament", "Former MPs", row("MPs who have left", MEMBERS)],

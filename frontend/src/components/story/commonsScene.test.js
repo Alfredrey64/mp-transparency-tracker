@@ -49,6 +49,16 @@ describe("the picture of the Commons", () => {
     }
   });
 
+  it("has the Serjeant lead on the bench side, so the two never cross", () => {
+    for (let beat = 0; beat <= SEATED_AT; beat += 1) {
+      const { speaker, serjeant } = scene("prayers", beat).walkers;
+      // side by side they keep their sides; once the Speaker has gone past, they are well apart in depth instead
+      if (speaker.z - serjeant.z < 3) expect(serjeant.x, `beat ${beat}`).toBeLessThan(speaker.x);
+      // and neither walks into the government front bench, whose inner edge is 2.15 from the middle
+      if (speaker.z < 13) for (const p of [speaker, serjeant]) expect(p.x - 0.29, `beat ${beat}`).toBeGreaterThanOrEqual(-2.15);
+    }
+  });
+
   it("takes the Speaker up the stairs a step at a time, with no floating from the floor to the chair", () => {
     let height = 0;
     for (let beat = 0; beat <= SEATED_AT; beat += 1) {

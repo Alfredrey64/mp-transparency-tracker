@@ -43,7 +43,7 @@ function Person({ spot, up, kind, gone, ring, noise, marks, lit, dim, walk, arm,
             {kind === "speaker" && <path className="wp-collar" d="M-.1-.63 0-.4.1-.63Z" />}
             {arm && <path className="wp-arm" d="M.22-.46 .52-.92" />}
             <circle className="wp-head" cy="-.82" r=".17" />
-            {carry && <g className="wp-carried"><path d="M-.2-.3 .42-1.2" /><circle cx=".44" cy="-1.23" r=".1" /></g>}
+            {carry && <g className="wp-carried"><path d="M.21-.22V-1" /><circle cx=".21" cy="-1.06" r=".075" /></g>}
             {marks && <path className="wp-noise" d="M-.27-1.05-.42-1.2M0-1.1V-1.32M.27-1.05.42-1.2" />}
           </g>
         </g>
@@ -52,13 +52,14 @@ function Person({ spot, up, kind, gone, ring, noise, marks, lit, dim, walk, arm,
   );
 }
 
+// Each name points at the thing itself: the dot under its card (or to its left, for the two in the middle of the picture) sits on these spots.
 const LABELS = [
-  { text: "The Speaker", at: [0, 4.3, 15.6] },
-  { text: "Government", at: [-4.1, 3.2, 9] },
-  { text: "Opposition", at: [4.1, 3.2, 9] },
-  { text: "Clerks", at: [-1.7, 1.1, 13.8] },
-  { text: "Despatch boxes", at: [0, 0.3, 10.4] },
-  { text: "Red line", at: [-1.7, 0, 6.9] },
+  { text: "The Speaker", at: [0, 3.75, 15.6] },
+  { text: "Government", at: [-3.5, 2.5, 9.6], tone: "g" },
+  { text: "Opposition", at: [3.5, 2.5, 9.6], tone: "o" },
+  { text: "Clerks", at: [0.6, 1.15, 13.9], beside: true },
+  { text: "Despatch boxes", at: [0.6, 1, 10.2], beside: true },
+  { text: "Red line", at: [-1.75, 0, 7], tone: "red" },
 ];
 
 // Percent of the picture, so that words laid over it stay with what they name at any size and wherever the camera is. `crop` is the left edge and width of the part shown.
@@ -69,15 +70,23 @@ function place(point, crop, cam) {
   const [left, top] = spotOn(point, crop, cam);
   return { left: `${Math.min(84, Math.max(16, left))}%`, top: `${Math.max(9, top)}%` };
 }
+// A card that stands above its spot needs its own height of picture above it, however small the picture is.
+const roomFor = (at) => ({ left: at.left, top: `max(${at.top}, 46px)` });
+
 // A bubble sits the same share of the way along itself as it is along the picture (--p), so it can never run off either side and its tail still points at the speaker.
-// It is also kept far enough down to fit: further for words long enough to take two lines on a narrow screen.
-function bubbleAt(point, words, crop, cam) {
+// It is also kept far enough down to fit: further the more lines its words are likely to take. The Speaker sits high in the picture, so on a narrow screen anything longer
+// than one line hangs below them instead (`under` is the spot at their feet), rather than covering them.
+function bubbleAt(point, words, note, crop, cam, under) {
   const [left, top] = spotOn(point, crop, cam);
-  const room = crop.w < VIEW.w && words.length > 24 ? "4.8em" : "3.4em";
-  return { "--p": `${Math.min(94, Math.max(6, left)).toFixed(1)}%`, top: `max(${top.toFixed(1)}%, ${room})` };
+  const narrow = crop.w < VIEW.w;
+  const perLine = narrow ? 24 : 32;
+  const lines = Math.max(words ? 1 : 0, Math.ceil(words.length / perLine)) + (note ? Math.ceil(note.length / perLine) : 0);
+  const p = `${Math.min(94, Math.max(6, left)).toFixed(1)}%`;
+  if (under && narrow && lines > 1) return { below: true, style: { "--p": p, top: `${spotOn(under, crop, cam)[1].toFixed(1)}%` } };
+  return { below: false, style: { "--p": p, top: `max(${top.toFixed(1)}%, ${(lines * 1.3 + 1.9).toFixed(1)}em)` } };
 }
 
-// `record` is undefined for the usual words; in real examples it is this moment's entry from the record, or null if there is none.
+// `record` is undefined for the usual words; in real examples it is this moment's entry from the record.
 export default function CommonsStage({ moment, beat, run, crop, active, calm, record }) {
   // The vote is drawn from above instead: see VotePlan.
   if (moment.key in STAGES) {
@@ -89,12 +98,13 @@ export default function CommonsStage({ moment, beat, run, crop, active, calm, re
   }
   const s = scene(moment.key, beat);
   const cam = camera(s.cam, crop);
-  const usual = moment.beats[beat]?.say ?? [];
-  const say = record ? realSay(moment, beat, record) : usual;
+  // The usual words are [who, words]; a real example's are quoted words, our own note on them, or both.
+  const say = record ? realSay(beat, record) : (moment.beats[beat]?.say ?? []).map(([as, words]) => ({ as, words, plain: true }));
   const mace = project(0, 0.95, 9.2);
   // While an MP has the floor, they are outlined and everyone else is dimmed, so it is plain who is talking.
-  const talking = new Set(say.map(([who]) => s.actors[who]).filter(Boolean));
+  const talking = new Set(say.map((b) => s.actors[b.as]).filter(Boolean));
   const bright = talking.size > 0 ? talking : s.focus;
+  const clerks = <g key="clerks">{[-0.45, 0, 0.45].map((x) => <Person key={x} spot={{ x, y: 0.45, z: 13.9 }} kind="clerk" />)}</g>;
   return (
     <div className="wp-screen" data-moment={moment.key} data-beat={beat} data-off={s.off ? "1" : undefined}>
       <svg viewBox={`${crop.x} 0 ${crop.w} ${VIEW.h}`} role="img" aria-label="A drawing of the House of Commons Chamber from the far end to the Speaker’s chair: green benches facing each other, government MPs on the left, opposition MPs on the right, and the Table between them.">
@@ -130,7 +140,7 @@ export default function CommonsStage({ moment, beat, run, crop, active, calm, re
           <Quad c="wp-chair-back" p={[[-0.6, 1.9, 15.7], [-0.6, 3.1, 15.7], [0.6, 3.1, 15.7], [0.6, 1.9, 15.7]]} />
           {moment.key === "order" && beat >= 1 && [0, 1, 2].map((i) => { const [cx, cy] = project(0, 2.5, 15.6); return <circle key={i} className="wp-wave" cx={cx} cy={cy} r="26" style={{ "--i": i }} />; })}
           {!s.walkers && <Person key="speaker" spot={CHAIR} up={s.speakerUp} arm={s.speakerArm} kind="speaker" />}
-          {[-0.45, 0, 0.45].map((x) => <Person key={x} spot={{ x, y: 0.45, z: 13.9 }} kind="clerk" />)}
+          {!s.walkers && clerks}
           <g>
             <Quad c="wp-table" p={[[-0.78, 0.85, 8.8], [0.78, 0.85, 8.8], [0.78, 0.85, 13.2], [-0.78, 0.85, 13.2]]} />
             <Quad c="wp-table-front" p={[[-0.78, 0, 8.8], [0.78, 0, 8.8], [0.78, 0.85, 8.8], [-0.78, 0.85, 8.8]]} />
@@ -149,23 +159,33 @@ export default function CommonsStage({ moment, beat, run, crop, active, calm, re
           )))}
           {Array.from({ length: s.tellers }, (_, i) => <Person key={i} spot={tellerSpot(i)} up kind={i >= 2 ? "winner" : "teller"} delay={i * 120} />)}
           {s.walkers && (
-            // Drawn last, in front of the Table, and afresh each time the moment is played, so they always come in from the near end.
+            // Drawn in front of the Table, and afresh each time the moment is played, so they always come in from the near end.
             <g key={run} className="wp-procession" style={{ "--leg": `${s.walkers.leg}s` }} data-climb={s.walkers.climbing ? "1" : undefined}>
               <Person spot={s.walkers.serjeant} up walk={!s.walkers.arrived} gone={false} carry={!s.walkers.arrived} dim={false} kind="clerk" />
               <Person spot={s.walkers.speaker} up walk={!s.walkers.arrived} kind="speaker" />
             </g>
           )}
+          {/* While they walk, the clerks are drawn after them: the clerks sit nearer the camera than the stairs, and nothing on the way up to the Table passes in front of them. */}
+          {s.walkers && clerks}
         </g>
         <rect className="wp-vignette" x={crop.x} y="0" width={crop.w} height={VIEW.h} fill="url(#wp-vignette)" />
       </svg>
-      {moment.key === "room" && LABELS.map((l) => <span key={l.text} className="wp-label" style={place(project(...l.at), crop, cam)}>{l.text}</span>)}
+      {moment.key === "room" && LABELS.map((l, i) => <span key={l.text} className="wp-call" data-tone={l.tone} data-beside={l.beside ? "1" : undefined} style={{ ...roomFor(place(project(...l.at), crop, cam)), "--i": i }}><i aria-hidden="true" />{l.text}</span>)}
       {s.note && <span className="wp-label" data-note="1" style={place(anchor(s.note.id, s), crop, cam)}>{s.note.text}</span>}
-      {say.map(([who, words], i) => (
-        <span key={`${beat}-${who}`} className="wp-bubble" data-who={who} style={{ ...bubbleAt(anchor(who, s), words, crop, cam), "--i": i }}>{words}</span>
-      ))}
+      {say.map((b, i) => {
+        const under = b.as === "speaker" ? project(s.speakerAt.x, s.speakerAt.y - 0.15, s.speakerAt.z) : null;
+        const at = bubbleAt(anchor(b.as, s), b.words ?? "", b.note, crop, cam, under);
+        return (
+          <span key={`${beat}-${b.as}`} className="wp-bubble" data-who={b.as} data-below={at.below ? "1" : undefined} data-real={record ? "1" : undefined} style={{ ...at.style, "--i": i }}>
+            {b.words && (b.plain ? b.words : `“${b.words}”`)}
+            {b.note && <small>{b.note}</small>}
+          </span>
+        );
+      })}
+      {record?.tag && <p className="wp-cite" data-low={moment.key === "room" ? "1" : undefined}>{record.tag}</p>}
       {s.off && <div className="wp-offair"><b>Not broadcast</b><span>Prayers are held in private</span></div>}
       {moment.key === "bobbing" && (beat === 1 || beat === 3) && <span className="wp-tag" data-at="tc">Only MPs who want to speak stand up</span>}
-      {moment.key === "pmqs" && <span className="wp-tag" data-at="bl">Leader of the Opposition: {beat >= 2 ? 2 : 1} of 6</span>}
+      {moment.key === "pmqs" && !record && <span className="wp-tag" data-at="bl">Leader of the Opposition: {beat >= 2 ? 2 : 1} of 6</span>}
       {moment.key === "result" && beat >= 1 && <div className="wp-score"><span>Ayes <b>{record?.ayes ?? 312}</b></span><span>Noes <b>{record?.noes ?? 240}</b></span><small>{record ? `Real vote, ${longDate(record.date)}` : "Made-up numbers"}</small></div>}
     </div>
   );

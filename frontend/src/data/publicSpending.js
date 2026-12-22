@@ -56,8 +56,8 @@ export const CATEGORIES = [
     color: "#8A6D3B",
     summary: "Demand-led spending that isn't fixed in advance, outside welfare and debt interest.",
     detail:
-      "Mostly public sector pensions paid to retired teachers, NHS staff, civil servants and the armed forces, plus a number of smaller items that move with need rather than a fixed departmental budget.",
-    breakdown: ["Public sector pensions for retired teachers, NHS staff, civil servants and the armed forces", "Locally financed council spending", "A range of smaller demand-led items"],
+      "Mostly money councils raise and spend themselves, the wear and tear on public assets, VAT paid back to public bodies and a number of smaller items that move with need rather than a fixed departmental budget.",
+    breakdown: ["Spending councils pay for themselves", "Wear and tear on public assets (depreciation)", "VAT paid back to public bodies, pension schemes, environmental levies and smaller items"],
     didYouKnow: "Unlike departmental budgets, this spending isn't capped in advance. It's forecast, and can rise or fall depending on demand.",
   },
   {

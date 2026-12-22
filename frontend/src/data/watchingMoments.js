@@ -111,7 +111,7 @@ export const MOMENTS = [
     ],
   },
   {
-    key: "bells", part: "vote", label: "Bells ring", heard: "“Clear the lobby!” and bells", who: "The Speaker", hold: 14,
+    key: "bells", part: "vote", label: "A count is called", heard: "“Clear the lobby!” and bells", who: "The Speaker", hold: 14,
     means: [
       "The shouting has been challenged, so MPs will be counted. This is called a division. The lobbies the Speaker means are the two corridors beside the Chamber, where MPs are about to vote.",
       "Bells ring across the parliamentary buildings so that MPs elsewhere know to come. Two minutes later the Speaker puts the question again, and if it is still opposed, names four tellers to count.",
@@ -119,7 +119,7 @@ export const MOMENTS = [
     beats: [{ at: 0 }],
   },
   {
-    key: "lobbies", part: "vote", label: "MPs walk out", heard: "The chamber empties, and nothing seems to happen", who: null, hold: 16,
+    key: "lobbies", part: "vote", label: "Voting happens", heard: "The Chamber empties: MPs have gone to vote", who: null, hold: 16,
     means: [
       "MPs vote by leaving the Chamber through the aye lobby, on the Speaker’s right, or the no lobby on the other side. A pass reader records each name, and the tellers, usually whips, count them out.",
       "The doors are locked after about eight to ten minutes, and anyone too late does not vote. Walking through both lobbies is usually understood as abstaining.",
@@ -127,7 +127,7 @@ export const MOMENTS = [
     beats: [{ at: 0 }],
   },
   {
-    key: "result", part: "vote", label: "Four MPs at the Table", heard: "“So the ayes have it!”", who: "After the tellers read out the numbers", hold: 13,
+    key: "result", part: "vote", label: "The result is read out", heard: "“So the ayes have it!”", who: "After the tellers read out the numbers", hold: 13,
     means: [
       "The four tellers line up at the Table and read out the result.",
       "The tellers for the winning side stand on the Speaker’s left, on your right in this picture. So you can tell who won before a single number is read.",

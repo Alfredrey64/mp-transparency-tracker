@@ -40,19 +40,20 @@ test("Next and Back walk through the day, and playing moves on until paused", as
 test("with calmer motion each moment is shown already finished", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/watching");
-  await page.getByRole("button", { name: "Four MPs at the Table" }).click();
+  await page.getByRole("button", { name: "The result is read out" }).click();
   await expect(page.locator(".wp-bubble")).toHaveText("So the ayes have it!");
   await expect(page.locator(".wp-score")).toBeVisible();
 });
 
-test("real examples swap in words from the record, with a link to it", async ({ page }) => {
+test("real examples swap in a real moment at every stage, with what was going on and a link to it", async ({ page }) => {
   await page.goto("/watching");
   await page.getByRole("button", { name: "“Order! Order!”" }).click();
   await page.getByRole("button", { name: "Real, recent examples" }).click();
   await expect(page.locator(".wp-caption[data-on] .wp-record li").first()).toBeVisible();
   await expect(page.getByRole("link", { name: "Read it in Hansard" })).toHaveAttribute("href", /^https:\/\/hansard\.parliament\.uk\//);
+  await expect(page.locator(".wp-bubble")).toContainText("it is not going to be me");
   await page.getByRole("button", { name: "Prayers" }).click();
-  await expect(page.locator(".wp-caption[data-on]")).toContainText("nothing to quote");
+  await expect(page.locator(".wp-cite")).toContainText("The House met at half-past Nine");
   await page.getByRole("button", { name: "The usual words" }).click();
   await expect(page.locator(".wp-caption[data-on] .wp-means").first()).toContainText("procession");
 });

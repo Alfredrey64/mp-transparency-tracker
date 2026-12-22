@@ -6,7 +6,7 @@ import { lowData } from "../../lib/lowData";
 import { useGlideHeight } from "../../lib/useGlideHeight";
 import CommonsStage from "./CommonsStage";
 import CommonsRecord from "./CommonsRecord";
-import data from "../../data/watchingExamples.json";
+import * as data from "../../data/watchingExamples";
 import { recordFor } from "./realWords";
 import "../../watching.css";
 
@@ -111,7 +111,7 @@ export default function CommonsPlayer() {
           {MOMENTS.map((m, i) => (
             <div key={m.key} className="wp-caption" data-on={i === at ? "1" : undefined}>
               <p className="wp-heard">{m.heard}</p>
-              {real ? <CommonsRecord moment={m.key} record={recordFor(m.key, data)} /> : (
+              {real ? <CommonsRecord record={recordFor(m.key, data)} /> : (
                 <>
                   {m.who && <p className="wp-who">{m.who}</p>}
                   {m.means.map((p) => <p key={p} className="wp-means">{p}</p>)}

@@ -31,13 +31,14 @@ const pick = (n, share) => ((n * 37 + 11) % 100) < share * 100;
 export const STAIR = 0.28;
 export const STAIRS = [0, 1, 2, 3, 4].map((i) => ({ x: -1.95 + i * STAIR, top: Math.round((i + 1) * 0.38 * 100) / 100 }));
 
-// The procession before prayers: the Speaker and the Serjeant at Arms with the Mace, stage by stage. They come in at the near end and pass up beside the Table, never through it;
-// the Speaker then climbs the stairs a step at a time. `leg` is how long, in seconds, the walk into each stage takes.
-const SERJEANT_END = { x: -2, y: 0, z: 11.6 };
+// The procession before prayers: the Speaker and the Serjeant at Arms with the Mace, stage by stage. The Serjeant leads, on the bench side, and the Speaker follows on the
+// Table side, so their paths never cross. Both come up beside the Table, never through it; the Serjeant stands aside, and the Speaker goes past and climbs the stairs a step
+// at a time. `leg` is how long, in seconds, the walk into each stage takes.
+const SERJEANT_END = { x: -1.85, y: 0, z: 11.4 };
 const PROCESSION = [
-  { speaker: { x: -0.45, y: 0, z: 6.5 }, serjeant: { x: 0.45, y: 0, z: 7.2 }, leg: 0.3 },
-  { speaker: { x: -1.15, y: 0, z: 9 }, serjeant: { x: -1.75, y: 0, z: 8 }, leg: 1.5 },
-  { speaker: { x: -1.2, y: 0, z: 12.6 }, serjeant: { x: -2, y: 0, z: 10.6 }, leg: 1.4 },
+  { speaker: { x: 0.15, y: 0, z: 6.6 }, serjeant: { x: -0.6, y: 0, z: 7.8 }, leg: 0.3 },
+  { speaker: { x: -0.95, y: 0, z: 8.3 }, serjeant: { x: -1.6, y: 0, z: 9.7 }, leg: 1.5 },
+  { speaker: { x: -1.12, y: 0, z: 12.6 }, serjeant: SERJEANT_END, leg: 1.4 },
   { speaker: { x: -2.15, y: 0, z: 15.4 }, serjeant: SERJEANT_END, leg: 1.3 },
   ...STAIRS.map((s) => ({ speaker: { x: s.x + STAIR / 2, y: s.top, z: 15.45 }, serjeant: SERJEANT_END, leg: 0.45 })),
   { speaker: CHAIR, serjeant: SERJEANT_END, leg: 0.6 },

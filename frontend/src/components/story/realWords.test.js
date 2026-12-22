@@ -1,28 +1,44 @@
 import { describe, expect, it } from "vitest";
-import data from "../../data/watchingExamples.json";
+import * as data from "../../data/watchingExamples";
 import { MOMENTS } from "../../data/watchingMoments";
-import { longDate, NO_RECORD, realSay, recordFor, VOTE_MOMENTS } from "./realWords";
+import { anchor, scene } from "./commonsScene";
+import { realSay, recordFor } from "./realWords";
 
-describe("real examples on the Watching Parliament page", () => {
-  it("has a real example, or says why not, for every moment", () => {
-    for (const m of MOMENTS) expect(Boolean(recordFor(m.key, data)) || Boolean(NO_RECORD[m.key]), m.key).toBe(true);
-  });
-
-  it("gives each figure its own lines in order, and leaves out what the record does not have", () => {
-    const moment = { beats: [{ say: [["mp", "a"]] }, { say: [["minister", "b"]] }, { say: [["mp", "c"]] }] };
-    const record = { lines: [{ as: "mp", short: "one" }, { as: "minister", short: "two" }] };
-    expect(realSay(moment, 0, record)).toEqual([["mp", "one"]]);
-    expect(realSay(moment, 1, record)).toEqual([["minister", "two"]]);
-    expect(realSay(moment, 2, record)).toEqual([]);
-  });
-
-  it("links every example to Parliament's own record, and dates it", () => {
-    for (const [key, r] of Object.entries(data.examples)) {
-      expect(r.url, key).toMatch(/^https:\/\/hansard\.parliament\.uk\//);
-      expect(r.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      for (const l of r.lines) expect(l.words.length).toBeLessThanOrEqual(182);
+describe("the real examples", () => {
+  it("has one for every moment of the day, with its date and somewhere to read it", () => {
+    for (const m of MOMENTS) {
+      const r = recordFor(m.key, data);
+      expect(r, m.key).toBeTruthy();
+      expect(r.date, m.key).toMatch(/^20\d\d-\d\d-\d\d$/);
+      expect(r.url, m.key).toMatch(/^https:\/\/(hansard|votes)\.parliament\.uk\//);
+      expect(r.about.length, m.key).toBeGreaterThan(30);
     }
-    for (const key of VOTE_MOMENTS) expect(recordFor(key, data).url).toMatch(/^https:\/\/votes\.parliament\.uk\//);
-    expect(longDate("2026-12-17")).toBe("Thursday 17 December 2026");
+  });
+
+  it("puts something on the picture at every moment drawn in the Chamber", () => {
+    for (const m of MOMENTS.filter((x) => !["bells", "lobbies"].includes(x.key))) {
+      const r = recordFor(m.key, data);
+      const bubbles = m.beats.flatMap((_, i) => realSay(i, r));
+      expect(bubbles.length > 0 || Boolean(r.tag), m.key).toBe(true);
+    }
+  });
+
+  it("gives a list of bubbles for each stage, short enough to read, hung on someone who is in the picture", () => {
+    for (const m of MOMENTS) {
+      const r = recordFor(m.key, data);
+      if (!r.say) continue;
+      expect(r.say.length, m.key).toBe(m.beats.length);
+      m.beats.forEach((_, beat) => {
+        const s = scene(m.key, beat);
+        for (const b of realSay(beat, r)) {
+          expect(b.words || b.note, `${m.key} ${beat}`).toBeTruthy();
+          expect((b.words ?? "").length, `${m.key} ${beat}`).toBeLessThanOrEqual(95);
+          expect((b.note ?? "").length, `${m.key} ${beat}`).toBeLessThanOrEqual(60);
+          if (b.as === "speaker" || /^(gov|opp)side/.test(b.as)) continue;
+          expect(s.actors[b.as], `${m.key} ${beat}: ${b.as} is not in the scene`).toBeTruthy();
+          expect(anchor(b.as, s).every(Number.isFinite)).toBe(true);
+        }
+      });
+    }
   });
 });
