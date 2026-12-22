@@ -11,10 +11,10 @@ const H = "https://hansard.parliament.uk/Commons";
 
 export const EXAMPLES = {
   room: {
-    date: "2026-09-08", title: "Conflict in Sudan", url: `${H}/2026-09-08/debates/5751E328-65FF-4C7C-997D-CCC6B20417BE/conflict-in-sudan`,
-    about: "An MP, speaking in Parliament’s second debating room, Westminster Hall, looked back on a day when the Chamber was full.",
-    tag: "One MP, on a debate about Sudan: “The main Chamber was packed, and rightly so.”",
-    lines: [{ who: "Naushabah Khan", words: "The main Chamber was packed, and rightly so, but I would argue that the crisis in Sudan requires the same attention." }],
+    date: "2026-11-25", title: "Restoration and Renewal of the Palace of Westminster", url: `${H}/2026-11-25/debates/60BB272E-12A5-42F6-A4D9-677B3D516EB9/restoration-and-renewal-of-the-palace-of-westminster`,
+    about: "In a debate on repairing Parliament, an MP said what a place in this room means to them.",
+    tag: "An MP: “It is the honour of my life to sit on these green Benches and speak in this Chamber…”",
+    lines: [{ who: "Dr Marie Tidball", words: "It is the honour of my life to sit on these green Benches and speak in this Chamber as the voice for the place where I grew up." }],
   },
   prayers: {
     date: "2026-12-17", title: "The start of the sitting", url: `${H}/2026-12-17/debates/3436198B-291A-44BE-AA48-1EF1D997BA5C/house-of-commons`,
@@ -26,7 +26,7 @@ export const EXAMPLES = {
     date: "2026-12-17", title: "BBC Funding", url: `${H}/2026-12-17/debates/95216610-5693-4C40-BA7F-099DC0AFF696/bbc-funding`,
     about: "An MP had the first question on the list, about how changes to BBC funding would affect household bills.",
     say: [
-      [{ as: "mp", words: "Number one!", note: "Printed question: will BBC changes hit household bills?" }],
+      [{ as: "mp", note: "Calls number 1: will BBC changes hit household bills?" }],
       [{ as: "minister", words: "Yesterday, we set out our plans to reform the BBC’s funding model…" }],
       [{ as: "mp", words: "What does she expect the charge to be in five and 10 years’ time?" }],
     ],
@@ -113,8 +113,8 @@ export const EXAMPLES = {
     date: "2026-12-17", title: "Christmas Adjournment", url: `${H}/2026-12-17/debates/DB1DA7DE-9004-473D-A749-AD930092CA50/christmas-adjournment`,
     about: "The last debate before Christmas ended with everyone content, so nobody was counted.",
     say: [
-      [{ as: "govside", words: "Aye!" }, { as: "govside2", words: "Aye!" }],
-      [{ as: "govside", words: "Aye!" }, { as: "govside2", words: "Aye!" }, { as: "oppside", words: "Aye!" }, { as: "oppside2", words: "Aye!" }],
+      [{ as: "govside", note: "MPs who agree call “Aye”" }],
+      [{ as: "oppside", note: "Nobody calls “No”" }],
       [{ as: "speaker", note: "Agreed by voice: no count needed" }],
     ],
     lines: [{ who: "The official record", words: "Question put and agreed to. Resolved, That this House has considered matters to be raised before the Christmas adjournment." }],
