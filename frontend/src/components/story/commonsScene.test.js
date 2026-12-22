@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MOMENTS, PARTS } from "../../data/watchingMoments";
-import { anchor, placeOf, project, scene, SEATS, VIEW } from "./commonsScene";
+import { anchor, camera, placeOf, project, scene, SEATS, VIEW } from "./commonsScene";
 
 describe("the picture of the Commons", () => {
   it("has a heading for every moment, and keeps the moments in the order of the day", () => {
@@ -15,7 +15,7 @@ describe("the picture of the Commons", () => {
       m.beats.forEach((b, beat) => {
         const s = scene(m.key, beat);
         for (const [who] of b.say ?? []) {
-          if (who === "speaker" || who === "govside" || who === "oppside") continue;
+          if (who === "speaker" || /^(gov|opp)side/.test(who)) continue;
           expect(s.actors[who], `${m.key} ${beat}: ${who} is not in the scene`).toBeTruthy();
           const seat = SEATS.find((p) => p.id === s.actors[who]);
           expect(placeOf(seat, s).gone, `${m.key} ${beat}: ${who} has left the room`).toBeFalsy();
@@ -37,6 +37,40 @@ describe("the picture of the Commons", () => {
     expect(scene("lobbies", 1).gone.size).toBe(SEATS.length);
     expect(scene("result", 0).tellers).toBe(0);
     expect(scene("result", 2).tellers).toBe(4);
+  });
+
+  it("keeps the procession out of the Table, and lays the Mace on it only once it has arrived", () => {
+    for (let beat = 0; beat < 4; beat += 1) {
+      const { walkers, mace } = scene("prayers", beat);
+      for (const p of [walkers.speaker, walkers.serjeant]) {
+        const inTable = Math.abs(p.x) < 0.8 && p.z > 8.8 && p.z < 13.2;
+        expect(inTable, `beat ${beat}`).toBe(false);
+      }
+      expect(mace).toBe(beat >= 3);
+    }
+  });
+
+  it("never lets the camera stray outside the picture, on a wide screen or a phone", () => {
+    for (const frame of [{ x: 0, w: VIEW.w }, { x: 90, w: 620 }]) {
+      for (const m of MOMENTS) {
+        m.beats.forEach((_, beat) => {
+          const c = camera(scene(m.key, beat).cam, frame);
+          // the drawing's own edges, once moved, still cover the frame
+          expect(frame.x * c.zoom + c.x).toBeLessThanOrEqual(frame.x + 0.01);
+          expect((frame.x + frame.w) * c.zoom + c.x).toBeGreaterThanOrEqual(frame.x + frame.w - 0.01);
+          expect(c.y).toBeLessThanOrEqual(0.01);
+          expect(VIEW.h * c.zoom + c.y).toBeGreaterThanOrEqual(VIEW.h - 0.01);
+        });
+      }
+    }
+  });
+
+  it("stands up only some MPs when they bob, never the whole House", () => {
+    for (const beat of [1, 3]) {
+      const n = scene("bobbing", beat).up.size;
+      expect(n).toBeGreaterThan(5);
+      expect(n).toBeLessThan(SEATS.length / 2);
+    }
   });
 
   it("is the same every time it is drawn", () => {

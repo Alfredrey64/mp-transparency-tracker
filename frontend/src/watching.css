@@ -9,51 +9,77 @@
 .wp-wall { fill: #10231b; }
 .wp-floor { fill: #223f31; }
 .wp-side { fill: #152c22; }
-.wp-rail { fill: #8a6a32; }
+.wp-rail { fill: #8a6a32; } .wp-post { fill: #5e4a26; }
+.wp-door { fill: #3b2a14; stroke: #8a6a32; stroke-width: 2; transition: fill 0.8s; }
+.wp-screen:is([data-moment="lobbies"], [data-moment="bells"]) .wp-door { fill: #e8b95c; }
 .wp-window { fill: #1d3b2d; stroke: #6f5a30; stroke-width: 1.5; }
 .wp-line { fill: #c4554c; }
 .wp-chair { fill: #5b4120; stroke: #a87c3a; stroke-width: 2; }
 .wp-chair-seat { fill: #3f2c16; }
 .wp-chair-back { fill: #8f3430; stroke: #e0b45a; stroke-width: 1.5; }
 .wp-collar { fill: #fff; }
-.wp-table { fill: #7a5530; } .wp-table-front { fill: #573b20; } .wp-box { fill: #b88a44; }
+.wp-table { fill: #4c2f18; stroke: #b88a44; stroke-width: 1.5; } .wp-table-front { fill: #35200f; stroke: #b88a44; stroke-width: 1.5; } .wp-box { fill: #8a6630; stroke: #0a1812; stroke-width: 1; }
+.wp-laid { animation: wpFade 0.6s ease both; }
 .wp-mace { stroke: #e0b45a; stroke-width: 3.5; stroke-linecap: round; fill: none; } .wp-mace-top { fill: #e0b45a; }
 .wp-back { fill: #2f6648; stroke: #10231b; stroke-width: 1; }
 .wp-seat { fill: #4a8f68; } .wp-riser { fill: #35704f; } .wp-end { fill: #27543c; }
 
-/* the people: placed by a transform, so they glide from seat to despatch box and out of the doors */
-.wp-p { transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease 0.45s; }
-.wp-p[data-gone] { opacity: 0; transition: transform 2.4s cubic-bezier(0.45, 0, 0.7, 1), opacity 0.6s ease 1.4s; }
-.wp-body { fill: #86aee0; }
-.wp-head { fill: #ecd9bb; }
-.wp-legs { fill: #86aee0; opacity: 0; }
-.wp-p[data-kind="o"] :is(.wp-body, .wp-legs) { fill: #e2929f; }
-.wp-p[data-kind="speaker"] :is(.wp-body, .wp-legs) { fill: #0d0b09; stroke: #f2c14e; stroke-width: 0.06; }
-.wp-p[data-kind="clerk"] :is(.wp-body, .wp-legs), .wp-p[data-kind="teller"] :is(.wp-body, .wp-legs) { fill: #ded6c0; }
-.wp-p[data-kind="winner"] :is(.wp-body, .wp-legs) { fill: #f2c14e; }
-.wp-p[data-dim] :is(.wp-body, .wp-legs) { fill: #52708f; }
-.wp-p[data-kind="o"][data-dim] :is(.wp-body, .wp-legs) { fill: #8a5f69; }
-.wp-p[data-dim] .wp-head { fill: #a4977e; }
-.wp-p[data-lit] .wp-body { stroke: #fff9e8; stroke-width: 0.07; }
-.wp-p[data-lit] .wp-head { stroke: #fff9e8; stroke-width: 0.05; }
-.wp-body, .wp-head { transition: fill 0.35s; }
-.wp-legs { transition: fill 0.35s, opacity 0.3s; }
-.wp-top { transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1); }
+/* the camera: the whole picture pushes in on whoever matters, as the coverage does */
+.wp-cam { transition: transform 1.1s cubic-bezier(0.45, 0, 0.2, 1); }
+.wp-vignette { pointer-events: none; }
+
+/* the people: placed by a transform, so they walk from seat to despatch box and out through the doors. Each has a dark edge, so a crowd never runs together. */
+.wp-p { transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0ms), opacity 0.4s ease var(--d, 0ms); }
+.wp-p[data-gone] { opacity: 0; transition: transform 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) var(--d, 0ms), opacity 0.5s ease calc(var(--d, 0ms) + 1.7s); }
+.wp-body, .wp-head { stroke: #0a1812; stroke-width: 0.042; stroke-linejoin: round; transition: fill 0.35s; }
+.wp-body { fill: #8db6ea; }
+.wp-head { fill: #f1dfbd; }
+.wp-body.wp-stand { opacity: 0; }
+.wp-p[data-up] .wp-sit { opacity: 0; }
+.wp-p[data-up] .wp-stand { opacity: 1; }
+.wp-sit, .wp-stand { transition: opacity 0.2s ease var(--d, 0ms), fill 0.35s; }
+.wp-shade { fill: rgba(0, 0, 0, 0.38); opacity: 0; transition: opacity 0.3s ease var(--d, 0ms); }
+.wp-p[data-up] .wp-shade { opacity: 1; }
+.wp-p[data-kind="o"] .wp-body { fill: #eb97a8; }
+.wp-p[data-kind="speaker"] .wp-body { fill: #0d0b09; stroke: #f2c14e; stroke-width: 0.07; }
+.wp-p[data-kind="clerk"] .wp-body, .wp-p[data-kind="teller"] .wp-body { fill: #e6dfc9; }
+.wp-p[data-kind="winner"] .wp-body { fill: #f7c948; }
+.wp-p[data-dim] .wp-body { fill: #4d6a89; }
+.wp-p[data-kind="o"][data-dim] .wp-body { fill: #85545f; }
+.wp-p[data-dim] .wp-head { fill: #9a8d74; }
+.wp-p[data-lit] .wp-body, .wp-p[data-lit] .wp-head { stroke: #fffdf4; stroke-width: 0.085; }
+.wp-collar { fill: #fff; }
+.wp-arm { fill: none; stroke: #f2c14e; stroke-width: 0.13; stroke-linecap: round; }
+.wp-carried path { fill: none; stroke: #f2c14e; stroke-width: 0.09; stroke-linecap: round; }
+.wp-carried circle { fill: #f2c14e; stroke: #0a1812; stroke-width: 0.03; }
+.wp-noise { fill: none; stroke: #ffe9a8; stroke-width: 0.075; stroke-linecap: round; animation: wpFlash 0.5s ease-in-out infinite alternate; }
+.wp-top { transition: transform 0.5s cubic-bezier(0.3, 1.45, 0.5, 1) var(--d, 0ms); }
 .wp-p[data-up] .wp-top { transform: translateY(-0.45px); }
-.wp-p[data-up] .wp-legs { opacity: 1; }
-.wp-shout { animation: wpShout 0.42s ease-in-out infinite alternate; }
-.wp-ring { fill: rgba(242, 193, 78, 0.18); stroke: #f2c14e; stroke-width: 0.09; animation: wpRing 1.4s ease-in-out infinite alternate; }
-@keyframes wpShout { from { transform: translateY(0); } to { transform: translateY(-0.11px); } }
-@keyframes wpRing { from { opacity: 0.55; } to { opacity: 1; } }
+.wp-p[data-walk] .wp-stride { animation: wpStep 0.27s ease-in-out var(--d, 0ms) 8 alternate; }
+.wp-p[data-gone] .wp-stride { animation-iteration-count: 9; }
+/* the procession walks steadily from one end to the other, without stopping between stages */
+.wp-procession .wp-p { transition: transform 1.5s linear; }
+.wp-procession .wp-p[data-walk] .wp-stride { animation-iteration-count: infinite; }
+.wp-p[data-lit] .wp-head { animation: wpTalk 0.34s ease-in-out 0.5s 9 alternate; }
+.wp-shout { animation: wpShout 0.38s ease-in-out var(--d, 0ms) infinite alternate; }
+.wp-ring { fill: rgba(242, 193, 78, 0.18); stroke: #f2c14e; stroke-width: 0.1; animation: wpRing 1.2s ease-in-out infinite alternate; }
+.wp-wave { fill: none; stroke: #f2c14e; stroke-width: 2.5; opacity: 0; transform-box: fill-box; transform-origin: center; animation: wpWave 1.5s ease-out calc(var(--i) * 0.28s) 2; }
+@keyframes wpShout { from { transform: translateY(0); } to { transform: translateY(-0.13px); } }
+@keyframes wpStep { from { transform: translateY(0); } to { transform: translateY(-0.11px); } }
+@keyframes wpTalk { from { transform: translateY(0); } to { transform: translateY(-0.07px); } }
+@keyframes wpFlash { from { opacity: 1; } to { opacity: 0.4; } }
+@keyframes wpRing { from { opacity: 0.5; } to { opacity: 1; } }
+@keyframes wpWave { 0% { opacity: 0.9; transform: scale(0.6); } 100% { opacity: 0; transform: scale(4.2); } }
 
 /* words laid over the picture */
-.wp-bubble { position: absolute; transform: translate(-50%, -100%); max-width: min(46%, 260px); width: max-content; margin-top: -8px; padding: 7px 12px 8px; border-radius: 12px; background: #fff9e8; color: #1c1a15; font: 700 clamp(12.5px, 2.1cqw, 16px)/1.25 "Figures", "Newsreader", Georgia, serif; text-align: center; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4); animation: wpPop 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) both; animation-delay: calc(0.25s + var(--i) * 0.2s); z-index: 2; }
-.wp-bubble::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; background: inherit; transform: translateX(-50%) rotate(45deg); }
-@keyframes wpPop { from { opacity: 0; transform: translate(-50%, -88%) scale(0.85); } to { opacity: 1; transform: translate(-50%, -100%) scale(1); } }
+.wp-bubble { position: absolute; left: var(--p); transform: translate(calc(-1 * var(--p)), -100%); max-width: min(58%, 260px); width: max-content; margin-top: -8px; padding: 7px 12px 8px; border-radius: 12px; background: #fff9e8; color: #1c1a15; font: 700 clamp(12.5px, 2.1cqw, 16px)/1.25 "Figures", "Newsreader", Georgia, serif; text-align: center; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4); animation: wpPop 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) both; animation-delay: calc(0.6s + var(--i) * 0.18s); z-index: 2; }
+.wp-bubble::after { content: ""; position: absolute; left: clamp(16px, var(--p), calc(100% - 16px)); bottom: -6px; width: 12px; height: 12px; background: inherit; transform: translateX(-50%) rotate(45deg); }
+@keyframes wpPop { from { opacity: 0; transform: translate(calc(-1 * var(--p)), -88%) scale(0.85); } to { opacity: 1; transform: translate(calc(-1 * var(--p)), -100%) scale(1); } }
 .wp-label, .wp-tag { position: absolute; border: 1px solid rgba(217, 171, 85, 0.75); border-radius: 999px; background: rgba(8, 18, 13, 0.86); color: #fbf6e6; font: 600 clamp(11px, 1.7cqw, 13px)/1.3 "Public Sans", system-ui, sans-serif; padding: 3px 9px; white-space: nowrap; animation: wpFade 0.5s ease both; }
 .wp-label { transform: translate(-50%, -50%); }
+.wp-label[data-note] { background: #f2c14e; border-color: #f2c14e; color: #1c1508; animation-delay: 0.7s; }
 .wp-tag { top: 10px; max-width: calc(100% - 20px); white-space: normal; text-align: center; }
-.wp-tag[data-at="tl"] { left: 10px; }
+.wp-tag[data-at="bl"] { top: auto; bottom: 10px; left: 10px; }
 .wp-tag[data-at="tc"] { left: 50%; transform: translateX(-50%); width: max-content; }
 @keyframes wpFade { from { opacity: 0; } to { opacity: 1; } }
 .wp-offair { position: absolute; inset: 0; margin: 0; display: grid; place-content: center; gap: 4px; text-align: center; background: rgba(6, 12, 9, 0.82); color: #fbf6e6; animation: wpFade 0.8s ease both; }
@@ -63,7 +89,7 @@
 .wp-bell[data-at="tl"] { left: 6%; } .wp-bell[data-at="tr"] { right: 6%; animation-delay: -0.16s; }
 .wp-bell svg { fill: currentColor; }
 @keyframes wpSwing { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
-.wp-score { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); margin: 0; display: grid; grid-template-columns: auto auto; justify-content: center; column-gap: 18px; padding: 6px 16px 5px; border-radius: 12px; background: rgba(8, 18, 13, 0.9); border: 1px solid rgba(217, 171, 85, 0.75); color: #fbf6e6; font: 600 13px/1.3 "Public Sans", system-ui, sans-serif; white-space: nowrap; animation: wpFade 0.6s ease 0.4s both; }
+.wp-score { position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%); margin: 0; display: grid; grid-template-columns: auto auto; justify-content: center; column-gap: 18px; padding: 6px 16px 5px; border-radius: 12px; background: rgba(8, 18, 13, 0.9); border: 1px solid rgba(217, 171, 85, 0.75); color: #fbf6e6; font: 600 13px/1.3 "Public Sans", system-ui, sans-serif; white-space: nowrap; animation: wpFade 0.6s ease 0.4s both; }
 .wp-score b { font: 700 clamp(18px, 3.4cqw, 24px) "Figures", "Newsreader", Georgia, serif; margin-left: 4px; font-variant-numeric: tabular-nums; }
 .wp-score small { grid-column: 1 / -1; text-align: center; font-size: 10.5px; color: #c8c1ac; }
 
@@ -86,11 +112,12 @@
 
 /* the caption: every moment's words sit in the same space, so the page never jumps as they change */
 .wp-captions { display: grid; }
-.wp-caption { grid-area: 1 / 1; visibility: hidden; opacity: 0; padding: 18px clamp(16px, 3cqw, 26px) 20px; }
+.wp-caption { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; visibility: hidden; opacity: 0; padding: 20px clamp(16px, 4cqw, 34px) 22px; }
 .wp-caption[data-on] { visibility: visible; opacity: 1; transition: opacity 0.35s ease; }
-.wp-heard { margin: 0; padding-left: 12px; border-left: 5px solid #a87c3a; font: 700 clamp(20px, 3.6cqw, 27px)/1.2 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); text-wrap: balance; }
-.wp-who { margin: 6px 0 0; padding-left: 17px; font: 600 13px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.wp-means { max-width: 66ch; margin: 12px 0 0; font: 400 15.5px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.wp-heard { margin: 0; font: 700 clamp(20px, 3.6cqw, 27px)/1.2 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); text-wrap: balance; }
+.wp-heard::before { content: ""; display: block; width: 46px; height: 4px; margin: 0 auto 12px; border-radius: 2px; background: #a87c3a; }
+.wp-who { margin: 6px 0 0; font: 600 13px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.wp-means { max-width: 62ch; margin: 12px 0 0; font: 400 15.5px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink); text-wrap: pretty; }
 
 /* the running order */
 .wp-order { min-width: 0; }

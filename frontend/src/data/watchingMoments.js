@@ -24,7 +24,7 @@ export const MOMENTS = [
     means: [
       "The Speaker walks into the Chamber in a short procession and the day begins with three minutes of prayers. They are held in private and are not broadcast.",
     ],
-    beats: [{ at: 0 }, { at: 1.6 }],
+    beats: [{ at: 0 }, { at: 0.3 }, { at: 1.8 }, { at: 3.3 }, { at: 5.2 }],
   },
   {
     key: "number", part: "questions", label: "“Number three!”", heard: "“Number three!”", who: "A backbencher", hold: 14,
@@ -39,12 +39,12 @@ export const MOMENTS = [
     ],
   },
   {
-    key: "bobbing", part: "questions", label: "Everyone stands up", heard: "Half the benches jump up and sit down again", who: null, hold: 11,
+    key: "bobbing", part: "questions", label: "MPs keep jumping up", heard: "MPs pop up from their seats, then sit down again", who: null, hold: 11,
     means: [
-      "Standing up is how an MP asks to speak. It is called bobbing, or catching the Speaker’s eye.",
+      "Standing up is how an MP asks to speak. It is called bobbing, or catching the Speaker’s eye. Only the MPs who want to say something do it, so not everyone stands.",
       "The Speaker chooses who is called, and tries to take MPs from both sides of the House.",
     ],
-    beats: [{ at: 0 }, { at: 0.6 }, { at: 2.4 }, { at: 3.4 }, { at: 5 }],
+    beats: [{ at: 0 }, { at: 0.6 }, { at: 2.6 }, { at: 3.6 }, { at: 5.4 }],
   },
   {
     key: "pmqs", part: "questions", label: "Prime Minister’s Questions", heard: "Two people facing each other, turn after turn", who: "Wednesdays, noon to 12.30", hold: 16,
@@ -105,8 +105,8 @@ export const MOMENTS = [
       "If one side is clearly louder, the Speaker says that side has it and nothing is counted. This is voting “on the voices”.",
     ],
     beats: [
-      { at: 0.3, say: [["govside", "Aye!"]] },
-      { at: 1.5, say: [["govside", "Aye!"], ["oppside", "No!"]] },
+      { at: 0.3, say: [["govside", "Aye!"], ["govside2", "Aye!"]] },
+      { at: 1.5, say: [["govside", "Aye!"], ["oppside", "No!"], ["govside2", "Aye!"], ["oppside2", "No!"]] },
       { at: 3.6, say: [["speaker", "The ayes have it."]] },
     ],
   },

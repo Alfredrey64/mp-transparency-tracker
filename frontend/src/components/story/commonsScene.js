@@ -27,42 +27,63 @@ const TELLER_X = [-0.95, -0.35, 0.35, 0.95];
 // A steady scatter: the same seats come out every time, so the picture does not reshuffle when it is drawn again.
 const pick = (n, share) => ((n * 37 + 11) % 100) < share * 100;
 
-// One moment at one stage. `up` are standing where they sit; `at` moves someone (standing) to another spot; `gone` are out of the room; `ring` are picked out; `noise` are shouting.
+// The procession before prayers: [the Speaker, the Serjeant at Arms with the Mace] at each stage. They come in at the near end and pass up beside the Table, never through it.
+const PROCESSION = [
+  [{ x: -0.45, y: 0, z: 6.5 }, { x: 0.45, y: 0, z: 7.2 }],
+  [{ x: -1.15, y: 0, z: 9 }, { x: -1.72, y: 0, z: 10.4 }],
+  [{ x: -1.15, y: 0, z: 12.2 }, { x: -1.72, y: 0, z: 13.8 }],
+  [CHAIR, { x: -1.72, y: 0, z: 13.8 }],
+];
+
+// Where the camera points, like the coverage on television: `zoom` times closer, centred on a spot in the room.
+const look = (x, y, z, zoom) => { const [fx, fy] = project(x, y, z); return { x: fx, y: fy, zoom }; };
+const ON_SPEAKER = look(0, 2.9, 15.6, 1.75);
+const ON_BOXES = look(0, 1.2, 10.4, 1.55);
+const onSeat = (id, zoom) => { const s = byId.get(id); return look(s.x * 0.85, s.y + 1.1, s.z, zoom); };
+
+// One moment at one stage. `up` are standing where they sit; `at` moves someone (standing) to another spot; `gone` are out of the room; `ring` are picked out; `noise` are shouting;
+// `focus`, when set, are the only MPs left bright; `cam` is where the camera points; `walkers` are the people in the procession.
 export function scene(key, beat) {
-  const s = { up: new Set(), at: new Map(), gone: new Set(), ring: new Set(), noise: new Set(), speakerUp: false, speakerAt: CHAIR, serjeant: null, tellers: 0, actors: {}, off: false };
+  const s = { up: new Set(), at: new Map(), gone: new Set(), ring: new Set(), noise: new Set(), focus: null, cam: null, speakerUp: false, speakerArm: false, speakerAt: CHAIR, walkers: null, mace: true, tellers: 0, actors: {}, note: null, off: false };
   const actor = (name, id) => { s.actors[name] = id; };
   const toBox = (id) => s.at.set(id, BOX[byId.get(id).side]);
+  const rise = () => { s.speakerUp = true; s.speakerArm = true; };
 
   if (key === "prayers") {
-    for (const p of SEATS) if (pick(p.tier * 10 + p.row + (p.side === "g" ? 0 : 50), 0.7)) s.gone.add(p.id);
-    if (beat === 0) { s.speakerAt = { x: 0, y: 0, z: 7.2 }; s.serjeant = { x: 0, y: 0, z: 8.4 }; }
-    else s.off = true;
+    const [speaker, serjeant] = PROCESSION[Math.min(beat, 3)];
+    s.speakerAt = speaker;
+    s.speakerUp = true;
+    s.walkers = { speaker, serjeant, arrived: beat >= 3 };
+    s.mace = beat >= 3;
+    s.off = beat >= 4;
   } else if (key === "number") {
     actor("mp", "o1-4"); actor("minister", "g0-4");
-    if (beat === 1) toBox("g0-4"); else s.up.add("o1-4");
+    if (beat === 1) { toBox("g0-4"); s.cam = ON_BOXES; } else { s.up.add("o1-4"); s.cam = onSeat("o1-4", 1.4); }
   } else if (key === "bobbing") {
-    const bob = SEATS.filter((p, n) => pick(n, beat === 3 ? 0.3 : 0.45));
-    if (beat === 1 || beat === 3) for (const p of bob) s.up.add(p.id);
-    if (beat >= 4) { s.up.add("o1-3"); s.ring.add("o1-3"); }
+    const bob = SEATS.filter((p, n) => pick(n, beat === 3 ? 0.22 : 0.3));
+    if (beat === 1 || beat === 3) { for (const p of bob) s.up.add(p.id); s.focus = s.up; }
+    if (beat >= 4) { s.up.add("o1-3"); s.ring.add("o1-3"); s.focus = new Set(["o1-3"]); s.cam = onSeat("o1-3", 1.45); s.note = { id: "o1-3", text: "Called to speak" }; }
   } else if (key === "pmqs") {
     actor("loto", "o0-4"); actor("pm", "g0-4");
     toBox(beat % 2 ? "g0-4" : "o0-4");
+    s.cam = ON_BOXES;
   } else if (key === "urgent") {
     actor("mp", "o2-6"); actor("minister", "g0-5");
-    if (beat === 1) toBox("g0-5"); else s.up.add("o2-6");
+    if (beat === 1) { toBox("g0-5"); s.cam = ON_BOXES; } else { s.up.add("o2-6"); s.cam = onSeat("o2-6", 1.45); }
   } else if (key === "point") {
     actor("mp", "o2-3");
-    if (beat === 0) s.up.add("o2-3"); else s.speakerUp = true;
+    if (beat === 0) { s.up.add("o2-3"); s.cam = onSeat("o2-3", 1.4); } else { rise(); s.cam = ON_SPEAKER; }
   } else if (key === "friend") {
     actor("mp", "g1-4");
     s.up.add("g1-4");
     s.ring.add(beat >= 1 ? "o1-6" : "g2-6");
+    s.cam = look(0, 1.6, 10.5, 1.22);
   } else if (key === "order") {
     if (beat === 0) SEATS.forEach((p, n) => { if (pick(n, 0.6)) s.noise.add(p.id); });
-    else s.speakerUp = true;
+    else { rise(); s.cam = ON_SPEAKER; }
   } else if (key === "voice") {
     for (const p of SEATS) if ((beat === 0 && p.side === "g") || beat === 1) s.noise.add(p.id);
-    if (beat >= 2) s.speakerUp = true;
+    if (beat >= 2) { rise(); s.cam = { ...ON_SPEAKER, zoom: 1.45 }; }
   } else if (key === "bells") {
     if (beat === 0) for (const p of SEATS) if (pick(p.tier * 10 + p.row + (p.side === "g" ? 0 : 50), 0.55)) s.gone.add(p.id);
     s.speakerUp = true;
@@ -70,31 +91,42 @@ export function scene(key, beat) {
     if (beat >= 1) for (const p of SEATS) s.gone.add(p.id);
   } else if (key === "result") {
     s.tellers = beat >= 1 ? 4 : 0;
+    if (beat >= 1) s.cam = look(0, 1.45, 9.4, 1.1);
     if (beat >= 2) s.speakerUp = true;
   } else if (key === "adjourn") {
     actor("mp", "o1-5"); actor("minister", "g0-5");
     const stay = new Set(["o1-5", "g0-5", "g1-6", "o3-2", "g2-1", "o0-8"]);
     for (const p of SEATS) if (!stay.has(p.id)) s.gone.add(p.id);
-    if (beat >= 1) s.up.add("o1-5");
-    else s.speakerUp = true;
+    if (beat >= 1) { s.up.add("o1-5"); s.cam = onSeat("o1-5", 1.4); }
+    else { s.speakerUp = true; s.cam = { ...ON_SPEAKER, zoom: 1.45 }; }
   }
   return s;
 }
 
-// Where someone is now: in their seat, standing at another spot, or walked out through the side of the picture.
+// How the picture is moved and scaled for the camera. `frame` is the part of the drawing on show ({ x, w }); the view never strays outside it.
+export function camera(cam, frame) {
+  if (!cam) return { zoom: 1, x: 0, y: 0 };
+  const within = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const fx = within(cam.x, frame.x + frame.w / (2 * cam.zoom), frame.x + frame.w - frame.w / (2 * cam.zoom));
+  const fy = within(cam.y, VIEW.h / (2 * cam.zoom), VIEW.h - VIEW.h / (2 * cam.zoom));
+  return { zoom: cam.zoom, x: frame.x + frame.w / 2 - fx * cam.zoom, y: VIEW.h / 2 - fy * cam.zoom };
+}
+
+// Where someone is now: in their seat, standing at another spot, or gone out through the doorway on their side.
+export const DOOR_Z = [9, 10.8];
 export function placeOf(seat, s) {
-  if (s.gone.has(seat.id)) return { x: seat.side === "g" ? -8.5 : 8.5, y: seat.y, z: seat.z, gone: true };
+  if (s.gone.has(seat.id)) return { x: seat.side === "g" ? -6.1 : 6.1, y: 0, z: DOOR_Z[0] + 0.4 + (seat.row % 4) * 0.33, gone: true };
   return s.at.get(seat.id) ?? seat;
 }
 
-export const tellerSpot = (i) => ({ x: TELLER_X[i], y: 0, z: 8.2 });
+export const tellerSpot = (i) => ({ x: TELLER_X[i], y: 0, z: 8.1 });
 
-// The point a speech bubble hangs from: just above the speaker's head.
+// The point a speech bubble hangs from: just above the speaker's head. The two "side" names, with a number, are places over the benches for shouts.
+const SHOUTS = { govside: [-3.4, 2.6, 9.4], govside2: [-3.8, 3.1, 13], oppside: [3.4, 2.6, 9.4], oppside2: [3.8, 3.1, 13] };
 export function anchor(who, s) {
   if (who === "speaker") return project(s.speakerAt.x, s.speakerAt.y + (s.speakerUp ? 1.75 : 1.3), s.speakerAt.z);
-  if (who === "govside") return project(-3.4, 2.6, 9.4);
-  if (who === "oppside") return project(3.4, 2.6, 9.4);
-  const seat = byId.get(s.actors[who]);
+  if (SHOUTS[who]) return project(...SHOUTS[who]);
+  const seat = byId.get(s.actors[who] ?? who);
   if (!seat) return project(0, 2, 10);
   const p = placeOf(seat, s);
   const standing = s.at.has(seat.id) || s.up.has(seat.id);

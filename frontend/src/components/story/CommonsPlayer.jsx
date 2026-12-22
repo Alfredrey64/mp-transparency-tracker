@@ -87,7 +87,7 @@ export default function CommonsPlayer() {
   return (
     <section className="wp" aria-label="A sitting day in the Commons, one moment at a time" data-calm={calm ? "1" : "0"} data-playing={playing ? "1" : undefined}>
       <div className="wp-tv" ref={tv}>
-        <CommonsStage moment={moment} beat={beat} crop={crop} />
+        <CommonsStage moment={moment} beat={beat} run={run} crop={crop} />
         <div className="wp-bar" onKeyDown={keys}>
           <button type="button" onClick={() => go(at - 1)} disabled={at === 0}>Back</button>
           <button type="button" className="wp-play" onClick={play} aria-pressed={playing}>{playing ? "Pause" : "Play the day"}</button>
