@@ -57,6 +57,9 @@ const TITLE_RULES = [
 
 // Bills the words and the department get wrong, or cannot place. Keyed as billKey writes a title.
 const SET_BY_HAND = {
+  "resale of tickets": "Economy & Finance",
+  "artificial superintelligence (international coordination)": "Science & Tech",
+  "northern ireland ministers accountability (public standards and sanctions)": "Politics & Government",
   "access to elected office fund (report)": "Politics & Government",
   "arm's-length bodies (accountability to parliament)": "Politics & Government",
   "arm's-length bodies (review)": "Politics & Government",

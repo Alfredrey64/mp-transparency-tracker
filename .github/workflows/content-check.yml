@@ -31,6 +31,8 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: frontend/package-lock.json
+      # The tools are installed at the versions in package-lock.json, before any step that is given a key.
+      - run: npm ci
       - name: Run the check
         id: audit
         # Read-only use: the check only reads donation rows to list big individual donors who have no profile yet.
@@ -38,19 +40,25 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         # Written to a file and not piped to tee: a pipe hands GitHub tee's exit code (always 0), so a check that found things would be recorded as a pass.
+        run: node scripts/audit-content.mjs > ../content-check.md || echo "found=1" >> "$GITHUB_OUTPUT"
+      # The saved company, industry and peer-vote files against the rules that label them (src/lib/companyIndustry.data.test.js): the daily refresh commits
+      # data without running the unit tests, so this is where a register that the rules can no longer place, or a broken vote file, is noticed. No keys in this step.
+      - name: Check the saved data against the label rules
+        id: labels
         run: |
-          status=0
-          node scripts/audit-content.mjs > ../content-check.md || status=$?
-          # The saved company, industry and peer-vote files against the rules that label them (src/lib/companyIndustry.data.test.js): the daily refresh commits
-          # data without running the unit tests, so this is where a register that the rules can no longer place, or a broken vote file, is noticed.
-          if ! npx vitest run src/lib/companyIndustry.data.test.js > ../data-tests.txt 2>&1; then
+          if ! npx --no-install vitest run src/lib/companyIndustry.data.test.js > ../data-tests.txt 2>&1; then
             { echo; echo "## Saved data against the label rules"; echo; echo '```'; tail -40 ../data-tests.txt; echo '```'; } >> ../content-check.md
-            status=1
+            echo "found=1" >> "$GITHUB_OUTPUT"
           fi
+      - name: Say what was found
+        id: verdict
+        env:
+          FOUND: ${{ steps.audit.outputs.found }}${{ steps.labels.outputs.found }}
+        run: |
           cat ../content-check.md
-          exit $status
+          [ -z "$FOUND" ]
       - name: Open or update an issue if something needs a look
-        if: failure() && steps.audit.outcome == 'failure'
+        if: failure() && steps.verdict.outcome == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

@@ -71,4 +71,16 @@ describe("the data scripts are wired up", () => {
       for (const [, target] of read(file).matchAll(/\$GITHUB_WORKSPACE\/([A-Za-z0-9_./-]+\.js)/g)) expect(exists(target), `${file}: ${target}`).toBe(true);
     }
   });
+
+  // A job that runs a tool it never installed downloads whatever is newest, then fails to find the project: the weekly label check did exactly that, with a key in reach.
+  it("install the project before any workflow job runs its tools", () => {
+    const wrong = [];
+    for (const file of under(".github/workflows", /\.yml$/)) {
+      for (const job of read(file).split(/^jobs:$/m)[1].split(/^(?=  [\w-]+:$)/m)) {
+        const runs = job.split("\n").filter((line) => !line.trim().startsWith("#")).join("\n");
+        if (/\b(npx (--no-install )?(vitest|eslint|vite|playwright)|npm (run|test))\b/.test(runs) && !/\bnpm ci\b/.test(runs)) wrong.push(`${file}: ${job.split("\n")[0].trim()}`);
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
 });
