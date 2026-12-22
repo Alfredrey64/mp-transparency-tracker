@@ -177,9 +177,9 @@ export const PAGE_GUIDES = {
     notShown: "Whether a promise was a good idea, or the reasons it was kept or dropped. Some promises are hard to measure.",
   },
   budget: {
-    what: "Where the government's money goes, by area of spending, such as health, welfare and defence.",
+    what: "Where the government's money comes from and where it goes, from income tax and borrowing to health, welfare and defence.",
     why: "It's your money. These are the choices made on how to spend it.",
-    notShown: "Where the money comes from, or whether it is spent well. It's a picture of planned spending.",
+    notShown: "Which tax pays for which service (it mostly all goes into one pot), or whether money is spent well. These are forecasts.",
   },
   cabinet: {
     what: "The senior ministers who run each part of government, with what their job involves.",

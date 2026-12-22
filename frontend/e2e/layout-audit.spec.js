@@ -16,7 +16,7 @@ const SIZES = [
   { name: "desktop", width: 1920, height: 1080, touch: false },
   { name: "ultrawide", width: 3440, height: 1440, touch: false },
 ];
-const MAX_LINE_PX = 1100;
+const MAX_LINE_PX = 1200; // the widest column a page has: plain text fills it
 
 // Runs in the page. Reports anything that sticks out past the edge of the page outside a scrolling box, broken images, tiny touch targets and over-long paragraphs.
 function audit({ touch, maxLine }) {

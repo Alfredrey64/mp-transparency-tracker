@@ -212,7 +212,7 @@
 .sics-line { position: absolute; left: 2%; right: 2%; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: color-mix(in srgb, var(--c-ink) 22%, transparent); transform-origin: left; }
 .sics-window { position: absolute; top: calc(50% + 50px); height: 10px; border-radius: 5px; background: linear-gradient(90deg, color-mix(in srgb, #5B6784 80%, transparent), color-mix(in srgb, #5B6784 14%, transparent)); transform-origin: left; }
 .sics-window em { position: absolute; left: 0; top: 16px; width: 100%; min-width: 150px; font: 600 12.5px/1.35 "Figures", "Public Sans", system-ui, sans-serif; font-style: normal; color: var(--c-ink-soft); }
-.sics-dot { position: absolute; top: 50%; z-index: 1; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: var(--tc); color: #fff; font: 800 14px/28px "Figures", "Public Sans", system-ui, sans-serif; text-align: center; box-shadow: 0 0 0 4px var(--c-paper-card); }
+.sics-dot { display: grid; place-items: center; position: absolute; top: 50%; z-index: 1; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: var(--tc); color: #fff; font: 800 14px/1 "Figures", "Public Sans", system-ui, sans-serif; text-align: center; box-shadow: 0 0 0 4px var(--c-paper-card); }
 .sics-dot[data-side="up"] { margin-top: -44px; } .sics-dot[data-side="down"] { margin-top: 16px; }
 .sics-dot::after { content: ""; position: absolute; left: 50%; width: 2px; margin-left: -1px; background: var(--tc); }
 .sics-dot[data-side="up"]::after { top: 28px; height: 16px; } .sics-dot[data-side="down"]::after { bottom: 28px; height: 16px; }

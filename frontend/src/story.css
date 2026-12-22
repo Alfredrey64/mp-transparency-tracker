@@ -49,6 +49,7 @@
 @media (max-width: 560px) { .st-trail-wide { display: none !important; } .st-trail-tall { display: block !important; max-width: 400px; margin-inline: auto; } }
 .st-prose p, .st-prose li { margin: 0 0 12px; font: 400 15.5px/1.7 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .st-prose ul { margin: 0; padding-left: 22px; }
+@media (min-width: 1200px) { .st-prose p, .st-prose li { font-size: 16.5px; } }
 .st-prose strong { color: color-mix(in srgb, var(--tc, var(--c-ink)) 70%, var(--c-ink)); }
 .st-prose p:last-child { margin-bottom: 0; }
 .st-pull { margin: 0; padding: 22px 26px 22px 30px; border-radius: 22px; position: relative; background: color-mix(in srgb, var(--tc) 9%, var(--c-paper-card)); border-left: 8px solid var(--tc); font: 600 clamp(18px, 2.2vw, 22px)/1.5 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
@@ -251,7 +252,7 @@
 .st[data-look="ledger"] .st-tile-sub { color: var(--c-ink-soft); }
 .st[data-look="ledger"] .st-why { display: block; padding: 20px 0 18px; border: 0; border-block: 1px solid var(--c-hairline); border-radius: 0; background: none; }
 .st[data-look="ledger"] .st-why-icon { display: none; }
-.st[data-look="ledger"] .st-why p { max-width: 64ch; font: 500 clamp(18px, 2.1vw, 21px)/1.6 "Figures", "Newsreader", Georgia, serif; }
+.st[data-look="ledger"] .st-why p { font: 500 clamp(18px, 2.1vw, 21px)/1.6 "Figures", "Newsreader", Georgia, serif; }
 .st[data-look="ledger"] .st-why strong { display: block; margin-bottom: 6px; font: 700 13.5px "Public Sans", system-ui, sans-serif; }
 .st[data-look="ledger"] .st-chapter > header { align-items: center; gap: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--c-hairline); }
 .st[data-look="ledger"] .st-n { width: auto; min-width: 1.1ch; height: auto; border-radius: 0; background: none; box-shadow: none; color: color-mix(in srgb, var(--tc) 85%, var(--c-ink)); font: 700 clamp(46px, 6vw, 66px)/0.9 "Figures", "Newsreader", Georgia, serif; letter-spacing: -0.03em; }

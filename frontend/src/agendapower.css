@@ -7,7 +7,7 @@
 .agp ul, .agp ol { list-style: none; margin: 0; padding: 0; }
 
 /* Who gets the days */
-.agp-gov { display: grid; gap: 4px; align-content: center; min-height: 132px; padding: 20px clamp(16px, 3vw, 26px); border-radius: 16px; color: #fff; background: repeating-linear-gradient(180deg, transparent 0 21px, rgba(255, 255, 255, .09) 21px 22px), linear-gradient(135deg, #8c5016, #a8641f); }
+.agp-gov { display: grid; gap: 4px; align-content: center; min-height: 132px; padding: 20px clamp(16px, 3vw, 26px); border-radius: 16px; color: #fff; background: linear-gradient(135deg, #8c5016, #a8641f); }
 .agp-gov-who { font: 800 clamp(24px, 4vw, 34px)/1.1 "Figures", "Newsreader", Georgia, serif; }
 .agp-gov-what { max-width: 560px; font-size: 14.5px; line-height: 1.5; }
 .agp-sub { margin: 18px 0 10px; font-size: 13px; font-weight: 700; color: var(--c-ink-soft); }

@@ -1,4 +1,4 @@
-// The class budget game: a pot of public money (the real total for 2025-26, plus or minus what the class decides to raise in tax) shared out between
+// The class budget game: a pot of public money (the real total for 2026-27, plus or minus what the class decides to raise in tax) shared out between
 // the real spending categories. Pure, so it can be tested. Amounts are in £ billion.
 import { CATEGORIES, PER_HOUSEHOLD } from "../data/publicSpending";
 

@@ -4,6 +4,17 @@ import { IconBudget } from "../newIcons";
 import { IconCoin, IconChartBars, IconParliament, IconTaxes } from "../icons";
 import { Journey } from "../story/StateArt";
 import { BudgetFlow } from "../story/FlowArt";
+import BudgetHome from "../story/BudgetHome";
+
+// The measures in Budget 2026 that reach households, as the Treasury's Budget document states them. `when` is in months from October 2026.
+const HOUSEHOLDS = [
+  { key: "rates", figure: "Held", label: "Main tax rates", title: "No rise in the headline rates", text: "The document says there is \"no increase to the headline rates of income tax, National Insurance contributions, or VAT\"." },
+  { key: "power", figure: "£50", label: "Off the price cap", title: "Electricity VAT cut extended", text: "The VAT cut on electricity is extended to July 2027, which the document expects to take around £50 off the Ofgem price cap in April 2027.", when: { from: 0, to: 9, say: "The cut runs to July 2027" } },
+  { key: "payment", figure: "£100", label: "Energy payment", title: "A Household Energy Payment", text: "A £100 payment per household from January 2027 for households in England in council tax bands A to D. The document puts the cost at £2.6 billion.", when: { from: 3, to: 18, open: true, say: "Paid from January 2027" } },
+  { key: "pay", figure: "+3.9%", label: "Minimum pay", title: "Higher minimum pay", text: "The National Living Wage and National Minimum Wage rise by 3.9%." },
+  { key: "fuel", figure: "5p", label: "Fuel duty cut kept", title: "Fuel duty", text: "The 5p fuel duty cut and the freeze are extended to 1 July 2027.", when: { from: 0, to: 9, say: "Lasts until 1 July 2027" } },
+  { key: "bank", figure: "6%", label: "Bank surcharge", title: "Who pays for some of it", text: "The Bank Corporation Tax Surcharge is temporarily raised from 3% to 6% from 1 January 2027 to 31 March 2028, and tax on income from property and savings goes up.", when: { from: 3, to: 18, say: "The bank surcharge: 1 January 2027 to 31 March 2028" } },
+];
 
 const PAGE = {
   look: "vivid",
@@ -60,14 +71,7 @@ const PAGE = {
       lede: "Budget 2026 was delivered on 28 October 2026. These are the measures that touch household bills and pay, as the Treasury's Budget document states them.",
       colour: "#B45A3C",
       blocks: [
-        { cards: [
-          { title: "No rise in the headline rates", text: "The document says there is \"no increase to the headline rates of income tax, National Insurance contributions, or VAT\"." },
-          { title: "Electricity VAT cut extended", text: "The VAT cut on electricity is extended to July 2027, which the document expects to take around £50 off the Ofgem price cap in April 2027." },
-          { title: "A Household Energy Payment", text: "A £100 payment per household from January 2027 for households in England in council tax bands A to D. The document puts the cost at £2.6 billion." },
-          { title: "Fuel duty", text: "The 5p fuel duty cut and the freeze are extended to 1 July 2027." },
-          { title: "Higher minimum pay", text: "The National Living Wage and National Minimum Wage rise by 3.9%." },
-          { title: "Who pays for some of it", text: "The Bank Corporation Tax Surcharge is temporarily raised from 3% to 6% from 1 January 2027 to 31 March 2028, and tax on income from property and savings goes up." },
-        ] },
+        { node: <BudgetHome measures={HOUSEHOLDS} /> },
         { note: "This is a selection, not the whole Budget. The Treasury's Budget document and policy costings list every decision and what it is expected to raise or cost." },
       ],
     },

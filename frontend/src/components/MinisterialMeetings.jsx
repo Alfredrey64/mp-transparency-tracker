@@ -1,6 +1,6 @@
 import PageLead from "./PageLead";
 import { useState, useMemo, useEffect, lazy, Suspense } from "react";
-import { COLORS, FONT_DISPLAY, FONT_BODY, numeric, readable } from "../theme";
+import { COLORS, FONT_DISPLAY, FONT_BODY, numeric, readable, TEXT_WIDTH } from "../theme";
 import { PageHeader } from "./shared";
 import { IconMeeting, IconSearch } from "./icons";
 import Loading from "./Loading";
@@ -179,7 +179,7 @@ function Meetings({ file }) {
         </aside>
 
         <div style={{ minWidth: 0 }}>
-          <p style={{ ...text, margin: "0 0 4px", maxWidth: 640 }}>
+          <p style={{ ...text, margin: "0 0 4px", maxWidth: TEXT_WIDTH }}>
             Departments publish these returns months after the fact, so this is the newest record there is. It is collected from GOV.UK automatically
             and was last checked on {longDate(file.generated)}. For earlier quarters, browse{" "}
             <a href={COLLECTION} target="_blank" rel="noreferrer" style={{ color: COLORS.ink, fontWeight: 600 }}>each department's own releases</a>.

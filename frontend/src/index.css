@@ -593,8 +593,9 @@ button, input, select, textarea, optgroup { font-family: inherit; }
 :where(h1, h2, h3, h4) { text-wrap: balance; }
 :where(p, li, dd, figcaption, blockquote) { text-wrap: pretty; }
 
-/* A paragraph never runs wider than a comfortable line, however wide the screen or the card it sits in. Centred paragraphs and ones that set their own width are left alone. */
-main p:not([style*="text-align: center"]):not([style*="max-width"]):not(:where(.agp-note, .gpw-note, .ac-empty, .off-notes p)) { max-width: min(100%, 820px); }
+/* A paragraph fills the column it sits in, so plain text and the boxes round it share the same edges at every screen size. Centred paragraphs and ones that set their own
+   width are left alone. */
+main p:not([style*="text-align: center"]):not([style*="max-width"]):not(:where(.agp-note, .gpw-note, .ac-empty, .off-notes p)) { max-width: 100%; }
 
 /* Placeholder text in boxes: dark enough to read on the page, but lighter than what is typed. */
 input::placeholder, textarea::placeholder { color: var(--c-ink-soft); opacity: 0.82; }

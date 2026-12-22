@@ -355,7 +355,7 @@ export function BudgetGame() {
           <button type="button" className="btn btn-secondary" onClick={reset}>Back to the real budget</button>
         </div>
       </div>
-      <p className="cr-note">These are headline totals for 2025 to 2026 from the Office for Budget Responsibility, in billions of pounds, shown in a simplified way: the real budget has thousands of lines and many cannot be moved. The tax slider shares the change out equally between the country's households, about £48,000 of public spending each a year. There is no right answer: the aim is to see that every choice has a cost. <a href="#/taxRates/where" style={{ fontWeight: 700 }}>See where the money really goes</a>.</p>
+      <p className="cr-note">These are headline totals for 2026 to 2027 from the Office for Budget Responsibility, in billions of pounds, shown in a simplified way: the real budget has thousands of lines and many cannot be moved. The tax slider shares the change out equally between the country's households, about £48,000 of public spending each a year. There is no right answer: the aim is to see that every choice has a cost. <a href="#/taxRates/where" style={{ fontWeight: 700 }}>See where the money really goes</a>.</p>
     </div>
   );
 }

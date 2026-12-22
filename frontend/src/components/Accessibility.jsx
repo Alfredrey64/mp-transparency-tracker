@@ -1,5 +1,5 @@
 /** @jsxImportSource react */
-import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING } from "../theme";
+import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, TEXT_WIDTH } from "../theme";
 import { card, cardTitle } from "../lib/onsStyles";
 import { PageHeader } from "./shared";
 import { IconAccess } from "./icons";
@@ -8,7 +8,7 @@ import { useT } from "../lib/useLang";
 
 // The accessibility page: the controls, and a plain statement of how accessible the site is, how it is checked, what is not good enough yet, and how to tell us.
 const ISSUES = "https://github.com/Alfredrey64/mp-transparency-tracker/issues";
-const p = { fontFamily: FONT_BODY, fontSize: 15.5, lineHeight: 1.65, color: COLORS.inkSoft, margin: "8px 0 0", maxWidth: 760 };
+const p = { fontFamily: FONT_BODY, fontSize: 15.5, lineHeight: 1.65, color: COLORS.inkSoft, margin: "8px 0 0", maxWidth: TEXT_WIDTH };
 const h = { ...cardTitle, fontSize: 21 };
 const li = { marginBottom: 6 };
 

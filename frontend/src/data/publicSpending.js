@@ -1,34 +1,47 @@
-// How the government plans to spend money in 2025-26, by category. Shared by the Where taxes go page and the pay calculator.
-// Figures are for 2025-26 (the most recent year with published headline
-// totals at the time this was written), drawn from the OBR's "brief guide
-// to the public finances". Welfare is the OBR-basis £332.9bn in the DWP's Spring Forecast 2026 tables, and the State Pension within it is £146.1bn
-// (checked 30 October 2026); the eight categories add up to the £1,368bn total. This is a curated snapshot of
-// well-sourced headline totals, not a live feed — it needs updating by
+// How the UK public sector plans to raise and spend money in 2026-27. Shared by the Where it goes page, the pay calculator and the budget game.
+// Spending, total receipts, income tax with National Insurance and VAT are from the OBR's "brief guide to the public finances" (October 2026 forecast); the other taxes are
+// from the OBR's Economic and fiscal outlook, October 2026 (checked 22 December 2026). This is a curated snapshot of headline totals, not a live feed: it needs updating by
 // hand whenever a new Budget or Spending Review resets these numbers.
-// "Other departmental spending" and "Other annually managed expenditure"
-// are our own arithmetic remainders (total minus the named categories
-// above), not individually published lines. The "breakdown" bullets and
-// "didYouKnow" lines are qualitative context, not additional precise
-// figures — we don't have confidently-sourced sub-totals for those.
-export const TOTAL_BN = 1368;
-export const PER_HOUSEHOLD = 48000;
+// "Other departmental spending", "Other annually managed expenditure" and "All other taxes and income" are our own arithmetic remainders (total minus the named lines),
+// not individually published lines. The "breakdown" bullets and "didYouKnow" lines are qualitative context, not additional precise figures.
+export const YEAR = "2026-27";
+export const TOTAL_BN = 1449;
+export const PER_HOUSEHOLD = 50000;
+export const RECEIPTS_BN = 1316;
+export const BORROWING_BN = 133;
+
+// Where the money comes from. The named lines, the remainder and borrowing add up to TOTAL_BN.
+const NAMED = [
+  { key: "incomeNi", label: "Income tax and National Insurance", short: "Income tax and NI", amountBn: 580, color: "#2F5FA8" },
+  { key: "vat", label: "VAT", short: "VAT", amountBn: 186, color: "#7B4FA6" },
+  { key: "corporation", label: "Corporation tax (onshore)", short: "Corporation tax", amountBn: 107, color: "#1F7A66" },
+  { key: "council", label: "Council tax", short: "Council tax", amountBn: 54, color: "#A8503A" },
+  { key: "rates", label: "Business rates", short: "Business rates", amountBn: 35, color: "#8A6D3B" },
+  { key: "cgt", label: "Capital gains tax", short: "Capital gains tax", amountBn: 26, color: "#3C6E8F" },
+  { key: "fuel", label: "Fuel duty", short: "Fuel duty", amountBn: 24, color: "#B07C14" },
+];
+export const MONEY_IN = [
+  ...NAMED,
+  { key: "otherIn", label: "All other taxes and income", short: "Other taxes and income", amountBn: RECEIPTS_BN - NAMED.reduce((n, s) => n + s.amountBn, 0), color: "#6B7A8F" },
+  { key: "borrowing", label: "Borrowing", short: "Borrowing", amountBn: BORROWING_BN, color: "#4B4F58" },
+];
 
 export const CATEGORIES = [
   {
     key: "welfare",
     label: "Welfare & Pensions",
-    amountBn: 333,
+    amountBn: 353,
     color: "#B0473E",
     summary: "The single biggest slice of the budget, benefits and pensions paid directly to individuals.",
     detail:
-      "The State Pension alone accounts for roughly £146bn of this: more than any other individual benefit. The rest covers Universal Credit and other working-age support, and disability and incapacity benefits.",
-    breakdown: ["State Pension: the largest single benefit, around £146bn", "Universal Credit and other working-age support", "Disability and incapacity benefits", "Housing support and other benefits"],
+      "Spending on pensioners, the State Pension above all, is £170bn of this. Universal Credit and the older benefits it is replacing are £97bn, and other welfare £86bn.",
+    breakdown: ["Pensioner spending: £170bn", "Universal Credit and legacy benefits: £97bn", "Other welfare: £86bn"],
     didYouKnow: "Bigger than the entire Health budget, welfare and pensions alone account for roughly a quarter of everything the government spends.",
   },
   {
     key: "health",
     label: "Health",
-    amountBn: 204,
+    amountBn: 212,
     color: "#2F6F4E",
     summary: "Day-to-day running costs for the NHS and the rest of the health budget.",
     detail:
@@ -39,7 +52,7 @@ export const CATEGORIES = [
   {
     key: "otherAme",
     label: "Other Annually Managed Spending",
-    amountBn: 245,
+    amountBn: 246,
     color: "#8A6D3B",
     summary: "Demand-led spending that isn't fixed in advance, outside welfare and debt interest.",
     detail:
@@ -50,7 +63,7 @@ export const CATEGORIES = [
   {
     key: "otherDept",
     label: "Other Departmental Spending",
-    amountBn: 185,
+    amountBn: 206,
     color: "#3C6E8F",
     summary: "Day-to-day running costs for every department other than health, education and defence.",
     detail:
@@ -61,7 +74,7 @@ export const CATEGORIES = [
   {
     key: "capital",
     label: "Capital Investment",
-    amountBn: 157,
+    amountBn: 171,
     color: "#6B5B95",
     summary: "Money spent building or buying things, rather than running services day to day.",
     detail:
@@ -72,7 +85,7 @@ export const CATEGORIES = [
   {
     key: "debt",
     label: "Debt Interest",
-    amountBn: 110,
+    amountBn: 124,
     color: "#7A7A7A",
     summary: "Interest paid on the government's accumulated borrowing.",
     detail:
@@ -94,7 +107,7 @@ export const CATEGORIES = [
   {
     key: "defence",
     label: "Defence",
-    amountBn: 39,
+    amountBn: 42,
     color: "#4A5A6A",
     summary: "Day-to-day running costs of the armed forces.",
     detail:

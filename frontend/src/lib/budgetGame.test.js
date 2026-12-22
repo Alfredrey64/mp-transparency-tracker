@@ -16,10 +16,10 @@ describe("budget game", () => {
     expect(up.health).toBe(real.health); // nothing left to move
     const cut = setAmount(real, "defence", 10, 0);
     expect(cut.defence).toBe(10);
-    expect(leftToSpend(cut, 0)).toBe(29);
+    expect(leftToSpend(cut, 0)).toBe(32);
     const spent = setAmount(cut, "health", 1000, 0);
     expect(leftToSpend(spent, 0)).toBeGreaterThanOrEqual(0);
-    expect(spent.health).toBe(204 + 29);
+    expect(spent.health).toBe(212 + 32);
   });
   it("lets tax raise the pot", () => {
     expect(potFor(20)).toBe(BASE_BN + 20);
@@ -34,14 +34,14 @@ describe("budget game", () => {
   });
   it("turns a tax change into pounds per household", () => {
     expect(perHousehold(0)).toBe(0);
-    expect(perHousehold(BASE_BN)).toBe(48000);
+    expect(perHousehold(BASE_BN)).toBe(50000);
     expect(perHousehold(-20)).toBeLessThan(0);
   });
   it("lists what changed, biggest first, in plain words", () => {
     const a = setAmount(setAmount(realBudget(), "defence", 19, 0), "welfare", 300, 0);
     const c = changes(a);
     expect(c[0].key).toBe("welfare");
-    expect(describeChange(c[0])).toMatch(/Welfare & Pensions: down £33bn \(-10%\)/);
+    expect(describeChange(c[0])).toMatch(/Welfare & Pensions: down £53bn \(-15%\)/);
     expect(changes(realBudget())).toEqual([]);
   });
   it("shifts money from the other categories so a slider can always move, keeping the total fixed", () => {

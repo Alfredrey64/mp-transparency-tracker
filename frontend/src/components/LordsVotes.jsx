@@ -344,7 +344,7 @@ export default function LordsVotes() {
           <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 28, maxWidth: TEXT_WIDTH }}>
             Source: <a href="https://lordsvotes-api.parliament.uk" target="_blank" rel="noreferrer" style={{ color: COLORS.accentText, fontWeight: 600 }}>Parliament's Lords Votes API</a>, updated {longDay(data.generatedAt)}. A party needs at least five peers voting in a division to have a line that day, and an even split has none.
           </p>
-          <AiNote style={{ marginTop: 8, maxWidth: 780 }} />
+          <AiNote style={{ marginTop: 8, maxWidth: TEXT_WIDTH }} />
         </>
       )}
     </div>

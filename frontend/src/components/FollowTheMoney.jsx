@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { m as motion, AnimatePresence } from "motion/react";
-import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, numeric, readable } from "../theme";
+import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, numeric, readable, TEXT_WIDTH } from "../theme";
 import { PageHeader } from "./shared";
 import { LoadFailedNote } from "./LoadFailedNote";
 import { partyColour, initials, formatDate } from "../lib/format";
@@ -347,14 +347,14 @@ export default function FollowTheMoney({ onSelectPolitician, initialQuery = null
                 Showing the top {RESULT_CAP} of {activeResults.length} matching donor names, by total value. Narrow your search for a more exact match.
               </div>
             )}
-            <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft, lineHeight: 1.55, maxWidth: 680, margin: 0 }}>
+            <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft, lineHeight: 1.55, maxWidth: TEXT_WIDTH, margin: 0 }}>
               Spellings of one donor are put together where the registers show they are the same. A name typed very differently may still appear on its own. Where a Companies House number is shown, that is the surest way to check who it is. A regular wage is listed but not added to a total, because the register gives the rate, not the amount paid so far.
             </p>
           </div>
         )}
 
         {!isTooShort && !hasSearched && (
-          <p style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, lineHeight: 1.6, maxWidth: 680, margin: 0 }}>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, lineHeight: 1.6, maxWidth: TEXT_WIDTH, margin: 0 }}>
             Near-identical spellings of the same name (with or without &ldquo;Ltd&rdquo;, different punctuation or capitalisation) are merged into a single result. Where a Companies House number is on record it is shown, so you can double-check who it is.
           </p>
         )}

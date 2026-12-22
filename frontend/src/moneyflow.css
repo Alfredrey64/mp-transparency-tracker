@@ -1,0 +1,38 @@
+/* Money in, money out (components/MoneyFlow.jsx). Prefix mfl-. */
+.mfl { margin: 14px 0 22px; padding: clamp(14px, 2.4vw, 26px); border-radius: 20px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); }
+.mfl-head b { display: block; font: 800 clamp(20px, 3vw, 30px)/1.15 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); text-wrap: balance; }
+.mfl-head span { display: block; margin-top: 6px; font: 400 14px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.mfl-totals { display: flex; justify-content: space-between; gap: 12px; margin: 16px 0 8px; font: 800 clamp(14px, 1.6vw, 17px)/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.mfl-stage { position: relative; }
+.mfl-stage svg { display: block; overflow: visible; }
+
+.mfl-flow { transition: opacity 0.25s; }
+.mfl-flow[data-state="off"] { opacity: 0.22; }
+.mfl-ribbon { fill: var(--c); fill-opacity: 0.3; transition: fill-opacity 0.25s; }
+.mfl-flow[data-state="on"] .mfl-ribbon { fill-opacity: 0.5; }
+.mfl-bar { fill: var(--c); }
+.mfl-core { fill: var(--c-ink); }
+.mfl-flow[data-borrowed] .mfl-ribbon { fill-opacity: 0.18; stroke: var(--c-ink-soft); stroke-width: 1; stroke-dasharray: 5 4; }
+.mfl-dash { fill: none; stroke: var(--c); stroke-opacity: 0.75; stroke-linecap: round; stroke-dasharray: 9 27 4 50; animation: mflRun 3.2s linear infinite; animation-play-state: paused; }
+.mfl[data-run="1"] .mfl-dash { animation-play-state: running; }
+.mfl[data-still] .mfl-dash { animation: none; }
+@keyframes mflRun { from { stroke-dashoffset: 90; } to { stroke-dashoffset: 0; } }
+:where([data-theme="dark"]) .mfl-dash { stroke: color-mix(in srgb, var(--c) 55%, #fff); }
+:where([data-theme="dark"]) .mfl-bar { fill: color-mix(in srgb, var(--c) 75%, #fff); }
+
+.mfl-labels { list-style: none; margin: 0; padding: 0; }
+.mfl-labels li { position: absolute; transform: translateY(-50%); transition: opacity 0.25s; }
+.mfl-labels li[data-state="off"] { opacity: 0.55; }
+.mfl-labels[data-side="in"] li { left: 0; text-align: right; }
+.mfl-labels[data-side="out"] li { right: 0; text-align: left; }
+.mfl-labels b { display: block; font: 800 clamp(13px, 1.7vw, 18px)/1.15 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); font-variant-numeric: lining-nums tabular-nums; }
+.mfl-labels span { display: block; font: 600 clamp(10.5px, 1.3vw, 12.5px)/1.25 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.mfl-labels button { display: block; width: 100%; min-height: 34px; margin: 0; padding: 1px 4px; border: 0; border-radius: 6px; background: none; text-align: left; cursor: pointer; }
+.mfl-labels button[aria-pressed="true"] { background: color-mix(in srgb, var(--c) 16%, transparent); }
+
+.mfl-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
+.mfl-foot p { margin: 0; font: 700 clamp(15px, 1.8vw, 19px)/1.3 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
+.mfl-foot button { min-height: 34px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--c-hairline); background: var(--c-paper); color: var(--c-ink); font: 600 13px "Public Sans", system-ui, sans-serif; cursor: pointer; }
+html[data-calm] .mfl * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .mfl-dash { animation: none; } .mfl-flow, .mfl-labels li { transition: none; } }
+@media print { .mfl-foot button { display: none; } }

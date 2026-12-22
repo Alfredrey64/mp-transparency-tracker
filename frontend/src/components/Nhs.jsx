@@ -225,11 +225,11 @@ function Money() {
         <p style={para}>There are {(staff.value / 1000).toFixed(2)} million full-time equivalent staff in {periodText(staff.label)}. {sick.value}% of working-age adults who are out of the workforce say it is because of long-term sickness, as of {periodText(sick.label)}.</p>
       </Panel>
 
-      <Panel id="h-hm-money" title="What the country spends on health" lead="Health was the second-largest item of the government's planned spending in 2025-26, after welfare and pensions. This is a count of the government's spending, in the Office for Budget Responsibility's guide to the public finances." sources={[SOURCES.obr]}>
+      <Panel id="h-hm-money" title="What the country spends on health" lead="Health was the second-largest item of the government's planned spending in 2026-27, after welfare and pensions. This is a count of the government's spending, in the Office for Budget Responsibility's guide to the public finances." sources={[SOURCES.obr]}>
         <Stats
           accent="#1D4ED8"
           items={[
-            { value: `£${healthCat.amountBn}bn`, label: "Planned health spending in 2025-26", note: `${Math.round((healthCat.amountBn / TOTAL_BN) * 100)}% of the £${TOTAL_BN.toLocaleString("en-GB")}bn the government planned to spend` },
+            { value: `£${healthCat.amountBn}bn`, label: "Planned health spending in 2026-27", note: `${Math.round((healthCat.amountBn / TOTAL_BN) * 100)}% of the £${TOTAL_BN.toLocaleString("en-GB")}bn the government planned to spend` },
             { value: `${uk.spendGdp.value}%`, label: "Of the economy, all health spending", note: `${uk.spendGdp.year}, public and private together, from the WHO` },
             { value: `$${Math.round(uk.spendPerHead.value).toLocaleString("en-GB")}`, label: "Per person, in international dollars", note: `${uk.spendPerHead.year}. Germany $${Math.round(de.spendPerHead.value).toLocaleString("en-GB")}` },
           ]}
