@@ -35,8 +35,9 @@ export const SHADE_LEFT = "M58 19C55 17.4 52 16.4 49 16V62.600C52 62.600 55 64 5
 export const FRAME = "M65 21C77 13.500 96 12.500 112 16.500V62.500C96 59 77 60 65 67.500Z";
 const FRAME_TOP = [[65, 21], [77, 13.5], [96, 12.5], [112, 16.5]];
 const FRAME_BOTTOM = [[65, 67.5], [77, 60], [96, 59], [112, 62.5]];
-const bez = (c, t) => { const u = 1 - t; return [0, 1].map((k) => u * u * u * c[0][k] + 3 * u * u * t * c[1][k] + 3 * u * t * t * c[2][k] + t * t * t * c[3][k]); };
-const edgeY = (c, x) => { let lo = 0, hi = 1; for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (bez(c, mid)[0] < x) lo = mid; else hi = mid; } return bez(c, (lo + hi) / 2)[1]; };
+// One coordinate at a time (k: 0 for x, 1 for y): this runs some thousands of times as the page starts, so it makes no lists to throw away.
+const bez = (c, t, k) => { const u = 1 - t; return u * u * u * c[0][k] + 3 * u * u * t * c[1][k] + 3 * u * t * t * c[2][k] + t * t * t * c[3][k]; };
+const edgeY = (c, x) => { let lo = 0, hi = 1; for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (bez(c, mid, 0) < x) lo = mid; else hi = mid; } return bez(c, (lo + hi) / 2, 1); };
 const MARGIN_X = 3.4, MARGIN_Y = 3.6;
 const bend = ([x, y]) => {
   const px = 65 + MARGIN_X + ((x - 40) / 416) * (47 - 2 * MARGIN_X);

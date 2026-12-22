@@ -74,7 +74,8 @@ export default function PageTools({ view, selected }) {
       setOn(window.scrollY > 500);
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
-    update();
+    // Asked for in the next frame, not now: reading the scroll position while the page is still being built forces the browser to lay it all out early.
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", onScroll); };
   }, []);

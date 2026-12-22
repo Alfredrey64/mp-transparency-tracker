@@ -203,7 +203,9 @@ const BASE_POLITICS_TERMS = [
 ];
 
 const applyOverrides = (t) => (TERM_OVERRIDES[t.term] ? { ...t, ...TERM_OVERRIDES[t.term] } : t);
-const byTerm = (a, b) => a.term.localeCompare(b.term, "en", { sensitivity: "base" });
+// One collator, made once: localeCompare with options builds a new one for every pair it compares, which held up every page that uses the glossary.
+const collator = new Intl.Collator("en", { sensitivity: "base" });
+const byTerm = (a, b) => collator.compare(a.term, b.term);
 
 export const PROCEDURE_TERMS = [...BASE_PROCEDURE_TERMS, ...EXTRA_PROCEDURE_TERMS, ...MORE_PROCEDURE_TERMS].map(applyOverrides).sort(byTerm);
 export const STATISTICS_TERMS = RAW_STATISTICS_TERMS.map(applyOverrides).sort(byTerm);

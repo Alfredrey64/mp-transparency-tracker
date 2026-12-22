@@ -13,9 +13,17 @@ export default function HubTabs({ view, onNavigate }) {
   // On a phone the row scrolls sideways, so open it with this page's own tab in view. Only the row moves, never the page.
   useLayoutEffect(() => {
     const ul = list.current;
-    const here = ul?.querySelector('[aria-current="page"]');
-    if (!ul || !here || ul.scrollWidth <= ul.clientWidth) return;
-    ul.scrollLeft = Math.max(0, here.offsetLeft - (ul.clientWidth - here.offsetWidth) / 2);
+    if (!ul) return undefined;
+    const centre = () => {
+      const here = ul.querySelector('[aria-current="page"]');
+      if (!here || ul.scrollWidth <= ul.clientWidth) return;
+      ul.scrollLeft = Math.max(0, here.offsetLeft - (ul.clientWidth - here.offsetWidth) / 2);
+    };
+    if (typeof ResizeObserver === "undefined") { centre(); return undefined; }
+    // A ResizeObserver reports once the browser has laid the page out and before it paints, so the widths can be read without forcing a layout early.
+    const observer = new ResizeObserver(() => { observer.disconnect(); centre(); });
+    observer.observe(ul);
+    return () => observer.disconnect();
   }, [view]);
   if (!hub) return null;
   const section = SECTIONS.find((s) => s.items.some((i) => i.key === view));
