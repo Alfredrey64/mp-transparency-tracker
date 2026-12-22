@@ -8,13 +8,13 @@ export default function CabinetAvatar({ url, name, color, size = 64 }) {
   const box = { width: size, height: size, borderRadius: "50%", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" };
   if (!url || errored) {
     return (
-      <div style={{ ...box, ...chip(color), fontFamily: FONT_DISPLAY, fontSize: size * 0.32, fontWeight: 600 }}>
+      <div aria-hidden="true" style={{ ...box, ...chip(color), fontFamily: FONT_DISPLAY, fontSize: size * 0.32, fontWeight: 600 }}>
         {name?.split(/\s+/).map((w) => w[0]).slice(-2).join("").toUpperCase()}
       </div>
     );
   }
   return (
-    <div style={{ ...box, background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, overflow: "hidden" }}>
+    <div aria-hidden="true" style={{ ...box, background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, overflow: "hidden" }}>
       <img loading="lazy" decoding="async" src={url} alt="" onLoad={() => setLoaded(true)} onError={() => setErrored(true)}
         style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center", opacity: loaded ? 1 : 0, transition: "opacity 0.25s ease" }} />
     </div>

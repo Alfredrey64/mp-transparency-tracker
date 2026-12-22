@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
+import { stillPeers } from "../lib/peersNow";
 import { AnimatePresence } from "motion/react";
 import WhatThisMeans from "./WhatThisMeans";
 import { lordsMeaning, womenMeaning } from "../lib/numbersMeaning";
@@ -46,7 +47,7 @@ export default function LordsNumbers({ onNavigate }) {
       .select("id, name, party, party_colour, gender, membership_start_date, peerage_type, government_role, thumbnail_url")
       .then(({ data, error }) => {
         setFailed(Boolean(error));
-        setRows(data ?? []);
+        setRows(stillPeers(data));
       });
     import("../data/lordsCareers.json").then((m) => setCareers(m.default)).catch(() => setCareers(null));
   }, []);

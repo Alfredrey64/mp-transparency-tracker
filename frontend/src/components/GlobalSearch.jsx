@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
+import { stillPeers } from "../lib/peersNow";
 import { supabase } from "../supabaseClient";
 import { MP_LIST_COLUMNS } from "../lib/mpRows";
 import { FONT_BODY } from "../theme";
@@ -121,11 +122,11 @@ export default function GlobalSearch({ onSelectPolitician, onNavigate, initialQu
       const [{ data: p }, { data: b }, { data: l }] = await Promise.all([
         supabase.from("politicians").select(MP_LIST_COLUMNS),
         supabase.from("bills").select("short_title, current_stage, sponsoring_department"),
-        supabase.from("peers").select("id, name, party, party_colour, peerage_type"),
+        supabase.from("peers").select("id, name, party, party_colour, peerage_type, membership_start_date"),
       ]);
       setPoliticians(p ?? []);
       setBills(stillListed(b));
-      setPeers(l ?? []);
+      setPeers(stillPeers(l));
     })().catch(() => {});
     const answers = Promise.all([import("../data/answers"), import("../lib/answerSearch")]).then(([a, s]) => setAnswerTools({ answers: a.ANSWERS, find: s.findAnswers }));
     const site = Promise.all([

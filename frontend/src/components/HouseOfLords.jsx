@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, lazy, Suspense } from "react";
+import { stillPeers } from "../lib/peersNow";
 import { useDataFile } from "../lib/useDataFile";
 import { lordsVotes } from "../lib/dataFiles";
 import PageGuide from "./PageGuide";
@@ -361,7 +362,7 @@ export default function HouseOfLords({ peerId = null }) {
       // failed fetch would otherwise print the flatly false "0 peers in
       // total" rather than saying anything failed.
       setFailed(Boolean(peerErr));
-      setPeers(peerData ?? []);
+      setPeers(stillPeers(peerData));
       // A link to "#/lords/<id>" (from Parliament in Numbers) opens that peer.
       if (peerId != null && /^\d+$/.test(String(peerId))) {
         const wanted = (peerData ?? []).find((p) => String(p.id) === String(peerId));

@@ -1,0 +1,56 @@
+/* Peerages and honours. Loaded only with that page. The red of the Lords benches for what belongs to the chamber; green for lawful, claret for a crime. */
+.hn-house { margin: 24px 0 0; padding: clamp(16px, 3vw, 30px); border-radius: 24px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-top: 6px solid #9E1B32; box-shadow: var(--shadow-2); text-align: center; color: var(--c-ink); }
+.hn-house h2 { margin: 0; font: 700 clamp(21px, 3vw, 30px)/1.25 "Figures", "Newsreader", Georgia, serif; }
+.hn-sub { margin: 6px 0 16px; font: 500 14px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hn-views { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.hn-views button { min-height: 42px; padding: 8px 18px; cursor: pointer; font: 700 14px "Public Sans", system-ui, sans-serif; color: var(--c-ink); background: var(--c-paper); border: 1.5px solid var(--c-hairline); border-radius: 999px; transition: background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), color 0.18s var(--ease-out); }
+.hn-views button:hover { border-color: #9E1B32; }
+.hn-views button[aria-pressed="true"] { background: #9E1B32; border-color: #9E1B32; color: #fff; }
+.hn-plan { position: relative; max-width: 860px; margin: 18px auto 0; }
+.hn-plan svg { display: block; width: 100%; height: auto; }
+.hn-plan circle { stroke: rgba(8, 16, 34, 0.25); stroke-width: 0.7; opacity: 0; transition: fill 0.5s var(--ease-out), opacity 0.3s var(--ease-out); }
+.hn-plan[data-go="1"] circle { opacity: 1; transition: fill 0.5s var(--ease-out) calc(var(--i) * 0.4ms), opacity 0.3s var(--ease-out); }
+.hn-plan[data-go="1"] circle[data-off="1"] { opacity: 0.14; }
+.hn-head { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 34%; display: grid; justify-items: center; gap: 4px; margin: 0; }
+.hn-head b { font: 800 clamp(28px, 6vw, 60px)/1 "Figures", "Newsreader", Georgia, serif; }
+.hn-head span { font: 600 clamp(12px, 1.6vw, 15px)/1.35 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hn-keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.hn-keys button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px; cursor: pointer; font: 600 13.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink); background: var(--c-paper); border: 1.5px solid var(--c-hairline); border-radius: 12px; }
+.hn-keys button[aria-pressed="true"] { border-color: var(--gc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gc) 25%, transparent); }
+.hn-keys i { width: 12px; height: 12px; border-radius: 50%; background: var(--gc); border: 1px solid rgba(8, 16, 34, 0.25); }
+.hn-keys b { font-weight: 800; }
+.hn-say { min-height: 3em; margin: 12px 0 0; font: 400 14px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+/* the ways in */
+.hn-routes { display: grid; gap: 18px; color: var(--c-ink); }
+.hn-routes .hn-views { justify-content: flex-start; }
+.hn-line { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.hn-line li { position: relative; display: grid; align-content: start; justify-items: center; gap: 8px; padding: 0 8px; text-align: center; animation: hnIn 0.4s var(--ease-out) calc(var(--i) * 120ms) backwards; }
+.hn-line li + li::before { content: ""; position: absolute; top: 21px; right: calc(50% + 28px); width: calc(100% - 40px); height: 3px; border-radius: 2px; background: color-mix(in srgb, #9E1B32 45%, var(--c-hairline)); }
+.hn-line li > span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #9E1B32; color: #fff; font: 700 17px "Public Sans", system-ui, sans-serif; }
+.hn-line h3 { margin: 0; font: 700 17px/1.3 "Figures", "Newsreader", Georgia, serif; }
+.hn-line p { margin: 0; font: 400 14px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hn-aside { margin: 0; padding: 12px 16px; border-radius: 12px; background: var(--c-paper); border-left: 4px solid #A9701F; font: 400 14px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+@keyframes hnIn { from { opacity: 0; transform: translateY(10px); } }
+/* the law on buying a title */
+.hn-law { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; color: var(--c-ink); }
+.hn-law li { display: grid; align-content: start; justify-items: center; gap: 10px; padding: 20px 16px; border-radius: 18px; text-align: center; background: color-mix(in srgb, var(--lc) 9%, var(--c-paper-card)); border: 1.5px solid color-mix(in srgb, var(--lc) 45%, transparent); }
+.hn-law svg { width: 46px; height: 46px; }
+.hn-law h3 { margin: 0; font: 700 17px/1.3 "Figures", "Newsreader", Georgia, serif; }
+.hn-law b { padding: 4px 14px; border-radius: 999px; background: var(--lc); color: #fff; font: 700 13px "Public Sans", system-ui, sans-serif; }
+.hn-law p { margin: 0; font: 400 14px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hn-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.hn-links a { display: grid; align-content: start; gap: 8px; padding: 18px; border-radius: 18px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-top: 4px solid #3F7D5C; box-shadow: var(--shadow-1); color: var(--c-ink); text-decoration: none; }
+.hn-links a:hover { box-shadow: var(--shadow-2); border-color: #3F7D5C; }
+.hn-links b { font: 700 17px/1.3 "Figures", "Newsreader", Georgia, serif; }
+.hn-links span { font: 400 14px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hn-links em { font: 700 13.5px "Public Sans", system-ui, sans-serif; font-style: normal; color: #2F6347; }
+[data-theme="dark"] .hn-links em { color: color-mix(in srgb, #3F7D5C 45%, var(--c-ink)); }
+@media (max-width: 760px) {
+  .hn-house { padding: 16px 12px; }
+  .hn-head { position: static; transform: none; width: auto; margin-top: 8px; }
+  .hn-line, .hn-law, .hn-links { grid-template-columns: minmax(0, 1fr); }
+  .hn-line li { grid-template-columns: 44px minmax(0, 1fr); justify-items: start; column-gap: 14px; padding: 0; text-align: left; }
+  .hn-line li > span { grid-row: span 2; }
+  .hn-line li + li::before { top: -15px; left: 21px; right: auto; width: 3px; height: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .hn-plan circle { opacity: 1; transition: none !important; } .hn-plan[data-go="1"] circle[data-off="1"] { opacity: 0.14; } .hn-line li { animation: none; } }

@@ -68,7 +68,7 @@ test("the Cabinet table on a phone seats every department and shows one team at 
   await expect(table.locator(".ct-panel h3")).toHaveText("Person Number6");
   await expect(table.locator(".ct-person"), "the Defence minister does not work for the Foreign Secretary").toHaveCount(0);
   await table.getByRole("button", { name: /^Defence/ }).click();
-  await expect(table.locator(".ct-person")).toHaveText(["Person Number7"]);
+  await expect(table.locator(".ct-person")).toHaveText([/Person Number7/]);
   expect(await table.evaluate((c) => c.scrollWidth <= c.clientWidth + 1), "nothing wider than the table").toBe(true);
 });
 

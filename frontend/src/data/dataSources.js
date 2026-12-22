@@ -52,6 +52,7 @@ export const DAILY = [
   ["parliament", "By-elections", row("By-elections", MEMBERS)],
   ["parliament", "House of Lords peers", row("Members of the House of Lords", MEMBERS)],
   ["parliament", "Lords careers (arrival, former MPs, posts)", row("Peers' careers", MEMBERS)],
+  ["parliament", "Who is in the House of Lords", row("How many peers there are, their parties, and who has left", MEMBERS)],
   ["parliament", "What the timeline committees were", row("What each committee on a career timeline was set up to do", ["Parliament Committees API", "https://committees-api.parliament.uk"], ["Parliament Bills API", "https://bills-api.parliament.uk"])],
   ["parliament", "MP benchmarks (how each MP compares)", row("How each MP compares with others", ["Worked out here from Parliament's records", ""])],
   ["parliament", "On this day", row("On this day in Parliament", HANSARD)],
