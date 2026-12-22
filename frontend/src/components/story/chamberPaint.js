@@ -68,9 +68,10 @@ export function paintBench(ctx, side, k) {
 
 // One person, in metres about their own feet. Seated and standing are two outlines of their own, so the edge round whoever is talking runs unbroken from head to foot.
 const SITTING = "M-.29 0V-.36Q-.29-.64 0-.64Q.29-.64.29-.36V0Z";
-const STANDING = "M-.29 0V-.36Q-.29-.64 0-.64Q.29-.64.29-.36V0H.22V.45H.04V.09H-.04V.45H-.22V0Z";
+// `rise` is how far up they are, 0 to 1: the legs lengthen with it, so sitting down and standing up have no frame where the figure changes shape.
+const standing = (rise) => `M-.29 0V-.36Q-.29-.64 0-.64Q.29-.64.29-.36V0H.22V${(0.45 * rise).toFixed(3)}H.04V${(0.09 * rise).toFixed(3)}H-.04V${(0.45 * rise).toFixed(3)}H-.22V0Z`;
 let shapes = null;
-const outline = () => shapes ?? (shapes = { sit: new Path2D(SITTING), stand: new Path2D(STANDING), collar: new Path2D("M-.1-.63 0-.4.1-.63Z") });
+const outline = () => shapes ?? (shapes = { sit: new Path2D(SITTING), stand: new Path2D(standing(1)), collar: new Path2D("M-.1-.63 0-.4.1-.63Z") });
 
 const BODY = { g: "#8db6ea", o: "#eb97a8", speaker: "#0d0b09", clerk: "#e6dfc9", serjeant: "#e6dfc9", teller: "#e6dfc9", winner: "#f7c948", chaplain: "#3a3f4a" };
 const DIM = { g: "#4d6a89", o: "#85545f" };
@@ -86,7 +87,7 @@ export function paintPerson(ctx, p) {
   const [sx, sy] = project(p.x, p.y, p.z);
   const k = scaleAt(p.z);
   const shape = outline();
-  const standing = p.up >= 0.5;
+  const rise = Math.max(0, Math.min(1, p.up));
   ctx.save();
   ctx.translate(sx, sy);
   ctx.scale(k, k);
@@ -99,7 +100,7 @@ export function paintPerson(ctx, p) {
   ctx.translate(0, p.bob);
   if (p.ring) {
     ctx.globalAlpha = p.alpha * p.pulse;
-    circle(ctx, 0, standing ? -0.95 : -0.5, 0.8);
+    circle(ctx, 0, -0.5 - 0.45 * rise, 0.8);
     ctx.fillStyle = "rgba(242,193,78,.18)"; ctx.fill();
     ctx.strokeStyle = "#f2c14e"; ctx.lineWidth = 0.1; ctx.stroke();
   }
@@ -111,7 +112,7 @@ export function paintPerson(ctx, p) {
   const lean = (p.x < 0 ? -1 : 1) * p.turn;
   ctx.save();
   ctx.scale(1 - 0.2 * p.turn, 1);
-  const body = standing ? shape.stand : shape.sit;
+  const body = rise <= 0 ? shape.sit : rise >= 1 ? shape.stand : new Path2D(standing(rise));
   ctx.fillStyle = DIM[p.kind] ? mix(BODY[p.kind], DIM[p.kind], p.dim) : BODY[p.kind];
   ctx.fill(body);
   ctx.strokeStyle = edge; ctx.lineWidth = width; ctx.stroke(body);

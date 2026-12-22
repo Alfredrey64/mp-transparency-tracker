@@ -22,4 +22,7 @@ input[style*="Newsreader"], textarea[style*="Newsreader"], .tm-names-grid input 
    "4th place" or "£70,000" in a sentence does not look pieced together. The big-figure font holds only the digits, the % sign and the pound sign are in the file, so it is
    small (about 7 kB). Where "Figures" is listed first in a font stack (see theme.js) the browser takes just these characters from it. */
 @font-face { font-family: 'Figures'; font-style: normal; font-display: block; font-weight: 100 900; src: url(/fonts/fraunces-figures.woff2) format('woff2'); unicode-range: U+0030-0039, U+0025, U+00A3; }
-body, input, textarea, select, button { font-variant-numeric: lining-nums tabular-nums; font-feature-settings: 'lnum' 1, 'tnum' 1; }
+/* Digits take their natural widths, so "£13,041,322" reads as one number with no gaps round the 1s. Equal-width digits are only for tables, and for figures that count up,
+   which would otherwise shuffle as they change. A column that needs them elsewhere asks for them itself. */
+body, input, textarea, select, button { font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1; }
+table, [data-counting], [data-count-final] { font-variant-numeric: lining-nums tabular-nums; }

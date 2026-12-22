@@ -42,7 +42,7 @@ export const EXAMPLES = {
     say: [
       [],
       [{ as: "speaker", words: "I cannot read their minds." }],
-      [{ as: "speaker", words: "If you are not continually bobbing, I do not know whether you… want to be called." }],
+      [],
       [{ as: "speaker", words: "If you are not continually bobbing, I do not know whether you… want to be called." }],
       [],
     ],

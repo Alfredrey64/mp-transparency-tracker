@@ -32,7 +32,7 @@ export const STAIR = 0.28;
 export const STAIRS = [0, 1, 2, 3, 4].map((i) => ({ x: -1.95 + i * STAIR, top: Math.round((i + 1) * 0.38 * 100) / 100 }));
 
 // The start of the day, stage by stage. The Serjeant at Arms leads the Speaker and the Chaplain in, lays the Mace on the Table and withdraws; the Speaker and the Chaplain
-// say prayers from the two sides of the Table while MPs stand facing their benches; then the Speaker walks past the Table and climbs to the chair a step at a time.
+// say prayers from the two sides of the Table while MPs stand facing their benches; then the Speaker walks past the Table, climbs the stairs and sits in the chair.
 // Nobody walks through the Table or through anyone else. `leg` is how long, in seconds, the walk into each stage takes.
 const AT_TABLE = { x: 0, y: 0, z: 8.45 };
 const WITHDRAWN = { x: -0.2, y: 0, z: 5.9 };
@@ -46,8 +46,8 @@ const PROCESSION = [
   { ...SIDE, serjeant: WITHDRAWN, leg: 1.4, laid: true },
   { ...SIDE, serjeant: WITHDRAWN, leg: 0.3, laid: true, prayers: true },
   { speaker: FOOT, serjeant: WITHDRAWN, chaplain: OUT, leg: 1.5, laid: true },
-  ...STAIRS.map((s) => ({ speaker: { x: s.x + STAIR / 2, y: s.top, z: 15.45 }, serjeant: WITHDRAWN, chaplain: OUT, leg: 0.42, laid: true, climbing: true })),
-  { speaker: CHAIR, serjeant: WITHDRAWN, chaplain: OUT, leg: 0.6, laid: true },
+  { speaker: { x: STAIRS.at(-1).x + STAIR / 2, y: STAIRS.at(-1).top, z: 15.45 }, serjeant: WITHDRAWN, chaplain: OUT, leg: 2.2, laid: true, climbing: true },
+  { speaker: CHAIR, serjeant: WITHDRAWN, chaplain: OUT, leg: 0.8, laid: true },
 ];
 export const SEATED_AT = PROCESSION.length - 1; // the stage at which the Speaker is in the chair
 export const PRAYERS_AT = PROCESSION.findIndex((p) => p.prayers);
@@ -92,7 +92,9 @@ export function scene(key, beat) {
     if (beat === 1) { toBox("g0-4"); s.cam = ON_BOXES; s.tag = FROM_BOX; } else { s.up.add("o1-4"); s.cam = onSeat("o1-4", 1.4); s.tag = FROM_SEAT; }
   } else if (key === "bobbing") {
     const bob = SEATS.filter((p, n) => pick(n, beat === 3 ? 0.22 : 0.3));
-    if (beat === 1 || beat === 3) { for (const p of bob) s.up.add(p.id); s.focus = s.up; s.tag = "Only MPs who want to speak stand up"; }
+    if (beat === 1 || beat === 3) { for (const p of bob) s.up.add(p.id); s.focus = s.up; }
+    // the line stays put while they sit and stand again, so it is read once and does not blink
+    if (beat >= 1 && beat <= 3) s.tag = "Only MPs who want to speak stand up";
     if (beat >= 4) { s.up.add("o1-3"); s.ring.add("o1-3"); s.focus = new Set(["o1-3"]); s.cam = onSeat("o1-3", 1.45); s.note = { id: "o1-3", text: "Called to speak" }; s.tag = FROM_SEAT; }
   } else if (key === "pmqs") {
     actor("loto", "o0-4"); actor("pm", "g0-4");

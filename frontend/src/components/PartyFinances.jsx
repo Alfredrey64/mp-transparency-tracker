@@ -185,6 +185,32 @@ function PartyCard({ p, i, isOpen, onToggle }) {
   );
 }
 
+// One row per name: the amount, its share where a share means something, and a bar against the biggest. The three boxes on this page all use it.
+function BarList({ rows, max }) {
+  return (
+    <ul className="pf-types">
+      {rows.map((r, i) => (
+        <li key={r.key}>
+          <span className="pf-types-name">{r.label}</span>
+          <span className="pf-types-sum">
+            <strong>£{Math.round(r.total).toLocaleString()}</strong>
+            {r.share !== undefined && <small>{r.share < 0.005 ? "under 1%" : `${Math.round(r.share * 100)}%`}</small>}
+          </span>
+          <span className="pf-types-track" aria-hidden="true">
+            <motion.span
+              initial={{ width: 0 }}
+              whileInView={{ width: `${Math.max(0.5, (r.total / Math.max(1, max)) * 100)}%` }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: Math.min(i, 12) * 0.03, ease: "easeOut" }}
+              style={{ background: r.colour }}
+            />
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function PartyFinances() {
   const [rows, setRows] = useState(null);
   const [failed, setFailed] = useState(false);
@@ -331,94 +357,30 @@ export default function PartyFinances() {
           repeated what the page subtitle already says. Real content
           belongs above the reference material, not after it. */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", gap: 24, marginTop: 24, marginBottom: 20 }}>
-        <div style={{ background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 14, padding: 20 }}>
-          <div style={{ fontFamily: FONT_BODY, fontWeight: 600, fontSize: 15, color: COLORS.ink, marginBottom: 14 }}>
-            Given by Donors, by Party
-          </div>
+        <section className="pf-board" data-no-balance="">
+          <h2 className="pf-board-h">Given by donors, by party</h2>
           <WhatThisMeans result={partyConcentrationMeaning({ parties: stats.parties })} style={{ marginTop: 0, marginBottom: 14 }} />
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            {stats.parties.filter((p) => p.total > 0).map((p, i) => (
-              <motion.div
-                key={p.name}
-                initial={{ opacity: 0, x: -8 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: i * 0.03 }}
-              >
-                <div style={{ display: "flex", justifyContent: "space-between", fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.ink, marginBottom: 3 }}>
-                  <span>{p.name}</span>
-                  <span style={{ fontFamily: FONT_BODY, fontWeight: 700, color: COLORS.ink }}>£{Math.round(p.total).toLocaleString()}</span>
-                </div>
-                <div style={{ height: 7, borderRadius: 999, background: COLORS.paper, overflow: "hidden" }}>
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${(p.total / maxPartyBar) * 100}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: 0.05 + i * 0.03, ease: "easeOut" }}
-                    style={{ height: "100%", borderRadius: 999, background: p.color }}
-                  />
-                </div>
-              </motion.div>
-            ))}
-            {stats.parties.length === 0 && (
-              <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft }}>No data yet. Check back after the next daily update.</div>
-            )}
-          </div>
-        </div>
+          <BarList rows={stats.parties.filter((p) => p.total > 0).map((p) => ({ key: p.name, label: p.name, total: p.total, share: p.total / Math.max(1, stats.totalValue), colour: p.color }))} max={maxPartyBar} />
+          {stats.parties.length === 0 && <p className="pf-board-note">No data yet. Check back after the next daily update.</p>}
+        </section>
 
         <div className="pf-side">
-        <div style={{ background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 14, padding: 20 }}>
-          <h2 className="pf-types-h">Who the money came from</h2>
-          <p className="pf-types-note">The type of donor the Electoral Commission records. Nothing is guessed from a name.</p>
-          <ul className="pf-types">
-            {stats.types.map((t) => (
-              <li key={t.type}>
-                <span>{t.label}</span>
-                <span className="pf-types-sum"><strong>£{Math.round(t.total).toLocaleString()}</strong> {t.share < 0.005 ? "under 1%" : `${Math.round(t.share * 100)}%`}</span>
-                <span className="pf-types-track" aria-hidden="true"><span style={{ width: `${Math.max(0.5, t.share * 100)}%` }} /></span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <section className="pf-board" data-no-balance="">
+          <h2 className="pf-board-h">Who the money came from</h2>
+          <p className="pf-board-note">The type of donor the Electoral Commission records. Nothing is guessed from a name.</p>
+          <BarList rows={stats.types.map((t) => ({ key: t.type, label: t.label, total: t.total, share: t.share }))} max={stats.totalValue} />
+        </section>
 
-        <div style={{ background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 14, padding: 20 }}>
-          <div style={{ fontFamily: FONT_BODY, fontWeight: 600, fontSize: 15, color: COLORS.ink, marginBottom: 4 }}>
-            Money by Industry
-          </div>
-          <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 12 }}>
+        <section className="pf-board" data-no-balance="">
+          <h2 className="pf-board-h">Money by industry</h2>
+          <p className="pf-board-note">
             {stats.totalValue > 0
               ? `£${Math.round(stats.taggedValue).toLocaleString()} of £${Math.round(stats.totalValue).toLocaleString()} matched to an industry (${taggedPct}%): the rest is people, clubs, and businesses whose industry cannot be told for certain. Every trade union can be placed but only ${Math.round((stats.companyTagged / Math.max(1, stats.companyValue)) * 100)}% of the money from companies can, so unions look bigger here beside business than they are.`
               : "Across all parties, where confidently identifiable"}
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            {stats.sectorBars.map((s, i) => (
-              <motion.div
-                key={s.sector}
-                initial={{ opacity: 0, x: -8 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: i * 0.03 }}
-              >
-                <div style={{ display: "flex", justifyContent: "space-between", fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.ink, marginBottom: 3 }}>
-                  <span>{s.sector}</span>
-                  <span style={{ fontFamily: FONT_BODY, fontWeight: 700, color: COLORS.ink }}>£{Math.round(s.total).toLocaleString()}</span>
-                </div>
-                <div style={{ height: 7, borderRadius: 999, background: COLORS.paper, overflow: "hidden" }}>
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${(s.total / maxSectorBar) * 100}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: 0.05 + i * 0.03, ease: "easeOut" }}
-                    style={{ height: "100%", borderRadius: 999, background: s.color }}
-                  />
-                </div>
-              </motion.div>
-            ))}
-            {stats.sectorBars.length === 0 && (
-              <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft }}>No sector-tagged donations yet.</div>
-            )}
-          </div>
-        </div>
+          </p>
+          <BarList rows={stats.sectorBars.map((x) => ({ key: x.sector, label: x.sector, total: x.total, colour: x.color }))} max={maxSectorBar} />
+          {stats.sectorBars.length === 0 && <p className="pf-board-note">No sector-tagged donations yet.</p>}
+        </section>
         </div>
       </div>
 

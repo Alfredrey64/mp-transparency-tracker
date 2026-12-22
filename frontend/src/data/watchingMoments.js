@@ -25,7 +25,7 @@ export const MOMENTS = [
       "The Speaker walks into the Chamber in a short procession behind the Serjeant at Arms, who carries the Mace and places it on the Table. The Mace shows that the House is sitting.",
       "The day then begins with three minutes of prayers, read by the Speaker’s Chaplain, with MPs standing to face the benches. Prayers are held in private and are not broadcast.",
     ],
-    beats: [0, 0.3, 2, 3, 4.6, 8, 9.6, 10.05, 10.5, 10.95, 11.4, 11.85, 13].map((at) => ({ at })),
+    beats: [0, 0.3, 2, 3, 4.6, 8, 9.6, 11.85, 13.2].map((at) => ({ at })),
   },
   {
     key: "number", part: "questions", label: "“Number three!”", heard: "“Number three!”", who: "A backbencher", hold: 14,
@@ -45,7 +45,7 @@ export const MOMENTS = [
       "Standing up is how an MP asks to speak. It is called bobbing, or catching the Speaker’s eye. Only the MPs who want to say something do it, so not everyone stands.",
       "The Speaker chooses who is called, and tries to take MPs from both sides of the House.",
     ],
-    beats: [{ at: 0 }, { at: 0.6 }, { at: 2.6 }, { at: 3.6 }, { at: 5.4 }],
+    beats: [{ at: 0 }, { at: 0.6 }, { at: 2.6 }, { at: 3.6 }, { at: 7.6 }],
   },
   {
     key: "pmqs", part: "questions", label: "Prime Minister’s Questions", heard: "Two people facing each other, turn after turn", who: "Wednesdays, noon to 12.30", hold: 16,

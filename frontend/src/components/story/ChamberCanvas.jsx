@@ -1,7 +1,7 @@
 /** @jsxImportSource react */
 import { useEffect, useRef } from "react";
 import { CHAIR, placeOf, SEATS, tellerSpot, VIEW } from "./commonsScene";
-import { aim, easeInOut, isMoving, linear, overshoot, still, valueAt } from "./chamberMotion";
+import { aim, climb, easeInOut, isMoving, linear, overshoot, still, stride, valueAt } from "./chamberMotion";
 import { paintBench, paintCall, paintPerson, paintRoom, paintShade, paintTable, TIERS_BACK_FIRST } from "./chamberPaint";
 
 // The moving picture of the Chamber: who should be where (from the scene), eased there frame by frame and painted. The loop stops once everything has come to rest.
@@ -26,7 +26,7 @@ function cast(s, lit, bright) {
     ...mps,
     ...[-0.45, 0, 0.45].map((x, i) => ({ id: `clerk${i}`, x, y: 0.45, z: 13.9, kind: "clerk" })),
     ...Array.from({ length: s.tellers }, (_, i) => ({ id: `teller${i}`, ...tellerSpot(i), up: true, kind: i >= 2 ? "winner" : "teller", delay: i * 120, enter: true })),
-    { id: "speaker", ...(w ? w.speaker : CHAIR), kind: "speaker", up: s.speakerUp, walk: Boolean(w), leg, procession: Boolean(w) },
+    { id: "speaker", ...(w ? w.speaker : CHAIR), kind: "speaker", up: s.speakerUp, walk: Boolean(w), leg, procession: Boolean(w), climbing: Boolean(w?.climbing) },
     ...(w ? [
       { id: "serjeant", ...w.serjeant, kind: "serjeant", up: true, walk: true, leg, carry: !s.mace, procession: true, gone: w.withdrawn },
       { id: "chaplain", ...w.chaplain, kind: "chaplain", up: true, walk: true, leg, gone: w.left, procession: true },
@@ -48,8 +48,10 @@ function retarget(store, people, cam, s, now, calm) {
     const delay = calm ? 0 : p.delay ?? 0;
     const move = p.procession ? p.leg : p.gone ? 2200 : 1200;
     const ease = p.procession ? linear : easeInOut;
-    for (const axis of ["x", "y", "z"]) f[axis] = aim(f[axis], p[axis], now, t(move), delay, ease);
-    f.up = aim(f.up, p.up ? 1 : 0, now, t(450), delay, overshoot);
+    for (const axis of ["x", "y", "z"]) f[axis] = aim(f[axis], p[axis], now, t(move), delay, p.climbing && axis === "y" ? climb : ease);
+    // The Speaker reaches the chair and only then sits, gently; MPs spring to their feet.
+    const sits = p.procession && !p.up;
+    f.up = aim(f.up, p.up ? 1 : 0, now, t(sits ? 700 : 450), sits ? t(p.leg) : delay, sits ? easeInOut : overshoot);
     f.turn = aim(f.turn, p.turn ? 1 : 0, now, t(600), delay);
     f.dim = aim(f.dim, p.dim ? 1 : 0, now, t(350));
     f.alpha = aim(f.alpha, p.gone ? 0 : 1, now, t(500), p.gone ? delay + (p.procession ? p.leg - 400 : 1700) : delay);
@@ -72,7 +74,8 @@ function paint(ctx, store, crop, now, calm) {
     const talking = since >= 0 && since < TALKING[1];
     if (talking || ((p.noise || p.ring) && !calm)) busy = true;
     let bob = 0;
-    if (!calm && moving && p.walk) bob = -0.11 * Math.abs(Math.sin((Math.PI * (now - f.x.t0)) / 270));
+    // on the stairs the steps themselves give the rhythm
+    if (!calm && moving && p.walk) bob = p.climbing ? 0 : -0.07 * stride([f.x, f.z, f.y].find((axis) => isMoving(axis, now)) ?? f.x, now);
     else if (!calm && p.noise) bob = -0.13 * Math.abs(Math.sin((Math.PI * (now + (p.delay ?? 0))) / 380));
     return {
       ...p, x: valueAt(f.x, now), y: valueAt(f.y, now), z: valueAt(f.z, now), up: valueAt(f.up, now), turn: valueAt(f.turn, now), dim: valueAt(f.dim, now), alpha: valueAt(f.alpha, now), bob,

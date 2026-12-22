@@ -65,15 +65,14 @@ describe("the picture of the Commons", () => {
     }
   });
 
-  it("takes the Speaker up the stairs a step at a time, with no floating from the floor to the chair", () => {
-    let height = 0;
-    for (const [beat, { walkers }] of stages().entries()) {
-      const next = walkers.speaker.y;
-      expect(next - height, `beat ${beat}`).toBeGreaterThanOrEqual(0);
-      expect(next - height, `beat ${beat}`).toBeLessThanOrEqual(0.4);
-      height = next;
-    }
-    expect(height).toBe(STAIRS.at(-1).top);
+  it("takes the Speaker up the stairs in one unbroken climb, with no floating from the floor to the chair", () => {
+    const all = stages();
+    const climbing = all.map((s, beat) => (s.walkers.climbing ? beat : null)).filter((beat) => beat !== null);
+    expect(climbing).toHaveLength(1);
+    const [at] = climbing;
+    expect(all[at - 1].walkers.speaker.y).toBe(0);
+    expect(all[at].walkers.speaker.y).toBe(STAIRS.at(-1).top);
+    expect(all.at(-1).walkers.speaker.y).toBe(STAIRS.at(-1).top);
   });
 
   it("lets a backbencher speak from their own place, and sends only front-benchers to the despatch box", () => {
