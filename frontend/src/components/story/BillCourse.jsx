@@ -47,12 +47,12 @@ function layout(counts, width) {
     const thick = Math.min(112, floor * 0.64);
     const ends = { gone: 62, second: 184, first: 292, later: 392, otherHouse: 492, law: 592 };
     const wide = (counts.second / Math.max(1, counts.total)) * thick;
-    return { tall, floor, thick, top: 2, ends, gates: [8, Math.max(70, ends.second - wide / 2 - 16), 338, 438, 546], height: 640 };
+    return { tall, floor, thick, top: 2, ends, gates: [30, Math.max(70, ends.second - wide / 2 - 16), 338, 438, 546], height: 640 };
   }
   const thick = Math.min(168, width * 0.17);
   const ends = Object.fromEntries(ORDER.map((key, i) => [key, ((i + 0.5) * width) / ORDER.length]));
   const wide = (counts.second / Math.max(1, counts.total)) * thick;
-  return { tall, floor: 336, thick, top: 76, ends, gates: [14, Math.min(width * 0.155, ends.second - wide / 2 - 12), width * 0.5, width * 0.67, width * 0.835], height: 336 };
+  return { tall, floor: 336, thick, top: 76, ends, gates: [Math.max(14, ends.gone - 46), Math.min(width * 0.155, ends.second - wide / 2 - 12), width * 0.5, width * 0.67, width * 0.835], height: 336 };
 }
 
 function River({ counts, shape, width, lit, onLit, still }) {
@@ -60,16 +60,14 @@ function River({ counts, shape, width, lit, onLit, still }) {
   const geo = river(counts, { gates, ends, top, thick, floor, flip: tall });
   const stages = riverStages(counts);
   const pointer = (key) => ({ onPointerEnter: (e) => e.pointerType === "mouse" && onLit(key), onPointerLeave: (e) => e.pointerType === "mouse" && onLit(null), onClick: () => onLit(key) });
-  const law = geo.ribbons.find((r) => r.key === "law");
   // the headings above the wide flow: each stands where its count is first true
   const heads = [[58, stages[0]], [Math.max(190, gates[1]), stages[1]], [gates[2], stages[2]], [ends.law, stages[3]]];
   return (
     <svg className="pmb-river" data-tall={tall ? "1" : undefined} data-lit={lit ?? undefined} viewBox={`0 0 ${width} ${height}`} width="100%" height={height} role="img" aria-label={stages.map((s) => `${s.title}: ${n(s.n)}`).join(". ")}>
       <defs>
-        {/* each strand leaves in the colour of the flow and takes on its own as it bends towards its box; the gold bend is shared with the last run of the band */}
         {geo.ribbons.map((r) => (
-          <linearGradient key={r.key} id={`pmbFall-${r.key}`} gradientUnits="userSpaceOnUse" {...r.bend}>
-            <stop offset="0" stopColor={FLOW} /><stop offset="0.85" stopColor={BANDS[r.key].colour} />
+          <linearGradient key={r.key} id={`pmbFall-${r.key}`} gradientUnits="userSpaceOnUse" {...geo.fade}>
+            <stop offset="0" stopColor={FLOW} /><stop offset="1" stopColor={BANDS[r.key].colour} />
           </linearGradient>
         ))}
       </defs>
@@ -84,9 +82,9 @@ function River({ counts, shape, width, lit, onLit, still }) {
       {geo.ribbons.map((r) => (
         <path key={r.key} className="pmb-band" data-key={r.key} data-on={lit === r.key ? "1" : undefined} d={r.d} fill={`url(#pmbFall-${r.key})`} {...pointer(r.key)} />
       ))}
-      {geo.main.map((m) => <path key={m.key} className="pmb-main" data-on={lit === "law" ? "1" : undefined} d={m.d} fill={law ? "url(#pmbFall-law)" : FLOW} {...pointer("law")} />)}
+      {geo.main.map((m) => <path key={m.key} className="pmb-main" data-on={lit === "law" ? "1" : undefined} d={m.d} fill={FLOW} {...pointer("law")} />)}
       {geo.trails.map((t) => (
-        <g key={t.key} className="pmb-trail" data-on={lit === t.key ? "1" : undefined} data-still={still ? "1" : undefined} aria-hidden="true">
+        <g key={t.key} className="pmb-trail" data-on={lit === t.key ? "1" : undefined} data-still={still ? "1" : undefined} style={{ "--w": `${t.size}px` }} aria-hidden="true">
           <path className="pmb-trail-edge" d={t.d} />
           <path className="pmb-trail-dot" d={t.d} />
         </g>

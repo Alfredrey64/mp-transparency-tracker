@@ -43,10 +43,10 @@ function RedBox() {
 //   steps  [{ icon, who, title, text, colour }]
 // The red box rides a rail above the four stages (so it never covers a picture), and the stage it is over is the one that is lit: both are driven by the same step number, so they cannot disagree.
 export function BudgetFlow({ steps, label }) {
-  const [ref, go] = useGo(0.3);
+  const [ref, go, box] = useGo(0.3);
   const still = useStill();
   const n = steps.length;
-  const st = useStepper(n, go, still, DWELL_MS);
+  const st = useStepper(n, go, still, DWELL_MS, box);
   const { step, running } = st;
   return (
     <figure ref={ref} className="fla-b" data-go={go} data-still={still ? "1" : "0"} data-playing={running ? "1" : "0"} style={{ "--n": n, "--step": step, "--p": n > 1 ? step / (n - 1) : 0 }} aria-label={label}>
@@ -89,10 +89,10 @@ const SERVICES = [IconHealth, IconMortarboard, IconTransport, IconShield, IconHo
 //   protects  [{ icon, title, text }]               what the rules about impartiality protect
 // The stages climb like steps; a folder hops up them, and the stage it is over is lit and shows a small picture of what happens there.
 export function CivilRelay({ nodes, protects, label }) {
-  const [ref, go] = useGo(0.3);
+  const [ref, go, box] = useGo(0.3);
   const still = useStill();
   const n = nodes.length;
-  const st = useStepper(n, go, still, 3400);
+  const st = useStepper(n, go, still, 3400, box);
   const { step } = st;
   return (
     <section ref={ref} className="fla-r" data-go={go} data-still={still ? "1" : "0"} style={{ "--n": n, "--step": step }} aria-label={label}>

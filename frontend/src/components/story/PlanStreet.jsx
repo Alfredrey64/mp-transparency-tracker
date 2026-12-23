@@ -15,10 +15,10 @@ const STEPS = [
 ];
 
 export function PlanStreet({ why, figures }) {
-  const [ref, go] = useGo(0.2);
+  const [ref, go, box] = useGo(0.2);
   const reduced = useReducedMotion();
   const still = reduced || (typeof document !== "undefined" && document.documentElement.hasAttribute("data-calm"));
-  const st = useStepper(STEPS.length, go, still, 3800);
+  const st = useStepper(STEPS.length, go, still, 3800, box);
   const { received, decided, granted, yes, onTime, period } = figures;
   return (
     <section ref={ref} className="ps" data-go={go} aria-labelledby="h-ps">

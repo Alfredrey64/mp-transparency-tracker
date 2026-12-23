@@ -26,14 +26,15 @@
 .pmb-band, .pmb-main { cursor: pointer; transition: opacity 0.25s var(--ease-out, ease-out); }
 .pmb-river[data-lit] .pmb-band, .pmb-river[data-lit] .pmb-main { opacity: 0.2; }
 .pmb-river[data-lit] .pmb-band[data-on], .pmb-river[data-lit] .pmb-main[data-on] { opacity: 1; }
-/* a white dot on a slightly larger dark one, so it shows on the pale end of a strand as well as on the blue */
+/* White dots, each on a slightly larger dark one so it shows on the pale end of a strand. The dots are as big as the number of bills on that stretch (--w). All are spaced
+   and timed alike, which is what keeps paths running together in step. */
 .pmb-trail { pointer-events: none; transition: opacity 0.25s var(--ease-out, ease-out); }
-.pmb-trail path { fill: none; stroke-linecap: round; stroke-dasharray: 0.1 13; animation: pmbTrail 0.7s linear infinite; }
-.pmb-trail .pmb-trail-edge { stroke: rgba(16, 27, 53, 0.45); stroke-width: 5.5; }
-.pmb-trail .pmb-trail-dot { stroke: #fff; stroke-width: 3; }
+.pmb-trail path { fill: none; stroke-linecap: round; stroke-dasharray: 0.1 18.9; animation: pmbTrail 0.8s linear infinite; }
+.pmb-trail .pmb-trail-edge { stroke: rgba(16, 27, 53, 0.4); stroke-width: calc(var(--w) + 2.5px); }
+.pmb-trail .pmb-trail-dot { stroke: #fff; stroke-width: var(--w); }
 .pmb-trail[data-still] path { animation: none; }
-.pmb-river[data-lit] .pmb-trail:not([data-on]) { opacity: 0.2; }
-@keyframes pmbTrail { to { stroke-dashoffset: -13.1; } }
+.pmb-river[data-lit] .pmb-trail:not([data-on]) { opacity: 0.12; }
+@keyframes pmbTrail { to { stroke-dashoffset: -19; } }
 .pmb-ends { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
 .pmb-ends li { display: grid; padding: 0 4px; }
 .pmb-ends button { display: grid; align-content: start; justify-items: center; gap: 3px; padding: 10px 6px 9px; cursor: pointer; text-align: center; font: inherit; color: #fff; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 26%, transparent), rgba(255, 255, 255, 0.05)); border: 1px solid rgba(255, 255, 255, 0.14); border-top: 5px solid var(--c); border-radius: 0 0 14px 14px; transition: background-color 0.2s, border-color 0.2s, opacity 0.2s; }

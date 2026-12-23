@@ -2,6 +2,7 @@
 // The street on Planning: your house, next door (who wants to extend), the council and the Planning Inspectorate. It is one scene that stays put; choosing a step moves the
 // light, the camera (on a phone) and what is happening, so nothing is redrawn from scratch.
 import { useEffect, useRef, useSyncExternalStore } from "react";
+import { framesWhileNear } from "../../lib/restOffscreen";
 
 // On a phone the whole street would be too small to read, so the view moves along it to whatever the step is about: [left edge, width] of the part to show.
 const NARROW = "(max-width: 600px)";
@@ -97,15 +98,12 @@ function Flight({ id, route, still, cycle = 3.4, start = 0, trail = "#fff", chil
       if (ring.current) ring.current.style.opacity = landed > 0 && landed < 1 ? ((1 - landed) * 0.85).toFixed(3) : "0";
     };
     if (still) { draw(0.34); return undefined; }
-    let frame = 0, first = null;
+    let first = null;
     draw(start % 1);
-    const tick = (now) => {
+    return framesWhileNear(path.ownerSVGElement, (now) => {
       first ??= now;
       draw((((now - first) / 1000) / cycle + start) % 1);
-      frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    });
   }, [route, still, cycle, start]);
   const end = route.split(/[ CQL]/).slice(-2).map(Number);
   return (

@@ -13,6 +13,7 @@ import { installRouting } from './lib/route.js'
 import { start as startDisplay } from './lib/display.js'
 import { installDetailsMotion } from './lib/detailsMotion.js'
 import { installScrollAnchor } from './lib/scrollAnchor.js'
+import { restOffscreen } from './lib/restOffscreen.js'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { LOADERS } from './pageLoaders'
 import { preloadPage } from './lib/lazyPage'
@@ -27,6 +28,7 @@ startDisplay()
 startAnalytics()
 installChunkReload()
 registerOffline()
+restOffscreen()
 
 const root = createRoot(document.getElementById('root'))
 const draw = () => root.render(

@@ -889,6 +889,9 @@ html[data-from-pre]:not([data-nav]) #main-content > :not(.page-loading) { animat
 /* Under the copy of the old page that is being wiped away, the new page just sits there: nothing of it moves or fades in. */
 html[data-wipe] #main-content > *, html[data-wipe] .site-footer { animation: none !important; }
 html[data-wipe] #main-content *, html[data-wipe] #main-content *::before, html[data-wipe] #main-content *::after { animation-play-state: paused !important; }
+
+/* set by lib/restOffscreen.js on anything with an endless animation that has been scrolled well out of view */
+[data-away], [data-away]::before, [data-away]::after { animation-play-state: paused !important; }
 /* The section links and page foot arrive after the page has settled (App.jsx, AfterSettle), so they ease in rather than appear. */
 @keyframes foot-in { from { opacity: 0; } }
 #main-content > .sn, #main-content > .pf { animation: foot-in 0.3s var(--ease-out) backwards; }

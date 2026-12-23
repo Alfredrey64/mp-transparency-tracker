@@ -149,9 +149,9 @@ const STAGES = [
 ];
 
 export function ElectionRoute({ why, figures }) {
-  const [ref, go] = useGo(0.2);
+  const [ref, go, box] = useGo(0.2);
   const still = useStill();
-  const st = useStepper(STAGES.length, go, still, 3400);
+  const st = useStepper(STAGES.length, go, still, 3400, box);
   return (
     <section ref={ref} className="vx" data-go={go} aria-labelledby="h-vx">
       <h2 id="h-vx" className="vx-h">How one seat is won</h2>
@@ -215,9 +215,9 @@ const SYSTEMS = [
 ];
 
 function Demo({ system }) {
-  const [ref, go] = useGo(0.35);
+  const [ref, go, box] = useGo(0.35);
   const still = useStill();
-  const st = useStepper(system.steps.length, go, still, 4200);
+  const st = useStepper(system.steps.length, go, still, 4200, box);
   const step = system.steps[still ? system.steps.length - 1 : st.step];
   const height = (n) => `${(n / system.max) * 100}%`;
   const total = (b) => b.n + b.extra.reduce((t, [, n]) => t + n, 0);
@@ -271,9 +271,9 @@ const TOPUP = ["#2C5F9E", "#2C5F9E", "#2F8F4E", "#2C5F9E"];
 const SHARES = [["Red", 44, "#B0364B"], ["Blue", 30, "#2C5F9E"], ["Green", 18, "#2F8F4E"], ["Gold", 8, "#A9701F"]];
 
 function AmsDemo() {
-  const [ref, go] = useGo(0.35);
+  const [ref, go, box] = useGo(0.35);
   const still = useStill();
-  const st = useStepper(AMS.length, go, still, 4200);
+  const st = useStepper(AMS.length, go, still, 4200, box);
   const at = still ? AMS.length - 1 : st.step;
   const step = AMS[at];
   return (

@@ -22,38 +22,42 @@
 .ct-seat[aria-pressed="true"] .ct-face { transform: scale(1.12); outline: 3px solid #fff; outline-offset: 1px; }
 .ct-seat[aria-pressed="true"] .ct-card { color: #16213D; background: #fff; }
 .ct-seat:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-/* the table: polished wood with a front edge and four legs, a stack of papers facing each seat, and a brass plate naming the seat being looked at. The margin under
-   it is the room the legs stand in, so they never reach the seats below. */
-.ct-table { position: relative; display: grid; align-content: center; gap: 11px; min-height: 92px; margin: 0 0 24px; padding: 8px 0; text-align: center; border-radius: 14px 14px 6px 6px; color: #FFF4DC; background: linear-gradient(180deg, #6b3c21, #86502f 22%, #7a4527 70%, #66391f); border-bottom: 9px solid #3d1e0c; box-shadow: inset 0 0 0 1px rgba(255, 214, 140, 0.35), inset 0 -2px 0 rgba(255, 224, 170, 0.35); }
-.ct-leg { position: absolute; top: calc(100% + 9px); width: 16px; height: 22px; background: linear-gradient(90deg, #6b3c21, #3d1e0c 75%); clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%); }
-.ct-leg[data-at="left"] { left: 18px; }
-.ct-leg[data-at="right"] { right: 18px; }
-/* the two legs at the back stand further in, shorter and in shadow */
-.ct-leg[data-at^="back"] { width: 11px; height: 14px; background: #2c1508; }
-.ct-leg[data-at="back-left"] { left: 46px; }
-.ct-leg[data-at="back-right"] { right: 46px; }
+/* the table: square-cornered polished wood with a front edge and four legs, a stack of papers facing each seat, and a brass plate naming the seat being looked at. The
+   margin under it is the room the legs stand in, so they never reach the seats below. */
+.ct-table { position: relative; display: grid; align-content: center; gap: 11px; min-height: 92px; margin: 0 0 30px; padding: 9px 0; text-align: center; color: #FFF4DC; background: linear-gradient(180deg, #6b3c21, #86502f 22%, #7a4527 70%, #66391f); border-bottom: 9px solid #3d1e0c; box-shadow: inset 0 0 0 1px rgba(255, 214, 140, 0.35), inset 0 -2px 0 rgba(255, 224, 170, 0.35); }
+.ct-leg { position: absolute; top: calc(100% + 9px); width: 24px; height: 30px; }
+.ct-leg[data-at="left"] { left: 8px; }
+.ct-leg[data-at="right"] { right: 8px; transform: scaleX(-1); }
+/* the two legs at the back stand further in, smaller and in shadow */
+.ct-leg[data-at^="back"] { width: 15px; height: 19px; filter: brightness(0.5); }
+.ct-leg[data-at="back-left"] { left: 44px; }
+.ct-leg[data-at="back-right"] { right: 44px; transform: scaleX(-1); }
 .ct-plate { display: grid; justify-self: center; align-content: center; justify-items: center; gap: 2px; min-width: min(280px, 90%); min-height: 54px; padding: 6px 22px; border-radius: 10px; background: rgba(30, 14, 4, 0.34); box-shadow: inset 0 0 0 1px rgba(255, 214, 140, 0.45); }
 .ct-plate b { font: 700 clamp(17px, 2vw, 21px)/1.2 "Figures", "Newsreader", Georgia, serif; }
 .ct-plate small { font: 500 13px/1.3 "Public Sans", system-ui, sans-serif; color: #F0D9B0; }
 /* the rows of papers are laid out exactly as the rows of seats are, so each stack sits in front of its own seat */
 .ct-papers { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 6px; }
 .ct-doc-slot { flex: 0 0 calc(100% / var(--n)); min-width: 74px; display: grid; place-items: center; }
-/* the top sheet, with two more showing under it; a sheet on the far side is turned round to face its reader */
-.ct-doc { --turn: -3deg; position: relative; display: grid; place-items: center; width: 34px; height: 44px; border-radius: 3px; background: #FFFDF6; box-shadow: 2px 2px 0 -0.5px #E7E0CD, 4px 4px 0 -1px #D3CAB2, 4px 6px 8px rgba(0, 0, 0, 0.35); transform: rotate(var(--turn)); transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out); animation: ctDocIn 0.5s var(--ease-out) calc(var(--i) * 0.06s) backwards, ctDocLift 7s ease-in-out calc(2s + var(--i) * 0.45s) infinite; }
-.ct-papers[data-side="top"] .ct-doc { --turn: 183deg; }
-.ct-papers[data-side="bottom"] .ct-doc-slot:nth-child(even) .ct-doc { --turn: 4deg; }
-.ct-papers[data-side="top"] .ct-doc-slot:nth-child(even) .ct-doc { --turn: 176deg; }
-.ct-doc[data-on] { transform: rotate(var(--turn)) scale(1.18); box-shadow: 0 0 0 2.5px var(--ca), 4px 6px 12px rgba(0, 0, 0, 0.45); }
-.ct-doc svg { width: 26px; height: 26px; overflow: visible; }
-.ct-doc path { fill: none; stroke: var(--ca); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100 100; animation: ctDocDraw 1.1s ease-in-out calc(0.35s + var(--i) * 0.09s) backwards; }
-.ct-doc[data-on] path { animation: ctDocAgain 3.4s ease-in-out infinite; }
-@keyframes ctDocIn { from { opacity: 0; transform: translateY(-12px) rotate(var(--turn)); } }
-/* each drawing is drawn once and stays; the chosen one draws itself again and again, and now and then a sheet lifts a little off its stack */
-@keyframes ctDocDraw { from { stroke-dashoffset: 100; } }
-@keyframes ctDocAgain { 0% { stroke-dashoffset: 100; } 30%, 100% { stroke-dashoffset: 0; } }
-@keyframes ctDocLift { 0%, 86%, 100% { translate: 0 0; } 93% { translate: 0 -3px; } }
-html[data-calm] .ct-doc, html[data-calm] .ct-doc path, html[data-calm] .ct-doc[data-on] path { animation: none; }
-@media (prefers-reduced-motion: reduce) { .ct-doc, .ct-doc path, .ct-doc[data-on] path { animation: none; transition: none; } }
+/* the top sheet stands square to the reader, with two more fanned a little under it */
+.ct-doc { position: relative; isolation: isolate; display: grid; place-items: center; width: 38px; height: 46px; border-radius: 3px; background: #FFFDF6; box-shadow: 0 3px 7px rgba(0, 0, 0, 0.35); transition: translate 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out); animation: ctDocIn 0.45s var(--ease-out) calc(var(--i) * 0.05s) backwards; }
+.ct-doc::before, .ct-doc::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 3px; background: #E7E0CD; transform: rotate(-4deg); }
+.ct-doc::after { z-index: -2; background: #CFC5AB; transform: rotate(4deg) translateY(1px); }
+.ct-doc[data-over] { translate: 0 -2px; }
+.ct-doc[data-on] { translate: 0 -4px; box-shadow: 0 0 0 2.5px var(--ca), 0 8px 12px rgba(0, 0, 0, 0.45); }
+.ct-art { width: 32px; height: 32px; overflow: visible; }
+.ct-tint { fill: var(--ca); opacity: 0.18; }
+.ct-line { fill: none; stroke: var(--ca); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ct-flag { width: 32px; height: 21px; box-shadow: 0 0 0 1px rgba(22, 33, 61, 0.25); }
+/* only the chosen sheet's drawing draws itself: one line after another, then stays. A flag unrolls from its pole */
+.ct-doc[data-on] .ct-line { stroke-dasharray: 1 1; animation: ctDocDraw 0.55s ease-in-out calc(var(--s) * 0.12s) both; }
+.ct-doc[data-on] .ct-tint { animation: ctDocTint 0.6s ease 0.5s backwards; }
+.ct-doc[data-on] .ct-flag { animation: ctFlag 0.8s ease-in-out both; }
+@keyframes ctDocIn { from { opacity: 0; transform: translateY(-10px); } }
+@keyframes ctDocDraw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes ctDocTint { from { opacity: 0; } }
+@keyframes ctFlag { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+html[data-calm] .ct-doc, html[data-calm] .ct-doc * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .ct-doc, .ct-doc * { animation: none !important; transition: none !important; } }
 .ct-glide { margin-top: 14px; border-radius: 20px; }
 .ct-panel { min-height: 270px; border-radius: 20px; overflow: hidden; background: var(--c-paper-card); border: 1px solid color-mix(in srgb, var(--ca) 40%, var(--c-hairline)); box-shadow: var(--shadow-1); transition: border-color 0.25s var(--ease-out); scroll-margin: 90px 0 20px; }
 .ct-panel-in { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); min-height: inherit; animation: ct-in 0.25s var(--ease-out) both; }
@@ -90,7 +94,7 @@ button.ct-person:hover { border-color: var(--ca); background: color-mix(in srgb,
   .ct-room { padding: 14px 6px; }
   .ct-seat { flex-basis: 25%; min-width: 0; }
   .ct-seat[data-pm] { order: -1; flex-basis: 100%; }
-  .ct-table { margin: 0 0 24px; padding-inline: 10px; }
+  .ct-table { margin: 0 0 30px; padding-inline: 10px; }
   .ct-papers { display: none; }
 }
 

@@ -31,9 +31,9 @@ const REST = Array.from({ length: 40 }, (_, i) => {
 }).filter((d) => Math.hypot(d.x - STAGE_X[0], d.y - STAGE_Y[0]) > 22).slice(0, 19);
 
 export function StoryFunnel({ nodes, label }) {
-  const [ref, go] = useGo(0.25);
+  const [ref, go, box] = useGo(0.25);
   const still = useReducedMotion() || lowData();
-  const st = useStepper(nodes.length, go, still, 2700);
+  const st = useStepper(nodes.length, go, still, 2700, box);
   const { step } = st;
   // when the story goes back to the start it reappears there instead of flying back across the picture
   const back = st.wrap;

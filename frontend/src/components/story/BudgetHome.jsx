@@ -30,9 +30,9 @@ function When({ when }) {
 
 // `ends` on a measure is the last day it runs, as announced. After that day it is marked as ended rather than left reading as current.
 export default function BudgetHome({ measures, today = new Date().toISOString().slice(0, 10) }) {
-  const [ref, go] = useGo(0.3);
+  const [ref, go, box] = useGo(0.3);
   const still = useReducedMotion() || lowData() || (typeof document !== "undefined" && document.documentElement.hasAttribute("data-calm"));
-  const st = useStepper(measures.length, go, still, 7000);
+  const st = useStepper(measures.length, go, still, 7000, box);
   const now = currentRates();
   const facts = { income: now.income && `${now.income} basic`, ni: now.ni && `${now.ni} main`, vat: now.vat && `${now.vat} VAT` };
   return (

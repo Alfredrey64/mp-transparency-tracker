@@ -61,6 +61,18 @@ function Person({ member, onViewProfile }) {
   );
 }
 
+// A square wooden leg seen a little from the inner side: its front, its darker side and a brass foot. The right-hand ones are the same drawing turned over.
+const Leg = ({ at }) => (
+  <svg className="ct-leg" data-at={at} viewBox="0 0 24 30">
+    <path d="M1 0h15l-2 24H3.5z" fill="#86502f" />
+    <path d="M2.8 0h2.400l1 24H4.800z" fill="#a9704a" />
+    <path d="M16 0h7l-3 21-6 3z" fill="#4a2410" />
+    <path d="M3.5 24h10.5v5H4z" fill="#d9a441" />
+    <path d="M14 24l6-3-.3 5-5.7 3z" fill="#8a6420" />
+    <path d="M4 24.800h10" stroke="#ffe3a3" strokeWidth="1" />
+  </svg>
+);
+
 // The government as a table: one seat for whoever heads each department. Pressing a seat shows only that department's team, so there is never more than one set of
 // "who works for whom" on screen. It is a picture of the jobs, not of the real seating.
 export default function CabinetTable({ groups, onViewProfile }) {
@@ -105,13 +117,13 @@ export default function CabinetTable({ groups, onViewProfile }) {
       <div className="ct-room" style={{ "--n": Math.max(sides[0].length, sides[1].length) }}>
         <div className="ct-side" data-side="top">{sides[0].map(seat)}</div>
         <div className="ct-table" style={{ "--ca": shown.dept.colour }} aria-hidden="true">
-          <CabinetPapers seats={sides[0]} side="top" selected={shown.dept.key} />
+          <CabinetPapers seats={sides[0]} side="top" picked={dept.key} over={over} />
           <div className="ct-plate">
             <b>{shown.dept.name}</b>
             <small>{shown.head.name}</small>
           </div>
-          <CabinetPapers seats={sides[1]} side="bottom" selected={shown.dept.key} />
-          <i className="ct-leg" data-at="back-left" /><i className="ct-leg" data-at="back-right" /><i className="ct-leg" data-at="left" /><i className="ct-leg" data-at="right" />
+          <CabinetPapers seats={sides[1]} side="bottom" picked={dept.key} over={over} />
+          {["back-left", "back-right", "left", "right"].map((at) => <Leg key={at} at={at} />)}
         </div>
         <div className="ct-side" data-side="bottom">{sides[1].map(seat)}</div>
       </div>

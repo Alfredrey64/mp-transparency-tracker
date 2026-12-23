@@ -45,7 +45,6 @@
 .bh-smoke { fill: #c5d2ec; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .bh-fly { opacity: 0; }
 .bh-van { transform: translateX(196px); }
-.bh-fillring { fill: none; stroke: var(--ac); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 100 100; }
 .bh-bob, .bh-wave, .bh-turn, .bh-wheel { transform-box: fill-box; transform-origin: center; }
 /* each scene plays its story once as it is chosen */
 .bh-say[data-on] .bh-shackle { animation: bhShut 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.45s + var(--i) * 0.28s) both; }
@@ -55,11 +54,9 @@
 .bh-say[data-on] .bh-tag { animation: bhDrop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) calc(0.7s + var(--i) * 0.18s) both; }
 .bh-say[data-on] .bh-car { animation: bhDrive 1.6s cubic-bezier(0.33, 0.66, 0.66, 1) 0.15s both; }
 .bh-say[data-on] .bh-wheel { animation: bhRoll 1.6s cubic-bezier(0.33, 0.66, 0.66, 1) 0.15s both; }
-.bh-say[data-on] .bh-hose { animation: bhShow 0.3s ease 1.7s backwards; }
-.bh-say[data-on] .bh-nozzle { animation: bhPlug 0.55s cubic-bezier(0.25, 0.7, 0.3, 1) 1.75s backwards; }
+.bh-say[data-on] .bh-hose { animation: bhShow 0.45s ease 1.65s backwards; }
+.bh-say[data-on] .bh-slip { animation: bhShow 0.6s ease 2.1s backwards; }
 @keyframes bhShow { from { opacity: 0; } }
-@keyframes bhPlug { from { transform: translate(-13px, -5px); } }
-.bh-say[data-on] .bh-fillring { animation: bhFillRing 1.6s ease-in-out 1.2s both; }
 .bh-say[data-on] .bh-van { animation: bhVan 3.2s cubic-bezier(0.45, 0, 0.3, 1) both; }
 /* and then keeps quietly moving while it is showing */
 .bh-say[data-on] .bh-star { animation: bhTwinkle 3.2s ease-in-out calc(var(--i) * 0.6s) infinite; transform-box: fill-box; transform-origin: center; }
@@ -84,7 +81,6 @@
 @keyframes bhSink { from { transform: scaleY(1); } to { transform: scaleY(0.81); } }
 @keyframes bhRoll { from { transform: rotate(1100deg); } to { transform: rotate(0deg); } }
 @keyframes bhDrop { from { transform: translateY(-42px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-@keyframes bhFillRing { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 @keyframes bhBob { 50% { transform: translateY(-4px); } }
 @keyframes bhWave { 50% { transform: rotate(-7deg); } }
 @keyframes bhTurn { to { transform: rotate(360deg); } }

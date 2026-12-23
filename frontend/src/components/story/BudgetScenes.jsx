@@ -9,8 +9,8 @@ const STARS = [[18, 30], [62, 14], [104, 44], [168, 18], [214, 40], [262, 12], [
 const SKYLINE = "M0 214V176h22v-16h18v28h16v-42h12v-10h8v10h12v52h26v-30h20v22h18v-40l14-12 14 12v40h22v-22h16v30h24v-48h10v-14h6v14h10v48h20v-26h22v18h18v-36h24v44h22v-28h18v20h20v-34h16v46h14V214z";
 
 // The night every scene happens in: a glow in the change's colour, stars, the town behind, and the ground.
-const Frame = ({ id, children }) => (
-  <svg className="bh-art" viewBox="0 0 440 250" aria-hidden="true" focusable="false">
+const Frame = ({ id, view = "0 0 440 250", children }) => (
+  <svg className="bh-art" viewBox={view} aria-hidden="true" focusable="false">
     <defs>
       <radialGradient id={`bh-glow-${id}`}><stop offset="0" style={{ stopColor: "var(--ac)" }} stopOpacity="0.55" /><stop offset="1" style={{ stopColor: "var(--ac)" }} stopOpacity="0" /></radialGradient>
       <linearGradient id={`bh-ground-${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#263d68" /><stop offset="1" stopColor="#263d68" stopOpacity="0" /></linearGradient>
@@ -127,51 +127,54 @@ const Pylon = ({ x }) => (
 // The price cap: power coming down the line to a home, its bill, and the year's cap coming down by the slice taken off it.
 function Power() {
   return (
-    <Frame id="power">
-      <Pylon x={34} />
-      <path className="bh-cable" d="M58 104Q104 138 152 116M52 126Q100 158 150 134" />
-      <path className="bh-wire" d="M58 104Q104 138 152 116M52 126Q100 158 150 134" />
-      <g>
-        <ellipse cx="180" cy="214" rx="66" ry="6" fill="#000" opacity="0.3" />
-        <rect x="188" y="72" width="14" height="30" fill="#8a5a4a" />
-        {[0, 1, 2].map((k) => <circle key={k} className="bh-smoke" style={{ "--i": k }} cx="195" cy="64" r="6" />)}
-        <path d="M128 128L180 82l52 46z" className="bh-fill" /><path d="M128 128L180 82l52 46" fill="none" stroke="#fff" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
-        <rect x="138" y="127" width="84" height="87" fill="#e9eefb" /><rect x="200" y="127" width="22" height="87" fill="#d3dcf0" />
-        {[147, 191].map((x, i) => (
-          <g key={x}>
-            <circle cx={x + 11} cy="151" r="22" fill="#ffd98a" opacity="0.18" />
-            <rect className="bh-window" style={{ "--i": i }} x={x} y="140" width="23" height="22" rx="2" fill="#ffdf94" />
-            <path d={`M${x + 11.5} 140v22M${x} 151h23`} stroke="#8a6a2a" strokeWidth="1.6" />
-          </g>
-        ))}
-        <rect x="168" y="174" width="24" height="40" rx="3" fill="#33507f" /><circle cx="186" cy="195" r="2" fill="#ffd98a" />
-      </g>
-      {/* the bill: a white sheet standing out of a deep blue envelope, in front of the house and clear of its pale wall */}
-      <ellipse cx="88" cy="214" rx="36" ry="5" fill="#000" opacity="0.35" />
-      <g className="bh-bob" style={{ "--i": 1 }}>
-        <rect x="58" y="178" width="60" height="34" rx="5" fill="#24427c" />
-        <rect x="65" y="156" width="46" height="46" rx="4" fill="#fff" stroke="#0d1a34" strokeWidth="1.5" />
-        <path d="M65 169v-9a4 4 0 0 1 4-4h38a4 4 0 0 1 4 4v9z" className="bh-fill" />
-        <path d="M90 159l-7 7h4l-1 5 7-7h-4z" fill="#fff" />
-        <Pound x={76} y={180} s={1.05} colour="#1f2f55" />
-        <path d="M86 177h17M86 184h12" stroke="#9aa3bd" strokeWidth="3" strokeLinecap="round" />
-        <path d="M58 185l30 17 30-17v22a5 5 0 0 1-5 5H63a5 5 0 0 1-5-5z" fill="#3a5ea8" stroke="#e9eefb" strokeWidth="1.5" strokeLinejoin="round" />
-      </g>
-      <T x={88} y={234} size={13} fill="var(--soft)">Electricity bill</T>
-      <g>
-        <rect x="264" y="76" width="96" height="138" rx="12" fill="rgba(255,255,255,0.08)" stroke="#e9eefb" strokeWidth="2" />
-        <rect x="270" y="82" width="84" height="126" rx="8" className="bh-fill bh-sink" />
-        <rect x="271" y="83" width="82" height="21" rx="6" className="bh-slice" />
-        <T x={312} y={150} size={17}>Ofgem</T>
-        <T x={312} y={172} size={17}>price cap</T>
-        <path d="M376 82v22m0 0l-7-8m7 8l7-8" fill="none" stroke="#ffe08a" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
-        <g className="bh-tag" style={{ "--i": 4 }}>
-          {/* a label with room round its words, a soft shadow and a point down to the cap it describes */}
-          <path d="M255 34h114a17 17 0 0 1 0 34h-48l-9 9-9-9h-48a17 17 0 0 1 0-34z" fill="#000" opacity="0.22" transform="translate(0 3)" />
-          <path d="M255 34h114a17 17 0 0 1 0 34h-48l-9 9-9-9h-48a17 17 0 0 1 0-34z" fill="#fff" />
-          <T x={312} y={56} size={14} fill="#1f2f55">about £50 less</T>
+    <Frame id="power" view="0 8 440 250">
+      {/* the pylon to the arrow runs from 10 to 386, so the whole is moved across to sit in the middle */}
+      <g transform="translate(22 0)">
+        <Pylon x={34} />
+        <path className="bh-cable" d="M58 104Q104 138 152 116M52 126Q100 158 150 134" />
+        <path className="bh-wire" d="M58 104Q104 138 152 116M52 126Q100 158 150 134" />
+        <g>
+          <ellipse cx="180" cy="214" rx="66" ry="6" fill="#000" opacity="0.3" />
+          <rect x="188" y="72" width="14" height="30" fill="#8a5a4a" />
+          {[0, 1, 2].map((k) => <circle key={k} className="bh-smoke" style={{ "--i": k }} cx="195" cy="64" r="6" />)}
+          <path d="M128 128L180 82l52 46z" className="bh-fill" /><path d="M128 128L180 82l52 46" fill="none" stroke="#fff" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
+          <rect x="138" y="127" width="84" height="87" fill="#e9eefb" /><rect x="200" y="127" width="22" height="87" fill="#d3dcf0" />
+          {[147, 191].map((x, i) => (
+            <g key={x}>
+              <circle cx={x + 11} cy="151" r="22" fill="#ffd98a" opacity="0.18" />
+              <rect className="bh-window" style={{ "--i": i }} x={x} y="140" width="23" height="22" rx="2" fill="#ffdf94" />
+              <path d={`M${x + 11.5} 140v22M${x} 151h23`} stroke="#8a6a2a" strokeWidth="1.6" />
+            </g>
+          ))}
+          <rect x="168" y="174" width="24" height="40" rx="3" fill="#33507f" /><circle cx="186" cy="195" r="2" fill="#ffd98a" />
         </g>
-        <T x={312} y={234} size={14} weight={600} fill="var(--soft)">April 2027</T>
+        {/* the bill: a white sheet standing out of a deep blue envelope, in front of the house and clear of its pale wall */}
+        <ellipse cx="88" cy="214" rx="36" ry="5" fill="#000" opacity="0.35" />
+        <g className="bh-bob" style={{ "--i": 1 }}>
+          <rect x="58" y="178" width="60" height="34" rx="5" fill="#24427c" />
+          <rect x="65" y="156" width="46" height="46" rx="4" fill="#fff" stroke="#0d1a34" strokeWidth="1.5" />
+          <path d="M65 169v-9a4 4 0 0 1 4-4h38a4 4 0 0 1 4 4v9z" className="bh-fill" />
+          <path d="M90 159l-7 7h4l-1 5 7-7h-4z" fill="#fff" />
+          <Pound x={76} y={180} s={1.05} colour="#1f2f55" />
+          <path d="M86 177h17M86 184h12" stroke="#9aa3bd" strokeWidth="3" strokeLinecap="round" />
+          <path d="M58 185l30 17 30-17v22a5 5 0 0 1-5 5H63a5 5 0 0 1-5-5z" fill="#3a5ea8" stroke="#e9eefb" strokeWidth="1.5" strokeLinejoin="round" />
+        </g>
+        <T x={88} y={234} size={13} fill="var(--soft)">Electricity bill</T>
+        <g>
+          <rect x="264" y="76" width="96" height="138" rx="12" fill="rgba(255,255,255,0.08)" stroke="#e9eefb" strokeWidth="2" />
+          <rect x="270" y="82" width="84" height="126" rx="8" className="bh-fill bh-sink" />
+          <rect x="271" y="83" width="82" height="21" rx="6" className="bh-slice" />
+          <T x={312} y={150} size={17}>Ofgem</T>
+          <T x={312} y={172} size={17}>price cap</T>
+          <path d="M376 82v22m0 0l-7-8m7 8l7-8" fill="none" stroke="#ffe08a" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+          <g className="bh-tag" style={{ "--i": 4 }}>
+            {/* a label with room round its words, a soft shadow and a point down to the cap it describes */}
+            <path d="M255 34h114a17 17 0 0 1 0 34h-48l-9 9-9-9h-48a17 17 0 0 1 0-34z" fill="#000" opacity="0.22" transform="translate(0 3)" />
+            <path d="M255 34h114a17 17 0 0 1 0 34h-48l-9 9-9-9h-48a17 17 0 0 1 0-34z" fill="#fff" />
+            <T x={312} y={56} size={14} fill="#1f2f55">about £50 less</T>
+          </g>
+          <T x={312} y={234} size={14} weight={600} fill="var(--soft)">April 2027</T>
+        </g>
       </g>
     </Frame>
   );
@@ -261,19 +264,26 @@ function Pay() {
 // Small lights that twinkle over a picture.
 const Sparks = ({ at }) => at.map(([x, y], i) => <path key={`${x}-${y}`} className="bh-spark" style={{ "--i": i }} d={`M${x} ${y - 7}L${x + 2} ${y - 2}L${x + 7} ${y}L${x + 2} ${y + 2}L${x} ${y + 7}L${x - 2} ${y + 2}L${x - 7} ${y}L${x - 2} ${y - 2}z`} />);
 
+const HOSE = "M98 112C122 112 120 140 109 166C99 191 98 208 112 208C127 208 113 180 131 180";
+// a till receipt with a torn lower edge
+const SLIP = `M324 48h104v146${"l-6.5 7l-6.5-7".repeat(8)}z`;
+
 // Fuel duty: a filling station at night, the car filling up, and what 5p a litre comes to on a tank.
 function Fuel() {
   return (
     <Frame id="fuel">
       <path d="M8 20h286v18H8z" className="bh-fill" /><path d="M8 38h286v7H8z" fill="#e9eefb" />
-      <path d="M22 45v169" stroke="#8ea0bf" strokeWidth="7" />
+      <path d="M15 45v169" stroke="#8ea0bf" strokeWidth="7" />
       {[92, 214].map((x) => <g key={x}><path d={`M${x - 14} 45L${x - 52} 214h104L${x + 14} 45z`} fill="#fff4c4" opacity="0.07" /><rect className="bh-window" style={{ "--i": x % 3 }} x={x - 14} y="44" width="28" height="4" rx="2" fill="#ffe9a8" /></g>)}
-      <rect x="42" y="78" width="70" height="136" rx="10" fill="#e9eefb" /><rect x="42" y="78" width="70" height="20" rx="9" className="bh-fill" />
-      <rect x="50" y="104" width="54" height="50" rx="6" fill="#10203e" />
-      <T x={77} y={134} size={27} fill="#8ef0b0">5p</T>
-      <T x={77} y={148} size={10.5} weight={600} fill="#bcd0f5">off a litre</T>
-      {[168, 180, 192].map((y) => <path key={y} d={`M54 ${y}h46`} stroke="#aab6d4" strokeWidth="4" strokeLinecap="round" />)}
-      <path d="M38 214h78" stroke="#8ea0bf" strokeWidth="6" strokeLinecap="round" />
+      {/* the pump stands clear of the car so that the hose has room to hang */}
+      <g transform="translate(-14 0)">
+        <rect x="42" y="78" width="70" height="136" rx="10" fill="#e9eefb" /><rect x="42" y="78" width="70" height="20" rx="9" className="bh-fill" />
+        <rect x="50" y="104" width="54" height="50" rx="6" fill="#10203e" />
+        <T x={77} y={134} size={27} fill="#8ef0b0">5p</T>
+        <T x={77} y={148} size={10.5} weight={600} fill="#bcd0f5">off a litre</T>
+        {[168, 180, 192].map((y) => <path key={y} d={`M54 ${y}h46`} stroke="#aab6d4" strokeWidth="4" strokeLinecap="round" />)}
+        <path d="M38 214h78" stroke="#8ea0bf" strokeWidth="6" strokeLinecap="round" />
+      </g>
       <g className="bh-car">
         <g transform="translate(-14 0)">
         <ellipse cx="240" cy="216" rx="78" ry="5" fill="#000" opacity="0.35" />
@@ -286,23 +296,28 @@ function Fuel() {
         {[208, 292].map((x) => <g key={x}><circle cx={x} cy="204" r="15" fill="#10192c" stroke="#e9eefb" strokeWidth="3" /><g className="bh-wheel"><path d={`M${x} 195v18M${x - 9} 204h18`} stroke="#7f8fb3" strokeWidth="2" strokeLinecap="round" /></g><circle cx={x} cy="204" r="4" fill="#e9eefb" /></g>)}
         </g>
       </g>
-      {/* the hose and nozzle arrive once the car has stopped, with the spout inside the filler */}
+      {/* the hose and gun arrive together once the car has stopped: the hose runs from the pump into the back of the gun, and the spout sits inside the filler */}
       <g className="bh-hose">
-        <path d="M112 118h8q14 0 14 16v48q0 14 8 12" fill="none" stroke="#10192c" strokeWidth="7" strokeLinecap="round" />
-        <path className="bh-pour" d="M112 118h8q14 0 14 16v48q0 14 8 12" />
-        <g className="bh-nozzle">
-          <path d="M154 180l14 5" stroke="#cfd8ee" strokeWidth="5" strokeLinecap="round" />
-          <path d="M136 172h13l7 6v7l-7 1-3 10h-9l3-12-4-4z" fill="#2b3a5e" stroke="#e9eefb" strokeWidth="1.5" strokeLinejoin="round" />
-          <path d="M147 186q8 9 9-3" fill="none" stroke="#e9eefb" strokeWidth="1.6" strokeLinecap="round" />
-          <path d="M168 178a7 7 0 0 1 0 14" fill="none" stroke="#e9eefb" strokeWidth="2.6" />
-        </g>
+        <path d={HOSE} fill="none" stroke="#c3cfea" strokeWidth="9" strokeLinecap="round" />
+        <path d={HOSE} fill="none" stroke="#1b2745" strokeWidth="5.5" strokeLinecap="round" />
+        <path className="bh-pour" d={HOSE} />
+        <path d="M156 179q7 1 13 6" fill="none" stroke="#e9eefb" strokeWidth="4.5" strokeLinecap="round" />
+        <path d="M139 184l-3 13q-1 4 3 4h6q3 0 3.6-3l3-14z" fill="#2b3a5e" stroke="#e9eefb" strokeWidth="1.5" strokeLinejoin="round" />
+        <path d="M151 185q1 14-12 13" fill="none" stroke="#e9eefb" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M136 172h16l6 5v6q0 2-2 2h-20q-2 0-2-2v-9q0-2 2-2z" className="bh-fill" stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" />
+        <rect x="129" y="174" width="7" height="11" rx="2" fill="#dbe4f7" stroke="#10192c" strokeWidth="1" />
       </g>
-      <circle cx="374" cy="108" r="58" fill="#101f3c" stroke="rgba(255,255,255,0.16)" strokeWidth="8" />
-      <circle className="bh-fillring" cx="374" cy="108" r="58" pathLength="100" transform="rotate(-90 374 108)" />
-      <T x={374} y={118} size={32}>£2.50</T>
-      <Coin x={374} y={76} r={11} />
-      <T x={376} y={190} size={14} weight={600} fill="var(--soft)">less duty on</T>
-      <T x={376} y={208} size={14} weight={600} fill="var(--soft)">a 50 litre fill</T>
+      <g className="bh-slip">
+        <path d={SLIP} fill="#000" opacity="0.28" transform="translate(3 5)" />
+        <path d={SLIP} fill="#fffdf6" />
+        <rect x="324" y="44" width="104" height="7" rx="3.5" fill="#0d1a34" />
+        <T x={376} y={74} size={13} fill="#1f2f55">50 litre fill</T>
+        <T x={376} y={91} size={11} weight={600} fill="#5a6788">5p off each litre</T>
+        <path d="M334 103h84M334 165h84" stroke="#b7bfd4" strokeWidth="1.4" strokeDasharray="4 4" />
+        <T x={376} y={140} size={30} fill="#1f2f55">£2.50</T>
+        <rect className="bh-fill" x="346" y="149" width="60" height="4" rx="2" />
+        <T x={376} y={182} size={12} weight={600} fill="#5a6788">less duty</T>
+      </g>
       <path className="bh-road" d="M0 232H440" />
     </Frame>
   );

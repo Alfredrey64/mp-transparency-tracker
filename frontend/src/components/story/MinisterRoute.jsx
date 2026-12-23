@@ -29,10 +29,10 @@ const FIRST = [
 const AT = ["12.5%", "37.5%", "62.5%", "87.5%"];
 
 export function MinisterRoute({ why, total, approve, pct, median, period }) {
-  const [ref, go] = useGo(0.2);
+  const [ref, go, box] = useGo(0.2);
   const reduced = useReducedMotion();
   const still = reduced || (typeof document !== "undefined" && document.documentElement.hasAttribute("data-calm"));
-  const st = useStepper(4, go, still, 3400);
+  const st = useStepper(4, go, still, 3400, box);
   const [route, setRoute] = useState("object");
   const r = ROUTES[route];
   const stations = [...FIRST, r.check, r.end];

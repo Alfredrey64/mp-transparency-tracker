@@ -159,9 +159,9 @@ function Scene({ i }) {
 }
 
 function GroupFlow() {
-  const [ref, go] = useGo(0.3);
+  const [ref, go, box] = useGo(0.3);
   const still = useReducedMotion() || lowData();
-  const st = useStepper(FLOW.length, go, still, 3800);
+  const st = useStepper(FLOW.length, go, still, 3800, box);
   return (
     <section ref={ref} className="ap-flow" data-go={go} data-still={still ? "1" : "0"} aria-labelledby="h-ap-what">
       <h2 id="h-ap-what">What is an APPG?</h2>

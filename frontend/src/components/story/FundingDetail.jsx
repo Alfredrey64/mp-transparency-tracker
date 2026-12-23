@@ -188,11 +188,11 @@ function RowIcon({ k }) {
 // The deciding bodies for one service, one after another. A list of the bodies sits beside a panel that shows the one in turn: it steps on by itself, and a press on any body stops it there.
 // All the panels share one grid cell, so the picture stays the height of the tallest and nothing below it jumps.
 export function DecisionLadder({ levels, colour, label, note }) {
-  const [ref, go] = useGo(0.2);
+  const [ref, go, box] = useGo(0.2);
   const calm = useReducedMotion();
   // On a phone the tour does not step on by itself: each step is a different height, so it would shove the page below it up and down while it is being read.
   const phone = typeof window !== "undefined" && window.matchMedia("(max-width: 860px)").matches;
-  const st = useStepper(levels.length, go, calm || phone, 9000);
+  const st = useStepper(levels.length, go, calm || phone, 9000, box);
   return (
     <figure ref={ref} className="ffd ffd-lad" data-go={go} data-run={st.running ? "1" : "0"} style={{ "--cc": colour }} aria-label={label}>
       <div className="ffd-lad-grid">
