@@ -73,6 +73,10 @@ async function main() {
   console.log(`  committee reports (plainReports.json): ${without(data("committeeReports").reports.map((r) => r.id), data("plainReports")).join(" ") || "none"}`);
   console.log(`  laws made by ministers (plainInstruments.json): ${without(data("statutoryInstruments").recent.map((r) => r.id), data("plainInstruments")).join(" ") || "none"}`);
   console.log(`  Lords votes (plainVotes.json): ${without(data("lordsVotes").list.map((r) => r.id), data("plainVotes")).join(" ") || "none"}`);
+  const explained = data("voteExplained");
+  console.log(`  Lords votes with no three-part explanation by hand (voteExplained.json): ${without(data("lordsVotes").list.map((r) => r.id), explained.lords).join(" ") || "none"}`);
+  console.log(`  Commons votes with no three-part explanation by hand (voteExplained.json): ${without(divisions.map((d) => d.DivisionId), explained.commons).join(" ") || "none"}`);
+  console.log(`  Acts this year (plainActs.json): ${without(data("acts").thisYear.map((a) => a.title), data("plainActs")).join("; ") || "none"}`);
 
   console.log("\nPossible free votes not in freeVotes.js (read that day's Hansard before adding one):");
   for (const d of divisions.filter((x) => !NO_PARTY_LINE[x.DivisionId])) {

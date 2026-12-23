@@ -94,14 +94,15 @@ export function amendmentRecord(amendment, headings) {
 }
 
 // The bill print the amendment was written against: the newest Lords "Bill" with XML published before the day of the vote.
-export function printBefore(publications, date) {
+export function printBefore(publications, date, house = "Lords") {
+  const printed = house === "Lords" ? /^HL Bill/i : /^(HC )?Bill/i;
   return (publications ?? [])
-    .filter((p) => p.publicationType?.name === "Bill" && /^HL Bill/i.test(p.title ?? "") && (p.displayDate ?? "").slice(0, 10) < date && (p.files ?? []).some((f) => f.contentType === "text/xml"))
+    .filter((p) => p.publicationType?.name === "Bill" && printed.test(p.title ?? "") && (p.displayDate ?? "").slice(0, 10) < date && (p.files ?? []).some((f) => f.contentType === "text/xml"))
     .sort((a, b) => b.displayDate.localeCompare(a.displayDate))
     .map((p) => ({ publication: p.id, file: p.files.find((f) => f.contentType === "text/xml").id }))[0] ?? null;
 }
 
-// The Lords stage of a bill that was sitting on the day of the vote.
-export function stageOn(stages, date) {
-  return (stages ?? []).find((s) => s.house === "Lords" && (s.stageSittings ?? []).some((x) => (x.date ?? "").slice(0, 10) === date)) ?? null;
+// The stages of a bill, in one House, that were sitting on the day of the vote. A day can hold a timetable motion as well as the stage that has the amendments.
+export function stagesOn(stages, date, house = "Lords") {
+  return (stages ?? []).filter((s) => s.house === house && (s.stageSittings ?? []).some((x) => (x.date ?? "").slice(0, 10) === date));
 }

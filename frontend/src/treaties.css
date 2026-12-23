@@ -11,3 +11,5 @@
 .tr-steps button, .tr-filters button { min-height: 36px; }
 .tr-list .bbx-title { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
 .tr-full { display: grid; gap: 4px; margin: 0 0 14px; font: 500 14px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+/* What the treaty is for, under its legal title. */
+.tr-list .tr-plain { display: block; flex-basis: 100%; font-size: 14.5px; font-weight: 600; line-height: 1.5; color: var(--c-ink); }

@@ -6,6 +6,7 @@ import { firstTab } from "../lib/mpDoing";
 import { debateKind, contributionWords, departmentInfo, questionStatus, connections, NO_WHY } from "../lib/mpContext";
 import { explainDivision } from "../lib/divisionExplainer";
 import { commonsLine, kindNote, outcome } from "../lib/voteLines";
+import VoteExplained from "./VoteExplained";
 import { summariseBill, billSearchUrl } from "../lib/billSummary";
 import { plainPoints } from "../lib/billPlain";
 import { explainStage } from "../lib/billExplain";
@@ -349,6 +350,7 @@ function VoteBody({ v, mp, links }) {
   return (
     <>
       <Block title="What was being voted on"><p><strong>{line}.</strong> {kindNote(v.title)}{by && ` Proposed by ${by.replace(/^(A|The) /, (m) => m.toLowerCase())}.`}{result && ` ${result}.`}</p></Block>
+      <VoteExplained house="Commons" id={v.division_id} />
       <Block title="How they voted"><p>{mp?.name ?? "They"} voted <strong>{v.aye ? "for" : "against"}</strong> this.{v.withParty === true ? " That was the same way as most of their party." : v.withParty === false ? " That was against most of their own party." : ""}</p></Block>
       <p className="ma-sub">Official title: {v.title}</p>
       {exp?.billName && <BillFromVote name={exp.billName} />}

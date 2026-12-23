@@ -39,6 +39,15 @@ export function voteSource(id, title, record, clause) {
   return { key: `vote:${id}`, kind: "vote", title: clean(title), by: "", text };
 }
 
+// What a vote on one change to a bill is explained from, in three parts: how things stand, what would change and who it affects. Only a vote whose text says
+// something beyond its number is worth sending.
+export function explainSource(house, id, title, record, clause) {
+  const parts = [record?.wording && `The wording put down: ${record.wording}`, record?.why && `The reason given by those proposing it: ${record.why}`, clause?.t && `What that part of the bill does: ${clause.t}`].filter(Boolean);
+  if (!parts.length) return null;
+  const text = [record.does && `The change: ${record.does}`, ...parts].filter(Boolean).map(clean).join(" ");
+  return { key: `explain:${house}:${id}`, kind: "explain", title: clean(title), by: "", text };
+}
+
 export const hash = (source) => createHash("sha1").update(`${source.kind}|${source.title}|${source.by}|${source.text}`).digest("hex").slice(0, 16);
 
 const RULES = [
@@ -65,6 +74,16 @@ export const SYSTEM = {
     "Say what the change would do in everyday terms and who it would affect, using only the text given. Do not say whether it passed, and do not say whether it is good or bad.",
     ...RULES,
   ].join("\n"),
+  explain: [
+    "You explain one vote in the UK Parliament on a change to a bill, for someone who does not know what a clause or an amendment is.",
+    "Reply with exactly three lines, each starting with the label shown and nothing before or after them:",
+    "NOW: how things stand without this change (leave it empty after the label if the text does not say)",
+    "CHANGE: what would be different if the change were made",
+    "WHO: who it would affect in everyday life",
+    "Each line is one sentence of no more than 35 words, in plain British English that a 12-year-old could follow, with no quotation marks or links.",
+    "Use only facts that are in the text you are given. Do not add background, opinions, figures or names that it does not contain. Do not say whether the change was made, or whether it is good or bad.",
+    `If the text does not say enough to explain the change and who it affects, reply with exactly ${NOT_ENOUGH} and nothing else.`,
+  ].join("\n"),
   instrument: [
     "You rewrite the government's explanation of a UK statutory instrument (a law made by a minister under powers Parliament gave them) so that anyone can understand what it does.",
     "Say what changes, who or what it affects and, if the text says, when. Describe the effect in everyday terms. Do not say whether it is good or bad.",
@@ -75,7 +94,7 @@ export const SYSTEM = {
 export function userMessage(source) {
   const report = source.kind === "report" || source.kind === "summary";
   return [
-    `${report ? "Report" : source.kind === "vote" ? "Bill" : "Instrument"}: ${source.title}`,
+    `${report ? "Report" : source.kind === "vote" || source.kind === "explain" ? "Bill" : "Instrument"}: ${source.title}`,
     source.by && `${report ? "Committee" : "Laid by"}: ${source.by}`,
     "",
     "Official text:",
@@ -85,18 +104,33 @@ export function userMessage(source) {
 
 const numbersIn = (s) => String(s).match(/\d[\d,.]*/g)?.map((n) => n.replace(/[,.]+$/, "").replace(/,/g, "")) ?? [];
 
+// Plain words only, with no link, markup or figure that the source does not have.
+function fits(text, source) {
+  if (/https?:|www\.|@|\n|[#*_`]/.test(text)) return false;
+  const known = new Set(numbersIn(`${source.title} ${source.by} ${source.text}`));
+  if (numbersIn(text).some((n) => !known.has(n))) return false;
+  if (/\b(as an ai|i cannot|i can't|i'm unable|here is|here's)\b/i.test(text)) return false;
+  // A rewrite that is still in legal language ("section 44", "makes provision") is no use to a lay reader; the page then builds its own summary from the title.
+  return isLay(text, { maxSentence: 60 });
+}
+
 // Returns the tidied rewrite if it is fit to show, otherwise null.
 export function checkRewrite(output, source) {
   const text = clean(output).replace(/^["“]+|["”]+$/g, "");
   if (!text || text.includes(NOT_ENOUGH)) return null;
   if (text.length < 40 || text.length > 520 || text.split(/\s+/).length > 85) return null;
-  if (/https?:|www\.|@|\n|[#*_`]/.test(text)) return null;
-  const known = new Set(numbersIn(`${source.title} ${source.by} ${source.text}`));
-  if (numbersIn(text).some((n) => !known.has(n))) return null;
-  if (/\b(as an ai|i cannot|i can't|i'm unable|here is|here's)\b/i.test(text)) return null;
-  // A rewrite that is still in legal language ("section 44", "makes provision") is no use to a lay reader; the page then builds its own summary from the title.
-  if (!isLay(text, { maxSentence: 60 })) return null;
-  return text;
+  return fits(text, source) ? text : null;
+}
+
+// The three labelled lines of a vote explanation as {now?, change, who}, or null when the change or who it affects is missing or unfit. An unfit "now" is left out.
+export function checkExplained(output, source) {
+  if (String(output).includes(NOT_ENOUGH)) return null;
+  const part = (label) => {
+    const text = clean(new RegExp(`^\\s*${label}:[ \\t]*(.*)$`, "m").exec(String(output))?.[1]);
+    return text.length >= 10 && text.length <= 300 && fits(text, source) ? text : null;
+  };
+  const [now, change, who] = ["NOW", "CHANGE", "WHO"].map(part);
+  return change && who ? { ...(now ? { now } : {}), change, who } : null;
 }
 
 // The cache is { [key]: { h: hash of the source, t: the rewrite } }. A rewrite is reused while the source text it came from is unchanged.

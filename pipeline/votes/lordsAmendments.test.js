@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { amendmentNumber, amendmentRecord, billKey, headingsFrom, newClauseHeading, pickByName, printBefore, searchWords, stageOn } from "./lordsAmendments.js";
+import { amendmentNumber, amendmentRecord, billKey, headingsFrom, newClauseHeading, pickByName, printBefore, searchWords, stagesOn } from "./lordsAmendments.js";
 
 describe("lordsAmendments", () => {
   it("reads the amendment a vote was on", () => {
@@ -38,7 +38,8 @@ describe("lordsAmendments", () => {
     expect(printBefore([print(1, "2026-01-01"), print(2, "2026-03-01"), print(3, "2026-09-01")], "2026-05-01")).toEqual({ publication: 2, file: 20 });
     expect(printBefore([print(1, "2026-01-01", "Bill 7")], "2026-05-01")).toBeNull();
     const stages = [{ id: 1, house: "Commons", stageSittings: [{ date: "2026-05-01T00:00:00" }] }, { id: 2, house: "Lords", stageSittings: [{ date: "2026-05-01T00:00:00" }] }];
-    expect(stageOn(stages, "2026-05-01").id).toBe(2);
-    expect(stageOn(stages, "2026-05-02")).toBeNull();
+    expect(stagesOn(stages, "2026-05-01").map((x) => x.id)).toEqual([2]);
+    expect(stagesOn(stages, "2026-05-01", "Commons").map((x) => x.id)).toEqual([1]);
+    expect(stagesOn(stages, "2026-05-02")).toEqual([]);
   });
 });

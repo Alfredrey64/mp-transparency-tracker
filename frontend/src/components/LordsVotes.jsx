@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import { useDataFile } from "../lib/useDataFile";
 import { lordsAmendments, lordsVotes } from "../lib/dataFiles";
+import VoteExplained from "./VoteExplained";
 import { COLORS, FONT_BODY, PAGE_PADDING, TEXT_WIDTH } from "../theme";
 import { PageHeader } from "./shared";
 import { IconLordsVote } from "./icons";
@@ -219,11 +220,13 @@ function VoteDetail({ d, colours, bill, record, meaning }) {
   const most = Math.max(1, ...d.splits.map(([, c, n]) => Math.max(c, n)));
   return (
     <div className="lv-detail">
+      {!meaning && <VoteExplained house="Lords" id={d.id} record={record} />}
       {/* What it would mean, in everyday words; the exact change and the reasons given for it sit underneath. */}
       {meaning && (
         <section className="lv-what">
           <h4>What this vote was about</h4>
           <p className="lv-does">{meaning}</p>
+          <VoteExplained house="Lords" id={d.id} record={record} quiet />
           {said?.by && <p className="lv-by"><b>Who proposed it</b> {said.by}</p>}
           {(about.does || about.why || about.wording || record?.clause) && (
             <details className="lv-printed">

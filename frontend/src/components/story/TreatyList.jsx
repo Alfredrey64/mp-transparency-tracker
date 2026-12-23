@@ -3,6 +3,7 @@ import { useId, useState } from "react";
 import { dateLong } from "../../lib/upcoming";
 import { pillStyle } from "../../lib/onsStyles";
 import Open from "./OpenCard";
+import { treatyPlain } from "../../lib/treatyPlain";
 import "../../accountability.css";
 import "../../watchdog.css";
 import "../../treaties.css";
@@ -62,6 +63,7 @@ export default function TreatyList({ treaties }) {
             title={t.title}
             lead={<span className="bbx-lead wdc-state" data-state={s.key}><small>{s.label}</small></span>}
             meta={<>
+              {treatyPlain(t) && <span className="tr-plain">{treatyPlain(t)}</span>}
               <span>{[t.kind, t.department].filter(Boolean).join(" · ")}{t.laid ? <>, laid <b>{dateLong(t.laid)}</b></> : null}</span>
               <span className="bbx-pill">{s.chip}</span>
             </>}
@@ -84,7 +86,7 @@ export default function TreatyList({ treaties }) {
           </Open>
         ))}
       </ul>
-      <p className="tr-count" aria-live="polite">{plural(shown.length, "treaty")} shown</p>
+      <p className="tr-count" aria-live="polite">{plural(shown.length, "treaty")} shown. The plain-English lines are written from each treaty&apos;s title, so open the treaty for what it actually says.</p>
     </>
   );
 }

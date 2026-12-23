@@ -29,6 +29,7 @@ import Loading from "./Loading";
 import { plainPoints, plainSentence } from "../lib/billPlain";
 import { explainStage, whoItAffects } from "../lib/billExplain";
 import { billLine } from "../lib/billLine";
+import VoteExplained from "./VoteExplained";
 import ExpandGrid from "./ExpandGrid";
 import BillStages from "./BillStages";
 import ShareButton from "./ShareButton";
@@ -307,6 +308,7 @@ function DivisionCard({ division }) {
     <div style={{ border: `1px solid ${COLORS.hairline}`, borderRadius: 12, padding: "14px 16px", background: COLORS.paper }}>
       <div style={{ fontFamily: FONT_BODY, fontSize: 15, fontWeight: 600, color: COLORS.ink, lineHeight: 1.4, marginBottom: 4 }}>{commonsLine(division).line}</div>
       <div style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft, lineHeight: 1.55, marginBottom: 4 }}>{kindNote(division.title)}</div>
+      <div style={{ color: COLORS.ink }}><VoteExplained house="Commons" id={division.division_id} /></div>
       <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, lineHeight: 1.5, marginBottom: 10 }}>
         {formatDate(division.date)}{outcome(division.aye_count, division.no_count) && `. ${outcome(division.aye_count, division.no_count)}`}. Official title: {division.title}
       </div>

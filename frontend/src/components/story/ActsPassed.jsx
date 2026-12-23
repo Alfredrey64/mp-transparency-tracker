@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useGo } from "./useGo";
 import Unfold from "../Unfold";
 import { plainSentence } from "../../lib/billPlain";
+import PLAIN from "../../data/plainActs.json";
 import { ELECTION_YEARS, MONTHS, countBy, niceTop, pathOf, stepPoints, yearFraction } from "../../lib/actsPace";
 import "../../actspassed.css";
 
@@ -17,7 +18,7 @@ const monthMid = (m) => (Date.UTC(2026, m, 15) - Date.UTC(2026, 0, 1)) / 8640000
 // The card a dot opens: which Act it is, when it became law and what it does. "What it does" is the Act's own long title put in plain words (lib/billPlain.js) when that can be done
 // safely; the long title itself, as legislation.gov.uk gives it, is always shown under it, so nothing is lost or made up.
 function ActCard({ act, index, total, year, p, onStep, onClose }) {
-  const plain = plainSentence(act.summary);
+  const plain = PLAIN[act.title] ?? plainSentence(act.summary);
   return (
     <div className="acp-card" role="dialog" aria-label={`${act.title}: what it does`} data-x={p.x > 0.5 ? "r" : "l"} data-y={p.y < 0.5 ? "below" : "above"} style={{ "--px": p.x, "--py": p.y }}>
       <button type="button" className="acp-card-x" aria-label="Close" onClick={onClose}><span aria-hidden="true">×</span></button>
@@ -129,7 +130,7 @@ export default function ActsPassed({ data, today = new Date().toISOString().slic
     <li key={a.number}>
       <time dateTime={a.date}>{fmtFull(a.date)}</time>
       <a href={`https://www.legislation.gov.uk/ukpga/${year}/${a.number}`} target="_blank" rel="noreferrer">{a.title}<span className="sr-only"> (opens in a new tab)</span></a>
-      <span>{a.summary}</span>
+      <span>{PLAIN[a.title] ?? plainSentence(a.summary) ?? a.summary}</span>
     </li>
   );
   return (

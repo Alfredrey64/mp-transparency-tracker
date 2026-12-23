@@ -106,7 +106,7 @@ export const LOADERS = {
   thisWeek: () => import("./components/ThisWeek"),
   news: withData(() => import("./components/News"), () => import("./data/consultations.json")),
   councillors: () => import("./components/Councillors"),
-  lordsVotes: withData(() => import("./components/LordsVotes"), () => import("./data/lordsVotes.json"), () => import("./data/lordsAmendments.json"), () => import("./data/plainVotes.json"), () => import("./data/officialClauses.json")),
+  lordsVotes: withData(() => import("./components/LordsVotes"), () => import("./data/lordsVotes.json"), () => import("./data/lordsAmendments.json"), () => import("./data/plainVotes.json"), () => import("./data/officialClauses.json"), () => import("./data/voteExplained.json"), () => import("./data/voteExplainedAuto.json"), () => import("./data/commonsAmendments.json")),
 };
 
 // The pages drawn from data each have their own file, loaded the same way.

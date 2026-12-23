@@ -1,0 +1,11 @@
+/* How things stood, what was proposed and who it affects (components/VoteExplained.jsx). Colours come from the text around it, so it reads on light and dark. */
+.whx { margin: 8px 0 10px; text-align: left; }
+.whx dl { margin: 0; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 12px; overflow: hidden; }
+.whx dl > div { display: grid; grid-template-columns: 10em 1fr; gap: 4px 14px; padding: 9px 14px; }
+.whx dl > div + div { border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
+.whx dt { margin: 0; font-size: 13px; font-weight: 700; }
+.whx dd { margin: 0; font-size: 14.5px; font-weight: 400; line-height: 1.55; }
+.whx .whx-who { background: color-mix(in srgb, currentColor 6%, transparent); }
+.whx-by { margin: 6px 0 0; font-size: 12px; }
+.whx-said { margin: 8px 0; font-size: 14px; line-height: 1.55; }
+@media (max-width: 600px) { .whx dl > div { grid-template-columns: 1fr; } }

@@ -5,6 +5,7 @@ import { Card, Section } from "./AreaSections";
 import { IconVote } from "./icons";
 import CountUp from "./CountUp";
 import Unfold from "./Unfold";
+import VoteExplained from "./VoteExplained";
 import BillMore from "./BillMore";
 import { loadWeek, WEEK_DAYS, INTEREST_DAYS } from "../lib/yourWeek";
 import { commonsLine, kindNote } from "../lib/voteLines";
@@ -60,6 +61,7 @@ function VoteEntry({ v, i, open, onToggle, titles }) {
   return (
     <Entry i={i} open={open} onToggle={onToggle} title={line} note={`${formatDate(v.date)}${v.voted_with_party_majority === false ? ", against their party" : ""}`} pill={v.voted_aye ? "For" : "Against"} pillOn={v.voted_aye}>
       <p><b>What sort of vote.</b> {kindNote(v.title)}{by && ` Proposed by ${by.replace(/^(A|The) /, (m) => m.toLowerCase())}.`}</p>
+      {open && <VoteExplained house="Commons" id={v.division_id} />}
       {blurb && <p><b>What the bill is for.</b> {blurb}</p>}
       {bill && <BillMore bill={bill} bare />}
       {open && !titles && <p className="ma-sub">Looking up the bill…</p>}

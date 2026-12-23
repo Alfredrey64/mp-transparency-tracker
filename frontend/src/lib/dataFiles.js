@@ -9,6 +9,9 @@ export const lordsVotes = () => import("../data/lordsVotes.json");
 // Three of these arrive with the words that explain them already on each entry (lib/meaning.js), so a page never shows one wording and then swaps it for another.
 export const lordsAmendments = () => Promise.all([import("../data/lordsAmendments.json"), import("../data/plainVotes.json"), import("../data/officialClauses.json")])
   .then(([a, plain, clauses]) => ({ default: withVoteMeanings(a.default, plain.default, clauses.default) }));
+// Explanations written by hand stand over the ones the daily job writes for votes nobody has got to yet.
+export const voteDetails = () => Promise.all([import("../data/voteExplained.json"), import("../data/voteExplainedAuto.json"), import("../data/commonsAmendments.json")])
+  .then(([hand, auto, a]) => ({ default: { explained: { lords: { ...auto.default.lords, ...hand.default.lords }, commons: { ...auto.default.commons, ...hand.default.commons } }, commons: a.default.votes } }));
 export const lordsPeerVotes = () => import("../data/lordsPeerVotes.json");
 export const committeeReports = () => Promise.all([import("../data/committeeReports.json"), import("../data/plainReports.json"), import("../data/officialReports.json")])
   .then(([r, plain, official]) => ({ default: withMeanings(r.default, "reports", plain.default, official.default) }));

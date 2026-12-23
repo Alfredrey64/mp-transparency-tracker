@@ -4,6 +4,7 @@ import { useState } from "react";
 import { commonsLine, kindNote, outcome } from "../lib/voteLines";
 import { formatDate } from "../lib/format";
 import Unfold from "./Unfold";
+import VoteExplained from "./VoteExplained";
 import PartyBadge from "./PartyBadge";
 import { voteBadge } from "../lib/partyBadge";
 import "../votes.css";
@@ -30,10 +31,11 @@ export default function VoteItem({ vote, party = null }) {
         </p>
         {vague && <p className="vt-vague">Parliament has not published a short account of what this one would change.</p>}
         <p className="vt-foot">
-          <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}>{open ? "Less" : "More about this vote"}</button>
+          <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}>{open ? "Less" : "What this means"}</button>
         </p>
         <Unfold open={open}>
           <div className="vt-more">
+            {open && <VoteExplained house="Commons" id={vote.division_id} />}
             <p>{kindNote(vote.title)}</p>
             {party && voteBadge(vote, party)?.text === "No clear party side" && (
               <p>No clear party side: their party was split, most of its MPs did not vote, or too few voted to tell.</p>

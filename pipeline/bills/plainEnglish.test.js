@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { reportSource, instrumentSource, voteSource, checkRewrite, fromCache, toCache, userMessage, hash, SYSTEM, NOT_ENOUGH } from "./plainEnglish.js";
+import { reportSource, instrumentSource, voteSource, checkRewrite, fromCache, toCache, userMessage, hash, SYSTEM, NOT_ENOUGH, checkExplained, explainSource } from "./plainEnglish.js";
 
 const report = { id: 7, committee: "Health and Social Care Committee", title: "Obesity", about: ["The committee looked into how the Government could cut obesity among the 29% of adults it affects."] };
 const instrument = { id: "abc", name: "The Fishing (Quotas) Regulations 2026", department: "Defra", summary: ["These Regulations set the 2026 quota for 14 stocks of fish."] };
@@ -72,5 +72,24 @@ describe("the authors' own wording", () => {
     expect(s.text).toContain("It limits appeals.");
     expect(SYSTEM[s.kind]).toBeTruthy();
     expect(voteSource("9", "A Bill", {})).toBeNull();
+  });
+});
+
+describe("vote explanations", () => {
+  const source = explainSource("commons", 1, "Test Bill", { does: "Add a new clause.", why: "This would require a register of 3 kinds of company within six months." });
+
+  it("is not asked for when there is nothing to read beyond the change's number", () => {
+    expect(explainSource("lords", 1, "Test Bill", { does: "Leave out Clause 3." })).toBeNull();
+  });
+
+  it("reads the three labelled lines, leaving out an empty one", () => {
+    const got = checkExplained("NOW:\nCHANGE: The government would have to keep a list of 3 kinds of company.\nWHO: Companies that would be on the list.", source);
+    expect(got).toEqual({ change: "The government would have to keep a list of 3 kinds of company.", who: "Companies that would be on the list." });
+  });
+
+  it("is thrown away without both the change and who it affects, or with a made-up figure", () => {
+    expect(checkExplained("CHANGE: The government would have to keep a list of companies.", source)).toBeNull();
+    expect(checkExplained("CHANGE: The government would have to list 40 companies each year.\nWHO: Companies that would be on the list.", source)).toBeNull();
+    expect(checkExplained("NOT_ENOUGH", source)).toBeNull();
   });
 });

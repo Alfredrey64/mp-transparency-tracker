@@ -8,6 +8,7 @@ import { partyColour, formatDate } from "../lib/format";
 import { getDonorSector, sectorColor, industryOf } from "../lib/donorSectors";
 import { IconCompare, IconSearch, IconCoin, IconVote, IconBriefcase } from "./icons";
 import { commonsLine, kindNote } from "../lib/voteLines";
+import VoteExplained from "./VoteExplained";
 import { matchBillForVote } from "../lib/bills";
 import { billLine } from "../lib/billLine";
 import { plainSentence } from "../lib/billPlain";
@@ -381,6 +382,7 @@ function VoteCompareRow({ vote, selected, bills }) {
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2 }} style={{ overflow: "hidden" }}>
             <div style={{ padding: "0 16px 16px", borderTop: `1px solid ${COLORS.hairline}`, marginTop: -1 }}>
               <div style={{ paddingTop: 12, display: "flex", flexDirection: "column", gap: 8 }}>
+                <div style={{ color: COLORS.ink }}><VoteExplained house="Commons" id={vote.divisionId} /></div>
                 <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft, lineHeight: 1.5 }}>Official title: {vote.title}</div>
                 {bill && <BillMore bill={bill} bare />}
                 {selected.map((p, i) => {

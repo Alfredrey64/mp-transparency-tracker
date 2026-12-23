@@ -11,6 +11,8 @@
 // It needs a key for one of two services, and uses the first it finds:
 //   GEMINI_API_KEY    Google's Gemini API. It has a free tier that needs no card, so this is the one that costs nothing (get a key at aistudio.google.com/apikey).
 //   ANTHROPIC_API_KEY Anthropic's Claude API, which is paid.
+// A vote on a change to a bill, in either House, that nobody has explained by hand (voteExplained.json) is explained the same way, in three parts, into voteExplainedAuto.json.
+//
 // Without either it does nothing to the data apart from putting back rewrites already in the cache, and exits cleanly, so the daily job never fails for want of one. A request
 // that fails leaves that record with the official wording only; the pages fall back to it. The free tier has daily limits, so when the service says "too many requests" the run
 // stops, keeps everything rewritten so far and carries on from there the next day.
@@ -20,13 +22,17 @@
 import { existsSync, readFileSync, writeFileSync } from "fs";
 import { fetchRetry, mapLimit } from "../shared/httpFetch.js";
 import { headingKey } from "../shared/officialText.js";
-import { GEMINI_MODEL, MODEL, SYSTEM, checkRewrite, fromCache, instrumentSource, reportSource, toCache, userMessage, voteSource } from "./plainEnglish.js";
+import { GEMINI_MODEL, MODEL, SYSTEM, checkExplained, checkRewrite, explainSource, fromCache, instrumentSource, reportSource, toCache, userMessage, voteSource } from "./plainEnglish.js";
 
 const REPORTS = "frontend/src/data/committeeReports.json";
 const INSTRUMENTS = "frontend/src/data/statutoryInstruments.json";
 const CACHE = "frontend/src/data/plainEnglish.json";
 const AMENDMENTS = "frontend/src/data/lordsAmendments.json";
 const VOTES = "frontend/src/data/lordsVotes.json";
+const COMMONS = "frontend/src/data/commonsAmendments.json";
+// The three-part vote explanations: written by hand, and the ones this step writes for votes nobody has got to yet.
+const EXPLAINED = "frontend/src/data/voteExplained.json";
+const EXPLAINED_AUTO = "frontend/src/data/voteExplainedAuto.json";
 // The official wording read by fetch-official-text.js, which runs before this.
 const OFFICIAL = { reports: "frontend/src/data/officialReports.json", instruments: "frontend/src/data/officialInstruments.json", clauses: "frontend/src/data/officialClauses.json" };
 // A first run rewrites a few hundred records; after that only new ones. The cap stops a bug from sending thousands of requests.
@@ -53,7 +59,7 @@ const PROVIDERS = {
       const res = await fetchRetry(`${base}/v1beta/models/${model}:generateContent`, {
         method: "POST",
         headers: { "content-type": "application/json", "x-goog-api-key": key },
-        body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM[source.kind] }] }, contents: [{ role: "user", parts: [{ text: userMessage(source) }] }], generationConfig: { maxOutputTokens: 400 } }),
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM[source.kind] }] }, contents: [{ role: "user", parts: [{ text: userMessage(source) }] }], generationConfig: { maxOutputTokens: 500 } }),
       });
       check(res);
       const body = await res.json();
@@ -67,7 +73,7 @@ const PROVIDERS = {
       const res = await fetchRetry(`${process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com"}/v1/messages`, {
         method: "POST",
         headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
-        body: JSON.stringify({ model, max_tokens: 300, system: SYSTEM[source.kind], messages: [{ role: "user", content: userMessage(source) }] }),
+        body: JSON.stringify({ model, max_tokens: 400, system: SYSTEM[source.kind], messages: [{ role: "user", content: userMessage(source) }] }),
       });
       check(res);
       const body = await res.json();
@@ -89,10 +95,20 @@ async function main() {
       const heading = /Clause \d+[A-Z]?, [“"]([^”"]+)[”"]/.exec(record.does ?? "")?.[1];
       return { record, source: voteSource(id, titles.get(id), record, heading && officialClauses[`${record.bill}:${headingKey(heading)}`]) };
     }),
-  ].filter((i) => i.source);
+  ];
+  const written = read(EXPLAINED, { lords: {}, commons: {} });
+  const unexplained = [
+    ...Object.entries(amendments?.votes ?? {}).map(([id, record]) => ({ house: "lords", id, record, title: titles.get(id) })),
+    ...Object.entries(read(COMMONS, { votes: {} }).votes).map(([id, record]) => ({ house: "commons", id, record, title: record.title })),
+  ].filter((v) => !written[v.house]?.[v.id]);
+  for (const { house, id, record, title } of unexplained) {
+    const heading = /Clause \d+[A-Z]?, [“"]([^”"]+)[”"]/.exec(record.does ?? "")?.[1];
+    items.push({ explains: { house, id }, source: explainSource(house, id, title, record, heading && officialClauses[`${record.bill}:${headingKey(heading)}`]) });
+  }
+  const usable = items.filter((i) => i.source);
 
   let cache = read(CACHE, {});
-  const todo = items.filter((i) => fromCache(cache, i.source) === undefined);
+  const todo = usable.filter((i) => fromCache(cache, i.source) === undefined);
   const name = process.env.GEMINI_API_KEY ? "gemini" : process.env.ANTHROPIC_API_KEY ? "anthropic" : null;
   const provider = name && PROVIDERS[name];
   const key = name === "gemini" ? process.env.GEMINI_API_KEY : process.env.ANTHROPIC_API_KEY;
@@ -113,7 +129,8 @@ async function main() {
         const raw = await provider.rewrite(source, key, model);
         // No text at all means the service answered in a way this step does not understand, which is a failure, not a rewrite to remember as unfit.
         if (!raw.trim()) throw new Error("the service returned no text");
-        const text = checkRewrite(raw, source);
+        const explained = source.kind === "explain" ? checkExplained(raw, source) : null;
+        const text = source.kind === "explain" ? explained && JSON.stringify(explained) : checkRewrite(raw, source);
         // A rewrite that fails the checks is remembered as empty, so the same wording is not sent again every day.
         if (!text) rejected++;
         done++;
@@ -132,18 +149,22 @@ async function main() {
   }
 
   // Put the rewrites on the records, and forget any whose record has gone.
-  const live = new Set(items.map((i) => i.source.key));
+  const live = new Set(usable.map((i) => i.source.key));
   cache = Object.fromEntries(Object.entries(cache).filter(([k]) => live.has(k)));
   let applied = 0;
-  for (const { record, source } of items) {
+  const auto = { lords: {}, commons: {} };
+  for (const { record, explains, source } of usable) {
     const text = fromCache(cache, source);
-    if (text) { record.plain = text; applied++; } else delete record.plain;
+    if (explains) {
+      if (text) { auto[explains.house][explains.id] = JSON.parse(text); applied++; }
+    } else if (text) { record.plain = text; applied++; } else delete record.plain;
   }
   if (reports) write(REPORTS, reports);
   if (instruments) write(INSTRUMENTS, instruments);
   if (amendments) write(AMENDMENTS, amendments);
+  write(EXPLAINED_AUTO, auto);
   write(CACHE, cache);
-  console.log(`Wrote ${CACHE}; ${applied} of ${items.length} records now have a plain-English version.`);
+  console.log(`Wrote ${CACHE}; ${applied} of ${usable.length} records now have a plain-English version.`);
 }
 
 main().catch((err) => { console.error(err); process.exit(1); });
