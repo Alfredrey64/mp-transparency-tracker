@@ -48,6 +48,13 @@ export function explainSource(house, id, title, record, clause) {
   return { key: `explain:${house}:${id}`, kind: "explain", title: clean(title), by: "", text };
 }
 
+// An audit report, a consultation, a motion or a standards report that nobody has put into plain English by hand: one line from its own official wording. `id` is the key the
+// line is kept under in plainEntriesAuto.json.
+export function entrySource(kind, id, title, by, text) {
+  const body = clean(text);
+  return body ? { key: `${kind}:${id}`, kind, title: clean(title), by: clean(by), text: body } : null;
+}
+
 export const hash = (source) => createHash("sha1").update(`${source.kind}|${source.title}|${source.by}|${source.text}`).digest("hex").slice(0, 16);
 
 const RULES = [
@@ -84,6 +91,26 @@ export const SYSTEM = {
     "Use only facts that are in the text you are given. Do not add background, opinions, figures or names that it does not contain. Do not say whether the change was made, or whether it is good or bad.",
     `If the text does not say enough to explain the change and who it affects, reply with exactly ${NOT_ENOUGH} and nothing else.`,
   ].join("\n"),
+  audit: [
+    "You rewrite what a UK National Audit Office report says about itself so that anyone can understand what the auditors looked at and, only if the text says, what they found.",
+    "Do not soften or sharpen the findings.",
+    ...RULES,
+  ].join("\n"),
+  consultation: [
+    "You rewrite the description of a UK government consultation so that anyone can understand what the public is being asked.",
+    "Start with the question being asked, in everyday words. Do not say what the government will decide, and do not say whether the idea is good or bad.",
+    ...RULES,
+  ].join("\n"),
+  motion: [
+    "You rewrite a UK early day motion, a statement an MP puts down for other MPs to sign, so that anyone can understand what it asks for.",
+    "Start with a verb such as Asks, Congratulates or Regrets, so it reads as what the motion does, not as fact. Do not say the claims in it are true.",
+    ...RULES,
+  ].join("\n"),
+  standards: [
+    "You rewrite what the House of Commons Committee on Standards said about one MP so that anyone can understand what happened and what followed.",
+    "Do not add blame, motive or detail, and do not turn an allegation into a finding. Keep every finding and penalty exactly as strong as the text has it.",
+    ...RULES,
+  ].join("\n"),
   instrument: [
     "You rewrite the government's explanation of a UK statutory instrument (a law made by a minister under powers Parliament gave them) so that anyone can understand what it does.",
     "Say what changes, who or what it affects and, if the text says, when. Describe the effect in everyday terms. Do not say whether it is good or bad.",
@@ -91,11 +118,14 @@ export const SYSTEM = {
   ].join("\n"),
 };
 
+const LABELS = { audit: ["Audit report", "Department"], consultation: ["Consultation", "Department"], motion: ["Early day motion", "Tabled by"], standards: ["Standards report", "Committee"] };
+
 export function userMessage(source) {
   const report = source.kind === "report" || source.kind === "summary";
+  const [what, who] = LABELS[source.kind] ?? [report ? "Report" : source.kind === "vote" || source.kind === "explain" ? "Bill" : "Instrument", report ? "Committee" : "Laid by"];
   return [
-    `${report ? "Report" : source.kind === "vote" || source.kind === "explain" ? "Bill" : "Instrument"}: ${source.title}`,
-    source.by && `${report ? "Committee" : "Laid by"}: ${source.by}`,
+    `${what}: ${source.title}`,
+    source.by && `${who}: ${source.by}`,
     "",
     "Official text:",
     source.text,

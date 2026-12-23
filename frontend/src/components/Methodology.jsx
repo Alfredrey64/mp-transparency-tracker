@@ -392,6 +392,12 @@ export default function Methodology({ onNavigate }) {
               Government agreed.
             </CaveatItem>
             <CaveatItem>
+              <strong>Audit reports, consultations and motions:</strong> the plain-English lines were written with AI
+              help from the official wording, and new ones are added by a daily automatic step with the same checks. Until a
+              motion has one, the line under it is picked from the motion's own words about what it asks. The official
+              title and a link to the original are always shown.
+            </CaveatItem>
+            <CaveatItem>
               <strong>"In the News":</strong> a daily headline search for an MP's name, filtered to require their
               surname appear in the headline. It's a skim, not a verified fact-check: a same-named person, or a
               passing mention, can occasionally slip through.

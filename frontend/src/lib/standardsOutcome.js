@@ -11,6 +11,23 @@ export const OUTCOMES = {
   "no-breach": "No breach found",
 };
 
+// What each outcome means for the person, for someone who does not know the standards system. The recall rule is the Recall of MPs Act 2015.
+const MEANS = {
+  suspension: "A suspension bars an MP from the Commons for a set time. At 10 sitting days or more, voters can start a recall petition: if one in ten sign it, the seat goes to a by-election.",
+  apology: "The MP has to say sorry to the Commons, in person or in writing. They keep their seat and are not barred.",
+  "pass-revoked": "Former MPs can hold a pass into Parliament's buildings. Taking it away is a penalty for someone who is no longer an MP.",
+  censured: "A formal statement that what they did was wrong. It does not bar them from the Commons.",
+  "no-action": "The Committee looked into it and decided that no penalty was needed.",
+  "no-sanction-possible": "A rule was broken, but the person had left the Commons, so there was no penalty the Committee could apply.",
+  "no-breach": "The Committee found that no rule was broken.",
+};
+
+// The meaning of an outcome, with "paid advocacy" explained where the story uses the words.
+export function outcomeMeans(key, story = "") {
+  const jargon = /paid advocacy/i.test(story) ? " \"Paid advocacy\" means pushing in Parliament for someone who is paying you, which is banned." : "";
+  return MEANS[key] ? `${MEANS[key]}${jargon}` : null;
+}
+
 export const AFTER = {
   resigned: "then resigned",
   recalled: "then recalled",

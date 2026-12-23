@@ -6,8 +6,8 @@ import Open from "./OpenCard";
 import "../../accountability.css";
 import "../../watchdog.css";
 
-// Every National Audit Office report from the last year on the Spending watchdog page: a card each with the Office's own one-sentence summary, filtered by the department
-// it is about and searched by word. Ten show at first, and a button shows ten more.
+// Every National Audit Office report from the last year on the Spending watchdog page: a card each with a plain-English line (the Office's own one-sentence summary where there
+// is none yet, and inside the card either way), filtered by the department it is about and searched by word. Ten show at first, and a button shows ten more.
 const PAGE = 10;
 const KIND_COLOUR = { "Value for money": "#2C7DA0", "Accounts audit": "#7B5BD6", "Data tool": "#C88A1E" };
 
@@ -19,7 +19,7 @@ export default function AuditBrowser({ reports, departments }) {
   const base = useId();
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return reports.filter((r) => (dept === "all" || r.departments.includes(dept)) && (!needle || `${r.title} ${r.summary} ${r.topics.join(" ")}`.toLowerCase().includes(needle)));
+    return reports.filter((r) => (dept === "all" || r.departments.includes(dept)) && (!needle || `${r.title} ${r.plain ?? ""} ${r.summary} ${r.topics.join(" ")}`.toLowerCase().includes(needle)));
   }, [reports, dept, q]);
   return (
     <div>
@@ -42,13 +42,19 @@ export default function AuditBrowser({ reports, departments }) {
               open={open === r.id}
               onToggle={() => setOpen(open === r.id ? null : r.id)}
               title={r.title}
-              sub={r.summary}
+              sub={r.plain ?? r.summary}
               lead={<span className="bbx-lead bbx-when"><small>{d.toLocaleDateString("en-GB", { year: "numeric", timeZone: "UTC" })}</small><b>{d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}</b></span>}
               meta={<>
                 <span className="bbx-pill">{r.type || "Report"}</span>
                 {r.departments.length > 0 && <span><b>{r.departments.join(", ")}</b></span>}
               </>}
             >
+              {r.plain && (
+                <div className="bbx-say">
+                  <span className="bbx-lab">The Office&apos;s own summary</span>
+                  <p className="bbx-quote">{r.summary}</p>
+                </div>
+              )}
               {found ? (
                 <div className="bbx-say">
                   <span className="bbx-lab">What the Office found</span>

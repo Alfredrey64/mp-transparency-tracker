@@ -13,7 +13,9 @@
 //   ANTHROPIC_API_KEY Anthropic's Claude API, which is paid.
 // A vote on a change to a bill, in either House, that nobody has explained by hand (voteExplained.json) is explained the same way, in three parts, into voteExplainedAuto.json.
 //
-// Without either it does nothing to the data apart from putting back rewrites already in the cache, and exits cleanly, so the daily job never fails for want of one. A request
+// Audit reports, open consultations, the motions shown on MP pages and new standards reports that nobody has put into plain English by hand (plainEntries.json) get one line
+// each in plainEntriesAuto.json. There are several hundred motions, so only a few dozen are done in a run and the rest follow on later days.
+// Without either it does nothing to the data apart from putting back rewrites already in the cache, and exits cleanly, so a copy of the site without a key never fails. A request
 // that fails leaves that record with the official wording only; the pages fall back to it. The free tier has daily limits, so when the service says "too many requests" the run
 // stops, keeps everything rewritten so far and carries on from there the next day.
 //
@@ -22,7 +24,7 @@
 import { existsSync, readFileSync, writeFileSync } from "fs";
 import { fetchRetry, mapLimit } from "../shared/httpFetch.js";
 import { headingKey } from "../shared/officialText.js";
-import { GEMINI_MODEL, MODEL, SYSTEM, checkExplained, checkRewrite, explainSource, fromCache, instrumentSource, reportSource, toCache, userMessage, voteSource } from "./plainEnglish.js";
+import { GEMINI_MODEL, MODEL, SYSTEM, checkExplained, checkRewrite, entrySource, explainSource, fromCache, instrumentSource, reportSource, toCache, userMessage, voteSource } from "./plainEnglish.js";
 
 const REPORTS = "frontend/src/data/committeeReports.json";
 const INSTRUMENTS = "frontend/src/data/statutoryInstruments.json";
@@ -33,6 +35,14 @@ const COMMONS = "frontend/src/data/commonsAmendments.json";
 // The three-part vote explanations: written by hand, and the ones this step writes for votes nobody has got to yet.
 const EXPLAINED = "frontend/src/data/voteExplained.json";
 const EXPLAINED_AUTO = "frontend/src/data/voteExplainedAuto.json";
+// The one-line accounts of audit reports, consultations, motions and standards reports: written by hand, and the ones this step writes.
+const ENTRIES = "frontend/src/data/plainEntries.json";
+const ENTRIES_AUTO = "frontend/src/data/plainEntriesAuto.json";
+const AUDIT = "frontend/src/data/auditReports.json";
+const CONSULTATIONS = "frontend/src/data/consultations.json";
+const MOTIONS = "frontend/src/data/edmTexts.json";
+const STANDARDS = "frontend/src/data/standardsReportAuto.json";
+const MOTIONS_PER_RUN = 60;
 // The official wording read by fetch-official-text.js, which runs before this.
 const OFFICIAL = { reports: "frontend/src/data/officialReports.json", instruments: "frontend/src/data/officialInstruments.json", clauses: "frontend/src/data/officialClauses.json" };
 // A first run rewrites a few hundred records; after that only new ones. The cap stops a bug from sending thousands of requests.
@@ -105,10 +115,18 @@ async function main() {
     const heading = /Clause \d+[A-Z]?, [“"]([^”"]+)[”"]/.exec(record.does ?? "")?.[1];
     items.push({ explains: { house, id }, source: explainSource(house, id, title, record, heading && officialClauses[`${record.bill}:${headingKey(heading)}`]) });
   }
+  const byHand = read(ENTRIES, {});
+  const entry = (group, id, source) => { if (!byHand[group]?.[id]) items.push({ entry: { group, id }, source }); };
+  for (const r of read(AUDIT, { reports: [] }).reports) entry("audit", r.id, entrySource("audit", r.id, r.title, (r.departments ?? []).join(", "), [r.summary, ...(r.found ?? [])].join(" ").slice(0, 2500)));
+  for (const c of read(CONSULTATIONS, { items: [] }).items) entry("consultations", c.url, entrySource("consultation", c.url, c.title, c.department, c.summary));
+  for (const [id, d] of Object.entries(read(STANDARDS, {}))) entry("standards", id, entrySource("standards", id, "Committee on Standards report", "", [d.offence, d.sanction].filter(Boolean).join(" ")));
+  // Motions come last: there are the most of them and they already show their own ask.
+  for (const [id, m] of Object.entries(read(MOTIONS, {}))) entry("edms", id, entrySource("motion", id, m.title, "", m.text.slice(0, 2500)));
   const usable = items.filter((i) => i.source);
 
   let cache = read(CACHE, {});
-  const todo = usable.filter((i) => fromCache(cache, i.source) === undefined);
+  let motionsLeft = Number(process.env.PLAIN_ENGLISH_MOTIONS ?? MOTIONS_PER_RUN);
+  const todo = usable.filter((i) => fromCache(cache, i.source) === undefined && (i.source.kind !== "motion" || motionsLeft-- > 0));
   const name = process.env.GEMINI_API_KEY ? "gemini" : process.env.ANTHROPIC_API_KEY ? "anthropic" : null;
   const provider = name && PROVIDERS[name];
   const key = name === "gemini" ? process.env.GEMINI_API_KEY : process.env.ANTHROPIC_API_KEY;
@@ -145,6 +163,12 @@ async function main() {
       }
     }, { pauseMs: Number(process.env.PLAIN_ENGLISH_PAUSE_MS ?? provider.pauseMs) });
     if (fatal) console.error(`  stopped: ${fatal.message}`);
+    // A run with work to do that rewrote nothing has failed, whatever the reason: say so (the step carries on regardless, and the files are still written), so it shows on the
+    // run's page and in the data status instead of passing as a quiet day.
+    if (!done) {
+      process.exitCode = 1;
+      console.error(`Nothing could be rewritten out of ${batch.length}: ${fatal?.message ?? "every request failed"}`);
+    } else if (fatal && process.env.GITHUB_ACTIONS) console.log(`::warning title=Plain-English rewrites::${done} done, then stopped: ${fatal.message}`);
     console.log(`  ${done - rejected} rewritten, ${rejected} not fit to show, ${failed} failed${fatal ? `, ${batch.length - done - failed} not tried` : ""}`);
   }
 
@@ -153,9 +177,12 @@ async function main() {
   cache = Object.fromEntries(Object.entries(cache).filter(([k]) => live.has(k)));
   let applied = 0;
   const auto = { lords: {}, commons: {} };
-  for (const { record, explains, source } of usable) {
+  const entries = { audit: {}, consultations: {}, edms: {}, standards: {} };
+  for (const { record, explains, entry: line, source } of usable) {
     const text = fromCache(cache, source);
-    if (explains) {
+    if (line) {
+      if (text) { entries[line.group][line.id] = text; applied++; }
+    } else if (explains) {
       if (text) { auto[explains.house][explains.id] = JSON.parse(text); applied++; }
     } else if (text) { record.plain = text; applied++; } else delete record.plain;
   }
@@ -163,6 +190,7 @@ async function main() {
   if (instruments) write(INSTRUMENTS, instruments);
   if (amendments) write(AMENDMENTS, amendments);
   write(EXPLAINED_AUTO, auto);
+  write(ENTRIES_AUTO, entries);
   write(CACHE, cache);
   console.log(`Wrote ${CACHE}; ${applied} of ${usable.length} records now have a plain-English version.`);
 }

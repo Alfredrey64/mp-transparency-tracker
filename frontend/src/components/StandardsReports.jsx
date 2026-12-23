@@ -9,11 +9,12 @@ import { formatDate, partyColour } from "../lib/format";
 import { IconGavel, IconSearch } from "./icons";
 import MANUAL_DETAILS from "../data/standardsReportDetails.json";
 import AUTO_DETAILS from "../data/standardsReportAuto.json";
+import PLAIN_AUTO from "../data/plainEntriesAuto.json";
 import Loading from "./Loading";
 import DownloadCsvButton from "./DownloadCsvButton";
 import { GlanceCard, YearColumns } from "./Glance";
 import "../standards.css";
-import { outcomeFor } from "../lib/standardsOutcome";
+import { outcomeFor, outcomeMeans } from "../lib/standardsOutcome";
 import FaceImg from "./FaceImg";
 
 // A hand-written entry wins; otherwise the wording read out of the report itself by fetch-standards-details.js.
@@ -162,7 +163,14 @@ function ReportCard({ report, politician, onSelectPolitician, index }) {
                 The outcome
               </div>
               <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.ink, lineHeight: 1.55 }}>{detail.sanction}</div>
+              {outcome && <p className="sr-means">{outcomeMeans(outcome.key, `${detail.offence} ${detail.sanction}`)}</p>}
             </div>
+            {!MANUAL_DETAILS[String(report.id)] && PLAIN_AUTO.standards?.[report.id] && (
+              <div style={{ borderTop: `1px solid ${COLORS.hairline}`, paddingTop: 9 }}>
+                <div style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 11, color: COLORS.inkSoft, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 3 }}>In plain English</div>
+                <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.ink, lineHeight: 1.55 }}>{PLAIN_AUTO.standards[report.id]}</div>
+              </div>
+            )}
             {!MANUAL_DETAILS[String(report.id)] && (
               <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, borderTop: `1px solid ${COLORS.hairline}`, paddingTop: 8 }}>
                 Both boxes use the Committee's own words, taken from its report. Read the report for the full reasoning.

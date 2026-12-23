@@ -524,6 +524,7 @@ function EdmSection({ memberId }) {
           {e.latest.map((m) => (
             <li key={m.id}>
               <a href={edmUrl(m.id)} target="_blank" rel="noreferrer">{m.title}<span className="sr-only"> (opens in a new tab)</span></a>
+              {(m.plain ?? m.say) && <p className="mpact-say">{m.plain ?? m.say}</p>}
               <span>{m.date ? formatDate(m.date) : ""}{m.signers != null ? `, ${m.signers.toLocaleString("en-GB")} ${m.signers === 1 ? "signature" : "signatures"}` : ""}</span>
             </li>
           ))}

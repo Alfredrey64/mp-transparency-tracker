@@ -100,3 +100,5 @@
 /* The nearest school and A&E on the Your area page: two of the same cards side by side, lying flat inside the Your area card. */
 
 @media print { .ac-tools, .ac-more, .ac-pc button { display: none; } }
+.ac-orig summary { cursor: pointer; width: fit-content; font: 600 12.5px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.ac-orig p { margin-top: 4px; }

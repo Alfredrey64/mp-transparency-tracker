@@ -15,7 +15,7 @@ export default function ConsultationBrowser({ items, departments, today }) {
   const [shown, setShown] = useState(PAGE);
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return items.filter((c) => (dept === "all" || c.department === dept) && (!needle || `${c.title} ${c.summary} ${c.department}`.toLowerCase().includes(needle)));
+    return items.filter((c) => (dept === "all" || c.department === dept) && (!needle || `${c.title} ${c.plain ?? ""} ${c.summary} ${c.department}`.toLowerCase().includes(needle)));
   }, [items, dept, q]);
   return (
     <div>
@@ -33,7 +33,8 @@ export default function ConsultationBrowser({ items, departments, today }) {
           return (
             <li key={c.url} className="ac-item" style={{ "--ac": soon ? "#B3262E" : "#2C7DA0" }}>
               <h3><a href={c.url} target="_blank" rel="noreferrer">{c.title}</a></h3>
-              {c.summary && <p>{c.summary}</p>}
+              {(c.plain ?? c.summary) && <p>{c.plain ?? c.summary}</p>}
+              {c.plain && c.summary && <details className="ac-orig"><summary>The official wording</summary><p>{c.summary}</p></details>}
               <div className="ac-meta">
                 <span className="ac-chip">{c.closes ? (left === 0 ? "Closes today" : left === 1 ? "Closes tomorrow" : `Closes in ${left} days`) : "No closing day listed"}</span>
                 {c.closes && <span>Closing day <b>{dateLong(c.closes)}</b></span>}

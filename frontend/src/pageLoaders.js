@@ -150,7 +150,7 @@ const EXPLAINER_LOADERS = {
   ministersInterests: withData(() => import("./components/explainers/ministersInterests"), () => import("./data/ministersInterests.json")),
   payWork: withData(() => import("./components/explainers/payWork"), () => import("./data/payWork.json")),
   shareholdings: withData(() => import("./components/explainers/shareholdings"), () => import("./data/shareholdings.json")),
-  auditWatch: withData(() => import("./components/explainers/auditWatch"), () => import("./data/auditReports.json"), () => import("./data/committeeReports.json"), () => import("./data/plainReports.json"), () => import("./data/officialReports.json")),
+  auditWatch: withData(() => import("./components/explainers/auditWatch"), () => import("./data/auditReports.json"), () => import("./data/plainEntries.json"), () => import("./data/plainEntriesAuto.json"), () => import("./data/committeeReports.json"), () => import("./data/plainReports.json"), () => import("./data/officialReports.json")),
   nearYou: withData(() => import("./components/explainers/nearYou"), () => import("./data/aeNearYou.json")),
 };
 Object.assign(LOADERS, EXPLAINER_LOADERS);

@@ -13,9 +13,10 @@
 
 import { readFileSync, writeFileSync, existsSync } from "fs";
 import { fetchRetry, mapLimit, tooManyFailed } from "../shared/httpFetch.js";
-import { buildEdms, shapeMotion, signerIds, windowTo } from "./edms.js";
+import { buildEdms, shapeMotion, shownTexts, signerIds, windowTo } from "./edms.js";
 
 const OUTPUT = "frontend/src/data/edms.json";
+const TEXTS = "frontend/src/data/edmTexts.json";
 const API = "https://oralquestionsandmotions-api.parliament.uk";
 const MEMBERS = "https://members-api.parliament.uk/api/Members/Search?House=1&IsCurrentMember=true";
 const PAGE_SIZE = 20;
@@ -84,7 +85,9 @@ async function main() {
   }, { pauseMs: 250 });
   if (tooManyFailed(failed, motions.length)) throw new Error(`${failed} of ${motions.length} motions could not be read, so ${OUTPUT} was left as it is.`);
 
-  writeFileSync(OUTPUT, `${JSON.stringify(buildEdms(motions, signed, ids, { from, to }))}\n`);
+  const file = buildEdms(motions, signed, ids, { from, to });
+  writeFileSync(OUTPUT, `${JSON.stringify(file)}\n`);
+  writeFileSync(TEXTS, `${JSON.stringify(shownTexts(motions, file))}\n`);
   console.log(`Wrote ${OUTPUT}: ${ids.length} MPs, ${motions.length} motions (${failed} unreadable).`);
 }
 

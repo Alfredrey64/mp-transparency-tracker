@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { reportSource, instrumentSource, voteSource, checkRewrite, fromCache, toCache, userMessage, hash, SYSTEM, NOT_ENOUGH, checkExplained, explainSource } from "./plainEnglish.js";
+import { reportSource, instrumentSource, voteSource, checkRewrite, fromCache, toCache, userMessage, hash, SYSTEM, NOT_ENOUGH, checkExplained, explainSource, entrySource } from "./plainEnglish.js";
 
 const report = { id: 7, committee: "Health and Social Care Committee", title: "Obesity", about: ["The committee looked into how the Government could cut obesity among the 29% of adults it affects."] };
 const instrument = { id: "abc", name: "The Fishing (Quotas) Regulations 2026", department: "Defra", summary: ["These Regulations set the 2026 quota for 14 stocks of fish."] };
@@ -91,5 +91,24 @@ describe("vote explanations", () => {
     expect(checkExplained("CHANGE: The government would have to keep a list of companies.", source)).toBeNull();
     expect(checkExplained("CHANGE: The government would have to list 40 companies each year.\nWHO: Companies that would be on the list.", source)).toBeNull();
     expect(checkExplained("NOT_ENOUGH", source)).toBeNull();
+  });
+});
+
+describe("one-line accounts of other entries", () => {
+  const source = entrySource("motion", 7, "Safer sleep", "", "That this House calls on the Government to run a safer sleep campaign for parents of babies.");
+
+  it("keys each line by its kind and id, and needs some wording", () => {
+    expect(source).toMatchObject({ key: "motion:7", kind: "motion" });
+    expect(entrySource("audit", 1, "A report", "", "  ")).toBeNull();
+  });
+
+  it("tells the model what it is reading", () => {
+    expect(userMessage(source)).toContain("Early day motion: Safer sleep");
+    for (const kind of ["audit", "consultation", "motion", "standards"]) expect(SYSTEM[kind]).toMatch(/Use only facts that are in the text/);
+  });
+
+  it("holds a line to the same checks as every other rewrite", () => {
+    expect(checkRewrite("Asks the government to run a campaign telling parents how to put babies to sleep safely.", source)).toBeTruthy();
+    expect(checkRewrite("Asks the government to run a campaign, because 12 babies die each week.", source)).toBeNull();
   });
 });

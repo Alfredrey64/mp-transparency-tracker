@@ -20,7 +20,12 @@ export const statutoryInstruments = () => Promise.all([import("../data/statutory
 export const parliamentCalendar = () => import("../data/parliamentCalendar.json");
 export const regionalBreakdowns = () => import("../data/regionalBreakdowns.json");
 export const backbench = () => import("../data/backbench.json");
-export const auditReports = () => import("../data/auditReports.json");
+// Audit reports, consultations and motions arrive with their plain-English line already on each one, as `plain`: the line written by hand stands over the one the daily job writes
+// (plainEntriesAuto.json) for entries nobody has got to yet.
+const plainEntries = () => Promise.all([import("../data/plainEntries.json"), import("../data/plainEntriesAuto.json")])
+  .then(([hand, auto]) => (kind) => ({ ...auto.default[kind], ...hand.default[kind] }));
+export const auditReports = () => Promise.all([import("../data/auditReports.json"), plainEntries()])
+  .then(([a, plain]) => ({ default: { ...a.default, reports: a.default.reports.map((r) => ({ ...r, plain: plain("audit")[r.id] })) } }));
 export const specialAdvisers = () => import("../data/specialAdvisers.json");
 export const ministersInterests = () => import("../data/ministersInterests.json");
 export const ministerialTravel = () => import("../data/ministerialTravel.json");
@@ -28,12 +33,17 @@ export const shareholdings = () => import("../data/shareholdings.json");
 export const payWork = () => import("../data/payWork.json");
 export const mpSpeaking = () => import("../data/mpSpeaking.json");
 export const boundaryChanges = () => import("../data/boundaryChanges.json");
-export const edms = () => import("../data/edms.json");
+// A motion with no rewrite yet keeps `say`, the part of its own wording that says what it asks (pipeline/parliament/edms.js).
+export const edms = () => Promise.all([import("../data/edms.json"), plainEntries()]).then(([e, plain]) => {
+  const lines = plain("edms");
+  return { default: { ...e.default, members: Object.fromEntries(Object.entries(e.default.members).map(([id, m]) => [id, { ...m, latest: m.latest.map((x) => ({ ...x, plain: lines[x.id] })) }])) } };
+});
 export const mpCosts = () => import("../data/mpCosts.json");
 export const secondJobs = () => import("../data/secondJobs.json");
 export const thinkTankCharities = () => import("../data/thinkTankCharities.json");
 export const treaties = () => import("../data/treaties.json");
-export const consultations = () => import("../data/consultations.json");
+export const consultations = () => Promise.all([import("../data/consultations.json"), plainEntries()])
+  .then(([c, plain]) => ({ default: { ...c.default, items: c.default.items.map((x) => ({ ...x, plain: plain("consultations")[x.url] })) } }));
 export const councilComplaints = () => import("../data/councilComplaints.json");
 export const aeNearYou = () => import("../data/aeNearYou.json");
 export const bathingWater = () => import("../data/bathingWater.json");

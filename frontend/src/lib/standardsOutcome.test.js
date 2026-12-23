@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import MANUAL from "../data/standardsReportDetails.json";
-import { AFTER, OUTCOMES, outcomeFor } from "./standardsOutcome";
+import { AFTER, OUTCOMES, outcomeFor, outcomeMeans } from "./standardsOutcome";
 
 describe("outcomeFor", () => {
   it("uses the checked outcome, not the wording", () => {
@@ -36,5 +36,13 @@ describe("the checked standards entries", () => {
     expect(MANUAL["40781"].offence).toMatch(/Carlton Club/);
     expect(MANUAL["34645"].offence).toMatch(/from Glasgow to London/);
     expect(MANUAL["18382"].sanction).not.toMatch(/Registrar/);
+  });
+});
+
+describe("what an outcome means", () => {
+  it("has plain words for every outcome on a card, and explains paid advocacy where the story uses it", () => {
+    for (const key of Object.keys(OUTCOMES)) expect(outcomeMeans(key)).toBeTruthy();
+    expect(outcomeMeans("suspension", "A case of paid advocacy.")).toMatch(/pushing in Parliament for someone who is paying you/);
+    expect(outcomeMeans("unknown")).toBeNull();
   });
 });

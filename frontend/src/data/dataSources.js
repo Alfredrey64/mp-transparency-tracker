@@ -59,7 +59,7 @@ export const DAILY = [
   ["parliament", "On this day", row("On this day in Parliament", HANSARD)],
   ["parliament", "MP news", row("News headlines about each MP", ["Google News", "https://news.google.com/"])],
   ["parliament", "What each report, instrument and amended clause says it is about (from the authors' own documents)", row("What report summaries, ministers' memoranda and bill notes say", COMMITTEES)],
-  ["parliament", "Plain-English rewrites of reports, instruments and votes on changes to bills (AI, from the official wording)", row("Plain-English summaries, written by AI from the official wording", COMMITTEES)],
+  ["parliament", "Plain-English rewrites of reports, instruments, votes on changes to bills, consultations and motions (AI, from the official wording)", row("Plain-English summaries, written by AI from the official wording", COMMITTEES)],
 
   ["money", "Financial interests", row("MPs' declared money, gifts and jobs", INTERESTS)],
   ["money", "Ministers' interests (GOV.UK list)", row("Ministers' interests, including family", ["Cabinet Office", "https://www.gov.uk/government/publications/list-of-ministers-interests"])],

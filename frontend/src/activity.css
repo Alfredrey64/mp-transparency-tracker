@@ -21,3 +21,4 @@
 /* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
 :where([data-theme="dark"]) .mpact-said small { color: color-mix(in srgb, var(--ac) 34%, var(--c-ink)); }
 :where([data-theme="dark"]) .mpact-link { color: color-mix(in srgb, var(--ac) 36%, var(--c-ink)); }
+.mpact-say { margin: 2px 0; font: 400 14px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }

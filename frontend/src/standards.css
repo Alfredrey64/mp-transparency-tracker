@@ -22,3 +22,5 @@
   .sr-who > span { max-width: 100%; white-space: normal !important; overflow-wrap: anywhere; background: color-mix(in srgb, currentColor 12%, var(--c-paper-card)) !important; border-color: color-mix(in srgb, currentColor 40%, transparent) !important; margin-left: 0; }
   div.sr-avatar { background: color-mix(in srgb, var(--c-ink-soft) 16%, var(--c-paper-card)) !important; }
 }
+/* what the outcome means for the person, in everyday words */
+.sr-means { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--c-paper-card); font: 400 12.5px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }

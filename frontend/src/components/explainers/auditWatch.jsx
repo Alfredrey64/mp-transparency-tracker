@@ -65,8 +65,8 @@ function build(nao, committees) {
       ],
     },
     {
-      title: "Every report, in the Office's words",
-      lede: "Each card gives the Office's own one-sentence summary. Open one to read what the Office found, why it matters and a link to the full report. Search by a word, or pick a department.",
+      title: "Every report, in plain English",
+      lede: "Each card says in plain English what a report is about, written from the Office's own words with AI help. Open one to read the Office's summary, what it found and why it matters. Search by a word, or pick a department.",
       colour: "#2C7DA0",
       blocks: [{ node: <AuditBrowser reports={nao.reports} departments={departments} /> }],
     },

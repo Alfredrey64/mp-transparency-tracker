@@ -86,7 +86,7 @@ const SCRIPTS = [
   { id: "fetch_road_casualties", label: "Road casualties by council (Department for Transport)" },
   { id: "fetch_acts", label: "Acts of Parliament made law this year (legislation.gov.uk)" },
   { id: "fetch_official_text", label: "What each report, instrument and amended clause says it is about (from the authors' own documents)" },
-  { id: "write_plain_english", label: "Plain-English rewrites of reports, instruments and votes on changes to bills (AI, from the official wording)" },
+  { id: "write_plain_english", label: "Plain-English rewrites of reports, instruments, votes on changes to bills, consultations and motions (AI, from the official wording)" },
   { id: "fetch_fullfact_tracker", label: "Full Fact pledge list" },
   { id: "fetch_ons", label: "ONS statistics (economy, prices, jobs, health, population)" },
   { id: "fetch_regional_breakdowns", label: "Regional breakdowns (jobs, housing, crime by place)" },
