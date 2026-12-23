@@ -122,3 +122,20 @@ export function verdictOf(d) {
   if (d.govWin === true) return { tone: "won", text: `The government won by ${votes}.` };
   return { tone: "none", text: `${d.content > d.notContent ? "Passed" : "Rejected"} by ${votes}.` };
 }
+
+// What a Lords vote was about, in plain words. `record` is this vote's entry in data/lordsAmendments.json, where the amendment itself could be found.
+export function voteExplained(d, record) {
+  const note = String(d?.note ?? "").replace(/\s*The House divided:?\s*$/i, "");
+  if (record) {
+    const kind = record.does.startsWith("Add a new") ? "Adds something new" : record.does.startsWith("Take the whole") ? "Takes something out" : "Changes the wording";
+    return { kind, does: record.does, why: record.why ?? null, wording: record.wording ?? null };
+  }
+  const plain = (kind, does) => ({ kind, does, why: null, wording: note || null });
+  if (/\bregrets\b/i.test(note)) return plain("A note of regret", null);
+  if (/\bmoved Motion [A-Z]+\d*/.test(note)) {
+    const next = /do insist/i.test(note) ? "whether to stick to a change the Commons had rejected" : /in lieu/i.test(note) ? "offering a different change in place of one the Commons had rejected" : "what to send back next";
+    return plain("Back and forth with the Commons", `The Commons and the Lords disagreed about part of this bill and were passing it back and forth. This vote was on ${next}.`);
+  }
+  if (/\bamendment\b/i.test(note)) return plain("A change to a bill", null);
+  return plain("A decision of the Lords", null);
+}

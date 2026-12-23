@@ -1,8 +1,8 @@
 /** @jsxImportSource react */
 import ExplainerPage from "../story/ExplainerPage";
-import { IconBallot, IconVote, IconScales, IconRegister, IconGroup, IconSearch } from "../icons";
+import { IconBallot, IconVote, IconScales, IconRegister, IconSearch } from "../icons";
 import { Flow } from "../story/StateArt";
-import { Hero } from "../story/Vivid";
+import { ElectionRoute, VotingSystems } from "../story/ElectionArt";
 import VoteSeatGap from "../story/VoteSeatGap";
 import { GE2024 } from "../../data/generalElection2024";
 
@@ -23,14 +23,8 @@ const PAGE = {
   kicker: "How it works",
   title: "How elections work",
   subtitle: "Every general election is 650 separate contests. This page follows one vote from the ballot box to the declaration: who wins a seat, why that can leave a party with far fewer seats than votes, what makes a ballot paper count or not, and what happens when a result is close or exactly level.",
-  lead: <Hero
-    colours={["#14233B", "#2C5F9E", "#9A3F55"]}
+  lead: <ElectionRoute
     why="A general election is not one national vote. It is 650 local contests, each won by whoever gets the most votes in that seat. That is why a party can win a majority of seats without a majority of votes, and why a close result can come down to a recount, or even a draw."
-    stops={[
-      { icon: IconVote, title: "You vote once", text: "For one candidate in your own constituency", colour: "#E2BE7A" },
-      { icon: IconGroup, title: "Most votes wins the seat", text: "No need for more than half", colour: "#8DB7E8" },
-      { icon: IconSearch, title: "The count checks it", text: "Ballots sorted, doubtful ones decided, close results recounted", colour: "#E59AA6" },
-    ]}
     figures={[
       { value: "650", label: "Constituencies, one winner in each", sub: "Elections usually take place every 5 years" },
       { value: `${rejectedPct.toFixed(1)}%`, label: "Of ballots rejected in 2024", sub: `${GE2024.invalidVotes.toLocaleString("en-GB")} of ${(total / 1e6).toFixed(1)} million` },
@@ -70,12 +64,7 @@ const PAGE = {
       lede: "First past the post is not the only way to count votes. Different bodies in the UK use different systems.",
       colour: "#5E4B8B",
       blocks: [
-        { cards: [
-          { title: "First past the post", icon: IconVote, colour: "#2C5F9E", text: "Voters pick one candidate and the one with the most votes wins. Used for the House of Commons, mayors in England, Police and Crime Commissioners and councils in England and Wales." },
-          { title: "Additional Member System", icon: IconScales, colour: "#9A3F55", text: "Two votes: one for a local member, counted first-past-the-post, and one for a party list in a region. The list seats are added to make the result more proportional. Used for the Scottish Parliament and the London Assembly." },
-          { title: "Single Transferable Vote", icon: IconGroup, colour: "#1F7A6E", text: "Voters rank candidates 1, 2, 3 in seats that elect more than one person. Candidates need a quota, and spare or wasted votes pass to second choices. Used in the Northern Ireland Assembly, in local elections in Scotland and Northern Ireland, and for Deputy Speakers." },
-          { title: "Alternative Vote", icon: IconRegister, colour: "#A9701F", text: "Voters rank candidates. If nobody has over half the first choices, the lowest is dropped and their votes pass on, until someone has more than all the rest together. Used for most House of Commons committee chairs, the Lord Speaker and by-elections for hereditary peers." },
-        ] },
+        { node: <VotingSystems /> },
       ],
     },
     {
@@ -146,6 +135,7 @@ const PAGE = {
   ],
   sources: [
     { label: "UK Parliament: Voting systems in the UK", url: "https://www.parliament.uk/about/how/elections-and-voting/voting-systems/", note: "First past the post, AMS, STV, AV and which bodies use them." },
+    { label: "Northern Ireland Assembly: A guide to the Single Transferable Vote", url: "https://www.niassembly.gov.uk/visit-and-learning/assembly-elections/a-guide-to-the-single-transferable-vote-stv-or-how-your-vote-works-in-an-assembly-election", note: "The quota, spare votes and dropping the last candidate." },
     { label: "GOV.UK: General election", url: "https://www.gov.uk/elections-in-the-uk/general-election", note: "650 MPs, first past the post, elections every 5 years." },
     { label: "House of Commons Library: 2024 general election, what happens when the polls close", url: "https://commonslibrary.parliament.uk/research-briefings/cbp-11099/", note: "The count, rejected ballots, recounts and declaring the result." },
     { label: "House of Commons Library: General election 2024 results", url: "https://commonslibrary.parliament.uk/research-briefings/cbp-10009/", note: "Seats won by each party in 2024." },

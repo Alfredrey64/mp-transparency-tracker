@@ -6,19 +6,40 @@
 .cab-rank[data-rank="0"], .cab-rank[data-rank="1"] { color: color-mix(in srgb, var(--page-accent, #2F80ED) 75%, var(--c-ink)); background: color-mix(in srgb, var(--page-accent, #2F80ED) 12%, transparent); border-color: color-mix(in srgb, var(--page-accent, #2F80ED) 35%, transparent); }
 .cab-boss { font: 500 11.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); align-self: center; }
 /* The government drawn as a table: seats along two sides, the table between them, and the chosen department's team underneath. */
-.ct-room { display: grid; gap: 10px; }
-.ct-side { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 4px; }
+.ct-room { position: relative; display: grid; padding: 22px 14px; border-radius: 22px; background: radial-gradient(ellipse 70% 62% at 50% 50%, rgba(255, 214, 150, 0.2), transparent 70%), linear-gradient(180deg, #1c2c44, #101a2c); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 0 60px rgba(0, 0, 0, 0.35); }
+.ct-side { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 4px; }
 .ct-side[data-side="top"] { align-items: flex-end; }
-.ct-seat { flex: 1 1 74px; max-width: 98px; min-width: 0; display: grid; justify-items: center; align-content: end; gap: 2px; padding: 8px 2px 7px; cursor: pointer; font: inherit; color: var(--c-ink); background: transparent; border: 1px solid transparent; border-radius: 16px; transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out); }
-.ct-face { display: grid; place-items: center; padding: 2px; margin-bottom: 4px; border-radius: 50%; border: 3px solid color-mix(in srgb, var(--ca) 55%, transparent); transition: border-color 0.2s var(--ease-out), transform 0.25s var(--ease-out); }
-.ct-seat b { font: 700 11.5px/1.2 "Public Sans", system-ui, sans-serif; text-align: center; overflow-wrap: break-word; max-width: 100%; }
-.ct-seat small { font: 500 11.5px/1.2 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); max-width: 100%; overflow-wrap: anywhere; text-align: center; }
-.ct-seat:hover { background: color-mix(in srgb, var(--ca) 8%, transparent); }
-.ct-seat:hover .ct-face { border-color: var(--ca); transform: translateY(-3px); }
-.ct-seat[aria-pressed="true"] { background: color-mix(in srgb, var(--ca) 13%, var(--c-paper-card)); border-color: color-mix(in srgb, var(--ca) 55%, transparent); box-shadow: 0 10px 22px -14px var(--ca); }
-.ct-seat[aria-pressed="true"] .ct-face { border-color: var(--ca); }
-.ct-table { display: grid; place-items: center; min-height: 68px; margin: 0 clamp(4px, 3%, 34px); padding: 10px 20px; border-radius: 999px; text-align: center; background: linear-gradient(180deg, #8a5a33, #6b4324 62%, #58351b); border: 3px solid #4a2c16; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 7px rgba(255, 255, 255, 0.06), 0 18px 26px -18px rgba(40, 20, 6, 0.7); }
-.ct-table span { font: 700 clamp(16px, 2.2vw, 21px)/1.25 "Figures", "Newsreader", Georgia, serif; color: #fff6e8; animation: ct-in 0.35s var(--ease-out) both; }
+.ct-side[data-side="bottom"] { align-items: flex-start; }
+.ct-seat { flex: 1 1 76px; max-width: 100px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 0; cursor: pointer; font: inherit; background: none; border: 0; border-radius: 16px; }
+.ct-side[data-side="bottom"] .ct-seat { flex-direction: column-reverse; }
+/* the chair: leather in the department's colour, its back away from the table */
+.ct-chair { display: grid; place-items: center; width: 68px; padding: 10px 0 12px; border-radius: 34px 34px 12px 12px; background: linear-gradient(180deg, color-mix(in srgb, var(--ca) 80%, #24140f), color-mix(in srgb, var(--ca) 45%, #150e0b)); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.1), 0 8px 14px -8px rgba(0, 0, 0, 0.8); transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out); }
+.ct-side[data-side="bottom"] .ct-chair { padding: 12px 0 10px; border-radius: 12px 12px 34px 34px; }
+.ct-face { display: grid; place-items: center; padding: 2px; border-radius: 50%; background: #f6ecd8; }
+.ct-seat[data-pm] .ct-chair { width: 80px; padding-top: 16px; box-shadow: inset 0 0 0 3px #d9b45f, 0 10px 18px -8px rgba(0, 0, 0, 0.85); }
+/* the name card */
+.ct-card { position: relative; z-index: 2; display: grid; justify-items: center; align-content: center; width: calc(100% - 4px); min-height: 40px; margin: -7px 0; padding: 4px 2px; border-radius: 5px; color: #1d1712; background: linear-gradient(180deg, #fffaf0, #efe2c6); box-shadow: 0 5px 8px -4px rgba(0, 0, 0, 0.65); transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out); }
+.ct-card b { font: 800 11.5px/1.15 "Public Sans", system-ui, sans-serif; text-align: center; max-width: 100%; overflow-wrap: break-word; }
+.ct-card small { font: 500 11px/1.2 "Public Sans", system-ui, sans-serif; text-align: center; max-width: 100%; overflow-wrap: anywhere; }
+.ct-seat:hover .ct-chair { transform: translateY(-3px); }
+.ct-side[data-side="bottom"] .ct-seat:hover .ct-chair { transform: translateY(3px); }
+.ct-seat[aria-pressed="true"] .ct-chair { background: linear-gradient(180deg, color-mix(in srgb, var(--ca) 75%, #fff), var(--ca)); box-shadow: inset 0 0 0 3px #ffe7b0, 0 0 0 3px rgba(255, 221, 150, 0.35), 0 0 26px 4px rgba(255, 214, 140, 0.45); }
+.ct-seat[aria-pressed="true"] .ct-card { color: #fff; background: var(--ca); box-shadow: 0 0 0 2px #ffe7b0, 0 5px 10px -4px rgba(0, 0, 0, 0.6); }
+.ct-seat:focus-visible { outline: 3px solid #ffe7b0; outline-offset: 3px; }
+/* the table */
+.ct-table { position: relative; display: grid; place-items: center; min-height: 140px; padding: 26px 20px; text-align: center; }
+.ct-table svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 16px 14px rgba(0, 0, 0, 0.5)); }
+.ct-wood { fill: #74491f; stroke: #b98a4c; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.ct-leather { fill: #173f33; stroke: #d9b45f; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.ct-table > span { position: relative; display: grid; justify-items: center; gap: 2px; animation: ct-in 0.35s var(--ease-out) both; }
+.ct-table b { font: 700 clamp(17px, 2.2vw, 23px)/1.25 "Figures", "Newsreader", Georgia, serif; color: #fff6e8; }
+.ct-table small { font: 600 13px "Public Sans", system-ui, sans-serif; color: #f0dcae; }
+.ct-table i { width: 54px; height: 5px; margin-top: 4px; border-radius: 3px; background: color-mix(in srgb, var(--ca) 60%, #fff); }
+/* wide enough for each side to sit in one row, so the seats can follow the curve of the table */
+@media (min-width: 1100px) {
+  .ct-side { flex-wrap: nowrap; }
+  .ct-side .ct-seat { transform: translateY(var(--y)); }
+}
 .ct-panel { min-height: 290px; margin-top: 18px; border-radius: 20px; overflow: hidden; background: var(--c-paper-card); border: 1px solid color-mix(in srgb, var(--ca) 40%, var(--c-hairline)); box-shadow: var(--shadow-1); transition: border-color 0.25s var(--ease-out); scroll-margin: 90px 0 20px; }
 .ct-panel-in { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); min-height: inherit; animation: ct-in 0.35s var(--ease-out) both; }
 @keyframes ct-in { from { opacity: 0; transform: translateY(6px); } }
@@ -51,11 +72,16 @@ button.ct-person:hover { border-color: var(--ca); background: color-mix(in srgb,
 @media (max-width: 720px) {
   .ct-panel-in { grid-template-columns: minmax(0, 1fr); }
   .ct-lead { border-right: 0; border-bottom: 4px solid var(--ca); }
+  .ct-room { padding: 16px 8px; gap: 16px; }
   .ct-seat { flex: 0 1 calc(25% - 3px); max-width: none; }
   .ct-seat[data-pm] { order: -1; flex-basis: 100%; }
-  .ct-table { margin: 0; }
+  .ct-seat[data-pm] .ct-card { width: 130px; }
+  .ct-table { min-height: 110px; padding: 18px 12px; }
+  .ct-card { margin: -7px 0 0; }
+  .ct-side[data-side="bottom"] .ct-card { margin: 0 0 -7px; }
 }
 
 /* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
 :where([data-theme="dark"]) .cab-rank[data-rank="0"] { color: color-mix(in srgb, var(--page-accent, #2F80ED) 34%, var(--c-ink)); }
 :where([data-theme="dark"]) .cab-rank[data-rank="1"] { color: color-mix(in srgb, var(--page-accent, #2F80ED) 34%, var(--c-ink)); }
+@media (max-width: 420px) { .ct-card b { font-size: 10.5px; letter-spacing: -0.01em; } .ct-card { width: 100%; padding-left: 0; padding-right: 0; } }

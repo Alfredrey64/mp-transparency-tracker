@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { peerRows, partyUnity, mostDivided, governmentDefeats, filterPeers, hexOf, perMonth, regulars, monthlyOutcomes, typicalTurnout, sidesOf, featuredVotes, verdictOf } from "./lordsVotesView";
+import { peerRows, partyUnity, mostDivided, governmentDefeats, filterPeers, hexOf, perMonth, regulars, monthlyOutcomes, typicalTurnout, sidesOf, featuredVotes, verdictOf, voteExplained } from "./lordsVotesView";
 
 const data = {
   divisions: 10,
@@ -92,5 +92,23 @@ describe("the votes drawn at the top", () => {
     expect(verdictOf(data.list[1])).toEqual({ tone: "lost", text: "The government lost by 200 votes." });
     expect(verdictOf(data.list[2]).text).toBe("The government won by 1 vote.");
     expect(verdictOf(vote(4, 10, 20, null)).text).toBe("Rejected by 10 votes.");
+  });
+});
+
+describe("voteExplained", () => {
+  it("uses the amendment itself where it was found", () => {
+    const record = { does: "Take the whole of Clause 6, “Appeals”, out of the bill.", wording: "Leave out Clause 6" };
+    expect(voteExplained({ note: "Lord A moved amendment 28" }, record)).toMatchObject({ kind: "Takes something out", does: record.does, why: null });
+    expect(voteExplained({}, { does: "Add a new clause to the bill, headed “X”.", why: "Because." })).toMatchObject({ kind: "Adds something new", why: "Because." });
+  });
+  it("explains the back and forth between the Houses from the motion's own words", () => {
+    const said = voteExplained({ note: "Lord N moved Motion A1, to insert do insist on its Amendment 2. The House divided:" });
+    expect(said.kind).toBe("Back and forth with the Commons");
+    expect(said.does).toContain("stick to a change the Commons had rejected");
+    expect(said.wording).not.toContain("divided");
+    expect(voteExplained({ note: "Baroness B moved Motion H1, do propose Amendment 41B in lieu" }).does).toContain("a different change");
+  });
+  it("claims nothing it cannot tell", () => {
+    expect(voteExplained({ note: "That the draft Regulations be approved" })).toMatchObject({ kind: "A decision of the Lords", does: null });
   });
 });

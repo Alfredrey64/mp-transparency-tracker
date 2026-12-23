@@ -51,6 +51,7 @@ const SCRIPTS = [
   { id: "fetch_lords_careers", label: "Lords careers (arrival, former MPs, posts)" },
   { id: "fetch_lords_now", label: "Who is in the House of Lords" },
   { id: "fetch_committee_about", label: "What the timeline committees were" },
+  { id: "fetch_lords_amendments", label: "What the Lords amendments were" },
   { id: "build_benchmarks", label: "MP benchmarks (how each MP compares)" },
   { id: "fetch_representatives", label: "Other elected representatives (police, mayors, devolved members)" },
   { id: "fetch_party_leaders", label: "Party leaders and portraits (Party History page)" },

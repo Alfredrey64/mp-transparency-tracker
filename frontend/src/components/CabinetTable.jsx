@@ -17,12 +17,16 @@ function teamTiers(dept, team) {
   return Object.entries(TIERS).map(([rank, label]) => [label, bySeniority(team).filter((m) => rankOf(m.cabinet_role) === Number(rank))]).filter(([, people]) => people.length > 0);
 }
 
-function Seat({ dept, head, selected, onSelect }) {
+// How far a seat sits in towards the middle so that each side follows the curve of the table: nothing at the middle, most at the two ends.
+const CURVE = 25;
+const curve = (i, n) => ((i + 0.5) / n * 2 - 1) ** 2 * CURVE;
+
+// A chair with its minister in it, and the name card in front of them on the table.
+function Seat({ dept, head, selected, onSelect, lean }) {
   return (
-    <button type="button" className="ct-seat" aria-pressed={selected} aria-controls="ct-team" data-pm={dept.key === "pm" ? "1" : undefined} style={{ "--ca": dept.colour }} onClick={onSelect} title={`${head.name}, ${dept.name}`}>
-      <span className="ct-face"><Avatar url={head.thumbnail_url} name={head.name} color={faceColour(head)} size={dept.key === "pm" ? 62 : 52} /></span>
-      <b>{dept.short}</b>
-      <small>{surname(head.name)}</small>
+    <button type="button" className="ct-seat" aria-pressed={selected} aria-controls="ct-team" data-pm={dept.key === "pm" ? "1" : undefined} style={{ "--ca": dept.colour, "--y": `${lean.toFixed(1)}px` }} onClick={onSelect} title={`${head.name}, ${dept.name}`}>
+      <span className="ct-chair"><span className="ct-face"><Avatar url={head.thumbnail_url} name={head.name} color={faceColour(head)} size={dept.key === "pm" ? 62 : 52} /></span></span>
+      <span className="ct-card"><b>{dept.short}</b> <small>{surname(head.name)}</small></span>
     </button>
   );
 }
@@ -72,16 +76,22 @@ export default function CabinetTable({ groups, onViewProfile }) {
     // On a narrow screen the team is below the fold; bring it up only as far as needed.
     requestAnimationFrame(() => panel.current?.scrollIntoView({ behavior: glide(), block: "nearest" }));
   };
-  const seat = ({ dept: d, head: h }) => <Seat key={d.key} dept={d} head={h} selected={d.key === dept.key} onSelect={() => select(d.key)} />;
+  const seat = (dir) => ({ dept: d, head: h }, i, row) => <Seat key={d.key} dept={d} head={h} lean={dir * curve(i, row.length)} selected={d.key === dept.key} onSelect={() => select(d.key)} />;
 
   return (
     <section aria-labelledby="h-cab-chart" className="cab-chart">
       <h2 id="h-cab-chart" className="cab-chart-title">The government at one table</h2>
       <p className="cab-chart-lead">Each seat is the person who heads one part of government. Press a seat to see who works for them.</p>
       <div className="ct-room">
-        <div className="ct-side" data-side="top">{sides[0].map(seat)}</div>
-        <div className="ct-table" style={{ "--ca": dept.colour }} aria-hidden="true"><span key={dept.key}>{dept.name}</span></div>
-        <div className="ct-side" data-side="bottom">{sides[1].map(seat)}</div>
+        <div className="ct-side" data-side="top">{sides[0].map(seat(1))}</div>
+        <div className="ct-table" style={{ "--ca": dept.colour }} aria-hidden="true">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path className="ct-wood" d="M0 18 Q50 -18 100 18 L100 82 Q50 118 0 82 Z" />
+            <path className="ct-leather" d="M3 30 Q50 6 97 30 L97 70 Q50 94 3 70 Z" />
+          </svg>
+          <span key={dept.key}><b>{dept.name}</b><small>{head.name}</small><i /></span>
+        </div>
+        <div className="ct-side" data-side="bottom">{sides[1].map(seat(-1))}</div>
       </div>
       <div id="ct-team" ref={panel} className="ct-panel" style={{ "--ca": dept.colour }} role="region" aria-label={`${dept.name}: who works there`} aria-live="polite">
         <div key={dept.key} className="ct-panel-in">

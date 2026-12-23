@@ -1,0 +1,276 @@
+/** @jsxImportSource react */
+// The pictures on How elections work: one seat's vote followed from the booth to the Commons, and each of the UK's voting systems played out with the same made-up
+// numbers. Each stage's resting drawing is the finished one, so it reads with animation turned off.
+import { useReducedMotion } from "motion/react";
+import { useGo } from "./useGo";
+import { useStepper } from "./useStepper";
+import "../../electionart.css";
+
+const INK = { a: "#2C5F9E", b: "#B0364B", c: "#1F7A6E", d: "#A9701F" };
+
+function useStill() {
+  const reduced = useReducedMotion();
+  return reduced || (typeof document !== "undefined" && document.documentElement.hasAttribute("data-calm"));
+}
+
+function Playing({ st, still }) {
+  if (still) return null;
+  return <button type="button" className="vx-play" onClick={st.toggle}>{st.running ? "Pause" : "Play"}</button>;
+}
+
+/* ---- One seat, from the booth to the Commons ---------------------------------------------------------------------------------------------- */
+
+// A booth, a ballot paper being marked, and the paper dropping into the box.
+function VoteScene() {
+  return (
+    <svg viewBox="0 0 200 150" aria-hidden="true">
+      <path className="vx-booth" d="M8 142 V22 H104 V142" />
+      <rect className="vx-shelf" x="8" y="112" width="96" height="6" />
+      <rect className="vx-paper" x="24" y="34" width="64" height="76" rx="3" />
+      {[0, 1, 2, 3].map((i) => (
+        <g key={i}>
+          <rect x="31" y={45 + i * 16} width="34" height="4" rx="2" fill="#9aa3b5" />
+          <rect className="vx-box" x="72" y={41 + i * 16} width="11" height="11" />
+        </g>
+      ))}
+      <path className="vx-cross" d="M74 59 L81 66 M81 59 L74 66" />
+      <g className="vx-drop">
+        <rect x="136" y="44" width="30" height="36" rx="2" className="vx-paper" />
+        <path d="M145 56 L157 68 M157 56 L145 68" className="vx-mini" />
+      </g>
+      <path className="vx-ballotbox" d="M122 84 H180 L175 142 H127 Z" />
+      <rect className="vx-lid" x="118" y="78" width="66" height="9" rx="3" />
+      <rect x="136" y="80" width="30" height="3" rx="1.5" fill="#0d1420" />
+    </svg>
+  );
+}
+
+const PILES = [["A", 38, INK.a], ["B", 31, INK.b], ["C", 22, INK.c], ["D", 9, INK.d]];
+
+// The papers sorted into a pile for each candidate.
+function CountScene() {
+  return (
+    <svg viewBox="0 0 200 150" aria-hidden="true">
+      <rect className="vx-shelf" x="6" y="122" width="188" height="5" />
+      {PILES.map(([name, n, colour], i) => {
+        const sheets = Math.round(n / 3);
+        return (
+          <g key={name} transform={`translate(${16 + i * 46} 0)`}>
+            {Array.from({ length: sheets }, (_, s) => <rect key={s} className="vx-sheet" x="0" y={116 - s * 7} width="32" height="5.5" rx="1.5" style={{ "--s": s, fill: colour }} />)}
+            <text className="vx-n" x="16" y={108 - (sheets - 1) * 7}>{n}</text>
+            <text className="vx-l" x="16" y="142">{name}</text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+// The same four as bars against the half-way line, and the rosette on the tallest.
+function WinnerScene() {
+  return (
+    <svg viewBox="0 0 200 150" aria-hidden="true">
+      <line className="vx-half" x1="6" x2="194" y1="47" y2="47" />
+      <text className="vx-note" x="194" y="41" textAnchor="end">half of the votes</text>
+      {PILES.map(([name, n, colour], i) => (
+        <g key={name} transform={`translate(${16 + i * 46} 0)`}>
+          <rect className="vx-bar" x="0" y={122 - n * 1.5} width="32" height={n * 1.5} rx="3" fill={colour} opacity={i ? 0.45 : 1} style={{ "--s": i }} />
+          <text className="vx-l" x="16" y="142">{name}</text>
+        </g>
+      ))}
+      <g className="vx-rosette">
+        <path d="M24 56 L19 76 L27 71 L32 78 L36 58 Z" fill="#d9a93c" />
+        <circle cx="30" cy="48" r="15" fill="#e9bd52" stroke="#8a5f12" strokeWidth="2" />
+        <path d="M23 48 L28 53 L37 43" fill="none" stroke="#3d2a06" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+    </svg>
+  );
+}
+
+// 650 seats as dots in a half ring, one of them the seat just won.
+const SEATS = (() => {
+  const rows = 13;
+  const radii = Array.from({ length: rows }, (_, i) => 40 + (i * 54) / (rows - 1));
+  const sum = radii.reduce((t, r) => t + r, 0);
+  const counts = radii.map((r) => Math.round((650 * r) / sum));
+  counts[rows - 1] += 650 - counts.reduce((t, n) => t + n, 0);
+  return radii.flatMap((r, i) => Array.from({ length: counts[i] }, (_, k) => {
+    const at = Math.PI - (Math.PI * k) / (counts[i] - 1);
+    return { x: 100 + r * Math.cos(at), y: 122 - r * Math.sin(at), at: k / (counts[i] - 1) };
+  }));
+})();
+const MINE = SEATS.reduce((best, s, i) => (Math.hypot(s.x - 62, s.y - 56) < Math.hypot(SEATS[best].x - 62, SEATS[best].y - 56) ? i : best), 0);
+
+function CommonsScene() {
+  const mine = SEATS[MINE];
+  return (
+    <svg viewBox="0 0 200 150" aria-hidden="true">
+      {SEATS.map((s, i) => <circle key={i} className="vx-seat" cx={s.x} cy={s.y} r="1.75" style={{ "--at": s.at.toFixed(2) }} />)}
+      <circle className="vx-ping" cx={mine.x} cy={mine.y} r="9" />
+      <circle cx={mine.x} cy={mine.y} r="4.2" fill={INK.a} stroke="#fff" strokeWidth="1.4" />
+      <text className="vx-big" x="100" y="118">650</text>
+      <text className="vx-l" x="100" y="142">seats in the Commons</text>
+    </svg>
+  );
+}
+
+const STAGES = [
+  { title: "You vote once", text: "You mark one candidate in your own constituency.", art: VoteScene, say: "A ballot paper is marked with a cross and dropped into a ballot box." },
+  { title: "The papers are counted", text: "Sorted into a pile for each candidate. Here, 100 votes.", art: CountScene, say: "Four piles of papers: A 38, B 31, C 22, D 9." },
+  { title: "The most votes wins", text: "A wins with 38 of 100. No one needs more than half.", art: WinnerScene, say: "A has the tallest bar, below the half-way line, and gets the rosette." },
+  { title: "One seat of 650", text: "A becomes an MP. Every other seat is decided the same way.", art: CommonsScene, say: "One dot lights up among 650 seats." },
+];
+
+export function ElectionRoute({ why, figures }) {
+  const [ref, go] = useGo(0.2);
+  const still = useStill();
+  const st = useStepper(STAGES.length, go, still, 3400);
+  return (
+    <section ref={ref} className="vx" data-go={go} aria-labelledby="h-vx">
+      <h2 id="h-vx" className="vx-h">How one seat is won</h2>
+      <p className="vx-why">{why}</p>
+      <ol className="vx-stages">
+        {STAGES.map((s, i) => {
+          const Art = s.art;
+          return (
+            <li key={s.title} data-on={!still && go === "1" && st.step === i ? "1" : undefined}>
+              <button type="button" onClick={() => st.pick(i)} aria-label={`${i + 1}. ${s.title}. ${s.text} ${s.say}`}>
+                <span className="vx-art" key={!still && st.step === i ? "on" : "off"}><Art /></span>
+                <b><i aria-hidden="true">{i + 1}</i>{s.title}</b>
+                <small>{s.text}</small>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      <div className="vx-foot"><span>Made-up candidates and votes.</span><Playing st={st} still={still} /></div>
+      <ul className="vx-figs">
+        {figures.map((f) => <li key={f.label}><b>{f.value}</b><span>{f.label}</span><em>{f.sub}</em></li>)}
+      </ul>
+    </section>
+  );
+}
+
+/* ---- The voting systems, played out --------------------------------------------------------------------------------------------------------- */
+
+const bar = (name, n, extra = [], state) => ({ name, n, extra, state });
+const SYSTEMS = [
+  {
+    key: "fptp", title: "First past the post", colour: INK.a, max: 60,
+    how: "Pick one candidate. The most votes wins.",
+    used: "The House of Commons, mayors in England, Police and Crime Commissioners and councils in England and Wales.",
+    steps: [
+      { say: "100 people each pick one candidate.", bars: [bar("A", 38), bar("B", 31), bar("C", 22), bar("D", 9)] },
+      { say: "A has the most, so A wins, although 62 people voted for someone else.", bars: [bar("A", 38, [], "win"), bar("B", 31), bar("C", 22), bar("D", 9)] },
+    ],
+  },
+  {
+    key: "av", title: "Alternative Vote", colour: INK.d, max: 60, line: 50, lineText: "over half",
+    how: "Number the candidates. The last one drops out until someone has more than half.",
+    used: "Most House of Commons committee chairs, the Lord Speaker and by-elections for hereditary peers.",
+    steps: [
+      { say: "First choices: A leads with 38, but nobody has more than half.", bars: [bar("A", 38), bar("B", 31), bar("C", 22), bar("D", 9)] },
+      { say: "D is last and drops out. D’s 9 papers move to their second choice: 4 to B, 5 to C.", bars: [bar("A", 38), bar("B", 31, [["d", 4]]), bar("C", 22, [["d", 5]]), bar("D", 0, [], "out")] },
+      { say: "C drops out next. Of C’s 27 papers, 20 go to B and 7 to A. B now has 55 and wins.", bars: [bar("A", 38, [["c", 7]]), bar("B", 31, [["d", 4], ["c", 20]], "win"), bar("C", 0, [], "out"), bar("D", 0, [], "out")] },
+    ],
+  },
+  {
+    key: "stv", title: "Single Transferable Vote", colour: INK.c, max: 44, line: 26, lineText: "quota: 26",
+    how: "Number the candidates. Several are elected, each needing a set share called the quota.",
+    used: "The Northern Ireland Assembly, local elections in Scotland and Northern Ireland, and Deputy Speakers.",
+    steps: [
+      { say: "Three seats and 100 votes, so the quota is 26. A passes it with 40 and is elected.", bars: [bar("A", 40, [], "win"), bar("B", 25), bar("C", 20), bar("D", 15)] },
+      { say: "A only needed 26. The spare 14 move to second choices: B reaches 35 and is elected.", bars: [bar("A", 26, [], "win"), bar("B", 25, [["a", 10]], "win"), bar("C", 20, [["a", 4]]), bar("D", 15)] },
+      { say: "B’s spare 9 move on: C reaches 30 and takes the third seat.", bars: [bar("A", 26, [], "win"), bar("B", 25, [["a", 1]], "win"), bar("C", 20, [["a", 4], ["b", 6]], "win"), bar("D", 15, [["b", 3]])] },
+    ],
+  },
+];
+
+function Demo({ system }) {
+  const [ref, go] = useGo(0.35);
+  const still = useStill();
+  const st = useStepper(system.steps.length, go, still, 4200);
+  const step = system.steps[still ? system.steps.length - 1 : st.step];
+  const height = (n) => `${(n / system.max) * 100}%`;
+  const total = (b) => b.n + b.extra.reduce((t, [, n]) => t + n, 0);
+  return (
+    <article ref={ref} className="vx-demo" style={{ "--sc": system.colour }}>
+      <h3>{system.title}</h3>
+      <p className="vx-how">{system.how}</p>
+      <div className="vx-chart" role="img" aria-label={`${step.say} ${step.bars.map((b) => `${b.name}: ${total(b)}${b.state === "win" ? ", elected" : b.state === "out" ? ", out" : ""}`).join(". ")}.`}>
+        {system.line && <span className="vx-line" style={{ bottom: height(system.line) }}><i>{system.lineText}</i></span>}
+        {step.bars.map((b) => (
+          <span key={b.name} className="vx-col" data-state={b.state}>
+            <span className="vx-stack">
+              <u style={{ height: height(b.n), background: INK[b.name.toLowerCase()] }} />
+              {["a", "b", "c", "d"].map((from) => <u key={from} className="vx-moved" style={{ height: height(b.extra.find(([f]) => f === from)?.[1] ?? 0), "--mc": INK[from] }} />)}
+              <em style={{ bottom: height(total(b)) }}>{b.state === "out" ? "Out" : total(b)}{b.state === "win" && <strong>Elected</strong>}</em>
+            </span>
+            <span className="vx-name">{b.name}</span>
+          </span>
+        ))}
+      </div>
+      <p className="vx-say">{step.say}</p>
+      <Steps n={system.steps.length} st={st} still={still} />
+      <p className="vx-used"><b>Used for</b> {system.used}</p>
+    </article>
+  );
+}
+
+function Steps({ n, st, still }) {
+  if (still) return null;
+  return (
+    <div className="vx-steps">
+      {Array.from({ length: n }, (_, i) => <button key={i} type="button" aria-label={`Step ${i + 1} of ${n}`} aria-current={st.step === i ? "step" : undefined} onClick={() => st.pick(i)}>{i + 1}</button>)}
+      <Playing st={st} still={still} />
+    </div>
+  );
+}
+
+// Ten seats: six local ones won first, then four handed to the parties that have fewer than their share of the second vote.
+const AMS = [
+  { say: "Vote 1 picks your local member. In this region the Red party wins all six local seats.", won: 6 },
+  { say: "Vote 2 picks a party: Red 44, Blue 30, Green 18, Gold 8 in every 100.", won: 6, shares: true },
+  { say: "Four top-up seats go to parties with too few: Blue gets 3 and Green 1.", won: 10, shares: true },
+];
+const TOPUP = ["#2C5F9E", "#2C5F9E", "#2F8F4E", "#2C5F9E"];
+const SHARES = [["Red", 44, "#B0364B"], ["Blue", 30, "#2C5F9E"], ["Green", 18, "#2F8F4E"], ["Gold", 8, "#A9701F"]];
+
+function AmsDemo() {
+  const [ref, go] = useGo(0.35);
+  const still = useStill();
+  const st = useStepper(AMS.length, go, still, 4200);
+  const at = still ? AMS.length - 1 : st.step;
+  const step = AMS[at];
+  return (
+    <article ref={ref} className="vx-demo" style={{ "--sc": INK.b }}>
+      <h3>Additional Member System</h3>
+      <p className="vx-how">Two votes: one for a local member and one for a party. Extra seats even things up.</p>
+      <div className="vx-ams" role="img" aria-label={`${step.say}${at === 2 ? " In all: Red 6 seats, Blue 3, Green 1, Gold none." : ""}`}>
+        <p>Local seats</p>
+        <div className="vx-seats">{Array.from({ length: 6 }, (_, i) => <i key={i} style={{ "--f": "#B0364B", "--s": i }} data-on="1" />)}</div>
+        <p>Top-up seats</p>
+        <div className="vx-seats">{TOPUP.map((c, i) => <i key={i} style={{ "--f": c, "--s": i }} data-on={step.won > 6 ? "1" : undefined} />)}</div>
+        <ul className="vx-shares" data-on={step.shares ? "1" : undefined}>
+          {SHARES.map(([name, n, colour]) => <li key={name}><span>{name}</span><em><u style={{ width: `${n * 2}%`, background: colour }} /></em><b>{n}</b></li>)}
+        </ul>
+      </div>
+      <p className="vx-say">{step.say}</p>
+      <Steps n={AMS.length} st={st} still={still} />
+      <p className="vx-used"><b>Used for</b> The Scottish Parliament and the London Assembly.</p>
+    </article>
+  );
+}
+
+export function VotingSystems() {
+  const [fptp, av, stv] = SYSTEMS;
+  return (
+    <div className="vx-demos">
+      <Demo system={fptp} />
+      <AmsDemo />
+      <Demo system={stv} />
+      <Demo system={av} />
+      <p className="vx-made">The candidates, parties and numbers in these pictures are made up to show how each count works. In a real count, spare votes are shared out as fractions.</p>
+    </div>
+  );
+}
