@@ -115,7 +115,7 @@ function ElectionStrip({ selected, onPick }) {
               <span aria-hidden="true" className="eh-bar">
                 {parts.map((k) => <span key={k} style={{ height: `${(x.seatsWon[k] / x.seats) * 100}%`, background: GROUPS[k].colour }} />)}
               </span>
-              <span className="eh-year">{month ? "1974" : x.id}{month && <small>{month}</small>}</span>
+              <span className="eh-year">{month ? "1974 " : x.id}{month && <small>{month}</small>}</span>
             </span>
           </button>
         );
