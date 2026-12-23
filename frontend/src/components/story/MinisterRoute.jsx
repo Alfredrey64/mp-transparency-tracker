@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { useGo } from "./useGo";
 import { useStepper } from "./useStepper";
+import { ActArt, DeskArt, LawArt, ParliamentArt } from "./MinisterArt";
 import "../../ministerroute.css";
 
 const ROUTES = {
@@ -27,28 +28,6 @@ const FIRST = [
 ];
 const AT = ["12.5%", "37.5%", "62.5%", "87.5%"];
 
-const Art = [
-  // the Act, with its power as a key
-  <svg key="act" viewBox="0 0 120 90" aria-hidden="true"><rect x="28" y="10" width="54" height="70" rx="5" fill="#E7EDF9" /><rect x="28" y="10" width="12" height="70" fill="#3F6BB5" /><path d="M48 28h26M48 38h26M48 48h18" stroke="#7A8DB8" strokeWidth="3" /><g className="mr-key"><circle cx="84" cy="62" r="11" fill="none" stroke="#FFD24D" strokeWidth="6" /><path d="M93 66h20m-8 0v10m8-10v7" stroke="#FFD24D" strokeWidth="6" fill="none" /></g></svg>,
-  // the desk and pen
-  <svg key="desk" viewBox="0 0 120 90" aria-hidden="true"><rect x="12" y="66" width="96" height="7" rx="3" fill="#8A6A4A" /><path d="M22 73v14M98 73v14" stroke="#8A6A4A" strokeWidth="6" /><rect x="34" y="16" width="46" height="50" rx="3" fill="#fff" /><path className="mr-write" d="M41 28h32M41 37h32M41 46h32M41 55h20" stroke="#3F6BB5" strokeWidth="3" fill="none" /><g className="mr-pen"><path d="m74 52 22-30 8 6-22 30-10 5z" fill="#FFD24D" /></g></svg>,
-];
-
-const ParliamentArt = ({ route }) => (
-  <svg viewBox="0 0 120 90" aria-hidden="true">
-    <path d="M14 40 60 14l46 26z" fill="#D9E2F4" />
-    {[22, 40, 58, 76, 90].map((x) => <rect key={x} x={x} y="44" width="9" height="32" fill="#E7EDF9" />)}
-    <rect x="12" y="76" width="96" height="8" fill="#B9C6E2" />
-    {route === "object"
-      ? <g><circle cx="96" cy="24" r="17" fill="#14213A" /><circle className="mr-clock" cx="96" cy="24" r="12" fill="none" stroke="#E2A93B" strokeWidth="6" pathLength="100" strokeDasharray="100 100" transform="rotate(-90 96 24)" /><text x="96" y="28" className="mr-40">40</text></g>
-      : <g className="mr-tick"><circle cx="96" cy="24" r="17" fill="#4FB58B" /><path d="m87 24 7 7 12-13" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" /></g>}
-  </svg>
-);
-
-const LawArt = () => (
-  <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M20 20c14-8 28-8 40 0 12-8 26-8 40 0v56c-14-8-28-8-40 0-12-8-26-8-40 0z" fill="#E7EDF9" /><path d="M60 20v56" stroke="#7A8DB8" strokeWidth="3" /><path d="M29 34h22M29 44h22M29 54h22M69 34h22M69 44h22" stroke="#7A8DB8" strokeWidth="3" /><g className="mr-seal"><circle cx="88" cy="66" r="14" fill="#B0364B" /><path d="m82 66 4 4 8-9" fill="none" stroke="#fff" strokeWidth="3.5" /></g></svg>
-);
-
 export function MinisterRoute({ why, total, approve, pct, median, period }) {
   const [ref, go] = useGo(0.2);
   const reduced = useReducedMotion();
@@ -68,18 +47,26 @@ export function MinisterRoute({ why, total, approve, pct, median, period }) {
         ))}
       </div>
       <div className="mr-stage" style={{ "--at": AT[st.step] }}>
-        <div className="mr-track" aria-hidden="true"><i /><span className="mr-paper"><b>SI</b></span></div>
-        <ol>
-          {stations.map((s, i) => (
+        <ol data-running={st.running && !still ? "1" : undefined}>
+          {stations.map((x, i) => (
             <li key={i} data-on={st.step === i ? "1" : undefined} data-done={i < st.step ? "1" : undefined}>
               <button type="button" onClick={() => st.pick(i)} aria-pressed={st.step === i}>
-                <span className="mr-art">{i < 2 ? Art[i] : i === 2 ? <ParliamentArt route={route} /> : <LawArt />}</span>
-                <b>{s.title}</b>
-                <small>{s.text}</small>
+                <span className="mr-art">{i === 0 ? <ActArt /> : i === 1 ? <DeskArt /> : i === 2 ? <ParliamentArt route={route} /> : <LawArt />}</span>
+                <i aria-hidden="true">{i + 1}</i>
+                <b>{x.title}</b>
               </button>
             </li>
           ))}
         </ol>
+        <div className="mr-track" aria-hidden="true">
+          <i /><em />
+          <span className="mr-paper"><svg viewBox="0 0 30 36"><path d="M3 2h17l7 7v25H3z" fill="#fff" /><path d="M20 2v7h7z" fill="#cfd8ee" /><path d="M8 14h14M8 19h14M8 24h9" stroke="#3f6bb5" strokeWidth="2" strokeLinecap="round" /><circle cx="21" cy="28" r="4.5" fill="#b0364b" /></svg></span>
+        </div>
+        <div className="mr-says" aria-live="polite">
+          {stations.map((x, i) => (
+            <p key={i} data-on={st.step === i ? "1" : undefined} aria-hidden={st.step === i ? undefined : "true"}><b>{x.title}</b><span>{x.text}</span></p>
+          ))}
+        </div>
       </div>
       <div className="mr-rules">
         <p><span aria-hidden="true">✕</span><b>What if Parliament says no?</b> {r.no}</p>

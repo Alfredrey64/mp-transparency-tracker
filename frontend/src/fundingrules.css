@@ -68,24 +68,7 @@
 @keyframes grSlide { from { opacity: 0; transform: translateX(-14px); } }
 
 /* thirty days */
-.gr-clock { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 18px; align-items: center; padding: 18px; border-radius: 20px; color: var(--c-ink); background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1); }
-.gr-clock svg { width: 100%; max-width: 250px; height: auto; margin: 0 auto; }
-.gr-dial { fill: none; stroke: var(--c-hairline); stroke-width: 14; }
-.gr-sweep { fill: none; stroke: #A9701F; stroke-width: 14; stroke-linecap: round; stroke-dasharray: 100 100; }
-.gr-tick { stroke: var(--c-ink-soft); stroke-width: 2; }
-.gr-big { font: 800 60px "Figures", "Newsreader", Georgia, serif; fill: var(--c-ink); text-anchor: middle; }
-.gr-small { font: 700 13px "Public Sans", system-ui, sans-serif; fill: var(--c-ink-soft); text-anchor: middle; }
-.gr-clock[data-go="1"] .gr-sweep { animation: grSweep 2.6s cubic-bezier(0.4, 0, 0.2, 1) both; }
-@keyframes grSweep { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
-.gr-clock ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
-.gr-clock li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 12px; align-content: start; padding: 12px; border-radius: 14px; background: var(--c-paper); border-top: 4px solid var(--c); }
-.gr-clock li i { grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: #fff; background: var(--c); }
-.gr-clock li span { font: 700 12px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.gr-clock li b { font: 700 16px/1.3 "Figures", "Newsreader", Georgia, serif; }
-.gr-clock li p { grid-column: 1 / -1; margin: 8px 0 0; font: 400 13.5px/1.55 "Public Sans", system-ui, sans-serif; }
-.gr-clock[data-go="1"] li { animation: grRise 0.5s var(--ease-out) calc(0.25s + var(--i) * 0.55s) both; }
 @keyframes grRise { from { opacity: 0; transform: translateY(14px); } }
-.gr-duty { grid-column: 1 / -1; margin: 0; text-align: center; font: 500 13px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 
 /* reporting */
 .gr-report { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; margin: 0; padding: 18px; border-radius: 18px; color: var(--c-ink); background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1); }
@@ -112,12 +95,48 @@
 .gr-year b { padding: 8px 10px; border-radius: 10px; font: 700 13px/1.35 "Public Sans", system-ui, sans-serif; background: var(--c-paper-card); border: 1.5px solid var(--c-hairline); }
 .gr-year[data-go="1"] li { animation: grRise 0.5s var(--ease-out) calc(var(--i) * 0.2s) both; }
 
+/* the 30 days: the ring first, then what happens in them */
+.gr-clock { display: grid; justify-items: center; gap: 18px; padding: 22px 18px 18px; border-radius: 20px; color: var(--c-ink); background: linear-gradient(180deg, color-mix(in srgb, #A9701F 12%, var(--c-paper-card)), var(--c-paper-card) 55%); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1); }
+.gr-clock > svg { width: 100%; max-width: 250px; height: auto; }
+.gr-day { fill: none; stroke: #c98d2a; stroke-width: 17; }
+.gr-day[data-last] { stroke: #b0364b; }
+.gr-daynum { font: 700 11.5px "Public Sans", system-ui, sans-serif; fill: var(--c-ink-soft); text-anchor: middle; }
+.gr-big { font: 800 62px "Figures", "Newsreader", Georgia, serif; fill: var(--c-ink); text-anchor: middle; }
+.gr-small { font: 700 13.5px "Public Sans", system-ui, sans-serif; fill: var(--c-ink-soft); text-anchor: middle; }
+.gr-clock[data-go="0"] .gr-day { opacity: 0.18; }
+.gr-clock[data-go="1"] .gr-day { animation: grDay 0.3s ease calc(var(--i) * 75ms) backwards; }
+@keyframes grDay { from { opacity: 0.18; } }
+.gr-clock ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 10px; width: 100%; margin: 0; padding: 0; list-style: none; }
+.gr-clock li { position: relative; display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; }
+.gr-clock li:not(:last-child)::after { content: ""; position: absolute; top: 25px; left: calc(50% + 32px); right: calc(-50% + 22px); height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--c), var(--c-hairline)); }
+.gr-clock li i { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 4px; border-radius: 50%; color: #fff; background: var(--c); box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 20%, transparent); }
+.gr-clock li span { padding: 2px 10px; border-radius: 999px; font: 700 12px "Public Sans", system-ui, sans-serif; background: color-mix(in srgb, var(--c) 14%, var(--c-paper-card)); }
+.gr-clock li b { font: 700 16px/1.3 "Figures", "Newsreader", Georgia, serif; }
+.gr-clock li p { margin: 0; font: 400 13.5px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.gr-clock[data-go="1"] li { animation: grRise 0.5s var(--ease-out) calc(0.25s + var(--i) * 0.55s) both; }
+.gr-duty { width: 100%; margin: 0; padding-top: 12px; text-align: center; border-top: 1px solid var(--c-hairline); font: 500 13.5px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+/* the three ways back */
+.gr-back { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; color: var(--c-ink); }
+.gr-back li { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 14px 14px 16px; text-align: center; border-radius: 18px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-top: 5px solid #9a3f55; box-shadow: var(--shadow-1); }
+.gr-back svg { width: 100%; max-width: 280px; height: auto; border-radius: 12px; background: color-mix(in srgb, #9a3f55 7%, var(--c-paper)); }
+.gr-back em { padding: 2px 11px; border-radius: 999px; font: 700 12px "Public Sans", system-ui, sans-serif; font-style: normal; background: color-mix(in srgb, #9a3f55 14%, var(--c-paper-card)); }
+.gr-back b { font: 700 17px/1.3 "Figures", "Newsreader", Georgia, serif; }
+.gr-back p { margin: 0; font: 400 14px/1.6 "Public Sans", system-ui, sans-serif; }
+.gr-way { fill: none; stroke: #9a3f55; stroke-width: 2.5; stroke-dasharray: 6 7; stroke-linecap: round; }
+.gr-gift { transform: translate(122px, 50px); }
+.gr-back[data-go="1"] .gr-gift { animation: grBack 3.4s cubic-bezier(0.45, 0, 0.3, 1) calc(var(--i) * 0.4s) infinite both; }
+@keyframes grBack { 0% { opacity: 0; transform: translate(182px, 50px); } 12% { opacity: 1; } 70% { opacity: 1; transform: translate(76px, 50px); } 85%, 100% { opacity: 0; transform: translate(60px, 50px); } }
+@media (max-width: 760px) {
+  .gr-back { grid-template-columns: minmax(0, 1fr); }
+  .gr-clock ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px; }
+  .gr-clock li::after { display: none; }
+}
 @media (max-width: 860px) {
   .gr-pick { grid-template-columns: minmax(0, 1fr); }
-  .gr-clock { grid-template-columns: minmax(0, 1fr); }
   .gr-door { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
+  .gr-clock ol { grid-template-columns: minmax(0, 1fr); }
   .gr-pick fieldset > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gr-track b { font-size: 13px; }
   .gr-track small { display: none; }
@@ -125,9 +144,9 @@
   .gr-trip, .gr-wait { min-height: 358px; }
   .gr-say { min-height: 8em; }
   .gr-ends { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gr-figs, .gr-report, .gr-clock ol { grid-template-columns: minmax(0, 1fr); }
+  .gr-figs, .gr-report { grid-template-columns: minmax(0, 1fr); }
   .gr-year { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .gr-year li:first-child span, .gr-year li:last-child span, .gr-year span { border-radius: 10px; }
 }
-html[data-calm] .gr *, html[data-calm] .gr-door *, html[data-calm] .gr-clock *, html[data-calm] .gr-report *, html[data-calm] .gr-year * { animation: none !important; transition: none !important; }
-@media (prefers-reduced-motion: reduce) { .gr *, .gr-door *, .gr-clock *, .gr-report *, .gr-year * { animation: none !important; transition: none !important; } }
+html[data-calm] .gr *, html[data-calm] .gr-door *, html[data-calm] .gr-clock *, html[data-calm] .gr-report *, html[data-calm] .gr-year *, html[data-calm] .gr-back * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .gr *, .gr-door *, .gr-clock *, .gr-report *, .gr-year *, .gr-back * { animation: none !important; transition: none !important; } }

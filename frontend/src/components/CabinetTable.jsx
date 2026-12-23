@@ -85,10 +85,6 @@ export default function CabinetTable({ groups, onViewProfile }) {
       <div className="ct-room">
         <div className="ct-side" data-side="top">{sides[0].map(seat)}</div>
         <div className="ct-table" style={{ "--ca": dept.colour }} aria-hidden="true">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-            <path className="ct-wood" d="M0 18 Q50 -18 100 18 L100 82 Q50 118 0 82 Z" />
-            <path className="ct-leather" d="M3 30 Q50 6 97 30 L97 70 Q50 94 3 70 Z" />
-          </svg>
           <span key={dept.key}><b>{dept.name}</b><small>{head.name}</small><i /></span>
         </div>
         <div className="ct-side" data-side="bottom">{sides[1].map(seat)}</div>

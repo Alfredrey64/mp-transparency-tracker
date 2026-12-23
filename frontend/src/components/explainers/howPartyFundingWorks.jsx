@@ -1,7 +1,7 @@
 /** @jsxImportSource react */
 import ExplainerPage from "../story/ExplainerPage";
 import { IconCoin, IconLedger, IconRegister, IconGroup } from "../icons";
-import { GiftSorter, ReportingExample, ReportingYear, ThirtyDays, WhoMayGive } from "../story/FundingRules";
+import { GiftSorter, ReportingExample, ReportingYear, SentBack, ThirtyDays, WhoMayGive } from "../story/FundingRules";
 
 // Facts here come only from the Electoral Commission's guidance for registered treasurers of parties in Great Britain ("Political party donations and loans in Great Britain" and
 // "Party spending and pre-poll donations and loans: UK Parliamentary general election"), read on 12 November 2026, and its sensitivity analysis of donation caps. The guidance in turn
@@ -62,11 +62,7 @@ const PAGE = {
       lede: "A donation from an impermissible or unidentifiable source has to go back, and the party has to say so.",
       colour: "#9A3F55",
       blocks: [
-        { steps: [
-          { title: "If the donor is known", text: "Return it to them within 30 days of receiving it." },
-          { title: "If the donor is unknown", text: "Return it within 30 days to the person who transferred it, or to the financial institution that was used." },
-          { title: "If neither can be found", text: "Send it to the Electoral Commission, which pays it into the Consolidated Fund, managed by HM Treasury." },
-        ] },
+        { node: <SentBack /> },
         { text: ["If the party keeps the gift beyond the 30 days it is treated as having accepted it. The party may then face civil sanctions, and the party and its treasurer may also have committed criminal offences. Impermissible donations over £500 that were returned or forfeited must be included in the party's quarterly report."] },
         { text: [<>The donations that parties have reported are on <a href="#/partyFinances">who funds the parties</a>.</>] },
       ],

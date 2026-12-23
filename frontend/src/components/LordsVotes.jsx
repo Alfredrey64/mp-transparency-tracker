@@ -7,6 +7,7 @@ import { PageHeader } from "./shared";
 import { IconLordsVote } from "./icons";
 import { useGo } from "./story/useGo";
 import CountUp from "./CountUp";
+import VoteChamber from "./VoteChamber";
 import { LoadFailedNote } from "./LoadFailedNote";
 import Loading from "./Loading";
 import { supabase } from "../supabaseClient";
@@ -15,7 +16,6 @@ import { plainPoints } from "../lib/billPlain";
 import { lordsLine } from "../lib/voteLines";
 import { peerRows, partyUnity, mostDivided, governmentDefeats, filterPeers, longDay, monthlyOutcomes, typicalTurnout, sidesOf, regulars, hexOf, findBill, outcomeOf, featuredVotes, verdictOf, voteExplained } from "../lib/lordsVotesView";
 import "../lordsvotes.css";
-import { usePhone } from "../lib/usePhone";
 import Unfold from "./Unfold";
 import { stillListed } from "../lib/billStatus";
 import AiNote from "./AiNote";
@@ -45,55 +45,8 @@ function HowItWorks() {
   );
 }
 
-// The drawing's width, how many seats deep each column is, and the room on one side. A phone gets a narrower, deeper chamber so that each dot stays big enough to see.
-const WIDE = { width: 1000, rows: 10, room: 466 };
-const NARROW = { width: 600, rows: 18, room: 268 };
-
-// The seats of one side, filled column by column outwards from the middle of the chamber, a party at a time.
-function benches(parties, dir, step, { width, rows }) {
-  const out = [];
-  let n = 0;
-  for (const p of parties) {
-    for (let k = 0; k < p.n; k += 1, n += 1) {
-      const col = Math.floor(n / rows);
-      out.push({ x: width / 2 + dir * (26 + col * step + step / 2), y: (n % rows) * step + step / 2, fill: p.colour, party: p.party, col, key: `${dir}-${n}` });
-    }
-  }
-  return out;
-}
-
-// One vote drawn as the chamber: two sets of red benches facing each other, a dot for every peer who voted. Picking a party in the key leaves only its dots lit.
-function Chamber({ d, colours, only }) {
-  const [ref, go] = useGo(0.2);
-  const size = usePhone() ? NARROW : WIDE;
-  const { width, rows, room } = size;
-  const [yes, no] = sidesOf(d, colours);
-  const columns = Math.max(1, Math.ceil(Math.max(d.content, d.notContent) / rows));
-  const step = Math.min(19, room / columns);
-  const height = rows * 19;
-  const seats = [...benches(yes, -1, step, size), ...benches(no, 1, step, size)];
-  const top = (height - rows * step) / 2;
-  const said = (list) => list.map((p) => `${p.party} ${p.n}`).join(", ");
-  return (
-    <svg ref={ref} className="lv-chamber" data-go={go} data-only={only ? "1" : undefined} viewBox={`0 -4 ${width} ${height + 8}`} role="img" aria-label={`For, ${d.content}: ${said(yes)}. Against, ${d.notContent}: ${said(no)}.`}>
-      <rect className="lv-bench" data-won={d.content > d.notContent ? "1" : undefined} x="4" y="-4" width={width / 2 - 24} height={height + 8} rx="14" />
-      <rect className="lv-bench" data-won={d.notContent > d.content ? "1" : undefined} x={width / 2 + 20} y="-4" width={width / 2 - 24} height={height + 8} rx="14" />
-      {/* the Woolsack where the Lord Speaker sits, and the Table with its two despatch boxes */}
-      <rect className="lv-woolsack" x={width / 2 - 16} y="0" width="32" height="28" rx="9" />
-      <rect className="lv-woolsack-top" x={width / 2 - 11} y="5" width="22" height="9" rx="4.5" />
-      <rect className="lv-floor" x={width / 2 - 11} y="42" width="22" height={height - 46} rx="5" />
-      <rect className="lv-box" x={width / 2 - 9} y={height / 2 - 4} width="7" height="15" rx="1.5" />
-      <rect className="lv-box" x={width / 2 + 2} y={height / 2 - 4} width="7" height="15" rx="1.5" />
-      <g key={d.id} transform={`translate(0 ${top})`}>
-        {Array.from({ length: rows }, (_, r) => [10, width / 2 + 26].map((x) => <rect key={`${x}-${r}`} className="lv-row" x={x} y={r * step + step * 0.14} width={width / 2 - 36} height={step * 0.72} rx={step * 0.36} />))}
-        {seats.map((c) => <circle key={c.key} cx={c.x} cy={c.y} r={step * 0.4} fill={c.fill} data-lit={only && c.party === only ? "1" : undefined} style={{ "--col": c.col }} />)}
-      </g>
-    </svg>
-  );
-}
-
 // The picture at the top of the page: pick a vote worth knowing about and see who sat on each side of it.
-function Spotlight({ picks, colours, changes }) {
+function Spotlight({ picks, colours, changes, peers }) {
   const [at, setAt] = useState(picks[0].key);
   const [open, setOpen] = useState(false);
   const [bill, setBill] = useState(undefined);
@@ -126,7 +79,7 @@ function Spotlight({ picks, colours, changes }) {
         <p className="lv-key-c"><b><CountUp value={d.content} /></b> For{govSide === "for" && <em>Government’s side</em>}</p>
         <p className="lv-key-n"><b><CountUp value={d.notContent} /></b> Against{govSide === "against" && <em>Government’s side</em>}</p>
       </div>
-      <Chamber d={d} colours={colours} only={only} />
+      <VoteChamber d={d} colours={colours} only={only} peers={peers} />
       <div className="lv-parties-key">
         <p>One dot is one peer. Press a party to find its peers.</p>
         <ul>
@@ -263,38 +216,41 @@ function VoteDetail({ d, colours, bill, record }) {
   const about = voteExplained(d, record);
   const written = bill ? billLine(bill) : null;
   const plain = written ? [written] : bill ? plainPoints(bill.long_title) : [];
+  const most = Math.max(1, ...d.splits.map(([, c, n]) => Math.max(c, n)));
   return (
     <div className="lv-detail">
       {(about.does || about.why || about.wording) && (
         <section className="lv-what">
           <h4>{about.does ? "What the change would do" : "What was put to the vote"}</h4>
-          {about.does ? <p className="lv-does">{about.does}</p> : <p>{about.wording}</p>}
+          {about.does ? <p className="lv-does">{about.does}</p> : <p className="lv-does">{about.wording}</p>}
+          {said?.by && <p className="lv-by"><b>Who proposed it</b> {said.by}</p>}
           {about.why && <figure className="lv-why"><blockquote>{about.why}</blockquote><figcaption>The explanation given by the peers who proposed it</figcaption></figure>}
           {about.does && about.wording && <details className="lv-printed"><summary>Read it as printed</summary><p>{about.wording}</p></details>}
         </section>
       )}
-      {said?.by && <section><h4>Who proposed it</h4><p>{said.by}.</p></section>}
-      <section>
+      {said?.by && !(about.does || about.why || about.wording) && <section><h4>Who proposed it</h4><p>{said.by}.</p></section>}
+      <section className="lv-bill">
         <h4>What the bill does, in plain English</h4>
         {bill === undefined && <p>Looking it up…</p>}
         {bill === null && <p>We couldn't match this vote to a bill we hold. Parliament's page for it has the full text.</p>}
         {written && <p>{written}</p>}
         {!written && bill && plain.length > 0 && <ul>{plain.slice(0, 5).map((pt, i) => <li key={i}>{pt}</li>)}</ul>}
         {bill && plain.length === 0 && <p>{bill.long_title ?? bill.short_title}</p>}
-        {bill?.source_url && <p><a href={bill.source_url} target="_blank" rel="noreferrer">Read the bill on Parliament's site</a></p>}
+        {bill?.source_url && <a className="lv-go" href={bill.source_url} target="_blank" rel="noreferrer">Read the bill on Parliament's site</a>}
       </section>
       {d.splits.length > 0 && (
-        <section>
+        <section className="lv-parties-split">
           <h4>How each party voted</h4>
-          <div className="lv-splits">
-            {d.splits.map(([party, c, n]) => (
-              <span key={party} className="lv-split" style={{ "--pc": colours[party] ?? "#8A94A6" }}>
-                <b><i />{party}</b>
-                <span className="lv-mini" role="img" aria-label={`${party}: ${c} for, ${n} against`}><i style={{ flexGrow: c }} /><u style={{ flexGrow: n }} /></span>
-                <small>{c} for, {n} against</small>
-              </span>
+          <p className="lv-split-heads" aria-hidden="true"><span>For</span><span>Against</span></p>
+          <ul className="lv-splits">
+            {d.splits.map(([party, c, n], i) => (
+              <li key={party} className="lv-split" style={{ "--pc": colours[party] ?? "#8A94A6", "--i": i }} aria-label={`${party}: ${c} for, ${n} against`}>
+                <b><i aria-hidden="true" />{party}</b>
+                <span className="lv-side" data-side="for" aria-hidden="true"><em>{c}</em><u style={{ width: `${(c / most) * 100}%` }} /></span>
+                <span className="lv-side" data-side="against" aria-hidden="true"><u style={{ width: `${(n / most) * 100}%` }} /><em>{n}</em></span>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       )}
     </div>
@@ -422,7 +378,7 @@ export default function LordsVotes() {
       {!failed && !ready && <Loading />}
       {ready && view && (
         <>
-          {view.picks.length > 0 && <Spotlight picks={view.picks} colours={view.colours} changes={changes} />}
+          {view.picks.length > 0 && <Spotlight picks={view.picks} colours={view.colours} changes={changes} peers={data.peers} />}
           <HowItWorks />
           <Outcomes data={data} view={view} />
           <div className="lv-findings">

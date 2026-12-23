@@ -20,27 +20,47 @@ function Playing({ st, still }) {
 
 /* ---- One seat, from the booth to the Commons ---------------------------------------------------------------------------------------------- */
 
-// A booth, a ballot paper being marked, and the paper dropping into the box.
+// The marked ballot paper, drawn once for the booth and once for the sheet that is carried to the box.
+const Ballot = () => (
+  <g>
+    <rect className="vx-paper" x="0" y="0" width="30" height="38" rx="1.6" />
+    <rect x="3" y="3" width="24" height="3" rx="1" fill="#2C5F9E" />
+    {[0, 1, 2, 3].map((i) => (
+      <g key={i}>
+        <rect x="3.5" y={11 + i * 7} width="15" height="2" rx="1" fill="#9aa3b5" />
+        <rect className="vx-box" x="21" y={9.4 + i * 7} width="5.2" height="5.2" />
+      </g>
+    ))}
+  </g>
+);
+
+// A booth, a ballot paper being marked, and the paper carried over and slipped into the box.
 function VoteScene() {
   return (
     <svg viewBox="0 0 200 150" aria-hidden="true">
-      <path className="vx-booth" d="M8 142 V22 H104 V142" />
-      <rect className="vx-shelf" x="8" y="112" width="96" height="6" />
-      <rect className="vx-paper" x="24" y="34" width="64" height="76" rx="3" />
-      {[0, 1, 2, 3].map((i) => (
-        <g key={i}>
-          <rect x="31" y={45 + i * 16} width="34" height="4" rx="2" fill="#9aa3b5" />
-          <rect className="vx-box" x="72" y={41 + i * 16} width="11" height="11" />
-        </g>
-      ))}
-      <path className="vx-cross" d="M74 59 L81 66 M81 59 L74 66" />
-      <g className="vx-drop">
-        <rect x="136" y="44" width="30" height="36" rx="2" className="vx-paper" />
-        <path d="M145 56 L157 68 M157 56 L145 68" className="vx-mini" />
+      <defs><clipPath id="vx-slot"><rect x="0" y="-40" width="200" height="123" /></clipPath></defs>
+      <ellipse cx="58" cy="143" rx="54" ry="4" className="vx-floor" />
+      <ellipse cx="151" cy="143" rx="40" ry="4" className="vx-floor" />
+      {/* the booth: a back wall with a screen on either side, and a shelf to write on */}
+      <path className="vx-booth" d="M20 18 H96 V112 H20 Z" />
+      <path className="vx-wing" d="M20 18 L6 28 V142 L20 112 Z M96 18 L110 28 V142 L96 112 Z" />
+      <path d="M20 18 H96" stroke="#2C5F9E" strokeWidth="5" strokeLinecap="round" />
+      <path d="M14 112 H102 L108 119 H8 Z" fill="#a5794f" /><rect x="8" y="119" width="100" height="4" fill="#7c5a3a" /><path d="M16 123 V142 M100 123 V142" stroke="#7c5a3a" strokeWidth="4" />
+      <g className="vx-sheet-up" transform="translate(26 29) scale(2.13)">
+        <Ballot />
+        <path className="vx-cross" d="M21.8 17.2 L25.4 20.8 M25.4 17.2 L21.8 20.8" />
       </g>
-      <path className="vx-ballotbox" d="M122 84 H180 L175 142 H127 Z" />
-      <rect className="vx-lid" x="118" y="78" width="66" height="9" rx="3" />
-      <rect x="136" y="80" width="30" height="3" rx="1.5" fill="#0d1420" />
+      <g className="vx-pencil"><path d="M0 0 L4 -9 L20 -29 L26 -24 L10 -4 Z" fill="#e2a93b" /><path d="M0 0 L4 -9 L10 -4 Z" fill="#f1d5a8" /><path d="M0 0 L1.8 -3.8 L4 -2 Z" fill="#2b2b2b" /><path d="M20 -29 L23 -33 L29 -28 L26 -24 Z" fill="#b0364b" /></g>
+      {/* the box */}
+      <path className="vx-ballotbox" d="M124 90 H178 L174 141 H128 Z" />
+      <path d="M128 96 L131 137" stroke="#fff" strokeOpacity="0.18" strokeWidth="4" strokeLinecap="round" />
+      <rect x="137" y="103" width="28" height="18" rx="2" fill="#eef2fb" /><path d="M142 112 L148 117 L160 107" fill="none" stroke="#2C5F9E" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <path className="vx-lid" d="M120 82 H182 L180 91 H122 Z" />
+      <rect x="134" y="81.4" width="34" height="3.2" rx="1.6" fill="#0d1420" />
+      <g clipPath="url(#vx-slot)">
+        <g className="vx-drop"><g><Ballot /><path className="vx-mini" d="M21.8 17.2 L25.4 20.8 M25.4 17.2 L21.8 20.8" /></g></g>
+      </g>
+      <g className="vx-in"><circle cx="176" cy="60" r="10" fill="#2f8f4e" /><path d="M171 60 L174.5 63.5 L181 56.5" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></g>
     </svg>
   );
 }
@@ -194,12 +214,18 @@ function Demo({ system }) {
   const step = system.steps[still ? system.steps.length - 1 : st.step];
   const height = (n) => `${(n / system.max) * 100}%`;
   const total = (b) => b.n + b.extra.reduce((t, [, n]) => t + n, 0);
+  // the papers that have just moved: from which column to which
+  const had = (name, from) => (!still && st.step > 0 ? system.steps[st.step - 1].bars.find((b) => b.name === name)?.extra.find(([f]) => f === from)?.[1] ?? 0 : 0);
+  const flights = still || st.step === 0 ? [] : step.bars.flatMap((b, to) => b.extra
+    .filter(([from, n]) => n > had(b.name, from))
+    .flatMap(([from]) => [0, 1, 2].map((k) => ({ key: `${st.step}-${from}-${to}-${k}`, from: step.bars.findIndex((x) => x.name.toLowerCase() === from), to, colour: INK[from], k }))));
   return (
     <article ref={ref} className="vx-demo" style={{ "--sc": system.colour }}>
       <h3>{system.title}</h3>
       <p className="vx-how">{system.how}</p>
-      <div className="vx-chart" role="img" aria-label={`${step.say} ${step.bars.map((b) => `${b.name}: ${total(b)}${b.state === "win" ? ", elected" : b.state === "out" ? ", out" : ""}`).join(". ")}.`}>
+      <div className="vx-chart" data-go={go} role="img" aria-label={`${step.say} ${step.bars.map((b) => `${b.name}: ${total(b)}${b.state === "win" ? ", elected" : b.state === "out" ? ", out" : ""}`).join(". ")}.`}>
         {system.line && <span className="vx-line" style={{ bottom: height(system.line) }}><i>{system.lineText}</i></span>}
+        {flights.map((f) => <i key={f.key} className="vx-fly" aria-hidden="true" style={{ "--from": f.from, "--to": f.to, "--k": f.k, "--mc": f.colour }} />)}
         {step.bars.map((b) => (
           <span key={b.name} className="vx-col" data-state={b.state}>
             <span className="vx-stack">

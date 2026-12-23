@@ -147,25 +147,69 @@ const DAYS = [
   { at: "Each quarter", title: "Report it, if large enough", text: "Reports go to the Electoral Commission, which publishes them in a register.", colour: "#1F7A6E", icon: IconRegister },
 ];
 
+// One block of the ring for each day, from the top and going round.
+const arc = (i) => {
+  const at = (deg) => [120 + 82 * Math.sin((deg * Math.PI) / 180), 120 - 82 * Math.cos((deg * Math.PI) / 180)].map((n) => n.toFixed(2)).join(" ");
+  return `M${at(i * 12 + 1.6)}A82 82 0 0 1 ${at((i + 1) * 12 - 1.6)}`;
+};
+
 export function ThirtyDays() {
   const [ref, go] = useGo(0.25);
   return (
     <div ref={ref} className="gr-clock" data-go={go}>
-      <svg viewBox="0 0 200 200" role="img" aria-label="A clock of 30 days, the time a party has to accept or return a gift">
-        <circle cx="100" cy="100" r="78" className="gr-dial" />
-        <circle cx="100" cy="100" r="78" className="gr-sweep" pathLength="100" transform="rotate(-90 100 100)" />
-        {Array.from({ length: 30 }, (_, i) => <line key={i} className="gr-tick" style={{ "--i": i }} x1="100" y1="12" x2="100" y2={i === 29 ? 30 : 18} transform={`rotate(${(i + 1) * 12} 100 100)`} />)}
-        <text x="100" y="108" className="gr-big">30</text>
-        <text x="100" y="132" className="gr-small">days to decide</text>
+      <svg viewBox="0 0 240 240" role="img" aria-label="A ring of 30 days, the time a party has to accept or return a gift">
+        {Array.from({ length: 30 }, (_, i) => <path key={i} d={arc(i)} className="gr-day" data-last={i === 29 ? "1" : undefined} style={{ "--i": i }} />)}
+        {[[1, 6, 0], [10, 114, 0], [20, 234, 0], [30, 354, 0]].map(([day, deg]) => (
+          <text key={day} className="gr-daynum" x={120 + 104 * Math.sin((deg * Math.PI) / 180)} y={124 - 104 * Math.cos((deg * Math.PI) / 180)}>{day}</text>
+        ))}
+        <text x="120" y="128" className="gr-big">30</text>
+        <text x="120" y="154" className="gr-small">days to decide</text>
       </svg>
       <ol>
         {DAYS.map((d, i) => {
           const Icon = d.icon;
-          return <li key={d.title} style={{ "--i": i, "--c": d.colour }}><i aria-hidden="true"><Icon size={22} /></i><span>{d.at}</span><b>{d.title}</b><p>{d.text}</p></li>;
+          return <li key={d.title} style={{ "--i": i, "--c": d.colour }}><i aria-hidden="true"><Icon size={24} /></i><span>{d.at}</span><b>{d.title}</b><p>{d.text}</p></li>;
         })}
       </ol>
       <p className="gr-duty">The party’s registered treasurer is responsible for making sure all this happens, and for keeping records that show how the checks were done.</p>
     </div>
+  );
+}
+
+/* ---- Where a gift that cannot be kept goes --------------------------------------------------------------------------------------------------- */
+
+const Person = () => <g><circle cx="34" cy="38" r="11" fill="#f1c7a2" /><path d="M14 78c0-30 40-30 40 0z" fill="#2C5F9E" /></g>;
+const Bank = () => <g><path d="M10 40L34 24l24 16z" fill="#d9d3c2" /><path d="M16 42h6v30h-6zM31 42h6v30h-6zM46 42h6v30h-6z" fill="#8a94a6" /><rect x="10" y="72" width="48" height="6" rx="2" fill="#8a94a6" /></g>;
+const Treasury = () => <g><rect x="10" y="30" width="48" height="48" rx="5" fill="#5E4B8B" /><circle cx="34" cy="54" r="13" fill="#e9bd52" /><text x="34" y="60" style={{ font: '800 17px "Figures", sans-serif', textAnchor: "middle" }} fill="#4a3305">£</text><rect x="6" y="78" width="56" height="5" rx="2" fill="#3f3360" /></g>;
+const Office = () => <g><rect x="182" y="34" width="44" height="44" rx="4" fill="#9a3f55" />{[190, 208].map((x) => [42, 56].map((y) => <rect key={`${x}-${y}`} x={x} y={y} width="10" height="9" rx="1.5" fill="#ffe2a0" />))}<rect x="178" y="78" width="52" height="5" rx="2" fill="#6d2b3c" /></g>;
+
+const ROUTES = [
+  { title: "If the donor is known", text: "Return it to them within 30 days of receiving it.", to: Person, label: "Back to the donor" },
+  { title: "If the donor is unknown", text: "Return it within 30 days to the person who transferred it, or to the financial institution that was used.", to: Bank, label: "Back the way it came" },
+  { title: "If neither can be found", text: "Send it to the Electoral Commission, which pays it into the Consolidated Fund, managed by HM Treasury.", to: Treasury, label: "To the public purse" },
+];
+
+export function SentBack() {
+  const [ref, go] = useGo(0.25);
+  return (
+    <ol ref={ref} className="gr-back" data-go={go}>
+      {ROUTES.map((r, i) => {
+        const To = r.to;
+        return (
+          <li key={r.title} style={{ "--i": i }}>
+            <svg viewBox="0 0 240 92" aria-hidden="true">
+              <To /><Office />
+              <path className="gr-way" d="M172 62C140 62 104 62 72 62" />
+              <path d="M80 55l-10 7 10 7" fill="none" stroke="#9a3f55" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+              <g className="gr-gift"><rect x="-11" y="-9" width="22" height="18" rx="3" fill="#e9bd52" /><rect x="-13" y="-13" width="26" height="7" rx="2" fill="#f4d37d" /><rect x="-3" y="-13" width="6" height="22" fill="#9a3f55" /></g>
+            </svg>
+            <em>{r.label}</em>
+            <b>{r.title}</b>
+            <p>{r.text}</p>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
