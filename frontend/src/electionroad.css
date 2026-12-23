@@ -1,71 +1,37 @@
-/* "When councils next vote" (components/ElectionRoad.jsx). Plays once, when the box scrolls into view (data-go becomes 1). */
-.er { display: grid; gap: 22px; container-type: inline-size; }
-.er-next { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: clamp(18px, 3vw, 28px); border-radius: 22px; color: #fff; background: radial-gradient(120% 140% at 100% 0%, #35C79C 0%, transparent 55%), linear-gradient(135deg, #0B5E49, #138A68); }
-.er-next::before, .er-next::after { content: ""; position: absolute; border-radius: 50%; border: 2px solid rgba(255,255,255,0.14); pointer-events: none; }
-.er-next::before { width: 340px; height: 340px; right: -90px; top: -150px; }
-.er-next::after { width: 200px; height: 200px; right: 20px; top: -60px; }
-.er-next-text { position: relative; display: grid; gap: 6px; min-width: 0; }
-.er-tag { justify-self: start; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,0.18); font: 800 12.5px/1 var(--font-body, "Public Sans", system-ui, sans-serif); letter-spacing: 0.04em; }
-.er-date { font: 600 clamp(28px, 5vw, 44px)/1.05 var(--font-display, "Newsreader", Georgia, serif); letter-spacing: -0.02em; }
-.er-count { display: inline-flex; align-items: center; gap: 9px; font: 700 clamp(16px, 2.4vw, 20px)/1.2 var(--font-body, "Public Sans", system-ui, sans-serif); }
-.er-count b { font-size: 1.25em; }
-.er-pulse { width: 10px; height: 10px; border-radius: 50%; background: #FFE08A; box-shadow: 0 0 0 0 rgba(255,224,138,0.7); }
-.er-sub { font: 500 15px/1.3 var(--font-body, "Public Sans", system-ui, sans-serif); opacity: 0.92; }
-.er-sub b { font-size: 1.3em; font-weight: 700; }
-.er-ring { position: relative; flex: 0 0 auto; width: clamp(96px, 16vw, 130px); aspect-ratio: 1; display: grid; place-items: center; }
-.er-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.er-ring span { position: relative; display: grid; text-align: center; line-height: 1.1; }
-.er-ring b { font: 700 clamp(22px, 3.6vw, 30px)/1 var(--font-display, "Newsreader", Georgia, serif); }
-.er-ring small { font: 600 11.5px/1.2 var(--font-body, "Public Sans", system-ui, sans-serif); opacity: 0.9; }
-
-.er-road { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.er-stop { position: relative; display: grid; grid-template-columns: 1fr; gap: 6px; }
-.er-bubble { display: none; }
-.er-bar { display: block; height: 12px; border-radius: 999px; background: color-mix(in srgb, #1FA97C 14%, var(--paper)); overflow: hidden; }
-.er-bar i { display: block; height: 100%; width: calc(var(--frac) * 100%); min-width: 14px; border-radius: 999px; background: linear-gradient(90deg, #1FA97C, #0F7A5B); transform-origin: left; }
-.er-stop[data-first="1"] .er-bar i { background: linear-gradient(90deg, #35C79C, #0B5E49); }
-.er-info { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 12px; font: 500 13.5px/1.3 var(--font-body, "Public Sans", system-ui, sans-serif); color: var(--soft); }
-.er-info strong { font: 600 18px/1.2 var(--font-display, "Newsreader", Georgia, serif); color: var(--ink); }
-.er-stop { padding: 12px 14px 14px; border-radius: 16px; background: var(--paper); border: 1px solid var(--line); }
-.er-stop[data-first="1"] { border-color: #1FA97C; }
-
-@keyframes erRise { from { opacity: 0; transform: translateY(16px); } }
-@keyframes erPop { 0% { opacity: 0; transform: scale(0.3); } 100% { opacity: 1; transform: none; } }
+/* "When councils next vote" (components/ElectionRoad.jsx). Plays once, when the box scrolls into view (data-go becomes 1). Two blues and the page's own greys, nothing brighter. */
+.er { display: grid; gap: 16px; container-type: inline-size; color: var(--ink); }
+.er-next { display: flex; align-items: center; gap: clamp(16px, 3vw, 30px); padding: clamp(16px, 2.6vw, 24px); border-radius: 18px; background: #14213A; color: #fff; }
+.er-days { display: grid; justify-items: center; flex: none; min-width: 108px; padding: 12px 16px; border-radius: 16px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); }
+.er-days b { font: 800 clamp(34px, 6vw, 48px)/1 "Figures", "Newsreader", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; color: #FFD98A; }
+.er-days > span:not([class]) { font: 600 12.5px/1.4 "Public Sans", system-ui, sans-serif; color: #C9D4EC; }
+.er-next-text { display: grid; gap: 4px; min-width: 0; }
+.er-tag { font: 700 13px/1.3 "Public Sans", system-ui, sans-serif; color: #9FB4DD; }
+.er-date { font: 700 clamp(24px, 4.4vw, 36px)/1.1 "Figures", "Newsreader", Georgia, serif; }
+.er-sub { font: 500 14px/1.5 "Public Sans", system-ui, sans-serif; color: #DCE3F4; }
+.er-road { position: relative; display: grid; margin: 0; padding: 0; list-style: none; }
+.er-stop { position: relative; display: grid; grid-template-columns: minmax(0, 12em) minmax(0, 1fr) 7.6em; align-items: center; gap: 6px 16px; padding: 11px 0 11px 30px; }
+.er-stop + .er-stop { border-top: 1px solid var(--line); }
+/* the line down the side, and the point each date sits on */
+.er-stop::before { content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: var(--line); }
+.er-stop:first-child::before { top: 50%; }
+.er-stop:last-child::before { bottom: 50%; }
+.er-stop::after { content: ""; position: absolute; left: 2px; top: 50%; width: 14px; height: 14px; margin-top: -7px; box-sizing: border-box; border-radius: 50%; background: var(--card); border: 3px solid #3F6BB5; }
+.er-stop[data-first]::after { background: #E2A93B; border-color: #E2A93B; box-shadow: 0 0 0 4px rgba(226, 169, 59, 0.24); }
+.er-when { display: grid; min-width: 0; font: 500 12.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--soft); }
+.er-when strong { font: 700 16px/1.3 "Figures", "Newsreader", Georgia, serif; color: var(--ink); }
+.er-bar { display: block; height: 16px; border-radius: 8px; background: color-mix(in srgb, #3F6BB5 10%, var(--paper)); overflow: hidden; }
+.er-bar i { display: block; width: calc(var(--frac) * 100%); min-width: 8px; height: 100%; border-radius: 8px; background: #3F6BB5; transform-origin: left; }
+.er-stop[data-first] .er-bar i { background: #E2A93B; }
+.er-seats { justify-self: end; font: 500 13px "Public Sans", system-ui, sans-serif; color: var(--soft); white-space: nowrap; }
+.er-seats b { font: 700 18px "Figures", "Newsreader", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); }
+.er[data-go="0"] .er-bar i { transform: scaleX(0); }
+.er[data-go="1"] .er-bar i { animation: erFill 0.9s var(--ease-out, ease-out) calc(0.15s + var(--i) * 0.11s) backwards; }
 @keyframes erFill { from { transform: scaleX(0); } }
-@keyframes erArc { from { stroke-dashoffset: var(--c); } }
-@keyframes erPing { 0% { opacity: 0.55; transform: scale(1); } 100% { opacity: 0; transform: scale(1.22); } }
-@keyframes erBeat { 70% { box-shadow: 0 0 0 10px rgba(255,224,138,0); } 100% { box-shadow: 0 0 0 0 rgba(255,224,138,0); } }
-@keyframes erLine { from { transform: scaleX(0); } }
-.er[data-go="0"] .er-next, .er[data-go="0"] .er-stop { opacity: 0; }
-.er[data-go="1"] .er-next { animation: erRise 0.6s var(--ease-out, ease-out) backwards; }
-.er[data-go="1"] .er-arc { animation: erArc 1.3s var(--ease-out, ease-out) 0.3s backwards; }
-.er[data-go="1"] .er-pulse { animation: erBeat 1.8s ease-out 1s infinite; }
-.er[data-go="1"] .er-stop { animation: erRise 0.55s var(--ease-out, ease-out) calc(0.35s + var(--i) * 0.12s) backwards; }
-.er[data-go="1"] .er-bar i { animation: erFill 0.9s var(--ease-out, ease-out) calc(0.5s + var(--i) * 0.12s) backwards; }
-
-/* The bubble road needs about 130px per date. Narrower than 900px of box (or more dates than fit) it stays as the stacked bars, so nothing overlaps; the container, not the screen, decides. */
-@container (min-width: 900px) {
-  .er-road { position: relative; grid-auto-flow: column; grid-auto-columns: minmax(128px, 1fr); gap: 0 10px; align-items: start; padding: 16px 12px 0; overflow-x: auto; scrollbar-width: thin; }
-  .er-road::before { content: ""; position: absolute; left: 4%; right: 4%; top: 81px; height: 6px; margin-top: -3px; border-radius: 3px; background: repeating-linear-gradient(90deg, #1FA97C 0 10px, transparent 10px 18px); opacity: 0.55; transform-origin: left; }
-  .er[data-go="1"] .er-road::before { animation: erLine 1.4s var(--ease-out, ease-out) 0.2s backwards; }
-  .er-stop { display: grid; grid-template-rows: 130px auto; justify-items: center; align-items: center; gap: 14px; padding: 0 4px 6px; background: none; border: none; text-align: center; }
-  .er-stop[data-first="1"] { border: none; }
-  .er-bar { display: none; }
-  .er-bubble { position: relative; display: grid; place-content: center; width: var(--size); height: var(--size); border-radius: 50%; color: #fff; text-align: center; background: radial-gradient(circle at 30% 28%, #3FD1A5, #1FA97C 55%, #0F7A5B); box-shadow: 0 8px 20px rgba(15,122,91,0.28); }
-  .er-stop[data-first="1"] .er-bubble { background: radial-gradient(circle at 30% 28%, #35C79C, #0B5E49 70%); box-shadow: 0 10px 26px rgba(11,94,73,0.45); }
-  .er-bubble b { font: 700 21px/1 var(--font-display, "Newsreader", Georgia, serif); }
-  .er-bubble small { font: 600 11.5px/1.2 var(--font-body, "Public Sans", system-ui, sans-serif); opacity: 0.92; }
-  .er-ping { position: absolute; inset: 0; border-radius: 50%; border: 3px solid #1FA97C; opacity: 0; }
-  .er[data-go="1"] .er-stop[data-first="1"] .er-ping { animation: erPing 2.2s ease-out 1.2s infinite; }
-  .er[data-go="1"] .er-bubble { animation: erPop 0.7s var(--ease-out) calc(0.45s + var(--i) * 0.14s) backwards; }
-  .er-info { display: grid; justify-items: center; text-align: center; }
-  .er-info strong { font-size: 16px; }
-  .er-info span { max-width: 24ch; }
-  .er-seatsline { display: none; }
-  .er-road .er-stop { animation: none !important; }
-  .er[data-go="0"] .er-stop { opacity: 1; }
-  .er[data-go="0"] .er-bubble, .er[data-go="0"] .er-info { opacity: 0; }
-  .er[data-go="1"] .er-info { animation: erRise 0.5s var(--ease-out, ease-out) calc(0.6s + var(--i) * 0.14s) backwards; }
+@container (max-width: 520px) {
+  .er-stop { grid-template-columns: minmax(0, 1fr) auto; }
+  .er-bar { grid-column: 1 / -1; grid-row: 2; }
+  .er-seats { grid-column: 2; grid-row: 1; }
 }
-@media (max-width: 759px) { .er-next { flex-direction: column; align-items: flex-start; } .er-ring { width: 84px; } }
-@media (prefers-reduced-motion: reduce) { .er *, .er { animation: none !important; } .er[data-go="0"] .er-next, .er[data-go="0"] .er-stop, .er[data-go="0"] .er-bubble, .er[data-go="0"] .er-info { opacity: 1; } }
+@media (max-width: 420px) { .er-next { flex-direction: column; align-items: flex-start; } }
+html[data-calm] .er-bar i { animation: none; transform: none; }
+@media (prefers-reduced-motion: reduce) { .er .er-bar i { animation: none; transform: none; } }

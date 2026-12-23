@@ -121,11 +121,12 @@ export default function Rebels({ onNavigate }) {
                 <BarRow
                   key={m.politician.id}
                   label={m.politician.name}
+                  photo={m.politician.thumbnail_url}
                   color={partyColour(m.politician.party_colour, COLORS.inkSoft)}
                   fraction={m.pct / maxPct}
                   valueText={pct1(m.pct)}
                   detail={`${m.against}/${m.total}`}
-                  labelWidth={190}
+                  labelWidth={230}
                   valueWidth={110}
                   delay={i * 0.04}
                   onClick={() => goMp(m.politician.id)}

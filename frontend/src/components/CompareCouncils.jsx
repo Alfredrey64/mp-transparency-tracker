@@ -77,9 +77,9 @@ const Big = ({ name, children, sub, tint }) => (
   </>
 );
 
-function Head({ c, side, t }) {
+function Head({ c, t }) {
   return (
-    <div className="cc-head" style={{ borderTopColor: SIDE[side] }}>
+    <div className="cc-head" style={{ borderTopColor: controlColourOf(c.control_by_seats) }}>
       <a href={`#/councils/${c.id}`}>{c.name}</a>
       <div className="cc-sub"><i aria-hidden="true" style={{ background: controlColourOf(c.control_by_seats) }} />{controlText(c.control, t)}</div>
       <div className="cc-sub">{t(nationOf(c))}</div>
@@ -210,7 +210,7 @@ export default function CompareCouncils({ param }) {
 
           {both && (
             <section aria-label={t("{a} compared with {b}", { a: a.name, b: b.name })} style={{ ...card, marginTop: 24 }}>
-              <div className="cc-pair cc-heads"><Head c={a} side="a" t={t} /><Head c={b} side="b" t={t} /></div>
+              <div className="cc-pair cc-heads"><Head c={a} t={t} /><Head c={b} t={t} /></div>
               <Pair title={t("Who runs it")} tall left={<><Big name={a.name}>{controlText(a.control, t)}</Big><Seats c={a} parties={data.parties} t={t} /></>} right={<><Big name={b.name}>{controlText(b.control, t)}</Big><Seats c={b} parties={data.parties} t={t} /></>} />
               <Pair title={t("Seats")} left={<Big name={a.name} sub={t("{n} needed for a majority", { n: majorityOf(a.total) })}>{a.total}</Big>} right={<Big name={b.name} sub={t("{n} needed for a majority", { n: majorityOf(b.total) })}>{b.total}</Big>} />
               <Pair title={t("Next election")} left={when(a, vsA)} right={when(b, vsB)} />

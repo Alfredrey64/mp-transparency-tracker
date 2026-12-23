@@ -1,0 +1,59 @@
+/* The picture at the top of Laws made by ministers (components/story/MinisterRoute.jsx). Prefix mr-. */
+.mr { margin: 22px 0 8px; padding: clamp(14px, 2.6vw, 26px); border-radius: 24px; color: var(--c-ink); background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-2); }
+.mr h2 { margin: 0; text-align: center; font: 700 clamp(23px, 3.2vw, 32px)/1.2 "Figures", "Newsreader", Georgia, serif; }
+.mr-why { margin: 8px 0 14px; text-align: center; font: 400 15.5px/1.65 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.mr-pick { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.mr-pick button { min-height: 44px; padding: 8px 20px; cursor: pointer; font: 700 14px "Public Sans", system-ui, sans-serif; color: var(--c-ink); background: var(--c-paper); border: 2px solid var(--c-hairline); border-radius: 999px; }
+.mr-pick button[aria-pressed="true"] { color: #fff; background: #14213A; border-color: var(--rc); }
+.mr-stage { padding: 14px 10px 12px; border-radius: 20px; background: linear-gradient(180deg, #101B35, #22345C); color: #fff; }
+.mr-track { position: relative; height: 34px; margin-bottom: 6px; }
+.mr-track i { position: absolute; left: 12.5%; right: 12.5%; top: 14px; height: 6px; border-radius: 3px; background: repeating-linear-gradient(90deg, #5C739F 0 14px, transparent 14px 24px); animation: mrRoll 0.9s linear infinite; }
+.mr-paper { position: absolute; top: 0; left: var(--at); display: grid; place-items: center; width: 34px; height: 34px; margin-left: -17px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 4px var(--rc); color: #14213A; font: 800 13px "Public Sans", system-ui, sans-serif; transition: left 0.9s cubic-bezier(0.5, 0, 0.2, 1); }
+.mr-stage ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.mr-stage li { display: grid; min-width: 0; }
+.mr-stage li button { display: grid; align-content: start; justify-items: center; gap: 6px; padding: 8px 6px 12px; text-align: center; cursor: pointer; font: inherit; color: #fff; background: rgba(255, 255, 255, 0.04); border: 2px solid transparent; border-radius: 16px; transition: background-color 0.3s, border-color 0.3s, opacity 0.3s; }
+.mr-stage li[data-on] button { background: rgba(255, 255, 255, 0.12); border-color: var(--rc); }
+.mr-art svg { display: block; width: min(100%, 130px); height: auto; margin: 0 auto; }
+.mr-art { width: 100%; }
+.mr-stage b { font: 700 16px/1.25 "Figures", "Newsreader", Georgia, serif; }
+.mr-stage small { font: 400 12.5px/1.5 "Public Sans", system-ui, sans-serif; color: #C9D4EC; }
+.mr-40 { font: 800 11px "Public Sans", system-ui, sans-serif; fill: #fff; text-anchor: middle; }
+.mr-stage li[data-on] .mr-key { animation: mrTurn 1.2s ease-in-out infinite; transform-origin: 84px 62px; }
+.mr-stage li[data-on] .mr-pen { animation: mrPen 0.8s ease-in-out infinite; }
+.mr-stage li[data-on] .mr-write { stroke-dasharray: 116; animation: mrWrite 2.6s ease both; }
+.mr-stage li[data-on] .mr-clock { animation: mrDrain 3.2s linear both; }
+.mr-stage li[data-on] .mr-tick, .mr-stage li[data-on] .mr-seal { animation: mrLand 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) both; transform-box: fill-box; transform-origin: center; }
+.mr-rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.mr-rules p { margin: 0; padding: 14px; text-align: center; border-radius: 16px; background: var(--c-paper); border: 1px solid var(--c-hairline); font: 400 14px/1.55 "Public Sans", system-ui, sans-serif; }
+.mr-rules span { display: block; margin-bottom: 4px; font-size: 18px; color: #A8364B; }
+.mr-rules b { display: block; font: 700 16px/1.35 "Figures", "Newsreader", Georgia, serif; }
+.mr-foot { display: flex; justify-content: center; margin-top: 8px; }
+.mr-foot button { min-height: 36px; padding: 6px 18px; cursor: pointer; font: 700 12.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink); background: var(--c-paper-card); border: 1.5px solid var(--c-hairline); border-radius: 999px; }
+.mr-share { margin-top: 16px; padding: 16px; text-align: center; border-radius: 18px; background: var(--c-paper); border: 1px solid var(--c-hairline); }
+.mr-share h3 { margin: 0 0 12px; font: 700 clamp(18px, 2.4vw, 23px)/1.3 "Figures", "Newsreader", Georgia, serif; }
+.mr-squares { display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); gap: 4px; max-width: 700px; margin: 0 auto; }
+.mr-squares i { aspect-ratio: 1; border-radius: 4px; background: #E2A93B; transition: opacity 0.3s, transform 0.3s; }
+.mr-squares i[data-kind="approve"] { background: #2E8B65; }
+.mr[data-route="object"] .mr-squares i[data-kind="approve"], .mr[data-route="approve"] .mr-squares i[data-kind="object"] { opacity: 0.28; transform: scale(0.8); }
+.mr[data-go="1"] .mr-squares i { animation: mrPop 0.35s ease calc(var(--i) * 10ms) backwards; }
+.mr-share ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.mr-share li { padding: 8px 14px; border-radius: 12px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-bottom: 4px solid var(--c-hairline); font: 500 13.5px "Public Sans", system-ui, sans-serif; }
+.mr-share li[data-kind="approve"] { border-bottom-color: #2E8B65; }
+.mr-share li[data-kind="object"] { border-bottom-color: #E2A93B; }
+.mr-share li b { font: 800 18px "Figures", "Newsreader", Georgia, serif; }
+@keyframes mrRoll { to { background-position: 24px 0; } }
+@keyframes mrTurn { 50% { transform: rotate(-16deg); } }
+@keyframes mrPen { 50% { transform: translate(-5px, 3px); } }
+@keyframes mrWrite { from { stroke-dashoffset: 116; } }
+@keyframes mrDrain { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 100; } }
+@keyframes mrLand { from { opacity: 0; transform: scale(2); } }
+@keyframes mrPop { from { opacity: 0; transform: scale(0.3); } }
+@media (max-width: 760px) {
+  .mr-track { display: none; }
+  .mr-stage ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mr-rules { grid-template-columns: minmax(0, 1fr); }
+  .mr-squares { grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px; }
+}
+@media (max-width: 430px) { .mr-squares { grid-template-columns: repeat(10, minmax(0, 1fr)); max-width: 250px; } }
+html[data-calm] .mr * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .mr * { animation: none !important; transition: none !important; } }

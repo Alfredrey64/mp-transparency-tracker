@@ -1,0 +1,7 @@
+/* A bar row that can be pressed (components/BarRow.jsx): the highlight stands clear of the name on the left and the figure on the right, edged in the bar's own colour. */
+.br-row { margin: 0 -10px; padding: 5px 10px; border-radius: 12px; border: 1px solid transparent; transition: background-color 0.16s, border-color 0.16s, box-shadow 0.16s; }
+.br-row:hover, .br-row:focus-visible { background-color: color-mix(in srgb, var(--br) 9%, var(--c-paper-card)); border-color: color-mix(in srgb, var(--br) 34%, var(--c-hairline)); box-shadow: inset 4px 0 0 var(--br); }
+.br-who { display: flex; align-items: center; gap: 10px; }
+.br-who .portrait { flex: none; border: 2px solid var(--br); }
+.br-who > span:last-child { font-weight: 600; white-space: normal !important; line-height: 1.25; }
+@media (max-width: 560px) { .br-who { gap: 7px; } .br-who .portrait { width: 30px !important; height: 30px !important; font-size: 10px !important; } }

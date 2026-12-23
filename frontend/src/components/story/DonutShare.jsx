@@ -52,6 +52,7 @@ export default function DonutShare({ items, total: totalProp, format, centre, ar
     <figure className="sp" data-go={go} data-still={still ? "1" : "0"}>
       {title && <figcaption className="sp-title">{title}</figcaption>}
       <div className="sp-ring" ref={ref}>
+        <div className="sp-wheel">
         <svg viewBox="0 0 320 320" role="img" aria-label={aria}>
           <circle cx="160" cy="160" r={R} fill="none" stroke="rgba(120,130,150,0.12)" strokeWidth="44" />
           <g transform="rotate(-90 160 160)">
@@ -87,6 +88,7 @@ export default function DonutShare({ items, total: totalProp, format, centre, ar
             </span>
           )}
         </div>
+        </div>
       </div>
 
       <ul className="sp-list">
@@ -95,9 +97,9 @@ export default function DonutShare({ items, total: totalProp, format, centre, ar
           return (
             <li key={s.key} className="sp-row" data-open={isOpen ? "1" : "0"} style={{ "--c": s.colour, "--i": i, "--w": `${Math.max(2, (s.value / total) * 100)}%` }}>
               <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : s.key)} {...aim(s.key)}>
-                <span className="sp-dot" aria-hidden="true" />
+                <span className="sp-share">{pct(s.value)}</span>
                 <span className="sp-name">{s.label}</span>
-                <span className="sp-val"><b>{format(s.value)}</b><small>{pct(s.value)}</small></span>
+                <span className="sp-val"><b>{format(s.value)}</b></span>
                 <span className="sp-chev" aria-hidden="true" />
                 <span className="sp-track" aria-hidden="true"><i /></span>
               </button>

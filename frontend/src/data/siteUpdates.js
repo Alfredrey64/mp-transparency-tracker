@@ -1,6 +1,14 @@
 // What has changed on the site, newest first, in plain words. Each entry has the day it went live, a short name, what it is, and a page to see it on. Add new entries
 // at the top.
 export const UPDATES = [
+  {
+    date: "2026-12-23",
+    kind: "Improved",
+    title: "New pictures for planning, ministers’ rules and backbench bills",
+    text: "Follow an extension from the form to the answer, send a minister’s rule down either route through Parliament, and see where every backbencher’s bill of the last session ended up. Close seats now show each MP’s photo, and the council election dates and budget ring are redrawn.",
+    page: "statutoryInstruments",
+    cta: "See how ministers make law",
+  },
   { date: "2026-12-23", kind: "Improved", title: "Funding rules: send a party a gift and watch it go through the checks", text: "How political funding rules work now opens with a gift you control: pick who is giving and how much, and see whether it is sent back, kept or published. Who may give, the 30 days a party has and the reporting limits are drawn as pictures.", page: "howPartyFundingWorks", cta: "Send a gift" },
   { date: "2026-12-23", kind: "Improved", title: "Easier to follow: amendments explained, voting systems shown in motion", text: "Lords votes now say what each amendment would have done, with the proposers\u2019 own explanation where they gave one. How elections work follows one vote to the Commons and plays out each voting system. Committee entries on peers\u2019 timelines are explained in plain English, general election results name each party\u2019s leader, by-elections show faces, and the Cabinet table and Budget pictures have more life in them.", page: "howElectionsWork", cta: "Watch a vote being counted" },
   { date: "2026-12-22", kind: "Improved", title: "Cabinet, peers' votes and peerages, redrawn", text: "The Cabinet is now a table with one seat per department, and pressing a seat shows who works there. How peers vote draws a vote as the two sides of the chamber. Peerages and honours shows every member of the Lords as a dot, counted daily, and peers who have left are no longer listed. Each entry on a peer's career timeline now opens to say what it was.", page: "lordsVotes", cta: "See how peers vote" },

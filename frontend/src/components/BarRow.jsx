@@ -1,12 +1,14 @@
 import { m as motion, useReducedMotion } from "motion/react";
 import { COLORS, FONT_BODY, numeric } from "../theme";
+import Portrait from "./Portrait";
+import "../barrow.css";
 
 // One row of a horizontal bar chart: a label, a thin bar with a rounded
 // data end that grows in when it scrolls into view, and the value set in the
 // numeric typeface beside it. `tick` draws a dashed marker at that fraction
 // of the track. Label and value columns have fixed widths, so every row in
 // a chart has a track of exactly the same length: bars are comparable by eye.
-export default function BarRow({ label, color, fraction, valueText, detail, tick, labelWidth = 170, valueWidth = 120, delay = 0, onClick }) {
+export default function BarRow({ label, color, fraction, valueText, detail, tick, photo, labelWidth = 170, valueWidth = 120, delay = 0, onClick }) {
   const reduce = useReducedMotion();
   const width = `${Math.max(0, Math.min(1, fraction)) * 100}%`;
   return (
@@ -15,7 +17,7 @@ export default function BarRow({ label, color, fraction, valueText, detail, tick
         ? {
             role: "button",
             tabIndex: 0,
-            className: "nclick",
+            className: "nclick br-row",
             "aria-label": `${label}: ${valueText}${detail ? `, ${detail}` : ""}. See the MPs`,
             onClick,
             onKeyDown: (e) => {
@@ -26,10 +28,13 @@ export default function BarRow({ label, color, fraction, valueText, detail, tick
             },
           }
         : { role: "img", "aria-label": `${label}: ${valueText}${detail ? `, ${detail}` : ""}` })}
-      title={`${label}: ${valueText}${detail ? ` (${detail})` : ""}`}
-      style={{ display: "grid", gridTemplateColumns: `minmax(90px, ${labelWidth}px) minmax(0, 1fr) ${valueWidth}px`, alignItems: "center", gap: 12, padding: "5px 0" }}
+      title={onClick ? undefined : `${label}: ${valueText}${detail ? ` (${detail})` : ""}`}
+      style={{ display: "grid", gridTemplateColumns: `minmax(90px, ${labelWidth}px) minmax(0, 1fr) ${valueWidth}px`, alignItems: "center", gap: 12, padding: onClick ? undefined : "5px 0", "--br": color }}
     >
-      <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{label}</div>
+      <div className={photo === undefined ? undefined : "br-who"} style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.ink, minWidth: 0 }}>
+        {photo !== undefined && <Portrait name={label} photo={photo} colour={color} size={40} />}
+        <span style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{label}</span>
+      </div>
       <div style={{ position: "relative", height: 10, background: COLORS.paperCard, borderRadius: 4 }}>
         <motion.div
           initial={reduce ? false : { width: 0 }}

@@ -1,6 +1,7 @@
 /** @jsxImportSource react */
 import ExplainerPage from "../story/ExplainerPage";
 import { IconPlanning } from "../newIcons";
+import { PlanStreet } from "../story/PlanStreet";
 
 const PAGE = {
   look: "field",
@@ -8,24 +9,16 @@ const PAGE = {
   kicker: "Your area",
   title: "Planning: who decides what gets built",
   subtitle: "Almost anything built in England needs permission from a local council. This page explains who decides, how often the answer is yes, and what a new law passed in December 2025 changes.",
-  tiles: [
-    { label: "Planning applications received, July to September 2026", value: "77,300", colour: "#6FB1FF", sub: "by councils at district level in England" },
-    { label: "Decisions that were a yes", value: "88%", colour: "#3F7D5C", sub: "64,800 granted out of 73,900 decided" },
-    { label: "Big developments decided within 13 weeks", value: "17%", colour: "#FFB45E", sub: "90% were decided in that time or an agreed longer one" },
-  ],
-  why: { colour: "#5A7FA6", text: "Planning is where housing targets, local objections and national policy meet. Most people only find out how it works when something is proposed next door." },
+  lead: <PlanStreet
+    why="Planning is where housing targets, local objections and national policy meet. Most people only find out how it works when something is proposed next door."
+    figures={{ received: "77,300", decided: "73,900", granted: "64,800", yes: 88, onTime: "17%", period: "July to September 2026" }}
+  />,
   chapters: [
     {
       title: "Who decides",
-      lede: "In England the first decision is almost always made by your local council.",
+      lede: "In England the first decision is almost always made by your local planning authority, which is a district or unitary council.",
       colour: "#5A7FA6",
       blocks: [
-        { steps: [
-          { title: "An application goes to the council", text: "The local planning authority, which is a district or unitary council, checks it against its own local plan and national policy." },
-          { title: "Neighbours and others are consulted", text: "People can comment on an application, and the council has to take those comments into account." },
-          { title: "It is decided by councillors or by officers", text: "Some applications go to a planning committee of councillors. Most are decided by planning officers under powers the council has delegated to them." },
-          { title: "An applicant can appeal", text: "If permission is refused, the applicant can appeal to the Planning Inspectorate. Neighbours have no equivalent right to appeal a permission." },
-        ] },
         { text: [<>The decision-makers are the same councillors you can look up on <a href="#/councillors">your councillors</a>, and the planning limits come from national government. Housing figures are on the <a href="#/housing">housing</a> page.</>] },
       ],
     },

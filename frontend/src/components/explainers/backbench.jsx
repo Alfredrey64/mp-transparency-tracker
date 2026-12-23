@@ -2,8 +2,8 @@
 import ExplainerPage from "../story/ExplainerPage";
 import Loading from "../Loading";
 import { LoadFailedNote } from "../LoadFailedNote";
-import { IconBills, IconGroup, IconVote, IconQuestion } from "../icons";
-import { Hero } from "../story/Vivid";
+import { IconBills } from "../icons";
+import { BillCourse } from "../story/BillCourse";
 import { BillOutcomes, BallotList, MotionBoard } from "../story/BackbenchLists";
 import { useDataFile } from "../../lib/useDataFile";
 import { backbench } from "../../lib/dataFiles";
@@ -109,20 +109,13 @@ function build(d) {
   ];
 
   return {
-    lead: <Hero
-      colours={["#10324A", "#2C7DA0", "#2F6F4E"]}
+    lead: <BillCourse
       why="Backbench routes are how an issue the government has not chosen can still reach Parliament. Few succeed, so the odds are part of the story."
-      stops={[
-        { icon: IconQuestion, title: "An MP has an idea", text: "Not a minister, so no government team behind it", colour: "#8DB7E8" },
-        { icon: IconBills, title: "A bill or a motion", text: "A route into the Commons or Lords", colour: "#8FD1A8" },
-        { icon: IconGroup, title: "Other MPs sign or debate", text: "Support is the test", colour: "#F0C77A" },
-        { icon: IconVote, title: "Law, or a record", text: "Few bills pass; a motion never does", colour: "#B9A5F0" },
-      ]}
-      figures={[
-        { value: `${pt.law} of ${n(pt.total)}`, label: "Became law last session", sub: "private members' bills" },
-        { value: `${prev.ballot.law} of ${prev.ballot.total}`, label: "Ballot bills that passed", sub: "the best-placed route" },
-        { value: n(m.total), label: "Early day motions this session", sub: `${n(m.fiftyPlus)} with 50 or more signatures` },
-      ]}
+      byKind={prev}
+      total={pt}
+      lastEnded={lastEnded}
+      ballotNow={cur.ballot.total}
+      motions={m}
     />,
     chapters,
   };

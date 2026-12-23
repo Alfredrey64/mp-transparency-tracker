@@ -1,4 +1,5 @@
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import Portrait from "./Portrait";
 import Unfold from "./Unfold";
 import { useDataFile } from "../lib/useDataFile";
 import { constituencies } from "../lib/dataFiles";
@@ -41,6 +42,11 @@ const SAFETY = [
   { max: Infinity, label: "Very safe", note: "lead of 20 points or more", hue: "#4F6FD8" },
 ];
 const safetyOf = (lead) => SAFETY.find((b) => lead < b.max);
+
+// The sitting MP's face, ringed in the party colour. The address is the small copy every page uses; Portrait asks for the sharp one first when it is drawn large.
+function Face({ r, size, cls = "" }) {
+  return <Portrait className={`mg-face ${cls}`.trim()} name={r.mp?.name ?? r.winner} photo={r.mp?.memberId ? `/portraits/${r.mp.memberId}.webp` : null} colour={colour(r.winnerColour)} size={size} />;
+}
 
 function Chip({ party, colourHex }) {
   return (
@@ -96,11 +102,12 @@ function Spectrum({ rows }) {
       </div>
 
       <div aria-live="polite" style={{ marginTop: 14, padding: "14px 16px", borderRadius: 14, background: COLORS.paper, border: `1px solid ${COLORS.hairline}`, borderLeft: `5px solid ${colour(r.winnerColour)}`, display: "flex", flexWrap: "wrap", gap: "8px 18px", alignItems: "center", justifyContent: "space-between" }}>
-        <div style={{ minWidth: 0 }}>
+        <Face r={r} size={64} />
+        <div style={{ minWidth: 0, flex: "1 1 220px" }}>
           <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft }}>Seat {at + 1} of {n}, from the closest</div>
           <a href={seatHref(r.name)} style={{ fontFamily: FONT_DISPLAY, fontSize: 19, fontWeight: 700, color: COLORS.ink, textDecoration: "none" }}>{r.name}</a>
           <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft, marginTop: 2 }}>
-            <strong style={{ color: COLORS.ink }}>{r.winner}</strong> won by {fmt(r.majority)} {r.majority === 1 ? "vote" : "votes"}, ahead of {r.second}
+            {r.mp?.name && <>{r.mp.name} · </>}<strong style={{ color: COLORS.ink }}>{r.winner}</strong> won by {fmt(r.majority)} {r.majority === 1 ? "vote" : "votes"}, ahead of {r.second}
           </div>
         </div>
         <div style={{ textAlign: "right" }}>
@@ -126,9 +133,13 @@ function Tightest({ rows }) {
           return (
             <li key={r.key}>
               <a href={seatHref(r.name)} className="ons-tap" style={{ display: "block", height: "100%", boxSizing: "border-box", textDecoration: "none", color: COLORS.ink, background: `color-mix(in srgb, ${colour(r.winnerColour)} 7%, ${COLORS.paperCard})`, border: `1px solid ${COLORS.hairline}`, borderRadius: 14, padding: "16px 18px 18px", boxShadow: "var(--shadow-2)" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "baseline" }}>
-                  <span style={{ fontFamily: FONT_DISPLAY, fontSize: 18, fontWeight: 700, lineHeight: 1.2 }}>{r.name}</span>
-                  <span style={{ fontFamily: FONT_BODY, fontSize: 12, fontWeight: 700, color: COLORS.inkSoft, flexShrink: 0 }}>No. {i + 1}</span>
+                <div className="mg-who">
+                  <Face r={r} size={72} />
+                  <div style={{ minWidth: 0 }}>
+                    <span style={{ display: "block", fontFamily: FONT_DISPLAY, fontSize: 18, fontWeight: 700, lineHeight: 1.2 }}>{r.name}</span>
+                    {r.mp?.name && <span style={{ display: "block", fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, marginTop: 2 }}>{r.mp.name}</span>}
+                  </div>
+                  <span className="mg-no">No. {i + 1}</span>
                 </div>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginTop: 10 }}>
                   <span style={{ ...numeric, fontSize: 44, fontWeight: 700, letterSpacing: "-0.04em", lineHeight: 1 }}>{fmt(r.majority)}</span>
@@ -162,30 +173,33 @@ function Finder({ rows }) {
   const r = picked ? rows.find((x) => x.key === picked) : null;
   const rank = r ? rows.findIndex((x) => x.key === r.key) + 1 : null;
   return (
-    <section aria-labelledby="h-finder" style={{ ...card, marginTop: 24 }}>
+    <section aria-labelledby="h-finder" className="mg-finder" style={{ ...card, marginTop: 24 }}>
       <h2 id="h-finder" style={cardTitle}>How close was your seat?</h2>
-      <label htmlFor="finder-q" style={{ ...labelStyle, marginTop: 12 }}>Type your constituency or your MP</label>
-      <input id="finder-q" type="search" className="ons-chip" value={query} onChange={(e) => { setQuery(e.target.value); setPicked(null); }} placeholder="For example Gosport" autoComplete="off" style={{ ...field, maxWidth: 440 }} />
+      <label htmlFor="finder-q" style={labelStyle}>Type your constituency or your MP</label>
+      <input id="finder-q" type="search" className="ons-chip" value={query} onChange={(e) => { setQuery(e.target.value); setPicked(null); }} placeholder="For example Gosport" autoComplete="off" style={field} />
       {matches.length > 0 && !r && (
-        <ul style={{ listStyle: "none", margin: "8px 0 0", padding: 0, maxWidth: 440, border: `1px solid ${COLORS.hairline}`, borderRadius: 12, overflow: "hidden" }}>
+        <ul className="mg-matches">
           {matches.map((m) => (
-            <li key={m.key} style={{ borderTop: `1px solid ${COLORS.hairline}` }}>
-              <button type="button" onClick={() => { setPicked(m.key); setQuery(m.name); }} style={{ width: "100%", textAlign: "left", background: "none", border: "none", padding: "10px 14px", cursor: "pointer", fontFamily: FONT_BODY, fontSize: 14.5, color: COLORS.ink }}>
-                <strong>{m.name}</strong> <span style={{ color: COLORS.inkSoft }}>{m.mp?.name}</span>
+            <li key={m.key}>
+              <button type="button" onClick={() => { setPicked(m.key); setQuery(m.name); }}>
+                <Face r={m} size={36} />
+                <span><strong>{m.name}</strong><span>{m.mp?.name}</span></span>
               </button>
             </li>
           ))}
         </ul>
       )}
       {r && (
-        <div aria-live="polite" style={{ marginTop: 16, padding: "16px 18px", borderRadius: 14, background: COLORS.paper, border: `1px solid ${COLORS.hairline}`, borderLeft: `5px solid ${colour(r.winnerColour)}` }}>
-          <div style={{ fontFamily: FONT_DISPLAY, fontSize: 20, fontWeight: 700, color: COLORS.ink }}>{r.name}</div>
-          <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.ink, margin: "8px 0 0", maxWidth: 680 }}>
+        <div aria-live="polite" className="mg-answer" style={{ borderTopColor: colour(r.winnerColour) }}>
+          <Face r={r} size={96} />
+          <div style={{ fontFamily: FONT_DISPLAY, fontSize: 22, fontWeight: 700, color: COLORS.ink }}>{r.name}</div>
+          {r.mp?.name && <div style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft }}>{r.mp.name}</div>}
+          <p>
             <strong>{r.winner}</strong> won it by <strong>{fmt(r.majority)} {r.majority === 1 ? "vote" : "votes"}</strong>, ahead of <strong>{r.second}</strong>. That is a lead of {one(r.lead)} points, which makes it <strong>{safetyOf(r.lead).label.toLowerCase()}</strong>.
             If just <strong>{voters(votesToFlip(r))}</strong> had switched from {r.winner} to {r.second}, {r.second} would have won.
             It is the <strong>{ordinal(rank)} closest</strong> of {rows.length} seats.
           </p>
-          <a href={seatHref(r.name)} className="ons-tap" style={{ display: "inline-block", marginTop: 8, fontFamily: FONT_BODY, fontSize: 14, fontWeight: 700, color: COLORS.ink }}>See the full result for this seat</a>
+          <a href={seatHref(r.name)} className="ons-tap" style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 700, color: COLORS.ink }}>See the full result for this seat</a>
         </div>
       )}
     </section>
@@ -194,18 +208,22 @@ function Finder({ rows }) {
 
 function Explainer() {
   const items = [
-    ["Lead", "How far ahead the winner finished, as a share of all the votes. A lead of 4 points means the winner had 4 more votes in every 100 than the runner-up."],
-    ["Switching voters", "If a voter changes from the winner to the runner-up, the gap shrinks by two votes. So a seat flips once about half the winner's majority has changed sides."],
-    ["Marginal", "There is no official line. This page calls a seat marginal when the lead was under 5 points."],
+    ["Lead", "How far ahead the winner finished, as a share of all the votes. A lead of 4 points means the winner had 4 more votes in every 100 than the runner-up.",
+      <svg key="a" viewBox="0 0 96 56" aria-hidden="true"><rect x="14" y="8" width="24" height="44" rx="5" fill="#E5484D" /><rect x="56" y="20" width="24" height="32" rx="5" fill="#4F6FD8" /><path d="M46 8h6v12h-6" fill="none" stroke="currentColor" strokeWidth="2.5" /></svg>],
+    ["Switching voters", "If a voter changes from the winner to the runner-up, the gap shrinks by two votes. So a seat flips once about half the winner's majority has changed sides.",
+      <svg key="b" viewBox="0 0 96 56" aria-hidden="true"><circle cx="20" cy="22" r="9" fill="#E5484D" /><path d="M8 50c0-18 24-18 24 0z" fill="#E5484D" /><circle cx="76" cy="22" r="9" fill="#4F6FD8" /><path d="M64 50c0-18 24-18 24 0z" fill="#4F6FD8" /><path className="mg-swap" d="M34 30h26m-9-8 9 8-9 8" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>],
+    ["Marginal", "There is no official line. This page calls a seat marginal when the lead was under 5 points.",
+      <svg key="c" viewBox="0 0 96 56" aria-hidden="true"><path d="M48 52 38 36h20z" fill="currentColor" /><g className="mg-tip"><rect x="10" y="30" width="76" height="6" rx="3" fill="currentColor" /><circle cx="22" cy="20" r="9" fill="#E5484D" /><circle cx="74" cy="20" r="9" fill="#4F6FD8" /></g></svg>],
   ];
   return (
-    <section aria-labelledby="h-explainer" style={{ ...card, marginTop: 20, background: COLORS.paper }}>
-      <h2 id="h-explainer" style={{ ...cardTitle, fontSize: 18 }}>Three words used on this page</h2>
-      <dl style={{ margin: "12px 0 0", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: "12px 22px" }}>
-        {items.map(([t, d]) => (
+    <section aria-labelledby="h-explainer" style={{ ...card, marginTop: 20, textAlign: "center" }}>
+      <h2 id="h-explainer" style={{ ...cardTitle, fontSize: 20 }}>Three words used on this page</h2>
+      <dl className="mg-words">
+        {items.map(([t, d, art]) => (
           <div key={t}>
-            <dt style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 700, color: COLORS.ink }}>{t}</dt>
-            <dd style={{ margin: "3px 0 0", fontFamily: FONT_BODY, fontSize: 13.5, lineHeight: 1.55, color: COLORS.inkSoft }}>{d}</dd>
+            {art}
+            <dt>{t}</dt>
+            <dd>{d}</dd>
           </div>
         ))}
       </dl>
@@ -246,14 +264,24 @@ function Bands({ rows, parties }) {
 
 // Seats a party would win as more voters switch, with the chosen number marked.
 function Curve({ curve, points, fromColour, toColour, max }) {
-  const W = 460, H = 228, L = 42, B = 48, T = 10, R = 12;
+  const box = useRef(null);
+  const [W, setW] = useState(720);
+  useEffect(() => {
+    if (!box.current || typeof ResizeObserver === "undefined") return undefined;
+    const seen = new ResizeObserver(([entry]) => setW(Math.max(280, Math.round(entry.contentRect.width))));
+    seen.observe(box.current);
+    return () => seen.disconnect();
+  }, []);
+  const H = 260, L = 42, B = 48, T = 12, R = 14;
   const top = Math.max(...curve.map((c) => c.seats), 5);
   const x = (p) => L + (p / max) * (W - L - R);
   const y = (n) => H - B - (n / top) * (H - B - T);
   const path = curve.map((c, i) => `${i ? "L" : "M"}${x(c.points).toFixed(1)} ${y(c.seats).toFixed(1)}`).join("");
   const at = curve[Math.min(max, Math.max(0, Math.round(points)))];
   return (
-    <svg className="mg-curve" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Seats won as more voters switch: ${at.seats} seats when ${points} in every 100 switch`} style={{ width: "100%", height: "auto", display: "block", maxWidth: 520 }}>
+    <div ref={box} className="mg-curve-box">
+    <svg className="mg-curve" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Seats won as more voters switch: ${at.seats} seats when ${points} in every 100 switch`} width={W} height={H} style={{ display: "block", maxWidth: "100%" }}>
+      <path d={`${path}L${x(max)} ${y(0)}L${x(0)} ${y(0)}Z`} fill={toColour} opacity="0.12" />
       {[0, 0.5, 1].map((t) => (
         <g key={t}>
           <line x1={L} x2={W - R} y1={y(top * t)} y2={y(top * t)} stroke={COLORS.hairline} strokeWidth="1" />
@@ -268,6 +296,7 @@ function Curve({ curve, points, fromColour, toColour, max }) {
       <line x1={x(points)} x2={x(points)} y1={T} y2={H - B} stroke={fromColour} strokeWidth="2" strokeDasharray="4 4" />
       <circle cx={x(points)} cy={y(at.seats)} r="5.5" fill={toColour} stroke={COLORS.paperCard} strokeWidth="2" />
     </svg>
+    </div>
   );
 }
 
@@ -305,7 +334,7 @@ function SwingTool({ rows, parties }) {
       <p style={para}>
         Try it. Pick a party that loses voters, a party that gains them, and how many voters switch. The page applies the same switch to every seat and counts how many would change hands. It uses the last election&apos;s results and is a rough guide, not a forecast: real elections do not move evenly, and other parties matter too.
       </p>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))", gap: "14px 20px", margin: "18px 0 14px" }}>
+      <div className="mg-controls">
         <div>
           <label htmlFor="swing-from" style={labelStyle}>1. Voters leave</label>
           <select id="swing-from" className="ons-chip" value={from} onChange={(e) => changeFrom(e.target.value)} style={field}>
@@ -328,25 +357,26 @@ function SwingTool({ rows, parties }) {
         <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft }}>Pick two different parties.</p>
       ) : (
         <>
-          <p aria-live="polite" style={{ fontFamily: FONT_DISPLAY, fontSize: "clamp(20px, 3.4vw, 28px)", lineHeight: 1.25, color: COLORS.ink, margin: "6px 0 4px", maxWidth: TEXT_WIDTH }}>
+          <p aria-live="polite" style={{ fontFamily: FONT_DISPLAY, fontSize: "clamp(20px, 3.4vw, 28px)", lineHeight: 1.25, color: COLORS.ink, margin: "6px 0 4px", textAlign: "center" }}>
             If {one(points)} in every 100 voters moved from {from} to {to}, <strong style={{ ...numeric, color: readable(toColour) }}>{flips.length}</strong> {flips.length === 1 ? "seat" : "seats"} would change hands.
           </p>
-          <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, color: COLORS.inkSoft, margin: "0 0 14px" }}>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, color: COLORS.inkSoft, margin: "0 0 14px", textAlign: "center" }}>
             {from} would go from {fromTotal} to {fromTotal - flips.length} of its seats, and {to} from {toTotal} to {toTotal + flips.length}.
           </p>
           <Curve curve={curve} points={points} fromColour={fromColour} toColour={toColour} max={max} />
-          <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft, margin: "4px 0 14px" }}>Seats {to} would win from {from} as more voters switch. The dashed line shows the number picked above.</p>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft, margin: "4px 0 14px", textAlign: "center" }}>Seats {to} would win from {from} as more voters switch. The dashed line shows the number picked above.</p>
           {flips.length > 0 && (
             <>
               <h3 style={{ fontFamily: FONT_DISPLAY, fontSize: 16, fontWeight: 700, color: COLORS.ink, margin: "6px 0 4px" }}>The seats that would change, easiest first</h3>
               {[flips.slice(0, 12), flips.slice(12, 400)].map((rows, part) => {
                 const list = (
-                  <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(290px, 100%), 1fr))", gap: "0 24px" }}>
+                  <ol className="mg-flips">
                     {rows.map((r) => (
-                      <li key={r.key} style={{ borderTop: `1px solid ${COLORS.hairline}` }}>
-                        <a href={seatHref(r.name)} className="ons-tap" style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "baseline", padding: "9px 2px", textDecoration: "none", color: COLORS.ink, fontFamily: FONT_BODY, fontSize: 14 }}>
-                          <span style={{ fontWeight: 700 }}>{r.name}</span>
-                          <span style={{ ...numeric, fontSize: 13, color: COLORS.inkSoft, whiteSpace: "nowrap" }}>{voters(votesToFlip(r))}</span>
+                      <li key={r.key}>
+                        <a href={seatHref(r.name)} className="ons-tap">
+                          <Face r={r} size={40} />
+                          <span><b>{r.name}</b><span>{r.mp?.name}</span></span>
+                          <em>{voters(votesToFlip(r))}</em>
                         </a>
                       </li>
                     ))}
@@ -402,9 +432,11 @@ function SeatList({ rows, parties }) {
           const s = safetyOf(r.lead);
           return (
             <li key={r.key} style={{ borderTop: `1px solid ${COLORS.hairline}` }}>
-              <a href={seatHref(r.name)} className="ons-tap" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", gap: "4px 14px", alignItems: "center", padding: "11px 4px 11px 12px", borderLeft: `4px solid ${s.hue}`, textDecoration: "none", color: COLORS.ink }}>
+              <a href={seatHref(r.name)} className="ons-tap" style={{ display: "grid", gridTemplateColumns: "auto minmax(0, 1fr) auto", gap: "4px 14px", alignItems: "center", padding: "10px 4px 10px 12px", borderLeft: `4px solid ${s.hue}`, textDecoration: "none", color: COLORS.ink }}>
+                <Face r={r} size={48} cls="mg-row-face" />
                 <span style={{ minWidth: 0 }}>
                   <span style={{ display: "block", fontFamily: FONT_BODY, fontSize: 15, fontWeight: 700 }}>{i + 1}. {r.name}</span>
+                  {r.mp?.name && <span style={{ display: "block", fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft }}>{r.mp.name}</span>}
                   <span style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2px 8px", marginTop: 3 }}>
                     <Chip party={r.winner} colourHex={r.winnerColour} />
                     <span style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft }}>won it, ahead of</span>

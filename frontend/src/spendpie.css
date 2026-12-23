@@ -1,29 +1,29 @@
 /* The council spending ring (components/story/SpendPie.jsx). */
-.sp { margin: 0; display: grid; gap: clamp(18px, 3vw, 34px); align-items: center; }
-.sp-ring { position: relative; width: min(100%, 360px); margin-inline: auto; aspect-ratio: 1; }
-.sp-ring svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.sp { margin: 0; display: grid; gap: clamp(14px, 2.4vw, 24px); align-items: stretch; padding: clamp(10px, 1.6vw, 16px); border-radius: 26px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-2); }
+.sp-ring { display: grid; place-items: center; min-width: 0; padding: 18px; border-radius: 20px; background: radial-gradient(80% 70% at 50% 42%, #24395F, #101B33 100%); }
+.sp-wheel { position: relative; width: min(100%, 340px); aspect-ratio: 1; }
+.sp-ring svg { width: 100%; height: 100%; overflow: visible; display: block; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.35)); }
 .sp-slice { cursor: pointer; transition: stroke-width 0.25s var(--ease-out, ease-out), transform 0.3s var(--ease-out, ease-out), opacity 0.2s; }
 .sp-mid { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; padding: 20%; text-align: center; }
-.sp-mid-in { display: grid; gap: 4px; justify-items: center; animation: spMid 0.3s var(--ease-out, ease-out); }
-.sp-mid small { font: 700 12px/1.25 var(--font-body, "Public Sans", system-ui, sans-serif); color: var(--c-ink-soft); max-width: 17ch; }
-.sp-mid b { font: 700 clamp(26px, 5vw, 36px)/1 var(--font-display, "Newsreader", Georgia, serif); color: var(--c, var(--c-ink)); letter-spacing: -0.02em; }
-.sp-mid em { font: 600 12px/1.2 var(--font-body, "Public Sans", system-ui, sans-serif); font-style: normal; color: var(--c-ink-soft); }
-.sp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.sp-row { border-radius: 16px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); overflow: hidden; transition: box-shadow 0.25s, background-color 0.25s, border-color 0.25s; }
+.sp-mid-in { display: grid; gap: 5px; justify-items: center; animation: spMid 0.3s var(--ease-out, ease-out); }
+.sp-mid small { font: 700 12px/1.3 "Public Sans", system-ui, sans-serif; color: #C3CFE8; max-width: 17ch; }
+.sp-mid b { font: 800 clamp(28px, 5vw, 38px)/1 "Figures", "Newsreader", Georgia, serif; color: color-mix(in srgb, var(--c, #fff) 45%, #fff); letter-spacing: -0.02em; }
+.sp-mid em { font: 600 12px/1.25 "Public Sans", system-ui, sans-serif; font-style: normal; color: #C3CFE8; }
+.sp-list { list-style: none; margin: 0; padding: 0; display: grid; align-content: center; gap: 8px; min-width: 0; }
+.sp-row { border-radius: 16px; background: var(--c-paper); border: 1px solid var(--c-hairline); overflow: hidden; transition: box-shadow 0.25s, background-color 0.25s, border-color 0.25s; }
 .sp-row:hover, .sp-row[data-open="1"] { border-color: color-mix(in srgb, var(--c) 55%, var(--c-hairline)); box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 4%, var(--c-paper-card)); }
-.sp-row button { appearance: none; border: none; background: none; width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto; align-items: center; gap: 9px 12px; padding: 14px 16px 14px; text-align: left; cursor: pointer; color: var(--c-ink); font: inherit; min-height: 56px; }
+.sp-row button { appearance: none; border: none; background: none; width: 100%; display: grid; grid-template-columns: 58px minmax(0, 1fr) auto auto; align-items: center; gap: 7px 12px; padding: 10px 14px 10px 10px; text-align: left; cursor: pointer; color: var(--c-ink); font: inherit; min-height: 62px; }
 .sp-row button:focus-visible { outline: 3px solid var(--c-ink); outline-offset: -3px; border-radius: 12px; }
-.sp-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent); }
-.sp-name { font: 700 16px/1.25 var(--font-body, "Public Sans", system-ui, sans-serif); }
+.sp-share { grid-row: span 2; display: grid; place-items: center; align-self: stretch; min-height: 46px; border-radius: 11px; background: color-mix(in srgb, var(--c) 82%, #0b1424); color: #fff; font: 800 17px/1 "Figures", "Public Sans", system-ui, sans-serif; font-variant-numeric: lining-nums tabular-nums; }
+.sp-name { font: 700 16px/1.25 "Public Sans", system-ui, sans-serif; }
 .sp-val { display: contents; }
-.sp-val b { justify-self: end; font: 700 18px/1.1 var(--font-display, "Newsreader", Georgia, serif); font-variant-numeric: lining-nums tabular-nums; }
-.sp-val small { min-width: 46px; text-align: center; padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, var(--c) 13%, transparent); color: color-mix(in srgb, var(--c) 52%, var(--c-ink)); font: 800 12.5px/1.2 var(--font-body, "Public Sans", system-ui, sans-serif); font-variant-numeric: tabular-nums; }
+.sp-val b { justify-self: end; font: 700 20px/1.1 "Figures", "Newsreader", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; }
 .sp-chev { width: 9px; height: 9px; border-right: 2.5px solid var(--c-ink-soft); border-bottom: 2.5px solid var(--c-ink-soft); transform: rotate(45deg); transition: transform 0.25s var(--ease-out, ease-out); margin: 0 4px 3px 2px; }
 .sp-row[data-open="1"] .sp-chev { transform: rotate(-135deg) translate(-2px, -2px); }
 /* The track is the whole; the bar is this slice's share of it, the same share the ring shows. */
 .sp-track { grid-column: 2 / -1; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--c) 11%, var(--c-hairline)); overflow: hidden; }
 .sp-track i { display: block; height: 100%; width: var(--w); border-radius: 4px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 70%, #fff), var(--c)); transform-origin: left; }
-.sp-about { margin: 0; padding: 0 18px 16px 44px; font: 500 15px/1.6 var(--font-body, "Public Sans", system-ui, sans-serif); color: var(--c-ink-soft); max-width: 62ch; }
+.sp-about { margin: 0; padding: 0 18px 14px 80px; font: 500 15px/1.6 var(--font-body, "Public Sans", system-ui, sans-serif); color: var(--c-ink-soft); max-width: 62ch; }
 @keyframes spSweep { from { stroke-dasharray: 0 100; } }
 @keyframes spRise { from { opacity: 0; transform: translateX(18px); } }
 @keyframes spFill { from { transform: scaleX(0); } }
@@ -35,9 +35,10 @@
 .sp[data-go="1"] .sp-track i { animation: spFill 0.9s var(--ease-out, ease-out) calc(var(--i) * 0.1s + 0.5s) backwards; }
 .sp[data-go="1"] .sp-mid { animation: spMid 0.6s var(--ease-out, ease-out) 0.2s backwards; }
 /* Side by side only when the room is there. Larger text zooms the page (1.15 and 1.3 times), and a media query still sees the screen's own width, so the ring and its list wait for a wider screen: at the largest size an 820px tablet only has about 630px to work in. */
-@media (min-width: 820px) { html:not([data-text-size="1"]):not([data-text-size="2"]) .sp { grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); } }
-@media (min-width: 945px) { html[data-text-size="1"] .sp { grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); } }
-@media (min-width: 1066px) { html[data-text-size="2"] .sp { grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); } }
+@media (min-width: 820px) { html:not([data-text-size="1"]):not([data-text-size="2"]) .sp { grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); } }
+@media (min-width: 945px) { html[data-text-size="1"] .sp { grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); } }
+@media (min-width: 1066px) { html[data-text-size="2"] .sp { grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .sp *, .sp { animation: none !important; transition: none !important; } .sp[data-go="0"] .sp-row, .sp[data-go="0"] .sp-mid { opacity: 1; } .sp[data-go="0"] .sp-slice { stroke-dasharray: var(--len) 100; } }
 .sp-title { grid-column: 1 / -1; font: 700 clamp(17px, 2vw, 20px) var(--font-display, "Newsreader", Georgia, serif); color: var(--c-ink); }
 .sp-note { grid-column: 1 / -1; margin: 0; font: 500 13.5px/1.55 var(--font-body, "Public Sans", system-ui, sans-serif); color: var(--c-ink-soft); max-width: 70ch; }
+@media (max-width: 420px) { .sp-row button { grid-template-columns: 48px minmax(0, 1fr) auto auto; } .sp-share { font-size: 14px; } .sp-val b { font-size: 17px; } .sp-about { padding-left: 14px; } }

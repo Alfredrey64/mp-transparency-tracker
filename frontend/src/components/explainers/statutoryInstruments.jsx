@@ -3,9 +3,10 @@ import { useState } from "react";
 import ExplainerPage from "../story/ExplainerPage";
 import Loading from "../Loading";
 import { LoadFailedNote } from "../LoadFailedNote";
-import { IconGavel, IconBook, IconRegister, IconVote, IconParliament, IconBills, IconScales } from "../icons";
+import { IconGavel, IconRegister, IconParliament, IconBills, IconScales } from "../icons";
 import { IconCrown } from "../newIcons";
-import { Hero, Dots } from "../story/Vivid";
+import { Dots } from "../story/Vivid";
+import { MinisterRoute } from "../story/MinisterRoute";
 import InstrumentBrowser from "../story/InstrumentBrowser";
 import { SiFill, SiRoutes, SiNoAmend, SiHenry, SiCheckers, SiMonths, SiGrid, SiCase } from "../story/SiArt";
 import { useDataFile } from "../../lib/useDataFile";
@@ -180,20 +181,13 @@ function build(data) {
   ];
 
   return {
-    lead: <Hero
-      colours={["#10324A", "#2C7DA0", "#6B4FBF"]}
+    lead: <MinisterRoute
       why="Parliament passes the main rules in Acts and leaves the detail to ministers. That saves time, but those details are checked more lightly than an Act, so it helps to know how it works."
-      stops={[
-        { icon: IconBook, title: "An Act gives a power", text: "A minister may fill in the detail", colour: "#8DB7E8" },
-        { icon: IconRegister, title: "The minister makes rules", text: "Published as a statutory instrument", colour: "#B9A5F0" },
-        { icon: IconGavel, title: "It is laid before Parliament", text: "Put before the Commons, the Lords or both", colour: "#F0C77A" },
-        { icon: IconVote, title: "Approved, or open to objection", text: "Depending on the Act", colour: "#8FD1A8" },
-      ]}
-      figures={[
-        { value: n(s.total), label: "Laid in 12 months", sub: `${first} to ${lastLabel}` },
-        { value: `${pct}%`, label: "Had to be approved", sub: `${n(s.approve)} instruments` },
-        { value: n(s.median), label: "In a typical month", sub: "the middle month of the twelve" },
-      ]}
+      total={s.total}
+      approve={s.approve}
+      pct={pct}
+      median={s.median}
+      period={`from ${first} to ${lastLabel}`}
     />,
     chapters,
   };
