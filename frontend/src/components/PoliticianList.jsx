@@ -26,7 +26,7 @@ function keysFromParam(param) {
 
 // While the MPs are still arriving, the party buttons are drawn invisibly from this list (party, then MPs) so the row already takes the room it will need and
 // the list below does not move down when the real ones replace it. It only holds space: if the parties change, the real row simply replaces it.
-const PARTY_SPACE = [["Labour", 361], ["Conservative", 118], ["Liberal Democrat", 71], ["Labour (Co-op)", 43], ["Independent", 11], ["Reform UK", 8], ["Scottish National Party", 8], ["Sinn Féin", 7], ["Green Party", 5], ["Democratic Unionist Party", 4], ["Plaid Cymru", 4], ["Social Democratic & Labour Party", 2], ["Your Party", 1], ["Traditional Unionist Voice", 1], ["Ulster Unionist Party", 1], ["Restore Britain", 1], ["Speaker", 1], ["Alliance", 1]];
+const PARTY_SPACE = [["Labour", 361], ["Conservative", 118], ["Liberal Democrat", 71], ["Labour (Co-op)", 43], ["Independent", 11], ["Reform UK", 8], ["Scottish National Party", 8], ["Sinn Féin", 7], ["Green Party", 5], ["Plaid Cymru", 4], ["Democratic Unionist Party", 4], ["Social Democratic & Labour Party", 2], ["Your Party", 1], ["Traditional Unionist Voice", 1], ["Ulster Unionist Party", 1], ["Restore Britain", 1], ["Speaker", 1], ["Alliance", 1]];
 
 export default function PoliticianList({ onSelect, initialCareer = null }) {
   const [politicians, setPoliticians] = useState([]);
@@ -104,7 +104,7 @@ export default function PoliticianList({ onSelect, initialCareer = null }) {
       <PageHeader
         icon={IconGiftBox}
         title="What your MPs have declared"
-        subtitle={loading ? "Search, filter and explore declared gifts, donations and interests for the current MPs. Updated daily from the official register." : `Search, filter and explore declared gifts, donations and interests for ${politicians.length} current MPs. Updated daily from the official register.`}
+        subtitle="Search, filter and explore declared gifts, donations and interests for every current MP. Updated daily from the official register."
       />
 
       <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 16, flexWrap: "wrap" }}>
@@ -165,7 +165,7 @@ export default function PoliticianList({ onSelect, initialCareer = null }) {
           const active = activeParty === party.name;
           return (
             <button
-              key={party.name}
+              key={party.space ? `space-${party.name}` : party.name}
               onClick={() => withScrollPreserved(() => setActiveParty(active ? "All" : party.name))}
               {...(party.space ? { disabled: true, tabIndex: -1, "aria-hidden": "true" } : null)}
               style={{
