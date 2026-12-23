@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-22T11:10:01.867Z",
-  "succeededCount": 65,
-  "totalCount": 65,
+  "generatedAt": "2026-12-23T11:12:41.084Z",
+  "succeededCount": 70,
+  "totalCount": 70,
   "sources": [
     {
       "label": "Financial interests",
@@ -29,6 +29,10 @@
     },
     {
       "label": "Donor sector tagging",
+      "succeeded": true
+    },
+    {
+      "label": "Company donors' records",
       "succeeded": true
     },
     {
@@ -116,6 +120,18 @@
       "succeeded": true
     },
     {
+      "label": "Who is in the House of Lords",
+      "succeeded": true
+    },
+    {
+      "label": "What the timeline committees were",
+      "succeeded": true
+    },
+    {
+      "label": "What the Lords amendments were",
+      "succeeded": true
+    },
+    {
       "label": "MP benchmarks (how each MP compares)",
       "succeeded": true
     },
@@ -149,6 +165,10 @@
     },
     {
       "label": "Background notes for calendar entries (committee purposes, earlier debates)",
+      "succeeded": true
+    },
+    {
+      "label": "The newest Budget or fiscal statement",
       "succeeded": true
     },
     {
