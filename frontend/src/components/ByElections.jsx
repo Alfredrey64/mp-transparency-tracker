@@ -252,9 +252,9 @@ export default function ByElections() {
                 </div>
 
                 <div className="be-people">
-                  <Person label="Previously" name={predecessor?.name} photo={predecessor?.thumbnail_url} colour={predecessor ? partyColour(predecessor.party_colour, COLORS.inkSoft) : COLORS.inkSoft} />
-                  <span className="be-swap" aria-hidden="true" />
-                  <Person label={e.winner_name === predecessor?.name ? "Elected again" : "Elected instead"} name={e.winner_name} photo={e.winner_member_id ? `https://members-api.parliament.uk/api/Members/${e.winner_member_id}/Thumbnail` : null} colour={color} />
+                  {predecessor && <><Person label="Previously" name={predecessor.name} photo={predecessor.thumbnail_url} colour={partyColour(predecessor.party_colour, COLORS.inkSoft)} />
+                    <span className="be-swap" aria-hidden="true" /></>}
+                  <Person label={!predecessor ? "Elected" : e.winner_name === predecessor.name ? "Elected again" : "Elected instead"} name={e.winner_name} photo={e.winner_member_id ? `https://members-api.parliament.uk/api/Members/${e.winner_member_id}/Thumbnail` : null} colour={color} />
                 </div>
                 {candidates.length > 0 && (
                   <>
