@@ -3,6 +3,8 @@ import { useReducedMotion } from "motion/react";
 import { useGo } from "./useGo";
 import { useStepper } from "./useStepper";
 import BudgetScene from "./BudgetScenes";
+import BudgetExtra from "./BudgetExtras";
+import { currentRates } from "../../lib/currentRates";
 import { lowData } from "../../lib/lowData";
 import "../../budgethome.css";
 
@@ -31,6 +33,8 @@ export default function BudgetHome({ measures, today = new Date().toISOString().
   const [ref, go] = useGo(0.3);
   const still = useReducedMotion() || lowData() || (typeof document !== "undefined" && document.documentElement.hasAttribute("data-calm"));
   const st = useStepper(measures.length, go, still, 7000);
+  const now = currentRates();
+  const facts = { income: now.income && `${now.income} basic`, ni: now.ni && `${now.ni} main`, vat: now.vat && `${now.vat} VAT` };
   return (
     <figure ref={ref} className="bh" data-still={still ? "1" : undefined} data-running={st.running ? "1" : undefined}>
       <div className="bh-side">
@@ -47,12 +51,13 @@ export default function BudgetHome({ measures, today = new Date().toISOString().
       <div className="bh-says">
         {measures.map((m, i) => (
           <div key={m.key} className="bh-say" data-on={i === st.step ? "1" : undefined} style={{ "--ac": m.colour }}>
-            <div className="bh-stage"><BudgetScene name={m.key} /></div>
+            <div className="bh-stage"><BudgetScene name={m.key} facts={facts} /></div>
             <div className="bh-words">
               <p className="bh-who"><span>Who it reaches</span>{m.who}</p>
               <h3>{m.title}</h3>
               <p>{m.text}</p>
               {m.ends && today > m.ends && <p className="bh-over">The date announced for the end of this has passed. It may have been extended since.</p>}
+              <BudgetExtra name={m.key} />
               {m.when && <When when={m.when} />}
             </div>
           </div>
