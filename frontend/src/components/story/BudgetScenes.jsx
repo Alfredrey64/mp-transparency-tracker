@@ -25,11 +25,17 @@ const Frame = ({ id, children }) => (
   </svg>
 );
 
+// The pound and per cent signs are drawn as lines rather than set in type: Safari nudges moving type from pixel to pixel, so a bobbing "£" shook.
+const Pound = ({ x, y, s = 1, colour = "#fff", weight = 1.9 }) => <path transform={`translate(${x} ${y}) scale(${s})`} d="M3.4-3.4C2.6-5.8-.4-6.3-1.7-4.6C-2.8-3.2-2.2-1.6-1.8 0C-1.3 2-1.7 3.8-3.2 5.2H3.8M-4 .2H1.6" fill="none" stroke={colour} strokeWidth={weight} strokeLinecap="round" strokeLinejoin="round" />;
+const Percent = ({ x, y, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round"><circle cx="-4" cy="-4" r="2.7" /><circle cx="4" cy="4" r="2.7" /><path d="M4.6-6.4-4.6 6.4" /></g>
+);
+
 const Coin = ({ x, y, r = 10 }) => (
   <g>
     <circle cx={x} cy={y} r={r} fill="#f2c14e" stroke="#8a5a10" strokeWidth={r / 6} />
     <circle cx={x} cy={y} r={r * 0.68} fill="none" stroke="#fff0b8" strokeWidth={r / 10} />
-    <T x={x} y={y + r * 0.42} size={r * 1.2} fill="#5c3f08">£</T>
+    <Pound x={x} y={y + r * 0.02} s={r * 0.1} colour="#5c3f08" weight={2.1} />
   </g>
 );
 
@@ -54,16 +60,16 @@ const Lock = ({ x, y }) => (
 
 // Main tax rates: a payslip, a National Insurance card and a shopping bag, each locked at the rate it is now.
 function Rates({ facts = {} }) {
-  const taxes = [["Income tax", 80, null], ["National", 220, "Insurance"], ["VAT", 360, null]];
+  const taxes = [["Income tax", 80], ["National Insurance", 220], ["VAT", 360]];
   return (
     <Frame id="rates">
-      {taxes.map(([name, x, more], i) => (
+      {taxes.map(([name, x], i) => (
         <g key={name} style={{ "--i": i }}>
           <ellipse cx={x} cy="166" rx="54" ry="8" fill="#000" opacity="0.3" />
           <g className="bh-bob">
             {i === 0 && (
               <g>
-                <path d={`M${x - 36} 50h58l14 14v96l-8-5-8 5-8-5-8 5-8-5-8 5-8-5-8 5-8-5z`} fill="#fdf8ec" />
+                <path d={`M${x - 36} 50h58l14 14v96l-8-5-8 5-8-5-8 5-8-5-8 5-8-5-8 5-8-5-8 5z`} fill="#fdf8ec" />
                 <path d={`M${x + 22} 50v14h14z`} fill="#d6cfbb" />
                 <rect x={x - 28} y="60" width="38" height="8" rx="4" className="bh-fill" />
                 {[78, 90, 102].map((y) => <path key={y} d={`M${x - 28} ${y}h30M${x + 12} ${y}h14`} stroke="#b9bed0" strokeWidth="4" strokeLinecap="round" />)}
@@ -71,12 +77,13 @@ function Rates({ facts = {} }) {
               </g>
             )}
             {i === 1 && (
-              <g transform={`rotate(-7 ${x} 100)`}>
-                <rect x={x - 52} y="68" width="104" height="68" rx="10" fill="#e9eefb" />
-                <rect x={x - 52} y="80" width="104" height="14" className="bh-fill" />
-                <rect x={x - 40} y="104" width="20" height="16" rx="3" fill="#e2b94c" stroke="#8a5a10" /><path d={`M${x - 40} 112h20M${x - 30} 104v16`} stroke="#8a5a10" />
-                <path d={`M${x - 12} 108h46M${x - 12} 120h30`} stroke="#9aa3bd" strokeWidth="4" strokeLinecap="round" />
-                <T x={x + 34} y={76} size={11} fill="#33415f">NI</T>
+              <g transform={`rotate(-6 ${x} 102)`}>
+                <rect x={x - 52} y="66" width="104" height="74" rx="10" fill="#e9eefb" />
+                <path d={`M${x - 52} 92V76a10 10 0 0 1 10-10h84a10 10 0 0 1 10 10v16z`} className="bh-fill" />
+                <path d={`M${x - 40} 85V73l9 12V73M${x - 24} 73v12`} fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                <path d={`M${x - 10} 79h50`} stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity="0.55" />
+                <rect x={x - 42} y="102" width="22" height="17" rx="3" fill="#e2b94c" stroke="#8a5a10" /><path d={`M${x - 42} 110.500h22M${x - 31} 102v17`} stroke="#8a5a10" />
+                <path d={`M${x - 10} 106h50M${x - 10} 116h32M${x - 42} 130h64`} stroke="#9aa3bd" strokeWidth="4" strokeLinecap="round" />
               </g>
             )}
             {i === 2 && (
@@ -86,17 +93,15 @@ function Rates({ facts = {} }) {
                 <path d={`M${x - 20} 78v-6a20 20 0 0 1 40 0v6`} fill="none" stroke="#e9eefb" strokeWidth="4" />
                 <path d={`M${x - 38} 76h76l-7 84h-62z`} fill="#fdf8ec" />
                 <path d={`M${x + 14} 76h24l-7 84h-14z`} fill="#e3dcc8" />
-                <circle cx={x - 6} cy="116" r="17" className="bh-fill" /><T x={x - 6} y={123} size={19}>%</T>
+                <circle cx={x - 6} cy="116" r="17" className="bh-fill" /><Percent x={x - 6} y={116} s={1.35} />
               </g>
             )}
-            <path d={`M${x - 30} 56l26 0-34 60z`} fill="url(#bh-shine-rates)" />
           </g>
           <Lock x={x + 34} y={132} />
-          <T x={x} y={188} size={17}>{name}</T>
-          {more && <T x={x} y={205} size={17}>{more}</T>}
+          <T x={x} y={191} size={15.5}>{name}</T>
           <g className="bh-tag">
-            <rect x={x - 36} y={more ? 218 : 200} width="72" height="21" rx="10.5" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.3)" />
-            <T x={x} y={more ? 233 : 215} size={13} fill="#ffe9a8">no rise</T>
+            <rect x={x - 36} y="202" width="72" height="22" rx="11" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.3)" />
+            <T x={x} y={217} size={13} fill="#ffe9a8">no rise</T>
           </g>
         </g>
       ))}
@@ -117,45 +122,51 @@ const Pylon = ({ x }) => (
   </g>
 );
 
-// The price cap: power coming down the line to a home, and the year's cap with the slice that comes off lifting away.
+// The price cap: power coming down the line to a home, its bill, and the year's cap coming down by the slice taken off it.
 function Power() {
   return (
     <Frame id="power">
-      <Pylon x={40} />
-      <path className="bh-cable" d="M64 104Q108 138 140 118M58 126Q104 156 140 132" />
-      <path className="bh-wire" d="M64 104Q108 138 140 118M58 126Q104 156 140 132" />
+      <Pylon x={34} />
+      <path className="bh-cable" d="M58 104Q104 138 152 116M52 126Q100 158 150 134" />
+      <path className="bh-wire" d="M58 104Q104 138 152 116M52 126Q100 158 150 134" />
       <g>
-        <ellipse cx="164" cy="214" rx="70" ry="6" fill="#000" opacity="0.3" />
-        <rect x="170" y="70" width="14" height="30" fill="#8a5a4a" />
-        {[0, 1, 2].map((k) => <circle key={k} className="bh-smoke" style={{ "--i": k }} cx="177" cy="62" r="6" />)}
-        <path d="M108 128L164 80l56 48z" className="bh-fill" /><path d="M108 128L164 80l56 48" fill="none" stroke="#fff" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
-        <rect x="118" y="127" width="92" height="87" fill="#e9eefb" /><rect x="186" y="127" width="24" height="87" fill="#d3dcf0" />
-        {[128, 176].map((x, i) => (
+        <ellipse cx="180" cy="214" rx="66" ry="6" fill="#000" opacity="0.3" />
+        <rect x="188" y="72" width="14" height="30" fill="#8a5a4a" />
+        {[0, 1, 2].map((k) => <circle key={k} className="bh-smoke" style={{ "--i": k }} cx="195" cy="64" r="6" />)}
+        <path d="M128 128L180 82l52 46z" className="bh-fill" /><path d="M128 128L180 82l52 46" fill="none" stroke="#fff" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
+        <rect x="138" y="127" width="84" height="87" fill="#e9eefb" /><rect x="200" y="127" width="22" height="87" fill="#d3dcf0" />
+        {[147, 191].map((x, i) => (
           <g key={x}>
             <circle cx={x + 11} cy="151" r="22" fill="#ffd98a" opacity="0.18" />
             <rect className="bh-window" style={{ "--i": i }} x={x} y="140" width="23" height="22" rx="2" fill="#ffdf94" />
             <path d={`M${x + 11.5} 140v22M${x} 151h23`} stroke="#8a6a2a" strokeWidth="1.6" />
           </g>
         ))}
-        <rect x="152" y="174" width="24" height="40" rx="3" fill="#33507f" /><circle cx="170" cy="195" r="2" fill="#ffd98a" />
-        <g className="bh-bob" style={{ "--i": 1 }}>
-          <rect x="78" y="176" width="58" height="36" rx="5" fill="#fdf8ec" /><path d="M78 178l29 18 29-18" fill="none" stroke="#c3bda8" strokeWidth="2" />
-          <circle cx="107" cy="196" r="11" fill="#ffd98a" /><path d="M109 188l-6 9h5l-2 8 7-11h-5z" fill="#8a5a10" />
-        </g>
-        <T x={107} y={234} size={13} fill="var(--soft)">Electricity bill</T>
+        <rect x="168" y="174" width="24" height="40" rx="3" fill="#33507f" /><circle cx="186" cy="195" r="2" fill="#ffd98a" />
       </g>
+      {/* the bill: a white sheet standing out of a deep blue envelope, in front of the house and clear of its pale wall */}
+      <ellipse cx="88" cy="214" rx="36" ry="5" fill="#000" opacity="0.35" />
+      <g className="bh-bob" style={{ "--i": 1 }}>
+        <rect x="58" y="178" width="60" height="34" rx="5" fill="#24427c" />
+        <rect x="65" y="156" width="46" height="46" rx="4" fill="#fff" stroke="#0d1a34" strokeWidth="1.5" />
+        <path d="M65 169v-9a4 4 0 0 1 4-4h38a4 4 0 0 1 4 4v9z" className="bh-fill" />
+        <path d="M90 159l-7 7h4l-1 5 7-7h-4z" fill="#fff" />
+        <Pound x={76} y={180} s={1.05} colour="#1f2f55" />
+        <path d="M86 177h17M86 184h12" stroke="#9aa3bd" strokeWidth="3" strokeLinecap="round" />
+        <path d="M58 185l30 17 30-17v22a5 5 0 0 1-5 5H63a5 5 0 0 1-5-5z" fill="#3a5ea8" stroke="#e9eefb" strokeWidth="1.5" strokeLinejoin="round" />
+      </g>
+      <T x={88} y={234} size={13} fill="var(--soft)">Electricity bill</T>
       <g>
         <rect x="264" y="76" width="96" height="138" rx="12" fill="rgba(255,255,255,0.08)" stroke="#e9eefb" strokeWidth="2" />
-        <rect x="270" y="82" width="84" height="126" rx="8" className="bh-fill" />
-        {[0, 1, 2, 3].map((k) => <circle key={k} className="bh-bubble" style={{ "--i": k }} cx={284 + k * 19} cy="198" r={3 + (k % 2)} />)}
-        <rect x="270" y="82" width="84" height="126" rx="8" fill="url(#bh-shine-power)" />
-        <T x={312} y={142} size={17}>Ofgem</T>
-        <T x={312} y={164} size={17}>price cap</T>
-        <g className="bh-lift">
-          <rect x="264" y="40" width="96" height="34" rx="9" className="bh-slice" />
-          <T x={312} y={62} size={16} fill="#ffe9a8">about £50</T>
+        <rect x="270" y="82" width="84" height="126" rx="8" className="bh-fill bh-sink" />
+        <rect x="271" y="83" width="82" height="21" rx="6" className="bh-slice" />
+        <T x={312} y={150} size={17}>Ofgem</T>
+        <T x={312} y={172} size={17}>price cap</T>
+        <path d="M376 82v22m0 0l-7-8m7 8l7-8" fill="none" stroke="#ffe08a" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+        <g className="bh-tag" style={{ "--i": 4 }}>
+          <rect x="258" y="38" width="108" height="28" rx="14" fill="#fdf8ec" />
+          <T x={312} y={57} size={14.5} fill="#27324a">about £50 less</T>
         </g>
-        <path className="bh-up" d="M376 72v-30m0 0l-7 9m7-9l7 9" />
         <T x={312} y={234} size={14} weight={600} fill="var(--soft)">April 2027</T>
       </g>
     </Frame>
@@ -171,27 +182,37 @@ function Payment() {
       </g>
       <T x={152} y={56} size={29}>£100 each</T>
       {["A", "B", "C", "D", "E", "F", "G", "H"].map((band, i) => {
-        const x = 14 + i * 53, gets = i < 4, lift = [0, 8, 3, 12, 6, 14, 10, 18][i], top = 142 - lift;
+        const x = 10 + i * 53, gets = i < 4, top = 142 - [0, 8, 3, 12, 6, 14, 10, 18][i];
+        const lit = gets ? "bh-window" : undefined, pane = gets ? "#ffdf94" : "#1c2c4e", frame = gets ? "#fff" : "#5a719f";
+        const windows = [[x + 6, top + 9, 12, 12], [x + 28, top + 9, 12, 12], [x + 6, 181, 15, 12]];
         return (
           <g key={band} style={{ "--i": i }}>
-            <g opacity={gets ? 1 : 0.45}>
-              <rect x={x + 30} y={top - 24} width="7" height="18" fill={gets ? "#8a5a4a" : "#3a4c74"} />
-              {gets && [0, 1].map((k) => <circle key={k} className="bh-smoke" style={{ "--i": i * 0.3 + k }} cx={x + 34} cy={top - 30} r="4" />)}
+            <g opacity={gets ? 1 : 0.5}>
+              <rect x={x + 33} y={top - 22} width="8" height="20" fill={gets ? "#9c6350" : "#3a4c74"} /><rect x={x + 31} y={top - 24} width="12" height="4" rx="1" fill={gets ? "#6f4436" : "#2c3c60"} />
               <rect x={x + 2} y={top} width="42" height={200 - top} fill={gets ? "#e9eefb" : "#40557f"} />
-              <path d={`M${x - 2} ${top + 2}L${x + 23} ${top - 26}L${x + 48} ${top + 2}z`} className={gets ? "bh-fill" : "bh-grey"} />
-              <rect className={gets ? "bh-window" : undefined} style={gets ? { "--i": i } : undefined} x={x + 14} y={top + 9} width="18" height="15" rx="2" fill={gets ? "#ffdf94" : "#1c2c4e"} />
-              <rect x={x + 17} y="179" width="13" height="21" rx="2" fill={gets ? "#33507f" : "#24365c"} />
+              <rect x={x + 36} y={top} width="8" height={200 - top} fill={gets ? "#cdd7ee" : "#33486f"} />
+              <path d={`M${x - 3} ${top + 3}L${x + 23} ${top - 22}L${x + 49} ${top + 3}z`} className={gets ? "bh-fill" : "bh-grey"} />
+              <path d={`M${x - 3} ${top + 3}L${x + 23} ${top - 22}L${x + 49} ${top + 3}`} fill="none" stroke={frame} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+              {windows.map(([wx, wy, w, h]) => (
+                <g key={`${wx}-${wy}`}>
+                  <rect className={lit} style={gets ? { "--i": i } : undefined} x={wx} y={wy} width={w} height={h} rx="1.5" fill={pane} />
+                  <path d={`M${wx + w / 2} ${wy}v${h}M${wx} ${wy + h / 2}h${w}M${wx - 1} ${wy + h + 1}h${w + 2}`} stroke={frame} strokeWidth="1.3" fill="none" />
+                  <rect x={wx} y={wy} width={w} height={h} rx="1.5" fill="none" stroke={frame} strokeWidth="1.3" />
+                </g>
+              ))}
+              <path d={`M${x + 27} 200v-17a6 6 0 0 1 12 0v17z`} fill={gets ? "#33507f" : "#24365c"} stroke={frame} strokeWidth="1.2" /><circle cx={x + 36} cy="191" r="1.2" fill="#ffd98a" />
+              <path d={`M${x} 200h46`} stroke={frame} strokeWidth="2" />
             </g>
-            {gets && <g className="bh-drop"><g className="bh-bob"><Coin x={x + 23} y={top - 46} r={14} /></g></g>}
+            {gets && <g className="bh-drop"><g className="bh-bob"><Coin x={x + 23} y={top - 44} r={13} /></g></g>}
             <circle cx={x + 23} cy="231" r="11" className={gets ? "bh-fill" : "bh-grey"} />
             <T x={x + 23} y={236} size={14}>{band}</T>
           </g>
         );
       })}
-      <path d="M0 208H440" stroke="#41598c" strokeWidth="10" /><path className="bh-road" d="M0 208H440" />
+      <path d="M0 208H440" stroke="#41598c" strokeWidth="10" /><path className="bh-road" d="M8 208H440" />
       <g className="bh-van">
         <path d="M-2 212v-22h34v22z" className="bh-fill" stroke="#fff" strokeWidth="1.2" /><path d="M32 212v-16h10l8 9v7z" fill="#e9eefb" /><path d="M35 198h6l5 6h-11z" fill="#33507f" />
-        <T x={15} y={206} size={13}>£</T>
+        <Pound x={15} y={201} s={1.05} />
         {[8, 40].map((x) => <circle key={x} cx={x} cy="213" r="4.6" fill="#10192c" stroke="#e9eefb" strokeWidth="1.6" />)}
       </g>
       <path d="M20 248h197" stroke="var(--ac)" strokeWidth="3" strokeLinecap="round" />
@@ -258,7 +279,7 @@ function Fuel() {
         <path d="M208 168l19-17h24v17zM257 151h16q4 0 7 4l11 13h-34z" fill="#1c3054" />
         <rect x="176" y="180" width="10" height="11" rx="2" fill="#10192c" />
         <path d="M318 184h8v7h-8z" fill="#ffe9a8" />
-        {[208, 292].map((x) => <g key={x}><circle cx={x} cy="204" r="15" fill="#10192c" stroke="#e9eefb" strokeWidth="3" /><circle cx={x} cy="204" r="4" fill="#e9eefb" /></g>)}
+        {[208, 292].map((x) => <g key={x}><circle cx={x} cy="204" r="15" fill="#10192c" stroke="#e9eefb" strokeWidth="3" /><g className="bh-wheel"><path d={`M${x} 195v18M${x - 9} 204h18`} stroke="#7f8fb3" strokeWidth="2" strokeLinecap="round" /></g><circle cx={x} cy="204" r="4" fill="#e9eefb" /></g>)}
         </g>
       </g>
       <circle cx="374" cy="108" r="58" fill="#101f3c" stroke="rgba(255,255,255,0.16)" strokeWidth="8" />

@@ -86,6 +86,9 @@ function CountScene() {
   );
 }
 
+// the frilled edge of a rosette: eighteen small rounded pleats round a circle
+const PLEATS = `M${Array.from({ length: 19 }, (_, i) => `${(15 * Math.cos((i * Math.PI) / 9)).toFixed(2)} ${(15 * Math.sin((i * Math.PI) / 9)).toFixed(2)}`).map((point, i) => (i ? `A3.2 3.2 0 0 1 ${point}` : point)).join("")}Z`;
+
 // The same four as bars against the half-way line, and the rosette on the tallest.
 function WinnerScene() {
   return (
@@ -98,10 +101,14 @@ function WinnerScene() {
           <text className="vx-l" x="16" y="142">{name}</text>
         </g>
       ))}
-      <g className="vx-rosette">
-        <path d="M24 56 L19 76 L27 71 L32 78 L36 58 Z" fill="#d9a93c" />
-        <circle cx="30" cy="48" r="15" fill="#e9bd52" stroke="#8a5f12" strokeWidth="2" />
-        <path d="M23 48 L28 53 L37 43" fill="none" stroke="#3d2a06" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+      {/* the winner's rosette, pinned to the middle of the top of A's bar */}
+      <g transform="translate(32 66)">
+        <g className="vx-rosette">
+          <path d="M-9 8-15 30-8.500 26-4 32 1 11z" fill="#c98f22" /><path d="M9 8 15 30 8.500 26 4 32-1 11z" fill="#b37d18" />
+          <path d={PLEATS} fill="#f2c553" stroke="#8a5f12" strokeWidth="1.2" strokeLinejoin="round" />
+          <circle r="11.5" fill="#d79f2b" /><circle r="9" fill="#fff6dd" stroke="#8a5f12" strokeWidth="1" />
+          <path d="M0-6.400 1.700-2.100 6.300-1.900 2.700 1 3.900 5.500 0 3-3.900 5.500-2.700 1-6.300-1.900-1.700-2.100z" fill="#2C5F9E" />
+        </g>
       </g>
     </svg>
   );
@@ -127,7 +134,7 @@ function CommonsScene() {
     <svg viewBox="0 0 200 150" aria-hidden="true">
       {SEATS.map((s, i) => <circle key={i} className="vx-seat" cx={s.x} cy={s.y} r="1.75" style={{ "--at": s.at.toFixed(2) }} />)}
       <circle className="vx-ping" cx={mine.x} cy={mine.y} r="9" />
-      <circle cx={mine.x} cy={mine.y} r="4.2" fill={INK.a} stroke="#fff" strokeWidth="1.4" />
+      <circle className="vx-mine" cx={mine.x} cy={mine.y} r="4.2" fill={INK.a} stroke="#fff" strokeWidth="1.4" />
       <text className="vx-big" x="100" y="118">650</text>
       <text className="vx-l" x="100" y="142">seats in the Commons</text>
     </svg>

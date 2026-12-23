@@ -35,8 +35,14 @@
 .mr-lit { fill: #ffe3a1; }
 .mr-key, .mr-tick, .mr-seal { transform-box: fill-box; transform-origin: center; }
 .mr-stage li[data-on] .mr-key { animation: mrTurn 1.6s ease-in-out infinite; }
-.mr-stage li[data-on] .mr-pen { animation: mrPen 0.7s ease-in-out infinite; }
-.mr-stage li[data-on] .mr-write { stroke-dasharray: 100; animation: mrWrite 2.6s ease both; }
+/* the pen rests at the end of the last line; while this is the stage, it writes the four lines in turn with its tip on the ink */
+.mr-pen { transform: translate(74px, 80px); }
+.mr-stage li[data-on] .mr-pen { animation: mrPen 3.6s linear infinite; }
+.mr-stage li[data-on] .mr-write { stroke-dasharray: 100 200; animation: 3.6s linear infinite; }
+.mr-stage li[data-on] .mr-write-1 { animation-name: mrLine1; }
+.mr-stage li[data-on] .mr-write-2 { animation-name: mrLine2; }
+.mr-stage li[data-on] .mr-write-3 { animation-name: mrLine3; }
+.mr-stage li[data-on] .mr-write-4 { animation-name: mrLine4; }
 .mr-stage li[data-on] .mr-beam { animation: mrBeam 2s ease-in-out infinite; }
 .mr-stage li[data-on] .mr-clock { animation: mrDrain 3.2s linear both; }
 .mr-stage li[data-on] .mr-arm { animation: mrHand 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) calc(0.3s + var(--i) * 0.25s) both; transform-box: view-box; }
@@ -62,8 +68,17 @@
 .mr-share li[data-kind="object"] { border-bottom-color: #E2A93B; }
 .mr-share li b { font: 800 18px "Figures", "Newsreader", Georgia, serif; }
 @keyframes mrTurn { 50% { transform: rotate(-18deg); } }
-@keyframes mrPen { 50% { transform: translate(-6px, 3px); } }
-@keyframes mrWrite { from { stroke-dashoffset: 100; } }
+@keyframes mrPen {
+  0% { transform: translate(52px, 53px); } 20% { transform: translate(92px, 53px); }
+  24% { transform: translate(52px, 62px); } 44% { transform: translate(92px, 62px); }
+  48% { transform: translate(52px, 71px); } 68% { transform: translate(92px, 71px); }
+  72% { transform: translate(52px, 80px); } 83%, 94% { transform: translate(74px, 80px); }
+  100% { transform: translate(52px, 53px); }
+}
+@keyframes mrLine1 { 0% { stroke-dashoffset: 100; opacity: 1; } 20%, 93% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes mrLine2 { 0%, 23.9% { stroke-dashoffset: 100; opacity: 0; } 24% { stroke-dashoffset: 100; opacity: 1; } 44%, 93% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes mrLine3 { 0%, 47.9% { stroke-dashoffset: 100; opacity: 0; } 48% { stroke-dashoffset: 100; opacity: 1; } 68%, 93% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes mrLine4 { 0%, 71.9% { stroke-dashoffset: 100; opacity: 0; } 72% { stroke-dashoffset: 100; opacity: 1; } 83%, 93% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
 @keyframes mrBeam { 50% { opacity: 0.32; } }
 @keyframes mrDrain { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 92; } }
 @keyframes mrHand { from { opacity: 0; transform: translate(-4px, 14px); } }

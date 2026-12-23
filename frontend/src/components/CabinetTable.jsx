@@ -18,14 +18,14 @@ function teamTiers(dept, team) {
 }
 
 // How far a seat sits in towards the middle so that each side follows the curve of the table: nothing at the middle, most at the two ends.
-const CURVE = 25;
+const CURVE = 20;
 const curve = (i, n) => ((i + 0.5) / n * 2 - 1) ** 2 * CURVE;
 
 // A chair with its minister in it, and the name card in front of them on the table.
 function Seat({ dept, head, selected, onSelect, lean }) {
   return (
     <button type="button" className="ct-seat" aria-pressed={selected} aria-controls="ct-team" data-pm={dept.key === "pm" ? "1" : undefined} style={{ "--ca": dept.colour, "--y": `${lean.toFixed(1)}px` }} onClick={onSelect} title={`${head.name}, ${dept.name}`}>
-      <span className="ct-chair"><span className="ct-face"><Avatar url={head.thumbnail_url} name={head.name} color={faceColour(head)} size={dept.key === "pm" ? 62 : 52} /></span></span>
+      <span className="ct-chair"><span className="ct-face"><Avatar url={head.thumbnail_url} name={head.name} color={faceColour(head)} size={dept.key === "pm" ? 56 : 46} /></span></span>
       <span className="ct-card"><b>{dept.short}</b> <small>{surname(head.name)}</small></span>
     </button>
   );

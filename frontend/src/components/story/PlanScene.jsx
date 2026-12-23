@@ -1,7 +1,7 @@
 /** @jsxImportSource react */
 // The street on Planning: your house, next door (who wants to extend), the council and the Planning Inspectorate. It is one scene that stays put; choosing a step moves the
 // light, the camera (on a phone) and what is happening, so nothing is redrawn from scratch.
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 
 // On a phone the whole street would be too small to read, so the view moves along it to whatever the step is about: [left edge, width] of the part to show.
 const NARROW = "(max-width: 600px)";
@@ -48,15 +48,83 @@ function House({ x, roof, roofDark, wall, shade, door }) {
   );
 }
 
-const Person = ({ coat, hair = "#4a3527" }) => (
+const Person = ({ coat, hair = "#4a3527", talking }) => (
   <g>
     <ellipse cx="0" cy="1" rx="11" ry="3" fill="#000" opacity="0.25" />
     <path d="M-4 0-2-14M5 0 2-14" stroke="#1d2742" strokeWidth="4.5" strokeLinecap="round" />
     <path d="M-9-13c0-24 18-24 18 0z" fill={coat} />
-    <circle cy="-31" r="6.5" fill="#f1c7a2" />
-    <path d="M-6.5-32a6.5 6.5 0 0 1 13 0c-4-3-9-3-13 0z" fill={hair} />
+    <circle cy="-31" r="7" fill="#f1c7a2" />
+    <path d="M-7-32.500a7 7 0 0 1 14 0c-4-3-10-3-14 0z" fill={hair} />
+    {talking && <><circle cx={talking * 2} cy="-32" r="0.9" fill="#27324a" /><ellipse className="ps-mouth" cx={talking * 2.6} cy="-27.6" rx="1.9" ry="1.7" fill="#7a3428" /></>}
   </g>
 );
+
+// A speech bubble whose tail ends at the speaker's mouth. side 1 puts the bubble to their right, -1 to their left.
+const Bubble = ({ side }) => (
+  <g>
+    <g transform={`scale(${side} 1)`}><path d="M22-76h48a11 11 0 0 1 11 11v12a11 11 0 0 1-11 11H32L7-29l12-15q-8-3-8-9v-12a11 11 0 0 1 11-11z" fill="#fff" stroke="#1b2350" strokeOpacity="0.18" /></g>
+    {[-1, 0, 1].map((d) => <circle key={d} className="ps-say" style={{ "--k": d + 1 }} cx={side * 46 + d * 14} cy="-59" r="3.6" fill="#3f6bb5" />)}
+  </g>
+);
+
+// The extension as planned: each edge has its own dashes, spaced so that it starts and ends on one, and nothing crawls round the corners.
+const EDGES = [[328, 204, 328, 250], [390, 204, 390, 250], [328, 250, 390, 250], [326, 204, 392, 204], [326, 204, 334, 188], [334, 188, 384, 188], [384, 188, 392, 204]];
+const Dashed = ([x1, y1, x2, y2]) => {
+  const length = Math.hypot(x2 - x1, y2 - y1), dash = 6, count = Math.max(2, Math.round((length + 4) / 10)), gap = (length - count * dash) / (count - 1);
+  return <path key={`${x1}-${y1}-${x2}-${y2}`} d={`M${x1} ${y1}L${x2} ${y2}`} strokeDasharray={`${dash} ${gap.toFixed(3)}`} />;
+};
+
+// Something sent from one place to another: it leaves small, travels the route drawing its dotted trail behind it, and sinks into where it is going. It is moved frame by
+// frame here, not by the browser's own path animation, so the paper, its trail and the ring where it lands stay exactly together.
+function Flight({ id, route, still, cycle = 3.4, start = 0, trail = "#fff", children }) {
+  const road = useRef(null), ink = useRef(null), dots = useRef(null), paper = useRef(null), ring = useRef(null);
+  useEffect(() => {
+    const path = road.current;
+    if (!path?.getTotalLength || !path.getPointAtLength) return undefined;
+    const total = path.getTotalLength();
+    if (ink.current) ink.current.style.strokeDasharray = `${total} ${total}`;
+    const draw = (t) => {
+      const p = Math.min(1, t / 0.68);
+      const eased = 0.5 - Math.cos(Math.PI * p) / 2;
+      const at = path.getPointAtLength(eased * total);
+      const leaving = Math.min(1, p / 0.14), sinking = p > 0.76 ? (1 - p) / 0.24 : 1;
+      paper.current?.setAttribute("transform", `translate(${at.x.toFixed(2)} ${at.y.toFixed(2)}) scale(${(0.3 + 0.7 * Math.min(leaving, sinking)).toFixed(3)})`);
+      if (paper.current) paper.current.style.opacity = Math.min(leaving, sinking).toFixed(3);
+      if (ink.current) ink.current.style.strokeDashoffset = (total * (1 - eased)).toFixed(2);
+      if (dots.current) dots.current.style.opacity = t > 0.82 ? ((1 - t) / 0.18).toFixed(3) : "1";
+      const landed = (t - 0.62) / 0.26;
+      ring.current?.setAttribute("r", (5 + Math.max(0, Math.min(1, landed)) * 24).toFixed(2));
+      if (ring.current) ring.current.style.opacity = landed > 0 && landed < 1 ? ((1 - landed) * 0.85).toFixed(3) : "0";
+    };
+    if (still) { draw(0.34); return undefined; }
+    let frame = 0, first = null;
+    draw(start % 1);
+    const tick = (now) => {
+      first ??= now;
+      draw((((now - first) / 1000) / cycle + start) % 1);
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [route, still, cycle, start]);
+  const end = route.split(/[ CQL]/).slice(-2).map(Number);
+  return (
+    <g>
+      <path ref={road} d={route} fill="none" stroke={trail || "none"} strokeWidth="3" strokeDasharray="0.1 11" strokeLinecap="round" opacity="0.22" />
+      {trail && (
+        <>
+          <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="320"><path ref={ink} d={route} fill="none" stroke="#fff" strokeWidth="16" strokeDasharray="1 2000" /></mask>
+          <g ref={dots}><path d={route} fill="none" stroke={trail} strokeWidth="4" strokeDasharray="0.1 11" strokeLinecap="round" mask={`url(#${id})`} /></g>
+        </>
+      )}
+      <circle ref={ring} cx={end[0]} cy={end[1]} r="5" fill="none" stroke={trail || "#ffd98a"} strokeWidth="2.5" style={{ opacity: 0 }} />
+      <g ref={paper} className="ps-flyer" style={{ opacity: 0 }}>{children}</g>
+    </g>
+  );
+}
+
+// The names under the street. The ones the step is about are lit.
+const PLACES = [["Your house", 100, 98, [1]], ["Next door", 272, 92, [0, 1, 2]], ["The council", 540, 104, [0, 1, 2]], ["Inspectorate", 714, 108, [3]]];
 
 const Stamp = ({ word, colour }) => (
   <g className="ps-stamp">
@@ -68,7 +136,7 @@ const Stamp = ({ word, colour }) => (
   </g>
 );
 
-export function PlanScene({ step, label }) {
+export function PlanScene({ step, label, still }) {
   const narrow = useSyncExternalStore(watchNarrow, isNarrow, () => false);
   const [left, wide] = narrow ? CLOSE[step] : [0, 800];
   const zoom = 800 / wide;
@@ -101,7 +169,7 @@ export function PlanScene({ step, label }) {
         <House x={206} roof="#c0603f" roofDark="#98452b" wall="#f0d4b4" shade="#d9b893" door="#2f6b55" />
         {/* the extension: a dashed plan until the council says yes, then built */}
         <g className="ps-ext">
-          <g className="ps-plan"><path d="M328 204h62v46h-62z" /><path d="M326 204l8-16h50l8 16z" /></g>
+          <g className="ps-plan"><path className="ps-ghost" d="M326 204l8-16h50l8 16h-2v46h-62v-46z" />{EDGES.map(Dashed)}</g>
           <g className="ps-built">
             <path d="M328 204h62v46h-62z" fill="#f0d4b4" /><path d="M374 204h16v46h-16z" fill="#d9b893" />
             <path d="M326 204l8-16h50l8 16z" fill="#c0603f" />
@@ -140,36 +208,36 @@ export function PlanScene({ step, label }) {
         <Tree x={786} s={0.9} i={1} />
 
         <g className="ps-names">
-          <text x="100" y="292">Your house</text><text x="272" y="292">Next door</text><text x="540" y="292">The council</text><text x="714" y="292">Inspectorate</text>
+          {PLACES.map(([name, x, w, lit]) => (
+            <g key={name} data-lit={lit.includes(step) ? "1" : undefined} data-off={x - w / 2 < left - 4 || x + w / 2 > left + wide + 4 ? "1" : undefined}>
+              <rect x={x - w / 2} y="281" width={w} height="24" rx="12" />
+              <text x={x} y="297.500">{name}</text>
+            </g>
+          ))}
         </g>
 
         <g transform="translate(100 193)"><g className="ps-you"><circle cy="-10" r="6" fill="#f1c7a2" /><path d="M-8 3c0-16 16-16 16 0z" fill="#3f5f9e" /></g></g>
 
         {step === 0 && (
           <g>
-            <path className="ps-trail" d="M286 160C330 60 470 50 540 128" />
-            <g className="ps-letter">
-              <rect x="-18" y="-12" width="36" height="25" rx="3" fill="#fff" /><path d="M-16-10 0 3l16-13" fill="none" stroke="#2c5f9e" strokeWidth="2.4" />
-              <animateMotion dur="2.6s" repeatCount="indefinite" path="M286 160C330 60 470 50 540 128" keyPoints="0;1;1" keyTimes="0;0.75;1" calcMode="linear" />
-            </g>
-            <g transform="translate(318 262)"><g className="ps-walk-in"><Person coat="#2f6b55" /></g></g>
+            <Flight id="ps-to-council" route="M272 180C300 66 468 58 540 190" still={still}>
+              <rect x="-18" y="-12.5" width="36" height="25" rx="3" fill="#fff" stroke="#2c5f9e" strokeWidth="1.4" /><path d="M-16-10 0 3l16-13" fill="none" stroke="#2c5f9e" strokeWidth="2.4" strokeLinejoin="round" />
+            </Flight>
+            <g transform="translate(318 270) scale(1.15)"><g className="ps-walk-in"><Person coat="#2f6b55" /></g></g>
           </g>
         )}
         {step === 1 && (
           <g>
-            {[[100, 0, "#3f5f9e", "#4a3527"], [186, 0.45, "#a8506a", "#1f1a17"], [452, 0.9, "#b98a2e", "#6b4a32"]].map(([x, delay, coat, hair], i) => (
-              <g key={x} transform={`translate(${x} 270)`}>
-                <g className="ps-arrive" style={{ "--d": `${delay}s` }}><Person coat={coat} hair={hair} /></g>
-                <g className="ps-bubble" style={{ "--d": `${delay + 0.3}s` }}>
-                  <path d={i === 2 ? "M-64-92h54a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-8l4 12-16-12h-34a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z" : "M-20-92h52a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-34l-14 12 3-12h-7a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9z"} fill="#fff" />
-                  {[0, 1, 2].map((d) => <circle key={d} className="ps-say" style={{ "--k": d }} cx={(i === 2 ? -50 : -8) + d * 14} cy="-76" r="3.6" fill="#3f6bb5" />)}
-                </g>
-              </g>
+            {[["M126 190Q330 40 532 176", 0.1], ["M214 188Q370 70 540 180", 0.45], ["M430 196Q478 130 546 184", 0.75]].map(([route, at], i) => (
+              <Flight key={route} id={`ps-say-${i}`} route={route} still={still} cycle={3} start={at} trail="">
+                <circle r="6" fill="#ffd98a" stroke="#fff" strokeWidth="1.5" />
+              </Flight>
             ))}
-            {[[118, 180, 0], [204, 165, 0.5], [446, 178, 1]].map(([x, y, delay]) => (
-              <circle key={x} r="4.5" fill="#ffd98a">
-                <animateMotion dur="2.4s" begin={`${delay}s`} repeatCount="indefinite" path={`M${x} ${y}Q${(x + 540) / 2} 40 540 140`} />
-              </circle>
+            {[[96, 0, "#3f5f9e", "#4a3527", 1], [206, 0.45, "#a8506a", "#1f1a17", 1], [452, 0.9, "#b98a2e", "#6b4a32", -1]].map(([x, delay, coat, hair, side]) => (
+              <g key={x} transform={`translate(${x} 272) scale(1.2)`}>
+                <g className="ps-arrive" style={{ "--d": `${delay}s` }}><Person coat={coat} hair={hair} talking={side} /></g>
+                <g className="ps-bubble" style={{ "--d": `${delay + 0.35}s`, transformOrigin: "7px -29px" }}><Bubble side={side} /></g>
+              </g>
             ))}
           </g>
         )}
@@ -180,13 +248,10 @@ export function PlanScene({ step, label }) {
         {step === 3 && (
           <g>
             <Stamp word="No" colour="#a8364b" />
-            <path className="ps-appeal" d="M434 96C500 22 640 20 706 90" />
-            <path d="m694 88 17 8-2-19z" fill="#ffd98a" />
-            <g>
-              <rect x="-13" y="-16" width="26" height="32" rx="3" fill="#fff" /><path d="M-7-7h14M-7 0h14M-7 7h9" stroke="#a8364b" strokeWidth="2.4" />
-              <animateMotion dur="2.8s" repeatCount="indefinite" path="M434 96C500 22 640 20 706 90" keyPoints="0;1;1" keyTimes="0;0.8;1" calcMode="linear" />
-            </g>
-            <text x="570" y="30" className="ps-tag">Appeal</text>
+            <Flight id="ps-to-insp" route="M434 96C500 18 660 16 714 112" still={still} trail="#ffd98a">
+              <rect x="-13" y="-16" width="26" height="32" rx="3" fill="#fff" stroke="#a8364b" strokeWidth="1.4" /><path d="M-7-7h14M-7 0h14M-7 7h9" stroke="#a8364b" strokeWidth="2.4" strokeLinecap="round" />
+            </Flight>
+            <text x="574" y="30" className="ps-tag">Appeal</text>
           </g>
         )}
       </g>

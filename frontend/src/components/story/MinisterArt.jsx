@@ -18,6 +18,9 @@ export const ActArt = () => (
   </svg>
 );
 
+// The four lines the minister writes: where each starts and how long it is. The pen's tip follows them (ministerroute.css mrPen moves through the same points).
+const LINES = [[52, 53, 40], [52, 62, 40], [52, 71, 40], [52, 80, 22]];
+
 export const DeskArt = () => (
   <svg viewBox="0 0 160 130" aria-hidden="true">
     <ellipse cx="80" cy="118" rx="70" ry="6" fill="#000" opacity="0.3" />
@@ -27,9 +30,13 @@ export const DeskArt = () => (
     <path d="M94 38q16-14 30 0z" fill="#2f7d5c" transform="translate(-4 4)" /><path className="mr-beam" d="M92 44 66 86h54l-6-42z" fill="#ffe9a8" opacity="0.16" />
     <rect x="44" y="34" width="56" height="52" rx="4" fill="#fff" />
     <rect x="44" y="34" width="56" height="10" rx="3" fill="#3f6bb5" />
-    <path className="mr-write" d="M52 53h40M52 62h40M52 71h40M52 79h24" stroke="#5b6b94" strokeWidth="3" strokeLinecap="round" fill="none" pathLength="100" />
-    <g className="mr-pen"><path d="m90 76 24-34 10 7-24 34-12 6z" fill="#ffd24d" /><path d="m114 42 4-6 10 7-4 6z" fill="#b0364b" /></g>
+    {LINES.map(([x, y, w], i) => <path key={y} className={`mr-write mr-write-${i + 1}`} d={`M${x} ${y}h${w}`} stroke="#5b6b94" strokeWidth="3" strokeLinecap="round" fill="none" pathLength="100" />)}
     <rect x="18" y="72" width="22" height="14" rx="2" fill="#8f2a3c" /><rect x="20" y="66" width="18" height="6" rx="1.5" fill="#e7edf9" />
+    <g className="mr-pen">
+      <path d="M0 0 3.5-10 12-4z" fill="#f1d3a6" /><path d="M0 0 1.4-4 4.6-1.7z" fill="#1d2742" />
+      <path d="M3.500-10 24-38.500 32.500-32.500 12-4z" fill="#ffd24d" /><path d="M7.800-7 28.200-35.500" stroke="#e0a92b" strokeWidth="2" fill="none" />
+      <path d="M24-38.500 28-44a5.200 5.200 0 0 1 8.500 6L32.500-32.500z" fill="#b0364b" />
+    </g>
   </svg>
 );
 
@@ -54,8 +61,8 @@ export const ParliamentArt = ({ route }) => (
         <circle cx="50" cy="34" r="27" fill="#101b35" />
         <circle cx="50" cy="34" r="21" fill="none" stroke="#34466f" strokeWidth="7" />
         <circle className="mr-clock" cx="50" cy="34" r="21" fill="none" stroke="#e2a93b" strokeWidth="7" pathLength="100" strokeDasharray="100 100" strokeLinecap="round" transform="rotate(-90 50 34)" />
-        <text x="50" y="39" className="mr-40">40</text>
-        <text x="50" y="49" className="mr-days">DAYS</text>
+        <text x="50" y="36.5" className="mr-40">40</text>
+        <text x="50.3" y="45.5" className="mr-days">DAYS</text>
       </g>
     ) : (
       <g className="mr-vote">
@@ -65,7 +72,7 @@ export const ParliamentArt = ({ route }) => (
             <path className="mr-arm" d={`M${x + 5} 46l9-20`} stroke="#3f8f6b" strokeWidth="5" strokeLinecap="round" /><circle className="mr-arm" cx={x + 14} cy="25" r="3.4" fill="#f1c7a2" />
           </g>
         ))}
-        <g className="mr-tick"><circle cx="106" cy="26" r="15" fill="#4fb58b" /><path d="m98 26 6 6 11-12" fill="none" stroke="#fff" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" /></g>
+        <g className="mr-tick"><circle cx="106" cy="26" r="15" fill="#4fb58b" /><path d="M99 26.5l5 5 9.5-10.5" fill="none" stroke="#fff" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" /></g>
       </g>
     )}
   </svg>
@@ -80,6 +87,6 @@ export const LawArt = () => (
     <path d="M140 30c-20-10-42-10-60 4v56c18-12 40-12 60-4z" fill="#eee9da" />
     <path d="M80 34v56" stroke="#c9c1a8" strokeWidth="2" />
     <path d="M30 42q18-6 40 4M30 54q18-6 40 4M30 66q18-6 40 4M90 46q22-10 40-4M90 58q22-10 40-4M90 70q22-10 26-6" stroke="#9aa6c4" strokeWidth="3" fill="none" strokeLinecap="round" />
-    <g className="mr-seal"><circle cx="122" cy="82" r="19" fill="#b0364b" /><circle cx="122" cy="82" r="14" fill="none" stroke="#f0c9cf" strokeWidth="1.5" strokeDasharray="3 3" /><path d="m114 82 6 6 11-12" fill="none" stroke="#fff" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" /></g>
+    <g className="mr-seal"><circle cx="122" cy="82" r="19" fill="#b0364b" /><circle cx="122" cy="82" r="14" fill="none" stroke="#f0c9cf" strokeWidth="1.5" strokeDasharray="3 3" /><path d="M115 82.5l5 5 9.5-10.5" fill="none" stroke="#fff" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" /></g>
   </svg>
 );

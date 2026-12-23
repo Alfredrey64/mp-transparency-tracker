@@ -24,7 +24,7 @@ export function PlanStreet({ why, figures }) {
     <section ref={ref} className="ps" data-go={go} aria-labelledby="h-ps">
       <h2 id="h-ps">Next door wants to build. What happens?</h2>
       <p className="ps-why">{why}</p>
-      <div className="ps-stage"><PlanScene step={st.step} label={`${STEPS[st.step].title}. ${STEPS[st.step].text}`} /></div>
+      <div className="ps-stage"><PlanScene step={st.step} still={still} label={`${STEPS[st.step].title}. ${STEPS[st.step].text}`} /></div>
       <ol className="ps-steps" data-running={st.running && !still ? "1" : undefined}>
         {STEPS.map((s, i) => (
           <li key={s.title}>

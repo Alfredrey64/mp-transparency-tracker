@@ -1,10 +1,10 @@
 /** @jsxImportSource react */
-// The picture at the top of Backbench bills and motions: every private member's bill of the last session as one flow that narrows at each hurdle, for all of them or one
-// kind at a time; then the ballot and the early day motion drawn beside it. Every count is passed in from data/backbench.json by the page.
+// The picture at the top of Backbench bills and motions: every private member's bill of the last session as one flow that sheds a ribbon at each hurdle into the box
+// that counts them, for all of them or one kind at a time; then the ballot and the early day motion drawn beside it. Every count is passed in from data/backbench.json by the page.
 import { useLayoutEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { useGo } from "./useGo";
-import { river } from "../../lib/billRiver";
+import { river, riverStages } from "../../lib/billRiver";
 import { BallotDrum } from "./BallotDrum";
 import "../../billcourse.css";
 
@@ -16,6 +16,8 @@ const BANDS = {
   otherHouse: { colour: "#E58E5A", means: "Passed one House, then ran out of time before both had agreed it." },
   law: { colour: "#FFD36B", means: "Passed both the Commons and the Lords and received Royal Assent." },
 };
+// The boxes, in the order the ribbons reach them.
+const ORDER = ["gone", "second", "first", "later", "otherHouse", "law"];
 const KINDS = [["all", "All bills"], ["ballot", "Ballot"], ["tenMinute", "Ten Minute Rule"], ["presentation", "Presentation"], ["lords", "From the Lords"]];
 const n = (x) => Number(x).toLocaleString("en-GB");
 
@@ -34,70 +36,66 @@ function useWidth() {
   return [ref, width];
 }
 
-// Small lights travelling along a band, more of them the more bills it stands for.
-function Travellers({ d, count, seconds, colour }) {
+// Small lights travelling along a ribbon, more of them the more bills it stands for.
+function Travellers({ d, count, seconds }) {
   return Array.from({ length: count }, (_, i) => (
-    <circle key={i} r="2.6" fill={colour} opacity="0.9">
+    <circle key={i} r="2.4" fill="#fff" opacity="0.8">
       <animateMotion dur={`${seconds}s`} begin={`${-((i * seconds) / count).toFixed(2)}s`} repeatCount="indefinite" path={d} />
     </circle>
   ));
 }
 
-function River({ counts, width, lit, onLit, still }) {
+// Where the hurdles and boxes stand, for a flow across a wide screen or down a narrow one.
+function layout(counts, width) {
   const tall = width < 640;
-  const view = tall ? { w: width, h: 620 } : { w: width, h: 340 };
-  const geo = tall
-    ? river(counts, { length: 620, top: 10, thick: Math.min(190, width * 0.5), floor: width - 8, pad: 40, flip: true, lead: 6, tail: 40 })
-    : river(counts, { length: width, top: 62, thick: 168, floor: 332, pad: 6, tail: 30 });
-  const at = geo.gates;
-  const startThick = geo.lane.thick;
-  const middle = geo.lane.top + geo.lane.end / 2;
-  const lawLine = tall ? `M${middle} 0L${middle} ${at[3]}` : `M0 ${middle}L${at[3]} ${middle}`;
-  const firstLine = tall ? `M${geo.lane.top + startThick / 2} 0V${at[1]}` : `M0 ${geo.lane.top + startThick / 2}H${at[1] - 40}`;
-  const on = (key) => ({ onPointerEnter: (e) => e.pointerType === "mouse" && onLit(key), onPointerLeave: (e) => e.pointerType === "mouse" && onLit(null), onClick: () => onLit(key) });
+  if (tall) {
+    const floor = Math.round(width * 0.46);
+    const thick = Math.min(112, floor * 0.64);
+    const ends = { gone: 62, second: 184, first: 292, later: 392, otherHouse: 492, law: 592 };
+    const wide = (counts.second / Math.max(1, counts.total)) * thick;
+    return { tall, floor, thick, top: 2, ends, gates: [8, Math.max(70, ends.second - wide / 2 - 16), 338, 438, 546], height: 640 };
+  }
+  const thick = Math.min(168, width * 0.17);
+  const ends = Object.fromEntries(ORDER.map((key, i) => [key, ((i + 0.5) * width) / ORDER.length]));
+  const wide = (counts.second / Math.max(1, counts.total)) * thick;
+  return { tall, floor: 336, thick, top: 76, ends, gates: [14, Math.min(width * 0.155, ends.second - wide / 2 - 12), width * 0.5, width * 0.67, width * 0.835], height: 336 };
+}
+
+function River({ counts, shape, width, lit, onLit, still }) {
+  const { tall, floor, thick, top, ends, gates, height } = shape;
+  const geo = river(counts, { gates, ends, top, thick, floor, flip: tall });
+  const stages = riverStages(counts);
+  const pointer = (key) => ({ onPointerEnter: (e) => e.pointerType === "mouse" && onLit(key), onPointerLeave: (e) => e.pointerType === "mouse" && onLit(null), onClick: () => onLit(key) });
+  // the headings above the wide flow: each stands where its count is first true
+  const heads = [[58, stages[0]], [Math.max(190, gates[1]), stages[1]], [gates[2], stages[2]], [ends.law, stages[3]]];
   return (
-    <svg className="pmb-river" data-tall={tall ? "1" : undefined} data-lit={lit ?? undefined} viewBox={`0 0 ${view.w} ${view.h}`} width="100%" height={view.h} role="img" aria-label={geo.stages.map((s) => `${s.title}: ${n(s.n)}`).join(". ")}>
+    <svg className="pmb-river" data-tall={tall ? "1" : undefined} data-lit={lit ?? undefined} viewBox={`0 0 ${width} ${height}`} width="100%" height={height} role="img" aria-label={stages.map((s) => `${s.title}: ${n(s.n)}`).join(". ")}>
       <defs>
-        <linearGradient id="pmbMain" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={tall ? 0 : at[3]} y2={tall ? at[3] : 0}>
-          <stop offset="0" stopColor="#7FA8F0" /><stop offset="0.45" stopColor="#9C93E8" /><stop offset="1" stopColor="#FFD36B" />
+        <linearGradient id="pmbMain" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={tall ? 0 : ends.law} y2={tall ? ends.law : 0}>
+          <stop offset="0" stopColor="#6E98EC" /><stop offset="0.45" stopColor="#9C93E8" /><stop offset="1" stopColor="#FFD36B" />
         </linearGradient>
         {Object.entries(BANDS).map(([key, band]) => (
-          <linearGradient key={key} id={`pmbFall-${key}`} x1="0" y1="0" x2={tall ? 1 : 0} y2={tall ? 0 : 1}>
-            <stop offset="0" stopColor={band.colour} stopOpacity="0.95" /><stop offset="1" stopColor={band.colour} stopOpacity="0.45" />
+          <linearGradient key={key} id={`pmbFall-${key}`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={tall ? floor : 0} y2={tall ? 0 : floor}>
+            <stop offset="0.2" stopColor={band.colour} stopOpacity="0.62" /><stop offset="1" stopColor={band.colour} stopOpacity="1" />
           </linearGradient>
         ))}
       </defs>
-      {geo.stages.map((s, i) => {
-        const anchor = tall ? "end" : i === 0 ? "start" : i === 3 ? "end" : "middle";
-        const x = tall ? view.w - 6 : i === 0 ? 0 : i === 3 ? view.w : at[i];
-        const y = tall ? (i === 0 ? 14 : at[i] - 30) : 16;
-        return (
-          <g key={s.key} className="pmb-gate">
-            {i > 0 && <path d={tall ? `M4 ${at[i]}H${view.w - 4}` : `M${Math.min(at[i], view.w - 1.5)} 46V${geo.lane.top + startThick + 6}`} />}
-            <text className="pmb-gate-title" x={x} y={y} textAnchor={anchor}>{s.title}</text>
-            <text className="pmb-gate-n" x={x} y={y + 25} textAnchor={anchor} data-law={s.key === "law" ? "1" : undefined}>{n(s.n)}</text>
-          </g>
-        );
-      })}
-      {geo.peeled.map((p) => (
-        <path key={p.key} className="pmb-band" data-key={p.key} data-on={lit === p.key ? "1" : undefined} d={p.d} fill={`url(#pmbFall-${p.key})`} {...on(p.key)} />
+      {!tall && heads.map(([x, s], i) => (
+        <g key={s.key} className="pmb-gate" data-law={s.key === "law" ? "1" : undefined}>
+          {i > 0 && i < 3 && <path d={`M${x} 58V${top - 3}`} />}
+          <rect x={x - (i === 0 ? 58 : 72)} y="2" width={i === 0 ? 116 : 144} height="56" rx="14" />
+          <text className="pmb-gate-title" x={x} y="21">{s.title}</text>
+          <text className="pmb-gate-n" x={x} y="49">{n(s.n)}</text>
+        </g>
       ))}
-      {geo.main.map((m) => <path key={m.key} className="pmb-main" data-on={lit === "law" ? "1" : undefined} d={m.d} fill="url(#pmbMain)" {...on("law")} />)}
+      {geo.ribbons.map((r) => (
+        <path key={r.key} className="pmb-band" data-key={r.key} data-on={lit === r.key ? "1" : undefined} d={r.d} fill={`url(#pmbFall-${r.key})`} {...pointer(r.key)} />
+      ))}
+      {geo.main.map((m) => <path key={m.key} className="pmb-main" data-on={lit === "law" ? "1" : undefined} d={m.d} fill="url(#pmbMain)" {...pointer("law")} />)}
       {!still && (
         <g className="pmb-travel" aria-hidden="true">
-          <Travellers d={firstLine} count={6} seconds={2.6} colour="#fff" />
-          {counts.law > 0 && <Travellers d={lawLine} count={3} seconds={5.5} colour="#fff" />}
-          {geo.peeled.map((p) => <Travellers key={p.key} d={p.line} count={Math.max(1, Math.min(10, Math.round(p.n / 18)))} seconds={3.2} colour="#fff" />)}
-        </g>
-      )}
-      {geo.peeled.filter((p) => p.width > 26).map((p) => (
-        <text key={p.key} className="pmb-on" x={tall ? view.w - 34 : p.end.x} y={tall ? p.end.y + 7 : view.h - 26}>{n(p.n)}</text>
-      ))}
-      {counts.law > 0 && (
-        <g className="pmb-seal" transform={`translate(${tall ? middle : at[3]} ${tall ? at[3] : middle})`} {...on("law")}>
-          <circle r="17" className="pmb-halo" />
-          <circle r="11" fill="#FFD36B" />
-          <path d="M-5 0l3.5 3.5L5-4" fill="none" stroke="#3b2a06" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          {geo.main[0] && <Travellers d={geo.main[0].line} count={2} seconds={1.4} />}
+          {geo.ribbons.map((r) => <Travellers key={r.key} d={r.line} count={Math.max(1, Math.min(9, Math.round(r.n / 30)))} seconds={3.4} />)}
         </g>
       )}
     </svg>
@@ -113,17 +111,19 @@ export function BillCourse({ why, byKind, total, lastEnded, ballotNow, motions }
   const reduced = useReducedMotion();
   const still = reduced || (typeof document !== "undefined" && document.documentElement.hasAttribute("data-calm"));
   const counts = kind === "all" ? total : byKind[kind];
-  const chips = [
-    { key: "second", n: counts.second, label: "Stopped at second reading" },
-    { key: "first", n: counts.first, label: "Only introduced" },
-    { key: "gone", n: counts.withdrawn + counts.defeated, label: counts.defeated ? "Withdrawn or voted down" : "Withdrawn" },
-    { key: "later", n: counts.later, label: "Stopped later in the first House" },
-    { key: "otherHouse", n: counts.otherHouse, label: "Fell in the other House" },
-    { key: "law", n: counts.law, label: "Became law" },
-  ];
+  const boxes = {
+    gone: { n: counts.withdrawn + counts.defeated, label: counts.defeated ? "Withdrawn or voted down" : "Withdrawn" },
+    second: { n: counts.second, label: "Stopped at second reading" },
+    first: { n: counts.first, label: "Only introduced" },
+    later: { n: counts.later, label: "Stopped later in the first House" },
+    otherHouse: { n: counts.otherHouse, label: "Fell in the other House" },
+    law: { n: counts.law, label: "Became law" },
+  };
   const lit = over ?? pinned;
-  const shown = chips.find((c) => c.key === lit && c.n > 0);
+  const shown = boxes[lit]?.n > 0 ? lit : null;
   const light = (key, hover) => (hover ? setOver(key) : setPinned(key));
+  const share = (x) => { const pc = Math.round((x / Math.max(1, counts.total)) * 100); return x > 0 && pc === 0 ? "under 1%" : `${pc}%`; };
+  const shape = width > 0 ? layout(counts, width) : null;
   return (
     <section ref={ref} className="pmb" data-go={go} aria-labelledby="h-pmb">
       <h2 id="h-pmb">How far does a backbencher’s bill get?</h2>
@@ -137,19 +137,28 @@ export function BillCourse({ why, byKind, total, lastEnded, ballotNow, motions }
         <p className="pmb-sum" aria-live="polite">
           <b>{n(counts.law)}</b> of <b>{n(counts.total)}</b> became law in the last session{lastEnded ? `, which ended on ${lastEnded}` : ""}.
         </p>
-        <div className="pmb-flow" ref={box}>
-          {width > 0 && <River key={`${kind}-${width < 640}`} counts={counts} width={width} lit={lit} still={still} onLit={(key) => { setOver(key); }} />}
+        {shape?.tall && (
+          <ol className="pmb-strip">
+            {riverStages(counts).map((st) => <li key={st.key} data-law={st.key === "law" ? "1" : undefined}><b>{n(st.n)}</b><span>{st.title}</span></li>)}
+          </ol>
+        )}
+        <div className="pmb-flow" data-tall={shape?.tall ? "1" : undefined} ref={box}>
+          {shape && <River key={`${kind}-${shape.tall}`} counts={counts} shape={shape} width={width} lit={shown} still={still} onLit={setOver} />}
+          <ul className="pmb-ends">
+            {ORDER.map((key, i) => {
+              const b = boxes[key];
+              const tallAt = shape?.tall ? { left: shape.floor, top: shape.ends[key] - Math.max(72, (b.n / Math.max(1, counts.total)) * shape.thick) / 2, height: Math.max(72, (b.n / Math.max(1, counts.total)) * shape.thick) } : undefined;
+              return (
+                <li key={key} style={{ "--c": BANDS[key].colour, "--i": i, ...tallAt }}>
+                  <button type="button" disabled={!b.n} aria-pressed={pinned === key} onClick={() => light(pinned === key ? null : key)} onPointerEnter={(e) => e.pointerType === "mouse" && light(key, true)} onPointerLeave={(e) => e.pointerType === "mouse" && light(null, true)}>
+                    <b>{n(b.n)}</b><span>{b.label}</span><i>{share(b.n)}</i>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         </div>
-        <ul className="pmb-ends">
-          {chips.filter((c) => c.n > 0).map((c) => (
-            <li key={c.key}>
-              <button type="button" style={{ "--c": BANDS[c.key].colour }} aria-pressed={pinned === c.key} onClick={() => light(pinned === c.key ? null : c.key)} onPointerEnter={(e) => e.pointerType === "mouse" && light(c.key, true)} onPointerLeave={(e) => e.pointerType === "mouse" && light(null, true)}>
-                <b>{n(c.n)}</b><span>{c.label}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        <p className="pmb-means" aria-live="polite">{shown ? BANDS[shown.key].means : "The thicker the band, the more bills. Press a group to pick it out. Every bill falls if it has not passed when the session ends."}</p>
+        <p className="pmb-means" aria-live="polite">{shown ? BANDS[shown].means : "The thicker the ribbon, the more bills. Press a box to pick it out. Every bill falls if it has not passed when the session ends."}</p>
       </div>
 
       <div className="pmb-pair">

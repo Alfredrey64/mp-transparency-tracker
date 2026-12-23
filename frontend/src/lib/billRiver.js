@@ -1,5 +1,5 @@
-// The shape of the flow on Backbench bills and motions: a band as thick as the number of bills, narrowing at each hurdle as the bills that stopped there peel away.
-// Worked out in "along" (the way the flow runs) and "across" numbers, then turned on its side for a phone, so both are one drawing.
+// The shape of the flow on Backbench bills and motions: a band as thick as the number of bills, shedding ribbons at each hurdle, each of which turns into the box that
+// counts those bills. Worked out in "along" (the way the flow runs) and "across" numbers, then turned on its side for a phone, so both are one drawing.
 
 // What happened to the bills, as the bands that leave the flow and the hurdle each one falls at. Withdrawn and voted-down bills leave first: the list does not say
 // at which stage that happened, so they are not shown as falling at any one hurdle.
@@ -23,62 +23,47 @@ export function riverStages(c) {
   ];
 }
 
-const curve = (a, b) => {
-  const mid = (a[0] + b[0]) / 2;
-  return [[mid, a[1]], [mid, b[1]], b];
-};
-
-// Turns points in (along, across) into an SVG path. `flip` swaps the two for a flow that runs downwards.
-const draw = (parts, flip) => parts.map(([cmd, ...pts]) => cmd + pts.map(([u, v]) => (flip ? `${v} ${u}` : `${u} ${v}`)).join(" ")).join("") + "Z";
-
 /*
-  length: how far the flow runs. top: where the band's near edge sits across. thick: the band's thickness for every bill. floor: where peeled bands finish across.
-  Returns the gates (where each hurdle stands), the surviving band's pieces and each peeled band with the middle line bills travel along.
+  gates: how far along the flow runs before [the first ribbon, second reading, the later stages, the other House, becoming law] turn off it. ends: where along each
+  ribbon's box is. top: the near edge of the band. thick: its thickness for every bill. floor: where the boxes begin, across. flip swaps the two for a flow that runs down.
+  A ribbon is never thinner than `least`, so that a handful of bills can still be seen; the band is the sum of its ribbons, so they always fit it exactly.
 */
-export function river(counts, { length, top, thick, floor, pad = 0, flip = false, lead = -40, tail = 0 }) {
-  const stages = riverStages(counts);
-  const size = (n) => (n > 0 ? Math.max(2.5, (n / Math.max(1, counts.total)) * thick) : 0);
-  const run = length - 2 * pad - tail;
-  const gates = [pad, pad + run * 0.25, pad + run * 0.58, pad + run];
+export function river(counts, { gates, ends, top, thick, floor, flip = false, least = 7 }) {
+  const size = (n) => (n > 0 ? Math.max(least, (n / Math.max(1, counts.total)) * thick) : 0);
   const drops = riverDrops(counts);
+  const lawSize = size(counts.law);
+  let width = lawSize + drops.reduce((sum, d) => sum + size(d.n), 0);
+  const whole = width;
+  const at = (u, v) => (flip ? `${v.toFixed(1)} ${u.toFixed(1)}` : `${u.toFixed(1)} ${v.toFixed(1)}`);
+  // a ribbon leaves the band going along and arrives at its box going across; its edge nearest the band's near edge goes round the far side, so ribbons never cross
+  const turn = (start, across, w, end) => {
+    const far = end + w / 2, near = end - w / 2, low = across + w, mid = across + w / 2;
+    const d = `M${at(start, across)}C${at(start + (far - start) * 0.62, across)} ${at(far, across + (floor - across) * 0.38)} ${at(far, floor)}L${at(near, floor)}C${at(near, low + (floor - low) * 0.38)} ${at(start + (near - start) * 0.62, low)} ${at(start, low)}Z`;
+    const line = `M${at(start, mid)}C${at(start + (end - start) * 0.62, mid)} ${at(end, mid + (floor - mid) * 0.38)} ${at(end, floor)}`;
+    return { d, line };
+  };
+  const run = (from, to, w) => `M${at(from, top)}L${at(to + 0.6, top)}L${at(to + 0.6, top + w)}L${at(from, top + w)}Z`;
   const main = [];
-  const peeled = [];
+  const ribbons = [];
   let along = 0;
-  let width = size(counts.total);
-  let left = counts.total;
   [0, 1, 2, 3].forEach((hurdle) => {
+    const to = gates[hurdle];
+    if (to > along && width > 0) main.push({ key: `run-${hurdle}`, d: run(along, to, width), line: `M${at(along, top + width / 2)}L${at(to, top + width / 2)}` });
+    along = to;
     const here = drops.filter((d) => d.at === hurdle);
-    // the band runs level up to this hurdle
-    const at = hurdle === 0 ? gates[0] : gates[hurdle] + lead;
-    main.push({ key: `run-${hurdle}`, stage: Math.max(0, hurdle - 1), from: along, to: at, width, d: draw([["M", [along, top]], ["L", [at, top]], ["L", [at, top + width]], ["L", [along, top + width]]], flip) });
-    along = at;
-    if (!here.length) return;
-    // then the ones that stopped here leave from the far edge, the last of them from the outermost part
+    const after = width - here.reduce((sum, d) => sum + size(d.n), 0);
     let taken = 0;
-    const out = here.reduce((n, d) => n + d.n, 0);
-    const after = size(left - out);
-    here.forEach((d, i) => {
+    // listed nearest the band's near edge first
+    here.forEach((d) => {
       const w = size(d.n);
-      const from = top + after + taken;
+      ribbons.push({ ...d, width: w, ...turn(to, top + after + taken, w, ends[d.key]) });
       taken += w;
-      const reach = Math.min(run * 0.17, length - along - 4);
-      const end = along + reach - i * Math.min(26, reach / 6);
-      const a = [along, from];
-      const b = [end, floor];
-      const c = [end - w * 0.9, floor];
-      const e = [along, from + w];
-      const near = curve(a, b);
-      const far = curve(e, c);
-      peeled.push({
-        ...d, width: w,
-        d: draw([["M", a], ["C", ...near], ["L", c], ["C", far[1], far[0], e]], flip),
-        line: draw([["M", [along, from + w / 2]], ["C", ...curve([along, from + w / 2], [end - w * 0.45, floor])]], flip).slice(0, -1),
-        end: flip ? { x: floor, y: end - w * 0.45 } : { x: end - w * 0.45, y: floor },
-      });
     });
     width = after;
-    left -= out;
   });
-  if (gates[3] > along) main.push({ key: "run-end", stage: 3, from: along, to: gates[3], width, d: draw([["M", [along, top]], ["L", [gates[3], top]], ["L", [gates[3], top + width]], ["L", [along, top + width]]], flip) });
-  return { stages, gates, main: main.filter((m) => m.to > m.from && m.width > 0), peeled, lane: { top, thick: size(counts.total), end: width } };
+  if (counts.law > 0) {
+    if (gates[4] > along) main.push({ key: "run-law", d: run(along, gates[4], width), line: `M${at(along, top + width / 2)}L${at(gates[4], top + width / 2)}` });
+    ribbons.push({ key: "law", n: counts.law, width: lawSize, ...turn(gates[4], top, lawSize, ends.law) });
+  }
+  return { main, ribbons, size, whole };
 }

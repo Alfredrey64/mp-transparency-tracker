@@ -51,7 +51,9 @@
 .vx-stages li[data-on="1"] .vx-bar { animation: vxRise 0.8s var(--ease-out) calc(var(--s) * 120ms) both; }
 .vx-stages li[data-on="1"] .vx-rosette { animation: vxPop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) 1.2s both; }
 .vx-stages li[data-on="1"] .vx-seat { animation: vxFade 0.3s ease calc(var(--at) * 1.1s) both; }
-.vx-stages li[data-on="1"] .vx-ping { animation: vxPing 1.3s ease-out 1.2s 2; }
+/* the seat lights, and starts to ring, only once every one of the 650 is in place (the last arrives at 1.4s) */
+.vx-stages li[data-on="1"] .vx-mine { animation: vxPop 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) 1.5s both; transform-box: fill-box; transform-origin: center; }
+.vx-stages li[data-on="1"] .vx-ping { animation: vxPing 1.3s ease-out 1.85s 2 backwards; }
 @keyframes vxDraw { from { stroke-dashoffset: 5.2; } }
 @keyframes vxPencil { 0% { opacity: 0; transform: translate(96px, 74px); } 20% { opacity: 1; transform: translate(72px, 66px); } 36% { opacity: 1; transform: translate(80px, 73px); } 54% { opacity: 1; transform: translate(80px, 66px); } 76% { opacity: 1; transform: translate(72px, 73px); } 100% { opacity: 0; transform: translate(92px, 84px); } }
 /* the paper leaves the booth, and a fresh one is there by the time the turn ends */
@@ -62,7 +64,7 @@
 @keyframes vxFade { from { opacity: 0; } }
 @keyframes vxRise { from { transform: scaleY(0); } }
 @keyframes vxPop { from { opacity: 0; transform: scale(0.2); } }
-@keyframes vxPing { from { opacity: 0.9; transform: scale(0.4); } to { opacity: 0; transform: scale(2.1); } }
+@keyframes vxPing { 0% { opacity: 0; transform: scale(0.4); } 8% { opacity: 0.9; } 100% { opacity: 0; transform: scale(2.1); } }
 /* the four systems */
 .vx-demos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; color: var(--c-ink); }
 .vx-demo { display: grid; grid-template-rows: auto auto 1fr auto auto auto; gap: 10px; min-width: 0; padding: 18px 18px 16px; border-radius: 20px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-top: 5px solid var(--sc); box-shadow: var(--shadow-1); }

@@ -18,7 +18,9 @@
 .ps-leaves { animation: psSway 4s ease-in-out calc(var(--i) * -1.3s) infinite alternate; }
 .ps-flag { animation: psWave 1.6s ease-in-out infinite; transform-origin: 541px 58px; }
 .ps-window { fill: #ffe3a1; }
-.ps-plan path { fill: rgba(255, 216, 77, 0.16); stroke: #ffd84d; stroke-width: 2.5; stroke-dasharray: 6 5; animation: psDash 1.2s linear infinite; }
+.ps-plan path { fill: none; stroke: #ffd84d; stroke-width: 2.6; }
+/* only the tint breathes: the dashes hold still */
+.ps-plan .ps-ghost { fill: #ffd84d; fill-opacity: 0.18; stroke: none; animation: psBreathe 2.4s ease-in-out infinite; }
 .ps-plan { transition: opacity 0.4s; }
 .ps-built { opacity: 0; transform: scaleY(0.05); transform-origin: 359px 250px; transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.2s; }
 .ps-scene[data-step="2"] .ps-built { opacity: 1; transform: none; transition-delay: 0.45s; }
@@ -34,19 +36,23 @@
 .ps-scene[data-step="3"] .ps-pane { fill: #ffe3a1; }
 .ps-badge { transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); transform-origin: 714px 112px; }
 .ps-scene[data-step="3"] .ps-badge { transform: scale(1.18); }
-.ps-names text { font: 700 13px "Public Sans", system-ui, sans-serif; fill: #e6ebfa; text-anchor: middle; }
-.ps-trail { fill: none; stroke: #fff; stroke-width: 2.5; stroke-dasharray: 3 9; stroke-linecap: round; opacity: 0.75; animation: psDash 0.8s linear infinite; }
+.ps-names rect { fill: #fff; fill-opacity: 0.94; transition: fill 0.5s; }
+.ps-names text { font: 800 13px "Figures", "Public Sans", system-ui, sans-serif; fill: #1b2350; text-anchor: middle; }
+.ps-names g[data-lit] rect { fill: #ffd98a; fill-opacity: 1; }
+/* on a phone the view is a close-up: a name it would cut in half is left out */
+.ps-names g[data-off] { display: none; }
 .ps-walk-in, .ps-arrive { animation: psArrive 0.8s cubic-bezier(0.3, 1.1, 0.5, 1) var(--d, 0s) both; }
-.ps-bubble { animation: psPop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) var(--d) both; transform-box: fill-box; transform-origin: bottom center; }
+.ps-bubble { animation: psPop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) var(--d) both; }
+.ps-mouth { animation: psTalk 0.5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
 .ps-say { animation: psSay 1.1s ease-in-out calc(var(--k) * 0.18s) infinite; }
 .ps-stamp { animation: psStamp 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) 0.2s both; transform-origin: 386px 108px; }
 .ps-word { font: 800 30px "Public Sans", system-ui, sans-serif; fill: #fff; text-anchor: middle; }
 .ps-confetti rect { animation: psFall 1.8s ease-in calc(0.6s + var(--i) * 0.14s) infinite; opacity: 0; transform-box: fill-box; transform-origin: center; }
-.ps-appeal { fill: none; stroke: #ffd98a; stroke-width: 3.5; stroke-dasharray: 9 8; animation: psDash 1s linear infinite; }
 .ps-tag { font: 800 17px "Public Sans", system-ui, sans-serif; fill: #ffd98a; text-anchor: middle; }
 @keyframes psPop { from { opacity: 0; transform: scale(0.4); } }
 @keyframes psStamp { from { opacity: 0; transform: scale(2.4); } }
-@keyframes psDash { to { stroke-dashoffset: -24; } }
+@keyframes psBreathe { 50% { fill-opacity: 0.34; } }
+@keyframes psTalk { from { transform: scaleY(0.35); } to { transform: scaleY(1.15); } }
 @keyframes psTwinkle { 50% { opacity: 0.2; } }
 @keyframes psDrift { from { transform: translateX(-16px); } to { transform: translateX(22px); } }
 @keyframes psSway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }

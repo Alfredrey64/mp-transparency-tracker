@@ -83,7 +83,7 @@ function Influence({ x, y, len, rot = 0, d, label, sub, start, still }) {
   return (
     <g className="ttm-infl" style={{ "--d": d }}>
       <g transform={`translate(${x} ${y}) rotate(${rot})`}>
-        <path className="ttm-shaft" d={`M 0 0 H ${len - 12}`} stroke="#9C6B30" strokeWidth="5" strokeDasharray="3 10" strokeLinecap="round" fill="none" />
+        <path className="ttm-shaft" d={`M 0 0 H ${len - 12}`} stroke="#9C6B30" strokeWidth="5" strokeDasharray="3 8" strokeLinecap="round" fill="none" />
         <g transform={`translate(${len - 2} 0)`}>
           <path className="ttm-head" d="M -15 -13 L 0 0 L -15 13" fill="none" stroke="#9C6B30" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
         </g>
