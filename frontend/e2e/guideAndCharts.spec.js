@@ -5,9 +5,8 @@ import { test, expect } from "@playwright/test";
 
 test("the guide asks questions, then marks where you are on the route", async ({ page }) => {
   await page.goto("/getThingsDone");
-  await expect(page.getByRole("heading", { name: "What do you need help with?" })).toBeVisible();
-  await page.getByRole("button", { name: /A council service/ }).click();
-  await expect(page.getByRole("heading", { name: "Where do you live?" })).toBeFocused();
+  await page.getByRole("button", { name: /Complain about my council/ }).click();
+  await expect(page.getByRole("heading", { name: "Where do you live?" })).toBeVisible();
   await page.getByRole("button", { name: /^England/ }).click();
   await page.getByRole("button", { name: /Anything else the council does/ }).click();
   await page.getByRole("button", { name: /complained to the service/ }).click();
@@ -18,18 +17,17 @@ test("the guide asks questions, then marks where you are on the route", async ({
   // An earlier answer can be changed from the trail.
   await page.getByRole("button", { name: /Where do you live\? England/ }).click();
   await expect(page.getByRole("heading", { name: "Where do you live?" })).toBeVisible();
-  await page.getByRole("button", { name: "Start" }).click();
-  await expect(page.getByRole("heading", { name: "What do you need help with?" })).toBeVisible();
+  await page.getByRole("button", { name: "Start", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Where do you live?" })).toBeVisible();
 });
 
 test("the guide's information request route can start from any step", async ({ page }) => {
-  await page.goto("/getThingsDone");
-  await page.getByRole("button", { name: /information from a public body/ }).click();
+  await page.goto("/getThingsDone/information");
   await page.getByRole("button", { name: /They refused or I disagree/ }).click();
   await expect(page.locator(".gf-step[data-state='now'] b")).toHaveText("If you are unhappy, ask for an internal review");
   await expect(page.locator(".gf-step[data-state='done']")).toHaveCount(3);
   await page.getByRole("button", { name: "Read the full guide for this" }).click();
-  await expect(page.locator("#st-h-5")).toBeInViewport();
+  await expect(page.locator("#st-h-1")).toBeInViewport();
 });
 
 test("the council budget page is a ring chart whose slices open", async ({ page }) => {

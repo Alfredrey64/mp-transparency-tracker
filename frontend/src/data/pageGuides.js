@@ -562,9 +562,9 @@ export const PAGE_GUIDES = {
     notShown: "Every measure in Budget 2026, and what any change will cost you personally. The Treasury's documents list every decision.",
   },
   getThingsDone: {
-    what: "Who to contact for a problem with a council, the NHS, a government department or the police, and how to ask a public body for information and appeal a refusal.",
-    why: "Most complaints are settled by the body involved if you go to the right place in the right order, and almost every route has a time limit.",
-    notShown: "Scotland, Wales and Northern Ireland, which have their own ombudsmen, and complaints about private companies, which go to regulators and other ombudsmen.",
+    what: "Pick what you want to do: complain about a council, the NHS, a government department or the police, get information from a public body, or reply to an open consultation. Each shows its own steps, time limits and figures.",
+    why: "Most complaints are settled if you go to the right place in the right order, almost every route has a time limit, and a consultation only counts if you see it before it closes.",
+    notShown: "Scotland, Wales and Northern Ireland, which have their own ombudsmen, complaints about private companies, and whether a council is good overall.",
   },
   inquiries: {
     what: "Why eight well-known inquiries began (Southport, Post Office Horizon, Covid-19, Thirlwall, Infected Blood, Grenfell, child sexual abuse, Iraq), what each found and what followed, and how inquiries work.",
@@ -645,16 +645,6 @@ export const PAGE_GUIDES = {
     what: "The National Audit Office's reports from the last year, by department and topic, and the Public Accounts Committee's reports with the government's replies.",
     why: "Public money is only as well spent as it is checked, and these reports are the evidence MPs use to question ministers about it.",
     notShown: "What each report found in detail, the sums involved, or any judgement of a department.",
-  },
-  councilComplaints: {
-    what: "How complaints about each council in England were decided by the Local Government and Social Care Ombudsman last year, with the average for similar councils.",
-    why: "When a council cannot settle a complaint, these figures are the public record of how often it was found at fault and how it responded.",
-    notShown: "Scottish, Welsh and Northern Irish councils, complaints that never reached the Ombudsman, or whether a council is good overall.",
-  },
-  consultations: {
-    what: "Every consultation open now on GOV.UK, soonest to close first, with its closing day and the department running it.",
-    why: "A consultation is one of the few times the public is asked, in writing, before a rule changes, and it only counts if people see it before the closing day.",
-    notShown: "What each proposal would do in detail, how many people have replied, or whether the department will change its plan.",
   },
   nearYou: {
     what: "Schools within three miles of a postcode with their latest Ofsted result, and the three nearest NHS trusts with their latest four-hour A&E figures.",

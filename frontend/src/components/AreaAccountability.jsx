@@ -29,7 +29,7 @@ export function ComplaintsCard({ council, county, i }) {
       {!data ? <p className="ma-sub">Loading the Ombudsman's figures...</p> : (
         <>
           {ids.filter((id) => data.councils[id]).map((id) => <Line key={id} c={data.councils[id]} year={data.year} />)}
-          <a className="ma-link" href="#/councilComplaints">All the figures, and how to read them fairly</a>
+          <a className="ma-link" href="#/getThingsDone/council">All the figures, and how to read them fairly</a>
         </>
       )}
     </Card>

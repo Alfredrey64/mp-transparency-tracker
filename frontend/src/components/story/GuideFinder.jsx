@@ -33,7 +33,7 @@ function Route({ steps, here, colour }) {
 }
 
 function Answer({ answer, here, onAgain }) {
-  const jump = () => document.getElementById(`st-h-${answer.chapter}`)?.scrollIntoView({ behavior: glide(), block: "start" });
+  const jump = () => document.getElementById("st-h-1")?.scrollIntoView({ behavior: glide(), block: "start" });
   return (
     <div className="gf-answer" style={{ "--gc": answer.colour }}>
       <p className="gf-lead">{answer.lead}</p>
@@ -57,8 +57,9 @@ function Answer({ answer, here, onAgain }) {
   );
 }
 
-export default function GuideFinder() {
-  const [picks, setPicks] = useState([]);
+// `start` is the answers already given (the topic picked from the cards above), which "Start again" goes back to.
+export default function GuideFinder({ start = [] }) {
+  const [picks, setPicks] = useState(start);
   const [dir, setDir] = useState(1);
   const ready = useRef(false);
   useEffect(() => { ready.current = true; }, []);
@@ -66,7 +67,7 @@ export default function GuideFinder() {
   const heading = useCallback((node) => { if (node && ready.current) node.focus({ preventScroll: true }); }, []);
   const { node, answer, here } = walk(picks);
   // The row of answers so far changes when the new question arrives, not the moment one is pressed: added above the old question while it was still leaving, it pushed it down.
-  const [shown, setShown] = useState([]);
+  const [shown, setShown] = useState(start);
   const { trail } = walk(shown);
   const question = node ? QUESTIONS[node] : null;
   const colour = answer?.colour;
@@ -85,11 +86,11 @@ export default function GuideFinder() {
         </div>
       </div>
 
-      {trail.length > 0 && (
+      {trail.length > start.length && (
         <ol className="gf-trail" aria-label="Your answers so far">
-          <li><button type="button" onClick={() => back(0)}>Start</button></li>
-          {trail.map((t, i) => (
-            <li key={t.id}><button type="button" onClick={() => back(i)} aria-label={`${t.q} ${t.option.label}. Change this answer.`}><span aria-hidden="true">{t.option.label}</span></button></li>
+          <li><button type="button" onClick={() => back(start.length)}>Start</button></li>
+          {trail.slice(start.length).map((t, i) => (
+            <li key={t.id}><button type="button" onClick={() => back(i + start.length)} aria-label={`${t.q} ${t.option.label}. Change this answer.`}><span aria-hidden="true">{t.option.label}</span></button></li>
           ))}
         </ol>
       )}
@@ -104,7 +105,7 @@ export default function GuideFinder() {
           >
             {question ? (
               <>
-                <p className="gf-step-tag"><i aria-hidden="true">{picks.length + 1}</i>Question {picks.length + 1}</p>
+                <p className="gf-step-tag"><i aria-hidden="true">{picks.length - start.length + 1}</i>Question {picks.length - start.length + 1}</p>
                 <h3 ref={heading} tabIndex={-1} className="gf-q">{question.q}</h3>
                 {question.hint && <p className="gf-hint">{question.hint}</p>}
                 <ul className="gf-options" data-n={question.options.length}>
@@ -125,13 +126,13 @@ export default function GuideFinder() {
             ) : (
               <>
                 <h3 ref={heading} tabIndex={-1} className="gf-q gf-q-answer">{answer.title}</h3>
-                <Answer answer={answer} here={here} onAgain={() => back(0)} />
+                <Answer answer={answer} here={here} onAgain={() => back(start.length)} />
               </>
             )}
           </motion.div>
         </AnimatePresence>
       </div>
-      {picks.length > 0 && question && <button type="button" className="gf-back" onClick={() => back(picks.length - 1)}>Back</button>}
+      {picks.length > start.length && question && <button type="button" className="gf-back" onClick={() => back(picks.length - 1)}>Back</button>}
     </section>
   );
 }

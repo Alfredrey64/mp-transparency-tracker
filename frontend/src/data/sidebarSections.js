@@ -6,12 +6,11 @@ import {
   IconQuestion, IconGavel, IconRankings, IconDarkMoney, IconCurtain, IconThinkTank, IconDoor, IconRegister,
   IconSearch, IconBook, IconChartBars, IconTopic, IconRoute, IconSplit, IconHexMap, IconCouncil,
   IconTaxes, IconCalculator, IconRates, IconMigration, IconMap, IconAsk, IconDeprivation, IconSwing, IconSeatCompare, IconFactory, IconTrend, IconBasket, IconBriefcase, IconLedger, IconPopulation, IconHeartbeat, IconBallot, IconCalendar, IconHouse, IconGlobe, IconLeaf, IconCompareTime, IconShield, IconLordsVote, IconCouncillor, IconFeed, IconNews, IconPinHome, IconWhoStands, IconCompareAreas, IconAbout, IconMail,
-  IconBills, IconMethodology, IconComplaint, IconPin,
+  IconBills, IconMethodology, IconPin,
 } from "../components/icons";
 import {
   IconContract, IconHospital, IconPeerage, IconElectionSpend, IconForeignAgent, IconMayor, IconCouncilBudget, IconPolice, IconPlanning, IconCivilService, IconCourt, IconCrown, IconAudit,
-  IconJustice, IconWater, IconPoll, IconAid, IconWheat, IconFlood, IconSignal, IconBudget, IconSignpost, IconInquiry, IconDepartments, IconConsultation,
-} from "../components/newIcons";
+  IconJustice, IconWater, IconPoll, IconAid, IconWheat, IconFlood, IconSignal, IconBudget, IconSignpost, IconInquiry, IconDepartments, } from "../components/newIcons";
 import { HEADING_BY_SECTION } from "./menuGroups";
 
 // Lives outside both Sidebar.jsx and shared.jsx specifically so neither has
@@ -83,10 +82,8 @@ export const SECTIONS = [
       { key: "compareSeats", label: "Compare constituencies", icon: IconSeatCompare, hint: "Two seats side by side", aka: ["compare seats", "compare constituencies", "versus"] },
       { key: "compareCouncils", label: "Compare councils", icon: IconCompareAreas, hint: "Two areas side by side", essential: true, aka: ["compare areas", "compare places", "compare councils", "compare towns", "compare cities", "compare my area", "versus", "council tax", "who runs", "deprivation"] },
       { key: "petitions", label: "Petitions", icon: IconPetition, hint: "Ask Parliament to act", essential: true },
-      { key: "getThingsDone", label: "How to get something done", icon: IconSignpost, hint: "Who to contact, how to complain, and how to ask for information", essential: true, aka: ["complain", "complaint", "ombudsman", "foi", "freedom of information", "who do i contact", "how do i complain", "iopc", "police complaint", "council complaint", "nhs complaint", "ico", "request information", "whatdotheyknow", "contact my mp", "write to my mp", "contact a minister", "freedom of information", "foi"] },
+      { key: "getThingsDone", label: "How to get something done", icon: IconSignpost, hint: "Complain, see your council's record, get information or have your say", essential: true, aka: ["complain", "complaint", "ombudsman", "foi", "freedom of information", "who do i contact", "how do i complain", "iopc", "police complaint", "council complaint", "nhs complaint", "ico", "request information", "whatdotheyknow", "contact my mp", "write to my mp", "contact a minister", "lgo", "complaints about councils", "upheld complaints", "council complaints", "social care complaints", "consultation", "consultations", "have your say", "respond", "reply to government", "call for evidence", "open consultation", "gov.uk consultation", "proposed rules", "how councils handle complaints", "have your say on new rules"] },
       { key: "mayors", label: "Mayors and regional authorities", icon: IconMayor, hint: "England's elected regional leaders", aka: ["combined authorities", "metro mayors", "devolution"] },
-      { key: "councilComplaints", label: "How councils handle complaints", icon: IconComplaint, hint: "How often the Ombudsman found a council at fault", aka: ["ombudsman", "lgo", "complaints about councils", "upheld complaints", "council complaints", "social care complaints"] },
-      { key: "consultations", label: "Have your say on new rules", icon: IconConsultation, hint: "Open government consultations and when they close", aka: ["consultation", "consultations", "have your say", "respond", "reply to government", "call for evidence", "open consultation", "gov.uk consultation", "proposed rules"] },
       { key: "nearYou", label: "Schools and A&E near you", icon: IconPin, hint: "Ofsted results and four-hour A&E figures for your postcode", aka: ["schools near me", "ofsted", "a and e", "accident and emergency", "hospital near me", "nhs trust", "school ratings", "report card", "postcode"] },
       { key: "councilSpending", label: "Council budgets", icon: IconCouncilBudget, hint: "Where your council spends", aka: ["council spending", "section 114", "social care spending"] },
       { key: "policeCommissioners", label: "Police and crime commissioners", icon: IconPolice, hint: "Who answers for your police force", aka: ["pcc", "police commissioner"] },
@@ -304,7 +301,7 @@ export const HUBS = [
   { key: "seat", label: "Your constituency", hint: "Your seat, and close contests", pages: [["constituency", "Your constituency"], ["marginals", "Marginal seats"], ["compareSeats", "Compare seats"]] },
   { key: "council", label: "Your council", hint: "Who runs it, your councillors, and how it compares", pages: [["councils", "Your council"], ["councillors", "Your councillors"], ["compareCouncils", "Compare councils"], ["councilSpending", "Budgets"]] },
   { key: "localpower", label: "Local power", hint: "Mayors, police commissioners and planning", pages: [["mayors", "Mayors"], ["policeCommissioners", "Police commissioners"], ["planning", "Planning"]] },
-  { key: "takeaction", label: "Get things done", hint: "Who to contact, how to complain, how councils handle complaints, how to start a petition, and open consultations", pages: [["getThingsDone", "How to get something done"], ["petitions", "Petitions"], ["councilComplaints", "Council complaints"], ["consultations", "Have your say"]] },
+  { key: "takeaction", label: "Get things done", hint: "A guided page for complaints, information and consultations, and how to start a petition", pages: [["getThingsDone", "How to get something done"], ["petitions", "Petitions"]] },
   { key: "yourvote", label: "Your vote", hint: "How to vote, and who is on your ballot", pages: [["howtovote", "How to vote"], ["myBallot", "Who is on my ballot"]] },
   // Elections
   { key: "results", label: "Election results", hint: "General, by- and local elections, and the polls", pages: [["generalElection", "General elections"], ["byElections", "By-elections"], ["localElections", "Local elections"], ["polling", "Polls explained"]] },

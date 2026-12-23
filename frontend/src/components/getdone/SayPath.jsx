@@ -1,8 +1,7 @@
 /** @jsxImportSource react */
-import ExplainerPage from "../story/ExplainerPage";
+import { ExplainerBody } from "../story/ExplainerPage";
 import Loading from "../Loading";
 import { LoadFailedNote } from "../LoadFailedNote";
-import { IconConsultation } from "../newIcons";
 import { IconBook, IconCouncil, IconSearch, IconGavel } from "../icons";
 import { Hero } from "../story/Vivid";
 import ConsultationBrowser from "../story/ConsultationBrowser";
@@ -11,17 +10,8 @@ import { consultations } from "../../lib/dataFiles";
 import { closingCounts } from "../../lib/consultationView";
 import { dateLong } from "../../lib/upcoming";
 
-// Before a government changes a rule it often asks the public what they think. This page lists the consultations that are open now on GOV.UK (data/consultations.json,
+// Before a government changes a rule it often asks the public what they think. "Have a say on a new rule" on How to get something done lists the consultations that are open now on GOV.UK (data/consultations.json,
 // fetch-consultations.js, refreshed daily), each with its closing day, and says how to take part. It reports what GOV.UK lists and does not judge any proposal.
-
-const HEAD = {
-  kicker: "Get things done",
-  title: "Have your say on new rules",
-  subtitle: "Before changing a rule, a government department will often ask the public what it thinks. Anyone can reply. This page lists every consultation open now, soonest to close first, so you can find one that affects you before the day passes.",
-  icon: IconConsultation,
-  look: "vivid",
-  narrow: true,
-};
 
 const n = (v) => Number(v ?? 0).toLocaleString("en-GB");
 
@@ -73,7 +63,7 @@ function build(data) {
           { title: "Say who you are and why you care", text: "A line on how the proposal affects you, your work or your area is more useful than a general view.", colour: "#7B5BD6" },
           { title: "Give a reason and, if you can, an example", text: "A reason or a real case helps more than a position on its own.", colour: "#C88A1E" },
         ] },
-        { node: <p className="st-note"><a href="#/getThingsDone">How to get something done</a> · <a href="#/petitions">Petitions</a> · <a href="#/myArea">Your area</a></p> },
+        { node: <p className="st-note"><a href="#/petitions">Petitions</a> · <a href="#/myArea">Your area</a></p> },
       ],
     },
   ];
@@ -97,12 +87,11 @@ function build(data) {
   };
 }
 
-export default function Consultations() {
+export default function SayPath() {
   const file = useDataFile(consultations);
-  if (!file.data) return <ExplainerPage {...HEAD} chapters={[]} lead={file.failed ? <LoadFailedNote item="the consultations" /> : <Loading />} />;
+  if (!file.data) return file.failed ? <LoadFailedNote item="the consultations" /> : <Loading />;
   return (
-    <ExplainerPage
-      {...HEAD}
+    <ExplainerBody
       {...build(file.data)}
       sources={[
         { label: "GOV.UK: open consultations", url: "https://www.gov.uk/search/policy-papers-and-consultations?content_store_document_type%5B%5D=open_consultations", note: "Every open consultation, with how to reply. Read from GOV.UK's search each day." },

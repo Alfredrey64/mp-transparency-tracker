@@ -1,30 +1,20 @@
 /** @jsxImportSource react */
-import ExplainerPage from "../story/ExplainerPage";
+import { ExplainerBody } from "../story/ExplainerPage";
 import Loading from "../Loading";
 import { LoadFailedNote } from "../LoadFailedNote";
-import { IconComplaint, IconCouncil, IconDoor, IconSearch, IconCalendar } from "../icons";
-import { Hero } from "../story/Vivid";
+import GuideFinder from "../story/GuideFinder";
 import ComplaintsLookup, { NationalSplit } from "../story/ComplaintsLookup";
 import { useDataFile } from "../../lib/useDataFile";
 import { councilComplaints } from "../../lib/dataFiles";
 import { mostUpheld, slowestToComply, investigated } from "../../lib/complaintsView";
 
-// How councils in England fared when complaints about them reached the Local Government and Social Care Ombudsman. Built from data/councilComplaints.json, which
-// scripts/build-council-complaints.mjs makes from the Ombudsman's yearly datasheets for every authority. The page reports the Ombudsman's figures and its own warnings about
+// "Complain about my council" on How to get something done: the route, then how councils in England fared when complaints about them reached the Local Government and Social Care Ombudsman. Built from data/councilComplaints.json, which
+// scripts/build-council-complaints.mjs makes from the Ombudsman's yearly datasheets for every authority. It reports the Ombudsman's figures and its own warnings about
 // how to read them; it does not judge any council.
-
-const HEAD = {
-  kicker: "Get things done",
-  title: "How councils handle complaints",
-  subtitle: "When a council cannot settle a complaint, you can take it to the Ombudsman. Every year it publishes what happened for each council in England. This page shows those figures, and how to read them fairly.",
-  icon: IconComplaint,
-  look: "vivid",
-  narrow: true, // the same width as the other pages in the Get things done group
-};
 
 const n = (v) => Number(v ?? 0).toLocaleString("en-GB");
 
-function build(d) {
+function record(d) {
   const nat = d.national;
   const inv = investigated(nat);
   const upheldShare = inv ? Math.round((nat.upheld / inv) * 100) : 0;
@@ -32,20 +22,14 @@ function build(d) {
   const slow = slowestToComply(d, 10);
   const year = d.year.replace("-", " to 20");
 
+  const look = {
+    title: "Look up your council",
+    lede: "Each council's figures from the Ombudsman, with the average for similar councils beside them. \u201CSimilar\u201D is the Ombudsman's own grouping of comparable authorities.",
+    colour: "#7B5BD6",
+    blocks: [{ node: <ComplaintsLookup data={d} /> }],
+  };
   const chapters = [
-    {
-      title: "What the Ombudsman does",
-      lede: "The Local Government and Social Care Ombudsman is independent of councils, and its service is free. It looks at complaints that a council has had the chance to put right and has not.",
-      colour: "#2C7DA0",
-      blocks: [
-        { cards: [
-          { title: "Council first", text: "You normally complain to the council and give it the chance to answer before the Ombudsman will look.", colour: "#2C7DA0" },
-          { title: "Then the Ombudsman", text: "It can investigate. If it finds fault that caused harm, it can recommend that the council puts things right.", colour: "#7B5BD6" },
-          { title: "Time limits apply", text: "The usual limit is 12 months from when you first knew about the problem.", colour: "#C88A1E" },
-        ] },
-        { node: <p className="st-note">The step-by-step guide, with the other bodies to go to for the NHS, the police and government departments, is on <a href="#/getThingsDone">How to get something done</a>.</p> },
-      ],
-    },
+    look,
     {
       title: `What happened to complaints in ${year}`,
       lede: `The Ombudsman decided ${n(nat.decided)} complaints and enquiries about ${n(nat.authorities)} authorities in England. Most were closed before a full investigation. ${n(inv)} were investigated in full, and ${n(nat.upheld)} of those were upheld: ${upheldShare} in every 100.`,
@@ -59,12 +43,6 @@ function build(d) {
         ] },
         { note: "Only a small share of complaints reach a full investigation, so the share upheld describes the cases the Ombudsman chose to examine closely. It is not the share of all complaints to councils that were justified." },
       ],
-    },
-    {
-      title: "Look up your council",
-      lede: "Each council's figures from the Ombudsman, with the average for similar councils beside them. \u201CSimilar\u201D is the Ombudsman's own grouping of comparable authorities.",
-      colour: "#7B5BD6",
-      blocks: [{ node: <ComplaintsLookup data={d} /> }],
     },
     {
       title: "How to read the figures fairly",
@@ -98,38 +76,43 @@ function build(d) {
     },
   ];
 
-  return {
-    lead: <Hero
-      colours={["#10324A", "#2C7DA0", "#B3262E"]}
-      why="Councils run services most people use every day. When they get something wrong, the Ombudsman's figures are the nearest thing to a public record of how often, and of what they did next."
-      stops={[
-        { icon: IconCouncil, title: "A council gets it wrong", text: "A service, a decision, a delay", colour: "#8DB7E8" },
-        { icon: IconDoor, title: "You complain to the council", text: "It gets the first chance", colour: "#8FD1A8" },
-        { icon: IconSearch, title: "The Ombudsman investigates", text: "Free, and independent", colour: "#B9A5F0" },
-        { icon: IconCalendar, title: "The council must act", text: "And the figures are published", colour: "#F0C77A" },
-      ]}
-      figures={[
-        { value: n(nat.decided), label: "Decided in the year", sub: `${year}, every authority in England` },
-        { value: `${upheldShare}%`, label: "Upheld, once investigated", sub: `${n(nat.upheld)} of ${n(inv)} cases` },
-        { value: n(Object.keys(d.councils).length), label: "Councils you can look up", sub: "type your postcode below" },
-      ]}
-    />,
-    chapters,
-  };
+  return chapters;
 }
 
-export default function CouncilComplaints() {
+const ROUTE = {
+  title: "Complain to the council, then the Ombudsman",
+  lede: "Give the council the chance to put it right first. If that fails, the Local Government and Social Care Ombudsman looks at complaints about councils in England. It is independent of councils, free, and can recommend that a council puts things right where its fault caused harm.",
+  colour: "#B45A3C",
+  blocks: [
+    { route: true, steps: [
+      { title: "Complain to the council service", text: "Tell the service that did the thing. Say what happened and what you want." },
+      { title: "Then the complaints officer", text: "If you are still unhappy, go to the council's complaints officer." },
+      { title: "Then the Ombudsman", text: "You can ask the Local Government and Social Care Ombudsman to look at it. It is free." },
+    ] },
+    { facts: [
+      { label: "Time limit", value: "12 months", note: "The Ombudsman cannot normally look at a complaint if more than 12 months have passed since you first knew about the problem." },
+      { label: "If the council is slow", value: "16 weeks", note: "The Ombudsman also takes a complaint if the council has not replied in a reasonable time, which in most cases it thinks should be up to 16 weeks. Some complaints, such as in children's services, take longer." },
+    ] },
+    { note: "Council housing complaints go to the Housing Ombudsman instead. If you live in Scotland, Wales or Northern Ireland, a different ombudsman applies." },
+  ],
+};
+
+export default function CouncilPath({ who, after, sources, checked }) {
   const { data, failed } = useDataFile(councilComplaints);
-  if (!data) return <ExplainerPage {...HEAD} chapters={[]} lead={failed ? <LoadFailedNote item="the complaints figures" /> : <Loading />} />;
+  const figures = data ? record(data) : [];
   return (
-    <ExplainerPage
-      {...HEAD}
-      {...build(data)}
-      sources={[
-        { label: "Local Government and Social Care Ombudsman: annual review of local government complaints", url: data.sources.page, note: `The ${data.year} datasheets: complaints decided, and remedy and compliance outcomes, for every authority.` },
-        { label: "Ombudsman: interpreting our complaints data", url: data.sources.page.replace("local-government-complaint-reviews", "interpreting-local-authority-statistics"), note: "How the Ombudsman says its figures should and should not be used." },
-      ]}
-      checked={`Figures for ${data.year}, read on ${new Date(`${data.fetchedAt}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}`}
-    />
+    <>
+      <GuideFinder start={[0]} />
+      {!data && (failed ? <LoadFailedNote item="the complaints figures" /> : <Loading />)}
+      <ExplainerBody
+        chapters={data ? [ROUTE, ...figures, who, after] : []}
+        sources={data ? [
+          ...sources,
+          { label: "Local Government and Social Care Ombudsman: annual review of local government complaints", url: data.sources.page, note: `The ${data.year} datasheets: complaints decided, and remedy and compliance outcomes, for every authority.` },
+          { label: "Ombudsman: interpreting our complaints data", url: data.sources.page.replace("local-government-complaint-reviews", "interpreting-local-authority-statistics"), note: "How the Ombudsman says its figures should and should not be used." },
+        ] : undefined}
+        checked={checked}
+      />
+    </>
   );
 }

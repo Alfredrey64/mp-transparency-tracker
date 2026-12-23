@@ -12,12 +12,12 @@ export const RELATED_PAIRS = [
   ["electionSpending", "generalElection"], ["partyFinances", "parties"],
   // How laws and money are made
   ["howLawMade", "backbench"], ["howLawMade", "statutoryInstruments"], ["howLawMade", "voting"], ["backbench", "petitions"],
-  ["statutoryInstruments", "committees"], ["statutoryInstruments", "consultations"], ["howBudgetWorks", "taxRates"], ["howBudgetWorks", "publicFinances"],
+  ["statutoryInstruments", "committees"], ["statutoryInstruments", "getThingsDone"], ["howBudgetWorks", "taxRates"], ["howBudgetWorks", "publicFinances"],
   ["howBudgetWorks", "departments"], ["fundingFlow", "nhs"], ["fundingFlow", "education"], ["fundingFlow", "devolved"], ["fundingFlow", "councilSpending"], ["departments", "publicFinances"], ["taxRates", "calculators"], 
   ["writtenQuestions", "getThingsDone"], ["topics", "howitworks"],
   // Elections and your area
   ["howtovote", "localElections"], ["polling", "spotMisleadingStats"], ["polling", "mediaLiteracy"], ["spotMisleadingStats", "indicators"],
-  ["constituency", "myArea"], ["constituency", "generalElection"], ["myArea", "nearYou"], ["myArea", "councils"], ["councils", "localElections"], ["councils", "councilComplaints"],
+  ["constituency", "myArea"], ["constituency", "generalElection"], ["myArea", "nearYou"], ["myArea", "councils"], ["councils", "localElections"], ["councils", "getThingsDone"],
   ["policeCommissioners", "crime"], ["policeCommissioners", "localElections"], ["planning", "housing"], ["mayors", "devolved"],
   ["formerMps", "byElections"], ["history", "generalElection"],
   // The state and the nations

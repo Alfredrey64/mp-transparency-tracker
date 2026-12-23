@@ -178,8 +178,8 @@ function ActiveHeader({ view, ...props }) {
   return <SiteHeader activeView={target ?? view} {...props} />;
 }
 
-function ExplainerView({ page: Page }) {
-  return <Page />;
+function ExplainerView({ page: Page, param }) {
+  return <Page param={param} />;
 }
 
 // While a page's code is on its way the footer must stay below the fold: a short placeholder left it half way up the screen, and it then jumped down
@@ -253,7 +253,7 @@ Object.assign(PAGE_TITLES, {
 
 // Pages whose address carries a parameter that makes a poor tab title (a peer's id, a series code, a seat or council name, a tab): they keep the page's own title.
 // Any other page with a parameter is titled with it first.
-const PLAIN_TITLE_VIEWS = new Set(["myArea", "thisWeek", "news", "lords", "numbers", "councils", "indicators", "regions", "answers", "deprivation", "compareSeats", "compareCouncils", "parties", "generalElection", "taxRates", "inequality", "brexit", "defence", "education", "ageing", "nhs", "energy", "trust", "care", "transport", "union", "calculators", "teacher", "history"]);
+const PLAIN_TITLE_VIEWS = new Set(["getThingsDone", "myArea", "thisWeek", "news", "lords", "numbers", "councils", "indicators", "regions", "answers", "deprivation", "compareSeats", "compareCouncils", "parties", "generalElection", "taxRates", "inequality", "brexit", "defence", "education", "ageing", "nhs", "energy", "trust", "care", "transport", "union", "calculators", "teacher", "history"]);
 
 function titleForState(view, selected, param, tr = (x) => x) {
   const base = "Domesday Live";
@@ -285,6 +285,9 @@ function parseHash() {
   if (segments[0] === "budget") segments.splice(0, 1, "taxRates", "where");
   // Coming up in Parliament became the third part of What changed this week.
   if (segments[0] === "upcoming") segments.splice(0, 1, "thisWeek", "ahead");
+  // Council complaints and Have your say became two of the answers on How to get something done.
+  if (segments[0] === "councilComplaints") segments.splice(0, 1, "getThingsDone", "council");
+  if (segments[0] === "consultations") segments.splice(0, 1, "getThingsDone", "say");
   if (segments[0] === "mp" && /^\d+$/.test(segments[1] ?? "")) {
     return { view: "list", mpId: Number(segments[1]), param: null };
   }
@@ -678,7 +681,7 @@ export default function App() {
             {view === "darkMoney" && <DarkMoney />}
             {view === "revolvingDoor" && <RevolvingDoor />}
             {view === "thinkTanks" && <ThinkTankFunding />}
-            {EXPLAINERS[view] && <ExplainerView page={EXPLAINERS[view]} />}
+            {EXPLAINERS[view] && <ExplainerView page={EXPLAINERS[view]} param={viewParam} />}
             {view === "lobbyingRegister" && <LobbyingRegister />}
             {view === "followTheMoney" && <FollowTheMoney key={viewParam ?? ""} initialQuery={viewParam} onSelectPolitician={handleViewProfile} />}
             {view === "watchlist" && <WatchlistDigest onSelectPolitician={handleViewProfile} onSelectBill={(bill) => handleNavigateForBill("voting", bill)} />}

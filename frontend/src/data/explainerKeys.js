@@ -40,7 +40,5 @@ export const EXPLAINER_KEYS = [
   "shareholdings",
   "payWork",
   "mpMoney",
-  "councilComplaints",
   "nearYou",
-  "consultations",
 ];

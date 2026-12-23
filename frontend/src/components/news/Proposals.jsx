@@ -79,7 +79,7 @@ export default function Proposals({ news, people }) {
 
       {entryDialog}
 
-      <p className="nw-ask"><a className="nw-btn" href="#/consultations">{open} consultations are open for your view</a></p>
+      <p className="nw-ask"><a className="nw-btn" href="#/getThingsDone/say">{open} consultations are open for your view</a></p>
       <p className="nw-note">The plan’s wording was checked against GOV.UK on {CHECKED}. A proposal is not law until Parliament passes it, and plans can change or be dropped.</p>
     </>
   );

@@ -70,7 +70,7 @@ function build(ae) {
       title: "What you can do",
       lede: "If a service near you worries you, you can read the full report, speak to your MP or councillors, and use the right route to complain.",
       colour: "#3F7D5C",
-      blocks: [{ node: <p className="st-note"><a href="#/myMP">Find your MP</a> · <a href="#/councillors">Your councillors</a> · <a href="#/councilComplaints">How councils handle complaints</a> · <a href="#/getThingsDone">How to get something done</a> · <a href="#/education">Education in numbers</a> · <a href="#/nhs">The NHS in numbers</a></p> }],
+      blocks: [{ node: <p className="st-note"><a href="#/myMP">Find your MP</a> · <a href="#/councillors">Your councillors</a> · <a href="#/getThingsDone/council">How councils handle complaints</a> · <a href="#/getThingsDone">How to get something done</a> · <a href="#/education">Education in numbers</a> · <a href="#/nhs">The NHS in numbers</a></p> }],
     },
   ];
   return {

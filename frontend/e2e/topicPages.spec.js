@@ -17,13 +17,11 @@ const pages = [
   ["statutoryInstruments", "Laws made by ministers", "had to be approved"],
   ["backbench", "Backbench bills and motions", "Early day motions"],
   ["auditWatch", "The spending watchdog", "value for money"],
-  ["consultations", "Have your say on new rules", "consultation"],
   ["specialAdvisers", "Special advisers", "pay bands"],
   ["shareholdings", "Shares and investments", "What the two registers require"],
   ["payWork", "Pay and insecure work", "The minimum wage"],
   ["mpMoney", "What MPs cost and earn", "Basic salary"],
   ["foreignPolicy", "The UK abroad: aid and treaties", "Treaties before Parliament"],
-  ["councilComplaints", "How councils handle complaints", "Upheld"],
   ["nearYou", "Schools and A&E near you", "postcode"],
 ];
 
@@ -61,8 +59,26 @@ test("the flooding page's postcode check points outside England to the right flo
   await expect(page.locator(".st-warns")).toHaveCount(0);
 });
 
-test("the short version button hides the notes on an explainer page and the choice is kept on the next page", async ({ page }) => {
+test("How to get something done asks what you want to do, shows only that, and the old addresses still work", async ({ page }) => {
   await page.goto("/getThingsDone");
+  await expect(page.getByRole("heading", { name: "What do you want to do?" })).toBeVisible({ timeout: 20000 });
+  await expect(page.getByRole("heading", { name: "Complain about the police" })).toHaveCount(0);
+  await page.getByRole("button", { name: /Complain about the police/ }).click();
+  await expect(page).toHaveURL(/\/getThingsDone\/police$/);
+  await expect(page.getByRole("heading", { name: "Complain about the police", level: 2 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Ask for information" })).toHaveCount(0);
+  await page.goto("/councilComplaints");
+  await expect(page.getByRole("button", { name: /Complain about my council/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("main")).toContainText("Upheld");
+  await page.goto("/consultations");
+  await expect(page.getByRole("button", { name: /Have a say on a new rule/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("main")).toContainText("Every open consultation");
+  await page.setViewportSize({ width: 375, height: 800 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test("the short version button hides the notes on an explainer page and the choice is kept on the next page", async ({ page }) => {
+  await page.goto("/getThingsDone/nhs");
   await expect(page.getByRole("heading", { name: "How to get something done", level: 1 })).toBeVisible({ timeout: 20000 });
   await expect(page.locator(".st-note").first()).toBeAttached();
   await page.getByRole("button", { name: "Short version" }).click();
