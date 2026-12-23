@@ -72,7 +72,7 @@ function Spotlight({ picks, colours, changes, meanings, peers }) {
       <div className="lv-spot-head" key={d.id}>
         <p className="lv-spot-date">{longDay(d.date)}</p>
         <h2 id="h-spot">{d.title}</h2>
-        {said ? <p className="lv-spot-line"><b>The proposal:</b> {said.line}</p> : d.note && <p className="lv-spot-line">{brief(d.note)}</p>}
+        {meanings[d.id] ? <p className="lv-spot-line">{meanings[d.id]}</p> : said ? <p className="lv-spot-line"><b>The proposal:</b> {said.line}</p> : d.note && <p className="lv-spot-line">{brief(d.note)}</p>}
         <p className="lv-verdict" data-tone={verdict.tone}>{verdict.text}</p>
       </div>
       <div className="lv-score">
@@ -248,7 +248,7 @@ function VoteDetail({ d, colours, bill, record, meaning }) {
         </section>
       )}
       {said?.by && !meaning && !(about.does || about.why || about.wording) && <section><h4>Who proposed it</h4><p>{said.by}.</p></section>}
-      <section className="lv-bill">
+      {/\bBill\b/.test(d.title) && <section className="lv-bill">
         <h4>What the bill does, in plain English</h4>
         {bill === undefined && <p>Looking it up…</p>}
         {bill === null && <p>We couldn't match this vote to a bill we hold. Parliament's page for it has the full text.</p>}
@@ -256,7 +256,7 @@ function VoteDetail({ d, colours, bill, record, meaning }) {
         {!written && bill && plain.length > 0 && <ul>{plain.slice(0, 5).map((pt, i) => <li key={i}>{pt}</li>)}</ul>}
         {bill && plain.length === 0 && <p>{bill.long_title ?? bill.short_title}</p>}
         {bill?.source_url && <a className="lv-go" href={bill.source_url} target="_blank" rel="noreferrer">Read the bill on Parliament's site</a>}
-      </section>
+      </section>}
       {d.splits.length > 0 && (
         <section className="lv-parties-split">
           <h4>How each party voted</h4>
