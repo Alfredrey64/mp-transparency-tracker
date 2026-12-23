@@ -30,7 +30,7 @@
 .mg-answer { display: grid; justify-items: center; gap: 4px; width: 100%; box-sizing: border-box; padding: 18px; border-radius: 18px; background: var(--c-paper); border: 1px solid var(--c-hairline); border-top: 5px solid; }
 .mg-answer p { margin: 8px 0; font: 400 15px/1.65 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 /* three words */
-.mg-words { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; margin: 14px 0 0; }
+.mg-words { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0 0; }
 .mg-words > div { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 16px 14px; border-radius: 16px; background: var(--c-paper); border: 1px solid var(--c-hairline); color: var(--c-ink); }
 .mg-words svg { width: 96px; height: 56px; }
 .mg-words dt { font: 700 17px/1.3 "Figures", "Newsreader", Georgia, serif; }
@@ -40,7 +40,8 @@
 @keyframes mgSwap { 50% { transform: translateX(5px); } }
 @keyframes mgTip { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 /* what if */
-.mg-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 14px 20px; align-items: end; margin: 18px 0 16px; padding: 16px; border-radius: 16px; background: var(--c-paper); border: 1px solid var(--c-hairline); }
+.mg-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 20px; margin: 18px 0 16px; padding: 16px; border-radius: 16px; background: var(--c-paper); border: 1px solid var(--c-hairline); }
+.mg-controls > div { display: grid; align-content: end; min-width: 0; }
 .mg-curve-box { width: 100%; min-width: 0; }
 .mg-flips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
 .mg-flips li { display: grid; min-width: 0; }
@@ -51,3 +52,4 @@
 .mg-flips em { font-style: normal; font-size: 12.5px; color: var(--c-ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
 html[data-calm] .mg-swap, html[data-calm] .mg-tip { animation: none; }
 @media (prefers-reduced-motion: reduce) { .mg-swap, .mg-tip { animation: none; } }
+@media (max-width: 760px) { .mg-words, .mg-controls { grid-template-columns: minmax(0, 1fr); } }
