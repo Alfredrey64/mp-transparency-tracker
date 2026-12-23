@@ -1,0 +1,133 @@
+/* The pictures on How political funding rules work (components/story/FundingRules.jsx). Prefix gr-. */
+.gr { margin: 22px 0 8px; padding: clamp(14px, 3vw, 28px); border-radius: 24px; color: var(--c-ink); background: linear-gradient(165deg, color-mix(in srgb, #A9701F 10%, var(--c-paper-card)), var(--c-paper-card) 55%); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-2); }
+.gr h2 { margin: 0; text-align: center; font: 700 clamp(23px, 3.2vw, 32px)/1.2 "Figures", "Newsreader", Georgia, serif; }
+.gr-why { margin: 8px 0 20px; text-align: center; font: 400 15.5px/1.65 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.gr-pick { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 14px 24px; align-items: end; }
+.gr-pick fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.gr-pick legend, .gr-pick label > span:first-child { margin-bottom: 8px; padding: 0; font: 700 14px "Public Sans", system-ui, sans-serif; }
+.gr-pick fieldset > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.gr-pick button { display: grid; align-content: center; gap: 1px; min-height: 54px; padding: 7px 10px; cursor: pointer; font: inherit; color: var(--c-ink); text-align: center; background: var(--c-paper-card); border: 1.5px solid var(--c-hairline); border-radius: 14px; transition: background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), color 0.18s var(--ease-out); }
+.gr-pick button:hover { border-color: #8A5A1F; }
+.gr-pick button[aria-pressed="true"] { color: #fff; background: #1B2A3A; border-color: #1B2A3A; box-shadow: 0 8px 18px -12px #1B2A3A; }
+.gr-pick button b { font: 700 13.5px/1.25 "Public Sans", system-ui, sans-serif; }
+.gr-pick button small { font: 500 11.5px/1.3 "Public Sans", system-ui, sans-serif; opacity: 0.85; }
+.gr-pick label { display: grid; gap: 4px; }
+.gr-pick label b { font: 800 26px/1 "Figures", "Newsreader", Georgia, serif; }
+.gr-pick input { width: 100%; min-height: 34px; accent-color: #8A5A1F; cursor: pointer; }
+.gr-marks { display: flex; justify-content: space-between; font: 600 12px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.gr-marks i { font-style: normal; }
+/* the track: three checks in a row, the parcel travelling along the top of them */
+.gr-trip, .gr-wait { min-height: 278px; }
+.gr-trip { margin-top: 18px; }
+.gr-wait { margin-top: 18px; }
+.gr-track { position: relative; padding: 76px 0 12px; border-radius: 18px; background: #16243a; color: #fff; overflow: hidden; }
+.gr-rail { position: absolute; left: 4%; right: 4%; top: 68px; height: 8px; border-radius: 4px; background: repeating-linear-gradient(90deg, #56688c 0 16px, #3b4a68 16px 30px); }
+.gr-parcel { position: absolute; top: 6px; left: calc((var(--at) + 0.5) * 33.333%); z-index: 2; display: grid; justify-items: center; width: 110px; margin-left: -55px; transition: left 0.75s cubic-bezier(0.45, 0, 0.25, 1); }
+.gr-parcel svg { width: 46px; height: 46px; animation: grBob 1.1s ease-in-out infinite; }
+.gr-parcel b { padding: 0 8px; border-radius: 999px; font: 800 13px/1.5 "Public Sans", system-ui, sans-serif; color: #241a04; background: #f4d37d; }
+.gr-trip[data-done] .gr-parcel svg { animation: none; }
+.gr-track ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.gr-track li { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 10px 10px 4px; text-align: center; transition: opacity 0.3s ease; }
+.gr-track li[data-skipped] { opacity: 0.4; }
+.gr-gate { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #243552; border: 3px solid #56688c; transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.gr-gate em { font: 800 17px "Public Sans", system-ui, sans-serif; font-style: normal; }
+.gr-track li[data-said="yes"] .gr-gate { background: #1F7A6E; border-color: #7fd8c6; transform: scale(1.12); }
+.gr-track li[data-said="no"] .gr-gate { background: #9A3F55; border-color: #ffb3c4; transform: scale(1.12); }
+.gr-track b { font: 700 16px/1.3 "Figures", "Newsreader", Georgia, serif; }
+.gr-track small { font: 500 12px/1.4 "Public Sans", system-ui, sans-serif; color: #c2cde4; }
+.gr-ends { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.gr-ends li { --e: #5b6577; display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 66px; padding: 8px; text-align: center; border-radius: 14px; background: var(--c-paper); border: 2px dashed var(--c-hairline); transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1), background-color 0.3s ease, color 0.3s ease; }
+.gr-ends li[data-end="back"] { --e: #9A3F55; }
+.gr-ends li[data-end="kept"] { --e: #2C5F9E; }
+.gr-ends li[data-end="published"] { --e: #1F7A6E; }
+.gr-ends li[data-on] { color: #fff; background: var(--e); border: 2px solid var(--e); transform: translateY(-4px); box-shadow: 0 12px 22px -14px var(--e); }
+.gr-ends b { font: 700 15px/1.25 "Figures", "Newsreader", Georgia, serif; }
+.gr-ends small { font: 500 11.5px/1.35 "Public Sans", system-ui, sans-serif; opacity: 0.9; }
+.gr-say { margin: 14px 0 0; min-height: 3.2em; text-align: center; font: 500 15.5px/1.6 "Public Sans", system-ui, sans-serif; }
+.gr-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; font: 500 12.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.gr-foot button { min-height: 36px; padding: 6px 16px; cursor: pointer; font: 700 12.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink); background: var(--c-paper-card); border: 1.5px solid var(--c-hairline); border-radius: 999px; }
+.gr-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+.gr-figs li { display: grid; justify-items: center; align-content: start; gap: 2px; padding: 14px 10px; text-align: center; border-radius: 16px; background: var(--c-paper); border: 1px solid var(--c-hairline); border-top: 4px solid #8A5A1F; }
+.gr-figs b { font: 800 clamp(26px, 3.6vw, 36px)/1.1 "Figures", "Newsreader", Georgia, serif; }
+.gr-figs span { font: 700 13.5px/1.35 "Public Sans", system-ui, sans-serif; }
+.gr-figs em { font: 500 12.5px/1.4 "Public Sans", system-ui, sans-serif; font-style: normal; color: var(--c-ink-soft); }
+@keyframes grBob { 50% { transform: translateY(-4px) rotate(-3deg); } }
+
+/* who may give */
+.gr-door { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; color: var(--c-ink); }
+.gr-door section { --d: #1F7A6E; padding: 16px; border-radius: 18px; background: color-mix(in srgb, var(--d) 8%, var(--c-paper-card)); border: 2px solid color-mix(in srgb, var(--d) 45%, transparent); }
+.gr-door section[data-side="no"] { --d: #9A3F55; }
+.gr-door h3 { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 12px; font: 700 20px "Figures", "Newsreader", Georgia, serif; }
+.gr-door h3 span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font: 800 15px "Public Sans", system-ui, sans-serif; color: #fff; background: var(--d); }
+.gr-door ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.gr-door li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 2px 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); }
+.gr-door li i { grid-row: span 2; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; font: 800 14px "Public Sans", system-ui, sans-serif; font-style: normal; color: var(--d); background: color-mix(in srgb, var(--d) 14%, transparent); }
+.gr-door li b { font: 700 14px/1.35 "Public Sans", system-ui, sans-serif; }
+.gr-door li small { font: 500 12.5px/1.45 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.gr-door[data-go="1"] li { animation: grSlide 0.45s var(--ease-out) calc(var(--i) * 0.12s) both; }
+@keyframes grSlide { from { opacity: 0; transform: translateX(-14px); } }
+
+/* thirty days */
+.gr-clock { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 18px; align-items: center; padding: 18px; border-radius: 20px; color: var(--c-ink); background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1); }
+.gr-clock svg { width: 100%; max-width: 250px; height: auto; margin: 0 auto; }
+.gr-dial { fill: none; stroke: var(--c-hairline); stroke-width: 14; }
+.gr-sweep { fill: none; stroke: #A9701F; stroke-width: 14; stroke-linecap: round; stroke-dasharray: 100 100; }
+.gr-tick { stroke: var(--c-ink-soft); stroke-width: 2; }
+.gr-big { font: 800 60px "Figures", "Newsreader", Georgia, serif; fill: var(--c-ink); text-anchor: middle; }
+.gr-small { font: 700 13px "Public Sans", system-ui, sans-serif; fill: var(--c-ink-soft); text-anchor: middle; }
+.gr-clock[data-go="1"] .gr-sweep { animation: grSweep 2.6s cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes grSweep { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.gr-clock ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.gr-clock li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 12px; align-content: start; padding: 12px; border-radius: 14px; background: var(--c-paper); border-top: 4px solid var(--c); }
+.gr-clock li i { grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: #fff; background: var(--c); }
+.gr-clock li span { font: 700 12px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.gr-clock li b { font: 700 16px/1.3 "Figures", "Newsreader", Georgia, serif; }
+.gr-clock li p { grid-column: 1 / -1; margin: 8px 0 0; font: 400 13.5px/1.55 "Public Sans", system-ui, sans-serif; }
+.gr-clock[data-go="1"] li { animation: grRise 0.5s var(--ease-out) calc(0.25s + var(--i) * 0.55s) both; }
+@keyframes grRise { from { opacity: 0; transform: translateY(14px); } }
+.gr-duty { grid-column: 1 / -1; margin: 0; text-align: center; font: 500 13px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+
+/* reporting */
+.gr-report { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; margin: 0; padding: 18px; border-radius: 18px; color: var(--c-ink); background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1); }
+.gr-report figcaption { grid-column: 1 / -1; text-align: center; font: 700 17px/1.4 "Figures", "Newsreader", Georgia, serif; }
+.gr-gauge { display: grid; gap: 10px; align-content: start; }
+.gr-gauge p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; margin: 0; font: 600 13px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.gr-gauge p b { font-size: 16px; color: var(--c-ink); }
+.gr-gauge div { position: relative; height: 26px; border-radius: 13px; background: var(--c-paper); border: 1px solid var(--c-hairline); }
+.gr-gauge u { display: block; height: 100%; width: var(--w); border-radius: 13px; background: linear-gradient(90deg, #2C5F9E, #1F7A6E); text-decoration: none; }
+.gr-gauge s { position: absolute; top: -6px; bottom: -6px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--c-ink); }
+.gr-gauge em { justify-self: start; padding: 4px 12px; border-radius: 999px; font: 700 12.5px "Public Sans", system-ui, sans-serif; font-style: normal; color: #fff; background: #1F7A6E; }
+.gr-report[data-go="1"] u { animation: grFill 1.4s cubic-bezier(0.3, 0, 0.2, 1) both; }
+.gr-report[data-go="1"] .gr-gauge + .gr-gauge u { animation-delay: 1.6s; }
+.gr-report[data-go="1"] em { animation: grPop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 1.35s both; }
+.gr-report[data-go="1"] .gr-gauge + .gr-gauge em { animation-delay: 2.95s; }
+@keyframes grFill { from { width: 0; } }
+@keyframes grPop { from { opacity: 0; transform: scale(0.6); } }
+.gr-year { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; color: var(--c-ink); }
+.gr-year li { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.gr-year span { justify-self: stretch; display: grid; place-items: center; min-height: 48px; padding: 6px; font: 700 13px/1.3 "Public Sans", system-ui, sans-serif; color: #fff; background: hsl(calc(212 + var(--i) * 26) 45% 36%); }
+.gr-year li:first-child span { border-radius: 14px 0 0 14px; }
+.gr-year li:last-child span { border-radius: 0 14px 14px 0; }
+.gr-year i { width: 2px; height: 20px; background: var(--c-ink-soft); }
+.gr-year b { padding: 8px 10px; border-radius: 10px; font: 700 13px/1.35 "Public Sans", system-ui, sans-serif; background: var(--c-paper-card); border: 1.5px solid var(--c-hairline); }
+.gr-year[data-go="1"] li { animation: grRise 0.5s var(--ease-out) calc(var(--i) * 0.2s) both; }
+
+@media (max-width: 860px) {
+  .gr-pick { grid-template-columns: minmax(0, 1fr); }
+  .gr-clock { grid-template-columns: minmax(0, 1fr); }
+  .gr-door { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .gr-pick fieldset > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gr-track b { font-size: 13px; }
+  .gr-track small { display: none; }
+  .gr-track li { padding-inline: 4px; }
+  .gr-trip, .gr-wait { min-height: 358px; }
+  .gr-say { min-height: 8em; }
+  .gr-ends { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gr-figs, .gr-report, .gr-clock ol { grid-template-columns: minmax(0, 1fr); }
+  .gr-year { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .gr-year li:first-child span, .gr-year li:last-child span, .gr-year span { border-radius: 10px; }
+}
+html[data-calm] .gr *, html[data-calm] .gr-door *, html[data-calm] .gr-clock *, html[data-calm] .gr-report *, html[data-calm] .gr-year * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .gr *, .gr-door *, .gr-clock *, .gr-report *, .gr-year * { animation: none !important; transition: none !important; } }

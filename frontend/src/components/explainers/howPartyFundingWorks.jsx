@@ -1,8 +1,7 @@
 /** @jsxImportSource react */
 import ExplainerPage from "../story/ExplainerPage";
-import { IconCoin, IconLedger, IconScales, IconSearch, IconRegister, IconGroup, IconVote } from "../icons";
-import { Flow } from "../story/StateArt";
-import { Hero } from "../story/Vivid";
+import { IconCoin, IconLedger, IconRegister, IconGroup } from "../icons";
+import { GiftSorter, ReportingExample, ReportingYear, ThirtyDays, WhoMayGive } from "../story/FundingRules";
 
 // Facts here come only from the Electoral Commission's guidance for registered treasurers of parties in Great Britain ("Political party donations and loans in Great Britain" and
 // "Party spending and pre-poll donations and loans: UK Parliamentary general election"), read on 12 November 2026, and its sensitivity analysis of donation caps. The guidance in turn
@@ -15,14 +14,8 @@ const PAGE = {
   kicker: "Money and influence",
   title: "How political funding rules work",
   subtitle: "Parties can accept money and gifts, but only from certain sources, and above a small amount they have to check who is giving and tell the Electoral Commission. This page explains what counts as a donation, who is allowed to give, what has to be reported and when, and what happens to gifts that are not allowed.",
-  lead: <Hero
-    colours={["#1B2A3A", "#8A5A1F", "#2F6B52"]}
+  lead: <GiftSorter
     why="Parties pay for campaigns with donations and loans. The rules say who may give, make parties check who is giving, and make them publish who gave what above a set amount, so that voters can see it."
-    stops={[
-      { icon: IconSearch, title: "Check", text: "Who is giving, and are they allowed to?", colour: "#E2BE7A" },
-      { icon: IconScales, title: "Accept or return", text: "Allowed gifts are accepted, other gifts go back", colour: "#8DB7E8" },
-      { icon: IconLedger, title: "Report", text: "Larger gifts are published by the Electoral Commission", colour: "#9ED4B6" },
-    ]}
     figures={[
       { value: "£500", label: "Below this, the rules do not apply", sub: "A donation is anything over £500 given free or on non-commercial terms" },
       { value: "£11,180", label: "The amount that has to be reported", sub: "Total from one source in a year, to the central party" },
@@ -50,14 +43,9 @@ const PAGE = {
       lede: "Parties can only accept donations and loans from a list of permissible sources, which are mainly based in the UK.",
       colour: "#2F6B52",
       blocks: [
-        { cards: [
-          { title: "Individuals on a UK electoral register", icon: IconVote, colour: "#2C5F9E", text: "This includes overseas electors and people leaving a bequest." },
-          { title: "UK companies that do business here", icon: IconLedger, colour: "#A9701F", text: "A company registered in the UK that carries on business in the UK." },
-          { title: "Trade unions and building societies", icon: IconGroup, colour: "#5E4B8B", text: "UK-registered trade unions and building societies, and friendly or industrial and provident societies." },
-          { title: "Partnerships, parties and associations", icon: IconRegister, colour: "#1F7A6E", text: "UK-registered limited liability partnerships that do business here, parties registered in Great Britain, and UK-based unincorporated associations." },
-        ] },
+        { node: <WhoMayGive /> },
         { text: ["Parties can also accept donations, but not loans, from certain types of trust, from certain public funds, and from anyone who is paying the reasonable costs of a visit outside the UK."] },
-        { text: ["Charities are not allowed to make political donations under charity law, even if they fall into one of the permissible categories."] },
+        { text: ["Charities are not allowed to make political donations under charity law, even if they fall into one of the permissible categories above."] },
         { text: ["Anyone or anything not on this list is an impermissible source. Overseas electors are included only because they are on a UK electoral register."] },
       ],
     },
@@ -66,14 +54,7 @@ const PAGE = {
       lede: "For any donation over £500, the party has to find out who really gave it and whether they are allowed to.",
       colour: "#8A5A1F",
       blocks: [
-        { node: <Flow down numbered items={[
-          { title: "The gift arrives", text: "The party receives a donation worth more than £500.", colour: "#2C5F9E" },
-          { title: "Check who it is from", text: "The party must take all reasonable steps to know the true identity of the donor and to check that the donor is a permissible source.", colour: "#5E4B8B" },
-          { title: "Decide within 30 days", text: "It has 30 days to decide whether it can accept the donation, and the check has to be made each time, even for a donor who gave before.", colour: "#A9701F" },
-          { title: "Accept it, or return it", text: "Permissible gifts can be accepted. Anything else must be returned within the 30 days.", colour: "#9A3F55" },
-          { title: "Report it, if it is large enough", text: "Reports go to the Electoral Commission, which publishes them in a register.", colour: "#1F7A6E" },
-        ]} /> },
-        { text: ["The party's registered treasurer is responsible for making sure all this happens, and for keeping records that show how the checks were done."] },
+        { node: <ThirtyDays /> },
       ],
     },
     {
@@ -100,13 +81,8 @@ const PAGE = {
           { label: "After that, the lower threshold", value: "£2,230", note: "Once a source has gone over £11,180 in a year, each further total from that source over £2,230 is reported too. The same lower figure applies to a party's local accounting units." },
         ] },
         { text: ["Donations and loans from the same source are added together, in the order they were accepted, and can be grouped in any mixture. A party reports the group in the quarter in which the total went over the threshold, and each gift in it is recorded individually."] },
-        { text: ["An example from the Commission: an LLP gives £12,000 in March and £3,000 in July. The £12,000 is over £11,180, so it is reported, and the lower £2,230 threshold then applies, so the £3,000 is reported as well."] },
-        { timeline: [
-          { when: "1 January to 31 March", text: "Report due by 30 April" },
-          { when: "1 April to 30 June", text: "Report due by 30 July" },
-          { when: "1 July to 30 September", text: "Report due by 30 October" },
-          { when: "1 October to 31 December", text: "Report due by 30 January" },
-        ] },
+        { node: <ReportingExample /> },
+        { node: <ReportingYear /> },
         { text: ["A party with nothing to report still has to send a nil report. A party that sends four nil reports in a row does not have to report again until it receives a reportable donation, enters into a new loan or changes an existing one."] },
         { text: ["Local branches that manage their own money are called accounting units. Their treasurers do not report to the Commission themselves: the central party treasurer is legally responsible for reporting what they receive."] },
         { text: ["The Commission publishes the amounts and the names of donors and lenders in a register on its website. It does not publish the addresses of individuals."] },
