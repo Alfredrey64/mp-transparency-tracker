@@ -51,7 +51,7 @@ export function MinisterRoute({ why, total, approve, pct, median, period }) {
           {stations.map((x, i) => (
             <li key={i} data-on={st.step === i ? "1" : undefined} data-done={i < st.step ? "1" : undefined}>
               <button type="button" onClick={() => st.pick(i)} aria-pressed={st.step === i}>
-                <span className="mr-art">{i === 0 ? <ActArt /> : i === 1 ? <DeskArt /> : i === 2 ? <ParliamentArt route={route} /> : <LawArt />}</span>
+                <span className="mr-art">{i === 0 ? <ActArt /> : i === 1 ? <DeskArt writing={!still && go === "1" && st.step === 1} /> : i === 2 ? <ParliamentArt route={route} counting={!still && go === "1" && st.step === 2} /> : <LawArt />}</span>
                 <i aria-hidden="true">{i + 1}</i>
                 <b>{x.title}</b>
               </button>
