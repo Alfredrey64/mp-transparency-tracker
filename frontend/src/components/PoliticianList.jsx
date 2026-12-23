@@ -26,7 +26,7 @@ function keysFromParam(param) {
 
 // While the MPs are still arriving, the party buttons are drawn invisibly from this list (party, then MPs) so the row already takes the room it will need and
 // the list below does not move down when the real ones replace it. It only holds space: if the parties change, the real row simply replaces it.
-const PARTY_SPACE = [["Labour", 361], ["Conservative", 118], ["Liberal Democrat", 71], ["Labour (Co-op)", 43], ["Independent", 11], ["Reform UK", 8], ["Scottish National Party", 8], ["Sinn Féin", 7], ["Green Party", 5], ["Democratic Unionist Party", 5], ["Plaid Cymru", 4], ["Social Democratic & Labour Party", 2], ["Your Party", 2], ["Traditional Unionist Voice", 1], ["Ulster Unionist Party", 1], ["Restore Britain", 1], ["Speaker", 1], ["Alliance", 1]];
+const PARTY_SPACE = [["Labour", 361], ["Conservative", 118], ["Liberal Democrat", 71], ["Labour (Co-op)", 43], ["Independent", 11], ["Reform UK", 8], ["Scottish National Party", 8], ["Sinn Féin", 7], ["Green Party", 5], ["Democratic Unionist Party", 4], ["Plaid Cymru", 4], ["Social Democratic & Labour Party", 2], ["Your Party", 1], ["Traditional Unionist Voice", 1], ["Ulster Unionist Party", 1], ["Restore Britain", 1], ["Speaker", 1], ["Alliance", 1]];
 
 export default function PoliticianList({ onSelect, initialCareer = null }) {
   const [politicians, setPoliticians] = useState([]);
@@ -231,8 +231,9 @@ export default function PoliticianList({ onSelect, initialCareer = null }) {
         </div>
       )}
 
-      {!loading && !error && politicians.length > 0 && (
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 22px", marginBottom: 20 }}>
+      {/* drawn unseen while the MPs arrive, so the cards do not drop when these appear */}
+      {!error && (loading || politicians.length > 0) && (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 22px", marginBottom: 20, visibility: loading ? "hidden" : undefined }}>
           <DownloadCsvButton
             label={`Download ${filtered.length === politicians.length ? "all" : "these"} ${counted(filtered.length, "MP")} (CSV)`}
             slug="mps"

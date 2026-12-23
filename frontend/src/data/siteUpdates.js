@@ -4,6 +4,14 @@ export const UPDATES = [
   {
     date: "2026-12-23",
     kind: "Improved",
+    title: "Redrawn pictures, a map that fits, and smoother opening",
+    text: "The Budget, ministers’ rules, backbench bills, planning and voting pictures are redrawn. The election map now fits the screen with no scrolling, you can point at any dot on a Lords vote to see who it is, and pages open without a flash of plain text.",
+    page: "howBudgetWorks",
+    cta: "See the new Budget pictures",
+  },
+  {
+    date: "2026-12-23",
+    kind: "Improved",
     title: "One guided page for getting something done",
     text: "Say what you want to do: complain about your council, the NHS, a department or the police, get information, or have your say on a new rule. You then see only the steps, figures and time limits for that. Council complaints and Have your say are now part of this page.",
     page: "getThingsDone",

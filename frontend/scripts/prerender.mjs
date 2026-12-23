@@ -20,19 +20,25 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, "..");
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-// Written to look like the top of a page in the app, which is where it will be replaced. The description is set a little larger than the app's own
-// introduction so the first paint is the largest one on the page.
+// Drawn to look like the top of a page in the app, which replaces it: the white header strip, then the dark banner (the whole screen on the home page). The words are
+// held back for a moment, so on a quick connection the visitor sees one steady frame fade into the page, never a plain page of text swapping for a dark one. On a slow
+// connection, or with scripts off, the words arrive on their own.
 const CSS = `
-.pre{box-sizing:border-box;padding:76px 20px 40px;max-width:820px;margin:0 auto;color:var(--c-ink);font-family:'Public Sans',system-ui,sans-serif}
-.pre .k{font-size:13px;font-weight:700;color:var(--c-ink-soft);margin:0}
-.pre h1{font-family:'Newsreader',Georgia,serif;font-size:clamp(26px,4vw,34px);line-height:1.2;margin:12px 0 0}
-.pre p{font-size:18px;line-height:1.6;color:var(--c-ink-soft);max-width:780px;margin:14px 0 0}
-.pre h2{font-size:18px;margin:26px 0 0}
-.pre ul{margin:10px 0 0;padding-left:20px;max-width:780px;color:var(--c-ink-soft);line-height:1.6}
+.pre{color:var(--c-ink);font-family:'Public Sans',system-ui,sans-serif}
+.pre::before{content:"";display:block;height:61px;background:var(--c-paper-card,#fff)}
+.pre-top{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:385px;padding:28px 20px;text-align:center;color:#fff;background:#171f36}
+.pre[data-path="/"] .pre-top{justify-content:flex-start;padding-top:90px;min-height:calc(100vh - 61px);background:#0b1b33}
+.pre-top>*,.pre-top~*{animation:pre-in .5s ease 1.6s both}
+.pre .k{font-size:13px;font-weight:700;color:#b9c6e2;margin:0}
+.pre h1{font-family:'Newsreader',Georgia,serif;font-size:clamp(28px,4.4vw,48px);line-height:1.15;margin:14px 0 0;max-width:900px}
+.pre-top p+h1+p{font-size:17px;line-height:1.6;color:#d5deef;max-width:780px;margin:14px 0 0}
+.pre-top~*{box-sizing:border-box;max-width:820px;margin:18px auto 0;padding:0 20px}
+.pre h2{font-size:18px}
+.pre ul{padding-left:40px;color:var(--c-ink-soft);line-height:1.6}
 .pre a{color:var(--c-ink);font-weight:700}
-.pre details{margin:18px 0 0}
 .pre summary{cursor:pointer;font-weight:700;padding:10px 0}
-@media (min-width:881px){.pre{padding:48px 40px 40px;margin:0 0 0 300px;max-width:1120px}}
+@media (min-width:881px){.pre::before{height:69px}.pre-top{min-height:393px}.pre[data-path="/"] .pre-top{min-height:calc(100vh - 69px)}}
+@keyframes pre-in{from{opacity:0}to{opacity:1}}
 `;
 
 export function render(template, entry) {
@@ -56,7 +62,7 @@ export function render(template, entry) {
   if (entry.card === "summary") {
     html = html.replace(/(<meta name="twitter:card" content=")[^"]*(")/, `$1summary$2`).replace(/[ \t]*<meta property="og:image:(width|height)"[^>]*>\n?/g, "");
   }
-  const block = `<div class="pre" data-path="${esc(entry.path)}"><p class="k">Domesday Live</p><h1>${esc(entry.heading)}</h1><p>${esc(entry.lead ?? entry.description)}</p>${entry.bodyHtml ?? ""}</div>`;
+  const block = `<div class="pre" data-path="${esc(entry.path)}"><div class="pre-top"><p class="k">Domesday Live</p><h1>${esc(entry.heading)}</h1><p>${esc(entry.lead ?? entry.description)}</p></div>${entry.bodyHtml ?? ""}</div>`;
   html = html.replace('<div id="root"></div>', `<div id="root">${block}</div><script src="/pre.js"></script>`).replace("</head>", `<style id="pre-css">${CSS.replace(/\n/g, "")}</style></head>`);
   return html;
 }

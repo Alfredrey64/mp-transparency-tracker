@@ -55,7 +55,7 @@ describe("prerendered pages", () => {
     expect(html).toContain("<title>VAT | Domesday Live</title>");
     expect(html).toContain('content="About &quot;VAT&quot; &amp; more"');
     expect(html).toContain(`href="${SITE}/taxRates/vat"`);
-    expect(html).toContain('<div id="root"><div class="pre" data-path="/taxRates/vat"><p class="k">Domesday Live</p><h1>VAT</h1>');
+    expect(html).toContain('<div id="root"><div class="pre" data-path="/taxRates/vat"><div class="pre-top"><p class="k">Domesday Live</p><h1>VAT</h1>');
     expect(html).toContain('<script src="/pre.js"></script>');
     expect(html.match(/<h1>/g)).toHaveLength(1);
     expect(html).not.toContain("content=\"old\"");

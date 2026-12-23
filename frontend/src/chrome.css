@@ -881,6 +881,11 @@ html[data-vt] .ra-bar { view-transition-name: vt-readbar; }
 /* The page that is leaving lifts away a little and the next one rises into place, so the change has a direction as well as a fade. Both are the graphics chip moving a picture. */
 @keyframes vt-out { to { opacity: 0; transform: translateY(-6px); } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
+/* The first page taking over its opening frame (main.jsx): the frame stays put underneath while the page fades in over it, so it never washes pale in between. */
+html[data-opening]::view-transition-old(root) { animation: none; }
+html[data-opening]::view-transition-new(root) { animation: vt-open 280ms ease-out both; }
+@keyframes vt-open { from { opacity: 0; } }
+html[data-from-pre]:not([data-nav]) #main-content > :not(.page-loading) { animation: none; }
 /* Under the copy of the old page that is being wiped away, the new page just sits there: nothing of it moves or fades in. */
 html[data-wipe] #main-content > *, html[data-wipe] .site-footer { animation: none !important; }
 html[data-wipe] #main-content *, html[data-wipe] #main-content *::before, html[data-wipe] #main-content *::after { animation-play-state: paused !important; }
