@@ -11,6 +11,7 @@ import { withScrollPreserved } from "../lib/preserveScroll";
 import Loading from "./Loading";
 import { GlanceCard, StackBar } from "./Glance";
 import ByElectionBoard from "./ByElectionBoard";
+import Portrait from "./Portrait";
 import { outcomeOf, movesBetweenParties, strip, byYear } from "../lib/byElectionView";
 import { FOLD } from "../lib/foldMotion";
 
@@ -24,6 +25,19 @@ function daysAgo(dateStr) {
   return `${years} year${years === 1 ? "" : "s"} ago`;
 }
 
+// One side of the change of hands: the face, then the name under its label.
+function Person({ label, name, photo, colour }) {
+  return (
+    <span className="be-person" style={{ "--tc": colour }}>
+      <Portrait name={name ?? "?"} photo={photo} colour={colour} size={56} />
+      <span className="be-who">
+        <small>{label}</small>
+        {name ? <b>{name}</b> : <em>Not on record</em>}
+      </span>
+    </span>
+  );
+}
+
 export default function ByElections() {
   const [elections, setElections] = useState(null);
   const [formerMps, setFormerMps] = useState([]);
@@ -35,7 +49,7 @@ export default function ByElections() {
     async function load() {
       const [{ data: byElections, error }, { data: former }] = await Promise.all([
         supabase.from("by_elections").select("*").order("election_date", { ascending: false }),
-        supabase.from("former_mps").select("name, constituency, party, party_colour, membership_end_date, membership_end_reason"),
+        supabase.from("former_mps").select("name, constituency, party, party_colour, membership_end_date, membership_end_reason, thumbnail_url"),
       ]);
       if (error) { setFailed(true); return; }
       setElections(byElections ?? []);
@@ -237,34 +251,10 @@ export default function ByElections() {
                   </div>
                 </div>
 
-                <div style={{ display: "flex", alignItems: "stretch", gap: 0, background: COLORS.paper, border: `1px solid ${COLORS.hairline}`, borderRadius: 10, overflow: "hidden" }}>
-                  <div style={{ flex: 1, minWidth: 0, padding: "10px 24px 10px 14px", borderRight: `1px solid ${COLORS.hairline}` }}>
-                    <div style={{ fontFamily: FONT_BODY, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: COLORS.inkSoft, marginBottom: 4 }}>
-                      Previously
-                    </div>
-                    {predecessor ? (
-                      <div style={{ display: "flex", alignItems: "center", gap: 7, minWidth: 0 }}>
-                        <span style={{ width: 7, height: 7, borderRadius: "50%", background: partyColour(predecessor.party_colour, COLORS.inkSoft), flexShrink: 0 }} />
-                        <span style={{ fontFamily: FONT_BODY, fontWeight: 600, fontSize: 13.5, color: COLORS.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                          {predecessor.name}
-                        </span>
-                      </div>
-                    ) : (
-                      <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, fontStyle: "italic" }}>Not on record</div>
-                    )}
-                  </div>
+                <div className="be-people">
+                  <Person label="Previously" name={predecessor?.name} photo={predecessor?.thumbnail_url} colour={predecessor ? partyColour(predecessor.party_colour, COLORS.inkSoft) : COLORS.inkSoft} />
                   <span className="be-swap" aria-hidden="true" />
-                  <div style={{ flex: 1, minWidth: 0, padding: "10px 14px 10px 24px" }}>
-                    <div style={{ fontFamily: FONT_BODY, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: COLORS.inkSoft, marginBottom: 4 }}>
-                      Elected instead
-                    </div>
-                    <div style={{ display: "flex", alignItems: "center", gap: 7, minWidth: 0 }}>
-                      <span style={{ width: 7, height: 7, borderRadius: "50%", background: color, flexShrink: 0 }} />
-                      <span style={{ fontFamily: FONT_BODY, fontWeight: 600, fontSize: 13.5, color: COLORS.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                        {e.winner_name}
-                      </span>
-                    </div>
-                  </div>
+                  <Person label={e.winner_name === predecessor?.name ? "Elected again" : "Elected instead"} name={e.winner_name} photo={e.winner_member_id ? `https://members-api.parliament.uk/api/Members/${e.winner_member_id}/Thumbnail` : null} colour={color} />
                 </div>
                 {candidates.length > 0 && (
                   <>

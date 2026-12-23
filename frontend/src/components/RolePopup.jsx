@@ -2,7 +2,8 @@
 import { useRef } from "react";
 import { createPortal } from "react-dom";
 import COMMITTEES from "../data/committeeAbout.json";
-import { committeeKind, explainParty, explainPost, PLACE } from "../lib/rolePlain";
+import PLAIN from "../data/committeePlain.json";
+import { committeeInShort, committeeKind, explainParty, explainPost, PLACE, postSubject } from "../lib/rolePlain";
 import { duration, monthYear, EVENT_KINDS } from "../lib/careerTimeline";
 import { useDialog } from "../lib/useDialog";
 import { useExit } from "../lib/useExit";
@@ -19,18 +20,18 @@ function Committee({ name, role }) {
   const record = COMMITTEES[name];
   return (
     <>
-      {record?.purpose && <section><h3>What it is for, in Parliament’s words</h3><p>{record.purpose}</p></section>}
-      {record?.bill?.long && (
-        <section>
-          <h3>The bill it looked at</h3>
-          <p><b>{record.bill.title}.</b> {record.bill.long}</p>
-        </section>
-      )}
+      <section className="mp-plain"><h3>In plain English</h3><p>{PLAIN[name] ?? committeeInShort(name, record)}</p></section>
       <section><h3>What kind of committee</h3><p>{committeeKind(name, record)}</p></section>
       <section>
         <h3>Their part in it</h3>
         <p>{role === "Chair" ? "Chaired it: ran its meetings and spoke for it." : role ? `${role}.` : "Sat on it as one of its members."}</p>
       </section>
+      {(record?.purpose || record?.bill?.long) && (
+        <section className="mp-official">
+          <h3>{record.purpose ? "Parliament’s official wording" : "The bill’s official description"}</h3>
+          <p>{record.purpose ?? `${record.bill.title}. ${record.bill.long}`}</p>
+        </section>
+      )}
       {record?.from && <p className="mp-small">The committee itself {record.to ? `ran from ${monthYear(record.from)} to ${monthYear(record.to)}` : `was set up in ${monthYear(record.from)}`}.</p>}
       {record && (
         <footer className="mp-sources">
@@ -50,9 +51,10 @@ function Body({ event }) {
   if (PLACE[event.kind]) return <section><h3>What it means</h3><p>{PLACE[event.kind]}</p></section>;
   if (event.kind === "party") return <section><h3>What it means</h3><p>{explainParty(event.name ?? event.title)}</p></section>;
   const note = explainPost(event.title, event.kind);
+  const subject = (event.kind === "gov" || event.kind === "opp") && postSubject(event.title);
   return (
     <>
-      <section><h3>What the job is</h3><p>{note.what}</p></section>
+      <section className="mp-plain"><h3>In plain English</h3><p>{note.what}</p>{subject && <p>{subject}</p>}</section>
       {note.why && <section><h3>Why it matters</h3><p>{note.why}</p></section>}
     </>
   );

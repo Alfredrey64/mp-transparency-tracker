@@ -3,6 +3,7 @@ import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, TEXT_WIDTH } from "../theme";
 import { card, cardTitle, pillStyle } from "../lib/onsStyles";
 import { scrollRegion } from "../lib/a11y";
 import history from "../data/electionsHistory.json";
+import LEADERS from "../data/electionLeaders.json";
 import hexes2019 from "../data/seatHexes2019.json";
 import hexes2024 from "../data/seatHexes.json";
 import { REPLACED_SEAT_WINNERS } from "../lib/generalElection";
@@ -66,6 +67,7 @@ function ResultTable({ e, prev }) {
             <th scope="row" style={{ textAlign: "left", fontWeight: 600, color: COLORS.ink, padding: "8px 0" }}>
               <span aria-hidden="true" style={{ display: "inline-block", width: 10, height: 10, borderRadius: "50%", background: GROUPS[k].colour, marginRight: 8 }} />
               {GROUPS[k].label}
+              {LEADERS.elections[e.id]?.[k] && <LedBy people={LEADERS.elections[e.id][k]} colour={GROUPS[k].colour} />}
             </th>
             <td style={{ ...numeric, textAlign: "right", color: COLORS.ink, fontWeight: 700 }}>{e.seatsWon[k] ?? 0}</td>
             <td style={{ ...numeric, textAlign: "right", paddingLeft: 14, fontWeight: 600, color: change(k) > 0 ? "color-mix(in srgb, #14603A 60%, var(--c-ink))" : change(k) < 0 ? "color-mix(in srgb, #9E2F27 60%, var(--c-ink))" : COLORS.inkSoft }}>{prev ? (change(k) > 0 ? `+${change(k)}` : change(k) < 0 ? `−${Math.abs(change(k))}` : "0") : "n/a"}</td>
@@ -74,6 +76,20 @@ function ResultTable({ e, prev }) {
         ))}
       </tbody>
     </table>
+  );
+}
+
+// Who led a party into this election: faces and names under the party's own. Nothing is shown where the source names nobody.
+function LedBy({ people, colour }) {
+  return (
+    <span className="eh-led" style={{ "--gc": colour }}>
+      <span aria-hidden="true" className="eh-faces">
+        {people.map((p) => (p.photo
+          ? <img key={p.page} src={p.photo} alt="" width="44" height="44" loading="lazy" decoding="async" />
+          : <i key={p.page}>{p.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}</i>))}
+      </span>
+      <span>led by {people.map((p) => p.name).join(" and ")}</span>
+    </span>
   );
 }
 

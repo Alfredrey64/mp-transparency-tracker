@@ -9,7 +9,7 @@ const partyNamed = (word) => (/^lib/i.test(word) ? "Liberal Democrat" : /^lab/i.
 
 const BY_TYPE = {
   "Trade Union": "A trade union: an organisation that people join to bargain together over pay and conditions at work.",
-  "Unincorporated Association": "A club or group that is not set up as a company. The register records no more about what it does.",
+  "Unincorporated Association": "A group of people acting together that is not set up as a company, such as a members' club or a local party body. One that gives more than £37,270 to politics in a year must register with the Electoral Commission and report large gifts it receives.",
   "Friendly Society": "A society registered to be run for the benefit of its members.",
   Trust: "A trust: money or property that trustees look after for named people or for a purpose.",
   "Registered Political Party": "A political party registered with the Electoral Commission.",
@@ -35,7 +35,7 @@ export function donorAbout({ name, status, number }, { records = {}, codes = {} 
   if (record?.made || record?.codes) return { text: fromRecord(record, codes), from: "From the company's record at Companies House." };
   const group = COUNCIL_GROUP.exec(name ?? "");
   if (group) {
-    return { text: `${partyNamed(group[2])} councillors in ${group[1]}, acting as a group.`, from: "Going by its name, which is how the register lists it." };
+    return { text: `The ${partyNamed(group[2])} group on ${group[1].replace(/ (council|city council|CC)$/i, "")} council: the party's elected councillors there, organised as one body. It is giving money to the party they belong to.`, from: "Going by its name, which is how the register lists it." };
   }
   const text = BY_TYPE[status];
   return text ? { text, from: "From the type of donor the register gives." } : null;

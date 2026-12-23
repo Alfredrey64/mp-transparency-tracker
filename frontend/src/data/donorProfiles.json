@@ -194,5 +194,57 @@
   "Restore Britain": {
     "description": "A political party led by Rupert Lowe, MP for Great Yarmouth. It began as a pressure group in 2025, became a party in 2026 and has been described as further right than Reform UK.",
     "sourceUrl": "https://en.wikipedia.org/wiki/Restore_Britain"
+  },
+  "Associated Society of Locomotive Engineers and Firemen (ASLEF)": {
+    "description": "The trade union for train drivers, including drivers on the London Underground.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/ASLEF"
+  },
+  "Community Union": {
+    "description": "A trade union formed in 2004, with members in iron and steel, justice and custody work, light industry and other sectors.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Community_(trade_union)"
+  },
+  "Fire Brigades Union (FBU)": {
+    "description": "The trade union for firefighters and fire control room staff.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Fire_Brigades_Union"
+  },
+  "Transport Salaried Staffs' Association (TSSA)": {
+    "description": "A trade union for people who work in transport and travel, in the UK and Ireland.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Transport_Salaried_Staffs%27_Association"
+  },
+  "Trades Union Congress": {
+    "description": "The federation of trade unions that speaks for most unionised workers in England and Wales.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Trades_Union_Congress"
+  },
+  "Ecotricity Group Limited": {
+    "description": "An energy company based in Stroud that sells green electricity, much of it from its own wind turbines. It was founded by the businessman Dale Vince.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Ecotricity"
+  },
+  "Thompsons Solicitors LLP": {
+    "description": "A large law firm, founded in 1921, with long-standing links to the trade union movement.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Thompsons_Solicitors"
+  },
+  "Access Industries (UK) Ltd": {
+    "description": "The UK company of Access Industries, a privately held investment group founded by the businessman Sir Leonard Blavatnik.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Access_Industries"
+  },
+  "Scottish Midland Co-operative Society Ltd": {
+    "description": "Scotmid: a shop chain based in Edinburgh that is owned by its members, the people who shop with it.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Scotmid"
+  },
+  "National Conservative Draws Society": {
+    "description": "It runs the Conservative Lottery, a weekly prize draw, and gives the profits to the Conservative Party. It is licensed by the Gambling Commission and is legally separate from the party. So this money starts as many small entries from players, not one large gift.",
+    "sourceUrl": "https://lottery.conservatives.com/draw/terms-conditions"
+  },
+  "MOU Operations Ltd": {
+    "description": "A company set up in 2025 to collect money for Your Party while the new party was being formed. It later came under the control of the MP Zarah Sultana, and there was a public dispute about passing the money to the party.",
+    "sourceUrl": "https://www.newstatesman.com/politics/uk-politics/2025/11/can-your-party-resolve-its-funding-war"
+  },
+  "Cade Hill Investments": {
+    "description": "The investment company of Simon Galbraith, a technology entrepreneur based in Cambridge. He has said he used it to give Restore Britain, the party led by the MP Rupert Lowe, two payments of £250,000.",
+    "sourceUrl": "https://businesscloud.co.uk/news/tech-entrepreneur-donates-500k-to-far-right-restore-britain/"
+  },
+  "Scottish Unionist Association Trust": {
+    "description": "A trust set up in 1968, mainly from the sale of property owned by the old Scottish Unionist Association. It gives money to the Conservatives. The Electoral Commission has fined it for reporting late.",
+    "sourceUrl": "https://www.holyrood.com/news/view,scottish-unionist-association-trust-fined-for-failing-to-properly-declare-donations_10821.htm"
   }
 }

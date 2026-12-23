@@ -68,6 +68,15 @@
 .be-tag svg { width: 14px; height: 14px; flex-shrink: 0; }
 .be-swap { display: grid; place-items: center; width: 30px; height: 30px; margin: 0 -15px; z-index: 1; border-radius: 50%; background: var(--c-paper-card); border: 1px solid var(--c-hairline); align-self: center; flex-shrink: 0; position: relative; }
 .be-swap::before { content: ""; width: 14px; height: 14px; background: var(--c-ink-soft); -webkit-mask: var(--chev) center / contain no-repeat; mask: var(--chev) center / contain no-repeat; }
+.be-people { display: flex; align-items: stretch; background: var(--c-paper); border: 1px solid var(--c-hairline); border-radius: 14px; overflow: hidden; }
+.be-person { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 10px 24px 10px 12px; background: linear-gradient(100deg, color-mix(in srgb, var(--tc) 10%, transparent), transparent 55%); }
+.be-person + .be-swap + .be-person { padding: 10px 12px 10px 24px; border-left: 1px solid var(--c-hairline); }
+.be-person .portrait { border: 2px solid var(--tc); flex-shrink: 0; }
+.be-who { display: grid; gap: 2px; min-width: 0; font-family: "Public Sans", system-ui, sans-serif; }
+.be-who small { font-size: 12px; font-weight: 600; color: var(--c-ink-soft); }
+.be-who b { font-size: 15.5px; line-height: 1.25; color: var(--c-ink); overflow-wrap: anywhere; }
+.be-who em { font-size: 14px; color: var(--c-ink-soft); }
+@media (max-width: 520px) { .be-person { flex-direction: column; text-align: center; gap: 6px; padding-left: 10px; padding-right: 14px; } .be-person + .be-swap + .be-person { padding: 10px 10px 10px 14px; } }
 .be-share { display: flex; height: 10px; border-radius: 999px; overflow: hidden; gap: 2px; margin-top: 12px; background: var(--c-paper); }
 .be-share i { display: block; height: 100%; background: var(--tc); min-width: 3px; transform-origin: left; animation: beShare 0.9s var(--ease-out) both; }
 .be-sharekey { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 10px; font: 600 13.5px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }

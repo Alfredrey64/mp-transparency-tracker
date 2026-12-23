@@ -17,9 +17,9 @@ describe("donorAbout", () => {
     for (const [number, r] of Object.entries(records)) for (const code of r.codes ?? []) expect(codes[code], `${number} ${code}`).toBeTruthy();
   });
   it("reads a council group from its name, and otherwise only says what the register's type means", () => {
-    expect(donorAbout({ name: "Lambeth Labour Group", status: "Unincorporated Association" }).text).toBe("Labour councillors in Lambeth, acting as a group.");
-    expect(donorAbout({ name: "Richmond Upon Thames Lib Dem Council Group" }).text).toBe("Liberal Democrat councillors in Richmond Upon Thames, acting as a group.");
-    expect(donorAbout({ name: "Wandsworth Conservative Councillors" }).text).toBe("Conservative councillors in Wandsworth, acting as a group.");
+    expect(donorAbout({ name: "Lambeth Labour Group", status: "Unincorporated Association" }).text).toBe("The Labour group on Lambeth council: the party's elected councillors there, organised as one body. It is giving money to the party they belong to.");
+    expect(donorAbout({ name: "Richmond Upon Thames Lib Dem Council Group" }).text).toBe("The Liberal Democrat group on Richmond Upon Thames council: the party's elected councillors there, organised as one body. It is giving money to the party they belong to.");
+    expect(donorAbout({ name: "Wandsworth Conservative Councillors" }).text).toBe("The Conservative group on Wandsworth council: the party's elected councillors there, organised as one body. It is giving money to the party they belong to.");
     expect(donorAbout({ name: "Ann Example", status: "Individual" }).text).toContain("does not guess");
     expect(donorAbout({ name: "Ann Example", status: null })).toBeNull();
   });

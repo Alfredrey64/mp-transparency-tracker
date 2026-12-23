@@ -82,6 +82,12 @@ export default function AboutDialog({ about, onClose, returnFocusRef }) {
             {!info.blurb && <p className="en-sub">Description from Wikidata, the open knowledge base behind Wikipedia.</p>}
           </section>
         )}
+        {about.stands?.length > 0 && (
+          <section>
+            <h3>What stands out</h3>
+            <ul className="en-stands">{about.stands.map((line) => <li key={line}>{line}</li>)}</ul>
+          </section>
+        )}
         {about.register?.length > 0 && (
           <section>
             <h3>What the register says</h3>

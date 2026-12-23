@@ -62,12 +62,13 @@ export default function ElectionMap({ seats, flat, paint, selected, onSelect, la
 
   return (
     <div style={{ position: "relative", background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 16, padding: 8 }}>
-      <ScrollBox attach={g.attachScroller} {...scrollRegion("Map, scrollable")} style={{ overflow: "auto", maxHeight: compact ? 360 : "min(calc(78vh / var(--ui-zoom, 1)), 760px)", borderRadius: 12, touchAction: "pan-x pan-y", WebkitTouchCallout: "none", WebkitUserSelect: "none", userSelect: "none" }}>
+      {/* The small side-by-side maps have no zoom, so they are drawn whole and never scroll. */}
+      <ScrollBox attach={compact ? undefined : g.attachScroller} {...(compact ? {} : scrollRegion("Map, scrollable"))} style={compact ? { borderRadius: 12 } : { overflow: "auto", maxHeight: "min(calc(78vh / var(--ui-zoom, 1)), 760px)", borderRadius: 12, touchAction: "pan-x pan-y", WebkitTouchCallout: "none", WebkitUserSelect: "none", userSelect: "none" }}>
         <svg
           role="img"
           aria-label={label}
           viewBox={`${box.minX} ${box.minY} ${box.width} ${box.height}`}
-          style={{ width: g.width || "100%", height: "auto", display: "block", margin: g.scale > 1.02 ? 0 : "0 auto", touchAction: "manipulation" }}
+          style={compact ? { width: "100%", height: "auto", maxHeight: 640, display: "block", margin: "0 auto", touchAction: "manipulation" } : { width: g.width || "100%", height: "auto", display: "block", margin: g.scale > 1.02 ? 0 : "0 auto", touchAction: "manipulation" }}
           onMouseOver={(e) => { const i = at(e); if (i != null) setHover(i); }}
           onMouseLeave={() => setHover(null)}
           onClick={(e) => {
@@ -76,7 +77,7 @@ export default function ElectionMap({ seats, flat, paint, selected, onSelect, la
             if (g.held != null) g.clearHeld();
             if (i != null && onSelect) onSelect(i);
           }}
-          {...g.holdProps}
+          {...(compact ? {} : g.holdProps)}
         >
           <Hexes cells={painted} flat={flat} box={box} />
           {picked && <polygon points={(flat ? flatHexPoints : hexPoints)(picked.x, picked.y, SIZE * 1.18)} fill="none" stroke={COLORS.ink} strokeWidth={0.4} style={{ pointerEvents: "none" }} />}

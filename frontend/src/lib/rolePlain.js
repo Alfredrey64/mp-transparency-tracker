@@ -49,3 +49,58 @@ export function committeeKind(name, record) {
   if (record?.house === "Joint") out.push("Members of both the Commons and the Lords sit on it.");
   return out.join(" ");
 }
+
+// For a committee with no written line yet (a new one), explain the Westminster words in its name or remit, so it is not left repeating its own title.
+const JARGON = [
+  [/common frameworks/i, "Common frameworks are agreements between the UK, Scottish, Welsh and Northern Irish governments on keeping rules consistent in areas EU law used to cover."],
+  [/delegated powers/i, "Delegated powers are powers a bill gives ministers to write detailed rules later."],
+  [/statutory instruments?|secondary legislation/i, "Secondary legislation is the detailed rules ministers make under an existing Act."],
+  [/consolidation/i, "Consolidation means gathering several old laws on one subject into one new Act without changing what the law does."],
+  [/windsor framework|protocol on ireland/i, "The Windsor Framework is the agreement with the EU on how trade rules work in Northern Ireland after Brexit."],
+  [/national policy statement/i, "A national policy statement sets out the government's planning policy for major projects."],
+  [/private bill|hybrid/i, "A private or hybrid bill affects particular people or places, who may object to it."],
+  [/post-legislative|act \d{4}/i, "Committees like this check, some years later, whether a law is working as intended."],
+];
+
+export function committeeInShort(name, record) {
+  const words = `${name} ${record?.purpose ?? ""}`;
+  const terms = JARGON.filter(([re]) => re.test(words)).map(([, line]) => line);
+  if (record?.bill || / bill\b/i.test(name)) terms.unshift(`It went through the ${record?.bill?.title ?? name.replace(/ (special public bill )?committee.*$/i, "")} in detail before Parliament decided on it.`);
+  if (!terms.length) terms.push(`It looked into the subject in its name: ${name.replace(/ (select )?committee.*$/i, "")}.`);
+  return terms.slice(0, 2).join(" ");
+}
+
+// What the department or subject in a post's title covers, so "Minister of State (Home Office)" says what that minister's days were about.
+const SUBJECTS = [
+  [/home office|home affairs/i, "immigration and borders, the police, crime and national security"],
+  [/foreign|commonwealth/i, "the UK's relations with other countries"],
+  [/international development/i, "overseas aid"],
+  [/treasury|chancellor of the exchequer/i, "tax, public spending and the economy"],
+  [/defence/i, "the armed forces"],
+  [/justice|lord chancellor|constitutional affairs/i, "courts, prisons and the legal system"],
+  [/health/i, "the NHS, social care and public health"],
+  [/education|skills|schools|children/i, "schools, colleges, training and children's services"],
+  [/work and pensions|social security|employment/i, "benefits, pensions and help into work"],
+  [/environment|food|rural|agriculture|fisheries/i, "the environment, farming, food and the countryside"],
+  [/transport/i, "roads, railways, aviation and shipping"],
+  [/energy|climate|net zero/i, "energy supply and cutting greenhouse gas emissions"],
+  [/business|enterprise|trade|industry/i, "businesses, industry and trade"],
+  [/science|innovation|technology/i, "science, research and digital technology"],
+  [/culture|media|sport|heritage|digital/i, "the arts, broadcasting, sport, heritage and tourism"],
+  [/housing|communities|local government|levelling up|regions/i, "housing, planning and local councils"],
+  [/northern ireland/i, "Northern Ireland"],
+  [/scotland|scottish/i, "Scotland"],
+  [/wales|welsh/i, "Wales"],
+  [/cabinet office|duchy of lancaster/i, "running the centre of government and coordinating departments"],
+  [/exiting the european union|brexit/i, "the UK's departure from the European Union"],
+  [/women|equalit/i, "equality and discrimination law"],
+  [/attorney|solicitor|advocate general/i, "legal advice to the government and oversight of prosecutors"],
+];
+
+export function postSubject(title) {
+  const inside = [...String(title ?? "").matchAll(/\(([^()]*(?:\([^()]*\))?[^()]*)\)/g)].map((m) => m[1].trim());
+  const words = inside.length ? inside.join(", ") : String(title ?? "");
+  const covers = [...new Set(SUBJECTS.filter(([re]) => re.test(words)).map(([, what]) => what))].slice(0, 2);
+  if (!covers.length) return null;
+  return `The work in this post was about ${covers.join(", and ")}.`;
+}

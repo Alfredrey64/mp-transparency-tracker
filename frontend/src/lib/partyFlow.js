@@ -53,7 +53,16 @@ export function partyFlow(rows) {
     if (!own.length) return null;
     const by = new Map();
     for (const g of own) by.set(g.party, (by.get(g.party) ?? 0) + g.value);
+    // where this donor stands among the others of its kind
+    const type = own[0].type;
+    const peers = new Map();
+    for (const g of given) if (g.type === type) peers.set(g.key, (peers.get(g.key) ?? 0) + g.value);
+    const mine = peers.get(key) ?? 0;
     return {
+      type,
+      rank: [...peers.values()].filter((v) => v > mine).length + 1,
+      ofKind: peers.size,
+      shareOfKind: mine / (types.find((t) => t.key === type)?.total || mine),
       name: bestSpelling(spellings.get(key)),
       total: sum(own),
       status: own.find((g) => g.row.donor_status)?.row.donor_status ?? null,
@@ -91,4 +100,22 @@ export function flowNodes(flow, { solid, slot, gap }) {
     return { ...l, y0, y1, h: Math.max(0.8, h) };
   });
   return { height, types, parties, ribbons };
+}
+
+const nth = (n) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
+const KIND_WORDS = { individual: "individual people", company: "companies", union: "trade unions", association: "clubs and associations" };
+
+// Sentences about one donor that the register's own figures support: how big it is among its kind, how it gives, and whether it backs one party. `donor` is what
+// partyFlow().donor returns; `partyName` turns a register's party name into the one the page uses.
+export function standsOut(donor, partyName, money) {
+  const kind = KIND_WORDS[donor.type] ?? "donors of its kind";
+  const out = [];
+  if (donor.rank <= 20 && donor.ofKind > 1) out.push(`${donor.rank === 1 ? "The largest" : `The ${nth(donor.rank)} largest`} of ${donor.ofKind.toLocaleString("en-GB")} ${kind} that gave in these 12 months.`);
+  if (donor.shareOfKind >= 0.02) out.push(`Its gifts are ${Math.round(donor.shareOfKind * 100)}% of all the money from ${kind}.`);
+  const n = donor.facts.count;
+  out.push(n > 1 ? `It gave ${n} times, about ${money(donor.total / n)} a time on average.` : "It gave once in these 12 months.");
+  out.push(donor.parties.length === 1
+    ? `All of it went to ${partyName(donor.parties[0][0])}.`
+    : `It gave to ${donor.parties.length} parties: ${donor.parties.map(([p]) => partyName(p)).join(", ")}.`);
+  return out;
 }

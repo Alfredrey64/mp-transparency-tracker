@@ -2,7 +2,7 @@
 import { useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useReducedMotion } from "motion/react";
-import { flowNodes, OTHER_PARTIES, partyFlow } from "../lib/partyFlow";
+import { flowNodes, OTHER_PARTIES, partyFlow, standsOut } from "../lib/partyFlow";
 import { ribbon } from "../lib/flowLayout";
 import { canonicalParty } from "../lib/donorParty";
 import { shortMoney } from "../lib/shortMoney";
@@ -167,6 +167,7 @@ export default function PartyFlow({ rows, to, colourOf }) {
       kind: "donor",
       status: all.status,
       number: f.company,
+      stands: standsOut(all, shortName, pounds).map((line) => (all.status === "Individual" ? line.replace(/^Its gifts are/, "Their gifts are").replace(/^It gave/, "They gave") : line)),
       register: [
         ["Given in these 12 months", pounds(all.total)],
         ["Out of each £1 given", pence(all.total / flow.total)],

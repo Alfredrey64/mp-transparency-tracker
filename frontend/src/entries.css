@@ -176,3 +176,6 @@
 /* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
 :where([data-theme="dark"]) .en-label { color: color-mix(in srgb, var(--ec) 35%, var(--c-ink)); }
 :where([data-theme="dark"]) .en-box h3 { color: color-mix(in srgb, var(--ec) 34%, var(--c-ink)); }
+.en-stands { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.en-stands li { position: relative; padding-left: 18px; font: 500 15px/1.5 "Public Sans", system-ui, sans-serif; }
+.en-stands li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 7px; height: 7px; border-radius: 2px; background: #5B4BC4; }

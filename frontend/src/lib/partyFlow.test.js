@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { flowNodes, OTHER_PARTIES, partyFlow } from "./partyFlow";
+import { flowNodes, OTHER_PARTIES, partyFlow, standsOut } from "./partyFlow";
 
 const gift = (party_name, donor_name, donor_status, value) => ({ party_name, donor_name, donor_status, value, donation_type: "Cash" });
 const rows = [
@@ -35,5 +35,23 @@ describe("who gave to which party", () => {
       expect(mine[0].y0).toBeCloseTo(t.y);
       mine.slice(1).forEach((r, i) => expect(r.y0).toBeCloseTo(mine[i].y0 + (mine[i].total / flow.total) * 100));
     }
+  });
+});
+
+describe("standsOut", () => {
+  it("says only what the register's figures support", () => {
+    const rows = [
+      { donor_name: "Big Club", donor_status: "Unincorporated Association", value: 300, party_name: "A" },
+      { donor_name: "Big Club", donor_status: "Unincorporated Association", value: 100, party_name: "A" },
+      { donor_name: "Small Club", donor_status: "Unincorporated Association", value: 100, party_name: "B" },
+    ];
+    const flow = partyFlow(rows);
+    const big = flow.donor(flow.donors({ type: flow.types[0].key }).top[0].key);
+    expect(standsOut(big, (p) => `the ${p}s`, (v) => `£${v}`)).toEqual([
+      "The largest of 2 clubs and associations that gave in these 12 months.",
+      "Its gifts are 80% of all the money from clubs and associations.",
+      "It gave 2 times, about £200 a time on average.",
+      "All of it went to the As.",
+    ]);
   });
 });
