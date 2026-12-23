@@ -5,10 +5,12 @@ import { partyColour } from "../lib/format";
 import { rankOf, headOf, bySeniority } from "../lib/cabinetRank";
 import { briefOf } from "../lib/cabinetSeats";
 import { glide } from "../lib/scrollBehavior";
+import { useGlideHeight } from "../lib/useGlideHeight";
+import { lowData } from "../lib/lowData";
+import { useReducedMotion } from "motion/react";
 
 const TIERS = { 1: "Also at the top", 2: "Ministers of State", 3: "Junior ministers", 4: "Other ministers" };
 const faceColour = (m) => partyColour(m.party_colour, COLORS.inkSoft);
-const surname = (name) => String(name ?? "").trim().split(/\s+/).pop();
 
 // The people under the head, in blocks of the same seniority. In the Whips' Office the job title says little, so they are one block.
 function teamTiers(dept, team) {
@@ -17,18 +19,23 @@ function teamTiers(dept, team) {
   return Object.entries(TIERS).map(([rank, label]) => [label, bySeniority(team).filter((m) => rankOf(m.cabinet_role) === Number(rank))]).filter(([, people]) => people.length > 0);
 }
 
-// How far a seat sits in towards the middle so that each side follows the curve of the table: nothing at the middle, most at the two ends.
-const CURVE = 20;
-const curve = (i, n) => ((i + 0.5) / n * 2 - 1) ** 2 * CURVE;
-
-// A chair with its minister in it, and the name card in front of them on the table.
-function Seat({ dept, head, selected, onSelect, lean }) {
+// A chair with its minister in it and the department's name. The minister's name is read out here and shown on the table when the seat is pointed at or chosen.
+function Seat({ dept, head, selected, onSelect, onPoint }) {
   return (
-    <button type="button" className="ct-seat" aria-pressed={selected} aria-controls="ct-team" data-pm={dept.key === "pm" ? "1" : undefined} style={{ "--ca": dept.colour, "--y": `${lean.toFixed(1)}px` }} onClick={onSelect} title={`${head.name}, ${dept.name}`}>
-      <span className="ct-chair"><span className="ct-face"><Avatar url={head.thumbnail_url} name={head.name} color={faceColour(head)} size={dept.key === "pm" ? 56 : 46} /></span></span>
-      <span className="ct-card"><b>{dept.short}</b> <small>{surname(head.name)}</small></span>
+    <button
+      type="button" className="ct-seat" aria-pressed={selected} aria-controls="ct-team" aria-label={`${dept.short}: ${head.name}`} data-pm={dept.key === "pm" ? "1" : undefined} style={{ "--ca": dept.colour }}
+      onClick={onSelect} onFocus={() => onPoint(dept.key)} onBlur={() => onPoint(null)} onPointerEnter={(e) => { if (e.pointerType === "mouse") onPoint(dept.key); }} onPointerLeave={() => onPoint(null)}
+    >
+      <span className="ct-face"><Avatar url={head.thumbnail_url} name={head.name} color={faceColour(head)} size={46} /></span>
+      <span className="ct-card">{dept.short}</span>
     </button>
   );
+}
+
+// Faces are asked for as soon as a seat is pointed at, so the team below arrives with them already there.
+function fetchFaces(people) {
+  if (typeof Image === "undefined") return;
+  for (const m of people) if (m.thumbnail_url) new Image().src = m.thumbnail_url;
 }
 
 // The line under a minister's name: what they look after when the title says, or the title itself where the heading above does not already say it.
@@ -58,7 +65,10 @@ function Person({ member, onViewProfile }) {
 export default function CabinetTable({ groups, onViewProfile }) {
   const seats = groups.filter((g) => g.key !== "other").map((g) => ({ dept: g, head: headOf(g.members) }));
   const [picked, setPicked] = useState("pm");
+  const [over, setOver] = useState(null);
   const panel = useRef(null);
+  const calm = useReducedMotion() || lowData();
+  const glideBox = useGlideHeight(picked, calm);
   if (seats.length < 2) return null;
   const pm = seats.find((s) => s.dept.key === "pm");
   const rest = seats.filter((s) => s !== pm);
@@ -71,24 +81,35 @@ export default function CabinetTable({ groups, onViewProfile }) {
   const { dept, head } = current;
   const team = dept.members.filter((m) => m !== head);
 
+  const shown = seats.find((s) => s.dept.key === over) ?? current;
+
   const select = (key) => {
     setPicked(key);
-    // On a narrow screen the team is below the fold; bring it up only as far as needed.
-    requestAnimationFrame(() => panel.current?.scrollIntoView({ behavior: glide(), block: "nearest" }));
+    // On a phone the team is below the fold, so bring its top into view. On a bigger screen the page stays where it is.
+    requestAnimationFrame(() => {
+      const box = panel.current;
+      if (box && window.matchMedia?.("(max-width: 720px)").matches && box.getBoundingClientRect().top > window.innerHeight - 160) box.scrollIntoView({ behavior: glide(), block: "nearest" });
+    });
   };
-  const seat = ({ dept: d, head: h }, i, row) => <Seat key={d.key} dept={d} head={h} lean={(row === sides[0] ? 1 : -1) * curve(i, row.length)} selected={d.key === dept.key} onSelect={() => select(d.key)} />;
+  const point = (key) => {
+    setOver(key);
+    if (key) fetchFaces(seats.find((s) => s.dept.key === key)?.dept.members ?? []);
+  };
+  const seat = ({ dept: d, head: h }) => <Seat key={d.key} dept={d} head={h} selected={d.key === dept.key} onSelect={() => select(d.key)} onPoint={point} />;
 
   return (
     <section aria-labelledby="h-cab-chart" className="cab-chart">
       <h2 id="h-cab-chart" className="cab-chart-title">The government at one table</h2>
       <p className="cab-chart-lead">Each seat is the person who heads one part of government. Press a seat to see who works for them.</p>
-      <div className="ct-room">
+      <div className="ct-room" style={{ "--n": Math.max(sides[0].length, sides[1].length) }}>
         <div className="ct-side" data-side="top">{sides[0].map(seat)}</div>
-        <div className="ct-table" style={{ "--ca": dept.colour }} aria-hidden="true">
-          <span key={dept.key}><b>{dept.name}</b><small>{head.name}</small><i /></span>
+        <div className="ct-table" style={{ "--ca": shown.dept.colour }} aria-hidden="true">
+          <b>{shown.dept.name}</b>
+          <small>{shown.head.name}</small>
         </div>
         <div className="ct-side" data-side="bottom">{sides[1].map(seat)}</div>
       </div>
+      <div ref={glideBox} className="ct-glide">
       <div id="ct-team" ref={panel} className="ct-panel" style={{ "--ca": dept.colour }} role="region" aria-label={`${dept.name}: who works there`} aria-live="polite">
         <div key={dept.key} className="ct-panel-in">
           <div className="ct-lead">
@@ -121,6 +142,7 @@ export default function CabinetTable({ groups, onViewProfile }) {
             ))}
           </div>
         </div>
+      </div>
       </div>
       <p className="ct-small">A picture of who holds which job, not the real seating plan. Ministers who sit in the House of Lords are not in this list.</p>
     </section>

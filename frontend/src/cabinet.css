@@ -5,49 +5,30 @@
 .cab-rank { padding: 2px 9px; border-radius: 999px; font: 700 11px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); background: var(--c-paper); border: 1px solid var(--c-hairline); }
 .cab-rank[data-rank="0"], .cab-rank[data-rank="1"] { color: color-mix(in srgb, var(--page-accent, #2F80ED) 75%, var(--c-ink)); background: color-mix(in srgb, var(--page-accent, #2F80ED) 12%, transparent); border-color: color-mix(in srgb, var(--page-accent, #2F80ED) 35%, transparent); }
 .cab-boss { font: 500 11.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); align-self: center; }
-/* The government drawn as a table: seats along two sides, the table between them, and the chosen department's team underneath. */
-.ct-room { position: relative; display: grid; max-width: 960px; margin: 0 auto; padding: 12px 12px 14px; border-radius: 22px; background: radial-gradient(ellipse 60% 62% at 50% 50%, rgba(255, 214, 140, 0.17), transparent 72%), linear-gradient(180deg, #101B35, #22345C); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
-.ct-side { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 4px; }
+/* The government drawn as a table: a row of seats down each long side, the table between them, and the chosen department's team underneath. */
+.ct-room { display: grid; gap: 14px; max-width: 960px; margin: 0 auto; padding: 16px 14px; border-radius: 22px; background: linear-gradient(180deg, #101B35, #22345C); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.ct-side { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 10px; }
 .ct-side[data-side="top"] { align-items: flex-end; }
 .ct-side[data-side="bottom"] { align-items: flex-start; }
-.ct-seat { flex: 1 1 76px; max-width: 100px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 4px 0; cursor: pointer; font: inherit; background: none; border: 0; border-radius: 16px; }
+/* every seat is the same width, on both sides of the table */
+.ct-seat { flex: 0 0 calc(100% / var(--n)); min-width: 74px; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 4px 2px; cursor: pointer; font: inherit; background: none; border: 0; border-radius: 14px; }
 .ct-side[data-side="bottom"] .ct-seat { flex-direction: column-reverse; }
-/* the face, ringed in the department's colour */
-.ct-chair { position: relative; display: grid; place-items: center; transition: transform 0.25s var(--ease-out); }
-.ct-face { display: grid; place-items: center; padding: 3px; border-radius: 50%; background: var(--c-paper-card, #fff); box-shadow: 0 0 0 3px var(--ca), 0 10px 18px -10px rgba(0, 0, 0, 0.9); transition: box-shadow 0.25s var(--ease-out); }
-.ct-seat[data-pm] .ct-face { box-shadow: 0 0 0 4px var(--ca), 0 0 0 6px #FFD36B, 0 12px 20px -10px rgba(0, 0, 0, 0.9); }
-/* the department and name */
-.ct-card { display: grid; justify-items: center; align-content: start; width: 100%; min-height: 34px; padding: 3px 2px 4px; border-radius: 10px; color: #fff; transition: background-color 0.2s var(--ease-out); }
-.ct-side[data-side="top"] .ct-card { align-content: end; }
-.ct-card b { font: 800 11.5px/1.2 "Public Sans", system-ui, sans-serif; text-align: center; max-width: 100%; overflow-wrap: break-word; }
-.ct-card small { font: 500 11px/1.3 "Public Sans", system-ui, sans-serif; color: #B9C6E2; text-align: center; max-width: 100%; overflow-wrap: anywhere; }
-.ct-seat:hover .ct-chair { transform: translateY(-3px); }
-.ct-side[data-side="bottom"] .ct-seat:hover .ct-chair { transform: translateY(3px); }
-.ct-seat:hover .ct-card { background: rgba(255, 255, 255, 0.08); }
-.ct-seat[aria-pressed="true"] .ct-face { box-shadow: 0 0 0 4px var(--ca), 0 0 0 7px #fff, 0 0 28px 8px color-mix(in srgb, var(--ca) 75%, transparent); }
-.ct-seat[aria-pressed="true"] .ct-chair { transform: scale(1.08); }
-.ct-seat[aria-pressed="true"] .ct-card { background: var(--ca); }
-.ct-seat[aria-pressed="true"] .ct-card small { color: #fff; }
+.ct-face { display: grid; place-items: center; padding: 2px; border-radius: 50%; background: var(--ca); transition: transform 0.2s var(--ease-out); }
+.ct-seat[data-pm] .ct-face { background: #FFD36B; }
+.ct-card { padding: 3px 1px; border-radius: 8px; max-width: 100%; min-width: 46px; font: 700 11px/1.25 "Public Sans", system-ui, sans-serif; text-align: center; color: #D5DEF2; overflow-wrap: break-word; transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out); }
+.ct-seat:hover .ct-face { transform: scale(1.08); }
+.ct-seat:hover .ct-card { color: #fff; }
+.ct-seat[aria-pressed="true"] .ct-face { transform: scale(1.12); outline: 3px solid #fff; outline-offset: 1px; }
+.ct-seat[aria-pressed="true"] .ct-card { color: #16213D; background: #fff; }
 .ct-seat:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-/* the table: boat-shaped and polished, with a brass edge, an inlaid line, and a brass plate that says whose team is showing */
-.ct-table { position: relative; display: grid; place-items: center; min-height: 78px; margin: 5px 4%; padding: 10px 20px; text-align: center; border-radius: 42% / 50%; background: radial-gradient(ellipse 55% 45% at 50% 24%, rgba(255, 224, 176, 0.3), transparent 70%), repeating-linear-gradient(178deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 7px), linear-gradient(180deg, #8a5331, #673820 55%, #4a2714); border: 2px solid #c9a14a; box-shadow: 0 4px 0 #2c1608, 0 20px 30px -12px rgba(0, 0, 0, 0.8), 0 0 40px -6px color-mix(in srgb, var(--ca) 55%, transparent); transition: box-shadow 0.5s var(--ease-out); }
-.ct-table::before { content: ""; position: absolute; inset: 8px 14px; border: 1px solid rgba(255, 214, 140, 0.34); border-radius: inherit; }
-.ct-table > span { position: relative; display: grid; justify-items: center; gap: 1px; min-width: min(280px, 100%); padding: 7px 22px 8px; border-radius: 10px; color: #3a2a10; background: linear-gradient(180deg, #f8efd6, #e2cd98); box-shadow: inset 0 0 0 1px rgba(120, 86, 24, 0.55), 0 5px 10px -5px rgba(0, 0, 0, 0.8); animation: ct-in 0.35s var(--ease-out) both; }
-.ct-table b { font: 700 clamp(16px, 1.8vw, 19px)/1.2 "Figures", "Newsreader", Georgia, serif; }
-.ct-table small { font: 600 12px "Public Sans", system-ui, sans-serif; color: #5c4517; }
-.ct-table i { position: absolute; left: 8px; top: 9px; bottom: 9px; width: 4px; border-radius: 2px; background: var(--ca); }
-/* wide enough for each side to sit in one row, so the seats can follow the curve of the table */
-@media (min-width: 1100px) {
-  .ct-side { flex-wrap: nowrap; }
-  .ct-side .ct-seat { transform: translateY(var(--y)); }
-  /* each minister's papers, on the edge of the table in front of them */
-  .ct-side { z-index: 2; }
-  .ct-seat::after { content: ""; flex: none; width: 24px; height: 14px; margin-top: -1px; border-radius: 2px; background: linear-gradient(90deg, var(--ca) 0 5px, transparent 5px), repeating-linear-gradient(180deg, transparent 0 3px, rgba(27, 35, 80, 0.28) 3px 4px), #fbf8ef; box-shadow: 0 3px 5px -2px rgba(0, 0, 0, 0.7); transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out); }
-  .ct-seat[aria-pressed="true"]::after { transform: scale(1.25); box-shadow: 0 0 0 2px #fff, 0 0 14px 3px color-mix(in srgb, var(--ca) 80%, transparent); }
-}
-.ct-panel { min-height: 270px; margin-top: 14px; border-radius: 20px; overflow: hidden; background: var(--c-paper-card); border: 1px solid color-mix(in srgb, var(--ca) 40%, var(--c-hairline)); box-shadow: var(--shadow-1); transition: border-color 0.25s var(--ease-out); scroll-margin: 90px 0 20px; }
-.ct-panel-in { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); min-height: inherit; animation: ct-in 0.35s var(--ease-out) both; }
-@keyframes ct-in { from { opacity: 0; transform: translateY(6px); } }
+/* the table: a plain rectangle of polished wood, naming the seat being looked at. It keeps one height whatever it says. */
+.ct-table { display: grid; place-content: center; justify-items: center; gap: 3px; height: 92px; margin: 0 2%; padding: 8px 20px; text-align: center; border-radius: 12px; color: #FFF4DC; background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 6px), linear-gradient(180deg, #7d4a2b, #5b3018); border-bottom: 5px solid #35190a; box-shadow: inset 0 0 0 1px rgba(255, 214, 140, 0.4), 0 16px 24px -16px rgba(0, 0, 0, 0.9); }
+.ct-table b { font: 700 clamp(17px, 2vw, 21px)/1.2 "Figures", "Newsreader", Georgia, serif; }
+.ct-table small { font: 500 13px/1.3 "Public Sans", system-ui, sans-serif; color: #F0D9B0; }
+.ct-glide { margin-top: 14px; border-radius: 20px; }
+.ct-panel { min-height: 270px; border-radius: 20px; overflow: hidden; background: var(--c-paper-card); border: 1px solid color-mix(in srgb, var(--ca) 40%, var(--c-hairline)); box-shadow: var(--shadow-1); transition: border-color 0.25s var(--ease-out); scroll-margin: 90px 0 20px; }
+.ct-panel-in { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); min-height: inherit; animation: ct-in 0.25s var(--ease-out) both; }
+@keyframes ct-in { from { opacity: 0; } }
 .ct-lead { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 22px 20px; text-align: center; background: color-mix(in srgb, var(--ca) 9%, transparent); border-right: 4px solid var(--ca); }
 .ct-lead .ct-dept { margin: 6px 0 0; font: 700 13px "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--ca) 70%, var(--c-ink)); }
 .ct-lead h3 { margin: 0; font: 700 23px/1.2 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
@@ -77,14 +58,13 @@ button.ct-person:hover { border-color: var(--ca); background: color-mix(in srgb,
 @media (max-width: 720px) {
   .ct-panel-in { grid-template-columns: minmax(0, 1fr); }
   .ct-lead { border-right: 0; border-bottom: 4px solid var(--ca); }
-  .ct-room { padding: 14px 6px; gap: 10px; }
-  .ct-seat { flex: 0 1 calc(25% - 3px); max-width: none; }
+  .ct-room { padding: 14px 6px; }
+  .ct-seat { flex-basis: 25%; min-width: 0; }
   .ct-seat[data-pm] { order: -1; flex-basis: 100%; }
-  .ct-seat[data-pm] .ct-card { width: 130px; }
-  .ct-table { min-height: 76px; margin-inline: 0; padding: 10px 8px; border-radius: 34px; }
+  .ct-table { height: auto; min-height: 92px; margin: 0; padding-inline: 10px; }
 }
 
 /* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
 :where([data-theme="dark"]) .cab-rank[data-rank="0"] { color: color-mix(in srgb, var(--page-accent, #2F80ED) 34%, var(--c-ink)); }
 :where([data-theme="dark"]) .cab-rank[data-rank="1"] { color: color-mix(in srgb, var(--page-accent, #2F80ED) 34%, var(--c-ink)); }
-@media (max-width: 420px) { .ct-card b { font-size: 10.5px; letter-spacing: -0.01em; } .ct-card { width: 100%; padding-left: 0; padding-right: 0; } }
+@media (max-width: 420px) { .ct-card { font-size: 11px; letter-spacing: -0.01em; padding-inline: 3px; } }
