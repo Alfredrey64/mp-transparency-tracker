@@ -76,14 +76,14 @@ export default function CabinetTable({ groups, onViewProfile }) {
     // On a narrow screen the team is below the fold; bring it up only as far as needed.
     requestAnimationFrame(() => panel.current?.scrollIntoView({ behavior: glide(), block: "nearest" }));
   };
-  const seat = (dir) => ({ dept: d, head: h }, i, row) => <Seat key={d.key} dept={d} head={h} lean={dir * curve(i, row.length)} selected={d.key === dept.key} onSelect={() => select(d.key)} />;
+  const seat = ({ dept: d, head: h }, i, row) => <Seat key={d.key} dept={d} head={h} lean={(row === sides[0] ? 1 : -1) * curve(i, row.length)} selected={d.key === dept.key} onSelect={() => select(d.key)} />;
 
   return (
     <section aria-labelledby="h-cab-chart" className="cab-chart">
       <h2 id="h-cab-chart" className="cab-chart-title">The government at one table</h2>
       <p className="cab-chart-lead">Each seat is the person who heads one part of government. Press a seat to see who works for them.</p>
       <div className="ct-room">
-        <div className="ct-side" data-side="top">{sides[0].map(seat(1))}</div>
+        <div className="ct-side" data-side="top">{sides[0].map(seat)}</div>
         <div className="ct-table" style={{ "--ca": dept.colour }} aria-hidden="true">
           <svg viewBox="0 0 100 100" preserveAspectRatio="none">
             <path className="ct-wood" d="M0 18 Q50 -18 100 18 L100 82 Q50 118 0 82 Z" />
@@ -91,7 +91,7 @@ export default function CabinetTable({ groups, onViewProfile }) {
           </svg>
           <span key={dept.key}><b>{dept.name}</b><small>{head.name}</small><i /></span>
         </div>
-        <div className="ct-side" data-side="bottom">{sides[1].map(seat(-1))}</div>
+        <div className="ct-side" data-side="bottom">{sides[1].map(seat)}</div>
       </div>
       <div id="ct-team" ref={panel} className="ct-panel" style={{ "--ca": dept.colour }} role="region" aria-label={`${dept.name}: who works there`} aria-live="polite">
         <div key={dept.key} className="ct-panel-in">
