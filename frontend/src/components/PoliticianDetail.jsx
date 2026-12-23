@@ -39,6 +39,9 @@ import RegisterLines from "./RegisterLines";
 import FoldList from "./FoldList";
 import { ManifestoTabContent } from "./MpManifestoTab";
 import { navigate } from "../lib/route";
+import MpWaiting from "./MpWaiting";
+import { useReadyOnce } from "../lib/useReadyOnce";
+import { useBenchmarks } from "../lib/useBenchmarks";
 
 const DETAIL_TABS = [
   { key: "all", label: "All" },
@@ -91,15 +94,17 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
   const [avatarErrored, setAvatarErrored] = useState(false);
   const [avatarLoaded, setAvatarLoaded] = useState(false);
   const [watched, setWatched] = useState(() => isWatched(politician.id));
-  const [committees, setCommittees] = useState([]);
+  const [committeeRows, setCommittees] = useState(null);
+  const [summaryReady, setSummaryReady] = useState(false);
+  const benchmarks = useBenchmarks();
 
   useEffect(() => {
     supabase.from("committees").select("id, name, members").then(({ data }) => setCommittees(data ?? []));
   }, []);
 
   const myCommittees = useMemo(
-    () => committees.filter((c) => (c.members ?? []).some((m) => m.parliament_member_id === politician.parliament_member_id)),
-    [committees, politician.parliament_member_id]
+    () => (committeeRows ?? []).filter((c) => (c.members ?? []).some((m) => m.parliament_member_id === politician.parliament_member_id)),
+    [committeeRows, politician.parliament_member_id]
   );
 
   useEffect(() => {
@@ -129,6 +134,10 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
     load();
   }, [politician.id]);
 
+  // Everything on the first screen is waited for, so the profile appears once and complete instead of filling in and pushing itself down.
+  const photoIn = !politician.thumbnail_url || avatarLoaded || avatarErrored;
+  const ready = useReadyOnce(!loading && gifts !== null && committeeRows !== null && summaryReady && Boolean(benchmarks) && photoIn);
+
   const claims = politician.ipsa_expenses?.claims ?? [];
 
   const filteredInterests = useMemo(() => {
@@ -145,18 +154,22 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
   const partyChangeNote = usePartyChange(politician);
 
   return (
+    <>
+    {!ready && <MpWaiting />}
     <motion.div
       key={politician.id}
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, ease: "easeOut" }}
-      style={{ padding: PAGE_PADDING }}
+      className="mp-page"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: ready ? 1 : 0 }}
+      transition={{ duration: 0.35, ease: "easeOut" }}
+      // Laid out, so its photo and figures load, but taking no room and not seen until it is complete.
+      style={ready ? { padding: PAGE_PADDING } : { height: 0, overflow: "hidden", visibility: "hidden" }}
     >
       <HeroBand crumbs={[<button key="b" type="button" className="crumb-btn" onClick={onBack}>All MPs</button>, <span key="n" className="mp-crumb" title={politician.name}>{politician.name}</span>]} accent={color} wide maxWidth={1200}>
         <div className="mp-band">
           {politician.thumbnail_url && !avatarErrored ? (
             <div className="mp-band-photo" style={{ boxShadow: `0 0 0 3px ${color}` }}>
-              <FaceImg loading="lazy" src={politician.thumbnail_url} size={140} onError={() => setAvatarErrored(true)} onLoad={() => setAvatarLoaded(true)} style={{ opacity: avatarLoaded ? 1 : 0, transition: "opacity 0.25s ease" }} />
+              <FaceImg loading="eager" src={politician.thumbnail_url} size={140} onError={() => setAvatarErrored(true)} onLoad={() => setAvatarLoaded(true)} style={{ opacity: avatarLoaded ? 1 : 0, transition: "opacity 0.25s ease" }} />
             </div>
           ) : (
             <div className="mp-band-photo" style={{ boxShadow: `0 0 0 3px ${color}`, fontFamily: FONT_DISPLAY, fontSize: 32, fontWeight: 700, color: "#fff", background: color === "#FFFFFF" ? "#444" : "rgba(255,255,255,0.12)" }}>
@@ -253,6 +266,7 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
           interestsFailed={interestsFailed}
           gifts={gifts}
           committees={myCommittees}
+          onReady={setSummaryReady}
         />
 
         <PageGuide viewKey="mp" style={{ marginTop: 20 }} />
@@ -405,5 +419,6 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
         />
       </div>
     </motion.div>
+    </>
   );
 }

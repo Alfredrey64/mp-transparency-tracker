@@ -860,7 +860,7 @@ html[data-leaving] #main-content { opacity: 0; transition-duration: 0.06s; trans
 /* While a whole page is still loading, what sits under it (the footer, "More in this section", the page's foot) waits and then fades in, so it is never seen sliding
    down the screen as the figures arrive. */
 .site-footer { animation: foot-in 0.3s var(--ease-out) backwards; }
-html[data-settling] .site-footer, .mp-app-shell:has(#main-content .loading-block) .site-footer, #main-content:has(.loading-block) > .sn, #main-content:has(.loading-block) > .pf { display: none; }
+html[data-settling] .site-footer, .mp-app-shell:has(#main-content .loading-block) .site-footer, .mp-app-shell:has(#main-content .mp-wait) .site-footer, #main-content:has(.mp-wait) > .sn, #main-content:has(.mp-wait) > .pf, #main-content:has(.loading-block) > .sn, #main-content:has(.loading-block) > .pf { display: none; }
 /* The footer is part of the page: it fades with it, so it never shows jumping as the page above it changes height. */
 .site-footer { transition: opacity 0.17s var(--ease-out); }
 html[data-leaving] .site-footer { opacity: 0; transition-duration: 0.06s; transition-timing-function: ease-in; }

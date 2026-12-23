@@ -67,6 +67,8 @@
       .ld-wipe img{animation-name:ld-unwipe}
       @keyframes ld-wipe{0%{transform:rotate(-180deg)}45%,60%{transform:rotate(0deg)}100%{transform:rotate(180deg)}}
       @keyframes ld-unwipe{0%{transform:rotate(180deg)}45%,60%{transform:rotate(0deg)}100%{transform:rotate(-180deg)}}
+      /* one clock for every copy of this loading picture, so one that takes over from another carries on instead of starting again (components/Loading.jsx) */
+      .ld-wipe,.ld-wipe img,.ld-spin{animation-delay:var(--ld-t,0s)}
       /* On a phone held upright the chamber is turned on its side, so it can fill the screen. */
       @media (orientation:portrait) and (max-width:700px){
         .loading-page .ld-house,.dl-boot .ld-house{--d:min(calc(calc(100svh / var(--ui-zoom, 1)) - 230px),calc(calc(200vw / var(--ui-zoom, 1)) - 80px));width:calc(var(--d) / 2);height:var(--d);aspect-ratio:auto}

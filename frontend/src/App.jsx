@@ -28,6 +28,7 @@ import { lowData } from "./lib/lowData";
 import { lazyPage, preloadPage } from "./lib/lazyPage";
 import { finishEntrances } from "./lib/finishEntrances";
 import Loading from "./components/Loading";
+import MpWaiting from "./components/MpWaiting";
 import { currentRoute } from "./lib/route";
 import OfflineBanner from "./components/OfflineBanner";
 import { useT } from "./lib/useLang";
@@ -332,6 +333,8 @@ export default function App() {
   const [viewParam, setViewParam] = useState(() => parseHash().param);
   const t = useT();
   const [selected, setSelected] = useState(null);
+  // True while the MP named in the address is still being fetched, so the list of every MP is not shown for a moment first.
+  const [mpPending, setMpPending] = useState(() => Boolean(parseHash().mpId));
   // True when a link to one MP's profile found nobody: an MP who has left the Commons is taken out of the MPs table (their name stays on the Former MPs page), so an
   // old bookmark or shared link to them lands on the list with a note saying so, rather than on a broken page.
   const [missingMp, setMissingMp] = useState(false);
@@ -444,6 +447,7 @@ export default function App() {
       if (data?.id) setSelected(data);
       else setMissingMp(true);
       initialMpPending.current = false;
+      setMpPending(false);
     }
     loadMp();
   }, []);
@@ -496,6 +500,7 @@ export default function App() {
         const found = loadMp(parsed.mpId);
         found.then((m) => {
           mp = m;
+          if (token === popToken.current) setMpPending(false);
           if (!applied || token !== popToken.current) return;
           if (m) startNav(() => setSelected(m));
           else setMissingMp(true);
@@ -504,6 +509,7 @@ export default function App() {
         swapPage("list", () => {
           applied = true;
           setSelected(mp ?? null);
+          setMpPending(mp === undefined);
           setViewParam(null);
           setView("list");
           if (mp === null) setMissingMp(true);
@@ -511,6 +517,7 @@ export default function App() {
       } else {
         swapPage(parsed.view, () => {
           setSelected(null);
+          setMpPending(false);
           setViewParam(parsed.param);
           setView(parsed.view);
         });
@@ -651,7 +658,7 @@ export default function App() {
         >
             {!selected && view !== "home" && <HubTabs view={view} onNavigate={handleNavigate} />}
             <ErrorBoundary page={selected ? "mp" : view} onGoHome={() => handleNavigate("home")}>
-            <Suspense fallback={<PageLoadingFallback />}>
+            <Suspense fallback={view === "list" && (selected || mpPending) ? <MpWaiting /> : <PageLoadingFallback />}>
             {view === "home" && <Home onBrowse={() => handleNavigate("list")} onNavigate={handleNavigateForBill} onViewProfile={handleViewProfile} mpCount={mpCount} />}
             {view === "appg" && <AppgMemberships />}
             {view === "howitworks" && <HowParliamentWorks />}
@@ -747,13 +754,15 @@ export default function App() {
                   onBack={() => swapPage("list", () => setSelected(null))}
                   onNavigate={handleNavigateForMp}
                 />
+              ) : mpPending ? (
+                <MpWaiting />
               ) : (
                 <PoliticianList initialCareer={viewParam} onSelect={(p) => fullRow(p).then((mp) => swapPage("list", () => setSelected(mp), LOAD_DETAIL))} />
               ))}
             </Suspense>
             </ErrorBoundary>
             <AfterSettle root={mainRef} key={`${view}-${selected?.id ?? ""}`}>
-              {!selected && view !== "home" && view !== "teacher" && (
+              {!selected && !mpPending && view !== "home" && view !== "teacher" && (
                 <ErrorBoundary quiet><Suspense fallback={null}><SectionNav view={view} onNavigate={handleNavigate} /></Suspense></ErrorBoundary>
               )}
               {view !== "teacher" && <ErrorBoundary quiet><Suspense fallback={null}><PageFoot view={view} name={selected?.name} /></Suspense></ErrorBoundary>}

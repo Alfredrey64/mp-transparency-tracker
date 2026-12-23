@@ -29,6 +29,8 @@ const CSS = `
 .pre-top{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:385px;padding:28px 20px;text-align:center;color:#fff;background:#171f36}
 .pre[data-path="/"] .pre-top{justify-content:flex-start;padding-top:90px;min-height:calc(100vh - 61px);background:#0b1b33}
 .pre-top>*,.pre-top~*{animation:pre-in .5s ease 1.6s both}
+/* the home page and MP pages are laid out differently once the app draws, so their plain text waits longer before showing: on all but a very slow connection the app is first */
+.pre[data-path="/"] .pre-top>*,.pre[data-path="/"] .pre-top~*,.pre[data-path^="/mp/"] .pre-top>*,.pre[data-path^="/mp/"] .pre-top~*{animation-delay:4s}
 .pre .k{font-size:13px;font-weight:700;color:#b9c6e2;margin:0}
 .pre h1{font-family:'Newsreader',Georgia,serif;font-size:clamp(28px,4.4vw,48px);line-height:1.15;margin:14px 0 0;max-width:900px}
 .pre-top p+h1+p{font-size:17px;line-height:1.6;color:#d5deef;max-width:780px;margin:14px 0 0}
@@ -38,6 +40,10 @@ const CSS = `
 .pre a{color:var(--c-ink);font-weight:700}
 .pre summary{cursor:pointer;font-weight:700;padding:10px 0}
 @media (min-width:881px){.pre::before{height:69px}.pre-top{min-height:393px}.pre[data-path="/"] .pre-top{min-height:calc(100vh - 69px)}}
+/* an MP page's dark band is the height of the profile header that replaces it (the same figures as .mp-wait-top in src/index.css) */
+.pre[data-path^="/mp/"] .pre-top{min-height:248px}
+@media (min-width:881px){.pre[data-path^="/mp/"] .pre-top{min-height:278px}}
+@media (max-width:600px){.pre[data-path^="/mp/"] .pre-top{min-height:528px}}
 @keyframes pre-in{from{opacity:0}to{opacity:1}}
 `;
 

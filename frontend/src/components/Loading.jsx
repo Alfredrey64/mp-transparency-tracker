@@ -11,10 +11,19 @@ import { useT } from "../lib/useLang";
 // watching it with no explanation. The message sits in room kept for it, so nothing moves when it appears.
 const SLOW_MS = 9000;
 const STUCK_MS = 20000;
+// When the last placeholder left the screen. One that follows straight on takes up where it stopped: no second fade-in, no animation starting over.
+let lastLeft = -1e9;
+
 export default function Loading({ compact = false }) {
   const t = useT();
   const [wait, setWait] = useState(0);
   const ref = useRef(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    el?.style.setProperty("--ld-t", `-${Math.round(performance.now())}ms`);
+    if (performance.now() - lastLeft < 600) el?.setAttribute("data-again", "1");
+    return () => { lastLeft = performance.now(); };
+  }, []);
   // If a page's placeholder was on screen long enough to be seen, the page that takes its place fades in instead of appearing all at once.
   useLayoutEffect(() => {
     if (compact) return undefined;

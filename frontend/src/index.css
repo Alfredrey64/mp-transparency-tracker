@@ -525,6 +525,15 @@ html { scrollbar-gutter: stable; }
 /* The placeholder only appears if the page is still not there after a third of a second, so a page that loads quickly never flashes it. */
 .loading-block { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 14px; padding: 18px 2px; animation: loading-in 0.3s ease 0.35s backwards; }
 @keyframes loading-in { from { opacity: 0; } }
+.loading-block[data-again] { animation: none; }
+/* An MP's page while its record is on the way (components/MpWaiting.jsx): the dark band the page was sent with stays where it is, and the profile appears into it. */
+.mp-wait { min-height: calc(100vh / var(--ui-zoom, 1)); }
+.mp-wait-top { display: grid; place-items: center; min-height: 248px; background: #171f36; }
+.mp-wait-ring { width: 46px; height: 46px; border-radius: 50%; border: 4px solid rgba(255, 255, 255, 0.16); border-top-color: #9EC1FF; animation: mp-wait-spin 0.9s linear infinite; }
+@keyframes mp-wait-spin { to { transform: rotate(360deg); } }
+@media (min-width: 881px) { .mp-wait-top { min-height: 278px; } }
+@media (max-width: 600px) { .mp-wait-top { min-height: 528px; } }
+@media (prefers-reduced-motion: reduce) { .mp-wait-ring { animation: none; } }
 .page-loading .loading-page { box-sizing: border-box; min-height: calc(calc(100svh / var(--ui-zoom, 1)) - var(--header-h, 70px)); justify-content: center; }
 .loading-block:not(.loading-page) .ld-house { width: min(190px, 100%); }
 .loading-block:not(.loading-page) .ld-stage { flex-direction: column; align-items: center; gap: 8px; }

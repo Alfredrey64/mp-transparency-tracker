@@ -5,6 +5,7 @@ import { tween } from "../lib/tween";
 import { supabase } from "../supabaseClient";
 import { COLORS, FONT_DISPLAY, FONT_BODY, FONT_MONO, readable, solid } from "../theme";
 import { formatDate, partyColour, shortCategory, timeAgo } from "../lib/format";
+import { useReadyOnce } from "../lib/useReadyOnce";
 import pipelineStatus from "../data/pipelineStatus.json";
 import { categoriseBill } from "../lib/bills";
 import { getWatchlist, removeFromWatchlist } from "../lib/watchlist";
@@ -24,8 +25,6 @@ const moneyRules = () => Promise.all([import("../lib/registerRows"), import("../
 // staggered as a single moment) rather than every section fading in
 // independently as it scrolls into view — the latter is the generic default
 // this page used to lean on.
-const revealParent = { hidden: {}, visible: { transition: { staggerChildren: 0.09 } } };
-const revealChild = { hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } } };
 
 // The look shared by the white panels further down the page.
 const panel = { background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 14, boxShadow: "var(--shadow-1)", padding: "clamp(18px, 3vw, 26px)" };
@@ -94,13 +93,17 @@ function CountUp({ value }) {
   return <>{value ? display : "…"}</>;
 }
 
+// Kept between visits, so coming back to the home page shows the chart at once.
+let lastPoliticians = [];
+
 export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
   const [activeTab, setActiveTab] = useState("donations");
   const [donations, setDonations] = useState([]);
   const [roles, setRoles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [recentFailed, setRecentFailed] = useState(false);
-  const [allPoliticians, setAllPoliticians] = useState([]);
+  const [allPoliticians, setAllPoliticians] = useState(lastPoliticians);
+  const heroReady = useReadyOnce(allPoliticians.length > 0 || recentFailed, 2500);
   const [constituencyQuery, setConstituencyQuery] = useState("");
   const [watchlist, setWatchlist] = useState(() => getWatchlist());
   const [upcomingBills, setUpcomingBills] = useState([]);
@@ -149,7 +152,8 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
           .order("next_sitting_date", { ascending: true })
           .limit(7),
       ]);
-      setAllPoliticians(politiciansRes.data ?? []);
+      lastPoliticians = politiciansRes.data ?? [];
+      setAllPoliticians(lastPoliticians);
       setUpcomingBills(stillListed(billsRes.data));
       setLoadingExtras(false);
     }
@@ -287,15 +291,16 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
   return (
     <>
       <section className="home-hero" aria-labelledby="home-title">
-        <motion.div className="home-hero-inner" initial="hidden" animate="visible" variants={revealParent}>
+        {/* The whole top of the page arrives together, once the chart has its seats. Until then it is the same dark field the page was sent with. */}
+        <motion.div className="home-hero-inner" initial={heroReady ? false : { opacity: 0 }} animate={{ opacity: heroReady ? 1 : 0 }} transition={{ duration: 0.45, ease: "easeOut" }}>
           <div className="home-hero-copy">
-            <motion.p variants={revealChild} className="home-pill"><span aria-hidden="true" />Independent and unofficial</motion.p>
-            <motion.h1 variants={revealChild} id="home-title">A simple breakdown of UK politics.</motion.h1>
-            <motion.p variants={revealChild} className="home-lede">
+            <p className="home-pill"><span aria-hidden="true" />Independent and unofficial</p>
+            <h1 id="home-title">A simple breakdown of UK politics.</h1>
+            <p className="home-lede">
               Who your MP is, who funds them, how they vote and what the numbers say about the country. Everything comes from
               official sources and is explained in plain English, with no jargon and no spin.
-            </motion.p>
-            <motion.div variants={revealChild} className="home-cta">
+            </p>
+            <div className="home-cta">
               <button type="button" className="btn btn-lg btn-on-navy" onClick={onBrowse}><IconGroup size={18} />Browse MPs</button>
               <button type="button" className="tour-link" onClick={() => onNavigate?.("start")}>
                 <span aria-hidden="true"><IconRoute size={20} /></span>
@@ -305,17 +310,17 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
                 <span aria-hidden="true"><IconClassroom size={20} /></span>
                 <span><b>Teaching a class?</b><small>Open Teacher mode</small></span>
               </button>
-            </motion.div>
-            <motion.dl variants={revealChild} className="home-stats">
+            </div>
+            <dl className="home-stats">
               {statItems.map((s) => (
                 <div key={s.label}>
                   <dt>{s.label}</dt>
                   <dd>{s.value}</dd>
                 </div>
               ))}
-            </motion.dl>
+            </dl>
           </div>
-          <motion.div variants={revealChild} className="home-hero-visual">
+          <div className="home-hero-visual">
             {allPoliticians.length > 0 ? (
               <>
                 <PartyHemicycle politicians={allPoliticians} onSelectParty={() => onNavigate?.("list")} legendCount={6} light />
@@ -324,7 +329,7 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
             ) : (
               <div className="home-hero-placeholder" aria-hidden="true" />
             )}
-          </motion.div>
+          </div>
         </motion.div>
       </section>
 

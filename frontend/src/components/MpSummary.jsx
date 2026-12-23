@@ -35,7 +35,7 @@ async function loadExtras(politician) {
 // doesn't want to work through the register line by line. Strictly a
 // description of what's on record — see lib/mpSummary.js for why the
 // wording is built the way it is.
-export default function MpSummary({ politician, interests, interestsLoading, interestsFailed, gifts, committees }) {
+export default function MpSummary({ politician, interests, interestsLoading, interestsFailed, gifts, committees, onReady }) {
   const [extras, setExtras] = useState(null);
 
   useEffect(() => {
@@ -49,6 +49,7 @@ export default function MpSummary({ politician, interests, interestsLoading, int
   }, [politician]);
 
   const ready = !interestsLoading && extras !== null;
+  useEffect(() => { if (ready) onReady?.(true); }, [ready, onReady]);
 
   const summary = useMemo(
     () =>
