@@ -134,10 +134,11 @@ export function ElectionRoute({ why, figures }) {
           const Art = s.art;
           return (
             <li key={s.title} data-on={!still && go === "1" && st.step === i ? "1" : undefined}>
-              <button type="button" onClick={() => st.pick(i)} aria-label={`${i + 1}. ${s.title}. ${s.text} ${s.say}`}>
-                <span className="vx-art" key={!still && st.step === i ? "on" : "off"}><Art /></span>
+              <button type="button" onClick={() => st.pick(i)}>
+                <span className="vx-art" key={!still && st.step === i ? "on" : "off"} aria-hidden="true"><Art /></span>
                 <b><i aria-hidden="true">{i + 1}</i>{s.title}</b>
                 <small>{s.text}</small>
+                <span className="sr-only">{s.say}</span>
               </button>
             </li>
           );

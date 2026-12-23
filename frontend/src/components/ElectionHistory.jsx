@@ -106,7 +106,7 @@ function ElectionStrip({ selected, onPick }) {
             key={x.id}
             type="button"
             aria-pressed={x.id === selected}
-            aria-label={`${electionLabel(x)}: ${x.majority ? `${GROUPS[x.leader].label} majority` : "no majority"}`}
+            aria-label={`${month ? `1974 ${month}` : electionLabel(x)}: ${x.majority ? `${GROUPS[x.leader].label} majority` : "no majority"}`}
             onClick={() => onPick(x.id)}
             className="eh-col ge-fadein"
             style={{ animationDelay: `${i * 28}ms`, "--gc": GROUPS[x.leader].colour }}
