@@ -46,7 +46,7 @@ function HowItWorks() {
 }
 
 // The picture at the top of the page: pick a vote worth knowing about and see who sat on each side of it.
-function Spotlight({ picks, colours, changes, peers }) {
+function Spotlight({ picks, colours, changes, meanings, peers }) {
   const [at, setAt] = useState(picks[0].key);
   const [open, setOpen] = useState(false);
   const [bill, setBill] = useState(undefined);
@@ -94,7 +94,7 @@ function Spotlight({ picks, colours, changes, peers }) {
       </div>
       <button type="button" className="lv-spot-more" aria-expanded={open} onClick={toggle}>{open ? "Hide the detail" : "What was this vote about?"}</button>
       <Unfold open={open}>
-        <VoteDetail d={d} colours={colours} bill={bill} record={changes[d.id]} />
+        <VoteDetail d={d} colours={colours} bill={bill} record={changes[d.id]} meaning={meanings[d.id]} />
       </Unfold>
     </section>
   );
@@ -178,7 +178,7 @@ function Attend({ data, view }) {
 }
 
 // The votes worth knowing about, in one list with a switch.
-function Votes({ data, view, changes }) {
+function Votes({ data, view, changes, meanings }) {
   const lists = [
     { key: "lost", label: "Government defeats", list: view.defeats, note: "The Lords sends its change back to the Commons, where the government can usually overturn it." },
     { key: "rebels", label: "Peers broke ranks", list: view.divided, note: "The votes where the most peers went against their own party." },
@@ -195,7 +195,7 @@ function Votes({ data, view, changes }) {
         {lists.map((l) => <button key={l.key} type="button" aria-pressed={l.key === current.key} onClick={() => { setAt(l.key); setShown(5); }}>{l.label}<span>{fmt(l.list.length)}</span></button>)}
       </div>
       <p style={lede}>{current.note} Press a vote to see what it was about.</p>
-      <ul className="lv-list">{current.list.slice(0, shown).map((d) => <Division key={`${current.key}-${d.id}`} d={d} colours={view.colours} record={changes[d.id]} />)}</ul>
+      <ul className="lv-list">{current.list.slice(0, shown).map((d) => <Division key={`${current.key}-${d.id}`} d={d} colours={view.colours} record={changes[d.id]} meaning={meanings[d.id]} />)}</ul>
       {current.list.length > shown && <div className="lv-more"><button type="button" className="btn btn-secondary btn-lg" onClick={() => setShown((n) => n + 10)}>Show {Math.min(10, current.list.length - shown)} more</button></div>}
     </section>
   );
@@ -211,7 +211,7 @@ const loadBills = () => {
 };
 
 // What was voted on, what the bill does and how each party split.
-function VoteDetail({ d, colours, bill, record }) {
+function VoteDetail({ d, colours, bill, record, meaning }) {
   const said = lordsLine(d);
   const about = voteExplained(d, record);
   const written = bill ? billLine(bill) : null;
@@ -219,16 +219,35 @@ function VoteDetail({ d, colours, bill, record }) {
   const most = Math.max(1, ...d.splits.map(([, c, n]) => Math.max(c, n)));
   return (
     <div className="lv-detail">
-      {(about.does || about.why || about.wording) && (
+      {/* What it would mean, in everyday words; the exact change and the reasons given for it sit underneath. */}
+      {meaning && (
+        <section className="lv-what">
+          <h4>What this vote was about</h4>
+          <p className="lv-does">{meaning}</p>
+          {said?.by && <p className="lv-by"><b>Who proposed it</b> {said.by}</p>}
+          {(about.does || about.why || about.wording || record?.clause) && (
+            <details className="lv-printed">
+              <summary>The exact change, and the reasons given</summary>
+              {about.does && <p>{about.does}</p>}
+              {about.why && <><p className="lv-lab">The explanation given by the peers who proposed it</p><p>{about.why}</p></>}
+              {record?.clause && <><p className="lv-lab">What that part of the bill does, from the bill&apos;s explanatory notes</p><p>{record.clause.t}</p></>}
+              {about.wording && <><p className="lv-lab">As printed</p><p>{about.wording}</p></>}
+            </details>
+          )}
+          <p className="lv-ai">Put into plain English by an AI tool. It can make mistakes.</p>
+        </section>
+      )}
+      {!meaning && (about.does || about.why || about.wording) && (
         <section className="lv-what">
           <h4>{about.does ? "What the change would do" : "What was put to the vote"}</h4>
           {about.does ? <p className="lv-does">{about.does}</p> : <p className="lv-does">{about.wording}</p>}
           {said?.by && <p className="lv-by"><b>Who proposed it</b> {said.by}</p>}
           {about.why && <figure className="lv-why"><blockquote>{about.why}</blockquote><figcaption>The explanation given by the peers who proposed it</figcaption></figure>}
+          {record?.clause && <figure className="lv-why"><blockquote>{record.clause.t}</blockquote><figcaption>What that part of the bill does, from the bill&apos;s explanatory notes</figcaption></figure>}
           {about.does && about.wording && <details className="lv-printed"><summary>Read it as printed</summary><p>{about.wording}</p></details>}
         </section>
       )}
-      {said?.by && !(about.does || about.why || about.wording) && <section><h4>Who proposed it</h4><p>{said.by}.</p></section>}
+      {said?.by && !meaning && !(about.does || about.why || about.wording) && <section><h4>Who proposed it</h4><p>{said.by}.</p></section>}
       <section className="lv-bill">
         <h4>What the bill does, in plain English</h4>
         {bill === undefined && <p>Looking it up…</p>}
@@ -258,7 +277,7 @@ function VoteDetail({ d, colours, bill, record }) {
 }
 
 // One vote: the day, the kind of change, what it would do, and the two sides weighed against the half-way line. Press it for the rest.
-function Division({ d, colours, record }) {
+function Division({ d, colours, record, meaning }) {
   const [open, setOpen] = useState(false);
   const [bill, setBill] = useState(undefined);
   const total = d.content + d.notContent || 1;
@@ -269,7 +288,7 @@ function Division({ d, colours, record }) {
   const agreed = outcomeOf(d) === "Agreed";
   const said = lordsLine(d);
   const about = voteExplained(d, record);
-  const headline = said && !said.vague ? said.line : about.does ?? said?.line ?? (d.note ? brief(d.note) : null);
+  const headline = meaning ?? (said && !said.vague ? said.line : about.does ?? said?.line ?? (d.note ? brief(d.note) : null));
   const [day, month, year] = longDay(d.date).split(" ");
   return (
     <li className="lv-div" data-open={open ? "1" : "0"} data-result={agreed ? "ok" : "no"}>
@@ -289,7 +308,7 @@ function Division({ d, colours, record }) {
         </span>
       </button>
       <Unfold open={open}>
-        <VoteDetail d={d} colours={colours} bill={bill} record={record} />
+        <VoteDetail d={d} colours={colours} bill={bill} record={record} meaning={meaning} />
       </Unfold>
     </li>
   );
@@ -355,6 +374,7 @@ export default function LordsVotes() {
   // what each amendment was; the page still works, with the record's own wording, if this cannot be read
   const { data: amendments, failed: noAmendments } = useDataFile(lordsAmendments);
   const changes = amendments?.votes ?? {};
+  const meanings = amendments?.meanings ?? {};
   const ready = data && (amendments || noAmendments);
   const view = useMemo(() => {
     if (!data) return null;
@@ -378,14 +398,14 @@ export default function LordsVotes() {
       {!failed && !ready && <Loading />}
       {ready && view && (
         <>
-          {view.picks.length > 0 && <Spotlight picks={view.picks} colours={view.colours} changes={changes} peers={data.peers} />}
+          {view.picks.length > 0 && <Spotlight picks={view.picks} colours={view.colours} changes={changes} meanings={meanings} peers={data.peers} />}
           <HowItWorks />
           <Outcomes data={data} view={view} />
           <div className="lv-findings">
             <Loyal view={view} />
             <Attend data={data} view={view} />
           </div>
-          <Votes data={data} view={view} changes={changes} />
+          <Votes data={data} view={view} changes={changes} meanings={meanings} />
           <Peers rows={view.rows} parties={view.parties} divisions={data.divisions} />
           <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 28, maxWidth: TEXT_WIDTH }}>
             Source: <a href="https://lordsvotes-api.parliament.uk" target="_blank" rel="noreferrer" style={{ color: COLORS.accentText, fontWeight: 600 }}>Parliament's Lords Votes API</a>, updated {longDay(data.generatedAt)}. What each change would do comes from the amendment itself and the clause headings of the printed bill, in Parliament's Bills API. A party needs at least five peers voting in a division to have a line that day, and an even split has none.

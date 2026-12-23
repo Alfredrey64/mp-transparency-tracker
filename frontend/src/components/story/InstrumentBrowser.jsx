@@ -7,6 +7,7 @@ import DownloadCsvButton from "../DownloadCsvButton";
 import { Batches } from "../Unfold";
 import { shortDate } from "../../lib/instrumentsCase";
 import { instrumentPlain } from "../../lib/plainFallback";
+import { explain } from "../../lib/meaning";
 import "../../siart.css";
 
 // The newest statutory instruments on the Laws made by ministers page, one card each. A card shows the title, who laid it, the day it was laid and the first line of what it does;
@@ -33,7 +34,7 @@ function Card({ data, r, index }) {
   const uid = useId();
   const d = describe(data, r, data.generated);
   const [first, ...rest] = r.summary ?? [];
-  const shown = instrumentPlain(r, data.generated);
+  const shown = explain(r, instrumentPlain(r, data.generated));
   const peek = shown.text;
   return (
     <li className="ib-card" data-st={r.route} data-open={open} style={{ "--i": index }}>
@@ -57,11 +58,21 @@ function Card({ data, r, index }) {
             <section>
               <h4>What it does</h4>
               <p>{shown.text}</p>
+              {shown.source === "written" && <p className="ib-src">Put into plain English by an AI tool from the government&apos;s own explanation. It can make mistakes, so that explanation is below.</p>}
+              {shown.source === "document" && <p className="ib-src">In the government&apos;s own words, from the explanation published with the instrument.</p>}
+              {shown.source === "written" && r.official && (
+                <details className="ib-orig">
+                  <summary>The government&apos;s own explanation</summary>
+                  <p>{r.official.t}</p>
+                  <p><a href={r.official.url} target="_blank" rel="noreferrer">Read it in full<span className="sr-only"> (opens in a new tab)</span></a></p>
+                </details>
+              )}
               {shown.source === "ai" && <p className="ib-src">Rewritten in plain English by an AI tool from the note that comes with the instrument. It can make mistakes, so the Government's own words are below.</p>}
               {shown.source === "title" && <p className="ib-src">A short summary written from the title, the department and the dates, because the Government's note is in legal language. Its own words are below.</p>}
               {shown.source === "official" && <p className="ib-src">In the Government's own words, from the note that comes with the instrument.</p>}
-              {shown.source !== "official" && first && <details className="ib-orig"><summary>The Government's own words</summary>{[first, ...rest].map((x, i) => <p key={i}>{x}</p>)}</details>}
+              {(shown.source === "ai" || shown.source === "title") && first && <details className="ib-orig"><summary>The Government's own words</summary>{[first, ...rest].map((x, i) => <p key={i}>{x}</p>)}</details>}
               {shown.source === "official" && rest.map((x, i) => <p key={i}>{x}</p>)}
+              {(shown.source === "written" || shown.source === "document") && first && <details className="ib-orig"><summary>The legal note on the instrument</summary>{[first, ...rest].map((x, i) => <p key={i}>{x}</p>)}</details>}
             </section>
             <section>
               <h4>How it goes through Parliament</h4>

@@ -15,18 +15,28 @@ export const NOT_ENOUGH = "NOT_ENOUGH";
 
 const clean = (s) => String(s ?? "").replace(/\s+/g, " ").trim();
 
-// What a report is rewritten from: the committee's description of the inquiry it came out of. A report with no description has nothing to rewrite, so it is left alone.
-export function reportSource(r) {
-  const about = clean((r.about ?? []).join(" "));
-  if (!about) return null;
-  return { key: `report:${r.id}`, kind: "report", title: clean(r.title), by: clean(r.committee), text: about };
+// What a report is rewritten from: the report's own Summary where it has been read (fetch-official-text.js), otherwise the committee's description of the inquiry it came out
+// of. A report with neither has nothing to rewrite, so it is left alone.
+export function reportSource(r, official) {
+  const summary = clean(official?.t);
+  const text = summary || clean((r.about ?? []).join(" "));
+  if (!text) return null;
+  return { key: `report:${r.id}`, kind: summary ? "summary" : "report", title: clean(r.title), by: clean(r.committee), text };
 }
 
-// What an instrument is rewritten from: the sentences of its Explanatory Note already picked out for the page.
-export function instrumentSource(r) {
-  const text = clean((r.summary ?? []).join(" "));
+// What an instrument is rewritten from: what the government's Explanatory Memorandum says it does, or else the sentences of its Explanatory Note picked out for the page.
+export function instrumentSource(r, official) {
+  const text = clean(official?.t) || clean((r.summary ?? []).join(" "));
   if (!text) return null;
   return { key: `si:${r.id}`, kind: "instrument", title: clean(r.name), by: clean(r.department), text };
+}
+
+// What a Lords vote is rewritten from: the change that was proposed, the reason its proposers gave, and what the bill's notes say about that part of the bill.
+export function voteSource(id, title, record, clause) {
+  const text = [record?.does && `The change: ${record.does}`, record?.why && `The reason given by those proposing it: ${record.why}`, clause?.t && `What that part of the bill does: ${clause.t}`]
+    .filter(Boolean).map(clean).join(" ");
+  if (!text) return null;
+  return { key: `vote:${id}`, kind: "vote", title: clean(title), by: "", text };
 }
 
 export const hash = (source) => createHash("sha1").update(`${source.kind}|${source.title}|${source.by}|${source.text}`).digest("hex").slice(0, 16);
@@ -45,17 +55,28 @@ export const SYSTEM = {
     "Say what the committee looked into and why it matters, in the past tense. Do not say what the committee concluded or recommended, and do not say whether the government agreed: the text does not tell you.",
     ...RULES,
   ].join("\n"),
+  summary: [
+    "You rewrite the summary of a UK parliamentary select committee report so that anyone can understand what the report found.",
+    "Say what the committee looked into and its main finding, and whether it affects people in daily life, only as far as the text says. Do not say whether the government agreed.",
+    ...RULES,
+  ].join("\n"),
+  vote: [
+    "You explain a proposed change to a UK bill that the House of Lords voted on, so that anyone can understand what would be different if it passed.",
+    "Say what the change would do in everyday terms and who it would affect, using only the text given. Do not say whether it passed, and do not say whether it is good or bad.",
+    ...RULES,
+  ].join("\n"),
   instrument: [
-    "You rewrite the Explanatory Note of a UK statutory instrument (a law made by a minister under powers Parliament gave them) so that anyone can understand what it does.",
+    "You rewrite the government's explanation of a UK statutory instrument (a law made by a minister under powers Parliament gave them) so that anyone can understand what it does.",
     "Say what changes, who or what it affects and, if the text says, when. Describe the effect in everyday terms. Do not say whether it is good or bad.",
     ...RULES,
   ].join("\n"),
 };
 
 export function userMessage(source) {
+  const report = source.kind === "report" || source.kind === "summary";
   return [
-    `${source.kind === "report" ? "Report" : "Instrument"}: ${source.title}`,
-    source.by && `${source.kind === "report" ? "Committee" : "Laid by"}: ${source.by}`,
+    `${report ? "Report" : source.kind === "vote" ? "Bill" : "Instrument"}: ${source.title}`,
+    source.by && `${report ? "Committee" : "Laid by"}: ${source.by}`,
     "",
     "Official text:",
     source.text,

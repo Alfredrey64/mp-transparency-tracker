@@ -106,7 +106,7 @@ export const LOADERS = {
   thisWeek: () => import("./components/ThisWeek"),
   news: withData(() => import("./components/News"), () => import("./data/consultations.json")),
   councillors: () => import("./components/Councillors"),
-  lordsVotes: withData(() => import("./components/LordsVotes"), () => import("./data/lordsVotes.json")),
+  lordsVotes: withData(() => import("./components/LordsVotes"), () => import("./data/lordsVotes.json"), () => import("./data/lordsAmendments.json"), () => import("./data/plainVotes.json"), () => import("./data/officialClauses.json")),
 };
 
 // The pages drawn from data each have their own file, loaded the same way.
@@ -142,15 +142,15 @@ const EXPLAINER_LOADERS = {
   howLawMade: () => import("./components/explainers/howLawMade"),
   departments: () => import("./components/explainers/departments"),
   fundingFlow: () => import("./components/explainers/fundingFlow"),
-  committeeReports: withData(() => import("./components/explainers/committeeReports"), () => import("./data/committeeReports.json")),
-  statutoryInstruments: withData(() => import("./components/explainers/statutoryInstruments"), () => import("./data/statutoryInstruments.json")),
+  committeeReports: withData(() => import("./components/explainers/committeeReports"), () => import("./data/committeeReports.json"), () => import("./data/plainReports.json"), () => import("./data/officialReports.json")),
+  statutoryInstruments: withData(() => import("./components/explainers/statutoryInstruments"), () => import("./data/statutoryInstruments.json"), () => import("./data/plainInstruments.json"), () => import("./data/officialInstruments.json")),
   backbench: withData(() => import("./components/explainers/backbench"), () => import("./data/backbench.json")),
   mpMoney: withData(() => import("./components/explainers/mpMoney"), () => import("./data/mpCosts.json"), () => import("./data/secondJobs.json")),
   specialAdvisers: withData(() => import("./components/explainers/specialAdvisers"), () => import("./data/specialAdvisers.json")),
   ministersInterests: withData(() => import("./components/explainers/ministersInterests"), () => import("./data/ministersInterests.json")),
   payWork: withData(() => import("./components/explainers/payWork"), () => import("./data/payWork.json")),
   shareholdings: withData(() => import("./components/explainers/shareholdings"), () => import("./data/shareholdings.json")),
-  auditWatch: withData(() => import("./components/explainers/auditWatch"), () => import("./data/auditReports.json"), () => import("./data/committeeReports.json")),
+  auditWatch: withData(() => import("./components/explainers/auditWatch"), () => import("./data/auditReports.json"), () => import("./data/committeeReports.json"), () => import("./data/plainReports.json"), () => import("./data/officialReports.json")),
   nearYou: withData(() => import("./components/explainers/nearYou"), () => import("./data/aeNearYou.json")),
 };
 Object.assign(LOADERS, EXPLAINER_LOADERS);

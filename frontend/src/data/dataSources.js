@@ -58,7 +58,8 @@ export const DAILY = [
   ["parliament", "MP benchmarks (how each MP compares)", row("How each MP compares with others", ["Worked out here from Parliament's records", ""])],
   ["parliament", "On this day", row("On this day in Parliament", HANSARD)],
   ["parliament", "MP news", row("News headlines about each MP", ["Google News", "https://news.google.com/"])],
-  ["parliament", "Plain-English rewrites of committee reports and statutory instruments (AI, from the official wording)", row("Plain-English summaries, written by AI from the official wording", COMMITTEES)],
+  ["parliament", "What each report, instrument and amended clause says it is about (from the authors' own documents)", row("What report summaries, ministers' memoranda and bill notes say", COMMITTEES)],
+  ["parliament", "Plain-English rewrites of reports, instruments and Lords amendments (AI, from the official wording)", row("Plain-English summaries, written by AI from the official wording", COMMITTEES)],
 
   ["money", "Financial interests", row("MPs' declared money, gifts and jobs", INTERESTS)],
   ["money", "Ministers' interests (GOV.UK list)", row("Ministers' interests, including family", ["Cabinet Office", "https://www.gov.uk/government/publications/list-of-ministers-interests"])],
@@ -136,6 +137,7 @@ export const BY_HAND = [
   { hand: "watching-commons", ...row("Commons customs on Watching Parliament", ["GOV.UK: Guide to Parliamentary Work and others", "https://www.gov.uk/government/publications/guide-to-parliamentary-work"]) },
   { hand: "agenda-power", ...row("Who decides what Parliament debates", ["UK Parliament guides", "https://www.parliament.uk/"]) },
   { hand: "appg-examples", ...row("Example all-party groups and their officers", ["The Register of All-Party Parliamentary Groups", "https://publications.parliament.uk/pa/cm/cmallparty/register/contents.htm"]) },
+  { hand: "plain-accounts", ...row("The short plain-English account of each report, law made by ministers and Lords vote", ["The authors’ own reports, memoranda and explanatory notes", "https://committees.parliament.uk/"]) },
   { hand: "committee-plain", ...row("One line on what each timeline committee looks at", ["Parliament’s own description of each committee", "https://committees.parliament.uk/"]) },
   { hand: "donor-profiles", ...row("Short profiles of the biggest donors", ["The page linked beside each profile", ""]) },
   { hand: "think-tank-ratings", ...row("How open each think tank is about funding", ["Who Funds You?", "https://whofundsyou.org/the-ratings/"]) },

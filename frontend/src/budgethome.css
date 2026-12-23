@@ -29,7 +29,10 @@
 .bh-slice { fill: color-mix(in srgb, var(--ac) 18%, transparent); stroke: #ffe2a0; stroke-width: 2; stroke-dasharray: 6 5; }
 /* the cap's level comes down from where it was to where it will be */
 .bh-sink { transform: scaleY(0.81); transform-box: fill-box; transform-origin: center bottom; }
-.bh-shackle { fill: none; stroke: #e9eefb; stroke-width: 6; stroke-linecap: round; }
+.bh-shackle path { fill: none; stroke-linecap: round; }
+.bh-shackle-edge { stroke: #1B2547; stroke-width: 9; }
+.bh-shackle-steel { stroke: #E6ECF8; stroke-width: 4.5; }
+.bh-brass { fill: #F0AE2E; stroke: #1B2547; stroke-width: 2.5; }
 .bh-ring { fill: none; stroke: var(--ac); stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .bh-star { fill: #dbe5ff; opacity: 0.45; }
 .bh-spark { fill: #ffe9ae; opacity: 0.55; transform-box: fill-box; transform-origin: center; }

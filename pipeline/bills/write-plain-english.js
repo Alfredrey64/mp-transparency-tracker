@@ -1,12 +1,12 @@
 // write-plain-english.js
 //
 // What this does, in plain terms:
-// 1. Takes the official wording already on file for each committee report (the committee's description of its inquiry) and each of the newest statutory instruments (its
-//    Explanatory Note), once the fetch scripts have written them.
+// 1. Takes the official wording already on file for each committee report, each of the newest statutory instruments and each amendment the Lords voted on, once the fetch
+//    scripts (including fetch-official-text.js) have written it.
 // 2. Asks an AI model to put each into plain English, using only that wording (see plainEnglish.js for the instruction and the checks a rewrite must pass).
-// 3. Saves each rewrite as `plain` on its record in committeeReports.json and statutoryInstruments.json, and keeps every rewrite in plainEnglish.json, keyed by a hash of
-//    the wording it came from. The fetch scripts rebuild their files each day without `plain`, so the next run puts it back from the cache, and only wording that is new or
-//    has changed is sent. A day with nothing new makes no requests.
+// 3. Saves each rewrite as `plain` on its record in committeeReports.json, statutoryInstruments.json and lordsAmendments.json, and keeps every rewrite in plainEnglish.json,
+//    keyed by a hash of the wording it came from. The fetch scripts rebuild their files each day without `plain`, so the next run puts it back from the cache, and only
+//    wording that is new or has changed is sent. A day with nothing new makes no requests.
 //
 // It needs a key for one of two services, and uses the first it finds:
 //   GEMINI_API_KEY    Google's Gemini API. It has a free tier that needs no card, so this is the one that costs nothing (get a key at aistudio.google.com/apikey).
@@ -19,11 +19,16 @@
 
 import { existsSync, readFileSync, writeFileSync } from "fs";
 import { fetchRetry, mapLimit } from "../shared/httpFetch.js";
-import { GEMINI_MODEL, MODEL, SYSTEM, checkRewrite, fromCache, instrumentSource, reportSource, toCache, userMessage } from "./plainEnglish.js";
+import { headingKey } from "../shared/officialText.js";
+import { GEMINI_MODEL, MODEL, SYSTEM, checkRewrite, fromCache, instrumentSource, reportSource, toCache, userMessage, voteSource } from "./plainEnglish.js";
 
 const REPORTS = "frontend/src/data/committeeReports.json";
 const INSTRUMENTS = "frontend/src/data/statutoryInstruments.json";
 const CACHE = "frontend/src/data/plainEnglish.json";
+const AMENDMENTS = "frontend/src/data/lordsAmendments.json";
+const VOTES = "frontend/src/data/lordsVotes.json";
+// The official wording read by fetch-official-text.js, which runs before this.
+const OFFICIAL = { reports: "frontend/src/data/officialReports.json", instruments: "frontend/src/data/officialInstruments.json", clauses: "frontend/src/data/officialClauses.json" };
 // A first run rewrites a few hundred records; after that only new ones. The cap stops a bug from sending thousands of requests.
 const MAX_PER_RUN = 600;
 
@@ -74,9 +79,16 @@ const PROVIDERS = {
 async function main() {
   const reports = existsSync(REPORTS) ? read(REPORTS) : null;
   const instruments = existsSync(INSTRUMENTS) ? read(INSTRUMENTS) : null;
+  const amendments = existsSync(AMENDMENTS) ? read(AMENDMENTS) : null;
+  const titles = new Map(read(VOTES, { list: [] }).list.map((d) => [String(d.id), d.title]));
+  const [officialReports, officialInstruments, officialClauses] = Object.values(OFFICIAL).map((path) => read(path, {}));
   const items = [
-    ...(reports?.reports ?? []).map((record) => ({ record, source: reportSource(record) })),
-    ...(instruments?.recent ?? []).map((record) => ({ record, source: instrumentSource(record) })),
+    ...(reports?.reports ?? []).map((record) => ({ record, source: reportSource(record, officialReports[record.id]) })),
+    ...(instruments?.recent ?? []).map((record) => ({ record, source: instrumentSource(record, officialInstruments[record.id]) })),
+    ...Object.entries(amendments?.votes ?? {}).map(([id, record]) => {
+      const heading = /Clause \d+[A-Z]?, [“"]([^”"]+)[”"]/.exec(record.does ?? "")?.[1];
+      return { record, source: voteSource(id, titles.get(id), record, heading && officialClauses[`${record.bill}:${headingKey(heading)}`]) };
+    }),
   ].filter((i) => i.source);
 
   let cache = read(CACHE, {});
@@ -129,6 +141,7 @@ async function main() {
   }
   if (reports) write(REPORTS, reports);
   if (instruments) write(INSTRUMENTS, instruments);
+  if (amendments) write(AMENDMENTS, amendments);
   write(CACHE, cache);
   console.log(`Wrote ${CACHE}; ${applied} of ${items.length} records now have a plain-English version.`);
 }

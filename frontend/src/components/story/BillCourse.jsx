@@ -10,12 +10,14 @@ import "../../billcourse.css";
 
 const BANDS = {
   gone: { colour: "#8B93A7", means: "Taken back by the MP or peer who brought it in, or voted down. The list does not say at which stage." },
-  first: { colour: "#A7B4D4", means: "Given a title and printed at first reading, and then went no further." },
+  first: { colour: "#B3BEDB", means: "Given a title and printed at first reading, and then went no further." },
   second: { colour: "#5F86D6", means: "Listed for its main debate, second reading, and never got past it." },
-  later: { colour: "#B08BE0", means: "Got past second reading but did not finish in the House where it started." },
-  otherHouse: { colour: "#E58E5A", means: "Passed one House, then ran out of time before both had agreed it." },
+  later: { colour: "#8FA0DD", means: "Got past second reading but did not finish in the House where it started." },
+  otherHouse: { colour: "#AAB2EC", means: "Passed one House, then ran out of time before both had agreed it." },
   law: { colour: "#FFD36B", means: "Passed both the Commons and the Lords and received Royal Assent." },
 };
+// The colour of the band while its bills are still going.
+const FLOW = "#6E98EC";
 // The boxes, in the order the ribbons reach them.
 const ORDER = ["gone", "second", "first", "later", "otherHouse", "law"];
 const KINDS = [["all", "All bills"], ["ballot", "Ballot"], ["tenMinute", "Ten Minute Rule"], ["presentation", "Presentation"], ["lords", "From the Lords"]];
@@ -34,15 +36,6 @@ function useWidth() {
     return () => seen.disconnect();
   }, []);
   return [ref, width];
-}
-
-// Small lights travelling along a ribbon, more of them the more bills it stands for.
-function Travellers({ d, count, seconds }) {
-  return Array.from({ length: count }, (_, i) => (
-    <circle key={i} r="2.4" fill="#fff" opacity="0.8">
-      <animateMotion dur={`${seconds}s`} begin={`${-((i * seconds) / count).toFixed(2)}s`} repeatCount="indefinite" path={d} />
-    </circle>
-  ));
 }
 
 // Where the hurdles and boxes stand, for a flow across a wide screen or down a narrow one.
@@ -66,17 +59,20 @@ function River({ counts, shape, width, lit, onLit, still }) {
   const geo = river(counts, { gates, ends, top, thick, floor, flip: tall });
   const stages = riverStages(counts);
   const pointer = (key) => ({ onPointerEnter: (e) => e.pointerType === "mouse" && onLit(key), onPointerLeave: (e) => e.pointerType === "mouse" && onLit(null), onClick: () => onLit(key) });
+  // the last bend, where the band turns from the colour of bills still going to the gold of the ones that made it
+  const bend = tall ? { x1: thick, y1: gates[4] - 30, x2: floor * 0.8, y2: ends.law } : { x1: gates[4] - 30, y1: top, x2: ends.law, y2: floor * 0.8 };
   // the headings above the wide flow: each stands where its count is first true
   const heads = [[58, stages[0]], [Math.max(190, gates[1]), stages[1]], [gates[2], stages[2]], [ends.law, stages[3]]];
   return (
     <svg className="pmb-river" data-tall={tall ? "1" : undefined} data-lit={lit ?? undefined} viewBox={`0 0 ${width} ${height}`} width="100%" height={height} role="img" aria-label={stages.map((s) => `${s.title}: ${n(s.n)}`).join(". ")}>
       <defs>
-        <linearGradient id="pmbMain" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={tall ? 0 : ends.law} y2={tall ? ends.law : 0}>
-          <stop offset="0" stopColor="#6E98EC" /><stop offset="0.45" stopColor="#9C93E8" /><stop offset="1" stopColor="#FFD36B" />
+        <linearGradient id="pmbMain" gradientUnits="userSpaceOnUse" {...bend}>
+          <stop offset="0" stopColor={FLOW} /><stop offset="1" stopColor={BANDS.law.colour} />
         </linearGradient>
         {Object.entries(BANDS).map(([key, band]) => (
           <linearGradient key={key} id={`pmbFall-${key}`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={tall ? floor : 0} y2={tall ? 0 : floor}>
-            <stop offset="0.2" stopColor={band.colour} stopOpacity="0.62" /><stop offset="1" stopColor={band.colour} stopOpacity="1" />
+            {/* each strand leaves in the colour of the band and takes on its box's colour on the way down */}
+            <stop offset="0.12" stopColor={FLOW} stopOpacity="0.85" /><stop offset="1" stopColor={band.colour} stopOpacity="1" />
           </linearGradient>
         ))}
       </defs>
@@ -89,15 +85,10 @@ function River({ counts, shape, width, lit, onLit, still }) {
         </g>
       ))}
       {geo.ribbons.map((r) => (
-        <path key={r.key} className="pmb-band" data-key={r.key} data-on={lit === r.key ? "1" : undefined} d={r.d} fill={`url(#pmbFall-${r.key})`} {...pointer(r.key)} />
+        <path key={r.key} className="pmb-band" data-key={r.key} data-on={lit === r.key ? "1" : undefined} d={r.d} fill={r.key === "law" ? "url(#pmbMain)" : `url(#pmbFall-${r.key})`} {...pointer(r.key)} />
       ))}
       {geo.main.map((m) => <path key={m.key} className="pmb-main" data-on={lit === "law" ? "1" : undefined} d={m.d} fill="url(#pmbMain)" {...pointer("law")} />)}
-      {!still && (
-        <g className="pmb-travel" aria-hidden="true">
-          {geo.main[0] && <Travellers d={geo.main[0].line} count={2} seconds={1.4} />}
-          {geo.ribbons.map((r) => <Travellers key={r.key} d={r.line} count={Math.max(1, Math.min(9, Math.round(r.n / 30)))} seconds={3.4} />)}
-        </g>
-      )}
+      {geo.trail && <path className="pmb-trail" data-still={still ? "1" : undefined} d={geo.trail} aria-hidden="true" />}
     </svg>
   );
 }

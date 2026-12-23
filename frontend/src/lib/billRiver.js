@@ -61,9 +61,13 @@ export function river(counts, { gates, ends, top, thick, floor, flip = false, le
     });
     width = after;
   });
+  // one unbroken line from where every bill starts to the box for those that became law: along the near edge of the band, then down that last ribbon
+  let trail = null;
   if (counts.law > 0) {
     if (gates[4] > along) main.push({ key: "run-law", d: run(along, gates[4], width), line: `M${at(along, top + width / 2)}L${at(gates[4], top + width / 2)}` });
-    ribbons.push({ key: "law", n: counts.law, width: lawSize, ...turn(gates[4], top, lawSize, ends.law) });
+    const last = turn(gates[4], top, lawSize, ends.law);
+    ribbons.push({ key: "law", n: counts.law, width: lawSize, ...last });
+    trail = `M${at(0, top + lawSize / 2)}L${last.line.slice(1)}`;
   }
-  return { main, ribbons, size, whole };
+  return { main, ribbons, size, whole, trail };
 }

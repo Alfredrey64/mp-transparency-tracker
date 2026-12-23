@@ -52,9 +52,11 @@ const Disc = ({ x, y, w = 44, bright }) => (
 const Lock = ({ x, y }) => (
   <g>
     <circle className="bh-ring" cx={x} cy={y + 10} r="24" />
-    <path className="bh-shackle" d={`M${x - 11} ${y}v-8a11 11 0 0 1 22 0v8`} />
-    <rect x={x - 19} y={y - 2} width="38" height="31" rx="7" className="bh-fill" stroke="#fff" strokeWidth="1.5" />
-    <circle cx={x} cy={y + 11} r="4" fill="#fff" /><path d={`M${x} ${y + 12}v8`} stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+    {/* steel over a dark edge, and a brass body, so the lock stands off whatever it is clipped to */}
+    <g className="bh-shackle"><path className="bh-shackle-edge" d={`M${x - 11} ${y}v-8a11 11 0 0 1 22 0v8`} /><path className="bh-shackle-steel" d={`M${x - 11} ${y}v-8a11 11 0 0 1 22 0v8`} /></g>
+    <rect x={x - 19} y={y - 2} width="38" height="31" rx="7" className="bh-brass" />
+    <path d={`M${x - 15} ${y + 3}h30`} stroke="#FFE9AE" strokeWidth="3" strokeLinecap="round" />
+    <circle cx={x} cy={y + 13} r="4" fill="#4A2F05" /><path d={`M${x} ${y + 14}v7`} stroke="#4A2F05" strokeWidth="3" strokeLinecap="round" />
   </g>
 );
 

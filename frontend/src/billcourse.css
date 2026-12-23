@@ -24,10 +24,12 @@
 .pmb-gate-n { font: 800 24px "Figures", "Newsreader", Georgia, serif; fill: #fff; text-anchor: middle; }
 .pmb-gate[data-law] .pmb-gate-n { fill: #FFD36B; }
 .pmb-band, .pmb-main { cursor: pointer; transition: opacity 0.25s var(--ease-out, ease-out); }
-.pmb-band { stroke: rgba(255, 255, 255, 0.22); stroke-width: 0.75; }
 .pmb-river[data-lit] .pmb-band, .pmb-river[data-lit] .pmb-main { opacity: 0.2; }
 .pmb-river[data-lit] .pmb-band[data-on], .pmb-river[data-lit] .pmb-main[data-on] { opacity: 1; }
-.pmb-travel { pointer-events: none; }
+.pmb-trail { fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 0.1 13; opacity: 0.9; pointer-events: none; animation: pmbTrail 0.7s linear infinite; }
+.pmb-trail[data-still] { animation: none; }
+.pmb-river[data-lit]:not([data-lit="law"]) .pmb-trail { opacity: 0.25; }
+@keyframes pmbTrail { to { stroke-dashoffset: -13.1; } }
 .pmb-ends { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
 .pmb-ends li { display: grid; padding: 0 4px; }
 .pmb-ends button { display: grid; align-content: start; justify-items: center; gap: 3px; padding: 10px 6px 9px; cursor: pointer; text-align: center; font: inherit; color: #fff; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 26%, transparent), rgba(255, 255, 255, 0.05)); border: 1px solid rgba(255, 255, 255, 0.14); border-top: 5px solid var(--c); border-radius: 0 0 14px 14px; transition: background-color 0.2s, border-color 0.2s, opacity 0.2s; }

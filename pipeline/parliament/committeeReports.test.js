@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { splitTitle, tidyReport, summariseReports, daysBetween, plainScope, plainRole, inPast } from "./committeeReports.js";
+import { splitTitle, tidyReport, summariseReports, isOtherFormat, daysBetween, plainScope, plainRole, inPast } from "./committeeReports.js";
 
 const pub = (over = {}) => ({
   id: 1, type: { id: 1 }, description: "6th Report - The obesity moonshot: making obesity a political priority", publicationStartDate: "2026-10-30T00:01:00",
@@ -104,5 +104,13 @@ describe("tidyReport with descriptions", () => {
   });
   it("gives empty descriptions when none were found", () => {
     expect(tidyReport(pub())).toMatchObject({ about: [], role: "" });
+  });
+});
+
+describe("other formats of the same report", () => {
+  it("are left out, so one report is listed once", () => {
+    for (const t of ["Large Print - 2nd Report - Obesity", "Easy Read - 2nd Report - Obesity", "Audio summary - 7th Report - Obesity", "BSL report summary - 7th Report - Obesity", "4mh Aithisg - A’ Coimhead air Adhart"]) expect(isOtherFormat(t), t).toBe(true);
+    expect(isOtherFormat("The future of the Welsh economy")).toBe(false);
+    expect(isOtherFormat("Audio-visual industries and the economy")).toBe(false);
   });
 });

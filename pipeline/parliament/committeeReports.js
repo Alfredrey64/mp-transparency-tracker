@@ -85,12 +85,15 @@ export function tidyReport(p, { scopes = {}, roles = {} } = {}) {
   };
 }
 
+// The same report in another format (large print, easy read, British Sign Language, audio) or another language is published as a report of its own. One entry is enough.
+export const isOtherFormat = (title) => /^(large print|easy[- ]read|bsl|audio|british sign language)( [a-z]+){0,2} - |\b(bsl|audio|easy[- ]read) (report )?summary\b|aithisg|^adroddiad\b/i.test(String(title ?? "").trim());
+
 export function summariseReports(items, { from, generated, scopes = {}, roles = {} }) {
   const seen = new Set();
   const byTitle = new Map();
   for (const p of items) {
     const r = tidyReport(p, { scopes, roles });
-    if (!r || seen.has(r.id) || r.date < from) continue;
+    if (!r || seen.has(r.id) || r.date < from || isOtherFormat(r.title)) continue;
     seen.add(r.id);
     // A sub-committee's report is often published again by its parent committee under the same title; the parent's copy is the one kept.
     const key = `${r.title.toLowerCase()}|${r.date}`;

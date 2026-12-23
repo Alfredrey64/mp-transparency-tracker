@@ -8,6 +8,8 @@
 //   node pipeline/checks/check-lines.js             the report
 //   node pipeline/checks/check-lines.js --stamp 12  the fingerprint to store with bill 12's line
 //
+// 4. Committee reports, laws made by ministers and Lords votes with no plain account written for them (they show the authors' own wording until one is).
+//
 // It needs only the site's public database settings (SUPABASE_URL and SUPABASE_ANON_KEY, or those in frontend/.env).
 
 import { existsSync, readFileSync } from "fs";
@@ -64,6 +66,13 @@ async function main() {
   const wrong = divisions.filter((d) => COMMONS_LINES[d.DivisionId] && backwards(d.Title, COMMONS_LINES[d.DivisionId][1]));
   console.log(`Written lines that read the wrong way round: ${wrong.length}`);
   for (const d of wrong) console.log(`  ${d.DivisionId} ${d.Title}: ${COMMONS_LINES[d.DivisionId][1]}`);
+
+  const data = (name) => JSON.parse(readFileSync(`frontend/src/data/${name}.json`, "utf8"));
+  const without = (rows, plain) => rows.filter((id) => !plain[id]);
+  console.log("\nEntries with no plain account yet:");
+  console.log(`  committee reports (plainReports.json): ${without(data("committeeReports").reports.map((r) => r.id), data("plainReports")).join(" ") || "none"}`);
+  console.log(`  laws made by ministers (plainInstruments.json): ${without(data("statutoryInstruments").recent.map((r) => r.id), data("plainInstruments")).join(" ") || "none"}`);
+  console.log(`  Lords votes (plainVotes.json): ${without(data("lordsVotes").list.map((r) => r.id), data("plainVotes")).join(" ") || "none"}`);
 
   console.log("\nPossible free votes not in freeVotes.js (read that day's Hansard before adding one):");
   for (const d of divisions.filter((x) => !NO_PARTY_LINE[x.DivisionId])) {

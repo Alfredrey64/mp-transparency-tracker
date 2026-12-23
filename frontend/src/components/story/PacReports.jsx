@@ -77,8 +77,11 @@ export default function PacReports({ reports, generated }) {
             <Steps r={r} s={s} generated={generated} />
             <div className="bbx-say">
               <span className="bbx-lab">What the report is about</span>
-              {r.about?.length ? r.about.map((t, i) => <p key={i} className="bbx-quote">{t.replace(/([a-z])\.([A-Z])/g, "$1. $2")}</p>) : <p className="bbx-quote">Parliament&apos;s list gives no description of this report.</p>}
-              <small>{r.about?.length ? "This is Parliament's own description of the subject." : r.title}</small>
+              {r.meaning || r.official
+                ? <p className="bbx-quote">{r.meaning ?? r.official.t}</p>
+                : r.about?.length ? r.about.map((t, i) => <p key={i} className="bbx-quote">{t.replace(/([a-z])\.([A-Z])/g, "$1. $2")}</p>) : <p className="bbx-quote">Parliament&apos;s list gives no description of this report.</p>}
+              <small>{r.meaning ? "Put into plain English by an AI tool from the report's own summary. It can make mistakes." : r.official ? "From the opening of the report, in the committee's own words." : r.about?.length ? "This is Parliament's own description of the subject." : r.title}</small>
+              {r.meaning && r.official && <details className="ib-orig"><summary>The report&apos;s own summary</summary><p>{r.official.t}</p></details>}
             </div>
             <div className="wdc-why">
               <span className="bbx-lab">What the reply status means</span>

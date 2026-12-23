@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { reportSource, instrumentSource, checkRewrite, fromCache, toCache, userMessage, hash, SYSTEM, NOT_ENOUGH } from "./plainEnglish.js";
+import { reportSource, instrumentSource, voteSource, checkRewrite, fromCache, toCache, userMessage, hash, SYSTEM, NOT_ENOUGH } from "./plainEnglish.js";
 
 const report = { id: 7, committee: "Health and Social Care Committee", title: "Obesity", about: ["The committee looked into how the Government could cut obesity among the 29% of adults it affects."] };
 const instrument = { id: "abc", name: "The Fishing (Quotas) Regulations 2026", department: "Defra", summary: ["These Regulations set the 2026 quota for 14 stocks of fish."] };
@@ -56,5 +56,21 @@ describe("cache", () => {
   it("hashes the same wording the same way", () => {
     expect(hash(s)).toBe(hash({ ...s }));
     expect(hash(s)).not.toBe(hash({ ...s, title: "Another" }));
+  });
+});
+
+describe("the authors' own wording", () => {
+  it("is what a rewrite is made from once it has been read", () => {
+    expect(reportSource(report, { t: "The committee found that waits are too long." })).toMatchObject({ kind: "summary", text: "The committee found that waits are too long." });
+    expect(instrumentSource(instrument, { t: "It sets this year's fishing limits." }).text).toBe("It sets this year's fishing limits.");
+    expect(userMessage(reportSource(report, { t: "Found something." }))).toContain("Committee: Health and Social Care Committee");
+  });
+  it("includes the change, the reason and the clause for a Lords vote", () => {
+    const s = voteSource("9", "A Bill", { does: "Take out clause 6.", why: "To keep appeals." }, { t: "It limits appeals." });
+    expect(s).toMatchObject({ key: "vote:9", kind: "vote" });
+    expect(s.text).toContain("Take out clause 6.");
+    expect(s.text).toContain("It limits appeals.");
+    expect(SYSTEM[s.kind]).toBeTruthy();
+    expect(voteSource("9", "A Bill", {})).toBeNull();
   });
 });

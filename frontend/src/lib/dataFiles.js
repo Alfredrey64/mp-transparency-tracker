@@ -1,13 +1,19 @@
 // One loader per data file that more than one place draws on, so they share a single fetch and a single cached copy (see useDataFile).
+import { withMeanings, withVoteMeanings } from "./meaning";
+
 export const councilsIndex = () => import("../data/councilsIndex.json");
 export const constituencies = () => import("../data/constituencies.json");
 export const crimePeople = () => import("../data/crimePeople.json");
 export const deprivationNations = () => import("../data/deprivationNations.json");
 export const lordsVotes = () => import("../data/lordsVotes.json");
-export const lordsAmendments = () => import("../data/lordsAmendments.json");
+// Three of these arrive with the words that explain them already on each entry (lib/meaning.js), so a page never shows one wording and then swaps it for another.
+export const lordsAmendments = () => Promise.all([import("../data/lordsAmendments.json"), import("../data/plainVotes.json"), import("../data/officialClauses.json")])
+  .then(([a, plain, clauses]) => ({ default: withVoteMeanings(a.default, plain.default, clauses.default) }));
 export const lordsPeerVotes = () => import("../data/lordsPeerVotes.json");
-export const committeeReports = () => import("../data/committeeReports.json");
-export const statutoryInstruments = () => import("../data/statutoryInstruments.json");
+export const committeeReports = () => Promise.all([import("../data/committeeReports.json"), import("../data/plainReports.json"), import("../data/officialReports.json")])
+  .then(([r, plain, official]) => ({ default: withMeanings(r.default, "reports", plain.default, official.default) }));
+export const statutoryInstruments = () => Promise.all([import("../data/statutoryInstruments.json"), import("../data/plainInstruments.json"), import("../data/officialInstruments.json")])
+  .then(([s, plain, official]) => ({ default: withMeanings(s.default, "recent", plain.default, official.default) }));
 export const parliamentCalendar = () => import("../data/parliamentCalendar.json");
 export const regionalBreakdowns = () => import("../data/regionalBreakdowns.json");
 export const backbench = () => import("../data/backbench.json");
