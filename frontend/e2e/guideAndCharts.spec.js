@@ -17,6 +17,9 @@ test("the guide asks questions, then marks where you are on the route", async ({
   // An earlier answer can be changed from the trail.
   await page.getByRole("button", { name: /Where do you live\? England/ }).click();
   await expect(page.getByRole("heading", { name: "Where do you live?" })).toBeVisible();
+  // At the first question there is nothing to go back to; further along, Start returns to it, not to a question the cards already answered.
+  await expect(page.getByRole("button", { name: "Start", exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: /^England/ }).click();
   await page.getByRole("button", { name: "Start", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Where do you live?" })).toBeVisible();
 });
