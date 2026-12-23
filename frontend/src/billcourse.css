@@ -26,9 +26,13 @@
 .pmb-band, .pmb-main { cursor: pointer; transition: opacity 0.25s var(--ease-out, ease-out); }
 .pmb-river[data-lit] .pmb-band, .pmb-river[data-lit] .pmb-main { opacity: 0.2; }
 .pmb-river[data-lit] .pmb-band[data-on], .pmb-river[data-lit] .pmb-main[data-on] { opacity: 1; }
-.pmb-trail { fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 0.1 13; opacity: 0.9; pointer-events: none; animation: pmbTrail 0.7s linear infinite; }
-.pmb-trail[data-still] { animation: none; }
-.pmb-river[data-lit]:not([data-lit="law"]) .pmb-trail { opacity: 0.25; }
+/* a white dot on a slightly larger dark one, so it shows on the pale end of a strand as well as on the blue */
+.pmb-trail { pointer-events: none; transition: opacity 0.25s var(--ease-out, ease-out); }
+.pmb-trail path { fill: none; stroke-linecap: round; stroke-dasharray: 0.1 13; animation: pmbTrail 0.7s linear infinite; }
+.pmb-trail .pmb-trail-edge { stroke: rgba(16, 27, 53, 0.45); stroke-width: 5.5; }
+.pmb-trail .pmb-trail-dot { stroke: #fff; stroke-width: 3; }
+.pmb-trail[data-still] path { animation: none; }
+.pmb-river[data-lit] .pmb-trail:not([data-on]) { opacity: 0.2; }
 @keyframes pmbTrail { to { stroke-dashoffset: -13.1; } }
 .pmb-ends { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
 .pmb-ends li { display: grid; padding: 0 4px; }

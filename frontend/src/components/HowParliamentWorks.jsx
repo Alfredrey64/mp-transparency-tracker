@@ -13,6 +13,7 @@ import GovernmentTiers from "./GovernmentTiers";
 import AgendaPower from "./AgendaPower";
 import CrownArt from "./story/CrownArt";
 import { MEDIAN_SALARY } from "../data/referenceFigures";
+import FaceImg from "./FaceImg";
 
 function CrownGraphic() {
   return (
@@ -449,9 +450,9 @@ function ConstituencyLookup() {
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
               {result.mp.thumbnail_url && (
                 <div style={{ width: 56, height: 56, borderRadius: "50%", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}` }}>
-                  <img loading="lazy" decoding="async"
+                  <FaceImg size={40} loading="lazy"
                     src={result.mp.thumbnail_url}
-                    alt=""
+                   
                     style={{ width: 40, height: 40, borderRadius: "50%", objectFit: "cover", objectPosition: "center" }}
                   />
                 </div>

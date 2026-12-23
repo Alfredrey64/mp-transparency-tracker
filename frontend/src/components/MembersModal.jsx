@@ -7,6 +7,7 @@ import { partyColour } from "../lib/format";
 import { navigate } from "../lib/route";
 import CloseX from "./CloseX";
 import { useDialog } from "../lib/useDialog";
+import FaceImg from "./FaceImg";
 
 // A pop-up list of the MPs behind a figure: tap a bar or number on the
 // Parliament in Numbers page and see who it counts. Each row opens that MP's
@@ -23,13 +24,13 @@ function Avatar({ member, colour }) {
   const [broken, setBroken] = useState(false);
   if (member.thumbnail && !broken) {
     return (
-      <img
+      <FaceImg size={40}
         src={member.thumbnail}
-        alt=""
+       
         width={40}
         height={40}
         loading="lazy"
-        decoding="async"
+       
         onError={() => setBroken(true)}
         style={{ width: 40, height: 40, borderRadius: "50%", objectFit: "cover", objectPosition: "top", background: COLORS.paper, border: `2px solid ${colour}`, flexShrink: 0 }}
       />

@@ -16,6 +16,7 @@ import Reveal from "./Reveal";
 import { navigate } from "../lib/route";
 import PartyChangeNote from "./PartyChangeNote";
 import { partyChange } from "../lib/partyChange";
+import FaceImg from "./FaceImg";
 
 const SeatElections = lazy(() => import("./SeatElections"));
 const SeatLocalNumbers = lazy(() => import("./SeatLocalNumbers"));
@@ -67,7 +68,7 @@ export function SeatSearch({ seats, autoFocus }) {
               onClick={() => goSeat(m.name)}
               style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", textAlign: "left", background: "none", border: "none", borderBottom: `1px solid ${COLORS.hairline}`, padding: "11px 18px", cursor: "pointer" }}
             >
-              <img decoding="async" src={thumb(m.mp.memberId)} alt="" width={34} height={34} loading="lazy" style={{ width: 34, height: 34, borderRadius: "50%", objectFit: "cover", border: `2px solid ${partyColour(m.mp?.colour, COLORS.inkSoft)}`, background: COLORS.paper }} />
+              <FaceImg size={34} src={thumb(m.mp.memberId)} width={34} height={34} loading="lazy" style={{ width: 34, height: 34, borderRadius: "50%", objectFit: "cover", border: `2px solid ${partyColour(m.mp?.colour, COLORS.inkSoft)}`, background: COLORS.paper }} />
               <span style={{ fontFamily: FONT_BODY, fontSize: 14.5, fontWeight: 600, color: COLORS.ink }}>{m.name}</span>
               <span style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft }}>{m.mp?.name}</span>
             </button>
@@ -89,7 +90,7 @@ function SeatHero({ record, mpInfo, safety, onOpenProfile, opening }) {
       <div className="seat-hero" style={{ "--hero-accent": colour }}>
         <h1 className="page-hero-title">{record.name}</h1>
         <div className="seat-mp">
-          <img loading="lazy" decoding="async" src={thumb(mp.memberId)} alt="" width={64} height={64} style={{ width: 64, height: 64, borderRadius: "50%", objectFit: "cover", border: `3px solid ${colour}`, background: "#fff", flexShrink: 0 }} />
+          <FaceImg size={64} loading="lazy" src={thumb(mp.memberId)} width={64} height={64} style={{ width: 64, height: 64, borderRadius: "50%", objectFit: "cover", border: `3px solid ${colour}`, background: "#fff", flexShrink: 0 }} />
           <div style={{ minWidth: 0 }}>
             <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: "var(--c-on-navy-soft)" }}>Represented by</div>
             <div style={{ fontFamily: FONT_DISPLAY, fontSize: 24, fontWeight: 700, color: "#fff", lineHeight: 1.2 }}>{mp.name}</div>

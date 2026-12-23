@@ -25,10 +25,10 @@ export function riverStages(c) {
 
 /*
   gates: how far along the flow runs before [the first ribbon, second reading, the later stages, the other House, becoming law] turn off it. ends: where along each
-  ribbon's box is. top: the near edge of the band. thick: its thickness for every bill. floor: where the boxes begin, across. flip swaps the two for a flow that runs down.
+  ribbon's box is. Each ribbon carries the bend its colour changes over, and a dotted line of its own starts evenly spaced from the others and runs down its middle. top: the near edge of the band. thick: its thickness for every bill. floor: where the boxes begin, across. flip swaps the two for a flow that runs down.
   A ribbon is never thinner than `least`, so that a handful of bills can still be seen; the band is the sum of its ribbons, so they always fit it exactly.
 */
-export function river(counts, { gates, ends, top, thick, floor, flip = false, least = 7 }) {
+export function river(counts, { gates, ends, top, thick, floor, flip = false, least = 10 }) {
   const size = (n) => (n > 0 ? Math.max(least, (n / Math.max(1, counts.total)) * thick) : 0);
   const drops = riverDrops(counts);
   const lawSize = size(counts.law);
@@ -40,7 +40,10 @@ export function river(counts, { gates, ends, top, thick, floor, flip = false, le
     const far = end + w / 2, near = end - w / 2, low = across + w, mid = across + w / 2;
     const d = `M${at(start, across)}C${at(start + (far - start) * 0.62, across)} ${at(far, across + (floor - across) * 0.38)} ${at(far, floor)}L${at(near, floor)}C${at(near, low + (floor - low) * 0.38)} ${at(start + (near - start) * 0.62, low)} ${at(start, low)}Z`;
     const line = `M${at(start, mid)}C${at(start + (end - start) * 0.62, mid)} ${at(end, mid + (floor - mid) * 0.38)} ${at(end, floor)}`;
-    return { d, line };
+    const [u1, u2] = [Math.max(0, start - 30), end];
+    const [v1, v2] = [mid, floor * 0.8];
+    const bend = flip ? { x1: v1, y1: u1, x2: v2, y2: u2 } : { x1: u1, y1: v1, x2: u2, y2: v2 };
+    return { d, line, bend, from: start, mid };
   };
   const run = (from, to, w) => `M${at(from, top)}L${at(to + 0.6, top)}L${at(to + 0.6, top + w)}L${at(from, top + w)}Z`;
   const main = [];
@@ -61,13 +64,16 @@ export function river(counts, { gates, ends, top, thick, floor, flip = false, le
     });
     width = after;
   });
-  // one unbroken line from where every bill starts to the box for those that became law: along the near edge of the band, then down that last ribbon
-  let trail = null;
   if (counts.law > 0) {
     if (gates[4] > along) main.push({ key: "run-law", d: run(along, gates[4], width), line: `M${at(along, top + width / 2)}L${at(gates[4], top + width / 2)}` });
-    const last = turn(gates[4], top, lawSize, ends.law);
-    ribbons.push({ key: "law", n: counts.law, width: lawSize, ...last });
-    trail = `M${at(0, top + lawSize / 2)}L${last.line.slice(1)}`;
+    ribbons.push({ key: "law", n: counts.law, width: lawSize, ...turn(gates[4], top, lawSize, ends.law) });
   }
-  return { main, ribbons, size, whole, trail };
+  // the dotted lines start evenly spaced across the band, then each eases to the middle of its own ribbon before that ribbon turns off
+  const trails = [...ribbons].sort((a, b) => a.mid - b.mid).map((r, i, all) => {
+    const start = top + ((i + 0.5) / all.length) * whole;
+    const settled = Math.min(gates[1], r.from);
+    const d = `M${at(0, start)}C${at(settled * 0.45, start)} ${at(settled * 0.55, r.mid)} ${at(settled, r.mid)}L${r.line.slice(1)}`;
+    return { key: r.key, start, d };
+  });
+  return { main, ribbons, trails, size, whole };
 }

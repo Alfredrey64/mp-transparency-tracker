@@ -14,6 +14,7 @@ import DownloadCsvButton from "./DownloadCsvButton";
 import { GlanceCard, YearColumns } from "./Glance";
 import "../standards.css";
 import { outcomeFor } from "../lib/standardsOutcome";
+import FaceImg from "./FaceImg";
 
 // A hand-written entry wins; otherwise the wording read out of the report itself by fetch-standards-details.js.
 const detailFor = (id) => MANUAL_DETAILS[String(id)] ?? AUTO_DETAILS[String(id)] ?? null;
@@ -94,9 +95,9 @@ function ReportCard({ report, politician, onSelectPolitician, index }) {
       }}
     >
       {politician?.thumbnail_url ? (
-        <img loading="lazy" decoding="async" className="sr-avatar"
+        <FaceImg size={44} loading="lazy" className="sr-avatar"
           src={politician.thumbnail_url}
-          alt=""
+         
           style={{ flexShrink: 0, width: 44, height: 44, borderRadius: "50%", objectFit: "cover", background: COLORS.paper, border: `1px solid ${COLORS.hairline}` }}
         />
       ) : (

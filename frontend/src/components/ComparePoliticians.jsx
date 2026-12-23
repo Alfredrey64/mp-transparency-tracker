@@ -19,6 +19,7 @@ import { stillListed } from "../lib/billStatus";
 import AiNote from "./AiNote";
 import { uniqueEntries } from "../lib/registerRows";
 import { inTotals, isFunding, kindOf, totalOf, oneRowPerEntry } from "../lib/moneyKinds";
+import FaceImg from "./FaceImg";
 
 const MAX_COMPARE = 3;
 const NO_PARTY_MAJORITY_CONCEPT = ["independent", "speaker"];
@@ -45,9 +46,9 @@ function Avatar({ url, name, color, size = 56 }) {
   }
   return (
     <div style={{ width: size, height: size, borderRadius: "50%", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, overflow: "hidden" }}>
-      <img loading="lazy" decoding="async"
+      <FaceImg size={Math.round(size * 0.72)} loading="lazy"
         src={url}
-        alt=""
+       
         onLoad={() => setLoaded(true)}
         onError={() => setErrored(true)}
         style={{ width: Math.round(size * 0.72), height: Math.round(size * 0.72), borderRadius: "50%", objectFit: "cover", objectPosition: "center", opacity: loaded ? 1 : 0, transition: "opacity 0.25s ease" }}

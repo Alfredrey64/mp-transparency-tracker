@@ -45,6 +45,7 @@ import { expand, holdingsOf } from "../lib/holdingsView";
 import { memberAreas } from "../lib/interestFlags";
 import { uniqueEntries } from "../lib/registerRows";
 import { markEntries } from "../lib/registerDetails";
+import FaceImg from "./FaceImg";
 
 // A division (Commons vote) is stored per-MP with no bill_id — divisions and
 // bills come from two separate parliamentary data sources with no shared
@@ -507,9 +508,9 @@ function MpVotingHistory({ politician, bills, onBack }) {
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
         {politician.thumbnail_url && (
           <div style={{ width: 48, height: 48, borderRadius: "50%", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}` }}>
-            <img loading="lazy" decoding="async"
+            <FaceImg size={34} loading="lazy"
               src={politician.thumbnail_url}
-              alt=""
+             
               onLoad={() => setAvatarLoaded(true)}
               style={{
                 width: 34, height: 34, borderRadius: "50%", objectFit: "cover", objectPosition: "center",

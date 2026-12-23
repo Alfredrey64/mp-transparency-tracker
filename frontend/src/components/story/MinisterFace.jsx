@@ -8,7 +8,7 @@ const noPhoto = new Set(blank);
 const initials = (name) => name.replace(/^(The )?(Dr|Lord|Baroness|Lady|Sir|Dame) /, "").replace(/ of .*$/, "").split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase(); // "Lloyd of Effra" is "L", not "LO"
 
 export default function MinisterFace({ minister, size, small = false }) {
-  const copies = small ? [`/portraits/${minister.id}.webp`] : [`/portraits/hq/${minister.id}.webp`, `/portraits/hd/${minister.id}.webp`, `/portraits/${minister.id}.webp`];
+  const copies = small ? [`/portraits/hd/${minister.id}.webp`, `/portraits/${minister.id}.webp`] : [`/portraits/hq/${minister.id}.webp`, `/portraits/hd/${minister.id}.webp`, `/portraits/${minister.id}.webp`];
   const sources = noPhoto.has(minister.id) ? [] : copies;
   const [tried, setTried] = useState(0);
   return (

@@ -12,6 +12,7 @@ import { QUESTIONS, ISSUES, QUESTION_ANSWER } from "../data/partyMatchQuiz";
 import { EVIDENCE, MANIFESTO_SOURCES, CHECKED_ON } from "../data/partyMatchEvidence";
 import { SinceNote, SinceList } from "./SinceThen";
 import { compareWithParties, STANCE, YOU } from "../lib/quizInsights";
+import FaceImg from "./FaceImg";
 
 const FIRST_ROWS = 4;
 
@@ -37,7 +38,7 @@ function Face({ party }) {
   const photo = leaderOf(party.key)?.photo;
   return (
     <span className="pm-face" aria-hidden="true" style={{ "--c": party.color }}>
-      {photo && !broken && <img src={photo} alt="" width="26" height="26" loading="lazy" decoding="async" onError={() => setBroken(true)} />}
+      {photo && !broken && <FaceImg size={26} src={photo} width="26" height="26" loading="lazy" onError={() => setBroken(true)} />}
     </span>
   );
 }

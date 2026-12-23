@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import Avatar from "./CabinetAvatar";
+import CabinetPapers from "./CabinetPapers";
 import { COLORS } from "../theme";
 import { partyColour } from "../lib/format";
 import { rankOf, headOf, bySeniority } from "../lib/cabinetRank";
@@ -104,8 +105,13 @@ export default function CabinetTable({ groups, onViewProfile }) {
       <div className="ct-room" style={{ "--n": Math.max(sides[0].length, sides[1].length) }}>
         <div className="ct-side" data-side="top">{sides[0].map(seat)}</div>
         <div className="ct-table" style={{ "--ca": shown.dept.colour }} aria-hidden="true">
-          <b>{shown.dept.name}</b>
-          <small>{shown.head.name}</small>
+          <CabinetPapers seats={sides[0]} side="top" selected={shown.dept.key} />
+          <div className="ct-plate">
+            <b>{shown.dept.name}</b>
+            <small>{shown.head.name}</small>
+          </div>
+          <CabinetPapers seats={sides[1]} side="bottom" selected={shown.dept.key} />
+          <i className="ct-leg" data-at="back-left" /><i className="ct-leg" data-at="back-right" /><i className="ct-leg" data-at="left" /><i className="ct-leg" data-at="right" />
         </div>
         <div className="ct-side" data-side="bottom">{sides[1].map(seat)}</div>
       </div>

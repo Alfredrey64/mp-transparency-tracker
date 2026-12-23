@@ -15,6 +15,7 @@ import AskerQuestionsModal from "./AskerQuestionsModal";
 import { WRITTEN_QUESTION_COLUMNS } from "../lib/exportColumns";
 import { HowToRead } from "./GlanceStrip";
 import "../asked.css";
+import FaceImg from "./FaceImg";
 
 const TOPIC_COLOURS = ["#1E4FB8", "#E0367A", "#7A5AF0", "#E8741A", "#4C6FA6", "#0E9AA7", "#1FA97C", "#C7871A"];
 const TOPIC_HINTS = {
@@ -118,7 +119,7 @@ function AskerRow({ person, rank, max, onOpen }) {
     >
       <span style={{ ...numeric, fontSize: 14, color: COLORS.inkSoft, textAlign: "right" }}>{rank + 1}</span>
       {person.thumbnail ? (
-        <img decoding="async" src={person.thumbnail} alt="" width={44} height={44} loading="lazy" style={{ width: 44, height: 44, borderRadius: "50%", objectFit: "cover", background: COLORS.paperCard, border: `2px solid ${colour}` }} />
+        <FaceImg size={44} src={person.thumbnail} width={44} height={44} loading="lazy" style={{ width: 44, height: 44, borderRadius: "50%", objectFit: "cover", background: COLORS.paperCard, border: `2px solid ${colour}` }} />
       ) : (
         <span style={{ width: 44, height: 44, borderRadius: "50%", background: `${colour}33`, border: `2px solid ${colour}` }} />
       )}

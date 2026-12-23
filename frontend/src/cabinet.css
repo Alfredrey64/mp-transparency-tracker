@@ -1,12 +1,12 @@
 /* ---- The Cabinet chart --------------------------------------------------------------------------------------------------------------------------- */
-.cab-chart { margin-top: 30px; padding: clamp(18px, 3vw, 30px); border-radius: 24px; background: linear-gradient(170deg, color-mix(in srgb, var(--page-accent, #2F80ED) 7%, var(--c-paper-card)), var(--c-paper-card) 55%); border: 1px solid color-mix(in srgb, var(--page-accent, #2F80ED) 22%, var(--c-hairline)); box-shadow: var(--shadow-2); }
+.cab-chart { margin-top: 30px; padding: clamp(14px, 2vw, 22px); border-radius: 24px; background: linear-gradient(170deg, color-mix(in srgb, var(--page-accent, #2F80ED) 7%, var(--c-paper-card)), var(--c-paper-card) 55%); border: 1px solid color-mix(in srgb, var(--page-accent, #2F80ED) 22%, var(--c-hairline)); box-shadow: var(--shadow-2); }
 .cab-chart-title { margin: 0; text-align: center; font: 700 clamp(24px, 3.4vw, 32px)/1.2 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
 .cab-chart-lead { margin: 8px auto 24px; max-width: 620px; text-align: center; font: 400 15px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .cab-rank { padding: 2px 9px; border-radius: 999px; font: 700 11px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); background: var(--c-paper); border: 1px solid var(--c-hairline); }
 .cab-rank[data-rank="0"], .cab-rank[data-rank="1"] { color: color-mix(in srgb, var(--page-accent, #2F80ED) 75%, var(--c-ink)); background: color-mix(in srgb, var(--page-accent, #2F80ED) 12%, transparent); border-color: color-mix(in srgb, var(--page-accent, #2F80ED) 35%, transparent); }
 .cab-boss { font: 500 11.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); align-self: center; }
 /* The government drawn as a table: a row of seats down each long side, the table between them, and the chosen department's team underneath. */
-.ct-room { display: grid; gap: 14px; max-width: 960px; margin: 0 auto; padding: 16px 14px; border-radius: 22px; background: linear-gradient(180deg, #101B35, #22345C); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.ct-room { display: grid; gap: 14px; max-width: 1000px; margin: 0 auto; padding: 16px 8px; border-radius: 22px; background: linear-gradient(180deg, #101B35, #22345C); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
 .ct-side { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 10px; }
 .ct-side[data-side="top"] { align-items: flex-end; }
 .ct-side[data-side="bottom"] { align-items: flex-start; }
@@ -15,16 +15,45 @@
 .ct-side[data-side="bottom"] .ct-seat { flex-direction: column-reverse; }
 .ct-face { display: grid; place-items: center; padding: 2px; border-radius: 50%; background: var(--ca); transition: transform 0.2s var(--ease-out); }
 .ct-seat[data-pm] .ct-face { background: #FFD36B; }
-.ct-card { padding: 3px 1px; border-radius: 8px; max-width: 100%; min-width: 46px; font: 700 11px/1.25 "Public Sans", system-ui, sans-serif; text-align: center; color: #D5DEF2; overflow-wrap: break-word; transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out); }
+/* every name sits on a label of one size, so the highlight on the chosen one looks the same whatever it says */
+.ct-card { display: grid; place-content: center; width: calc(100% - 2px); max-width: 80px; min-height: 36px; padding: 3px 4px; border-radius: 10px; font: 700 11px/1.25 "Public Sans", system-ui, sans-serif; text-align: center; color: #D5DEF2; overflow-wrap: break-word; transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out); }
 .ct-seat:hover .ct-face { transform: scale(1.08); }
 .ct-seat:hover .ct-card { color: #fff; }
 .ct-seat[aria-pressed="true"] .ct-face { transform: scale(1.12); outline: 3px solid #fff; outline-offset: 1px; }
 .ct-seat[aria-pressed="true"] .ct-card { color: #16213D; background: #fff; }
 .ct-seat:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-/* the table: a plain rectangle of polished wood, naming the seat being looked at. It keeps one height whatever it says. */
-.ct-table { display: grid; place-content: center; justify-items: center; gap: 3px; height: 92px; margin: 0 2%; padding: 8px 20px; text-align: center; border-radius: 12px; color: #FFF4DC; background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 6px), linear-gradient(180deg, #7d4a2b, #5b3018); border-bottom: 5px solid #35190a; box-shadow: inset 0 0 0 1px rgba(255, 214, 140, 0.4), 0 16px 24px -16px rgba(0, 0, 0, 0.9); }
-.ct-table b { font: 700 clamp(17px, 2vw, 21px)/1.2 "Figures", "Newsreader", Georgia, serif; }
-.ct-table small { font: 500 13px/1.3 "Public Sans", system-ui, sans-serif; color: #F0D9B0; }
+/* the table: polished wood with a front edge and four legs, a stack of papers facing each seat, and a brass plate naming the seat being looked at. The margin under
+   it is the room the legs stand in, so they never reach the seats below. */
+.ct-table { position: relative; display: grid; align-content: center; gap: 11px; min-height: 92px; margin: 0 0 24px; padding: 8px 0; text-align: center; border-radius: 14px 14px 6px 6px; color: #FFF4DC; background: linear-gradient(180deg, #6b3c21, #86502f 22%, #7a4527 70%, #66391f); border-bottom: 9px solid #3d1e0c; box-shadow: inset 0 0 0 1px rgba(255, 214, 140, 0.35), inset 0 -2px 0 rgba(255, 224, 170, 0.35); }
+.ct-leg { position: absolute; top: calc(100% + 9px); width: 16px; height: 22px; background: linear-gradient(90deg, #6b3c21, #3d1e0c 75%); clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%); }
+.ct-leg[data-at="left"] { left: 18px; }
+.ct-leg[data-at="right"] { right: 18px; }
+/* the two legs at the back stand further in, shorter and in shadow */
+.ct-leg[data-at^="back"] { width: 11px; height: 14px; background: #2c1508; }
+.ct-leg[data-at="back-left"] { left: 46px; }
+.ct-leg[data-at="back-right"] { right: 46px; }
+.ct-plate { display: grid; justify-self: center; align-content: center; justify-items: center; gap: 2px; min-width: min(280px, 90%); min-height: 54px; padding: 6px 22px; border-radius: 10px; background: rgba(30, 14, 4, 0.34); box-shadow: inset 0 0 0 1px rgba(255, 214, 140, 0.45); }
+.ct-plate b { font: 700 clamp(17px, 2vw, 21px)/1.2 "Figures", "Newsreader", Georgia, serif; }
+.ct-plate small { font: 500 13px/1.3 "Public Sans", system-ui, sans-serif; color: #F0D9B0; }
+/* the rows of papers are laid out exactly as the rows of seats are, so each stack sits in front of its own seat */
+.ct-papers { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 6px; }
+.ct-doc-slot { flex: 0 0 calc(100% / var(--n)); min-width: 74px; display: grid; place-items: center; }
+/* the top sheet, with two more showing under it; a sheet on the far side is turned round to face its reader */
+.ct-doc { --turn: -3deg; position: relative; display: grid; place-items: center; width: 34px; height: 44px; border-radius: 3px; background: #FFFDF6; box-shadow: 2px 2px 0 -0.5px #E7E0CD, 4px 4px 0 -1px #D3CAB2, 4px 6px 8px rgba(0, 0, 0, 0.35); transform: rotate(var(--turn)); transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out); animation: ctDocIn 0.5s var(--ease-out) calc(var(--i) * 0.06s) backwards, ctDocLift 7s ease-in-out calc(2s + var(--i) * 0.45s) infinite; }
+.ct-papers[data-side="top"] .ct-doc { --turn: 183deg; }
+.ct-papers[data-side="bottom"] .ct-doc-slot:nth-child(even) .ct-doc { --turn: 4deg; }
+.ct-papers[data-side="top"] .ct-doc-slot:nth-child(even) .ct-doc { --turn: 176deg; }
+.ct-doc[data-on] { transform: rotate(var(--turn)) scale(1.18); box-shadow: 0 0 0 2.5px var(--ca), 4px 6px 12px rgba(0, 0, 0, 0.45); }
+.ct-doc svg { width: 26px; height: 26px; overflow: visible; }
+.ct-doc path { fill: none; stroke: var(--ca); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100 100; animation: ctDocDraw 1.1s ease-in-out calc(0.35s + var(--i) * 0.09s) backwards; }
+.ct-doc[data-on] path { animation: ctDocAgain 3.4s ease-in-out infinite; }
+@keyframes ctDocIn { from { opacity: 0; transform: translateY(-12px) rotate(var(--turn)); } }
+/* each drawing is drawn once and stays; the chosen one draws itself again and again, and now and then a sheet lifts a little off its stack */
+@keyframes ctDocDraw { from { stroke-dashoffset: 100; } }
+@keyframes ctDocAgain { 0% { stroke-dashoffset: 100; } 30%, 100% { stroke-dashoffset: 0; } }
+@keyframes ctDocLift { 0%, 86%, 100% { translate: 0 0; } 93% { translate: 0 -3px; } }
+html[data-calm] .ct-doc, html[data-calm] .ct-doc path, html[data-calm] .ct-doc[data-on] path { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ct-doc, .ct-doc path, .ct-doc[data-on] path { animation: none; transition: none; } }
 .ct-glide { margin-top: 14px; border-radius: 20px; }
 .ct-panel { min-height: 270px; border-radius: 20px; overflow: hidden; background: var(--c-paper-card); border: 1px solid color-mix(in srgb, var(--ca) 40%, var(--c-hairline)); box-shadow: var(--shadow-1); transition: border-color 0.25s var(--ease-out); scroll-margin: 90px 0 20px; }
 .ct-panel-in { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); min-height: inherit; animation: ct-in 0.25s var(--ease-out) both; }
@@ -61,10 +90,11 @@ button.ct-person:hover { border-color: var(--ca); background: color-mix(in srgb,
   .ct-room { padding: 14px 6px; }
   .ct-seat { flex-basis: 25%; min-width: 0; }
   .ct-seat[data-pm] { order: -1; flex-basis: 100%; }
-  .ct-table { height: auto; min-height: 92px; margin: 0; padding-inline: 10px; }
+  .ct-table { margin: 0 0 24px; padding-inline: 10px; }
+  .ct-papers { display: none; }
 }
 
 /* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
 :where([data-theme="dark"]) .cab-rank[data-rank="0"] { color: color-mix(in srgb, var(--page-accent, #2F80ED) 34%, var(--c-ink)); }
 :where([data-theme="dark"]) .cab-rank[data-rank="1"] { color: color-mix(in srgb, var(--page-accent, #2F80ED) 34%, var(--c-ink)); }
-@media (max-width: 420px) { .ct-card { font-size: 11px; letter-spacing: -0.01em; padding-inline: 3px; } }
+@media (max-width: 420px) { .ct-card { font-size: 11px; letter-spacing: -0.01em; padding-inline: 2px; } }

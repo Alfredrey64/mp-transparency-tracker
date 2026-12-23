@@ -29,6 +29,9 @@ const DECIDERS = [
   [/\b(schools?|pupils?|teachers?|student (finance|sponsor|loans?)|international student|universit(y|ies) (international|funding)|send budgets?|nurser(y|ies)|citizenship education|apprentice\w*)/i, "learning"],
   [/\b(chalk streams?|heritage trees|sewerage|wet wipes|natural england)/i, "environment"],
   [/\b(highways?|public transport|bus services?)\b/i, "transport"],
+  [/\benergy drinks\b/i, "health"],
+  [/\bcarbon border adjustment\b/i, "environment"],
+  [/\bcare standards act\b/i, "health"],
 ];
 
 export const NO_SECTOR = { key: "other", label: "Not sorted", colour: C.other };

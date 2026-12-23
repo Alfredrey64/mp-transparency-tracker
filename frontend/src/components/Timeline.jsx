@@ -12,6 +12,7 @@ import "../timeline.css";
 import { glide } from "../lib/scrollBehavior";
 import { FOLD } from "../lib/foldMotion";
 import { useTrackProgress } from "../lib/useTrackProgress";
+import FaceImg from "./FaceImg";
 
 function PmAvatar({ name, color, size = 40 }) {
   const [loaded, setLoaded] = useState(false);
@@ -32,9 +33,9 @@ function PmAvatar({ name, color, size = 40 }) {
   }
   return (
     <div style={{ width: size, height: size, borderRadius: "50%", flexShrink: 0, overflow: "hidden", background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}` }}>
-      <img loading="lazy" decoding="async"
+      <FaceImg size={size} loading="lazy"
         src={url}
-        alt=""
+       
         onLoad={() => setLoaded(true)}
         onError={() => setErrored(true)}
         style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", opacity: loaded ? 1 : 0, transition: "opacity 0.25s ease" }}

@@ -9,11 +9,16 @@ import { shortDate } from "../../lib/instrumentsCase";
 import { instrumentPlain } from "../../lib/plainFallback";
 import { explain } from "../../lib/meaning";
 import "../../siart.css";
+import SectorKey, { SectorChip } from "./SectorKey";
+import { sectorOf } from "../../lib/sectors";
 
 // The newest statutory instruments on the Laws made by ministers page, one card each. A card shows the title, who laid it, the day it was laid and the first line of what it does;
 // pressing it opens what the Government says it does in full, how it goes through Parliament and its dates, with a link to the text on legislation.gov.uk. The list can be
-// filtered by how it goes through Parliament and searched by title or department. Ten show at first; a button shows ten more. The figures can be downloaded.
+// filtered by how it goes through Parliament and searched by title or department. Each card takes the colour of its subject, the same colours as the rest of the site. Ten show at first; a button shows ten more. The figures can be downloaded.
 const PAGE = 10;
+// The subject is read from the title, and from the department when the title does not say.
+const subjectEntry = (r) => ({ title: r.name, about: r.department });
+
 const COLUMNS = [
   ["name", "Title"], ["ref", "Reference"], ["department", "Laid by"], ["laid", "Laid before Parliament"], ["made", "Made"], ["inForce", "Comes into force"], ["procedure", "How it goes through Parliament"],
 ];
@@ -36,9 +41,11 @@ function Card({ data, r, index }) {
   const [first, ...rest] = r.summary ?? [];
   const shown = explain(r, instrumentPlain(r, data.generated));
   const peek = shown.text;
+  const subject = sectorOf(subjectEntry(r));
   return (
-    <li className="ib-card" data-st={r.route} data-open={open} style={{ "--i": index }}>
+    <li className="ib-card" data-st={r.route} data-open={open} data-topic={subject.key} style={{ "--i": index, "--tc": subject.colour }}>
       <div className="ib-top">
+        <SectorChip entry={subjectEntry(r)} />
         <span className="ib-chip">{d.label}</span>
         {r.kind && <span className="ib-kind">{r.kind}</span>}
         <time dateTime={r.laid}>Laid {dateLong(r.laid)}</time>
@@ -115,6 +122,7 @@ export default function InstrumentBrowser({ data }) {
         </label>
       </div>
 
+      <SectorKey entries={list.map(subjectEntry)} label="Cards are coloured by subject" fold />
       {list.length === 0 && <p className="rb-none">No instruments match. Try a different word or filter.</p>}
       <Batches items={list} shown={shown} page={PAGE} className="ib-list" gap={16} render={(r, i) => <Card key={r.id} data={data} r={r} index={i % PAGE} />} />
       {list.length > shown && <button type="button" className="rb-more" onClick={() => setShown((n) => n + PAGE)}>Show {Math.min(PAGE, list.length - shown)} more of {list.length - shown}</button>}

@@ -166,8 +166,10 @@ function Power() {
         <T x={312} y={172} size={17}>price cap</T>
         <path d="M376 82v22m0 0l-7-8m7 8l7-8" fill="none" stroke="#ffe08a" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
         <g className="bh-tag" style={{ "--i": 4 }}>
-          <rect x="258" y="38" width="108" height="28" rx="14" fill="#fdf8ec" />
-          <T x={312} y={57} size={14.5} fill="#27324a">about £50 less</T>
+          {/* a label with room round its words, a soft shadow and a point down to the cap it describes */}
+          <path d="M255 34h114a17 17 0 0 1 0 34h-48l-9 9-9-9h-48a17 17 0 0 1 0-34z" fill="#000" opacity="0.22" transform="translate(0 3)" />
+          <path d="M255 34h114a17 17 0 0 1 0 34h-48l-9 9-9-9h-48a17 17 0 0 1 0-34z" fill="#fff" />
+          <T x={312} y={56} size={14} fill="#1f2f55">about £50 less</T>
         </g>
         <T x={312} y={234} size={14} weight={600} fill="var(--soft)">April 2027</T>
       </g>
@@ -272,16 +274,27 @@ function Fuel() {
       <T x={77} y={148} size={10.5} weight={600} fill="#bcd0f5">off a litre</T>
       {[168, 180, 192].map((y) => <path key={y} d={`M54 ${y}h46`} stroke="#aab6d4" strokeWidth="4" strokeLinecap="round" />)}
       <path d="M38 214h78" stroke="#8ea0bf" strokeWidth="6" strokeLinecap="round" />
-      <path d="M112 118h8q14 0 14 16v44q0 18 14 16l15-10" fill="none" stroke="#10192c" strokeWidth="7" strokeLinecap="round" />
-      <path className="bh-pour" d="M112 118h8q14 0 14 16v44q0 18 14 16l15-10" />
       <g className="bh-car">
         <g transform="translate(-14 0)">
         <ellipse cx="240" cy="216" rx="78" ry="5" fill="#000" opacity="0.35" />
         <path d="M170 204v-22q0-10 11-11l20-3 24-22q5-4 11-4h40q8 0 12 5l18 21 14 4q9 3 9 12v20z" className="bh-fill" stroke="#fff" strokeWidth="1.6" />
         <path d="M208 168l19-17h24v17zM257 151h16q4 0 7 4l11 13h-34z" fill="#1c3054" />
-        <rect x="176" y="180" width="10" height="11" rx="2" fill="#10192c" />
+        {/* the filler: its flap swung open and the hole the nozzle goes into */}
+        <rect x="185" y="169" width="8" height="12" rx="3" className="bh-fill" stroke="#fff" strokeWidth="1.4" transform="rotate(38 189 175)" />
+        <circle cx="182" cy="185" r="7" fill="#10192c" stroke="#e9eefb" strokeWidth="1.6" />
         <path d="M318 184h8v7h-8z" fill="#ffe9a8" />
         {[208, 292].map((x) => <g key={x}><circle cx={x} cy="204" r="15" fill="#10192c" stroke="#e9eefb" strokeWidth="3" /><g className="bh-wheel"><path d={`M${x} 195v18M${x - 9} 204h18`} stroke="#7f8fb3" strokeWidth="2" strokeLinecap="round" /></g><circle cx={x} cy="204" r="4" fill="#e9eefb" /></g>)}
+        </g>
+      </g>
+      {/* the hose and nozzle arrive once the car has stopped, with the spout inside the filler */}
+      <g className="bh-hose">
+        <path d="M112 118h8q14 0 14 16v48q0 14 8 12" fill="none" stroke="#10192c" strokeWidth="7" strokeLinecap="round" />
+        <path className="bh-pour" d="M112 118h8q14 0 14 16v48q0 14 8 12" />
+        <g className="bh-nozzle">
+          <path d="M154 180l14 5" stroke="#cfd8ee" strokeWidth="5" strokeLinecap="round" />
+          <path d="M136 172h13l7 6v7l-7 1-3 10h-9l3-12-4-4z" fill="#2b3a5e" stroke="#e9eefb" strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="M147 186q8 9 9-3" fill="none" stroke="#e9eefb" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M168 178a7 7 0 0 1 0 14" fill="none" stroke="#e9eefb" strokeWidth="2.6" />
         </g>
       </g>
       <circle cx="374" cy="108" r="58" fill="#101f3c" stroke="rgba(255,255,255,0.16)" strokeWidth="8" />

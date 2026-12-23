@@ -11,6 +11,7 @@ import { IconQuestion, IconSearch } from "./icons";
 import DownloadCsvButton from "./DownloadCsvButton";
 import { WRITTEN_QUESTION_COLUMNS } from "../lib/exportColumns";
 import Loading from "./Loading";
+import FaceImg from "./FaceImg";
 
 const WINDOW_DAYS = 30;
 
@@ -114,9 +115,9 @@ function Avatar({ url, name, color, size = 34 }) {
     );
   }
   return (
-    <img loading="lazy" decoding="async"
+    <FaceImg size={size} loading="lazy"
       src={url}
-      alt=""
+     
       onError={() => setErrored(true)}
       style={{ flexShrink: 0, width: size, height: size, borderRadius: "50%", objectFit: "cover", background: COLORS.paper, border: `1px solid ${COLORS.hairline}` }}
     />

@@ -6,6 +6,7 @@ import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, readable } from "../theme";
 import { stripHtml, formatDate, partyColour } from "../lib/format";
 import CloseX from "./CloseX";
 import { useDialog } from "../lib/useDialog";
+import FaceImg from "./FaceImg";
 
 // The questions one MP or peer has put on a topic, in a pop-up over the page.
 // Opts out of the glossary's automatic underlining (the pragma above): this
@@ -50,7 +51,7 @@ export default function AskerQuestionsModal({ person, questions, topic, returnFo
       >
         <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "18px 20px 14px", borderBottom: `1px solid ${COLORS.hairline}` }}>
           {person.thumbnail ? (
-            <img loading="lazy" decoding="async" src={person.thumbnail} alt="" width={52} height={52} style={{ width: 52, height: 52, borderRadius: "50%", objectFit: "cover", background: COLORS.paperCard, border: `2px solid ${colour}`, flexShrink: 0 }} />
+            <FaceImg size={52} loading="lazy" src={person.thumbnail} width={52} height={52} style={{ width: 52, height: 52, borderRadius: "50%", objectFit: "cover", background: COLORS.paperCard, border: `2px solid ${colour}`, flexShrink: 0 }} />
           ) : (
             <span style={{ width: 52, height: 52, borderRadius: "50%", background: `${colour}33`, flexShrink: 0 }} />
           )}

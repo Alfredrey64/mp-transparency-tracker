@@ -11,6 +11,7 @@ import AllPledges from "./AllPledges";
 import { countsByStatus, prepare } from "../lib/pledgeList";
 import fullFact from "../data/fullFactPledges.json";
 import { FOLD } from "../lib/foldMotion";
+import FaceImg from "./FaceImg";
 
 // Sourced from Full Fact's independent, non-partisan Government Tracker
 // (fullfact.org/government-tracker), which assesses Labour's 2024 manifesto
@@ -161,9 +162,9 @@ export default function PromiseTracker() {
           }}
           title={`${pm.name}, ${pm.cabinet_role}`}
         >
-          <img loading="lazy" decoding="async"
+          <FaceImg size={43} loading="lazy"
             src={pm.thumbnail_url}
-            alt=""
+           
             onLoad={() => setPmPhotoLoaded(true)}
             style={{
               width: 43, height: 43, borderRadius: "50%", objectFit: "cover", objectPosition: "center",
