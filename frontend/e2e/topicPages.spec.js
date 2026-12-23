@@ -14,7 +14,7 @@ const pages = [
   ["getThingsDone", "How to get something done", "12 months"],
   ["inquiries", "Public inquiries", "£1.5bn+"],
   ["departments", "Spending by department", "£648bn"],
-  ["statutoryInstruments", "Laws made by ministers", "Had to be approved"],
+  ["statutoryInstruments", "Laws made by ministers", "had to be approved"],
   ["backbench", "Backbench bills and motions", "Early day motions"],
   ["auditWatch", "The spending watchdog", "value for money"],
   ["consultations", "Have your say on new rules", "consultation"],
