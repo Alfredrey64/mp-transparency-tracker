@@ -74,7 +74,13 @@ export function BillCourse({ why, byKind, total, lastEnded, ballotNow, motions }
           <b>{n(counts.law)}</b> of <b>{n(counts.total)}</b> became law in the last session{lastEnded ? `, which ended on ${lastEnded}` : ""}.
         </p>
         <ol className="pmb-strip">
-          {stages.map((st) => <li key={st.key} data-law={st.key === "law" ? "1" : undefined}><b>{n(st.n)}</b><span>{st.title}</span></li>)}
+          {stages.map((st, i) => (
+            <li key={st.key} data-law={st.key === "law" ? "1" : undefined}>
+              <b>{n(st.n)}</b><span>{st.title}</span>
+              {/* how many went no further between this gate and the next */}
+              {i < stages.length - 1 && st.n > stages[i + 1].n && <em>−{n(st.n - stages[i + 1].n)}<span className="pmb-sr"> went no further before the next stage</span></em>}
+            </li>
+          ))}
         </ol>
         <div className="pmb-flow" data-tall={tree?.narrow ? "1" : undefined} ref={box}>
           {tree && (
@@ -89,7 +95,7 @@ export function BillCourse({ why, byKind, total, lastEnded, ballotNow, motions }
               const b = boxes[key];
               const at = tree && !tree.narrow ? tree.boughs.find((x) => x.key === key)?.label : null;
               return (
-                <li key={key} data-empty={b.n ? undefined : "1"} style={{ "--c": BANDS[key].colour, "--i": i, ...(at ? { left: at.x, top: at.y } : null) }}>
+                <li key={key} data-empty={b.n ? undefined : "1"} style={{ "--c": BANDS[key].colour, "--i": i, "--part": b.n / Math.max(1, counts.total), ...(at ? { left: at.x, top: at.y } : null) }}>
                   <button type="button" disabled={!b.n} aria-pressed={pinned === key} onClick={() => setPinned(pinned === key ? null : key)} onPointerEnter={(e) => hover(e, key)} onPointerLeave={(e) => hover(e, null)}>
                     <b>{n(b.n)}</b><span>{b.label}</span><i>{share(b.n)}</i>
                   </button>
@@ -98,7 +104,7 @@ export function BillCourse({ why, byKind, total, lastEnded, ballotNow, motions }
             })}
           </ul>
         </div>
-        <p className="pmb-means" aria-live="polite">{shown ? BANDS[shown].means : "Each leaf is one bill, and the higher it grows the further it got. Press a bough to follow it. Every bill falls if it has not passed when the session ends."}</p>
+        <p className="pmb-means" aria-live="polite" style={shown ? { "--c": BANDS[shown].colour } : undefined} data-on={shown ? "1" : undefined}>{shown ? BANDS[shown].means : "Each leaf is one bill, and the higher it grows the further it got. The lights climbing the trunk turn off where bills like them stopped. Press a bough to follow one way."}</p>
       </div>
 
       <div className="pmb-pair">

@@ -11,16 +11,17 @@
 .ct-side[data-side="top"] { align-items: flex-end; }
 .ct-side[data-side="bottom"] { align-items: flex-start; }
 /* every seat is the same width, on both sides of the table */
-.ct-seat { flex: 0 0 calc(100% / var(--n)); min-width: 74px; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 4px 2px; cursor: pointer; font: inherit; background: none; border: 0; border-radius: 14px; }
+.ct-seat { flex: 0 0 calc(100% / var(--n)); min-width: 74px; display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 4px 2px; cursor: pointer; font: inherit; background: none; border: 0; border-radius: 14px; }
 .ct-side[data-side="top"] .ct-seat { flex-direction: column-reverse; }
 .ct-face { display: grid; place-items: center; padding: 2px; border-radius: 50%; background: var(--ca); transition: transform 0.2s var(--ease-out); }
 .ct-seat[data-pm] .ct-face { background: #FFD36B; }
-/* every name sits on a label of one size, so the highlight on the chosen one looks the same whatever it says */
-.ct-card { display: grid; place-content: center; width: calc(100% - 2px); max-width: 80px; min-height: 36px; padding: 3px 4px; border-radius: 10px; font: 700 11px/1.25 "Public Sans", system-ui, sans-serif; text-align: center; color: #D5DEF2; overflow-wrap: break-word; transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out); }
-.ct-seat:hover .ct-face { transform: scale(1.08); }
+/* every name has a slot of one size, so faces stay level; the highlight on the chosen one hugs its words, clear of the face */
+.ct-card { display: grid; place-content: center; width: calc(100% - 2px); max-width: 80px; min-height: 36px; padding: 3px 4px; font: 700 11px/1.25 "Public Sans", system-ui, sans-serif; text-align: center; color: #D5DEF2; overflow-wrap: break-word; transition: color 0.2s var(--ease-out); }
+.ct-name { justify-self: center; max-width: 100%; padding: 2px 6px; border-radius: 8px; transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out); }
+.ct-seat:hover .ct-face { transform: scale(1.05); }
 .ct-seat:hover .ct-card { color: #fff; }
-.ct-seat[aria-pressed="true"] .ct-face { transform: scale(1.12); outline: 3px solid #fff; outline-offset: 1px; }
-.ct-seat[aria-pressed="true"] .ct-card { color: #16213D; background: #fff; }
+.ct-seat[aria-pressed="true"] .ct-face { outline: 2px solid #fff; outline-offset: 2px; }
+.ct-seat[aria-pressed="true"] .ct-name { color: #16213D; background: #fff; }
 .ct-seat:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 /* the table: square-cornered polished wood seen from above, so no legs show: only its edge and the shadow round it. A place is set in front of each seat, and a brass
    plate names the seat being looked at. Faces sit next to the table on both sides, the same distance from it, with the departments' names on the outside. */
@@ -94,7 +95,7 @@ button.ct-person:hover { border-color: var(--ca); background: color-mix(in srgb,
 @media (max-width: 720px) {
   .ct-panel-in { grid-template-columns: minmax(0, 1fr); }
   .ct-lead { border-right: 0; border-bottom: 4px solid var(--ca); }
-  /* a phone turns the table on end: the Prime Minister at its head, departments down both sides, each level with its own place. Rows are 74px with 4px between,
+  /* a phone turns the table on end: the Prime Minister at its head, departments down both sides, each level with its own place. Rows are 82px with 4px between,
      in the sides and on the table alike, and both start 88px down, below the plate. Every face sits against the table with its department under it. */
 }
 /* twelve seats sit in one row on each side down to 960px (they give up width rather than wrap, which would put some faces further from the table); below that the table is turned on end */
@@ -104,7 +105,7 @@ button.ct-person:hover { border-color: var(--ca); background: color-mix(in srgb,
   .ct-side { grid-row: 1; flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; row-gap: 4px; padding-top: 88px; min-width: 0; }
   .ct-side[data-side="top"] { grid-column: 1; align-items: flex-end; }
   .ct-side[data-side="bottom"] { grid-column: 3; align-items: flex-start; }
-  .ct-side[data-side] .ct-seat { flex: 0 0 74px; flex-direction: column; justify-content: center; gap: 4px; width: 84px; max-width: 100%; min-width: 0; padding: 0; }
+  .ct-side[data-side] .ct-seat { flex: 0 0 82px; flex-direction: column; justify-content: center; gap: 5px; width: 84px; max-width: 100%; min-width: 0; padding: 0; }
   .ct-card { width: auto; max-width: 100%; min-height: 0; padding: 2px 4px; line-height: 1.15; }
   .ct-side[data-side] .ct-seat[data-pm] { position: absolute; top: 14px; left: 50%; translate: -50% 0; width: 140px; }
   .ct-table { grid-column: 2; grid-row: 1; grid-template-columns: 1fr 1fr; grid-template-rows: 72px auto; align-content: start; gap: 8px 2px; padding: 8px 3px; }
@@ -113,8 +114,8 @@ button.ct-person:hover { border-color: var(--ca); background: color-mix(in srgb,
   .ct-plate b { font-size: 12.5px; line-height: 1.15; }
   .ct-plate small { font-size: 11px; line-height: 1.2; }
   .ct-papers { grid-row: 2; flex-direction: column; flex-wrap: nowrap; row-gap: 4px; justify-content: flex-start; }
-  .ct-doc-slot { flex: 0 0 74px; min-width: 0; height: 74px; }
-  .ct-doc-slot::before { left: calc(50% - 21px); top: 8px; width: 42px; height: 58px; }
+  .ct-doc-slot { flex: 0 0 82px; min-width: 0; height: 82px; }
+  .ct-doc-slot::before { left: calc(50% - 21px); top: 12px; width: 42px; height: 58px; }
   .ct-doc-slot[data-pm], .ct-jug, .ct-cup, .ct-pen { display: none; }
   .ct-doc { width: 33px; height: 46px; }
 }

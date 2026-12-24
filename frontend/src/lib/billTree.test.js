@@ -39,11 +39,24 @@ describe("billTree", () => {
           expect(l.y).toBeLessThan(tree.ground);
         }
         if (!tree.narrow) {
-          expect(b.label.x - 66).toBeGreaterThanOrEqual(-2);
-          expect(b.label.x + 66).toBeLessThanOrEqual(width + 2);
+          expect(b.label.x - 74).toBeGreaterThanOrEqual(-2);
+          expect(b.label.x + 74).toBeLessThanOrEqual(width + 2);
         }
       }
     }
+  });
+
+  it("forks each bough into branches and twigs, and marks the gates on the trunk", () => {
+    const tree = billTree(ALL, 900);
+    for (const b of tree.boughs) {
+      expect(b.limbs.filter((l) => l.kind === "branch")).toHaveLength(b.clumps.length);
+      expect(b.clumps.reduce((sum, c) => sum + c.n, 0)).toBe(b.n);
+    }
+    expect(tree.gates.map((g) => g.n)).toEqual([320, 32, 19, 8]);
+    const bare = billTree({ ...ALL, later: 0, otherHouse: 0, law: 0, second: 307 }, 900);
+    expect(bare.gates.map((g) => g.n)).toEqual([320, 0, 0, 0]);
+    expect(bare.trunk).toHaveLength(tree.trunk.length);
+    expect(bare.bare.length).toBeGreaterThan(0);
   });
 
   it("leads a route from the ground to the bough, with no break in it", () => {

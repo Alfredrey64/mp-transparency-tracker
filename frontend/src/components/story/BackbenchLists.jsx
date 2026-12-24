@@ -52,23 +52,28 @@ export function BillOutcomes({ counts, label }) {
 }
 
 
-// The MP's face where they can be found in the MPs table (by name, ignoring titles); a button to their profile when it is one. Not found: the party dot, as before, and no link.
-function Face({ name, colour, size = 24, found }) {
-  const f = found[name];
-  if (!f) return <i className="ac-dot" style={{ "--dot": colour }} />;
-  const face = <Portrait name={name} photo={f.photo} colour={colour} size={size} className="bbx-face" />;
-  return <span className="bbx-face-wrap" aria-hidden="true">{face}</span>;
+// Whoever is behind a bill or a motion: their face (their initials if they cannot be found), then their name over their party and seat.
+function Person({ name, said, sub, colour, found, size }) {
+  return (
+    <>
+      <Portrait name={name} photo={found[name]?.photo} colour={colour} size={size} className="bbx-face" />
+      <span className="bbx-name">
+        <span>{said}<b>{name}</b></span>
+        {sub && <small>{sub}</small>}
+      </span>
+    </>
+  );
 }
 
-// A fact whose answer is a person: their face, and a button to their profile when they have been found.
-function WhoFact({ label, name, text, colour, found }) {
+// A fact whose answer is a person, and a button to their profile when they have been found.
+function WhoFact({ label, name, sub, colour, found }) {
   const f = found[name];
-  const inner = <><Portrait name={name} photo={f?.photo} colour={colour} size={40} className="bbx-face" /><span>{text}</span></>;
+  const inner = <Person name={name} sub={sub} colour={colour} found={found} size={52} />;
   return (
-    <div>
+    <div className="bbx-person">
       <dt>{label}</dt>
       <dd className="bbx-who">
-        {f ? <button type="button" className="bbx-who-btn" onClick={() => navigate(`#/mp/${f.id}`)} aria-label={`${text}. Open their profile.`}>{inner}</button> : inner}
+        {f ? <button type="button" className="bbx-who-btn" onClick={() => navigate(`#/mp/${f.id}`)} aria-label={`${name}${sub ? `, ${sub}` : ""}. Open their profile.`}>{inner}</button> : inner}
       </dd>
     </div>
   );
@@ -95,7 +100,7 @@ export function BallotList({ ballot }) {
             title={b.title}
             lead={<span className="bbx-lead bbx-when"><small>{b.next ? "Next sitting" : "No date yet"}</small>{b.next && <b>{dayMonth(b.next)}</b>}</span>}
             meta={<>
-              {b.sponsor && <span><Face name={b.sponsor} colour={colour} found={found} /><b>{b.sponsor}</b>{b.party ? `, ${b.party}` : ""}{b.seat ? `, ${b.seat}` : ""}</span>}
+              {b.sponsor && <span className="bbx-by"><Person name={b.sponsor} sub={[b.party, b.seat].filter(Boolean).join(" · ")} colour={colour} found={found} size={40} /></span>}
               <span className="bbx-pill">{b.stage || "Stage not listed"}</span>
             </>}
           >
@@ -108,7 +113,7 @@ export function BallotList({ ballot }) {
             )}
             <dl className="bbx-facts">
               {b.sponsor
-                ? <WhoFact label="Brought by" name={b.sponsor} colour={colour} found={found} text={`${b.sponsor}${b.party ? `, ${b.party}` : ""}${b.seat ? ` (${b.seat})` : ""}`} />
+                ? <WhoFact label="Brought by" name={b.sponsor} sub={[b.party, b.seat].filter(Boolean).join(" · ")} colour={colour} found={found} />
                 : <div><dt>Brought by</dt><dd>Not listed</dd></div>}
               <div><dt>Stage</dt><dd>{b.stage || "Not listed"}{b.house ? `, ${b.house}` : ""}</dd></div>
               <div><dt>Next sitting</dt><dd>{b.next ? dateLong(b.next) : "No sitting date set yet"}</dd></div>
@@ -143,8 +148,7 @@ export function MotionBoard({ motions }) {
             title={m.title}
             lead={<span className="bbx-lead bbx-sig"><b>{m.signatures}</b><small>MPs signed</small><span className="bbx-bar" aria-hidden="true"><i style={{ width: `${Math.max(6, (m.signatures / widest) * 100)}%` }} /></span></span>}
             meta={<>
-              <span><Face name={m.sponsor} colour={colour} found={found} />Tabled by <b>{m.sponsor}</b>{m.party ? `, ${m.party}` : ""}</span>
-              <span>{dateLong(m.date)}</span>
+              <span className="bbx-by"><Person name={m.sponsor} said="Tabled by " sub={[m.party, dateLong(m.date)].filter(Boolean).join(" · ")} colour={colour} found={found} size={40} /></span>
             </>}
           >
             {m.text ? (
@@ -155,7 +159,7 @@ export function MotionBoard({ motions }) {
               </div>
             ) : <p className="bbx-quote">The wording is on the motion&apos;s page.</p>}
             <dl className="bbx-facts">
-              <WhoFact label="Tabled by" name={m.sponsor} colour={colour} found={found} text={`${m.sponsor}${m.party ? `, ${m.party}` : ""}`} />
+              <WhoFact label="Tabled by" name={m.sponsor} sub={m.party} colour={colour} found={found} />
               <div><dt>Date tabled</dt><dd>{dateLong(m.date)}</dd></div>
               <div><dt>MPs who signed</dt><dd>{m.signatures}</dd></div>
             </dl>

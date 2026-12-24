@@ -48,6 +48,33 @@ const coveredToggles = (page) => page.evaluate((sel) => [...document.querySelect
   return [`${(el.innerText || el.getAttribute("aria-label") || "").trim().slice(0, 40)} is covered by ${top.tagName.toLowerCase()} "${(top.textContent || "").trim().slice(0, 30)}"`];
 }), TOGGLES);
 
+// The same touch rule gives buttons position: relative so their tap area has an anchor, which moves any button a stylesheet had placed somewhere else (a name plate at the head
+// of a table, a cover over a whole card). Such a button must be listed in the rule's :not() in index.css; this finds the ones that are not.
+const movedButtons = (page) => page.evaluate(() => {
+  const placed = new Set();
+  const walk = (rules) => {
+    for (const rule of rules) {
+      if (rule.media && !window.matchMedia(rule.media.mediaText).matches) continue;
+      if (rule.selectorText && /^(absolute|fixed)$/.test(rule.style.position) && !rule.selectorText.includes(":")) {
+        for (const el of document.querySelectorAll(rule.selectorText)) if (el.tagName === "BUTTON") placed.add(el);
+      }
+      if (rule.cssRules?.length) walk(rule.cssRules);
+    }
+  };
+  for (const sheet of document.styleSheets) { try { walk(sheet.cssRules); } catch { /* a sheet from elsewhere cannot be read */ } }
+  return [...placed].filter((el) => getComputedStyle(el).position === "relative").map((el) => `${el.className}: ${(el.getAttribute("aria-label") || el.innerText || "").trim().slice(0, 40)}`);
+});
+
+test.describe("iPhone, buttons a stylesheet places", () => {
+  test.use(ios("iPhone 13"));
+  for (const view of PAGES) {
+    test(`${view}: the touch rule moves none of them`, async ({ page }) => {
+      await open(page, view);
+      expect(await movedButtons(page)).toEqual([]);
+    });
+  }
+});
+
 test.describe("iPad, portrait", () => {
   test.use(ios("iPad Pro 11"));
   for (const view of PAGES) {

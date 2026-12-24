@@ -28,7 +28,7 @@ function Seat({ dept, head, selected, onSelect, onPoint }) {
       onClick={onSelect} onFocus={() => onPoint(dept.key)} onBlur={() => onPoint(null)} onPointerEnter={(e) => { if (e.pointerType === "mouse") onPoint(dept.key); }} onPointerLeave={() => onPoint(null)}
     >
       <span className="ct-face"><Avatar url={head.thumbnail_url} name={head.name} color={faceColour(head)} size={46} /></span>
-      <span className="ct-card">{dept.short}</span>
+      <span className="ct-card"><span className="ct-name">{dept.short}</span></span>
     </button>
   );
 }

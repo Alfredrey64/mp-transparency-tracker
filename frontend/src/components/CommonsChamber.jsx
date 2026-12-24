@@ -41,11 +41,11 @@ const P_X0 = (P_W - (P_PER - 1) * P_SP) / 2;
 function phonePlan(layout) {
   const govRows = Math.max(1, Math.ceil(layout.govSeats.length / P_PER));
   const oppRows = Math.max(1, Math.ceil(layout.oppSeats.length / P_PER));
-  const aisle = 118 + (govRows - 1) * P_ROW;
+  const aisle = 127 + (govRows - 1) * P_ROW;
   const oppTop = aisle + 104;
   const gov = layout.govSeats.map((seat, i) => {
     const row = Math.floor(i / P_PER);
-    return { ...seat, x: P_X0 + (i % P_PER) * P_SP, y: aisle - 14 - row * P_ROW, delay: +(row * 0.045 + (i % P_PER) * 0.01).toFixed(2) };
+    return { ...seat, x: P_X0 + (i % P_PER) * P_SP, y: aisle - 23 - row * P_ROW, delay: +(row * 0.045 + (i % P_PER) * 0.01).toFixed(2) };
   });
   const opp = layout.oppSeats.map((seat, i) => {
     const row = Math.floor(i / P_PER);

@@ -34,4 +34,15 @@ export function Stance({ source }) {
   return s ? <span className="nw-stance" data-flag={s.flag ? "1" : undefined} data-party={s.party} title={s.note}>{s.tag}</span> : null;
 }
 
+// Who published it: the outlet's name and when, then on a line of its own what kind of outlet it is. The same wherever a headline is shown.
+export function Byline({ source, when }) {
+  return (
+    <span className="nw-byline">
+      <b>{NAMES[source]}</b>
+      {when && <span className="nw-when">{when}</span>}
+      <Stance source={source} />
+    </span>
+  );
+}
+
 export const Out = ({ href, children, ...rest }) => <a href={href} target="_blank" rel="noopener noreferrer" {...rest}>{children}</a>;

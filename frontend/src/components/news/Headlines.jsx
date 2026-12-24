@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import Loading from "../Loading";
 import { SOURCES } from "../../lib/newsFeeds";
 import { sectorOf, sectorsIn, NO_SECTOR } from "../../lib/sectors";
-import { Out, OutletMark, People, Stance } from "./bits";
+import { Byline, Out, OutletMark, People, Stance } from "./bits";
 import { arrange, LEAD_OUTLET, OWN, OWN_FLAGGED } from "../../lib/newsPick";
 import { STANCE } from "../../lib/newsStance";
 import Desks from "./Desks";
@@ -37,14 +37,14 @@ function BigStory({ story, answered, people, lead }) {
       <div className="nw-top">
         <p className="nw-meta"><span className="nw-tag">{story.sector.label}</span><span>{ago(story.at)}</span></p>
         <h3><Out href={first.link}>{first.title}</Out></h3>
-        <p className="nw-by"><OutletMark source={first.source} size={26} />{NAMES[first.source]}<Stance source={first.source} /></p>
+        <p className="nw-by"><OutletMark source={first.source} size={34} /><Byline source={first.source} /></p>
         <People people={faces} size={lead ? 56 : 40} />
         <Coverage story={story} answered={answered} />
       </div>
       <div className="nw-others">
         <h4>How others put it</h4>
         <ul>
-          {shown.map((i) => <li key={i.link}><OutletMark source={i.source} size={30} /><span><span className="nw-whose"><b>{NAMES[i.source]}</b><Stance source={i.source} /></span><Out href={i.link}>{i.title}</Out></span></li>)}
+          {shown.map((i) => <li key={i.link}><OutletMark source={i.source} size={30} /><span><Byline source={i.source} /><Out href={i.link}>{i.title}</Out></span></li>)}
         </ul>
         {rest.length > shown.length && <button type="button" className="nw-more" onClick={() => setAll(true)}>Show {rest.length - shown.length} more</button>}
       </div>

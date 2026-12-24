@@ -263,8 +263,8 @@ main:has(.ons-toolbar, .ma-jump, .tl-nav, .cr-sticky) :where(:focus-visible) { s
   /* A button that a stylesheet class places (the dots on the Acts chart are position: absolute) must be listed here, or this rule moves it on a real phone only: list it in :not() below.
      Wrapping the rule in :where() instead looked neater, but then every button whose own class says position: static lost its tap area's anchor and the area spread over its neighbours.
      The phone-data audit reports any class-placed button this rule still forces to relative. */
-  button:not([style*="position: absolute"]):not([style*="position: fixed"]):not([style*="position: sticky"]):not(.gloss-term):not(.tier-slab):not(.mf-pop-x):not(.skip-link):not(.acp-dot) { position: relative; }
-  button:not(.gloss-term):not(.skip-link):not(.acp-dot)::after { content: ""; position: absolute; inset: -8px -6px; }
+  button:not([style*="position: absolute"]):not([style*="position: fixed"]):not([style*="position: sticky"]):not(.gloss-term):not(.tier-slab):not(.mf-pop-x):not(.skip-link):not(.acp-dot):not(.acp-card-x):not(.dt-dot):not(.dtv-dot):not(.gpw-pt):not(.fla-stop):not(.hx-tap):not(.ct-seat[data-pm]) { position: relative; }
+  button:not(.gloss-term):not(.skip-link):not(.acp-dot):not(.hx-tap)::after { content: ""; position: absolute; inset: -8px -6px; }
 }
 
 /* The Commons and Lords domes: seats sweep in from the left (delay per seat is
