@@ -528,11 +528,9 @@ export default function App() {
     return () => window.removeEventListener("popstate", syncFromUrl);
   }, []);
 
-  // Changes the page. The page you are on stays up while the next page's code is fetched, then the new page is drawn under a copy of it (opened at its top) and the copy is
-  // wiped away from the top down. Only the page's own content changes, so the header and everything fixed to the screen stay
-  // exactly as they are. (This used to ask the browser to cross-fade a picture of the old page into the new one: with the old page scrolled part way down and the
-  // new one at its top, the two showed through each other for a moment, and the header and tab strip appeared doubled.) For people who ask for less motion, or on a
-  // slow connection, the page is simply swapped, with React keeping the old page up until the new one is ready. Either way the change happens on the click.
+  // Changes the page. The page you are on stays up while the next page's code is fetched, then the new page is drawn (at its top) and the two cross-fade. Only the page's
+  // own content changes, so the header and everything fixed to the screen stay exactly as they are. For people who ask for less motion, or on a slow connection, the page is
+  // simply swapped, with React keeping the old page up until the new one is ready. Either way the change happens on the click.
   function swapPage(key, apply, preload) {
     setNavState({ target: key });
     const root = document.documentElement;
@@ -571,20 +569,23 @@ export default function App() {
         t.finished.then(() => clearTimeout(net), () => clearTimeout(net));
         return;
       }
-      // With a copy of the old page, the new page is drawn underneath it and the copy is then wiped away from the top down: there is no dip to a blank or pale screen and
-      // the two pages' words are never mixed. If a copy cannot be taken, the old page fades out first instead, and the new page fades in.
+      // With a copy of the old page, the new page is drawn complete underneath it and the copy is then faded away: there is no dip to a blank or pale screen. If a copy
+      // cannot be taken, the old page fades out first instead, and the new page fades in.
       const ghost = takeGhost();
-      if (ghost) root.dataset.wipe = "1";
-      else {
+      if (!ghost) {
         root.dataset.leaving = "1";
         await new Promise((resolve) => setTimeout(resolve, 60));
         if (id !== navId.current) return;
       }
       setNavState({ fetching: false });
       flushSync(apply);
-      // The new page is in. The wipe starts once the browser has caught up with drawing it, so it never has to share a frame with that work.
-      const show = () => { if (id === navId.current) { delete root.dataset.leaving; delete root.dataset.wipe; } };
-      afterSettled(() => { if (ghost) ghost.fade(show); else show(); });
+      finishEntrances();
+      // The new page is in. The fade starts once the browser has caught up with drawing it, so it never has to share a frame with that work. Pieces that draw a moment
+      // later are settled too, frame by frame until the fade is over, as the browser's own pictures do above.
+      let settling = true;
+      const settle = () => { if (settling) { finishEntrances(); requestAnimationFrame(settle); } };
+      const show = () => { settling = false; if (id === navId.current) delete root.dataset.leaving; };
+      afterSettled(() => { if (ghost) { settle(); ghost.fade(show); } else show(); });
     });
   }
 

@@ -9,60 +9,32 @@
 .pmb-course { padding: 16px 14px 12px; border-radius: 20px; color: #fff; background: linear-gradient(180deg, #101B35, #22345C); container-type: inline-size; }
 .pmb-sum { margin: 0 0 14px; text-align: center; font: 500 clamp(17px, 2.2vw, 22px)/1.4 "Public Sans", system-ui, sans-serif; }
 .pmb-sum b { font: 800 1.35em "Figures", "Newsreader", Georgia, serif; color: #FFD98A; }
-/* the flow, and under it the boxes its ribbons run into: the boxes' tops are the foot of the drawing */
-.pmb-flow { position: relative; min-height: 440px; }
-.pmb-river { display: block; overflow: visible; }
-.pmb[data-go="0"] .pmb-river { visibility: hidden; }
-.pmb[data-go="1"] .pmb-river { animation: pmbReveal 1.5s cubic-bezier(0.55, 0, 0.25, 1) both; }
-.pmb[data-go="1"] .pmb-river[data-tall] { animation-name: pmbRevealDown; }
-@keyframes pmbReveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(-10px -10px -10px 0); } }
-@keyframes pmbRevealDown { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 -10px -10px -10px); } }
-.pmb-gate path { stroke: rgba(255, 255, 255, 0.3); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; fill: none; }
-.pmb-gate rect { fill: rgba(255, 255, 255, 0.07); stroke: rgba(255, 255, 255, 0.16); }
-.pmb-gate[data-law] rect { fill: rgba(255, 211, 107, 0.14); stroke: #FFD36B; }
-.pmb-gate-title { font: 600 11.5px "Public Sans", system-ui, sans-serif; fill: #B9C6E2; text-anchor: middle; }
-.pmb-gate-n { font: 800 24px "Figures", "Newsreader", Georgia, serif; fill: #fff; text-anchor: middle; }
-.pmb-gate[data-law] .pmb-gate-n { fill: #FFD36B; }
-.pmb-band, .pmb-main { cursor: pointer; transition: opacity 0.25s var(--ease-out, ease-out); }
-.pmb-river[data-lit] .pmb-band, .pmb-river[data-lit] .pmb-main { opacity: 0.2; }
-.pmb-river[data-lit] .pmb-band[data-on], .pmb-river[data-lit] .pmb-main[data-on] { opacity: 1; }
-/* The tree's small parts: a fine vein down each branch, shoots that stir a little, and the leaves travelling (BillLeaves.jsx places them). None of it is in the way of a pointer. */
-.pmb-leaves, .pmb-sprig { pointer-events: none; }
-.pmb-vein { fill: none; stroke: rgba(255, 255, 255, 0.24); stroke-width: 1.4; stroke-linecap: round; }
-.pmb-vein[data-on] { stroke: rgba(255, 255, 255, 0.75); stroke-width: 2; }
-.pmb-leaf path { stroke: #14213A; stroke-width: 1.1; stroke-linejoin: round; }
-.pmb-leaf path + path { stroke-width: 0.9; stroke-linecap: round; fill: none; opacity: 0.6; }
-.pmb-leaf { transition: visibility 0s; }
-.pmb-leaves[data-lit="gone"] .pmb-leaf:not([data-to="gone"]), .pmb-leaves[data-lit="first"] .pmb-leaf:not([data-to="first"]), .pmb-leaves[data-lit="second"] .pmb-leaf:not([data-to="second"]),
-.pmb-leaves[data-lit="later"] .pmb-leaf:not([data-to="later"]), .pmb-leaves[data-lit="otherHouse"] .pmb-leaf:not([data-to="otherHouse"]), .pmb-leaves[data-lit="law"] .pmb-leaf:not([data-to="law"]) { visibility: hidden; }
-.pmb-ring { fill: none; stroke: #FFD36B; stroke-width: 2.5; }
-.pmb-sprig { transition: opacity 0.25s var(--ease-out, ease-out); }
-.pmb-sprig .pmb-twig { fill: none; stroke: currentColor; }
-.pmb-sprig { color: #C7D8FA; stroke-width: 1.3; stroke-linecap: round; }
-.pmb-sprig g { animation: pmbStir 3.6s ease-in-out calc(var(--i) * -0.47s) infinite alternate; }
-@keyframes pmbStir { from { transform: rotate(-8deg); } to { transform: rotate(9deg); } }
-.pmb-river[data-lit] .pmb-sprig:not([data-on]) { opacity: 0.2; }
-.pmb-ends { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
-.pmb-ends li { display: grid; padding: 0 4px; }
-.pmb-ends button { display: grid; align-content: start; justify-items: center; gap: 3px; padding: 10px 6px 9px; cursor: pointer; text-align: center; font: inherit; color: #fff; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 26%, transparent), rgba(255, 255, 255, 0.05)); border: 1px solid rgba(255, 255, 255, 0.14); border-top: 5px solid var(--c); border-radius: 0 0 14px 14px; transition: background-color 0.2s, border-color 0.2s, opacity 0.2s; }
-.pmb-ends button:hover, .pmb-ends button[aria-pressed="true"] { border-color: var(--c); background: color-mix(in srgb, var(--c) 30%, transparent); }
+/* the tree, and the count for each bough: beside its leaves where there is room, in a grid under the tree where there is not */
+.pmb-flow { position: relative; min-height: 500px; }
+.pmb-tree { display: block; width: 100%; touch-action: manipulation; }
+.pmb-ends { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.pmb-ends li { position: absolute; width: 132px; transform: translate(-50%, -50%); }
+.pmb-ends li[data-empty] { display: none; }
+.pmb-ends button { display: grid; justify-items: center; gap: 2px; width: 100%; padding: 8px 8px 9px; cursor: pointer; pointer-events: auto; text-align: center; font: inherit; color: #fff; background: rgba(12, 21, 44, 0.86); border: 1px solid rgba(255, 255, 255, 0.16); border-top: 4px solid var(--c); border-radius: 14px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); transition: background-color 0.2s, border-color 0.2s; }
+.pmb-ends button:hover, .pmb-ends button[aria-pressed="true"] { border-color: var(--c); background: #1D2C52; }
 .pmb-ends button:disabled { cursor: default; opacity: 0.45; }
-.pmb-ends b { font: 800 27px/1.05 "Figures", "Newsreader", Georgia, serif; }
-.pmb-ends span { font: 600 12.5px/1.3 "Public Sans", system-ui, sans-serif; }
-.pmb-ends i { margin-top: 2px; padding: 1px 9px; font: 700 11.5px/1.5 "Public Sans", system-ui, sans-serif; font-style: normal; color: #101B35; background: var(--c); border-radius: 999px; }
-.pmb[data-go="1"] .pmb-ends li { animation: pmbBox 0.45s ease calc(0.35s + var(--i) * 0.16s) backwards; }
+.pmb-ends b { font: 800 26px/1.05 "Figures", "Newsreader", Georgia, serif; }
+.pmb-ends span { font: 600 12px/1.3 "Public Sans", system-ui, sans-serif; }
+.pmb-ends i { margin-top: 3px; padding: 1px 9px; font: 700 11.5px/1.5 "Public Sans", system-ui, sans-serif; font-style: normal; color: #101B35; background: var(--c); border-radius: 999px; }
+.pmb[data-go="0"] .pmb-ends li { opacity: 0; }
+.pmb[data-go="1"] .pmb-ends li { animation: pmbBox 0.45s ease calc(0.8s + var(--i) * 0.13s) backwards; }
 @keyframes pmbBox { from { opacity: 0; } }
-/* narrow screens: the flow runs down the left and the boxes stand to its right */
-.pmb-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin: 0 0 14px; padding: 0; list-style: none; }
+.pmb-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; max-width: 640px; margin: 0 auto 6px; padding: 0; list-style: none; }
 .pmb-strip li { display: grid; align-content: start; justify-items: center; gap: 2px; padding: 8px 3px; text-align: center; border-radius: 12px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.16); }
 .pmb-strip li[data-law] { border-color: #FFD36B; color: #FFD36B; }
-.pmb-strip b { font: 800 21px/1.1 "Figures", "Newsreader", Georgia, serif; }
+.pmb-strip b { font: 800 22px/1.1 "Figures", "Newsreader", Georgia, serif; }
 .pmb-strip span { font: 600 11px/1.25 "Public Sans", system-ui, sans-serif; color: #B9C6E2; }
-.pmb-flow[data-tall] { min-height: 640px; }
-.pmb-flow[data-tall] .pmb-ends { display: block; }
-.pmb-flow[data-tall] .pmb-ends li { position: absolute; right: 0; padding: 0; }
-.pmb-flow[data-tall] .pmb-ends button { grid-template-columns: auto minmax(0, 1fr); align-content: center; justify-items: start; column-gap: 9px; row-gap: 3px; padding: 3px 6px 3px 9px; line-height: 1.2; text-align: left; border-top-width: 1px; border-left: 5px solid var(--c); border-radius: 0 12px 12px 0; }
-.pmb-flow[data-tall] .pmb-ends b { grid-row: span 2; align-self: center; font-size: 22px; }
+.pmb-flow[data-tall] { min-height: 360px; }
+.pmb-flow[data-tall] .pmb-ends { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 8px; }
+.pmb-flow[data-tall] .pmb-ends li { position: static; width: auto; transform: none; }
+.pmb-flow[data-tall] .pmb-ends li[data-empty] { display: grid; }
+.pmb-flow[data-tall] .pmb-ends button { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; justify-items: start; column-gap: 8px; height: 100%; padding: 7px 8px; text-align: left; border-top-width: 1px; border-left: 4px solid var(--c); }
+.pmb-flow[data-tall] .pmb-ends b { grid-row: span 2; align-self: center; font-size: 21px; }
 .pmb-flow[data-tall] .pmb-ends span { font-size: 11.5px; line-height: 1.22; }
 .pmb-means { margin: 12px 0 0; min-height: 3em; text-align: center; font: 500 13.5px/1.5 "Public Sans", system-ui, sans-serif; color: #C9D4EC; }
 .pmb-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
@@ -75,7 +47,7 @@
 .pmb-rule { stroke: var(--c-ink-soft); stroke-width: 3; fill: none; opacity: 0.5; }
 .pmb-sign { fill: none; stroke: #4C6FC4; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 100; animation: pmbSign 5s ease calc(var(--i) * 0.7s) infinite both; }
 @keyframes pmbSign { 0% { stroke-dashoffset: 100; } 18%, 92% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
-@media (max-width: 700px) { .pmb-flow:not([data-tall]) { min-height: 640px; } .pmb-means { min-height: 4.5em; } }
+@media (max-width: 700px) { .pmb-means { min-height: 4.5em; } }
 @media (max-width: 700px) { .pmb-pair { grid-template-columns: minmax(0, 1fr); } }
 /* the ballot drum */
 .bd-shadow { fill: rgba(0, 0, 0, 0.16); }
@@ -88,6 +60,5 @@
 @keyframes bdFill { from { opacity: 0; transform: scale(0.2); } }
 html[data-calm] .pmb * { animation: none !important; transition: none !important; }
 html[data-calm] .pmb[data-go="0"] .pmb-ends li { opacity: 1; }
-html[data-calm] .pmb[data-go="0"] .pmb-river { visibility: visible; }
-@media (prefers-reduced-motion: reduce) { .pmb * { animation: none !important; transition: none !important; } .pmb[data-go="0"] .pmb-river { visibility: visible; } }
+@media (prefers-reduced-motion: reduce) { .pmb * { animation: none !important; transition: none !important; } .pmb[data-go="0"] .pmb-ends li { opacity: 1; } }
 .pmb-card svg.bd { max-width: 320px; }

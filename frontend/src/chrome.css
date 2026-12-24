@@ -850,11 +850,10 @@ html[data-leaving] .mp-app-shell { transition: none; }
 #main-content { transition: opacity 0.16s var(--ease-out); }
 /* The page dips rather than going blank, so there is no flash of empty background between two pages. */
 html[data-leaving] #main-content { opacity: 0; transition-duration: 0.06s; transition-timing-function: ease-in; }
-/* The copy of the page being left (lib/pageGhost.js): it covers the screen under the header, with its words fading away over its steady background while the new page, already in place and unseen, waits underneath. */
-.page-ghost { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; overflow: hidden; pointer-events: none; contain: layout paint style; }
-.page-ghost-clip, .page-ghost-shift { position: absolute; inset: 0; will-change: transform; backface-visibility: hidden; }
-.page-ghost-clip { overflow: hidden; background: var(--c-paper); }
+/* The copy of the page being left (lib/pageGhost.js): it covers the screen under the header and fades away over the new page, already in place underneath. */
+.page-ghost { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; overflow: hidden; pointer-events: none; contain: layout paint style; background: var(--c-paper); will-change: opacity; }
 .page-ghost-inner { position: absolute; }
+.page-ghost-open { top: 0; z-index: 1000; }
 .page-ghost *, .page-ghost *::before, .page-ghost *::after { animation: none !important; transition: none !important; }
 .page-ghost :is(.ons-toolbar, .ma-jump, .tl-nav, .cr-sticky, .billroute-caption, .tier-panel, .hub-map, .mm-side, .lm-cap) { visibility: hidden; }
 /* While a whole page is still loading, what sits under it (the footer, "More in this section", the page's foot) waits and then fades in, so it is never seen sliding
@@ -886,10 +885,6 @@ html[data-opening]::view-transition-old(root) { animation: none; }
 html[data-opening]::view-transition-new(root) { animation: vt-open 280ms ease-out both; }
 @keyframes vt-open { from { opacity: 0; } }
 html[data-from-pre]:not([data-nav]) #main-content > :not(.page-loading) { animation: none; }
-/* Under the copy of the old page that is being wiped away, the new page just sits there: nothing of it moves or fades in. */
-html[data-wipe] #main-content > *, html[data-wipe] .site-footer { animation: none !important; }
-html[data-wipe] #main-content *, html[data-wipe] #main-content *::before, html[data-wipe] #main-content *::after { animation-play-state: paused !important; }
-
 /* set by lib/restOffscreen.js on anything with an endless animation that has been scrolled well out of view */
 [data-away], [data-away]::before, [data-away]::after { animation-play-state: paused !important; }
 /* The section links and page foot arrive after the page has settled (App.jsx, AfterSettle), so they ease in rather than appear. */

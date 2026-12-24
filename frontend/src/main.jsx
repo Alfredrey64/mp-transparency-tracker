@@ -13,6 +13,7 @@ import { installRouting } from './lib/route.js'
 import { start as startDisplay } from './lib/display.js'
 import { installDetailsMotion } from './lib/detailsMotion.js'
 import { pagePictures } from './lib/pagePictures.js'
+import { coverOpening } from './lib/pageGhost.js'
 import { installScrollAnchor } from './lib/scrollAnchor.js'
 import { restOffscreen } from './lib/restOffscreen.js'
 import { ErrorBoundary } from './components/ErrorBoundary'
@@ -54,7 +55,14 @@ else {
     const html = document.documentElement
     // The page takes over a frame already drawn in its colours, so it does not also fade itself in from nothing (chrome.css).
     html.dataset.fromPre = '1'
-    if (calm || document.hidden || !pagePictures()) { draw(); return }
+    if (calm || document.hidden) { draw(); return }
+    if (!pagePictures()) {
+      // the frame is held over the page as it draws, then faded away (lib/pageGhost.js)
+      const cover = coverOpening(opening)
+      flushSync(draw)
+      requestAnimationFrame(() => requestAnimationFrame(() => cover.fade()))
+      return
+    }
     html.dataset.opening = '1'
     const change = document.startViewTransition(() => flushSync(draw))
     // a tab put in the background mid-way skips the fade (the page is still drawn); that is not an error

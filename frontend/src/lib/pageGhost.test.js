@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, beforeEach } from "vitest";
-import { takeGhost, removeGhosts } from "./pageGhost";
+import { takeGhost, removeGhosts, coverOpening } from "./pageGhost";
 
 describe("takeGhost", () => {
   beforeEach(() => { document.body.innerHTML = ""; });
@@ -48,5 +48,15 @@ describe("takeGhost", () => {
     document.body.innerHTML = `<div class="page-ghost"></div><div class="page-ghost"></div>`;
     removeGhosts();
     expect(document.querySelectorAll(".page-ghost")).toHaveLength(0);
+  });
+
+  it("holds a copy of the first page's frame over it, keeping unseen words unseen", () => {
+    document.body.innerHTML = `<div id="root"><div class="pre" data-path="/x"><div class="pre-top"><h1 style="opacity:0">Heading</h1></div></div></div>`;
+    const cover = coverOpening(document.querySelector(".pre"));
+    const layer = document.querySelector(".page-ghost-open");
+    expect(layer.getAttribute("aria-hidden")).toBe("true");
+    expect(layer.querySelector("h1").style.opacity).toBe("0");
+    cover.remove();
+    expect(document.querySelector(".page-ghost")).toBeNull();
   });
 });
