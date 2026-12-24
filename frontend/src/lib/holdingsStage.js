@@ -84,7 +84,7 @@ export function hemicycle(total, { cx, cy, outer, inner }) {
     }
   });
   seats.sort((a, b) => b.angle - a.angle || a.radius - b.radius);
-  return { seats: seats.map((s) => s.at), r: gap * 0.38 };
+  return { seats: seats.map((s) => s.at), r: gap * 0.46 };
 }
 
 // `n` dots packed into a round cluster about (0, 0), `gap` apart (a sunflower spiral).
@@ -179,7 +179,7 @@ export function arrangeParty({ members, who, narrow }) {
     inRow.forEach((g, k) => {
       const cx = (w / inRow.length) * (k + 0.5);
       const cy = top + (rowHeight[row] - 34) / 2;
-      cluster(g.members.length, gap).forEach(([dx, dy], i) => byKey.set(g.members[i].key, { x: cx + dx, y: cy + dy, r: gap * 0.4, show: 1, colour: g.colour }));
+      cluster(g.members.length, gap).forEach(([dx, dy], i) => byKey.set(g.members[i].key, { x: cx + dx, y: cy + dy, r: gap * 0.46, show: 1, colour: g.colour }));
       labels.push({ name: g.name, count: g.members.length, x: cx, y: top + rowHeight[row] - 26, colour: g.colour });
     });
     top += rowHeight[row] + spareHeight;

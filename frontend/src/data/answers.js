@@ -11,6 +11,8 @@
 // These are written by hand, not generated, so they only cover the questions here. The facts update
 // themselves; the explanations are our summary and are dated by when the site was last updated.
 
+import { upTo } from "../lib/dated.js";
+
 export const ANSWER_TOPICS = ["Prices and money", "Housing", "Health", "Work and pay", "Government money", "People and borders", "Place and environment", "Schools and universities", "Defence and security"];
 
 export const ANSWERS = [
@@ -95,7 +97,7 @@ export const ANSWERS = [
     short: "Inflation is the speed prices are rising, not how high they are. When it falls from 10% to 3%, prices are still going up, just more slowly, and they do not go back down. Prices are now much higher than a few years ago, so the cost of a weekly shop or a bill is permanently higher.",
     reasons: [
       { title: "Prices rise, they rarely fall back", text: "A fall in inflation means prices are rising more slowly. They only fall in a few cases, such as energy. So the level stays high." },
-      { title: "Wages have to catch up", text: "Pay lagged behind prices in 2022 and 2023. Real pay is now growing again, but many households are still catching up to where they were." },
+      { title: "Wages have to catch up", text: "Pay lagged behind prices in 2022 and 2023. It began rising faster again during 2023, but many households took far longer to catch up." },
       { title: "Some costs have risen more than average", text: "Rents, mortgages, energy and food take up a bigger share of a typical household's budget than the headline index suggests, and they have risen faster than the average." },
       { title: "Fixed costs reset at once", text: "Mortgages, rents and energy tariffs reset once a year or every few years, so rises arrive in steps rather than gradually." },
     ],
@@ -117,7 +119,7 @@ export const ANSWERS = [
     keywords: ["mortgage", "mortgages", "rates", "rate", "interest", "bank rate", "borrow", "borrowing", "remortgage", "lenders"],
     short: "Mortgage rates follow the Bank of England's interest rate and what lenders pay to borrow. The Bank raised its rate sharply from late 2021 to fight inflation, and lenders pass that on. Rates for new deals are far above the 1% or so people paid before 2022, though still below the highs of the 1990s.",
     reasons: [
-      { title: "The Bank raised its rate", text: "To bring inflation down, the Bank of England raised Bank Rate from 0.1% to 5.25% between late 2021 and 2023. It has been cutting slowly since." },
+      { title: "The Bank raised its rate", text: "To bring inflation down, the Bank of England raised Bank Rate from 0.1% to 5.25% between late 2021 and 2023. It began cutting it again in August 2024." },
       { title: "Lenders look at the market, not just the Bank", text: "Fixed-rate mortgages are priced from what markets expect rates to be over the next two to five years, which is closely linked to government borrowing costs." },
       { title: "Government borrowing costs rose", text: "The rate on 10-year government bonds has risen, which makes money dearer for lenders, and for the government itself." },
       { title: "Cheap fixed deals are ending", text: "Many people who fixed at under 2% are now remortgaging at much higher rates, so their payments are rising even though rates are no longer climbing." },
@@ -406,7 +408,7 @@ export const ANSWERS = [
     short: "In pounds, wages have risen, but after prices are taken out, pay is barely higher than before the 2008 crash. That is mainly because the economy has produced little more per hour worked, so there has been little extra to share. A burst of inflation in 2022 and 2023 also took back recent gains.",
     reasons: [
       { title: "Weak productivity", text: "Pay can only rise sustainably as fast as output per hour worked. With productivity growth slow since 2008, so has been real pay." },
-      { title: "Inflation took it back", text: "In 2022 and 2023, prices rose faster than pay, so most people were worse off in real terms for a time. Pay is now rising faster than prices again." },
+      { title: "Inflation took it back", text: "In 2022 and 2023, prices rose faster than pay, so most people were worse off in real terms for a time. From 2023 pay began to rise faster than prices again." },
       { title: "Public and private sector differences", text: "Pay in the public sector was held down by pay freezes in the 2010s, and then rose in recent years to catch up." },
       { title: "Rising costs take more of pay", text: "Pay can look healthier than it feels when rent, mortgage and energy take a bigger share of it." },
     ],
@@ -449,7 +451,7 @@ export const ANSWERS = [
     topic: "Place and environment",
     question: "Is crime going up or down?",
     keywords: ["crime", "crimes", "police", "violence", "knife", "knife crime", "burglary", "theft", "safe", "safety", "murder", "homicide"],
-    short: "Overall, crime measured by the Crime Survey has fallen by about three-quarters since its peak in the mid-1990s and is lower than a decade ago. Police recorded crime tells a different story because it counts what is reported and recorded, which has risen with better recording and more reporting. Fraud and online crime are rising.",
+    short: "Overall, crime measured by the Crime Survey, leaving out fraud and computer misuse which it has counted only since 2015, has fallen by about three-quarters since its peak in the mid-1990s and is lower than a decade ago. Police recorded crime tells a different story because it counts what is reported and recorded, which has risen with better recording and more reporting. Fraud and online crime are rising.",
     reasons: [
       { title: "Two different measures", text: "The Crime Survey asks people what happened to them, including crimes never reported. Police figures count only what is reported and recorded, and change when recording rules change." },
       { title: "Traditional crime has fallen", text: "Burglary and vehicle theft are far lower than in the 1990s, helped by better locks, alarms and car security." },
@@ -522,7 +524,7 @@ export const ANSWERS = [
     keywords: ["net zero", "climate", "emissions", "carbon", "greenhouse", "green", "renewable", "renewables", "climate change", "co2"],
     short: "UK greenhouse gas emissions have fallen by more than two-fifths since 1990, among the fastest falls of any big economy, mostly because coal has been replaced in electricity generation. The harder part is still to come: heating, transport and industry have fallen much less. The legal target is net zero by 2050.",
     reasons: [
-      { title: "Electricity did the heavy lifting", text: "Coal, which generated about 80% of Britain's electricity in 1990, has closed: the last coal power station shut in 2024. Wind, solar and gas replaced it, cutting emissions most." },
+      { title: "Electricity did the heavy lifting", text: "Coal, which generated about two-thirds of Britain's electricity in 1990, has closed: the last coal power station shut in 2024. Wind, solar and gas replaced it, cutting emissions most." },
       { title: "Buildings and transport are harder", text: "Heating homes with gas and driving petrol cars still cause most of the remaining emissions, and switching needs heat pumps and electric vehicles." },
       { title: "A legal target and budgets", text: "The Climate Change Act sets five-year carbon budgets. The independent Climate Change Committee reports each year on whether the UK is meeting them." },
     ],
@@ -564,7 +566,7 @@ export const ANSWERS = [
     topic: "Prices and money",
     question: "Are savers better off with higher interest rates?",
     keywords: ["savings", "savers", "saving", "interest", "isa", "bank", "deposit", "save"],
-    short: "Higher rates help savers because banks pay more on savings, but what matters is whether the rate beats inflation. When inflation is above the rate on savings, the money in the account buys less each year, even though the balance grows. Real returns on savings have been positive again only recently.",
+    short: "Higher rates help savers because banks pay more on savings, but what matters is whether the rate beats inflation. When inflation is above the rate on savings, the money in the account buys less each year, even though the balance grows. After two years in which prices rose faster than savings earned, real returns turned positive again from late 2023.",
     reasons: [
       { title: "Nominal and real", text: "A 4% savings rate with 3% inflation grows your money's buying power by about 1% a year. With 5% inflation, it shrinks by 1%." },
       { title: "Banks pass on rises slowly", text: "Banks tend to raise mortgage rates quickly and savings rates slowly, and the best rates are for fixed deals or accounts you have to switch to." },
@@ -662,11 +664,12 @@ export const ANSWERS = [
     topic: "Government money",
     question: "What is the triple lock?",
     keywords: ["triple lock", "state pension", "pension", "pensions", "pensioners", "retirement", "pension rise", "uprating"],
-    short: "The triple lock is a promise that the state pension goes up each April by whichever is highest of three things: price inflation, average pay growth or 2.5%. Because it always takes the highest, the pension tends to rise faster than prices or pay over time.",
+    short: "The triple lock is a promise that the state pension goes up each April by whichever is highest of three things: price inflation, average pay growth or 2.5%. Because it always takes the highest, the pension has tended to rise faster than prices or pay. The government has said it stays until April 2029 and will be adjusted from April 2030.",
     reasons: [
       { title: "Why it was brought in", text: "It was introduced in 2010 after the state pension had slipped behind both prices and wages for many years. The aim was to stop pensioners falling further behind." },
-      { title: "How it works", text: "Each year the government compares three figures and picks the biggest, so the pension never rises by less than prices, pay or 2.5%." },
-      { title: "Why it costs more over time", text: "The highest figure is picked every year and the gains are never given back, so the pension grows faster than either prices or pay across the long run." },
+      { title: "How it works to 2029", text: "Each year the government compares three figures and picks the biggest, so the pension never rises by less than prices, pay or 2.5%." },
+      { title: "What changes from 2030", text: "From April 2030 it is due to rise by the highest of 2.5%, inflation, or what is needed to keep its value against earnings at the April 2029 level. That stops it climbing ever higher compared with pay." },
+      { title: "Why it has cost more over time", text: "The highest figure is picked every year and the gains are never given back, so the pension grows faster than either prices or pay across the long run." },
       { title: "Why it is argued about", text: "The state pension is the biggest single benefit the government pays. A rising bill has to be paid for by people of working age, through taxes or through cuts elsewhere." },
     ],
     facts: [
@@ -962,7 +965,7 @@ export const ANSWERS = [
     topic: "Defence and security",
     question: "How much does the UK spend on defence?",
     keywords: ["defence", "defense", "military", "army", "armed forces", "nato", "soldiers", "navy", "rearm", "ukraine", "war", "defence spending", "raf"],
-    short: "A little over two pence in every pound of national income, which is one of the biggest defence budgets in Europe. The government has said it will raise this to 2.5% of national income by April 2027, and with other NATO countries has agreed to work towards 3.5% on core defence by 2035, plus more on wider security. These targets can change, so check the latest.",
+    short: `A little over two pence in every pound of national income, which is one of the biggest defence budgets in Europe. The government ${upTo("2027-04-01", "has said it will", "promised to")} raise this to 2.5% of national income by April 2027, and with other NATO countries has agreed to work towards 3.5% on core defence by 2035, plus more on wider security. These targets can change, so check the latest.`,
     reasons: [
       { title: "The war in Ukraine", text: "It showed that European armies had thinner stocks of ammunition and equipment than they needed, and Western countries have had to replace what they sent to Ukraine." },
       { title: "Pressure from NATO", text: "NATO members have agreed higher spending targets, and the United States has pushed European members to pay more of their own way." },

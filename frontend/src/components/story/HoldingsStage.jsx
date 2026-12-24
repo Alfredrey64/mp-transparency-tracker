@@ -7,12 +7,14 @@ import { HolderFace } from "./HoldingsBits";
 import { declaringMembers, concentration, latestEntries, arrangeWho, arrangeParty, arrangeCount, chambers, sizeFor } from "../../lib/holdingsStage";
 import { totals, kindCounts, displayName } from "../../lib/holdingsView";
 import { lookUp } from "../../lib/holdingsLookup";
+import { faceStore } from "../../lib/faceSprites";
 import { counted } from "../../lib/format";
 import "../../holdings.css";
 import { toCss, uiZoom } from "../../lib/zoom";
 
-// The opening picture of the Shares and investments page: one dot for every member of both Houses. The dots are rearranged by three buttons (who declares a holding, which
-// parties they sit with, how many each declares), and pointing at or tapping a lit dot says who it is. Every figure in it is also written out as text.
+// The opening picture of the Shares and investments page: one circle for every member of both Houses, with the face of each member who declares a holding inside a ring of their
+// House's (or party's) colour. Three buttons rearrange them (who declares, which parties they sit with, how many each declares). Pointing at a face names it; clicking or tapping
+// keeps that member in the card underneath, so its button can be reached. Every figure in it is also written out as text.
 
 const n = (v) => Number(v ?? 0).toLocaleString("en-GB");
 const whole = (v) => Math.round(v).toLocaleString("en-GB");
@@ -31,14 +33,20 @@ const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const lift = ([r, g, b], by) => [r, g, b].map((v) => v + (255 - v) * by);
 const ease = (t) => 1 - (1 - t) ** 3;
 const calm = () => typeof document !== "undefined" && document.documentElement.hasAttribute("data-calm");
+// how wide the coloured ring round a face is: thin on a small dot, so the face has the room
+const ring = (r) => Math.min(3.2, Math.max(0.8, r * 0.15));
 
-// The dots on a canvas. `dots` is the arrangement to show; a change of arrangement glides there.
-function Field({ dots, w, h, lit, still, picked, onPick, members, label }) {
+// The dots on a canvas. `dots` is the arrangement to show; a change of arrangement glides there. `ids` are the members who declare, in the order of the first dots.
+function Field({ dots, w, h, lit, still, picked, hover, onPick, onHover, ids, names, label }) {
+  const members = ids.length;
   const canvas = useRef(null);
-  const now = useRef(null); // what is on screen: [x, y, r, alpha, red, green, blue] for each dot
+  const now = useRef(null); // what is on screen: [x, y, r, alpha, red, green, blue, face] for each dot
   const frame = useRef(0);
-  const pickedRef = useRef(picked);
+  const focus = useRef({ picked, hover });
   const box = useRef({ scale: 1 });
+  const faces = useRef(null);
+  const pending = useRef(0);
+  const goalRef = useRef({ dots, lit });
 
   const draw = useCallback(() => {
     const el = canvas.current;
@@ -67,17 +75,48 @@ function Field({ dots, w, h, lit, still, picked, onPick, members, label }) {
       ctx.arc(x, y, r, 0, Math.PI * 2);
     }
     paint();
-    const at = pickedRef.current;
-    if (at != null && state[at]) {
-      const [x, y, r] = state[at];
-      ctx.globalAlpha = 1;
-      ctx.strokeStyle = "#fff";
-      ctx.lineWidth = 2.5 / scale;
-      ctx.beginPath();
-      ctx.arc(x, y, r + 3.5 / scale, 0, Math.PI * 2);
-      ctx.stroke();
+    // the faces go on top of their coloured discs, leaving a ring of the colour showing round each
+    const store = faces.current;
+    for (let i = 0; store && i < members && i < state.length; i++) {
+      const [x, y, r, alpha, , , , face] = state[i];
+      const sprite = alpha * face > 0.01 ? store.get(ids[i]) : null;
+      if (!sprite) continue;
+      const inner = r - ring(r);
+      ctx.globalAlpha = alpha * face;
+      ctx.drawImage(sprite, x - inner, y - inner, inner * 2, inner * 2);
     }
-  }, []);
+    // the face pointed at, and the one chosen, are drawn again larger over everything else
+    const { picked: chosen, hover: pointed } = focus.current;
+    for (const i of [pointed === chosen ? null : pointed, chosen]) {
+      if (i == null || !state[i] || !state[i][7]) continue;
+      const [x, y, r, , red, green, blue] = state[i];
+      const big = Math.max(r + 4 / scale, (i === chosen ? 19 : 16) / scale);
+      const cx = Math.min(w - big - 3, Math.max(big + 3, x));
+      const cy = Math.min(h - big - 3, Math.max(big + 3, y));
+      ctx.globalAlpha = 1;
+      const disc = (radius, fill) => { ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.fill(); };
+      disc(big + 2 / scale, i === chosen ? "#fff" : "rgba(255,255,255,0.75)");
+      disc(big, `rgb(${red | 0},${green | 0},${blue | 0})`);
+      const sprite = store?.get(ids[i]);
+      const inner = big - Math.max(2 / scale, ring(big));
+      if (sprite) ctx.drawImage(sprite, cx - inner, cy - inner, inner * 2, inner * 2);
+    }
+  }, [ids, members, w, h]);
+
+  const redraw = useCallback(() => {
+    if (!pending.current) pending.current = requestAnimationFrame(() => { pending.current = 0; draw(); });
+  }, [draw]);
+
+  // asks for each face at the size it is about to be drawn; nothing is fetched until the picture has been scrolled to
+  const want = useCallback(() => {
+    const { dots: goal, lit: on } = goalRef.current;
+    const { scale, dpr = 1 } = box.current;
+    if (!on) return;
+    faces.current ??= faceStore(redraw);
+    for (let i = 0; i < members; i++) faces.current.want(ids[i], goal[i].r * 2 * scale * dpr, names[i]);
+  }, [ids, names, members, redraw]);
+
+  useEffect(() => () => { cancelAnimationFrame(pending.current); pending.current = 0; faces.current?.close(); faces.current = null; }, [ids]);
 
   // keep the canvas sharp at whatever size it is drawn
   useLayoutEffect(() => {
@@ -89,6 +128,7 @@ function Field({ dots, w, h, lit, still, picked, onPick, members, label }) {
       el.width = Math.round(width * dpr);
       el.height = Math.round(((width * h) / w) * dpr);
       box.current = { scale: width / w, dpr };
+      want();
       draw();
     };
     fit();
@@ -98,14 +138,16 @@ function Field({ dots, w, h, lit, still, picked, onPick, members, label }) {
     // the page's scale (lib/display.js) can change with the window while the picture's own width stays the same
     window.addEventListener("resize", fit);
     return () => { watch.disconnect(); window.removeEventListener("resize", fit); };
-  }, [w, h, draw]);
+  }, [w, h, draw, want]);
 
   useEffect(() => {
     // before the picture has been scrolled to, every dot is drawn unlit, so that the lit ones can come on in front of the reader
     const goal = dots.map((d, i) => {
       const [red, green, blue] = rgb(!lit && i < members ? DOTS.quiet : d.colour);
-      return [d.x, d.y, d.r, d.show, red, green, blue];
+      return [d.x, d.y, d.r, d.show, red, green, blue, lit && i < members ? 1 : 0];
     });
+    goalRef.current = { dots, lit };
+    want();
     cancelAnimationFrame(frame.current);
     const from = now.current;
     if (!from || from.length !== goal.length || still || calm()) {
@@ -128,9 +170,14 @@ function Field({ dots, w, h, lit, still, picked, onPick, members, label }) {
     };
     frame.current = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame.current);
-  }, [dots, lit, still, members, w, draw]);
+  }, [dots, lit, still, members, w, draw, want]);
 
-  useEffect(() => { pickedRef.current = picked; draw(); }, [picked, draw]);
+  useEffect(() => {
+    focus.current = { picked, hover };
+    const { scale, dpr = 1 } = box.current;
+    for (const i of [picked, hover]) if (i != null) faces.current?.want(ids[i], 40 * dpr * Math.max(1, scale), names[i]);
+    draw();
+  }, [picked, hover, ids, names, draw]);
 
   // the nearest lit dot to the pointer, if it is close
   const find = (e) => {
@@ -150,8 +197,9 @@ function Field({ dots, w, h, lit, still, picked, onPick, members, label }) {
   return (
     <canvas
       ref={canvas} role="img" aria-label={label} style={{ aspectRatio: `${w} / ${h}` }}
-      onPointerMove={(e) => { if (e.pointerType === "mouse") { const i = find(e); if (i != null) onPick(i); } }}
-      onClick={(e) => { const i = find(e); if (i != null) onPick(i); }}
+      onPointerMove={(e) => { if (e.pointerType === "mouse") onHover(lit ? find(e) : null); }}
+      onPointerLeave={() => onHover(null)}
+      onClick={(e) => { const i = lit ? find(e) : null; if (i != null) onPick(i); }}
     />
   );
 }
@@ -175,12 +223,15 @@ export default function HoldingsStage({ view, houses }) {
   const narrow = useNarrow();
   const [mode, setMode] = useState("who");
   const [picked, setPicked] = useState(null);
+  const [hover, setHover] = useState(null);
 
   const data = useMemo(() => {
     const members = declaringMembers(view);
     return { members, t: totals(view), latest: latestEntries(view, 2), heavy: concentration(members), rows: { C: sum(kindCounts(view, "C")), L: sum(kindCounts(view, "L")) } };
   }, [view]);
   const { members, t, latest, heavy, rows } = data;
+  const ids = useMemo(() => members.map((m) => m.person.id), [members]);
+  const names = useMemo(() => members.map((m) => m.person.name), [members]);
   // Which arrangements have been asked for: each is worked out the first time its button is pressed, and then kept (so it can fade out again with its labels in place).
   const [seen, setSeen] = useState({});
   const first = useMemo(() => arrangeWho({ members, totals: houses, narrow, colours: DOTS }), [members, houses, narrow]);
@@ -207,9 +258,10 @@ export default function HoldingsStage({ view, houses }) {
   const share = (house, count) => Math.round((count / houses[house]) * 100);
   const all = Math.max(1, rows.C + rows.L);
   const chosen = picked == null ? null : members[picked];
+  const pointed = hover == null ? null : members[hover];
   const biggest = (count?.dots.slice(0, members.length) ?? []).map((d, i) => ({ d, i })).sort((a, b) => b.d.r - a.d.r).slice(0, 5);
   const heads = {
-    who: { title: "Who declares a stake", sub: "One dot for every member; the lit ones declare a holding today. The two Houses set different bars, so their shares cannot be compared." },
+    who: { title: "Who declares a stake", sub: "One circle for every member; those with a face declare a holding today. The two Houses set different bars, so their shares cannot be compared." },
     party: { title: "Which parties they sit with", sub: "The members who declare, gathered by party. These are counts, not rates: a larger party has more members." },
     count: { title: "A few lists are very long", sub: `${heavy.top} members, one in ten of those who declare, account for ${heavy.share}% of all the entries. A circle's size is the length of that member's list.` },
   };
@@ -235,13 +287,19 @@ export default function HoldingsStage({ view, houses }) {
               </div>
             ))}
           </div>
-          <div className="hxs-tabs" role="group" aria-label="Arrange the dots">
+          <div className="hxs-tabs" role="group" aria-label="Arrange the members">
             {VIEWS.map((v) => <button key={v.key} type="button" aria-pressed={mode === v.key} onClick={() => show(v.key)}>{v.label}</button>)}
           </div>
         </header>
 
         <div className="hxs-field">
-          <Field dots={dots} w={w} h={h} lit={go === "1"} still={still} picked={picked} onPick={setPicked} members={members.length} label={labels[mode]} />
+          <Field dots={dots} w={w} h={h} lit={go === "1"} still={still} picked={picked} hover={hover} onPick={setPicked} onHover={setHover} ids={ids} names={names} label={labels[mode]} />
+          {pointed && dots[hover] && (
+            <p className="hxs-tip" aria-hidden="true" data-side={dots[hover].x < w * 0.18 ? "left" : dots[hover].x > w * 0.82 ? "right" : undefined} data-under={dots[hover].y < h * 0.22 ? "1" : undefined} style={at(dots[hover].x, dots[hover].y)}>
+              <b>{pointed.person.name}</b>
+              <span>{counted(pointed.count, "holding")}</span>
+            </p>
+          )}
           <div className="hxs-over" data-on={mode === "who"} aria-hidden={mode !== "who"}>
             {houseFigures.map((f, i) => {
               const ring = rings[i];
@@ -260,7 +318,7 @@ export default function HoldingsStage({ view, houses }) {
             {party?.labels.map((l) => <p key={l.name} className="hxs-party" style={{ ...at(l.x, l.y), "--c": l.colour }}><i aria-hidden="true" />{l.name} <b>{n(l.count)}</b></p>)}
           </div>
           <div className="hxs-over" data-on={mode === "count"} aria-hidden="true">
-            {biggest.map(({ d, i }) => <b key={i} className="hxs-big" style={at(d.x, d.y)}>{members[i].count}</b>)}
+            {biggest.map(({ d, i }) => <b key={i} className="hxs-big" style={at(d.x, d.y + d.r * 0.8)}>{members[i].count}</b>)}
           </div>
         </div>
 
@@ -275,7 +333,7 @@ export default function HoldingsStage({ view, houses }) {
               <button type="button" onClick={() => lookUp({ q: chosen.person.name, mode: "person" })}>See what they declare</button>
             </>
           ) : (
-            <p className="hxs-hint"><i aria-hidden="true" />Point at or tap a lit dot to see who it is.</p>
+            <p className="hxs-hint"><i aria-hidden="true" />{mode === "party" ? "Click or tap a face to choose someone. The ring is their party's colour." : "Click or tap a face to choose someone. A blue ring is an MP, a gold ring a peer."}</p>
           )}
         </div>
 

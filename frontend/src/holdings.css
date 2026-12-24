@@ -273,7 +273,14 @@ html[data-calm] :is(.hx-people > li, .hxb-ind-art, .hx-chev) { animation: none; 
 .hxs-party { display: flex; align-items: center; justify-content: center; gap: 6px; transform: translateX(-50%); white-space: nowrap; font: 600 clamp(11.5px, 1.45cqw, 14px)/1.3 "Public Sans", system-ui, sans-serif; color: #D5E0F0; }
 .hxs-party i { width: 9px; height: 9px; border-radius: 3px; background: var(--c); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
 .hxs-party b { color: #fff; font-weight: 800; }
-.hxs-big { position: absolute; transform: translate(-50%, -50%); font: 800 clamp(11px, 1.5cqw, 15px)/1 "Public Sans", system-ui, sans-serif; color: #0F1A2D; font-variant-numeric: lining-nums tabular-nums; }
+.hxs-big { position: absolute; transform: translate(-50%, -50%); padding: 3px 8px; border-radius: 999px; background: rgba(10, 18, 34, 0.86); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); font: 800 clamp(10.5px, 1.3cqw, 13px)/1 "Public Sans", system-ui, sans-serif; color: #fff; font-variant-numeric: lining-nums tabular-nums; }
+/* the name beside the face the mouse is on */
+.hxs-tip { position: absolute; z-index: 2; display: grid; gap: 1px; margin: 0; padding: 6px 11px; white-space: nowrap; pointer-events: none; text-align: center; border-radius: 10px; background: #fff; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); transform: translate(-50%, calc(-100% - 24px)); }
+.hxs-tip b { font: 800 13px/1.3 "Public Sans", system-ui, sans-serif; color: #0F1A2D; }
+.hxs-tip span { font: 500 12px/1.3 "Public Sans", system-ui, sans-serif; color: #46536B; }
+.hxs-tip[data-side="left"] { transform: translate(-16px, calc(-100% - 24px)); }
+.hxs-tip[data-side="right"] { transform: translate(calc(-100% + 16px), calc(-100% - 24px)); }
+.hxs-tip[data-under] { translate: 0 calc(100% + 48px); }
 
 /* who is under the pointer: always the same height */
 .hxs-card { display: flex; align-items: center; gap: 14px; height: 76px; margin: 14px 18px 0; padding: 0 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); }

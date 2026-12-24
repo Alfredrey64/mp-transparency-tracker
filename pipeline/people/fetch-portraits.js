@@ -52,7 +52,18 @@ async function idsFromDatabase() {
   }
   // Ministers are shown large on their own page, peers among them too, so they get the sharp copies like current MPs.
   for (const id of ministerIds()) { ids.add(id); mps.add(id); }
+  // So are the members who declare shares or investments, peers among them: their faces are the dots of the picture on that page.
+  for (const id of shareholderIds()) { ids.add(id); mps.add(id); }
   return { ids: [...ids], mps };
+}
+
+const HOLDINGS = "frontend/src/data/shareholdings.json";
+function shareholderIds() {
+  try {
+    const { peopleColumns, holdingColumns, people, holdings } = JSON.parse(fs.readFileSync(HOLDINGS, "utf8"));
+    const who = holdingColumns.indexOf("person"), ended = holdingColumns.indexOf("ended"), id = peopleColumns.indexOf("id");
+    return [...new Set(holdings.filter((h) => !h[ended]).map((h) => people[h[who]]?.[id]))].filter(Boolean).map(String);
+  } catch { return []; }
 }
 
 const MINISTERS = "frontend/src/data/ministersInterests.json";

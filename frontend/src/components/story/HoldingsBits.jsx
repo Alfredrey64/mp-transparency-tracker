@@ -4,6 +4,10 @@ import FaceImg from "../FaceImg";
 import { logoFor } from "../../lib/companyLogos";
 import { badgeHue } from "../../lib/holdingsView";
 import "../../holdings.css";
+import blank from "../../data/blankPortraits.json";
+
+// members Parliament has no photograph of (it sends a grey outline): their initials are shown instead
+const NO_PHOTO = new Set(blank);
 
 // Two small pieces shared by the Shares and investments page's pictures and its list: a member's face, and a company's mark.
 
@@ -12,7 +16,7 @@ const initials = (name) => String(name ?? "").replace(/^(the |rt hon |dr |sir |d
 // A member's portrait in a ring that says the House (blue for the Commons, gold for the Lords). The sharpest copy kept on this site is drawn (see FaceImg), and a member without a picture shows their initials.
 export function HolderFace({ person, size = 44 }) {
   const [failed, setFailed] = useState(false);
-  const url = person.id ? `/portraits/${person.id}.webp` : null;
+  const url = person.id && !NO_PHOTO.has(person.id) ? `/portraits/${person.id}.webp` : null;
   return (
     <span className="hxb-face" data-house={person.house} style={{ width: size, height: size, fontSize: Math.round(size * 0.36) }} aria-hidden="true">
       {url && !failed ? <FaceImg src={url} size={size} width={size} height={size} loading="lazy" onError={() => setFailed(true)} /> : <b>{initials(person.name)}</b>}

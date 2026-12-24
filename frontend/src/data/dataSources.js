@@ -169,6 +169,7 @@ export const ISSUE_PAGE_DAYS = 45;
 
 // Hand-kept rows that are not datasets a reader sees.
 export const NOT_LISTED = {
+  "written-explanations": "the site's own wording, not a dataset",
   "search-page-headings": "the search index, built from the pages themselves",
   "donor-spellings": "part of the donor matching listed under checks",
 };
