@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-23T11:12:41.084Z",
+  "generatedAt": "2026-12-24T11:42:04.370Z",
   "succeededCount": 70,
-  "totalCount": 70,
+  "totalCount": 71,
   "sources": [
     {
       "label": "Financial interests",
@@ -128,7 +128,7 @@
       "succeeded": true
     },
     {
-      "label": "What the Lords amendments were",
+      "label": "What the amendments voted on were",
       "succeeded": true
     },
     {
@@ -264,8 +264,12 @@
       "succeeded": true
     },
     {
-      "label": "Plain-English rewrites of committee reports and statutory instruments (AI, from the official wording)",
+      "label": "What each report, instrument and amended clause says it is about (from the authors' own documents)",
       "succeeded": true
+    },
+    {
+      "label": "Plain-English rewrites of reports, instruments, votes on changes to bills, consultations and motions (AI, from the official wording)",
+      "succeeded": false
     },
     {
       "label": "Full Fact pledge list",
