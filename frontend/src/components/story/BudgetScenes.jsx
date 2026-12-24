@@ -124,15 +124,26 @@ const Pylon = ({ x }) => (
   </g>
 );
 
+// The same pylon further off: standing at (x, base) and drawn smaller. Its arms are where the wires from the nearer one go.
+const Far = ({ x, base, s }) => <g transform={`translate(${x} ${base}) scale(${s}) translate(${-x} -214)`} opacity={0.35 + s * 0.6}><Pylon x={x} /></g>;
+
 // The price cap: power coming down the line to a home, its bill, and the year's cap coming down by the slice taken off it.
 function Power() {
   return (
     <Frame id="power" view="0 8 440 250">
       {/* the pylon to the arrow runs from 10 to 386, so the whole is moved across to sit in the middle */}
-      <g transform="translate(22 0)">
-        <Pylon x={34} />
-        <path className="bh-cable" d="M58 104Q104 138 152 116M52 126Q100 158 150 134" />
-        <path className="bh-wire" d="M58 104Q104 138 152 116M52 126Q100 158 150 134" />
+      <g transform="translate(30 0)">
+        {/* the line comes in from far off: a hill, two smaller pylons on it, and the wires running from each to the next */}
+        <path d="M-40 214Q-10 162 26 186T72 214z" fill="#16294c" opacity="0.8" />
+        <Far x={-26} base={180} s={0.3} />
+        <Far x={-10} base={190} s={0.52} />
+        <g fill="none" stroke="#8ea6d4" strokeLinecap="round">
+          <path strokeWidth="1.3" d="M26 104Q4 134 -22 133M74 104Q36 146 2 133M32 126Q10 150 -19 144M68 126Q34 160 -1 144" />
+          <path strokeWidth="0.8" opacity="0.7" d="M-22 133Q-28 148 -33 147M2 133Q-8 148 -19 147M-19 144Q-26 156 -31 154M-1 144Q-10 158 -21 154" />
+        </g>
+        <Pylon x={50} />
+        <path className="bh-cable" d="M74 104Q112 138 152 116M68 126Q108 158 150 134" />
+        <path className="bh-wire" d="M74 104Q112 138 152 116M68 126Q108 158 150 134" />
         <g>
           <ellipse cx="180" cy="214" rx="66" ry="6" fill="#000" opacity="0.3" />
           <rect x="188" y="72" width="14" height="30" fill="#8a5a4a" />
@@ -149,17 +160,21 @@ function Power() {
           <rect x="168" y="174" width="24" height="40" rx="3" fill="#33507f" /><circle cx="186" cy="195" r="2" fill="#ffd98a" />
         </g>
         {/* the bill: a white sheet standing out of a deep blue envelope, in front of the house and clear of its pale wall */}
-        <ellipse cx="88" cy="214" rx="36" ry="5" fill="#000" opacity="0.35" />
-        <g className="bh-bob" style={{ "--i": 1 }}>
-          <rect x="58" y="178" width="60" height="34" rx="5" fill="#24427c" />
-          <rect x="65" y="156" width="46" height="46" rx="4" fill="#fff" stroke="#0d1a34" strokeWidth="1.5" />
-          <path d="M65 169v-9a4 4 0 0 1 4-4h38a4 4 0 0 1 4 4v9z" className="bh-fill" />
-          <path d="M90 159l-7 7h4l-1 5 7-7h-4z" fill="#fff" />
-          <Pound x={76} y={180} s={1.05} colour="#1f2f55" />
-          <path d="M86 177h17M86 184h12" stroke="#9aa3bd" strokeWidth="3" strokeLinecap="round" />
-          <path d="M58 185l30 17 30-17v22a5 5 0 0 1-5 5H63a5 5 0 0 1-5-5z" fill="#3a5ea8" stroke="#e9eefb" strokeWidth="1.5" strokeLinejoin="round" />
+        <g transform="translate(8 0)">
+          <ellipse cx="88" cy="214" rx="36" ry="5" fill="#000" opacity="0.35" />
+          <g className="bh-bob" style={{ "--i": 1 }}>
+            <rect x="58" y="178" width="60" height="34" rx="5" fill="#24427c" />
+            <rect x="65" y="154" width="46" height="48" rx="4" fill="#fff" stroke="#0d1a34" strokeWidth="1.5" />
+            {/* the heading band, deep enough to hold the bolt with room to spare */}
+            <path d="M65 173v-15a4 4 0 0 1 4-4h38a4 4 0 0 1 4 4v15z" className="bh-fill" />
+            <circle cx="88" cy="163.500" r="7.500" fill="#fff" />
+            <path d="M89.500 158 84 164.500h3.500L86.500 169l5.500-6.500h-3.500z" fill="#e0a21e" />
+            <Pound x={76} y={182} s={1.05} colour="#1f2f55" />
+            <path d="M86 179h17M86 185h12" stroke="#9aa3bd" strokeWidth="3" strokeLinecap="round" />
+            <path d="M58 186l30 17 30-17v21a5 5 0 0 1-5 5H63a5 5 0 0 1-5-5z" fill="#3a5ea8" stroke="#e9eefb" strokeWidth="1.5" strokeLinejoin="round" />
+          </g>
+          <T x={88} y={234} size={13} fill="var(--soft)">Electricity bill</T>
         </g>
-        <T x={88} y={234} size={13} fill="var(--soft)">Electricity bill</T>
         <g>
           <rect x="264" y="76" width="96" height="138" rx="12" fill="rgba(255,255,255,0.08)" stroke="#e9eefb" strokeWidth="2" />
           <rect x="270" y="82" width="84" height="126" rx="8" className="bh-fill bh-sink" />
@@ -230,6 +245,54 @@ function Payment() {
 }
 
 // Minimum pay: a worker's counter, where every £100 becomes £103.90 and the extra coins land on top.
+// A shop worker behind the counter, holding up a payslip.
+const Worker = () => (
+  <g>
+    {/* body: shirt and collar */}
+    <path d="M18 199v-31c0-20 12-31 27-34h18c15 3 27 14 27 34v31z" fill="#eef2fb" />
+    <path d="M74 137c10 5 16 15 16 31v31H76z" fill="#d5ddf0" />
+    <path d="M45 134l9 13 9-13-4-3H49z" fill="#f1c7a2" />
+    <path d="M44 134l10 14-11 5-6-15zM64 134l-10 14 11 5 6-15z" fill="#fff" stroke="#c3cde4" strokeWidth="1" strokeLinejoin="round" />
+    {/* apron, its straps and pocket, and a name badge */}
+    <path d="M40 140l-5 26M68 140l5 26" stroke="var(--ac)" strokeWidth="4" strokeLinecap="round" fill="none" />
+    <path d="M34 164q20-7 40 0l3 35H31z" className="bh-fill" />
+    <path d="M42 178h24v12a4 4 0 0 1-4 4H46a4 4 0 0 1-4-4z" fill="none" stroke="#fff" strokeOpacity="0.55" strokeWidth="1.600" />
+    <path d="M60 178v-8" stroke="#ffe08a" strokeWidth="2.600" strokeLinecap="round" />
+    <rect x="68" y="152" width="15" height="9" rx="2" fill="#fff" stroke="#c3cde4" /><path d="M71 156.500h9" stroke="#3a5ea8" strokeWidth="1.800" strokeLinecap="round" />
+    {/* neck and head */}
+    <path d="M46 120h16v14q-8 6-16 0z" fill="#e5b48c" />
+    <circle cx="33.500" cy="108" r="4.500" fill="#f1c7a2" /><circle cx="74.500" cy="108" r="4.500" fill="#f1c7a2" />
+    <path d="M34 101c0-15 9-21 20-21s20 6 20 21v8c0 14-10 22-20 22s-20-8-20-22z" fill="#f4cda8" />
+    <path d="M34 104c-2-18 8-24 20-24s23 6 20 24l-4-10c-10 2-24 0-30-5z" fill="#4a2f22" />
+    {/* cap with its peak */}
+    <path d="M33 93c0-15 9-23 21-23s21 8 21 23z" className="bh-fill" />
+    <path d="M33 93h42c8 0 16 3 18 7-10 0-20-2-28-2H33z" className="bh-fill" /><path d="M33 93h42c8 0 16 3 18 7-10 0-20-2-28-2H33z" fill="#000" opacity="0.22" />
+    <circle cx="54" cy="82" r="5" fill="#fff" /><path d="M51.500 82l2 2 3.500-4" fill="none" stroke="#2f7d5c" strokeWidth="1.800" strokeLinecap="round" strokeLinejoin="round" />
+    {/* face */}
+    <path d="M41 102q5-3 9 0M58 102q5-3 9 0" fill="none" stroke="#4a2f22" strokeWidth="1.800" strokeLinecap="round" />
+    <ellipse cx="45.500" cy="108" rx="2.600" ry="3" fill="#27324a" /><ellipse cx="62.500" cy="108" rx="2.600" ry="3" fill="#27324a" />
+    <circle cx="46.400" cy="107" r="0.900" fill="#fff" /><circle cx="63.400" cy="107" r="0.900" fill="#fff" />
+    <path d="M54 108v7q-1 2-3 1.500" fill="none" stroke="#d89d78" strokeWidth="1.600" strokeLinecap="round" />
+    <path d="M45 120q9 8 18 0z" fill="#fff" stroke="#9c4a3a" strokeWidth="1.800" strokeLinejoin="round" />
+    <circle cx="40" cy="116" r="3.400" fill="#e98e7a" opacity="0.4" /><circle cx="68" cy="116" r="3.400" fill="#e98e7a" opacity="0.4" />
+    {/* one hand resting on the counter */}
+    <path d="M26 160q-8 16-4 33" fill="none" stroke="#dde4f4" strokeWidth="12" strokeLinecap="round" />
+    <ellipse cx="24" cy="194" rx="7" ry="5.500" fill="#f1c7a2" />
+    {/* the other holding up the payslip */}
+    <g className="bh-wave">
+      <path d="M80 156q10 16 24 2" fill="none" stroke="#dde4f4" strokeWidth="12" strokeLinecap="round" />
+      <g transform="rotate(8 112 138)">
+        <rect x="97" y="118" width="32" height="42" rx="3" fill="#fdf8ec" stroke="#c9bfa6" />
+        <path d="M97 128v-7a3 3 0 0 1 3-3h26a3 3 0 0 1 3 3v7z" fill="#2c4f8f" />
+        <path d="M102 123h14" stroke="#fff" strokeWidth="2.200" strokeLinecap="round" />
+        <path d="M102 135h22M102 141h22M102 147h12" stroke="#9aa3bd" strokeWidth="2" strokeLinecap="round" />
+        <path d="M112 153h12" stroke="#2f7d5c" strokeWidth="3.600" strokeLinecap="round" />
+      </g>
+      <ellipse cx="103" cy="159" rx="7" ry="6" fill="#f1c7a2" /><path d="M101 155q6-1 8 3" fill="none" stroke="#d89d78" strokeWidth="1.400" strokeLinecap="round" />
+    </g>
+  </g>
+);
+
 function Pay() {
   const stack = (x) => Array.from({ length: 9 }, (_, k) => <Disc key={k} x={x} y={188 - k * 11} />);
   return (
@@ -237,14 +300,7 @@ function Pay() {
       {/* a shop awning */}
       <path d="M0 0h440v14H0z" fill="#16294c" />
       {Array.from({ length: 11 }, (_, i) => <path key={i} d={`M${i * 40} 12h40a20 14 0 0 1-40 0z`} className={i % 2 ? "bh-grey" : "bh-fill"} />)}
-      <g>
-        <circle cx="54" cy="108" r="20" fill="#f1c7a2" />
-        <path d="M34 104q0-24 20-24t22 22l8 3-30 1z" className="bh-fill" />
-        <circle cx="48" cy="108" r="2.4" fill="#27324a" /><circle cx="62" cy="108" r="2.4" fill="#27324a" /><path d="M47 118q8 7 16 0" fill="none" stroke="#8a4a3a" strokeWidth="2.4" strokeLinecap="round" />
-        <path d="M20 196v-36q0-28 34-28t34 28v36z" fill="#e9eefb" />
-        <path d="M36 196v-50h36v50z" className="bh-fill" /><path d="M36 146l-8-12M72 146l8-12" stroke="var(--ac)" strokeWidth="4" />
-        <g className="bh-wave"><path d="M80 158l20-10" stroke="#e9eefb" strokeWidth="12" strokeLinecap="round" /><rect x="94" y="126" width="28" height="36" rx="3" fill="#fdf8ec" transform="rotate(10 108 144)" /><path d="M102 136h14M101 143h14M99 150h9" stroke="#9aa3bd" strokeWidth="2.5" strokeLinecap="round" /></g>
-      </g>
+      <Worker />
       {stack(182)}
       {stack(338)}
       {[9, 10].map((k) => <g key={k} className="bh-drop" style={{ "--i": k - 6 }}><Disc x={338} y={188 - k * 11} bright /></g>)}
@@ -255,8 +311,13 @@ function Pay() {
       <T x={182} y={76} size={24}>£100</T>
       <g className="bh-tag" style={{ "--i": 4 }}><rect x="284" y="30" width="108" height="34" rx="9" fill="#fdf8ec" /><T x={338} y={55} size={25} fill="#27324a">£103.90</T></g>
       <Sparks at={[[398, 82], [398, 140], [280, 40]]} />
-      <T x={182} y={232} size={15} weight={600} fill="var(--soft)">before the rise</T>
-      <T x={338} y={232} size={15} weight={600} fill="var(--soft)">after a 3.9% rise</T>
+      {/* a price ticket under each pile */}
+      <path d="M182 210v6M338 210v6" stroke="#c9a14a" strokeWidth="2" />
+      <rect x="122" y="216" width="120" height="25" rx="12.500" fill="#1b2c4e" stroke="#7d92bd" strokeWidth="1.500" />
+      <T x={182} y={233} size={13} weight={700} fill="#dbe4f7">Before the rise</T>
+      <rect x="262" y="216" width="152" height="25" rx="12.500" fill="#fdf8ec" stroke="#e3c26b" strokeWidth="1.500" />
+      <circle cx="276" cy="228.500" r="8" className="bh-fill" /><path d="M276 232.500v-8m-3.500 3.500 3.500-3.500 3.500 3.500" fill="none" stroke="#fff" strokeWidth="1.800" strokeLinecap="round" strokeLinejoin="round" />
+      <T x={346} y={233} size={13} weight={800} fill="#1f2f55">After a 3.9% rise</T>
     </Frame>
   );
 }

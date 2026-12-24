@@ -69,7 +69,7 @@ export function MinisterRoute({ why, total, approve, pct, median, period }) {
         </div>
       </div>
       <div className="mr-rules">
-        <p><span aria-hidden="true">✕</span><b>What if Parliament says no?</b> {r.no}</p>
+        <p><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M4 4l10 10M14 4 4 14" /></svg></span><b>What if Parliament says no?</b> {r.no}</p>
         <p><span aria-hidden="true"><svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="9" width="14" height="10" rx="2" /><path d="M5 9V6a4 4 0 0 1 8 0v3" /></svg></span><b>Can it change the wording?</b> No. With very few exceptions it can only accept the whole instrument or reject it.</p>
       </div>
       {!still && <div className="mr-foot"><button type="button" onClick={st.toggle}>{st.running ? "Pause" : "Play"}</button></div>}

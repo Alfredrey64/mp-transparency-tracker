@@ -1,6 +1,7 @@
 /** @jsxImportSource react */
 // The picture at the top of Planning: an application next door followed from the form to the answer, and how often that answer is yes. Every figure is passed in by the page
 // (components/explainers/planning.jsx), so the words and the picture cannot disagree.
+import Mark from "../Mark";
 import { useReducedMotion } from "motion/react";
 import { useGo } from "./useGo";
 import { useStepper } from "./useStepper";
@@ -52,9 +53,9 @@ export function PlanStreet({ why, figures }) {
       </div>
 
       <div className="ps-rights">
-        <div data-can="1"><span aria-hidden="true">✓</span><b>The applicant can appeal a no</b><small>To the Planning Inspectorate.</small></div>
-        <div data-can="1"><span aria-hidden="true">✓</span><b>A neighbour can comment</b><small>Before the decision, and it must be taken into account.</small></div>
-        <div data-can="0"><span aria-hidden="true">✕</span><b>A neighbour cannot appeal a yes</b><small>There is no equivalent right for objectors.</small></div>
+        <div data-can="1"><span aria-hidden="true"><Mark kind="yes" size={16} /></span><b>The applicant can appeal a no</b><small>To the Planning Inspectorate.</small></div>
+        <div data-can="1"><span aria-hidden="true"><Mark kind="yes" size={16} /></span><b>A neighbour can comment</b><small>Before the decision, and it must be taken into account.</small></div>
+        <div data-can="0"><span aria-hidden="true"><Mark kind="no" size={16} /></span><b>A neighbour cannot appeal a yes</b><small>There is no equivalent right for objectors.</small></div>
       </div>
     </section>
   );

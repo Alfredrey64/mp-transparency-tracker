@@ -1619,7 +1619,9 @@ html[data-calm] .st-rich li, html[data-calm] .st-rich .st-card-icon { transition
 @media (max-width: 560px) { .st[data-look="vivid"] .st-step-ex { padding-left: 16px; } }
 
 /* A number in a circle: trim the text box to the height of the digits themselves, so the number sits in the exact middle whatever the font's own spacing above and below it (which differs between browsers). */
-.st-step-n, .sa-num, .tm-route-n, .hwk-layer-n, .hwk-node, .dp-node, .dm-th-node, .st-pipe-step, .fm-step-n, .agp-step, .sics-dot, .ffd-lad-n, .ffd-lad-panel h3 > span, .sif-ctl i, .billroute-chips button, .v-q-title > span, .fla-badge i, .fla-r-badge i, .fla-w-stage i, .ap-bd i, .lv-steps li > span, .st-chips li > b, .v-route-icon b { text-box: trim-both cap alphabetic; }
+.st-step-n, .sa-num, .tm-route-n, .hwk-layer-n, .hwk-node, .dp-node, .dm-th-node, .st-pipe-step, .fm-step-n, .agp-step, .sics-dot, .ffd-lad-n, .ffd-lad-panel h3 > span, .sif-ctl i, .billroute-chips button, .v-q-title > span, .fla-badge i, .fla-r-badge i, .fla-w-stage i, .ap-bd i, .lv-steps li > span, .st-chips li > b, .v-route-icon b, .st-n, .st-avatar, .dn-face i, .dn-face em, .tt-badge b { text-box: trim-both cap alphabetic; }
+/* The trim only reaches text that belongs to the box itself, which text in a grid or flex box does not, so these lay it out as a plain block centred both ways. */
+.st-step-n, .tm-route-n, .hwk-layer-n, .hwk-node:not(:has(svg)), .dp-node, .dm-th-node, .st-pipe-step, .fm-step-n, .agp-step, .sics-dot, .ffd-lad-n, .fla-badge i, .fla-r-badge i, .ap-bd i, .lv-steps li > span, .v-route-icon b, .st-n, .st-avatar, .dn-face i { display: block; align-content: center; text-align: center; }
 
 /* An example attached to the foot of a card (an "In real life" or "Picture it" box), as on a step. */
 .st[data-look] .st-cards:not(.st-rich) li:has(> .st-step-ex), .st-cards:not(.st-rich) li:has(> .st-step-ex) { display: flex; flex-direction: column; align-items: stretch; overflow: hidden; padding-bottom: 0; }

@@ -1,11 +1,12 @@
 /** @jsxImportSource react */
 // The picture at the top of Backbench bills and motions: every private member's bill of the last session as one flow that sheds a ribbon at each hurdle into the box
 // that counts them, for all of them or one kind at a time; then the ballot and the early day motion drawn beside it. Every count is passed in from data/backbench.json by the page.
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { useGo } from "./useGo";
 import { river, riverStages } from "../../lib/billRiver";
 import { BallotDrum } from "./BallotDrum";
+import { BillLeaves } from "./BillLeaves";
 import "../../billcourse.css";
 
 // Each strand has a light colour of its own, which it takes on as it turns off the flow.
@@ -19,6 +20,9 @@ const BANDS = {
 };
 // The colour of the band while its bills are still going.
 const FLOW = "#6E98EC";
+const LEAF_COLOURS = Object.fromEntries(Object.entries(BANDS).map(([key, b]) => [key, b.colour]));
+// a shoot: a short stem with a leaf each side and one at the tip, drawn pointing right from where it grows
+const SHOOT = <><path className="pmb-twig" d="M0 0Q7-1 13 0" /><path d="M7-.5C7-5.5 12-8 15-7.5C14.5-3 11.5-1 7-.5Z" /><path d="M6 .2C7 4.5 11 6.8 14 6.4C13.600 2.400 10.600 0.400 6 .2Z" /><path d="M12 0C14.5-3 19-2.600 21 0C19 2.600 14.5 3 12 0Z" /></>;
 // The boxes, in the order the ribbons reach them.
 const ORDER = ["gone", "second", "first", "later", "otherHouse", "law"];
 const KINDS = [["all", "All bills"], ["ballot", "Ballot"], ["tenMinute", "Ten Minute Rule"], ["presentation", "Presentation"], ["lords", "From the Lords"]];
@@ -57,7 +61,8 @@ function layout(counts, width) {
 
 function River({ counts, shape, width, lit, onLit, still }) {
   const { tall, floor, thick, top, ends, gates, height } = shape;
-  const geo = river(counts, { gates, ends, top, thick, floor, flip: tall });
+  // the same drawing until the counts or the width change, so that pressing a box does not set the leaves off afresh
+  const geo = useMemo(() => river(counts, { gates: shape.gates, ends: shape.ends, top, thick, floor, flip: tall }), [counts, shape, top, thick, floor, tall]);
   const stages = riverStages(counts);
   const pointer = (key) => ({ onPointerEnter: (e) => e.pointerType === "mouse" && onLit(key), onPointerLeave: (e) => e.pointerType === "mouse" && onLit(null), onClick: () => onLit(key) });
   // the headings above the wide flow: each stands where its count is first true
@@ -83,12 +88,12 @@ function River({ counts, shape, width, lit, onLit, still }) {
         <path key={r.key} className="pmb-band" data-key={r.key} data-on={lit === r.key ? "1" : undefined} d={r.d} fill={`url(#pmbFall-${r.key})`} {...pointer(r.key)} />
       ))}
       {geo.main.map((m) => <path key={m.key} className="pmb-main" data-on={lit === "law" ? "1" : undefined} d={m.d} fill={FLOW} {...pointer("law")} />)}
-      {geo.trails.map((t) => (
-        <g key={t.key} className="pmb-trail" data-on={lit === t.key ? "1" : undefined} data-still={still ? "1" : undefined} style={{ "--w": `${t.size}px` }} aria-hidden="true">
-          <path className="pmb-trail-edge" d={t.d} />
-          <path className="pmb-trail-dot" d={t.d} />
+      {geo.sprigs.map((g, i) => (
+        <g key={g.id} className="pmb-sprig" data-key={g.key} data-on={lit === g.key ? "1" : undefined} transform={`translate(${g.x.toFixed(1)} ${g.y.toFixed(1)}) rotate(${g.angle.toFixed(1)}) scale(${g.scale ?? 1})`} fill={g.key === "trunk" ? "#A9C2F5" : LEAF_COLOURS[g.key]} aria-hidden="true">
+          <g style={{ "--i": i }}>{SHOOT}</g>
         </g>
       ))}
+      <BillLeaves routes={geo.routes} colours={LEAF_COLOURS} lit={lit} still={still} />
     </svg>
   );
 }
@@ -114,7 +119,7 @@ export function BillCourse({ why, byKind, total, lastEnded, ballotNow, motions }
   const shown = boxes[lit]?.n > 0 ? lit : null;
   const light = (key, hover) => (hover ? setOver(key) : setPinned(key));
   const share = (x) => { const pc = Math.round((x / Math.max(1, counts.total)) * 100); return x > 0 && pc === 0 ? "under 1%" : `${pc}%`; };
-  const shape = width > 0 ? layout(counts, width) : null;
+  const shape = useMemo(() => (width > 0 ? layout(counts, width) : null), [counts, width]);
   return (
     <section ref={ref} className="pmb" data-go={go} aria-labelledby="h-pmb">
       <h2 id="h-pmb">How far does a backbencher’s bill get?</h2>
@@ -149,7 +154,7 @@ export function BillCourse({ why, byKind, total, lastEnded, ballotNow, motions }
             })}
           </ul>
         </div>
-        <p className="pmb-means" aria-live="polite">{shown ? BANDS[shown].means : "The thicker the ribbon, the more bills. Press a box to pick it out. Every bill falls if it has not passed when the session ends."}</p>
+        <p className="pmb-means" aria-live="polite">{shown ? BANDS[shown].means : "The thicker the branch, the more bills, and the leaves divide the same way. Press a box to follow one branch. Every bill falls if it has not passed when the session ends."}</p>
       </div>
 
       <div className="pmb-pair">

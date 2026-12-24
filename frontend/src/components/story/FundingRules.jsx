@@ -1,6 +1,7 @@
 /** @jsxImportSource react */
 // The pictures on How political funding rules work: a gift you can send through the checks yourself, who may and may not give, the 30 days a party has, and how the
 // reporting limits work. The figures are the Electoral Commission's, as the page's sources list them.
+import Mark from "../Mark";
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { useGo } from "./useGo";
@@ -127,12 +128,12 @@ export function WhoMayGive() {
   return (
     <div ref={ref} className="gr-door" data-go={go}>
       <section data-side="yes">
-        <h3><span aria-hidden="true">✓</span> May give</h3>
+        <h3><span aria-hidden="true"><Mark kind="yes" /></span> May give</h3>
         <ul>{YES.map(([Icon, title, text], i) => <li key={title} style={{ "--i": i }}><i aria-hidden="true"><Icon size={22} /></i><b>{title}</b><small>{text}</small></li>)}</ul>
       </section>
       <section data-side="no">
-        <h3><span aria-hidden="true">✕</span> May not give</h3>
-        <ul>{NO.map(([title, text], i) => <li key={title} style={{ "--i": i }}><i aria-hidden="true">✕</i><b>{title}</b><small>{text}</small></li>)}</ul>
+        <h3><span aria-hidden="true"><Mark kind="no" /></span> May not give</h3>
+        <ul>{NO.map(([title, text], i) => <li key={title} style={{ "--i": i }}><i aria-hidden="true"><Mark kind="no" size={16} /></i><b>{title}</b><small>{text}</small></li>)}</ul>
       </section>
     </div>
   );

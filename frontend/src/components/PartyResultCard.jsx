@@ -1,3 +1,4 @@
+import Mark from "./Mark";
 import { useEffect, useMemo, useState } from "react";
 import "../manifestos.css";
 import "../partymatch.css";
@@ -50,7 +51,7 @@ function Statement({ row, party, others, differs }) {
   return (
     <li className="pm-row" data-differs={differs ? "1" : "0"}>
       <button type="button" className="pm-row-head" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-        <span className="pm-mark" aria-hidden="true">{differs ? "✕" : "✓"}</span>
+        <span className="pm-mark" aria-hidden="true"><Mark kind={differs ? "no" : "yes"} size={13} /></span>
         <span className="pm-row-text">
           <small>{ISSUES.find((i) => i.key === row.issue)?.label}</small>
           {row.statement}

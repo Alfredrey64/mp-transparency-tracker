@@ -105,7 +105,7 @@ function ReportCard({ report, politician, onSelectPolitician, index }) {
         <div
           className="sr-avatar"
           style={{
-            flexShrink: 0, width: 44, height: 44, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center",
+            flexShrink: 0, width: 44, height: 44, borderRadius: "50%", display: "block", alignContent: "center", textAlign: "center", textBox: "trim-both cap alphabetic",
             background: `${color}22`, color: readable(color), fontFamily: FONT_DISPLAY, fontSize: 16, fontWeight: 600,
           }}
         >

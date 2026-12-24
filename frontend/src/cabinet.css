@@ -22,32 +22,39 @@
 .ct-seat[aria-pressed="true"] .ct-face { transform: scale(1.12); outline: 3px solid #fff; outline-offset: 1px; }
 .ct-seat[aria-pressed="true"] .ct-card { color: #16213D; background: #fff; }
 .ct-seat:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-/* the table: square-cornered polished wood with a front edge and four legs, a stack of papers facing each seat, and a brass plate naming the seat being looked at. The
-   margin under it is the room the legs stand in, so they never reach the seats below. */
-.ct-table { position: relative; display: grid; align-content: center; gap: 11px; min-height: 92px; margin: 0 0 30px; padding: 9px 0; text-align: center; color: #FFF4DC; background: linear-gradient(180deg, #6b3c21, #86502f 22%, #7a4527 70%, #66391f); border-bottom: 9px solid #3d1e0c; box-shadow: inset 0 0 0 1px rgba(255, 214, 140, 0.35), inset 0 -2px 0 rgba(255, 224, 170, 0.35); }
-.ct-leg { position: absolute; top: calc(100% + 9px); width: 24px; height: 30px; }
-.ct-leg[data-at="left"] { left: 8px; }
-.ct-leg[data-at="right"] { right: 8px; transform: scaleX(-1); }
-/* the two legs at the back stand further in, smaller and in shadow */
-.ct-leg[data-at^="back"] { width: 15px; height: 19px; filter: brightness(0.5); }
-.ct-leg[data-at="back-left"] { left: 44px; }
-.ct-leg[data-at="back-right"] { right: 44px; transform: scaleX(-1); }
-.ct-plate { display: grid; justify-self: center; align-content: center; justify-items: center; gap: 2px; min-width: min(280px, 90%); min-height: 54px; padding: 6px 22px; border-radius: 10px; background: rgba(30, 14, 4, 0.34); box-shadow: inset 0 0 0 1px rgba(255, 214, 140, 0.45); }
+/* the table: square-cornered polished wood seen from above and a little in front, so it has a front edge, two front legs and a shadow on the floor. A place is set in front
+   of each seat, and a brass plate names the seat being looked at. The margin under it is the room the legs stand in, so they never reach the seats below. */
+.ct-table { position: relative; isolation: isolate; display: grid; align-content: center; gap: 10px; min-height: 92px; margin: 0 0 36px; padding: 10px 0; text-align: center; color: #FFF4DC; background: repeating-linear-gradient(90deg, rgba(255, 224, 170, 0.035) 0 2px, transparent 2px 13px, rgba(40, 16, 4, 0.06) 13px 14px, transparent 14px 31px), linear-gradient(180deg, #6b3c21, #8a5331 24%, #7a4527 72%, #66391f); border-bottom: 9px solid #3d1e0c; box-shadow: inset 0 0 0 1px rgba(255, 214, 140, 0.35), inset 0 0 0 5px rgba(61, 30, 12, 0.35), inset 0 -2px 0 rgba(255, 224, 170, 0.35); }
+.ct-table::after { content: ""; position: absolute; z-index: -1; left: 1%; right: 1%; top: calc(100% + 34px); height: 9px; border-radius: 50%; background: rgba(0, 0, 0, 0.5); filter: blur(5px); }
+.ct-leg { position: absolute; top: calc(100% + 9px); width: 20px; height: 34px; }
+.ct-leg[data-at="left"] { left: 12px; }
+.ct-leg[data-at="right"] { right: 12px; transform: scaleX(-1); }
+.ct-middle { display: flex; align-items: center; justify-content: center; gap: clamp(20px, 9vw, 110px); }
+.ct-jug { flex: 0 0 auto; width: 66px; height: 40px; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.4)); }
+.ct-plate { display: grid; align-content: center; justify-items: center; gap: 2px; min-width: min(280px, 60%); min-height: 54px; padding: 6px 22px; border-radius: 10px; background: rgba(30, 14, 4, 0.34); box-shadow: inset 0 0 0 1px rgba(255, 214, 140, 0.45); }
 .ct-plate b { font: 700 clamp(17px, 2vw, 21px)/1.2 "Figures", "Newsreader", Georgia, serif; }
 .ct-plate small { font: 500 13px/1.3 "Public Sans", system-ui, sans-serif; color: #F0D9B0; }
-/* the rows of papers are laid out exactly as the rows of seats are, so each stack sits in front of its own seat */
+/* the rows of places are laid out exactly as the rows of seats are, so each is in front of its own seat */
 .ct-papers { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 6px; }
-.ct-doc-slot { flex: 0 0 calc(100% / var(--n)); min-width: 74px; display: grid; place-items: center; }
+.ct-doc-slot { position: relative; isolation: isolate; flex: 0 0 calc(100% / var(--n)); min-width: 74px; height: 66px; display: grid; place-items: center; }
+/* a stitched leather pad under the papers */
+.ct-doc-slot::before { content: ""; position: absolute; z-index: -1; left: calc(50% - 27px); top: 2px; width: 54px; height: 62px; border-radius: 6px; background: linear-gradient(160deg, #2b5141, #1a352b); border: 1px solid #10241d; outline: 1px dashed rgba(233, 201, 126, 0.55); outline-offset: -5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35); }
+.ct-doc-slot[data-on]::before { border-color: var(--ca); outline-color: #FFD98A; }
 /* the top sheet stands square to the reader, with two more fanned a little under it */
-.ct-doc { position: relative; isolation: isolate; display: grid; place-items: center; width: 38px; height: 46px; border-radius: 3px; background: #FFFDF6; box-shadow: 0 3px 7px rgba(0, 0, 0, 0.35); transition: translate 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out); animation: ctDocIn 0.45s var(--ease-out) calc(var(--i) * 0.05s) backwards; }
-.ct-doc::before, .ct-doc::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 3px; background: #E7E0CD; transform: rotate(-4deg); }
-.ct-doc::after { z-index: -2; background: #CFC5AB; transform: rotate(4deg) translateY(1px); }
+.ct-doc { position: relative; isolation: isolate; display: grid; align-content: center; justify-items: center; gap: 3px; width: 40px; height: 52px; border-radius: 2px; background: linear-gradient(180deg, var(--ca) 0 3px, #FFFDF6 3px); box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35); transition: translate 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out); animation: ctDocIn 0.45s var(--ease-out) calc(var(--i) * 0.05s) backwards; }
+.ct-doc::before, .ct-doc::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 2px; background: #EAE4D3; transform: rotate(-3.5deg); }
+.ct-doc::after { z-index: -2; background: #D6CDB6; transform: rotate(3.5deg) translateY(1px); }
 .ct-doc[data-over] { translate: 0 -2px; }
-.ct-doc[data-on] { translate: 0 -4px; box-shadow: 0 0 0 2.5px var(--ca), 0 8px 12px rgba(0, 0, 0, 0.45); }
-.ct-art { width: 32px; height: 32px; overflow: visible; }
+.ct-doc[data-on] { translate: 0 -3px; box-shadow: 0 0 0 2px var(--ca), 0 8px 12px rgba(0, 0, 0, 0.45); }
+.ct-clip { position: absolute; left: 3px; top: -5px; width: 8px; height: 17px; }
+.ct-art { width: 28px; height: 28px; overflow: visible; }
 .ct-tint { fill: var(--ca); opacity: 0.18; }
 .ct-line { fill: none; stroke: var(--ca); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.ct-flag { width: 32px; height: 21px; box-shadow: 0 0 0 1px rgba(22, 33, 61, 0.25); }
+.ct-flag { width: 30px; height: 20px; margin: 4px 0; box-shadow: 0 0 0 1px rgba(22, 33, 61, 0.25); }
+.ct-writing { width: 26px; height: 7px; background: linear-gradient(180deg, rgba(22, 33, 61, 0.28) 0 1.5px, transparent 1.5px 5px, rgba(22, 33, 61, 0.28) 5px 6.5px, transparent 6.5px) left / 100% 100% no-repeat; }
+.ct-cup, .ct-pen { position: absolute; left: calc(50% + 27px); filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45)); }
+.ct-cup { top: 8px; width: 18px; height: 18px; }
+.ct-pen { left: calc(50% + 30px); bottom: 7px; width: 7px; height: 34px; rotate: -16deg; }
 /* only the chosen sheet's drawing draws itself: one line after another, then stays. A flag unrolls from its pole */
 .ct-doc[data-on] .ct-line { stroke-dasharray: 1 1; animation: ctDocDraw 0.55s ease-in-out calc(var(--s) * 0.12s) both; }
 .ct-doc[data-on] .ct-tint { animation: ctDocTint 0.6s ease 0.5s backwards; }
@@ -94,8 +101,9 @@ button.ct-person:hover { border-color: var(--ca); background: color-mix(in srgb,
   .ct-room { padding: 14px 6px; }
   .ct-seat { flex-basis: 25%; min-width: 0; }
   .ct-seat[data-pm] { order: -1; flex-basis: 100%; }
-  .ct-table { margin: 0 0 30px; padding-inline: 10px; }
-  .ct-papers { display: none; }
+  .ct-table { margin: 0 0 36px; padding-inline: 10px; }
+  .ct-plate { min-width: min(280px, 90%); }
+  .ct-papers, .ct-jug { display: none; }
 }
 
 /* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */

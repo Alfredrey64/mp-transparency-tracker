@@ -24,7 +24,7 @@
 .tm-route::after { background: linear-gradient(90deg, #E0367A, #7A5AF0, #1E4FB8, #0E9AA7, #2F9E6B); transform-origin: left center; transform: scaleX(var(--p)); }
 .tm-route li { position: relative; z-index: 1; }
 .tm-route button { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; padding: 0 2px 6px; border: 0; background: none; font: inherit; color: var(--c-ink); text-align: center; cursor: pointer; }
-.tm-route-n { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--c); color: #fff; font: 700 21px/1 "Figures", "Newsreader", Georgia, serif; box-shadow: 0 0 0 5px var(--c-paper), 0 6px 14px -6px color-mix(in srgb, var(--c) 70%, transparent); transition: transform 0.25s var(--ease-out); }
+.tm-route-n { display: block; align-content: center; text-align: center; text-box: trim-both cap alphabetic; width: 48px; height: 48px; border-radius: 50%; background: var(--c); color: #fff; font: 700 21px/1 "Figures", "Newsreader", Georgia, serif; box-shadow: 0 0 0 5px var(--c-paper), 0 6px 14px -6px color-mix(in srgb, var(--c) 70%, transparent); transition: transform 0.25s var(--ease-out); }
 .tm-route button:hover .tm-route-n, .tm-route button:focus-visible .tm-route-n { transform: scale(1.1); }
 .tm-route b { font: 700 13.5px/1.25 "Public Sans", system-ui, sans-serif; overflow-wrap: anywhere; }
 .tm-route small { font: 500 12px/1 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }

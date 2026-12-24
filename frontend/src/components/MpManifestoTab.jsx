@@ -1,4 +1,5 @@
 // The Manifesto tab on an MP's page: where a promise their party made has come to a Commons vote, how they voted, in plain words.
+import Mark from "./Mark";
 import { useState, useEffect, useMemo } from "react";
 import { supabase } from "../supabaseClient";
 import { COLORS, FONT_BODY, FONT_DISPLAY } from "../theme";
@@ -16,12 +17,12 @@ import { stillListed } from "../lib/billStatus";
 import AiNote from "./AiNote";
 
 const card = { background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 12, padding: 16, fontFamily: FONT_BODY };
-const MARK = { kept: "✓", against: "✕", mixed: "±", none: "–" };
+const MARK = { kept: "yes", against: "no", mixed: "mixed", none: "none" };
 
 function PromiseRow({ check, url, party }) {
   return (
     <li className={`vt-promise vt-v-${check.verdict}`}>
-      <p className="vt-verdict"><span aria-hidden="true">{MARK[check.verdict]}</span>{VERDICTS[check.verdict]}</p>
+      <p className="vt-verdict"><span aria-hidden="true"><Mark kind={MARK[check.verdict]} size={10} /></span>{VERDICTS[check.verdict]}</p>
       <p className="vt-said">
         {check.promise}
         {url && <a href={`${url}#page=${check.page}`} target="_blank" rel="noreferrer">manifesto p. {check.page} ↗</a>}

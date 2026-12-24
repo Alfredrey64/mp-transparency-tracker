@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import Avatar from "./CabinetAvatar";
-import CabinetPapers from "./CabinetPapers";
+import CabinetPapers, { Jug } from "./CabinetPapers";
 import { COLORS } from "../theme";
 import { partyColour } from "../lib/format";
 import { rankOf, headOf, bySeniority } from "../lib/cabinetRank";
@@ -61,15 +61,17 @@ function Person({ member, onViewProfile }) {
   );
 }
 
-// A square wooden leg seen a little from the inner side: its front, its darker side and a brass foot. The right-hand ones are the same drawing turned over.
+// A front leg as it shows from above and in front: it comes out from under the top, narrowing to a brass foot, with its inner side in shade. The back legs are hidden
+// by the table top. The right-hand one is the same drawing turned over.
 const Leg = ({ at }) => (
-  <svg className="ct-leg" data-at={at} viewBox="0 0 24 30">
-    <path d="M1 0h15l-2 24H3.5z" fill="#86502f" />
-    <path d="M2.8 0h2.400l1 24H4.800z" fill="#a9704a" />
-    <path d="M16 0h7l-3 21-6 3z" fill="#4a2410" />
-    <path d="M3.5 24h10.5v5H4z" fill="#d9a441" />
-    <path d="M14 24l6-3-.3 5-5.7 3z" fill="#8a6420" />
-    <path d="M4 24.800h10" stroke="#ffe3a3" strokeWidth="1" />
+  <svg className="ct-leg" data-at={at} viewBox="0 0 20 34">
+    <path d="M1 0h13l-2.500 27h-8z" fill="#7a4527" />
+    <path d="M3 0h3l.3 27H4.300z" fill="#9d6540" />
+    <path d="M14 0h5l-3.500 25-4 2z" fill="#421f0c" />
+    <path d="M3.500 27h8l.4 5.500H3.100z" fill="#d9a441" />
+    <path d="M11.500 27l4-2-.6 5-3 2.500z" fill="#8a6420" />
+    <path d="M3.600 28h7.800" stroke="#ffe3a3" strokeWidth="1" />
+    <path d="M1 0h18l-.3 3.500H1.300z" fill="#000" opacity="0.350" />
   </svg>
 );
 
@@ -118,12 +120,16 @@ export default function CabinetTable({ groups, onViewProfile }) {
         <div className="ct-side" data-side="top">{sides[0].map(seat)}</div>
         <div className="ct-table" style={{ "--ca": shown.dept.colour }} aria-hidden="true">
           <CabinetPapers seats={sides[0]} side="top" picked={dept.key} over={over} />
-          <div className="ct-plate">
-            <b>{shown.dept.name}</b>
-            <small>{shown.head.name}</small>
+          <div className="ct-middle">
+            <Jug />
+            <div className="ct-plate">
+              <b>{shown.dept.name}</b>
+              <small>{shown.head.name}</small>
+            </div>
+            <Jug />
           </div>
           <CabinetPapers seats={sides[1]} side="bottom" picked={dept.key} over={over} />
-          {["back-left", "back-right", "left", "right"].map((at) => <Leg key={at} at={at} />)}
+          <Leg at="left" /><Leg at="right" />
         </div>
         <div className="ct-side" data-side="bottom">{sides[1].map(seat)}</div>
       </div>

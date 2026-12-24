@@ -1,5 +1,6 @@
 /** @jsxImportSource react */
 // "What do you want to do?": the first question on How to get something done. Each card is a small drawing of the task; picking one shows only the steps for it underneath.
+import Mark from "../Mark";
 import { TASKS } from "../../lib/tasks";
 import TaskArt from "./TaskArt";
 import "../../taskpicker.css";
@@ -15,7 +16,7 @@ export default function TaskPicker({ path, onPick }) {
               <span className="gd-art"><TaskArt name={t.key} /></span>
               <b>{t.title}</b>
               <small>{t.text}</small>
-              <i aria-hidden="true">{path === t.key ? "✓" : ""}</i>
+              <i aria-hidden="true">{path === t.key && <Mark kind="yes" />}</i>
             </button>
           </li>
         ))}
