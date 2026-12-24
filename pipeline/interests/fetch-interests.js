@@ -13,6 +13,7 @@ import { createClient } from "@supabase/supabase-js";
 import { fetchRetry, mapLimit, tooManyFailed } from "../shared/httpFetch.js";
 import { memberInterests, oneInterest } from "./interestsApi.js";
 import { entryRows, entryDonor, extraRowId, spareCopies, namesToMend } from "./interestRows.js";
+import { currentPost, savedDetails } from "./memberDetails.js";
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
@@ -100,7 +101,7 @@ async function upsertPolitician(member) {
 async function fetchSynopsis(memberId) {
   try {
     const res = await fetchRetry(`https://members-api.parliament.uk/api/Members/${memberId}/Synopsis`);
-    if (!res.ok) return null;
+    if (!res.ok) return undefined;
     const data = await res.json();
     if (typeof data.value === "string") {
       const clean = stripHtml(data.value);
@@ -108,7 +109,7 @@ async function fetchSynopsis(memberId) {
     }
     return null;
   } catch {
-    return null;
+    return undefined;
   }
 }
 
@@ -116,7 +117,7 @@ async function fetchSynopsis(memberId) {
 async function fetchContact(memberId) {
   try {
     const res = await fetchRetry(`https://members-api.parliament.uk/api/Members/${memberId}/Contact`);
-    if (!res.ok) return null;
+    if (!res.ok) return undefined;
     const data = await res.json();
     const office = (data.value ?? []).find((c) => c.type === "Parliamentary office");
     if (!office) return null;
@@ -129,7 +130,7 @@ async function fetchContact(memberId) {
       email: office.email ?? null,
     };
   } catch {
-    return null;
+    return undefined;
   }
 }
 
@@ -137,37 +138,25 @@ async function fetchContact(memberId) {
 async function fetchCabinetRole(memberId) {
   try {
     const res = await fetchRetry(`https://members-api.parliament.uk/api/Members/${memberId}/Biography`);
-    if (!res.ok) return null;
+    if (!res.ok) return undefined;
     const data = await res.json();
-    const posts = data.value?.governmentPosts ?? [];
-    const current = posts.find((p) => p.endDate === null);
-    if (!current) return null;
-    return {
-      role: current.name ?? null,
-      startDate: current.startDate ? current.startDate.slice(0, 10) : null,
-    };
+    if (!Array.isArray(data.value?.governmentPosts)) return undefined;
+    return currentPost(data.value.governmentPosts);
   } catch {
-    return null;
+    return undefined;
   }
 }
 
+// A request that failed (undefined) leaves what is already saved, so one bad minute at Parliament cannot take a minister off the Cabinet table.
 async function saveBiographyContactAndCabinet(politicianRowId, memberId) {
   const [biography, contact, cabinet] = await Promise.all([
     fetchSynopsis(memberId),
     fetchContact(memberId),
     fetchCabinetRole(memberId),
   ]);
-  const { error } = await supabase
-    .from("politicians")
-    .update({
-      biography,
-      parliamentary_address: contact?.address ?? null,
-      parliamentary_phone: contact?.phone ?? null,
-      parliamentary_email: contact?.email ?? null,
-      cabinet_role: cabinet?.role ?? null,
-      cabinet_role_start_date: cabinet?.startDate ?? null,
-    })
-    .eq("id", politicianRowId);
+  const changes = savedDetails(biography, contact, cabinet);
+  if (Object.keys(changes).length === 0) return;
+  const { error } = await supabase.from("politicians").update(changes).eq("id", politicianRowId);
   if (error) throw error;
 }
 

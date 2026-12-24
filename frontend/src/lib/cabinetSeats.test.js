@@ -58,3 +58,30 @@ describe("briefOf", () => {
     expect(briefOf("Minister of State (Home Office)")).toBe("");
   });
 });
+
+describe("calledNow", () => {
+  const seated = (...titles) => Object.fromEntries(byDepartment(titles.map((cabinet_role, i) => ({ id: i, cabinet_role }))).map((g) => [g.key, g]));
+
+  it("takes a renamed department's name from its Secretary of State's title", () => {
+    const g = seated(
+      "Secretary of State for Business, Innovation, Science and Trade",
+      "Secretary of State for Digital, Culture, Media and Sport",
+    );
+    expect(g.business.name).toBe("Business, Innovation, Science and Trade");
+    expect(g.business.short).toBe("Business");
+    expect(g.business.what).toContain("science and research");
+    expect(g.culture.name).toBe("Digital, Culture, Media and Sport");
+    expect(g.culture.short).toBe("Culture");
+  });
+
+  it("keeps a department's usual name when the title only words it differently", () => {
+    const g = seated(
+      "Secretary of State for the Home Department",
+      "Secretary of State for Scotland",
+      "Lord Chancellor and Secretary of State for Justice",
+      "Secretary of State for Defence",
+      "Secretary of State for Foreign, Commonwealth and Development Affairs",
+    );
+    expect([g.home.name, g.scotland.name, g.justice.name, g.defence.name, g.foreign.name]).toEqual(["Home Office", "Scotland Office", "Ministry of Justice", "Ministry of Defence", "Foreign Office"]);
+  });
+});

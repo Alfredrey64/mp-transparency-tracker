@@ -34,7 +34,7 @@ const OTHER = { key: "other", name: "Other posts", short: "Other", colour: "#5B6
 const RULES = [
   ["foreign", /foreign|commonwealth|development office/i],
   ["defence", /defence|armed forces|veterans/i],
-  ["home", /home office|home secretary/i],
+  ["home", /home office|home secretary|home department/i],
   ["justice", /justice|lord chancellor/i],
   ["health", /health|social care/i],
   ["education", /education|skills/i],
@@ -90,7 +90,33 @@ export function byDepartment(members) {
     if (at >= 0) return at;
     return g.key === "other" ? DEPARTMENTS.length + 1 : DEPARTMENTS.length;
   };
-  return [...groups.values()].sort((a, b) => order(a) - order(b));
+  return [...groups.values()].sort((a, b) => order(a) - order(b)).map((g) => calledNow(g, g.members));
+}
+
+// A department renamed by a reshuffle still seats in the same place, but is called what its own Secretary of State's title now calls it. These words say nothing about
+// what a department is called, so a difference in them alone is not a new name.
+const PLAIN_WORDS = new Set(["the", "for", "and", "of", "department", "office", "ministry", "affairs", "commonwealth", "development", "hm"]);
+const wordsIn = (text) => String(text).toLowerCase().split(/[^a-z]+/).filter((w) => w && !PLAIN_WORDS.has(w));
+// what to add to the line about a department that has taken on a subject its old name did not have
+const TAKEN_ON = { digital: "digital policy", science: "science and research", technology: "technology" };
+// only departments led by a Secretary of State are named this way
+const KEEPS_ITS_NAME = new Set(["pm", "cabinet-office", "treasury", "law", "leader", "whips", "equalities", "other"]);
+
+export function calledNow(dept, members) {
+  if (KEEPS_ITS_NAME.has(dept.key)) return dept;
+  const titles = members.map((m) => /(?:^|\band )Secretary of State for (?:the )?([^()]+?)\s*(?:\(|$)/i.exec(m.cabinet_role ?? "")?.[1]).filter(Boolean);
+  if (titles.length === 0) return dept;
+  const name = titles[0].split(/,? and Minister\b/i)[0].trim();
+  const now = wordsIn(name), before = wordsIn(dept.name);
+  const gained = now.filter((w) => !before.includes(w));
+  if (gained.length === 0 && before.every((w) => now.includes(w))) return dept;
+  const extra = gained.map((w) => TAKEN_ON[w]).filter(Boolean);
+  return {
+    ...dept,
+    name,
+    short: now.includes(wordsIn(dept.short)[0]) ? dept.short : name.split(/[ ,]/)[0],
+    what: [dept.what, extra.length ? `It also covers ${extra.join(" and ")}.` : ""].filter(Boolean).join(" "),
+  };
 }
 
 // What a minister looks after inside the department, from the extra brackets in the title ("Security", "Minister for the Armed Forces"), or nothing.
