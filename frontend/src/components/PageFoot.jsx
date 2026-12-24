@@ -1,6 +1,7 @@
 /** @jsxImportSource react */
 import { useRef, useState } from "react";
 import { useDialog } from "../lib/useDialog";
+import { useExit } from "../lib/useExit";
 import { useT } from "../lib/useLang";
 import { dateLocale } from "../lib/i18n";
 import { fullDate } from "../lib/ballots";
@@ -10,7 +11,8 @@ import CloseX from "./CloseX";
 
 // The foot of every page, as on the best reference sites: refer to this page, print it, or tell us what is wrong with it. Nothing here collects anything. The
 // report link opens a new issue on GitHub in a new tab, with the page's address filled in.
-function CiteDialog({ onClose, returnFocusRef }) {
+function CiteDialog({ onClose: closeNow, returnFocusRef }) {
+  const [closing, onClose] = useExit(closeNow);
   const t = useT();
   const panelRef = useRef(null);
   const closeRef = useRef(null);
@@ -29,7 +31,7 @@ function CiteDialog({ onClose, returnFocusRef }) {
     setCopied(true); setTimeout(() => setCopied(false), 2200);
   };
   return (
-    <div className="pf-layer" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+    <div className="pf-layer" data-closing={closing || undefined} onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div ref={panelRef} className="pf-box" role="dialog" aria-modal="true" aria-labelledby="pf-cite-h" tabIndex={-1}>
         <div className="pf-head"><h2 id="pf-cite-h">{t("Refer to this page")}</h2><button ref={closeRef} type="button" className="pf-x" aria-label={t("Close")} onClick={onClose}><CloseX size={16} /></button></div>
         <p>{t("Copy a reference to use in an essay, a report or a story. The date is today, because pages here are updated as new figures come out.")}</p>

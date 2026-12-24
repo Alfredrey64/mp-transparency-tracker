@@ -7,6 +7,7 @@ import { HowToRead, Row as Field, Segmented, SelectField } from "./DeprivationCo
 import { KINDS } from "../data/deprivationKinds";
 import { oneIn, oneInShort, againstFair } from "../lib/deprivationPlain";
 import Unfold from "./Unfold";
+import { upTo } from "../lib/dated";
 
 // Deprivation in Wales and in Scotland: the Welsh Index of Multiple Deprivation 2025 and the Scottish Index of Multiple
 // Deprivation 2020. Each nation ranks only its own neighbourhoods, so every figure here is "compared with the rest of Wales" or
@@ -25,7 +26,7 @@ const NOTES = {
   },
   scotland: {
     place: "Scotland",
-    intro: "The Scottish Government has ranked all 6,976 small neighbourhoods in Scotland, called data zones (each with about 800 people), from the most deprived to the least. The Scottish Index of Multiple Deprivation pulls together 38 measures across seven kinds of hardship. This is the 2020 edition, revised later that year; the Scottish Government has said the next edition will be published on 28 January 2027.",
+    intro: "The Scottish Government has ranked all 6,976 small neighbourhoods in Scotland, called data zones (each with about 800 people), from the most deprived to the least. The Scottish Index of Multiple Deprivation pulls together 38 measures across seven kinds of hardship. This is the 2020 edition, revised later that year; the Scottish Government " + upTo("2027-01-28", "has said the next edition will be published", "had said the next edition would be published") + " on 28 January 2027.",
     kept: "It compares places with each other, so it shows where is worse off than the rest of Scotland, not how badly off anyone is. It describes neighbourhoods, not individuals. And it is a Scottish measure only: it is built differently from the English, Welsh and Northern Irish ones, so being in the worst tenth of Scotland is not the same as being in the worst tenth of England.",
     counts: "neighbourhoods",
   },

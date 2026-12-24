@@ -3,6 +3,7 @@ import ExplainerPage from "../story/ExplainerPage";
 import { DigitalScene } from "../story/ServiceArt";
 import OnlinePath from "../story/DigitalArt";
 import { IconSignal } from "../newIcons";
+import { upTo } from "../../lib/dated";
 
 const PAGE = {
   look: "poster",
@@ -64,8 +65,8 @@ const PAGE = {
         { timeline: [
           { when: "15 June 2026", text: "The government announces its plan. More than 116,000 people responded to its consultation, and it says nine in ten parents supported an under-16 ban." },
           { when: "8 December 2026", text: "The government lays draft regulations before Parliament. Both Houses must approve them before they can be made." },
-          { when: "March 2027", text: "The government intends to make the regulations, if Parliament has approved them." },
-          { when: "26 May 2027", text: "The main duties are due to start. Services covered must use highly effective age checks to keep under-16s from having accounts, and Ofcom can enforce this." },
+          { when: "March 2027", text: upTo("2027-03-31", "The government intends to make the regulations, if Parliament has approved them.", "The government had intended to make the regulations by now, if Parliament approved them.") },
+          { when: "26 May 2027", text: upTo("2027-05-26", "The main duties are due to start.", "The main duties were due to start.") + " Services covered must use highly effective age checks to keep under-16s from having accounts, and Ofcom can enforce this." },
           { when: "Later in 2027", text: "Further rules are expected, including limits on risky features across more services, and default restrictions and curfews for 16 and 17 year olds." },
         ] },
         { note: "It is not yet law: Parliament still has to approve the draft regulations. Ofcom would enforce them. How well a ban can be enforced is argued over. This section was updated on 12 December 2026." },

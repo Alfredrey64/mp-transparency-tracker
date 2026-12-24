@@ -658,8 +658,11 @@ input::placeholder, textarea::placeholder { color: var(--c-ink-soft); opacity: 0
 }
 
 /* Pressing any card-like button gives a small, quick dip, so a press is felt before the page responds. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+/* It dims and does not shrink: scaling a button would shrink a card's stretched hit area with it, and the click would miss. Written with :where() so a component's own
+   opacity wins. */
+@media (prefers-reduced-motion: no-preference) {
   button:not(:disabled):active { transition-duration: 0.08s; }
+  :where(button:not(:disabled):active) { opacity: 0.82; }
 }
 
 /* Every control eases between its states (hover, pressed, selected, disabled) instead of snapping, unless its own rule sets a transition. Written with :where() so it has no

@@ -4,6 +4,8 @@
 //   report   the month and year of the latest report, shown as a calendar leaf at the top right of every card
 //   timeline the dates that matter, in order, as [when, what]
 //   recs     how many recommendations, if the sources say (extra is a second group; out is how many were not accepted)
+import { upTo } from "../lib/dated.js";
+
 export const INQUIRIES = [
   {
     id: "southport",
@@ -13,7 +15,7 @@ export const INQUIRIES = [
     colour: "#B3262E",
     report: { month: "Apr", year: "2026", what: "Phase 1 report" },
     recs: { n: 67, label: "recommendations in Phase 1" },
-    timeline: [["29 Jul 2024", "The attack"], ["13 Apr 2026", "Phase 1 report"], ["Spring 2027", "Phase 2 recommendations due"]],
+    timeline: [["29 Jul 2024", "The attack"], ["13 Apr 2026", "Phase 1 report"], ["Spring 2027", upTo("2027-06-20", "Phase 2 recommendations due", "Phase 2 recommendations were due")]],
     why: "A knife attack in Southport on 29 July 2024 killed three girls. A full statutory inquiry was set up to examine how the agencies that had dealt with the attacker had acted.",
     found: "Phase 1 reported on 13 April 2026. It found failures across several public bodies: information was poorly recorded and shared, no agency fully understood the risk, and nobody was clearly in charge.",
     followed: "The government set out a new Prevent assessment framework with mandatory training, tighter checks on repeat referrals, controls on online knife sales and plans for a new offence of planning an attack without a set ideology. On 2 July 2026 it published its response, which agrees with all 67 recommendations and accepts those for central government to deliver. Phase 2 is looking at how violence by people fixated on it can be prevented, with its recommendations due next spring.",
@@ -44,10 +46,10 @@ export const INQUIRIES = [
     started: "Seven reports so far, since July 2024",
     colour: "#5A4FCF",
     report: { month: "Nov", year: "2026", what: "Seventh report" },
-    timeline: [["18 Jul 2024", "First report"], ["20 Nov 2025", "Second report"], ["19 Mar to 20 Oct 2026", "Reports three to six"], ["19 Nov 2026", "Seventh report"], ["25 Feb and 18 Mar 2027", "Reports eight and nine due"]],
+    timeline: [["18 Jul 2024", "First report"], ["20 Nov 2025", "Second report"], ["19 Mar to 20 Oct 2026", "Reports three to six"], ["19 Nov 2026", "Seventh report"], ["25 Feb and 18 Mar 2027", upTo("2027-03-18", "Reports eight and nine due", "Reports eight and nine were due")]],
     why: "An independent public inquiry set up to examine the UK's response to the pandemic and its impact, so that lessons can be learned for the future. It works in modules, each with its own hearings and report, and has 10 investigations in all.",
     found: "Seven reports are out: resilience and preparedness (18 July 2024), core decision-making (20 November 2025), healthcare systems (19 March 2026), vaccines and therapeutics (16 April 2026), procurement (14 July 2026), the care sector (20 October 2026) and test, trace and isolate (19 November 2026). The seventh found the UK was \"simply not prepared\" for test and trace at the scale needed, which left decision-makers \"effectively blind\" to the spread of the virus in the first months.",
-    followed: "The UK government has published responses to the first four reports, the latest on 16 October 2026 for the vaccines report. We did not find responses to the procurement, care sector or test, trace and isolate reports in the sources checked, so none is listed here. The eighth report, on children and young people, is due on 25 February 2027, and the ninth, on the economic response, on 18 March 2027.",
+    followed: `The UK government has published responses to the first four reports, the latest on 16 October 2026 for the vaccines report. We did not find responses to the procurement, care sector or test, trace and isolate reports in the sources checked, so none is listed here. The eighth report, on children and young people, ${upTo("2027-02-25", "is", "was")} due on 25 February 2027, and the ninth, on the economic response, on 18 March 2027.`,
     sources: [
       { label: "UK Covid-19 Inquiry: reports", url: "https://covid19.public-inquiry.uk/reports/" },
       { label: "UK Covid-19 Inquiry: news, including the next report dates", url: "https://covid19.public-inquiry.uk/news/" },

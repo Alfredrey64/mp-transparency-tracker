@@ -10,6 +10,7 @@ import { D as INEQ, financial, povertyFacts } from "../lib/inequality";
 import { ageText, formatDate, statePensionAge } from "../lib/pensionAge";
 import { financialYear, para, strong } from "../lib/insightStyle";
 import { glide } from "../lib/scrollBehavior";
+import { upTo } from "../lib/dated";
 
 // Ageing and pensions: the State Pension and who gets it, what it costs, how the population is ageing, and the arguments.
 // One page with a row of toggles; the address carries the toggle (/ageing/cost).
@@ -301,7 +302,7 @@ function Arguments() {
       <Panel id="h-agea-budget" title="What the Autumn Budget 2026 decided" sources={[SOURCES.budget2026]}
         lead="The Budget on 28 October 2026 kept the triple lock for the rest of this Parliament: the State Pension keeps rising each April by the highest of earnings growth, inflation or 2.5%, through to April 2029. From April 2030 it changes. The pension will then rise by the highest of 2.5%, inflation, or the amount needed to keep its value against earnings at the level reached in April 2029, which removes the effect that lets it climb ever higher relative to pay. The Treasury estimates this will cut State Pension spending by about £15 billion a year by the late 2030s and about £50 billion a year by the late 2040s, and says the savings will help pay for a National Care Service in England, with personal care free at the point of use. A Pension Tax Allowance starts in April 2027, so pensioners with incomes at or under the full new State Pension are not brought into paying small amounts of tax because the pension has risen."
       >
-        <p style={para}>These are government plans, not yet law. The Independent Commission on Adult Social Care is now due to report in 2027, and the Pensions Commission's final report is due in February 2027.</p>
+        <p style={para}>These are government plans, not yet law. The Independent Commission on Adult Social Care is now due to report in 2027, and the Pensions Commission's final report {upTo("2027-02-28", "is", "was")} due in February 2027.</p>
       </Panel>
       <Arg
         id="h-agea-lock" title="Should the triple lock stay?"

@@ -2,6 +2,7 @@ import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING } from "../theme";
 import { PageHeader } from "./shared";
 import { IconMethodology } from "./icons";
 import DataStatus from "./DataStatus";
+import { upTo } from "../lib/dated";
 
 const REPO_URL = "https://github.com/Alfredrey64/mp-transparency-tracker";
 
@@ -128,7 +129,7 @@ export default function Methodology({ onNavigate }) {
               name="Welsh Index of Multiple Deprivation 2025 (Welsh Government, via StatsWales), Scottish Index of Multiple Deprivation 2020 v2 (Scottish Government) and Northern Ireland Multiple Deprivation Measure 2017 (NISRA)"
               url="https://www.gov.wales/welsh-index-multiple-deprivation-wimd-2025-results-report-overall-index-html"
               auth="No key required, Open Government Licence v3.0"
-              use="The Wales, Scotland and Northern Ireland tabs on the Deprivation page: each nation ranks only its own small areas (1,917 neighbourhoods in Wales, 6,976 data zones in Scotland, 462 wards in Northern Ireland), so figures say how an area compares with the rest of its own nation. Added up here into council areas and into Westminster constituencies using ONS lookups (Scottish wards are matched to constituencies, and a ward split between two seats is shared equally). The Scottish edition is from 2020 (the next is due on 28 January 2027) and the Northern Ireland one from 2017. Published once, so it does not update."
+              use={`The Wales, Scotland and Northern Ireland tabs on the Deprivation page: each nation ranks only its own small areas (1,917 neighbourhoods in Wales, 6,976 data zones in Scotland, 462 wards in Northern Ireland), so figures say how an area compares with the rest of its own nation. Added up here into council areas and into Westminster constituencies using ONS lookups (Scottish wards are matched to constituencies, and a ward split between two seats is shared equally). The Scottish edition is from 2020 (the next ${upTo("2027-01-28", "is", "was")} due on 28 January 2027) and the Northern Ireland one from 2017. Published once, so it does not update.`}
             />
             <SourceRow
               name="Past general election results by constituency (Democracy Club)"

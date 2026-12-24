@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { datedState } from "./dated";
+import { datedState, upTo } from "./dated";
 import latest from "../data/latestBudget.json";
 
 const at = (over) => datedState({ shown: "2026-10-28", ends: "2027-04-05", today: "2026-12-22", latest: { date: "2026-10-28" }, ...over });
@@ -23,5 +23,13 @@ describe("a picture drawn for one Budget", () => {
     expect(latest.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(latest.url).toMatch(/^https:\/\/www\.gov\.uk\//);
     expect(latest.name).toBeTruthy();
+  });
+});
+
+describe("wording about something still to come", () => {
+  it("holds up to and including the day, then changes", () => {
+    expect(upTo("2027-02-28", "is due", "was due", "2027-02-27")).toBe("is due");
+    expect(upTo("2027-02-28", "is due", "was due", "2027-02-28")).toBe("is due");
+    expect(upTo("2027-02-28", "is due", "was due", "2027-03-01")).toBe("was due");
   });
 });
