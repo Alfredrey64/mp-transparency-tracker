@@ -244,8 +244,11 @@ function Payment() {
         {[8, 40].map((x) => <circle key={x} cx={x} cy="213" r="4.6" fill="#10192c" stroke="#e9eefb" strokeWidth="1.6" />)}
       </g>
       <path d="M20 248h197" stroke="var(--ac)" strokeWidth="3" strokeLinecap="round" />
-      <T x={340} y={52} size={14} weight={600} fill="var(--soft)">these bands get it</T>
-      <path className="bh-point" d="M302 62C274 80 248 84 218 84" /><path d="M226 78l-10 6 10 6" fill="none" stroke="#ffe08a" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      {/* the label: which homes are paid, tied to the last of them */}
+      <path className="bh-tie" d="M262 50C236 52 222 62 212 80" /><circle cx="212" cy="81" r="3.6" fill="#ffe08a" />
+      <rect x="262" y="34" width="166" height="32" rx="16" fill="#ffe08a" />
+      <circle cx="279" cy="50" r="9.5" fill="#14213a" /><path d="M274.5 50.2l3.2 3.2 5.8-6.4" fill="none" stroke="#ffe08a" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <T x={358} y={55} size={14} fill="#14213a">Bands A to D get it</T>
     </Frame>
   );
 }

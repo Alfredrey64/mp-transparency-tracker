@@ -30,6 +30,7 @@ export const specialAdvisers = () => import("../data/specialAdvisers.json");
 export const ministersInterests = () => import("../data/ministersInterests.json");
 export const ministerialTravel = () => import("../data/ministerialTravel.json");
 export const shareholdings = () => import("../data/shareholdings.json");
+export const holdingCompanies = () => import("../data/holdingCompanies.json");
 export const payWork = () => import("../data/payWork.json");
 export const mpSpeaking = () => import("../data/mpSpeaking.json");
 export const boundaryChanges = () => import("../data/boundaryChanges.json");

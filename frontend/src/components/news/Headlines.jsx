@@ -3,7 +3,9 @@ import { useMemo, useState } from "react";
 import Loading from "../Loading";
 import { SOURCES } from "../../lib/newsFeeds";
 import { sectorOf, sectorsIn, NO_SECTOR } from "../../lib/sectors";
-import { Out, OutletMark, People } from "./bits";
+import { Out, OutletMark, People, Stance } from "./bits";
+import { arrange, LEAD_OUTLET, OWN, OWN_FLAGGED } from "../../lib/newsPick";
+import { STANCE } from "../../lib/newsStance";
 import Desks from "./Desks";
 import { ago, NAMES } from "./words";
 
@@ -12,6 +14,7 @@ import { ago, NAMES } from "./words";
 // A headline whose words name no subject is just general politics here: "Not sorted" suits a register, and reads as unfinished on a front page.
 const named = (s) => (s.key === NO_SECTOR.key ? { ...s, label: "General politics" } : s);
 const titleOf = (s) => ({ title: s.items.map((i) => i.title).join(". ") });
+const weight = (s) => s.outlets + (s.items.some((i) => i.source === LEAD_OUTLET) ? 2 : 0);
 
 // Every outlet read, as its logo: the ones running the story in colour, the rest faded.
 function Coverage({ story, answered }) {
@@ -34,14 +37,14 @@ function BigStory({ story, answered, people, lead }) {
       <div className="nw-top">
         <p className="nw-meta"><span className="nw-tag">{story.sector.label}</span><span>{ago(story.at)}</span></p>
         <h3><Out href={first.link}>{first.title}</Out></h3>
-        <p className="nw-by"><OutletMark source={first.source} size={26} />{NAMES[first.source]}</p>
+        <p className="nw-by"><OutletMark source={first.source} size={26} />{NAMES[first.source]}<Stance source={first.source} /></p>
         <People people={faces} size={lead ? 56 : 40} />
         <Coverage story={story} answered={answered} />
       </div>
       <div className="nw-others">
         <h4>How others put it</h4>
         <ul>
-          {shown.map((i) => <li key={i.link}><OutletMark source={i.source} size={30} /><span><b>{NAMES[i.source]}</b><Out href={i.link}>{i.title}</Out></span></li>)}
+          {shown.map((i) => <li key={i.link}><OutletMark source={i.source} size={30} /><span><span className="nw-whose"><b>{NAMES[i.source]}</b><Stance source={i.source} /></span><Out href={i.link}>{i.title}</Out></span></li>)}
         </ul>
         {rest.length > shown.length && <button type="button" className="nw-more" onClick={() => setAll(true)}>Show {rest.length - shown.length} more</button>}
       </div>
@@ -54,7 +57,7 @@ function Card({ story, people, only }) {
   const also = story.items.filter((i) => i !== item);
   return (
     <li style={{ "--sc": story.sector.colour }}>
-      <div className="nw-src"><OutletMark source={item.source} size={30} /><span><b>{NAMES[item.source]}</b><small>{ago(item.at)}</small></span><People people={people(item.title, 2)} size={44} names={false} /></div>
+      <div className="nw-src"><OutletMark source={item.source} size={30} /><span><b>{NAMES[item.source]}</b><small>{ago(item.at)}</small><Stance source={item.source} /></span><People people={people(item.title, 2)} size={44} names={false} /></div>
       <Out href={item.link} className="nw-title">{item.title}</Out>
       <p className="nw-foot">
         <span className="nw-tag">{story.sector.label}</span>
@@ -69,7 +72,9 @@ export default function Headlines({ news, people }) {
   const [outlet, setOutlet] = useState(null);
   const [count, setCount] = useState(18);
   const [order, setOrder] = useState("subject");
-  const stories = useMemo(() => (news.data?.stories ?? []).map((s) => ({ ...s, sector: named(sectorOf(titleOf(s))) })), [news.data]);
+  const all = useMemo(() => arrange(news.data?.stories ?? []).map((s) => ({ ...s, sector: named(sectorOf(titleOf(s))) })), [news.data]);
+  // one outlet read on its own shows everything it sent; together, each has its share
+  const stories = useMemo(() => all.filter((s) => (outlet ? s.items.some((i) => i.source === outlet) : !s.spare)), [all, outlet]);
   const subjects = useMemo(() => sectorsIn(stories.map(titleOf)).map(named), [stories]);
 
   if (!news.data && !news.failed) return <div className="nw-wait"><Loading compact /></div>;
@@ -85,8 +90,9 @@ export default function Headlines({ news, people }) {
   }
 
   const answered = news.data.answered;
-  const shown = stories.filter((s) => (subject === "all" || s.sector.key === subject) && (!outlet || s.items.some((i) => i.source === outlet)));
-  const big = outlet ? [] : shown.filter((s) => s.outlets > 1).slice(0, 3);
+  const shown = stories.filter((s) => subject === "all" || s.sector.key === subject);
+  // widest carried first, and a story the BBC is carrying counts for more
+  const big = outlet ? [] : shown.filter((s) => s.outlets > 1).sort((a, b) => weight(b) - weight(a)).slice(0, 3);
   const rest = shown.filter((s) => !big.includes(s)).sort((a, b) => b.at - a.at);
   const pick = (next) => { setOutlet(next); setCount(18); };
   return (
@@ -136,6 +142,21 @@ export default function Headlines({ news, people }) {
           {rest.length > count && <button type="button" className="nw-btn" onClick={() => setCount((n) => n + 18)}>Show more headlines</button>}
         </>
       )}
+      <details className="nw-where">
+        <summary>Where each outlet stands, and how headlines are chosen</summary>
+        <p>BBC News fronts a story whenever it is carrying it. So that no single feed fills the page, each other outlet adds at most {OWN} stories that nobody else has, and an outlet flagged as leaning adds {OWN_FLAGGED}. Press an outlet’s logo to read all it has sent.</p>
+        <p>Newspapers are free to take sides. Broadcasters are not: the law requires them to be duly impartial. A label is about the outlet as a whole, not about any one headline.</p>
+        <ul>
+          {SOURCES.map((s) => (
+            <li key={s.key}>
+              <OutletMark source={s.key} size={26} />
+              <div><b>{s.name}</b><Stance source={s.key} /><p>{STANCE[s.key].note}</p>
+                {STANCE[s.key].sources.map((from) => <Out key={from.url} href={from.url} className="nw-from">{from.name}</Out>)}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </details>
       <p className="nw-note">Each headline is the outlet’s own wording, shown as published and not checked by this site. A story carried by more outlets is more widely covered, not more true or more important. Stories are matched by the words in their headlines, so two can occasionally be joined or kept apart by mistake. A face means the headline names that MP. Logos belong to the outlets.</p>
     </>
   );

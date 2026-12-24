@@ -3,7 +3,8 @@ import { useMemo, useRef } from "react";
 import { useDialog } from "../lib/useDialog";
 import { useExit } from "../lib/useExit";
 import { useDataFile } from "../lib/useDataFile";
-import { shareholdings } from "../lib/dataFiles";
+import { shareholdings, holdingCompanies } from "../lib/dataFiles";
+import { holdingAbout, NOTHING_SAID } from "../lib/holdingAbout";
 import { expand, byCompany } from "../lib/holdingsView";
 import { aboutEntity } from "../lib/aboutEntity";
 import { donorAbout } from "../lib/donorAbout";
@@ -46,6 +47,24 @@ function Holders({ keyOf }) {
   );
 }
 
+// What a company that a member holds shares in does. The Companies House records are read only when such a box is opened.
+function CompanyDoes({ about, info }) {
+  const { data, failed } = useDataFile(holdingCompanies);
+  const record = data?.companies[info.key] ?? null;
+  const note = info.blurb ? { text: info.blurb, from: "From the site’s own note on this organisation." }
+    : info.describedAs ? { text: `${info.describedAs[0].toUpperCase()}${info.describedAs.slice(1)}.`, from: "Description from Wikidata, the open knowledge base behind Wikipedia." } : null;
+  const parts = holdingAbout({ said: about.description ?? "", record, note }, codes);
+  const found = record?.n;
+  return (
+    <section>
+      <h3>What it does</h3>
+      {parts.map((p) => <div key={p.text}><p>{p.text}</p><p className="en-sub">{p.from}</p></div>)}
+      {parts.length === 0 && (data || failed) && <p>{NOTHING_SAID}</p>}
+      <p><a href={found ? `https://find-and-update.company-information.service.gov.uk/company/${encodeURIComponent(found)}` : `https://find-and-update.company-information.service.gov.uk/search?q=${encodeURIComponent(about.name)}`} target="_blank" rel="noreferrer">{found ? "See its record at Companies House" : "Search for it at Companies House"}<span className="sr-only"> (opens in a new tab)</span></a></p>
+    </section>
+  );
+}
+
 export default function AboutDialog({ about, onClose, returnFocusRef }) {
   const panelRef = useRef(null);
   const closeRef = useRef(null);
@@ -68,6 +87,7 @@ export default function AboutDialog({ about, onClose, returnFocusRef }) {
           <span style={{ minWidth: 0, overflowWrap: "anywhere" }}>{about.name}</span>
         </h2>
         {info.industry && <p><span className="en-chip" style={{ background: `${colour}1f`, color: "var(--c-ink)", border: `1px solid ${colour}66`, borderRadius: 999, padding: "3px 12px", fontWeight: 700, fontSize: 13 }}>{info.industry}</span></p>}
+        {about.kind === "company" && <CompanyDoes about={about} info={info} />}
         {plain && (
           <section>
             <h3>What it is</h3>
@@ -75,7 +95,7 @@ export default function AboutDialog({ about, onClose, returnFocusRef }) {
             <p className="en-sub">{plain.from}</p>
           </section>
         )}
-        {known && (
+        {known && about.kind !== "company" && (
           <section>
             <h3>What it is</h3>
             <p>{info.blurb ?? `${info.describedAs[0].toUpperCase()}${info.describedAs.slice(1)}.`}</p>
@@ -97,7 +117,7 @@ export default function AboutDialog({ about, onClose, returnFocusRef }) {
         {about.status !== "Individual" && (
           <section>
             <h3>Its industry</h3>
-            <p>{info.industry ? (info.label ?? "Placed by the site's rules.") : info.government ? "None is shown: this is a government body, not a business." : known || plain ? "The site does not put it in an industry: what it holds is not enough to place it, so it does not guess." : "The registers do not say what this body does, and the site has not been able to confirm it from a published source, so it shows no industry rather than a guess."}</p>
+            <p>{info.industry ? (info.label ?? "Placed by the site's rules.") : info.government ? "None is shown: this is a government body, not a business." : known || plain || about.kind === "company" ? "The site does not put it in an industry: what it holds is not enough to place it, so it does not guess." : "The registers do not say what this body does, and the site has not been able to confirm it from a published source, so it shows no industry rather than a guess."}</p>
           </section>
         )}
         {about.kind === "company" && <Holders keyOf={info.key} />}

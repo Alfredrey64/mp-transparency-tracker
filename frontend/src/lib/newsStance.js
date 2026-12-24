@@ -1,0 +1,29 @@
+// What a reader should know about each outlet before reading its headline: who must be impartial by law, and which party each newspaper backed at the last general
+// election. Only things a source says are here; where none does, the label just says what kind of outlet it is. Read again after the next general election.
+
+const PG = { name: "Press Gazette, 2024 election endorsements", url: "https://pressgazette.co.uk/publishers/nationals/general-election-2024-press-endorsements/" };
+const OFCOM = { name: "Ofcom Broadcasting Code, Section 5: due impartiality", url: "https://www.ofcom.org.uk/tv-radio-and-on-demand/broadcast-standards/broadcast-code" };
+const GBN = { name: "Wikipedia: GB News", url: "https://en.wikipedia.org/wiki/GB_News" };
+
+const backed = (party, key) => ({ tag: `Backed ${party} in 2024`, party: key, note: `A newspaper, so free to take sides. It backed ${party === "Conservatives" ? "the Conservatives" : party} at the 2024 general election.`, sources: [PG] });
+const broadcaster = (tag, note) => ({ tag, note, sources: [OFCOM] });
+
+export const STANCE = {
+  bbc: broadcaster("Public broadcaster", "Funded by the licence fee and required by law to be duly impartial. Ofcom can and does find it in breach."),
+  sky: broadcaster("Broadcaster", "Owned by Comcast and required by law to be duly impartial."),
+  gbnews: { tag: "Right-leaning", flag: true, note: "A broadcaster, so required by law to be duly impartial, but it is widely described as right-wing. Ofcom has found it in breach of the rules more than once, and some of those findings were later overturned in court.", sources: [GBN, OFCOM] },
+  guardian: backed("Labour", "lab"),
+  independent: backed("Labour", "lab"),
+  mirror: backed("Labour", "lab"),
+  express: backed("Conservatives", "con"),
+  sun: backed("Labour", "lab"),
+  standard: backed("Labour", "lab"),
+  inews: { tag: "Backed no party", note: "A newspaper that has never supported a political party.", sources: [PG] },
+  cityam: { tag: "Backed no party", note: "A business newspaper. In 2024 it backed no party, though it argued against the Conservatives.", sources: [PG] },
+  scotsman: { tag: "Newspaper, Edinburgh", note: "A Scottish daily newspaper.", sources: [] },
+  newsletter: { tag: "Newspaper, Belfast", note: "A Northern Irish daily newspaper.", sources: [] },
+  politicshome: { tag: "Politics news site", note: "Reports mainly for people who work in and around Westminster.", sources: [] },
+  politicscouk: { tag: "Politics news site", note: "An online politics news site.", sources: [] },
+  fullfact: { tag: "Fact checker", note: "A charity that checks claims made in public life.", sources: [] },
+  ifg: { tag: "Think tank", note: "A charity that researches how government works.", sources: [] },
+};

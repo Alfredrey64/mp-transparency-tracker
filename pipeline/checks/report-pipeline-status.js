@@ -77,6 +77,7 @@ const SCRIPTS = [
   { id: "fetch_special_advisers", label: "Special advisers report" },
   { id: "fetch_payWork", label: "Minimum wage and zero-hours figures (GOV.UK and ONS)" },
   { id: "fetch_shareholdings", label: "Shares and investments (Commons and Lords registers)" },
+  { id: "fetch_holding_companies", label: "Companies House records for companies members hold shares in" },
   { id: "fetch_register_details", label: "Register entry details and end dates" },
   { id: "fetch_ministers_interests", label: "Ministers' interests (GOV.UK list)" },
   { id: "fetch_ministerial_meetings", label: "Ministers' meetings and trips abroad (departments' returns)" },

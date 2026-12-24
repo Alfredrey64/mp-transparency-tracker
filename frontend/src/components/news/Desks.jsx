@@ -1,6 +1,7 @@
 /** @jsxImportSource react */
 import { useState } from "react";
-import { Out, OutletMark, People } from "./bits";
+import { Out, OutletMark, People, Stance } from "./bits";
+import { mixed } from "../../lib/newsPick";
 import { ago, NAMES } from "./words";
 
 // The rest of the headlines, set out by subject, like the desks of a newsroom: each a panel in its subject's colour with its newest stories, one of them large with the
@@ -34,7 +35,7 @@ function Desk({ sector, stories, lead, people }) {
             <li key={item.link} data-lead={n === 0 ? "1" : undefined}>
               <OutletMark source={item.source} size={n === 0 ? 24 : 30} />
               <div>
-                <p className="nw-rowby"><b>{NAMES[item.source]}</b><span>{ago(item.at)}{story.items.length > 1 ? `, and ${story.items.length - 1} more` : ""}</span></p>
+                <p className="nw-rowby"><b>{NAMES[item.source]}</b><Stance source={item.source} /><span>{ago(item.at)}{story.items.length > 1 ? `, and ${story.items.length - 1} more` : ""}</span></p>
                 <Out href={item.link} className="nw-title">{item.title}</Out>
               </div>
               <People people={faces} size={n === 0 ? 64 : 38} names={false} />
@@ -53,12 +54,14 @@ export default function Desks({ stories, people }) {
     if (!desks.has(s.sector.key)) desks.set(s.sector.key, { sector: s.sector, stories: [] });
     desks.get(s.sector.key).stories.push(s);
   }
+  for (const d of desks.values()) d.stories = mixed(d.stories);
   // the busiest desk first, with general politics after the named subjects
   const order = [...desks.values()].sort((a, b) => (a.sector.key === "other") - (b.sector.key === "other") || b.stories.length - a.stories.length);
   // Each desk's large story is its newest one naming an MP whose face is not already large on another desk, so one person in the news does not fill the page.
   const used = new Set();
   const leads = order.map((d) => {
-    const lead = d.stories.find((s) => people(s.items[0].title, 1).some((p) => !used.has(p.id))) ?? d.stories[0];
+    // a face helps, but not at the price of putting another outlet above the BBC
+    const lead = (d.stories[0].items[0].source === "bbc" ? d.stories.filter((s) => s.items[0].source === "bbc") : d.stories).find((s) => people(s.items[0].title, 1).some((p) => !used.has(p.id))) ?? d.stories[0];
     for (const p of people(lead.items[0].title, 2)) used.add(p.id);
     return lead;
   });

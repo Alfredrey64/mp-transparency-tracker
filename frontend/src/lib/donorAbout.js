@@ -18,7 +18,7 @@ const BY_TYPE = {
   Company: "A company. The site holds no description of what it does.",
 };
 
-function fromRecord(record, codes) {
+export function fromRecord(record, codes) {
   const activities = (record.codes ?? []).filter((c) => c !== "99999" && c !== "74990").map((c) => codes[c]).filter(Boolean);
   const parts = [record.made ? `A company on the Companies House register since ${month(record.made)}.` : "A company on the Companies House register."];
   if (activities.length) parts.push(`The business it has on file: ${activities.map(lower).join("; ")}.`);

@@ -74,3 +74,10 @@ describe("industryBreakdown", () => {
     expect(out[1]).toMatchObject({ companies: 1, holdings: 1, mps: 1, peers: 0 });
   });
 });
+
+describe("a description that names a tenant", () => {
+  it("does not take the tenant's trade", () => {
+    expect(industryOf("Alto Investments and Property Limited", "Owner of the offices of Alto Energy Limited").industry).not.toBe("Energy & Oil/Gas");
+    expect(industryOf("Alto Energy Limited", "Heatpump experts").industry).toBe("Energy & Oil/Gas");
+  });
+});

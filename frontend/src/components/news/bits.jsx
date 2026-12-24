@@ -1,4 +1,5 @@
 /** @jsxImportSource react */
+import { STANCE } from "../../lib/newsStance";
 import Portrait from "../Portrait";
 import { NAMES, WITH_ICON } from "./words";
 
@@ -25,6 +26,12 @@ export function People({ people, size = 40, names = true }) {
       ))}
     </ul>
   );
+}
+
+// The label beside an outlet's name: what kind of outlet it is, or which way it leans.
+export function Stance({ source }) {
+  const s = STANCE[source];
+  return s ? <span className="nw-stance" data-flag={s.flag ? "1" : undefined} data-party={s.party} title={s.note}>{s.tag}</span> : null;
 }
 
 export const Out = ({ href, children, ...rest }) => <a href={href} target="_blank" rel="noopener noreferrer" {...rest}>{children}</a>;

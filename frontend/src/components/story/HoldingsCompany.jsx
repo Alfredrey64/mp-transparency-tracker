@@ -1,5 +1,6 @@
 /** @jsxImportSource react */
 import { HolderFace, CompanyMark } from "./HoldingsBits";
+import { useAbout } from "../useAbout";
 import { KIND_SHORT, displayName } from "../../lib/holdingsView";
 import { industryOf, INDUSTRY_COLOURS } from "../../lib/companyIndustry";
 import { partyHue } from "../../lib/areaReps";
@@ -58,25 +59,43 @@ export function HolderGrid({ g, people, mpIds }) {
   );
 }
 
-// Everything one member declares, as cards shaded in each company's industry colour.
+// What the box opened from a holding is told about it.
+const aboutHolding = (r) => ({
+  name: r.company,
+  kind: "company",
+  description: r.description,
+  register: [
+    ...(KIND_SHORT[r.kind] ? [["Why it is declared", KIND_SHORT[r.kind]]] : []),
+    ...(r.jointly ? [["Held", "Jointly with a partner"]] : []),
+    ...(r.ended ? [["Status", endedText(r.ended)]] : []),
+    ...(displayName(r.company).full ? [["As written on the register", r.company]] : []),
+  ],
+});
+
+// Everything one member declares, as cards shaded in each company's industry colour. Pressing one says what the company is.
 export function HoldingList({ rows }) {
+  const [open, dialog] = useAbout();
   return (
-    <ul className="hx-people hx-holdings">
-      {rows.map((r, k) => {
-        const { industry } = industryOf(r.company, r.description, r.key);
-        const { title, full } = displayName(r.company);
-        return (
-          <li key={k} style={{ "--ind": INDUSTRY_COLOURS[industry], "--n": Math.min(k, 10) }}>
-            <CompanyMark k={r.key} name={r.company} size={44} />
-            <span className="hx-card">
-              <span className="hx-who"><b>{title}</b></span>
-              <Tags industry={industry} description={r.description} />
-              <span className="hx-detail"><Detail r={r} /></span>
-              {full && <span className="hx-full-inline">{full}</span>}
-            </span>
-          </li>
-        );
-      })}
-    </ul>
+    <>
+      <ul className="hx-people hx-holdings">
+        {rows.map((r, k) => {
+          const { industry } = industryOf(r.company, r.description, r.key);
+          const { title, full } = displayName(r.company);
+          return (
+            <li key={k} style={{ "--ind": INDUSTRY_COLOURS[industry], "--n": Math.min(k, 10) }}>
+              <CompanyMark k={r.key} name={r.company} size={44} />
+              <span className="hx-card">
+                <span className="hx-who"><b>{title}</b></span>
+                <Tags industry={industry} description={r.description} />
+                <span className="hx-detail"><Detail r={r} /><span className="hx-more" aria-hidden="true">What it does</span></span>
+                {full && <span className="hx-full-inline">{full}</span>}
+              </span>
+              <button type="button" className="hx-tap" aria-label={`What ${title} does`} aria-haspopup="dialog" onClick={(e) => open(aboutHolding(r), e.currentTarget)} />
+            </li>
+          );
+        })}
+      </ul>
+      {dialog}
+    </>
   );
 }

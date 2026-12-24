@@ -178,6 +178,12 @@ html[data-calm] .hxb-reasons *, html[data-calm] .hxb-industries *, html[data-cal
 .hx-people > li { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--p, var(--ind, #888)) 32%, transparent); border-left: 5px solid var(--p, var(--ind, #888)); border-radius: 14px; background: linear-gradient(100deg, color-mix(in srgb, var(--p, var(--ind, #888)) 13%, var(--c-paper-card)), var(--c-paper-card) 80%); }
 .hx-holdings { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
 .hx-card { display: grid; gap: 5px; min-width: 0; }
+/* a holding opens a box about the company: the whole card is the button */
+.hx-holdings > li { position: relative; }
+.hx-holdings .hx-card { flex: 1; }
+.hx-tap { position: absolute; inset: 0; width: 100%; padding: 0; cursor: pointer; background: transparent; border: 0; border-radius: inherit; }
+.hx-holdings > li:hover { border-color: var(--ind); }
+.hx-more { margin-left: auto; font-weight: 700; color: var(--c-ink); text-decoration: underline; text-underline-offset: 3px; }
 .hx-who { display: grid; min-width: 0; }
 .hx-who a, .hx-who > b { font: 700 15.5px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); overflow-wrap: anywhere; }
 .hx-who a { text-decoration: underline; text-underline-offset: 3px; }

@@ -39,8 +39,8 @@
 .bh-cable { fill: none; stroke: #6f87b8; stroke-width: 2.5; }
 .bh-wire { fill: none; stroke: #ffd98a; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 2 18; }
 .bh-pour { fill: none; stroke: #ffd98a; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 4 16; }
-.bh-arrow, .bh-point { fill: none; stroke: #ffe08a; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 8 12; }
-.bh-point { stroke-width: 2.4; stroke-dasharray: 4 6; }
+.bh-arrow { fill: none; stroke: #ffe08a; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 8 12; }
+.bh-tie { fill: none; stroke: #ffe08a; stroke-width: 2.4; stroke-linecap: round; }
 .bh-road { fill: none; stroke: #c5d2ec; stroke-width: 1.6; stroke-dasharray: 14 12; opacity: 0.5; }
 .bh-smoke { fill: #c5d2ec; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .bh-fly { opacity: 0; }
@@ -62,7 +62,7 @@
 .bh-say[data-on] .bh-star { animation: bhTwinkle 3.2s ease-in-out calc(var(--i) * 0.6s) infinite; transform-box: fill-box; transform-origin: center; }
 .bh-say[data-on] .bh-spark { animation: bhTwinkle 2.4s ease-in-out calc(var(--i) * 0.55s) infinite; }
 .bh-say[data-on] .bh-wire { animation: bhRun 0.9s linear infinite; }
-.bh-say[data-on] .bh-pour, .bh-say[data-on] .bh-arrow, .bh-say[data-on] .bh-point { animation: bhRun 0.8s linear infinite; }
+.bh-say[data-on] .bh-pour, .bh-say[data-on] .bh-arrow { animation: bhRun 0.8s linear infinite; }
 .bh-say[data-on] .bh-smoke { animation: bhSmoke 3s ease-out calc(var(--i) * 0.9s) infinite; }
 .bh-say[data-on] .bh-window { animation: bhGlow 4.5s ease-in-out calc(var(--i) * 0.4s) infinite; }
 .bh-say[data-on] .bh-fly { animation: bhFly 2.4s ease-in calc(1s + var(--i) * 0.8s) infinite; }

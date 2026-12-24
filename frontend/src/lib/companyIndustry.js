@@ -49,12 +49,15 @@ const KNOWN = {
 const FIRST = { diageo: "Alcohol", "smith and nephew": "Pharma & Healthcare" };
 
 // { industry, why } for a company, where `why` says what settled it ("description", "name" or "known company"), or { industry: OTHER, why: null }.
+// "Owner of the offices of Alto Energy Limited" is a landlord: the trade in another company's name is that company's, not this one's.
+const TENANT = /\b(offices?|premises|buildings?|property|land)\s+(of|used by|let to|leased to)\s+(the\s+)?([A-Z0-9][\w&'’.-]*\s+){1,6}(Limited|Ltd|PLC|plc|LLP)\b/g;
+
 export function industryOf(name, description, key) {
   const words = (s) => String(s ?? "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9£.\- ]+/g, " ");
   if (FIRST[key]) return { industry: FIRST[key], why: "known company" };
   // The description is read before the name. In a long description the word that comes first says what the company is ("designs, manufactures ... for construction and healthcare" is a
   // manufacturer), so the rule whose word appears earliest wins, and the order of the rules only breaks a tie.
-  for (const [text, why] of [[words(description), "description"], [words(name), "name"]]) {
+  for (const [text, why] of [[words(String(description ?? "").replace(TENANT, "$1")), "description"], [words(name), "name"]]) {
     if (!text.trim()) continue;
     // The narrow, sensitive industries are decided by their word wherever it falls ("online gambling" is gambling, not technology).
     const priority = RULES.slice(0, PRIORITY).find(([, re]) => re.test(text));

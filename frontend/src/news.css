@@ -309,3 +309,20 @@ html[data-calm] .nw-art *, html[data-calm] .nw-senate .nw-band, html[data-calm] 
   html[data-text-size="2"] .nw-pair { grid-template-columns: minmax(0, 1fr); }
   html[data-text-size="2"] .nw-story[data-lead] h3 { font-size: 26px; }
 }
+
+/* what kind of outlet, or which way it leans */
+.nw-stance { display: inline-flex; align-items: center; gap: 5px; justify-self: start; width: max-content; max-width: 100%; padding: 1px 8px; border: 1px solid var(--c-hairline); border-radius: 99px; font: 600 11px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); vertical-align: middle; }
+.nw-stance[data-party]::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #c8102e; }
+.nw-stance[data-party="con"]::before { background: #0a6bc2; }
+.nw-stance[data-flag] { border-color: #c9860a; background: color-mix(in srgb, #e6a100 18%, transparent); color: var(--c-ink); font-weight: 700; }
+.nw-stance[data-flag]::before { content: "!"; font-weight: 800; }
+.nw-whose { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.nw-where { margin-top: 26px; border: 1px solid var(--c-hairline); border-radius: 16px; background: var(--c-paper-card); }
+.nw-where summary { padding: 14px 18px; font-weight: 700; cursor: pointer; }
+.nw-where > p { margin: 0; padding: 0 18px 10px; font-size: 14px; line-height: 1.55; }
+.nw-where ul { list-style: none; margin: 0; padding: 6px 18px 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; }
+.nw-where li { display: flex; gap: 10px; align-items: flex-start; }
+.nw-where li div { min-width: 0; font-size: 14px; }
+.nw-where li b { margin-right: 8px; }
+.nw-where li p { margin: 4px 0 2px; font-size: 13px; line-height: 1.5; color: var(--c-ink-soft); }
+.nw-from { display: block; font-size: 12px; }
