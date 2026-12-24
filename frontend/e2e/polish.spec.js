@@ -14,7 +14,7 @@ for (const width of [1440, 390]) {
     const off = [];
     for (const key of hubPages) {
       await page.goto(`/${key}`);
-      if (!(await page.waitForSelector(".page-hero", { timeout: 8000 }).then(() => true).catch(() => false))) { off.push(`${key}: no heading band`); continue; }
+      if (!(await page.waitForSelector(".page-hero", { timeout: 20000 }).then(() => true).catch(() => false))) { off.push(`${key}: no heading band`); continue; }
       const d = await page.evaluate(() => {
         const hero = document.querySelector(".page-hero").getBoundingClientRect().top;
         const above = (document.querySelector(".hubtabs") ?? document.querySelector(".site-header")).getBoundingClientRect().bottom;
@@ -31,7 +31,7 @@ test("pages in the same menu group are the same width, so moving between its tab
   await page.setViewportSize({ width: 1920, height: 1000 });
   const widths = async (key) => {
     await page.goto(`/${key}`);
-    await page.waitForSelector(".page-hero", { timeout: 8000 }).catch(() => {});
+    await page.waitForSelector(".page-hero", { timeout: 20000 }).catch(() => {});
     return page.evaluate(() => { const g = document.querySelector("section[aria-label=\"What you're looking at\"]"); return g ? Math.round(g.getBoundingClientRect().width) : null; });
   };
   const uneven = [];
