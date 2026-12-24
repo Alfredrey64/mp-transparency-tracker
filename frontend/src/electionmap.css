@@ -3,18 +3,18 @@
 .em-in { display: grid; gap: 12px; }
 .em-map { position: relative; min-width: 0; padding: 8px; border-radius: 16px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); }
 .em-map svg { display: block; width: 100%; height: auto; max-height: min(calc(76vh / var(--ui-zoom, 1)), 760px); margin: 0 auto; overflow: hidden; touch-action: manipulation; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
-.em-side { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+/* two to a row on a phone, the whole-country button across both; each shows its share of seats by party */
+.em-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; gap: 8px; }
+.em-side .em-area:first-child { grid-column: 1 / -1; }
 .em-area { min-height: 40px; display: grid; align-content: center; gap: 5px; padding: 7px 14px; cursor: pointer; text-align: left; border-radius: 12px; color: var(--c-ink); background: var(--c-paper); border: 1.5px solid var(--c-hairline); transition: border-color 0.2s, background-color 0.2s; }
 .em-area:hover { border-color: var(--c-ink-soft); }
 .em-area[aria-pressed="true"] { border-color: var(--c-ink); background: var(--c-paper-card); box-shadow: inset 0 0 0 1px var(--c-ink); }
 .em-area span { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font: 700 13px "Public Sans", system-ui, sans-serif; }
 .em-area small { font: 500 12px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.em-area i { display: none; height: 7px; border-radius: 4px; overflow: hidden; }
+.em-area i { display: flex; height: 7px; border-radius: 4px; overflow: hidden; }
 .em-area u { display: block; min-width: 0; text-decoration: none; transition: flex-grow 0.4s; }
 @container (min-width: 720px) {
   .em-in { grid-template-columns: minmax(0, 1.25fr) minmax(250px, 1fr); align-items: center; }
-  .em-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); align-content: center; }
-  .em-side .em-area:first-child { grid-column: 1 / -1; }
-  .em-area i { display: flex; }
+  .em-side { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 }
 @media (pointer: coarse) { .em-area { min-height: 44px; } }

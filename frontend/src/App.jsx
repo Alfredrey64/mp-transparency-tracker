@@ -9,6 +9,7 @@ import { COLORS, FONT_BODY } from "./theme";
 import SiteHeader from "./components/SiteHeader";
 import { setNavState, useNavState } from "./lib/navState";
 import { takeGhost } from "./lib/pageGhost";
+import { pagePictures } from "./lib/pagePictures";
 import { loadPageGuides } from "./lib/pageGuideData";
 import SiteFooter from "./components/SiteFooter";
 import BackToTop from "./components/BackToTop";
@@ -555,7 +556,7 @@ export default function App() {
       // Where the browser can take a picture of the page itself (document.startViewTransition), it does: the old page's picture fades out and the new one fades in, both moved
       // by the graphics chip, so nothing is copied or redrawn on the page's own thread, and the old picture simply stays up for as long as the new page takes to draw. The
       // header and the buttons fixed to the screen are kept out of the pictures (chrome.css), so they never move or fade.
-      if (typeof document.startViewTransition === "function") {
+      if (pagePictures()) {
         root.dataset.vt = "1";
         const t = document.startViewTransition(() => { setNavState({ fetching: false }); flushSync(apply); finishEntrances(); });
         // Pieces that draw a moment later (a lazy section) are settled too, frame by frame until the change is over, so nothing opens under the page's own rise.

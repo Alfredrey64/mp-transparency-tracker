@@ -109,7 +109,7 @@ figure.fm-land figcaption, .fm-cap, figure.fm-gate figcaption { font-size: 13.5p
 
 /* ---- the fund ---- */
 .fm-fund-bar { position: relative; height: 46px; border-radius: 14px; overflow: hidden; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--tc) 12%, var(--c-paper-card)) 0 8px, color-mix(in srgb, var(--tc) 6%, var(--c-paper-card)) 8px 16px); }
-.fm-fund-bar span { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--p) * 100%); min-width: 96px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: linear-gradient(90deg, var(--tc), color-mix(in srgb, var(--tc) 70%, #fff)); color: #fff; transform-origin: left; transform: scaleX(0); transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s; }
+.fm-fund-bar span { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--p) * 100%); min-width: max-content; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: linear-gradient(90deg, var(--tc), color-mix(in srgb, var(--tc) 70%, #fff)); color: #fff; transform-origin: left; transform: scaleX(0); transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s; }
 .fm-fund[data-go="1"] .fm-fund-bar span { transform: scaleX(1); }
 .fm-fund-bar b { font: 600 20px "Figures", "Newsreader", Georgia, serif; white-space: nowrap; }
 .fm-fund-keys { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 12px; font-size: 13.5px; }

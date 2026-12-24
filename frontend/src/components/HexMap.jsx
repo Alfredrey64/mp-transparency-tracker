@@ -5,6 +5,7 @@ import { hexPoints } from "../lib/seatMap";
 import { useMapGestures } from "../lib/useMapGestures";
 import { scrollRegion } from "../lib/a11y";
 import FaceImg from "./FaceImg";
+import "../mapcard.css";
 
 // The hexagon map itself: 650 equal hexagons painted by the chosen view, with
 // zoom buttons, a ring on the selected seat and a preview card for the seat
@@ -41,7 +42,7 @@ function HoverCard({ cell }) {
   return (
     <div
       aria-hidden="true"
-      style={{ position: "absolute", left: 14, bottom: 14, maxWidth: "calc(100% - 28px)", display: "flex", alignItems: "center", gap: 10, background: COLORS.paper, border: `1px solid ${COLORS.hairline}`, borderLeft: `4px solid ${colour}`, borderRadius: 12, padding: "9px 14px 9px 10px", boxShadow: "0 8px 24px rgba(0,0,0,0.35)", pointerEvents: "none" }}
+      className="map-card" style={{ display: "flex", alignItems: "center", gap: 10, background: COLORS.paper, border: `1px solid ${COLORS.hairline}`, borderLeft: `4px solid ${colour}`, borderRadius: 12, padding: "9px 14px 9px 10px", boxShadow: "0 8px 24px rgba(0,0,0,0.35)", pointerEvents: "none" }}
     >
       {cell.mp?.thumbnail ? (
         <FaceImg size={40} loading="lazy" src={cell.mp.thumbnail} width={40} height={40} style={{ width: 40, height: 40, borderRadius: "50%", objectFit: "cover", objectPosition: "top", flexShrink: 0 }} />
@@ -119,7 +120,7 @@ export default function HexMap({ cells, bounds, mode, dimmed, selected, hoverCel
         <button type="button" aria-label="Zoom in" disabled={!g.canZoomIn} onClick={g.zoomIn} style={zoomButton}>+</button>
         <button type="button" aria-label="Zoom out" disabled={!g.canZoomOut} onClick={g.zoomOut} style={zoomButton}>−</button>
       </div>
-      <HoverCard cell={shownCell} />
+      <div className="map-dock"><HoverCard cell={shownCell} /></div>
     </div>
   );
 }

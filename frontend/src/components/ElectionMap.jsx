@@ -5,6 +5,7 @@ import { flatHexPoints, flatHexPosition } from "../lib/electionHistory";
 import { useMapGestures } from "../lib/useMapGestures";
 import { tween } from "../lib/tween";
 import "../electionmap.css";
+import "../mapcard.css";
 
 // A hexagon map of the seats for the General elections page. Every seat is the same size, so a crowded city counts as much as a
 // whole Highland county. `seats` is [[code, name, q, r, region]]; `paint(index)` says what colour a seat is (and an optional note for
@@ -138,7 +139,7 @@ export default function ElectionMap({ seats, flat, paint, selected, onSelect, la
   );
 
   const hoverCard = card && card.i !== selected && (
-    <div aria-hidden="true" style={{ position: "absolute", left: 14, bottom: 14, maxWidth: "calc(100% - 28px)", background: COLORS.paper, border: `1px solid ${COLORS.hairline}`, borderLeft: `4px solid ${card.swatch ?? COLORS.hairline}`, borderRadius: 10, padding: "7px 12px", pointerEvents: "none", boxShadow: g.held != null ? "0 10px 24px -12px rgba(0,0,0,0.5)" : "none" }}>
+    <div aria-hidden="true" className="map-card" style={{ background: COLORS.paper, border: `1px solid ${COLORS.hairline}`, borderLeft: `4px solid ${card.swatch ?? COLORS.hairline}`, borderRadius: 10, padding: "7px 12px", pointerEvents: "none", boxShadow: g.held != null ? "0 10px 24px -12px rgba(0,0,0,0.5)" : "none" }}>
       <div style={{ fontFamily: FONT_DISPLAY, fontSize: 15, color: COLORS.ink, lineHeight: 1.2 }}>{card.name}</div>
       <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft }}>{card.note}</div>
       {g.held != null && <div style={{ fontFamily: FONT_BODY, fontSize: 11, color: COLORS.inkSoft, marginTop: 2 }}>Tap the seat to select it</div>}
@@ -150,7 +151,7 @@ export default function ElectionMap({ seats, flat, paint, selected, onSelect, la
     return (
       <div style={{ position: "relative", background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 16, padding: 8 }}>
         {map}
-        {hoverCard}
+        <div className="map-dock">{hoverCard}</div>
       </div>
     );
   }
@@ -167,7 +168,7 @@ export default function ElectionMap({ seats, flat, paint, selected, onSelect, la
       <div className="em-in">
         <div className="em-map">
           {map}
-          {hoverCard}
+          <div className="map-dock">{hoverCard}</div>
         </div>
         <div className="em-side" role="group" aria-label="Zoom the map to part of the country">
           {button(null, "Whole UK", painted.length, shares(painted))}

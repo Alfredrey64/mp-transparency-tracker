@@ -31,7 +31,8 @@ export default function Loading({ compact = false }) {
     const main = ref.current?.closest("main");
     return () => {
       if (Date.now() - born < 400 || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-      main?.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "ease-out" });
+      // from half-strength, never from nothing: a page that goes fully clear between its placeholder and its figures reads as a blank page
+      main?.animate?.([{ opacity: 0.55 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
     };
   }, [compact]);
   useEffect(() => {

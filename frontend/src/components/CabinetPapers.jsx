@@ -90,7 +90,7 @@ export default function CabinetPapers({ seats, side, picked, over }) {
   return (
     <div className="ct-papers" data-side={side}>
       {seats.map(({ dept }, i) => (
-        <span key={dept.key} className="ct-doc-slot" data-on={dept.key === picked ? "1" : undefined} style={{ "--ca": dept.colour }}>
+        <span key={dept.key} className="ct-doc-slot" data-on={dept.key === picked ? "1" : undefined} data-pm={dept.key === "pm" ? "1" : undefined} style={{ "--ca": dept.colour }}>
           <span className="ct-doc" data-on={dept.key === picked ? "1" : undefined} data-over={dept.key === over ? "1" : undefined} style={{ "--i": i }}>
             <Clip />
             {FLAGS[dept.key] ? <NationFlag kind={FLAGS[dept.key]} className="ct-flag" /> : <Drawing of={DRAWINGS[dept.key] ?? PLAIN} />}

@@ -57,8 +57,10 @@ function VoteScene() {
       <rect x="137" y="103" width="28" height="18" rx="2" fill="#eef2fb" /><path d="M142 112 L148 117 L160 107" fill="none" stroke="#2C5F9E" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       <path className="vx-lid" d="M120 82 H182 L180 91 H122 Z" />
       <rect x="134" y="81.4" width="34" height="3.2" rx="1.6" fill="#0d1420" />
+      {/* the carried paper is whole all the way to the box; only the part that has gone down the slot is trimmed away, by the second copy that takes over above it */}
+      <g className="vx-drop"><g><Ballot /><path className="vx-mini" d="M21.8 17.2 L25.4 20.8 M25.4 17.2 L21.8 20.8" /></g></g>
       <g clipPath="url(#vx-slot)">
-        <g className="vx-drop"><g><Ballot /><path className="vx-mini" d="M21.8 17.2 L25.4 20.8 M25.4 17.2 L21.8 20.8" /></g></g>
+        <g className="vx-sink"><g><Ballot /><path className="vx-mini" d="M21.8 17.2 L25.4 20.8 M25.4 17.2 L21.8 20.8" /></g></g>
       </g>
       <g className="vx-in"><circle cx="176" cy="60" r="10" fill="#2f8f4e" /><path d="M171 60 L174.5 63.5 L181 56.5" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></g>
     </svg>

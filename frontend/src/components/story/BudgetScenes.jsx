@@ -150,11 +150,17 @@ function Power() {
           {[0, 1, 2].map((k) => <circle key={k} className="bh-smoke" style={{ "--i": k }} cx="195" cy="64" r="6" />)}
           <path d="M128 128L180 82l52 46z" className="bh-fill" /><path d="M128 128L180 82l52 46" fill="none" stroke="#fff" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
           <rect x="138" y="127" width="84" height="87" fill="#e9eefb" /><rect x="200" y="127" width="22" height="87" fill="#d3dcf0" />
-          {[147, 191].map((x, i) => (
+          {[145, 189].map((x, i) => (
             <g key={x}>
-              <circle cx={x + 11} cy="151" r="22" fill="#ffd98a" opacity="0.18" />
-              <rect className="bh-window" style={{ "--i": i }} x={x} y="140" width="23" height="22" rx="2" fill="#ffdf94" />
-              <path d={`M${x + 11.5} 140v22M${x} 151h23`} stroke="#8a6a2a" strokeWidth="1.6" />
+              <rect x={x - 3} y="136" width="30" height="33" rx="3" fill="#c3cde6" />
+              <rect x={x - 1} y="138" width="26" height="29" rx="2" fill="#fff" />
+              <rect className="bh-window" style={{ "--i": i }} x={x + 1.5} y="140.5" width="21" height="24" rx="1" fill="#ffdf94" />
+              {/* curtains drawn back, and the glazing bars */}
+              <path d={`M${x + 1.5} 140.5h9q-1 9-9 13zM${x + 22.5} 140.5h-9q1 9 9 13z`} fill="#d5873a" />
+              <path d={`M${x + 12} 140.5v24M${x + 1.5} 153.5h21`} stroke="#fff" strokeWidth="1.8" />
+              <rect x={x - 4} y="168" width="32" height="3.5" rx="1.5" fill="#aab6d6" />
+              <rect x={x} y="171.5" width="24" height="6" rx="1.5" fill="#8a5a4a" />
+              {[3, 9, 15, 21].map((dx, k) => <circle key={dx} cx={x + dx} cy={k % 2 ? 170 : 171.5} r="2.6" fill={k % 2 ? "#e4707c" : "#4f9d69"} />)}
             </g>
           ))}
           <rect x="168" y="174" width="24" height="40" rx="3" fill="#33507f" /><circle cx="186" cy="195" r="2" fill="#ffd98a" />
@@ -245,6 +251,15 @@ function Payment() {
 }
 
 // Minimum pay: a worker's counter, where every £100 becomes £103.90 and the extra coins land on top.
+// A label under something on the ground: dark for how things are, cream with an arrow for how they will be.
+const Plaque = ({ x, width, rise = false, children }) => (
+  <g>
+    <rect x={x - width / 2} y="218" width={width} height="25" rx="12.500" fill={rise ? "#fdf8ec" : "#1b2c4e"} stroke={rise ? "#e3c26b" : "#7d92bd"} strokeWidth="1.500" />
+    {rise && <><circle cx={x - width / 2 + 14} cy="230.500" r="8" className="bh-fill" /><path d={`M${x - width / 2 + 14} 234.500v-8m-3.500 3.500 3.500-3.500 3.500 3.500`} fill="none" stroke="#fff" strokeWidth="1.800" strokeLinecap="round" strokeLinejoin="round" /></>}
+    <T x={rise ? x + 8 : x} y={235} size={13} weight={rise ? 800 : 700} fill={rise ? "#1f2f55" : "#dbe4f7"}>{children}</T>
+  </g>
+);
+
 // A shop worker behind the counter, holding up a payslip.
 const Worker = () => (
   <g>
@@ -273,8 +288,7 @@ const Worker = () => (
     <ellipse cx="45.500" cy="108" rx="2.600" ry="3" fill="#27324a" /><ellipse cx="62.500" cy="108" rx="2.600" ry="3" fill="#27324a" />
     <circle cx="46.400" cy="107" r="0.900" fill="#fff" /><circle cx="63.400" cy="107" r="0.900" fill="#fff" />
     <path d="M54 108v7q-1 2-3 1.500" fill="none" stroke="#d89d78" strokeWidth="1.600" strokeLinecap="round" />
-    <path d="M45 120q9 8 18 0z" fill="#fff" stroke="#9c4a3a" strokeWidth="1.800" strokeLinejoin="round" />
-    <circle cx="40" cy="116" r="3.400" fill="#e98e7a" opacity="0.4" /><circle cx="68" cy="116" r="3.400" fill="#e98e7a" opacity="0.4" />
+    <path d="M48 121q6 3 12 0" fill="none" stroke="#9c5a48" strokeWidth="2" strokeLinecap="round" />
     {/* one hand resting on the counter */}
     <path d="M26 160q-8 16-4 33" fill="none" stroke="#dde4f4" strokeWidth="12" strokeLinecap="round" />
     <ellipse cx="24" cy="194" rx="7" ry="5.500" fill="#f1c7a2" />
@@ -312,12 +326,9 @@ function Pay() {
       <g className="bh-tag" style={{ "--i": 4 }}><rect x="284" y="30" width="108" height="34" rx="9" fill="#fdf8ec" /><T x={338} y={55} size={25} fill="#27324a">£103.90</T></g>
       <Sparks at={[[398, 82], [398, 140], [280, 40]]} />
       {/* a price ticket under each pile */}
-      <path d="M182 210v6M338 210v6" stroke="#c9a14a" strokeWidth="2" />
-      <rect x="122" y="216" width="120" height="25" rx="12.500" fill="#1b2c4e" stroke="#7d92bd" strokeWidth="1.500" />
-      <T x={182} y={233} size={13} weight={700} fill="#dbe4f7">Before the rise</T>
-      <rect x="262" y="216" width="152" height="25" rx="12.500" fill="#fdf8ec" stroke="#e3c26b" strokeWidth="1.500" />
-      <circle cx="276" cy="228.500" r="8" className="bh-fill" /><path d="M276 232.500v-8m-3.500 3.500 3.500-3.500 3.500 3.500" fill="none" stroke="#fff" strokeWidth="1.800" strokeLinecap="round" strokeLinejoin="round" />
-      <T x={346} y={233} size={13} weight={800} fill="#1f2f55">After a 3.9% rise</T>
+      <path d="M182 210v8M338 210v8" stroke="#c9a14a" strokeWidth="2" />
+      <Plaque x={182} width={120}>Before the rise</Plaque>
+      <Plaque x={338} width={152} rise>After a 3.9% rise</Plaque>
     </Frame>
   );
 }
@@ -397,7 +408,7 @@ function Bank() {
       {[42, 64, 140, 162].map((x) => <g key={x}><rect x={x} y="110" width="13" height="82" fill="#f1ecdc" /><rect x={x - 2} y="108" width="17" height="6" fill="#c9c2ab" /><rect x={x - 2} y="188" width="17" height="6" fill="#c9c2ab" /></g>)}
       <rect x="28" y="192" width="160" height="10" fill="#d9d3c2" /><rect x="18" y="202" width="180" height="12" fill="#c9c2ab" />
       <circle cx="108" cy="72" r="13" fill="#fdf8ec" /><T x={108} y={78} size={17} fill="#27324a">£</T>
-      <T x={108} y={240} size={14} weight={600} fill="var(--soft)">paid by banks</T>
+      <Plaque x={108} width={132}>Paid by banks</Plaque>
       {[0, 1, 2].map((i) => <g key={i} className="bh-fly" style={{ "--i": i }}><Coin x={176} y={150} r={9} /></g>)}
       {[0, 1, 2].map((k) => <g key={k} className="bh-drop" style={{ "--i": k }}><Disc x={286} y={200 - k * 14} w={30} /></g>)}
       {[0, 1, 2, 3, 4, 5].map((k) => <g key={k} className="bh-drop" style={{ "--i": k + 3 }}><Disc x={378} y={200 - k * 14} w={30} bright /></g>)}
@@ -405,8 +416,8 @@ function Bank() {
       <g className="bh-tag" style={{ "--i": 7 }}><rect x="348" y="78" width="60" height="34" rx="9" fill="#fdf8ec" /><T x={378} y={103} size={25} fill="#27324a">6%</T></g>
       <path className="bh-arrow" d="M300 124C320 96 326 94 340 94" /><path d="M330 87l12 7-11 9" fill="none" stroke="#ffe08a" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
       <Sparks at={[[232, 56], [424, 62], [416, 138]]} />
-      <T x={286} y={240} size={14} weight={600} fill="var(--soft)">now</T>
-      <T x={378} y={240} size={14} weight={600} fill="var(--soft)">2027</T>
+      <Plaque x={286} width={70}>Now</Plaque>
+      <Plaque x={378} width={78} rise>2027</Plaque>
     </Frame>
   );
 }

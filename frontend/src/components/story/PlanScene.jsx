@@ -6,7 +6,8 @@ import { framesWhileNear } from "../../lib/restOffscreen";
 
 // On a phone the whole street would be too small to read, so the view moves along it to whatever the step is about: [left edge, width] of the part to show.
 const NARROW = "(max-width: 600px)";
-const CLOSE = [[96, 520], [0, 520], [150, 520], [250, 550]];
+// each window holds whole buildings: the left edge and how wide, for each step
+const CLOSE = [[186, 452], [12, 628], [186, 452], [186, 610]];
 const watchNarrow = (tell) => {
   const q = window.matchMedia?.(NARROW);
   q?.addEventListener?.("change", tell);
@@ -140,7 +141,7 @@ export function PlanScene({ step, label, still }) {
   const zoom = 800 / wide;
   const shown = 320 / zoom;
   return (
-    <svg className="ps-scene" data-step={step} viewBox={narrow ? "0 0 800 494" : "0 0 800 320"} role="img" aria-label={label}>
+    <svg className="ps-scene" data-step={step} viewBox={narrow ? "0 0 800 494" : "0 0 800 320"} data-narrow={narrow ? "1" : undefined} role="img" aria-label={label}>
       <defs>
         {[["ps-sky0", "#1b2350", "#7a5a8c"], ["ps-sky1", "#2a5c9a", "#9cc4e4"], ["ps-sky2", "#31518f", "#f2b880"], ["ps-sky3", "#0d1533", "#34466f"]].map(([id, a, b]) => (
           <linearGradient key={id} id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient>
@@ -206,12 +207,16 @@ export function PlanScene({ step, label, still }) {
         <Tree x={786} s={0.9} i={1} />
 
         <g className="ps-names">
-          {PLACES.map(([name, x, w, lit]) => (
-            <g key={name} data-lit={lit.includes(step) ? "1" : undefined} data-off={x - w / 2 < left - 4 || x + w / 2 > left + wide + 4 ? "1" : undefined}>
-              <rect x={x - w / 2} y="281" width={w} height="24" rx="12" />
-              <text x={x} y="297.500">{name}</text>
-            </g>
-          ))}
+          {PLACES.map(([name, x, size, lit]) => {
+            // on a phone the scene is drawn small, so the names are written larger
+            const w = size * (narrow ? 1.34 : 1);
+            return (
+              <g key={name} data-lit={lit.includes(step) ? "1" : undefined} data-off={x - w / 2 < left - 4 || x + w / 2 > left + wide + 4 ? "1" : undefined}>
+                <rect x={x - w / 2} y="281" width={w} height={narrow ? 30 : 24} rx={narrow ? 15 : 12} />
+                <text x={x} y={narrow ? 302 : 297.5}>{name}</text>
+              </g>
+            );
+          })}
         </g>
 
         <g transform="translate(100 193)"><g className="ps-you"><circle cy="-10" r="6" fill="#f1c7a2" /><path d="M-8 3c0-16 16-16 16 0z" fill="#3f5f9e" /></g></g>

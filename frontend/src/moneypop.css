@@ -63,7 +63,9 @@
   .mp-box { max-height: calc(calc(100dvh / var(--ui-zoom, 1)) - 44px); border-radius: 22px 22px 0 0; border-bottom: 0; }
   .mp-top { padding: 14px 16px 12px; }
   .mp-body { padding: 14px 16px calc(24px + env(safe-area-inset-bottom)); }
-  .mp-figures { gap: 6px; } .mp-figures div { padding: 8px 9px; }
+  /* two to a row on a phone, the total (the longest) across both, so no figure runs out of its box */
+  .mp-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } .mp-figures div { padding: 8px 9px; min-width: 0; }
+  .mp-figures div:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 }
 @media (max-width: 420px) { [data-ranked] .mp-entry { grid-template-columns: auto minmax(0, 1fr) auto; } [data-ranked] .mp-sum { grid-column: 2; justify-self: start; } [data-ranked] .mp-chev { grid-column: 3; grid-row: 1 / span 2; } }
 @media (prefers-reduced-motion: reduce) { .mp-layer, .mp-box, .mp-track i { animation: none; } .mp-entry { transition: none; } .mp-entry:hover { transform: none; } }

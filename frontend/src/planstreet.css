@@ -39,6 +39,7 @@
 .ps-names rect { fill: #fff; fill-opacity: 0.94; transition: fill 0.5s; }
 .ps-names text { font: 800 13px "Figures", "Public Sans", system-ui, sans-serif; fill: #1b2350; text-anchor: middle; }
 .ps-names g[data-lit] rect { fill: #ffd98a; fill-opacity: 1; }
+.ps-scene[data-narrow] .ps-names text { font-size: 18px; }
 /* on a phone the view is a close-up: a name it would cut in half is left out */
 .ps-names g[data-off] { display: none; }
 .ps-walk-in, .ps-arrive { animation: psArrive 0.8s cubic-bezier(0.3, 1.1, 0.5, 1) var(--d, 0s) both; }

@@ -1,21 +1,46 @@
 import { toCss } from "./zoom.js";
 // A picture of the page you are leaving, laid over the new one and then wiped away from the top down, so the new page is revealed edge first, the two are never mixed (no
 // words showing through each other) and the screen never dips to blank or to a pale flash in between. It is a copy of the page's own markup (not a screenshot), placed where the old page was on screen, under the header and everything fixed to
-// the screen. Very large pages are not copied (the page then fades out and in instead), and nothing in the copy can be clicked, focused or read out.
+// the screen. On a very large page only what is on the screen is copied (the rest is left as empty boxes of the same size), and nothing in the copy can be clicked, focused or read out.
 const MAX_NODES = 3500;
 const FADE_MS = 210;
+
+// A copy of a very large page: everything on the screen in full, and each block above or below it as an empty box of the same size, so nothing on the screen moves.
+// Tables are copied whole, since emptying cells would change their columns. Returns null if what is on screen is itself too much to copy.
+function copyInView(source, view) {
+  let count = 0;
+  const copy = (el) => {
+    const out = el.cloneNode(false);
+    for (const node of el.childNodes) {
+      if (node.nodeType !== 1) { out.appendChild(node.cloneNode(false)); continue; }
+      if (++count > MAX_NODES) return out;
+      const box = node.getBoundingClientRect();
+      if (box.height && (box.bottom < 0 || box.top > view.innerHeight) && node.childElementCount && !node.closest("table")) {
+        const shell = node.cloneNode(false);
+        shell.style.boxSizing = "border-box";
+        shell.style.width = `${toCss(box.width)}px`;
+        shell.style.height = `${toCss(box.height)}px`;
+        out.appendChild(shell);
+      } else out.appendChild(copy(node));
+    }
+    return out;
+  };
+  const out = copy(source);
+  return count > MAX_NODES ? null : out;
+}
 
 export function takeGhost(doc = document) {
   removeGhosts(doc);
   const main = doc.getElementById("main-content");
-  if (!main || main.getElementsByTagName("*").length > MAX_NODES) return null;
+  if (!main) return null;
   const view = doc.defaultView;
   const header = doc.querySelector(".site-header");
   const top = Math.max(0, header ? header.getBoundingClientRect().bottom : 0);
   const rect = main.getBoundingClientRect();
   if (rect.bottom <= top || rect.top >= view.innerHeight) return null;
 
-  const copy = main.cloneNode(true);
+  const copy = main.getElementsByTagName("*").length > MAX_NODES ? copyInView(main, view) : main.cloneNode(true);
+  if (!copy) return null;
   copy.removeAttribute("id");
   copy.removeAttribute("tabindex");
   copy.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));

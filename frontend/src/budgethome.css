@@ -64,7 +64,7 @@
 .bh-say[data-on] .bh-wire { animation: bhRun 0.9s linear infinite; }
 .bh-say[data-on] .bh-pour, .bh-say[data-on] .bh-arrow, .bh-say[data-on] .bh-point { animation: bhRun 0.8s linear infinite; }
 .bh-say[data-on] .bh-smoke { animation: bhSmoke 3s ease-out calc(var(--i) * 0.9s) infinite; }
-.bh-say[data-on] .bh-window { animation: bhGlow 2.6s ease-in-out calc(var(--i) * 0.4s) infinite; }
+.bh-say[data-on] .bh-window { animation: bhGlow 4.5s ease-in-out calc(var(--i) * 0.4s) infinite; }
 .bh-say[data-on] .bh-fly { animation: bhFly 2.4s ease-in calc(1s + var(--i) * 0.8s) infinite; }
 .bh-say[data-on] .bh-bob { animation: bhBob 3.4s ease-in-out calc(var(--i, 0) * 0.45s) infinite; }
 .bh-say[data-on] .bh-wave { animation: bhWave 1.8s ease-in-out 1.6s infinite; }
@@ -72,7 +72,7 @@
 @keyframes bhTwinkle { 0%, 100% { opacity: 0.15; transform: scale(0.6); } 50% { opacity: 1; transform: scale(1); } }
 @keyframes bhRun { to { stroke-dashoffset: -20; } }
 @keyframes bhSmoke { 0% { opacity: 0; transform: translate(0, 4px) scale(0.6); } 20% { opacity: 0.45; } 100% { opacity: 0; transform: translate(10px, -30px) scale(1.8); } }
-@keyframes bhGlow { 50% { fill: #fff6d8; } }
+@keyframes bhGlow { 50% { fill: #f5cf72; } }
 @keyframes bhRing { 0% { opacity: 0; transform: scale(0.5); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.5); } }
 @keyframes bhFly { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 50% { transform: translate(34px, -46px); } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(74px, 34px); } }
 @keyframes bhDrive { from { transform: translateX(290px); } }

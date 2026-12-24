@@ -61,20 +61,6 @@ function Person({ member, onViewProfile }) {
   );
 }
 
-// A front leg as it shows from above and in front: it comes out from under the top, narrowing to a brass foot, with its inner side in shade. The back legs are hidden
-// by the table top. The right-hand one is the same drawing turned over.
-const Leg = ({ at }) => (
-  <svg className="ct-leg" data-at={at} viewBox="0 0 20 34">
-    <path d="M1 0h13l-2.500 27h-8z" fill="#7a4527" />
-    <path d="M3 0h3l.3 27H4.300z" fill="#9d6540" />
-    <path d="M14 0h5l-3.500 25-4 2z" fill="#421f0c" />
-    <path d="M3.500 27h8l.4 5.500H3.100z" fill="#d9a441" />
-    <path d="M11.500 27l4-2-.6 5-3 2.500z" fill="#8a6420" />
-    <path d="M3.600 28h7.800" stroke="#ffe3a3" strokeWidth="1" />
-    <path d="M1 0h18l-.3 3.500H1.300z" fill="#000" opacity="0.350" />
-  </svg>
-);
-
 // The government as a table: one seat for whoever heads each department. Pressing a seat shows only that department's team, so there is never more than one set of
 // "who works for whom" on screen. It is a picture of the jobs, not of the real seating.
 export default function CabinetTable({ groups, onViewProfile }) {
@@ -129,7 +115,6 @@ export default function CabinetTable({ groups, onViewProfile }) {
             <Jug />
           </div>
           <CabinetPapers seats={sides[1]} side="bottom" picked={dept.key} over={over} />
-          <Leg at="left" /><Leg at="right" />
         </div>
         <div className="ct-side" data-side="bottom">{sides[1].map(seat)}</div>
       </div>

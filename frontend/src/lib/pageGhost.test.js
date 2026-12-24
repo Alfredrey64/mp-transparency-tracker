@@ -29,6 +29,21 @@ describe("takeGhost", () => {
     expect(takeGhost()).toBeNull();
   });
 
+  it("copies what is on screen of a very large page, leaving the rest as boxes of the same size", () => {
+    document.body.innerHTML = `<main id="main-content"><section class="seen"><p>On screen</p></section><section class="below">${"<i></i>".repeat(5001)}</section></main>`;
+    const box = (top, height) => () => ({ top, bottom: top + height, left: 0, right: 800, width: 800, height });
+    document.getElementById("main-content").getBoundingClientRect = box(10, 9000);
+    document.querySelector(".seen").getBoundingClientRect = box(10, 300);
+    document.querySelector(".below").getBoundingClientRect = box(5000, 4000);
+    const ghost = takeGhost();
+    expect(ghost).not.toBeNull();
+    const copy = document.querySelector(".page-ghost");
+    expect(copy.textContent).toBe("On screen");
+    expect(copy.querySelectorAll("i")).toHaveLength(0);
+    expect(copy.querySelector(".below").style.height).toBe("4000px");
+    ghost.remove();
+  });
+
   it("keeps only one picture at a time", () => {
     document.body.innerHTML = `<div class="page-ghost"></div><div class="page-ghost"></div>`;
     removeGhosts();

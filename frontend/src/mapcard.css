@@ -1,0 +1,8 @@
+/* The card naming the seat under the pointer. With a mouse it floats over the corner of the map. On a phone or tablet the map is too small for that (the card hid
+   the South West), so it has its own strip below, always held open so that nothing moves when a seat is touched. */
+.map-card { position: absolute; left: 14px; bottom: 14px; max-width: calc(100% - 28px); box-sizing: border-box; }
+@media (max-width: 720px), (pointer: coarse) {
+  .map-dock { display: grid; align-items: center; justify-items: center; min-height: 78px; margin-top: 6px; }
+  .map-dock:empty::before { content: "Touch a seat to see who holds it"; font: 500 12.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); text-align: center; }
+  .map-card { position: static; max-width: 100%; }
+}
