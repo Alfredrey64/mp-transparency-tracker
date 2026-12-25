@@ -22,7 +22,9 @@ function loadEngine() {
     .then((m) => {
       engine = m;
       listeners.forEach((notify) => notify());
-    });
+    })
+    // a dropped connection leaves the words plain, and the next one to ask tries again
+    .catch(() => { loading = null; });
 }
 
 function subscribe(listener) {
