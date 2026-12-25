@@ -37,6 +37,17 @@ function useWidth() {
   return [ref, width];
 }
 
+function Loss({ from, to }) {
+  const lost = from - to;
+  return (
+    <em data-none={lost > 0 ? undefined : "1"}>
+      {from > 0 && <strong>{lost > 0 ? `−${n(lost)}` : "All"}</strong>}
+      <i aria-hidden="true" />
+      {from > 0 && <small>{lost > 0 ? "stopped" : "went on"}<span className="pmb-sr">{lost > 0 ? " before the next stage" : " to the next stage"}</span></small>}
+    </em>
+  );
+}
+
 export function BillCourse({ why, byKind, total, lastEnded, ballotNow, motions }) {
   const [ref, go] = useGo(0.15);
   const [kind, setKind] = useState("all");
@@ -77,15 +88,15 @@ export function BillCourse({ why, byKind, total, lastEnded, ballotNow, motions }
           {stages.map((st, i) => (
             <li key={st.key} data-law={st.key === "law" ? "1" : undefined}>
               <b>{n(st.n)}</b><span>{st.title}</span>
-              {/* how many went no further between this gate and the next */}
-              {i < stages.length - 1 && st.n > stages[i + 1].n && <em>−{n(st.n - stages[i + 1].n)}<span className="pmb-sr"> went no further before the next stage</span></em>}
+              {/* between this gate and the next: how many went no further */}
+              {i < stages.length - 1 && <Loss from={st.n} to={stages[i + 1].n} />}
             </li>
           ))}
         </ol>
         <div className="pmb-flow" data-tall={tree?.narrow ? "1" : undefined} ref={box}>
           {tree && (
             <BillTree
-              key={kind} tree={tree} colours={COLOURS} lit={shown} still={still} go={go}
+              tree={tree} colours={COLOURS} lit={shown} still={still} go={go}
               label={`A tree with a leaf for each bill, higher the further it got. ${BOUGHS.map((key) => `${boxes[key].label}: ${n(billsIn(counts, key))}`).join(". ")}.`}
               onHover={setOver} onPick={(key) => setPinned((was) => (was === key ? null : key))}
             />

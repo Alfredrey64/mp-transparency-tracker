@@ -10,7 +10,10 @@ import { createHash } from "crypto";
 import { isLay } from "../../frontend/src/lib/lay.js";
 
 export const MODEL = "claude-haiku-5-5";
-export const GEMINI_MODEL = "gemini-2.5-flash-lite";
+export const GEMINI_MODEL = "gemini-3.5-flash-lite";
+// Google retires models, and serves some old ones only to keys that used them before; either way the answer is "404 Not Found". The step then moves on to the next name
+// here, ending with the alias Google keeps pointed at its newest Flash model, so a retirement does not stop the rewrites.
+export const GEMINI_FALLBACKS = ["gemini-3.1-flash-lite", "gemini-flash-latest"];
 export const NOT_ENOUGH = "NOT_ENOUGH";
 
 const clean = (s) => String(s ?? "").replace(/\s+/g, " ").trim();

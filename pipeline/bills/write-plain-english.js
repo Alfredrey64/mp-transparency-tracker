@@ -24,7 +24,7 @@
 import { existsSync, readFileSync, writeFileSync } from "fs";
 import { fetchRetry, mapLimit } from "../shared/httpFetch.js";
 import { headingKey } from "../shared/officialText.js";
-import { GEMINI_MODEL, MODEL, SYSTEM, checkExplained, checkRewrite, entrySource, explainSource, fromCache, instrumentSource, reportSource, toCache, userMessage, voteSource } from "./plainEnglish.js";
+import { GEMINI_FALLBACKS, GEMINI_MODEL, MODEL, SYSTEM, checkExplained, checkRewrite, entrySource, explainSource, fromCache, instrumentSource, reportSource, toCache, userMessage, voteSource } from "./plainEnglish.js";
 
 const REPORTS = "frontend/src/data/committeeReports.json";
 const INSTRUMENTS = "frontend/src/data/statutoryInstruments.json";
@@ -59,6 +59,9 @@ function check(res) {
   if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
 }
 
+// Gemini models that have answered "404 Not Found" in this run.
+const gone = new Set();
+
 const PROVIDERS = {
   gemini: {
     model: GEMINI_MODEL,
@@ -66,14 +69,25 @@ const PROVIDERS = {
     concurrency: 1, pauseMs: 4500,
     async rewrite(source, key, model) {
       const base = process.env.GEMINI_BASE_URL || "https://generativelanguage.googleapis.com";
-      const res = await fetchRetry(`${base}/v1beta/models/${model}:generateContent`, {
-        method: "POST",
-        headers: { "content-type": "application/json", "x-goog-api-key": key },
-        body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM[source.kind] }] }, contents: [{ role: "user", parts: [{ text: userMessage(source) }] }], generationConfig: { maxOutputTokens: 500 } }),
-      });
-      check(res);
-      const body = await res.json();
-      return (body.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? "").join("");
+      // the model asked for, then the fallbacks; one that has answered "not found" is not asked again
+      const names = [model, ...GEMINI_FALLBACKS.filter((m) => m !== model)].filter((m) => !gone.has(m));
+      for (const name of names) {
+        const res = await fetchRetry(`${base}/v1beta/models/${name}:generateContent`, {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-goog-api-key": key },
+          // newer models can spend some of this allowance thinking before they write, so it is well above the length of a rewrite
+          body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM[source.kind] }] }, contents: [{ role: "user", parts: [{ text: userMessage(source) }] }], generationConfig: { maxOutputTokens: 2000 } }),
+        });
+        if (res.status === 404) {
+          gone.add(name);
+          console.warn(`  ${name} is not available to this key`);
+          continue;
+        }
+        check(res);
+        const body = await res.json();
+        return (body.candidates?.[0]?.content?.parts ?? []).filter((p) => !p.thought).map((p) => p.text ?? "").join("");
+      }
+      throw Object.assign(new Error("none of the Gemini models named in plainEnglish.js is available to this key"), { fatal: true });
     },
   },
   anthropic: {

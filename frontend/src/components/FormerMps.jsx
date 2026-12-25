@@ -138,6 +138,9 @@ export default function FormerMps() {
         simply left it out.
       </div>
 
+      {/* The chart, search and filters all arrive with the list: drawn any earlier, the search box would jump down under the chart when it came. */}
+      {mps === null && <Loading compact />}
+
       {mps && mps.length > 0 && (
         <GlanceCard id="h-fm-glance" title="Who has left, and why" lead="Each column is a year, split by the reason Parliament recorded for the MP leaving." style={{ marginTop: 0, marginBottom: 24 }}>
           <Stats
@@ -156,6 +159,8 @@ export default function FormerMps() {
         </GlanceCard>
       )}
 
+      {mps !== null && (
+      <>
       <input
         value={query}
         onChange={(e) => setQuery(e.target.value)}
@@ -208,8 +213,9 @@ export default function FormerMps() {
           ))}
         </div>
       </div>
+      </>
+      )}
 
-      {mps === null && <Loading compact />}
       {mps !== null && failed && <LoadFailedNote item="the former MPs list" />}
       {mps !== null && !failed && filtered.length === 0 && (
         <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft }}>

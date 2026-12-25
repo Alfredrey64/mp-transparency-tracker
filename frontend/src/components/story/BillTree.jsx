@@ -206,6 +206,8 @@ export function BillTree({ tree, colours, lit, still, go, label, onHover, onPick
   const canvas = useRef(null);
   const chosen = useRef(lit);
   const redraw = useRef(null);
+  // when the tree first grew: choosing another kind of bill redraws it without growing it again
+  const born = useRef(null);
 
   useEffect(() => {
     const el = canvas.current;
@@ -213,8 +215,17 @@ export function BillTree({ tree, colours, lit, still, go, label, onHover, onPick
     if (!ctx) return undefined;
     const { width, height, boughs, leaf, ground, narrow } = tree;
     const dpr = Math.min(2.5, (window.devicePixelRatio || 1) * uiZoom());
-    el.width = Math.round(width * dpr);
-    el.height = Math.round(height * dpr);
+    const wide = Math.round(width * dpr), tall = Math.round(height * dpr);
+    // the picture that was there a moment ago, to fade across from
+    let old = null;
+    if (born.current !== null && !still && el.width === wide && el.height === tall) {
+      old = document.createElement("canvas");
+      old.width = wide;
+      old.height = tall;
+      old.getContext("2d").drawImage(el, 0, 0);
+    }
+    el.width = wide;
+    el.height = tall;
     const back = document.createElement("canvas");
     back.width = el.width;
     back.height = el.height;
@@ -248,7 +259,24 @@ export function BillTree({ tree, colours, lit, still, go, label, onHover, onPick
       ctx.drawImage(image, -size * 0.85, -size * 0.525, size * 1.7, size * 1.05);
     };
 
-    let started = null, last = null;
+    let swapped = null, last = null;
+    const fade = () => {
+      if (!old) return;
+      const t = performance.now() / 1000;
+      swapped ??= t;
+      const k = clamp((t - swapped) / 0.45);
+      if (k >= 1) { old = null; return; }
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      // a true cross-fade: the new picture at k of its strength, the old one added at the rest
+      ctx.globalCompositeOperation = "destination-in";
+      ctx.fillStyle = `rgba(0,0,0,${k})`;
+      ctx.fillRect(0, 0, el.width, el.height);
+      ctx.globalCompositeOperation = "lighter";
+      ctx.globalAlpha = 1 - k;
+      ctx.drawImage(old, 0, 0);
+      ctx.restore();
+    };
     const draw = (now) => {
       const t = now / 1000;
       const dt = last === null ? 0 : Math.min(0.05, t - last);
@@ -256,8 +284,8 @@ export function BillTree({ tree, colours, lit, still, go, label, onHover, onPick
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, el.width, el.height);
       if (go !== "1") return;
-      started ??= t;
-      const age = still ? 100 : t - started;
+      born.current ??= t;
+      const age = still ? 100 : t - born.current;
       const on = chosen.current && shown[chosen.current] !== undefined ? chosen.current : null;
       for (const b of boughs) {
         const want = !on || on === b.key ? 1 : 0.24;
@@ -327,18 +355,20 @@ export function BillTree({ tree, colours, lit, still, go, label, onHover, onPick
       // bills climbing: each sets out up the trunk and turns off where the bills like it stopped, so most leave low down and few reach the top
       if (!still && age > 1.4 && everyone > 0) {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const every = narrow ? 0.26 : 0.17, pace = narrow ? 120 : 170;
+        // one bill sets out every so often, slowly enough to follow to where it turns off
+        const every = 1.8, pace = narrow ? 55 : 80;
         const clock = age - 1.4;
-        for (let k = Math.floor(clock / every); k >= 0 && k > clock / every - 40; k -= 1) {
-          let pick = chance(k, 21) * everyone;
+        for (let k = Math.floor(clock / every); k >= 0 && k > clock / every - 12; k -= 1) {
+          // golden-ratio steps: any few lights in a row are spread across the boughs in proportion, without runs of one kind
+          let pick = ((0.4 + k * 0.618034) % 1) * everyone;
           const b = on ? boughs.find((x) => x.key === on) : boughs.find((x) => (pick -= x.n) <= 0) ?? boughs[0];
           const track = tracks[b.key];
           const far = (clock - k * every) * pace;
           const over = far - track.length;
-          if (over > pace * 0.45) continue;
+          if (over > pace) continue;
           if (over >= 0) {
             const [x, y] = track.pts[track.pts.length - 1];
-            const u = over / (pace * 0.45);
+            const u = over / pace;
             ctx.strokeStyle = rgba(colours[b.key], 0.8 * (1 - u));
             ctx.lineWidth = 2;
             ctx.beginPath();
@@ -414,6 +444,7 @@ export function BillTree({ tree, colours, lit, still, go, label, onHover, onPick
         }
         ctx.globalAlpha = 1;
       }
+      fade();
     };
 
     redraw.current = () => draw(performance.now());
