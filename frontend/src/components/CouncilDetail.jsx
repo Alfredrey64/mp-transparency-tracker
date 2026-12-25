@@ -1,7 +1,7 @@
 // One council in detail: who runs it, its seats, its history and its wards.
 import { useState, useMemo } from "react";
 import { COLORS, FONT_BODY, FONT_DISPLAY, numeric } from "../theme";
-import { seatsByParty, majorityOf, nextElectionText, longDate, historyRows, findWard, normCouncil, partyDisplay, controlLabelOf, controlColourOf } from "../lib/councils";
+import { seatsByParty, majorityOf, nextElectionText, longDate, historyRows, findWard, normCouncil, partyDisplay, controlLabelOf, controlColourOf, replacedText } from "../lib/councils";
 import { councilShareSpec } from "../lib/shareSpecs";
 import { councilMeaning, councilChangeMeaning } from "../lib/councilMeaning";
 import { LoadFailedNote } from "./LoadFailedNote";
@@ -88,6 +88,8 @@ export function CouncilView({ council, data, wardName, countyId, detail, failed 
           <ShareButton filename={`${council.name}-council`} getSpec={() => councilShareSpec({ council, seats, link: window.location.href })} style={{ color: "#fff", background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.4)", borderRadius: 8, minHeight: 40, padding: "0 16px" }} />
         </div>
       </div>
+
+      {council.replaced && <p role="note" style={{ margin: 0, padding: "14px 18px", borderRadius: 14, background: COLORS.paper, border: `1px solid ${COLORS.hairline}`, borderLeft: `6px solid ${accent}`, fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.6, color: COLORS.ink }}>{replacedText(council)}</p>}
 
       <div className="box-row" style={{ "--n": next ? 5 : 4, "--min": "150px" }}>
         <StatCard icon={IconGroup} colour="#1E4FB8" value={council.total} label="councillors" caption={`${major} seats are needed for a majority.`} />

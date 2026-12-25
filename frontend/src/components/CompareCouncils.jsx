@@ -179,7 +179,7 @@ export default function CompareCouncils({ param }) {
   const suggested = data ? SUGGESTED.map(([x, y]) => [data.index.find((c) => c.name === x), data.index.find((c) => c.name === y)]).filter(([x, y]) => x && y) : [];
   const vsA = a ? nextVote(a) : null;
   const vsB = b ? nextVote(b) : null;
-  const when = (c, v) => (v ? <Big name={c.name} sub={v.all ? t("All {n} seats are up", { n: v.total }) : t("{up} of {n} seats are up", { up: v.seatsUp, n: v.total })}>{fullDate(v.date, loc)}</Big> : <div className="cc-sub">{t("No election date is recorded.")}</div>);
+  const when = (c, v) => (v ? <Big name={c.name} sub={v.all ? t("All {n} seats are up", { n: v.total }) : t("{up} of {n} seats are up", { up: v.seatsUp, n: v.total })}>{fullDate(v.date, loc)}</Big> : <div className="cc-sub">{c?.replaced ? t("Being replaced by a new council, so no more elections.") : t("No election date is recorded.")}</div>);
 
   return (
     <div className="regions-wrap" style={{ maxWidth: 1100, margin: "0 auto", padding: PAGE_PADDING }}>

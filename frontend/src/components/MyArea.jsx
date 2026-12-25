@@ -200,7 +200,7 @@ function Dashboard({ data, onForget, view, onView }) {
         <Card i={0} colour="#7A5AF0" icon={<IconCalendar size={20} />} title="Your next votes" className="ma-votes">
           {days !== null ? <Countdown days={days} /> : <p className="ma-big">No date set</p>}
           <ul className="ma-dates">
-            <li><span>{council ? `${council.name} election` : "Your council's election"}</span><b>{next ? longDate(next[0]) : "No date recorded"}</b><small>{council ? nextElectionText(council) : "Your council's next election date is not recorded."}</small></li>
+            <li><span>{council ? `${council.name} election` : "Your council's election"}</span><b>{next ? longDate(next[0]) : council?.replaced ? "Being replaced" : "No date recorded"}</b><small>{council ? nextElectionText(council) : "Your council's next election date is not recorded."}</small></li>
             <li><span>General election</span><b>By 2029</b><small>The next one is due by then at the latest.</small></li>
           </ul>
           <a className="ma-link" href="#/howtovote">Register and check what ID you need</a>

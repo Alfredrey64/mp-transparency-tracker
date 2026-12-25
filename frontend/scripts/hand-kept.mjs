@@ -9,6 +9,7 @@
 
 // every: days between looks. stamp: a file that holds its own date, { file, key } (JSON). where: what to read. checked: "YYYY-MM-DD".
 export const HAND_KEPT = [
+  { id: "election-day-notes", files: ["electionDayNotes.js"], every: 30, checked: "2026-12-25", what: "Voting rules in each nation and anything unusual about the next polling day (cancelled or moved votes, new councils)", source: "gov.uk and written statements on local government reorganisation, legislation.gov.uk, eoni.org.uk; if a May 2027 vote is moved or cancelled, say so here" },
   { id: "search-page-headings", files: ["pageHeadings.json"], every: 45, checked: "2026-11-25", what: "The section headings of every page, which let the site search find what is inside a page (rebuilt by script, not typed)", source: "run `npx vite preview --port 4178 --strictPort` against a fresh build, then `node scripts/build-heading-index.mjs`; commit src/data/pageHeadings.json" },
   { id: "salary-yardsticks", files: ["referenceFigures.js"], every: 90, checked: "2026-11-16", what: "Everyday yardsticks (average salary, and the other figures money is compared with)", source: "ONS ASHE bulletin (each October), ONS and DWP releases named in the file" },
   { id: "inequality-hand-figures", files: ["inequality.js"], every: 60, checked: "2026-11-16", what: "Gender, disability and wealth gaps typed from ONS bulletins", source: "ONS gender pay gap, disability pay gap and Wealth and Assets Survey releases (the yearly check only sees the first)" },

@@ -21,11 +21,14 @@ export const majorityOf = (total) => Math.floor(total / 2) + 1;
 const LONG_DATE = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 export const longDate = (iso) => LONG_DATE.format(new Date(`${iso}T00:00:00Z`));
 
+// A council that is being abolished in a reorganisation: its term has an end date and no election follows it.
+export const replacedText = (council) => `This council is being replaced by a new one after ${longDate(council.replaced)}, so it has no more elections of its own.`;
+
 // "All 57 seats are up on 2 May 2030", or, where a council elects in parts,
 // "19 of 57 seats are up on 6 May 2027, then more in 2028 and 2030".
 export function nextElectionText(council) {
   const next = council.next ?? [];
-  if (!next.length) return "No election date is recorded.";
+  if (!next.length) return council.replaced ? replacedText(council) : "No election date is recorded.";
   const [firstDate, firstCount] = next[0];
   if (next.length === 1) return `All ${council.total} seats are up on ${longDate(firstDate)}.`;
   const later = next.slice(1).map(([d]) => d.slice(0, 4));

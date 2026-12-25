@@ -341,6 +341,11 @@ export const PAGE_GUIDES = {
     why: "The party with the most seats forms the government, which is not always the party most people voted for. Results, promises and outcomes together show how the system works.",
     notShown: "Seat maps before 2010 only cover seats that kept their name. Results before 1945, local elections and manifestos before 1997 are left out. Seven 2024 seats have since had by-elections.",
   },
+  electionDay: {
+    what: "The next big day of voting: a countdown, the dates to act by, what is elected in each nation, how you mark the paper, and whether your council is voting.",
+    why: "Many people miss a vote because they did not know it was on, or registered too late.",
+    notShown: "Who is standing, by-elections, and mayoral elections. Dates can be moved by law, so check gov.uk or your council nearer the time.",
+  },
   localElections: {
     what: "When each council in the UK next holds an election, how many seats are up, and what is at stake in yours, with a countdown to the next big election day.",
     why: "Council elections decide who runs local services such as bins, roads, planning and social care, yet many people don't know when theirs is.",

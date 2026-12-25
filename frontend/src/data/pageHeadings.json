@@ -378,6 +378,13 @@
    "Where to look next"
   ]
  },
+ "electionDay": {
+  "title": "Next election day",
+  "heads": [
+   "What is being elected",
+   "Does your area vote?"
+  ]
+ },
  "electionSpending": {
   "title": "What election campaigns can spend",
   "heads": [

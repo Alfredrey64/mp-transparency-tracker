@@ -900,6 +900,16 @@ export function IconCompareAreas({ size = 17 }) {
   );
 }
 
+export function IconPollingDay({ size = 17 }) {
+  return (
+    <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 11.5h16v7.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-7.5Z" />
+      <path d="M8 11.5V4.5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v7" />
+      <path d="m10 7.6 1.4 1.4 2.8-2.9M9 15.5h6" />
+    </svg>
+  );
+}
+
 export function IconCalendar({ size = 17 }) {
   return (
     <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">

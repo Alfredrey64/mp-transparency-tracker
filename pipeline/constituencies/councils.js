@@ -128,6 +128,14 @@ function readCouncillors(csv, partyOf) {
   return out;
 }
 
+// The source gives each councillor the day their seat ends. Elections are never held on 31 March: that is the day before new councils take
+// over in a reorganisation, so a council whose term ends then is being replaced and has no further election of its own.
+export function electionDates(dates) {
+  const end = dates.find(([date]) => date.endsWith("-03-31"));
+  const next = dates.filter(([date]) => !date.endsWith("-03-31"));
+  return end ? { next, replaced: end[0] } : { next };
+}
+
 export function buildCouncils({ councillorsCsv, historyCsv, previousCsv = null, previousYear = null, now = new Date() }) {
   const parties = [];
   const partyIndex = new Map();
@@ -236,8 +244,8 @@ export function buildCouncils({ councillorsCsv, historyCsv, previousCsv = null, 
       control_by_seats: now2,
       total: c.total,
       control: controlLabel(h?.control),
-      // When its seats next come up, and how many on each date.
-      next: [...c.next.entries()].sort((a, b) => a[0].localeCompare(b[0])),
+      // When its seats next come up, and how many on each date; or the day the council is replaced.
+      ...electionDates([...c.next.entries()].sort((a, b) => a[0].localeCompare(b[0]))),
       seats: [...c.seats.entries()].sort((a, b) => b[1] - a[1]),
     });
     detail[id] = {
