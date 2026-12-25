@@ -7,7 +7,8 @@ import { LoadFailedNote } from "./LoadFailedNote";
 import Loading from "./Loading";
 import CouncilFinder from "./CouncilFinder";
 import CountUp from "./CountUp";
-import { IconPollingDay } from "./icons";
+import { IconPollingDay, IconNorthernIreland } from "./icons";
+import PartyFlag from "./PartyFlag";
 import { nextElectionDay, road } from "../lib/electionDay";
 import { partyColourByName } from "../lib/careerTimeline";
 import { PARTIES } from "../data/devolvedElections";
@@ -18,6 +19,10 @@ import "../electionday.css";
 const NATION_COLOUR = { England: "#D4432F", Scotland: "#2A6FDB", Wales: "#1E9E5F", "Northern Ireland": "#C97400" };
 const GROUP_COLOUR = { "No overall control": "#8A8FA8", "A partnership of parties": "#B0734A" };
 const colourOf = (group) => GROUP_COLOUR[group] ?? partyColourByName(group);
+// Each nation's flag. Northern Ireland has no official one of its own, so it has the banner the site already draws for it.
+const NationFlag = ({ name }) => (
+  <span className="ed-flag" aria-hidden="true">{name === "Northern Ireland" ? <IconNorthernIreland /> : <PartyFlag kind={name.toLowerCase()} />}</span>
+);
 // The smaller groups together, kept pale so they are not taken for any one of them.
 const REST = "#C9CCD8";
 const fmt = (n) => Math.round(n).toLocaleString("en-GB");
@@ -75,19 +80,22 @@ function BallotPaper({ mark, small = false }) {
   );
 }
 
-function ControlBar({ nation }) {
+// One row for each kind of control, with its bar measured against the biggest. The rows share out whatever height the box has.
+function ControlRows({ nation }) {
   const top = nation.control.slice(0, 6);
   const rest = nation.control.slice(6).reduce((n, c) => n + c.count, 0);
   const rows = rest ? [...top, { group: "Others", count: rest, colour: REST }] : top;
+  const most = Math.max(...rows.map((r) => r.count));
   return (
-    <div className="ed-control">
-      <div className="ed-bar" role="img" aria-label={rows.map((r) => `${r.group}: ${r.count}`).join(", ")}>
-        {rows.map((r, i) => <i key={r.group} style={{ flexGrow: r.count, background: r.colour ?? colourOf(r.group), "--i": i }} />)}
-      </div>
-      <ul className="ed-key">
-        {rows.map((r) => <li key={r.group}><i style={{ background: r.colour ?? colourOf(r.group) }} aria-hidden="true" /><span>{r.group}</span><b>{r.count}</b></li>)}
-      </ul>
-    </div>
+    <ul className="ed-run">
+      {rows.map((r, i) => (
+        <li key={r.group} style={{ "--c": r.colour ?? colourOf(r.group), "--w": r.count / most, "--i": i }}>
+          <span>{r.group}</span>
+          <b>{r.count}</b>
+          <em aria-hidden="true"><i /></em>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -138,7 +146,7 @@ function NationPanel({ nation, day }) {
         {nation.councils.length > 0 ? (
           <section aria-label={`Councils in ${nation.name}`}>
             <h4>Who runs the {plural(nation.councils.length, "council")} voting now</h4>
-            {nation.control.length > 1 ? <ControlBar nation={nation} /> : <p>{nation.control[0].group === "No overall control" ? "No single party has a majority on any of them." : `All are recorded as ${nation.control[0].group}.`}</p>}
+            {nation.control.length > 1 ? <ControlRows nation={nation} /> : <p>{nation.control[0].group === "No overall control" ? "No single party has a majority on any of them." : `All are recorded as ${nation.control[0].group}.`}</p>}
             {/* A short list is simply shown; a long one waits to be asked for. */}
             {nation.councils.length <= 12 ? <CouncilList councils={nation.councils} /> : (
               <details className="ed-list">
@@ -198,6 +206,7 @@ export default function ElectionDay() {
             <div className="ed-nations" role="group" aria-label="Choose a nation">
               {voting.map((n) => (
                 <button key={n.name} type="button" className="ed-nation" aria-pressed={n.name === nation.name} onClick={() => setPicked(n.name)} style={{ "--nc": NATION_COLOUR[n.name] }}>
+                  <NationFlag name={n.name} />
                   <strong>{n.name}</strong>
                   <span className="ed-big">{fmt(n.councils.length)}</span>
                   <span>{n.councils.length === 1 ? "council" : "councils"}, {plural(n.seats, "seat")}</span>

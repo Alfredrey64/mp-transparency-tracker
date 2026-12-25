@@ -6,7 +6,9 @@ import { useGo } from "./useGo";
 import { useStepper } from "./useStepper";
 import "../../electionart.css";
 
-const INK = { a: "#2C5F9E", b: "#B0364B", c: "#1F7A6E", d: "#A9701F" };
+const INK = { a: "#2A62C4", b: "#CC3354", c: "#0F7F6C", d: "#A96A10" };
+// the Green party in the two-vote example, which is a different colour from candidate C
+const GREEN = "#23874A";
 
 function useStill() {
   const reduced = useReducedMotion();
@@ -221,7 +223,8 @@ function Demo({ system }) {
   const still = useStill();
   const st = useStepper(system.steps.length, go, still, 4200, box);
   const step = system.steps[still ? system.steps.length - 1 : st.step];
-  const height = (n) => `${(n / system.max) * 100}%`;
+  // every bar and the line to beat are measured against the same plot, so a bar that reaches the line meets it
+  const size = (n) => `calc(var(--plot) * ${(n / system.max).toFixed(4)})`;
   const total = (b) => b.n + b.extra.reduce((t, [, n]) => t + n, 0);
   // the papers that have just moved: from which column to which
   const had = (name, from) => (!still && st.step > 0 ? system.steps[st.step - 1].bars.find((b) => b.name === name)?.extra.find(([f]) => f === from)?.[1] ?? 0 : 0);
@@ -233,14 +236,16 @@ function Demo({ system }) {
       <h3>{system.title}</h3>
       <p className="vx-how">{system.how}</p>
       <div className="vx-chart" data-go={go} role="img" aria-label={`${step.say} ${step.bars.map((b) => `${b.name}: ${total(b)}${b.state === "win" ? ", elected" : b.state === "out" ? ", out" : ""}`).join(". ")}.`}>
-        {system.line && <span className="vx-line" style={{ bottom: height(system.line) }}><i>{system.lineText}</i></span>}
+        {system.line && <span className="vx-line" style={{ "--at": system.line / system.max }}><i>{system.lineText}</i></span>}
         {flights.map((f) => <i key={f.key} className="vx-fly" aria-hidden="true" style={{ "--from": f.from, "--to": f.to, "--k": f.k, "--mc": f.colour }} />)}
         {step.bars.map((b) => (
-          <span key={b.name} className="vx-col" data-state={b.state}>
+          <span key={b.name} className="vx-col" data-state={b.state} style={{ "--ink": INK[b.name.toLowerCase()] }}>
             <span className="vx-stack">
-              <u style={{ height: height(b.n), background: INK[b.name.toLowerCase()] }} />
-              {["a", "b", "c", "d"].map((from) => <u key={from} className="vx-moved" style={{ height: height(b.extra.find(([f]) => f === from)?.[1] ?? 0), "--mc": INK[from] }} />)}
-              <em style={{ bottom: height(total(b)) }}>{b.state === "out" ? "Out" : total(b)}{b.state === "win" && <strong>Elected</strong>}</em>
+              <span className="vx-fill">
+                <u style={{ height: size(b.n) }} />
+                {["a", "b", "c", "d"].map((from) => <u key={from} className="vx-moved" style={{ height: size(b.extra.find(([f]) => f === from)?.[1] ?? 0), "--mc": INK[from] }} />)}
+              </span>
+              <em style={{ bottom: size(total(b)) }}><span className={b.state === "out" ? "vx-tag" : "vx-tally"}>{b.state === "out" ? "Out" : total(b)}</span>{b.state === "win" && <strong>Elected</strong>}</em>
             </span>
             <span className="vx-name">{b.name}</span>
           </span>
@@ -269,8 +274,8 @@ const AMS = [
   { say: "Vote 2 picks a party: Red 44, Blue 30, Green 18, Gold 8 in every 100.", won: 6, shares: true },
   { say: "Four top-up seats go to parties with too few: Blue gets 3 and Green 1.", won: 10, shares: true },
 ];
-const TOPUP = ["#2C5F9E", "#2C5F9E", "#2F8F4E", "#2C5F9E"];
-const SHARES = [["Red", 44, "#B0364B"], ["Blue", 30, "#2C5F9E"], ["Green", 18, "#2F8F4E"], ["Gold", 8, "#A9701F"]];
+const TOPUP = [INK.a, INK.a, GREEN, INK.a];
+const SHARES = [["Red", 44, INK.b], ["Blue", 30, INK.a], ["Green", 18, GREEN], ["Gold", 8, INK.d]];
 
 function AmsDemo() {
   const [ref, go, box] = useGo(0.35);
@@ -284,11 +289,11 @@ function AmsDemo() {
       <p className="vx-how">Two votes: one for a local member and one for a party. Extra seats even things up.</p>
       <div className="vx-ams" role="img" aria-label={`${step.say}${at === 2 ? " In all: Red 6 seats, Blue 3, Green 1, Gold none." : ""}`}>
         <p>Local seats</p>
-        <div className="vx-seats">{Array.from({ length: 6 }, (_, i) => <i key={i} style={{ "--f": "#B0364B", "--s": i }} data-on="1" />)}</div>
+        <div className="vx-seats">{Array.from({ length: 6 }, (_, i) => <i key={i} style={{ "--f": INK.b, "--s": i }} data-on="1" />)}</div>
         <p>Top-up seats</p>
         <div className="vx-seats">{TOPUP.map((c, i) => <i key={i} style={{ "--f": c, "--s": i }} data-on={step.won > 6 ? "1" : undefined} />)}</div>
         <ul className="vx-shares" data-on={step.shares ? "1" : undefined}>
-          {SHARES.map(([name, n, colour]) => <li key={name}><span>{name}</span><em><u style={{ width: `${n * 2}%`, background: colour }} /></em><b>{n}</b></li>)}
+          {SHARES.map(([name, n, colour]) => <li key={name} style={{ "--f": colour }}><span>{name}</span><em><u style={{ width: `${n * 2}%` }} /></em><b>{n}</b></li>)}
         </ul>
       </div>
       <p className="vx-say">{step.say}</p>

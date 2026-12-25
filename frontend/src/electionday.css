@@ -30,6 +30,8 @@
 .ed-nation strong { font-size: 15px; }
 .ed-nation:hover { background: color-mix(in srgb, var(--nc) 7%, var(--c-paper-card)); }
 .ed-nation[aria-pressed="true"] { background: color-mix(in srgb, var(--nc) 12%, var(--c-paper-card)); border-color: var(--nc); box-shadow: 0 0 0 1px var(--nc), var(--shadow-1); }
+.ed-flag { position: relative; display: block; width: 48px; height: 29px; margin-bottom: 4px; }
+.ed-flag svg { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 4px; filter: drop-shadow(0 0 1px rgba(20, 20, 40, 0.55)) drop-shadow(0 3px 4px rgba(20, 20, 40, 0.18)); }
 .ed-big { font: 700 40px/1.05 "Figures", "Newsreader", Georgia, serif; }
 .ed-plus { margin-top: 2px; padding: 3px 10px; border-radius: 99px; background: color-mix(in srgb, var(--nc) 16%, transparent); font-weight: 700; font-size: 12.5px; }
 
@@ -60,8 +62,14 @@
 .ed-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
 .ed-shown a { color: var(--c-ink); font-weight: 700; text-underline-offset: 3px; }
 
-.ed-bar { display: flex; gap: 2px; height: 30px; margin-top: 14px; border-radius: 8px; overflow: hidden; }
-.ed-bar i { flex-basis: 0; min-width: 4px; transform-origin: left; animation: edFill 0.7s var(--ease-out) calc(var(--i) * 60ms) backwards; }
+/* who runs the councils: the rows stretch to fill the box, however tall the ballot paper beside it makes it */
+.ed-what > section { display: flex; flex-direction: column; }
+.ed-run { flex: 1; list-style: none; display: grid; grid-auto-rows: 1fr; gap: 8px; margin: 14px 0 4px; padding: 0; }
+.ed-run li { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(9px, 22px); align-content: center; gap: 4px 12px; font: 600 14px/1.35 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.ed-run b { font-weight: 800; font-variant-numeric: tabular-nums; }
+.ed-run em { grid-column: 1 / -1; display: block; overflow: hidden; border-radius: 99px; background: color-mix(in srgb, var(--c-ink) 7%, transparent); }
+.ed-run i { display: block; height: 100%; width: calc(var(--w) * 100%); min-width: 10px; border-radius: 99px; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 76%, #fff), var(--c)); transform-origin: left; animation: edFill 0.7s var(--ease-out) calc(var(--i) * 60ms) backwards; }
+
 .ed-key { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); gap: 6px 16px; }
 .ed-key li { display: flex; align-items: center; gap: 8px; font: 500 13.5px/1.35 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .ed-key li i { flex: none; width: 12px; height: 12px; border-radius: 4px; }
@@ -98,5 +106,5 @@
 }
 @keyframes edFillDown { from { transform: scaleY(0); } }
 @media (prefers-reduced-motion: reduce) {
-  .ed-road::after, .ed-bar i, .ed-dots i, .ed-shown, .ed-ink path { animation: none; }
+  .ed-road::after, .ed-run i, .ed-dots i, .ed-shown, .ed-ink path { animation: none; }
 }
