@@ -4,9 +4,8 @@
 // 1. Collects the member id of every MP, peer and former MP the site shows a face for (from the thumbnail address saved in the database).
 // 2. For each one that does not yet have a small copy, downloads Parliament's thumbnail (a 230 KB bitmap), shrinks it to 128 pixels and saves it as a WebP of a few kilobytes at
 //    frontend/public/portraits/<id>.webp. Copies already saved are left alone, so a daily run only fetches the newcomers.
-//    Current MPs also get a sharper 240-pixel copy (Parliament's thumbnails are 240 pixels, so that is the most there is) at frontend/public/portraits/hd/<id>.webp, which the large face
-//    on Your area uses; everywhere else keeps the small one, and Your area falls back to the small one if a sharp copy is missing.
-//    Ministers in the Lords are treated like current MPs, for the faces on the ministers' page.
+//    Everyone also gets a sharper 240-pixel copy (Parliament's thumbnails are 240 pixels, so that is the most there is) at frontend/public/portraits/hd/<id>.webp, which the site
+//    uses wherever a face is drawn large enough to show the difference. Ministers in the Lords and shareholders are treated like current MPs for the largest copy below.
 //    Current MPs also get a copy of up to 512 pixels at frontend/public/portraits/hq/<id>.webp for the faces drawn large (the MP profile, My MP, Your area, the share image). The 240-pixel
 //    thumbnail is all that Parliament's thumbnail address has, but its "Portrait" address (cropType=FullSize) holds the whole photograph at about 730 x 1100 pixels. Parliament's
 //    face-centred square is found inside that photograph (portraitCrop.js) and cut from it, so the framing is the same as before and the detail is two to three times greater. If
@@ -136,14 +135,14 @@ async function main() {
   const shard = process.argv.indexOf("--shard");
   const [shardNo, shardOf] = shard > -1 ? process.argv[shard + 1].split("/").map(Number) : [0, 1];
   const ids = found.ids.filter((_, i) => i % shardOf === shardNo % shardOf);
-  // With --ids every member named gets all the copies; otherwise only current MPs get the sharp ones.
+  // Everyone gets the 240-pixel copy. With --ids every member named gets the largest one too; otherwise only current MPs (and those listed above) do.
   const wantsHd = (id) => (found.mps ? found.mps.has(id) : true);
   const skipped = readSkipped();
   const today = new Date().toISOString().slice(0, 10);
   const stale = (d) => !d || (Date.parse(today) - Date.parse(d)) / 86_400_000 > RETRY_AFTER_DAYS;
   const again = new Set(ministerIds().filter((id) => new Set(blankIds().map(String)).has(id)));
   const needSmall = (id) => again.has(id) || !fs.existsSync(path.join(OUT, `${id}.webp`));
-  const needHd = (id) => again.has(id) || (wantsHd(id) && !fs.existsSync(path.join(HD_OUT, `${id}.webp`)));
+  const needHd = (id) => again.has(id) || !fs.existsSync(path.join(HD_OUT, `${id}.webp`));
   const needHq = (id) => wantsHd(id) && !fs.existsSync(path.join(HQ_OUT, `${id}.webp`)) && (given > -1 || stale(skipped[id]?.on));
   const missing = ids.filter((id) => needSmall(id) || needHd(id));
   console.log(`${ids.length} faces in use, ${missing.length} still need a small copy.`);

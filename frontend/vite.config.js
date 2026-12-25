@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolve } from 'node:path'
 import dataStatus from './scripts/data-status-plugin.mjs'
+import { portraitCopies } from './scripts/portrait-copies.mjs'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -13,6 +14,8 @@ export default defineConfig({
   // into a separate, stale copy of the runtime.
   // `virtual:data-status`: the dates shown on "Where our data comes from", read from the data files at build time.
   plugins: [react({ jsxImportSource: '/src/glossJsx' }), dataStatus(import.meta.dirname)],
+  // Which sharp copies of faces exist, so that only those are asked for (see src/lib/portrait.js).
+  define: portraitCopies(import.meta.dirname),
   // Browser tests live in e2e/ and run with Playwright, not Vitest.
   test: { exclude: ['e2e/**', 'node_modules/**'] },
   build: {

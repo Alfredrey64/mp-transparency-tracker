@@ -18,6 +18,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readXlsx } from "../../pipeline/shared/xlsx-lite.js";
 import { fetchRetry } from "../../pipeline/shared/httpFetch.js";
+import { upToPrices } from "./energy-lib.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(here, "../src/data/energyData.json");
@@ -363,6 +364,7 @@ async function main() {
   data.power = await electricity();
   data.bills = await bills();
   data.cpi = await cpiAnnual();
+  data.bills = upToPrices(data.bills, data.cpi.annual);
   data.cap = await priceCap();
   data.eu = await euPrices();
   data.fuelPoverty = await fuelPoverty();

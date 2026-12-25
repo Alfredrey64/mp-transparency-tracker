@@ -92,10 +92,8 @@ jobs:
             git reset --mixed HEAD~1
           fi
           branch="data-refresh/$(date +%F)"
-          if [ -n "$(gh pr list --state open --search 'head:data-refresh/' --json number --jq '.[0].number')" ]; then
-            echo "A refresh pull request is already open."
-            exit 0
-          fi
+          # An older refresh left open must not hide this week's figures: they still go on their own branch, and the issue says where.
+          older=$(gh pr list --state open --search 'head:data-refresh/' --json number --jq '.[0].number')
           {
             cat refresh-summary.md
             echo
@@ -112,7 +110,10 @@ jobs:
           # GitHub only lets this job open a pull request if the repository's setting "Allow GitHub Actions to create and approve pull requests" is on (Settings, Actions, General).
           # On 19 and 26 October it was off: the branch was pushed, the pull request was refused, and the new figures sat on the branch unseen. So if it is refused, say so in an issue
           # with the link that opens the pull request in one click.
-          if ! gh pr create --base main --head "$branch" --title "Refresh issue-page data ($(date +%F))" --body-file pr-body.md; then
+          if [ -n "$older" ]; then
+            { echo "New figures for the issue pages are on the branch \`$branch\`. They were not published, and an older refresh pull request (#$older) is still open, so it can be closed."; echo; echo "**[Open the new one]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)**"; echo; cat pr-body.md; } > issue-body.md
+            tell data-refresh-ready "New issue-page figures are ready to review ($(date +%F))" issue-body.md
+          elif ! gh pr create --base main --head "$branch" --title "Refresh issue-page data ($(date +%F))" --body-file pr-body.md; then
             { echo "New figures for the issue pages are on the branch \`$branch\`, ready to read and merge."; echo; echo "**[Open the pull request]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)**"; echo; echo "(The job could not open it itself because the repository setting \"Allow GitHub Actions to create and approve pull requests\" is off. Turn it on under Settings, Actions, General and it will.)"; echo; cat pr-body.md; } > issue-body.md
             tell data-refresh-ready "New issue-page figures are ready to review ($(date +%F))" issue-body.md
           fi
