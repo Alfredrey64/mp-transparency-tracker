@@ -94,7 +94,7 @@ export function BillCourse({ why, byKind, total, lastEnded, ballotNow, motions }
         <ol className="pmb-strip">
           {stages.map((st, i) => (
             <li key={st.key} data-law={st.key === "law" ? "1" : undefined}>
-              <button type="button" aria-expanded={open === STAGE_GROUPS[st.key]} aria-controls="pmb-list" disabled={!st.n} onClick={() => press(STAGE_GROUPS[st.key])}>
+              <button type="button" aria-expanded={open === STAGE_GROUPS[st.key]} aria-controls={open === STAGE_GROUPS[st.key] ? "pmb-list" : undefined} disabled={!st.n} onClick={() => press(STAGE_GROUPS[st.key])}>
                 <b>{n(st.n)}</b><span>{st.title}</span>
               </button>
               {/* between this gate and the next: how many went no further */}
@@ -116,7 +116,7 @@ export function BillCourse({ why, byKind, total, lastEnded, ballotNow, motions }
               const at = tree && !tree.narrow ? tree.boughs.find((x) => x.key === key)?.label : null;
               return (
                 <li key={key} data-empty={b.n ? undefined : "1"} style={{ "--c": BANDS[key].colour, "--i": i, "--part": b.n / Math.max(1, counts.total), ...(at ? { left: at.x, top: at.y } : null) }}>
-                  <button type="button" disabled={!b.n} aria-pressed={pinned === key} aria-controls="pmb-list" onClick={() => press(key)} onPointerEnter={(e) => hover(e, key)} onPointerLeave={(e) => hover(e, null)}>
+                  <button type="button" disabled={!b.n} aria-pressed={pinned === key} aria-controls={pinned === key ? "pmb-list" : undefined} onClick={() => press(key)} onPointerEnter={(e) => hover(e, key)} onPointerLeave={(e) => hover(e, null)}>
                     <b>{n(b.n)}</b><span>{b.label}</span><i>{share(b.n)}</i>
                   </button>
                 </li>
