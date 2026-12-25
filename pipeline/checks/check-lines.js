@@ -76,6 +76,8 @@ async function main() {
   const explained = data("voteExplained");
   console.log(`  Lords votes with no three-part explanation by hand (voteExplained.json): ${without(data("lordsVotes").list.map((r) => r.id), explained.lords).join(" ") || "none"}`);
   console.log(`  Commons votes with no three-part explanation by hand (voteExplained.json): ${without(divisions.map((d) => d.DivisionId), explained.commons).join(" ") || "none"}`);
+  const stale = data("backbenchBills").bills.filter((b) => data("backbenchLines")[b.id]?.[0] !== fingerprint(b.longTitle));
+  console.log(`  backbench bills of last session (backbenchLines.json): ${stale.map((b) => b.id).join(" ") || "none"}`);
   const entries = data("plainEntries");
   console.log(`  audit reports (plainEntries.json): ${without(data("auditReports").reports.map((r) => r.id), entries.audit).join(" ") || "none"}`);
   console.log(`  open consultations (plainEntries.json): ${without(data("consultations").items.map((c) => c.url), entries.consultations).join(" ") || "none"}`);

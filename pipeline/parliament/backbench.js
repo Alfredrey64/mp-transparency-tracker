@@ -65,6 +65,37 @@ export function ballotRow(bill, detail, today) {
   };
 }
 
+// Any private member's bill, as the list behind the tree shows it. `detail` is the bill's own record, which names its sponsor and carries its long title.
+export function billRow(bill, detail) {
+  const lead = (detail?.sponsors ?? []).find((s) => s.member)?.member;
+  return {
+    id: bill.billId,
+    title: bill.shortTitle,
+    kind: PMB_TYPES.find((t) => t.id === bill.billTypeId)?.key ?? "",
+    outcome: furthest(bill),
+    sponsor: lead?.name ?? "",
+    party: lead?.party ?? "",
+    memberId: lead?.memberId ?? null,
+    longTitle: String(detail?.longTitle ?? bill.longTitle ?? "").replace(/\s+/g, " ").trim(),
+    // when Parliament last changed the bill's record: while it is the same, the record is not asked for again
+    updated: detail ? bill.lastUpdate ?? null : null,
+  };
+}
+
+// The list for one session, asking for a bill's own record (`record(id)`, which may give null) only when the bill is new or has changed since `kept` was written.
+// A record that cannot be had leaves the row as it was, or bare until a later run.
+export async function billList(items, kept, record) {
+  const known = new Map((kept ?? []).map((b) => [b.id, b]));
+  const rows = [];
+  for (const bill of items) {
+    const was = known.get(bill.billId);
+    if (was?.updated && was.updated === bill.lastUpdate) { rows.push({ ...was, outcome: furthest(bill) }); continue; }
+    const detail = await record(bill.billId);
+    rows.push(!detail && was ? { ...was, outcome: furthest(bill), updated: null } : billRow(bill, detail));
+  }
+  return rows.sort((a, b) => a.title.localeCompare(b.title) || a.id - b.id);
+}
+
 // The day a session began: Parliament numbers its Early Day Motions afresh each session, so the day motion number 1 was tabled is the first day.
 export function sessionStarts(rows) {
   return rows.filter((r) => r.UIN === 1 && !r.AmendmentSuffix).map((r) => day(r.DateTabled)).sort();

@@ -1,4 +1,5 @@
 // One loader per data file that more than one place draws on, so they share a single fetch and a single cached copy (see useDataFile).
+import { withPlainLines } from "./backbenchList";
 import { withMeanings, withVoteMeanings } from "./meaning";
 
 export const councilsIndex = () => import("../data/councilsIndex.json");
@@ -9,6 +10,9 @@ export const lordsVotes = () => import("../data/lordsVotes.json");
 // Three of these arrive with the words that explain them already on each entry (lib/meaning.js), so a page never shows one wording and then swaps it for another.
 export const lordsAmendments = () => Promise.all([import("../data/lordsAmendments.json"), import("../data/plainVotes.json"), import("../data/officialClauses.json")])
   .then(([a, plain, clauses]) => ({ default: withVoteMeanings(a.default, plain.default, clauses.default) }));
+// Last session's backbench bills with their plain lines (lib/backbenchList.js).
+export const backbenchBills = () => Promise.all([import("../data/backbenchBills.json"), import("../data/backbenchLines.json"), import("../data/plainEntriesAuto.json")])
+  .then(([list, hand, auto]) => ({ default: withPlainLines(list.default.bills, hand.default, auto.default.bills) }));
 // Explanations written by hand stand over the ones the daily job writes for votes nobody has got to yet.
 export const voteDetails = () => Promise.all([import("../data/voteExplained.json"), import("../data/voteExplainedAuto.json"), import("../data/commonsAmendments.json")])
   .then(([hand, auto, a]) => ({ default: { explained: { lords: { ...auto.default.lords, ...hand.default.lords }, commons: { ...auto.default.commons, ...hand.default.commons } }, commons: a.default.votes } }));

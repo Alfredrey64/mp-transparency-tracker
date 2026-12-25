@@ -5,7 +5,8 @@
 //    (see backbench.js). The session numbers come from the newest bills on the list, so a new session is picked up by itself.
 // 2. Looks up the sponsor of each ballot bill in the current session (the bill's own record names them).
 // 3. Lists the Early Day Motions tabled since the current session began from Parliament's Early Day Motions API, and summarises who signs what.
-// 4. Writes frontend/src/data/backbench.json for the Backbench power page.
+// 4. Writes frontend/src/data/backbench.json for the Backbench power page, and backbenchBills.json: every bill of the last session, with who brought it in, how far it got
+//    and its official title, which the page lists when a box on its tree is opened.
 //
 // If the lists come back far too short (an upstream outage) the existing file is left alone.
 //
@@ -13,9 +14,10 @@
 
 import { existsSync, readFileSync, writeFileSync } from "fs";
 import { fetchRetry } from "../shared/httpFetch.js";
-import { PMB_TYPES, summariseBills, sumCounts, ballotRow, sessionStarts, summariseMotions } from "./backbench.js";
+import { PMB_TYPES, summariseBills, sumCounts, ballotRow, billList, sessionStarts, summariseMotions } from "./backbench.js";
 
 const OUTPUT = "frontend/src/data/backbench.json";
+const LIST = "frontend/src/data/backbenchBills.json";
 const BILLS = "https://bills-api.parliament.uk/api/v1";
 const EDMS = "https://oralquestionsandmotions-api.parliament.uk/EarlyDayMotions/list";
 const MIN_BILLS = 100;
@@ -112,6 +114,9 @@ async function main() {
   };
   out.bills.currentTotal = sumCounts(out.bills.current);
   out.bills.previousTotal = sumCounts(out.bills.previous);
+  const listed = existsSync(LIST) ? JSON.parse(readFileSync(LIST, "utf8")) : null;
+  const bills = await billList(bySession[previous], listed?.session === previous ? listed.bills : [], (id) => getJson(`${BILLS}/Bills/${id}`).catch(() => null));
+  writeFileSync(LIST, `${JSON.stringify({ session: previous, bills })}\n`);
   writeFileSync(OUTPUT, `${JSON.stringify(out)}\n`);
   console.log(`Wrote ${OUTPUT}: ${out.bills.previousTotal.total} + ${out.bills.currentTotal.total} bills, ${out.motions.current.total} motions this session.`);
 }

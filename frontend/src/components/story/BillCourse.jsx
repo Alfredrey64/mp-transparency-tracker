@@ -7,6 +7,8 @@ import { useGo } from "./useGo";
 import { billStages, billTree, billsIn, BOUGHS } from "../../lib/billTree";
 import { BallotDrum } from "./BallotDrum";
 import { BillTree } from "./BillTree";
+import { BillList } from "./BillList";
+import Unfold from "../Unfold";
 import "../../billcourse.css";
 
 // Each bough has a light colour of its own, which its leaves and its tip take.
@@ -19,6 +21,8 @@ const BANDS = {
   law: { colour: "#FFD36B", means: "Passed both the Commons and the Lords and received Royal Assent." },
 };
 const COLOURS = Object.fromEntries(Object.entries(BANDS).map(([key, b]) => [key, b.colour]));
+// the box each count at the top opens (lib/backbenchList.js)
+const STAGE_GROUPS = { start: "start", second: "past2", other: "reached", law: "law" };
 const KINDS = [["all", "All bills"], ["ballot", "Ballot"], ["tenMinute", "Ten Minute Rule"], ["presentation", "Presentation"], ["lords", "From the Lords"]];
 const n = (x) => Number(x).toLocaleString("en-GB");
 
@@ -51,7 +55,10 @@ function Loss({ from, to }) {
 export function BillCourse({ why, byKind, total, lastEnded, ballotNow, motions }) {
   const [ref, go] = useGo(0.15);
   const [kind, setKind] = useState("all");
-  const [pinned, setPinned] = useState(null);
+  // the box whose bills are listed under the tree
+  const [open, setOpen] = useState(null);
+  const pinned = BOUGHS.includes(open) ? open : null;
+  const press = (group) => setOpen((was) => (was === group ? null : group));
   const [over, setOver] = useState(null);
   const [box, width] = useWidth();
   const reduced = useReducedMotion();
@@ -77,7 +84,7 @@ export function BillCourse({ why, byKind, total, lastEnded, ballotNow, motions }
       <p className="pmb-why">{why}</p>
       <div className="pmb-pick" role="group" aria-label="Kind of bill">
         {KINDS.map(([key, label]) => (
-          <button key={key} type="button" aria-pressed={kind === key} onClick={() => { setKind(key); setPinned(null); setOver(null); }}>{label} <b>{n(key === "all" ? total.total : byKind[key].total)}</b></button>
+          <button key={key} type="button" aria-pressed={kind === key} onClick={() => { setKind(key); setOver(null); }}>{label} <b>{n(key === "all" ? total.total : byKind[key].total)}</b></button>
         ))}
       </div>
       <div className="pmb-course">
@@ -87,7 +94,9 @@ export function BillCourse({ why, byKind, total, lastEnded, ballotNow, motions }
         <ol className="pmb-strip">
           {stages.map((st, i) => (
             <li key={st.key} data-law={st.key === "law" ? "1" : undefined}>
-              <b>{n(st.n)}</b><span>{st.title}</span>
+              <button type="button" aria-expanded={open === STAGE_GROUPS[st.key]} aria-controls="pmb-list" disabled={!st.n} onClick={() => press(STAGE_GROUPS[st.key])}>
+                <b>{n(st.n)}</b><span>{st.title}</span>
+              </button>
               {/* between this gate and the next: how many went no further */}
               {i < stages.length - 1 && <Loss from={st.n} to={stages[i + 1].n} />}
             </li>
@@ -98,7 +107,7 @@ export function BillCourse({ why, byKind, total, lastEnded, ballotNow, motions }
             <BillTree
               tree={tree} colours={COLOURS} lit={shown} still={still} go={go}
               label={`A tree with a leaf for each bill, higher the further it got. ${BOUGHS.map((key) => `${boxes[key].label}: ${n(billsIn(counts, key))}`).join(". ")}.`}
-              onHover={setOver} onPick={(key) => setPinned((was) => (was === key ? null : key))}
+              onHover={setOver} onPick={press}
             />
           )}
           <ul className="pmb-ends">
@@ -107,7 +116,7 @@ export function BillCourse({ why, byKind, total, lastEnded, ballotNow, motions }
               const at = tree && !tree.narrow ? tree.boughs.find((x) => x.key === key)?.label : null;
               return (
                 <li key={key} data-empty={b.n ? undefined : "1"} style={{ "--c": BANDS[key].colour, "--i": i, "--part": b.n / Math.max(1, counts.total), ...(at ? { left: at.x, top: at.y } : null) }}>
-                  <button type="button" disabled={!b.n} aria-pressed={pinned === key} onClick={() => setPinned(pinned === key ? null : key)} onPointerEnter={(e) => hover(e, key)} onPointerLeave={(e) => hover(e, null)}>
+                  <button type="button" disabled={!b.n} aria-pressed={pinned === key} aria-controls="pmb-list" onClick={() => press(key)} onPointerEnter={(e) => hover(e, key)} onPointerLeave={(e) => hover(e, null)}>
                     <b>{n(b.n)}</b><span>{b.label}</span><i>{share(b.n)}</i>
                   </button>
                 </li>
@@ -115,7 +124,10 @@ export function BillCourse({ why, byKind, total, lastEnded, ballotNow, motions }
             })}
           </ul>
         </div>
-        <p className="pmb-means" aria-live="polite" style={shown ? { "--c": BANDS[shown].colour } : undefined} data-on={shown ? "1" : undefined}>{shown ? BANDS[shown].means : "Each leaf is one bill, and the higher it grows the further it got. The lights climbing the trunk turn off where bills like them stopped. Press a bough to follow one way."}</p>
+        <p className="pmb-means" aria-live="polite" style={shown ? { "--c": BANDS[shown].colour } : undefined} data-on={shown ? "1" : undefined}>{shown ? BANDS[shown].means : "Each leaf is one bill, and the higher it grows the further it got. The lights climbing the trunk turn off where bills like them stopped. Press a box or a number to see the bills in it."}</p>
+        <Unfold open={Boolean(open)} settle>
+          {open && <BillList group={open} kind={kind} means={BANDS[open]?.means} colours={COLOURS} onClose={() => setOpen(null)} />}
+        </Unfold>
       </div>
 
       <div className="pmb-pair">

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { furthest, summariseBills, sumCounts, nextSitting, ballotRow, sessionStarts, summariseMotions } from "./backbench.js";
+import { furthest, summariseBills, sumCounts, nextSitting, ballotRow, sessionStarts, summariseMotions, billList } from "./backbench.js";
 
 const bill = (over) => ({ billId: 1, shortTitle: "A Bill", billTypeId: 7, isAct: false, billWithdrawn: null, isDefeated: false, currentHouse: "Commons", originatingHouse: "Commons", currentStage: { description: "2nd reading", stageSittings: [] }, ...over });
 
@@ -64,3 +64,20 @@ describe("early day motions", () => {
     expect(s.top[1].text).toBe("");
   });
 });
+
+describe("the list of one session's bills", () => {
+  const record = { longTitle: "A Bill to require  swift bricks.", sponsors: [{ member: { memberId: 7, name: "A Member", party: "Independent" } }] };
+  it("asks for a bill's record only when it is new or has changed, and keeps what it had if the record cannot be had", async () => {
+    const asked = [];
+    const get = (answer) => async (id) => { asked.push(id); return answer; };
+    const first = await billList([bill({ lastUpdate: "a" })], [], get(record));
+    expect(first[0]).toMatchObject({ id: 1, kind: "ballot", outcome: "second", sponsor: "A Member", memberId: 7, longTitle: "A Bill to require swift bricks.", updated: "a" });
+    expect((await billList([bill({ lastUpdate: "a", isAct: true })], first, get(record)))[0].outcome).toBe("law");
+    expect(asked).toEqual([1]);
+    const failed = await billList([bill({ lastUpdate: "b" })], first, get(null));
+    expect(failed[0]).toMatchObject({ sponsor: "A Member", updated: null });
+    expect((await billList([bill({ billId: 2, lastUpdate: "a" })], first, get(null)))[0]).toMatchObject({ sponsor: "", updated: null });
+    expect(asked).toEqual([1, 1, 2]);
+  });
+});
+

@@ -109,6 +109,11 @@ export const SYSTEM = {
     "Start with a verb such as Asks, Congratulates or Regrets, so it reads as what the motion does, not as fact. Do not say the claims in it are true.",
     ...RULES,
   ].join("\n"),
+  privatebill: [
+    "You explain what a UK private member's bill, a proposed law brought in by an MP or peer who is not a government minister, would do, using only its official title.",
+    "Start with the words This bill would. Name each main thing it would change. If the title does not say what would change, say that the official title gives no detail. Do not say whether it is good or bad.",
+    ...RULES,
+  ].join("\n"),
   standards: [
     "You rewrite what the House of Commons Committee on Standards said about one MP so that anyone can understand what happened and what followed.",
     "Do not add blame, motive or detail, and do not turn an allegation into a finding. Keep every finding and penalty exactly as strong as the text has it.",
@@ -121,7 +126,7 @@ export const SYSTEM = {
   ].join("\n"),
 };
 
-const LABELS = { audit: ["Audit report", "Department"], consultation: ["Consultation", "Department"], motion: ["Early day motion", "Tabled by"], standards: ["Standards report", "Committee"] };
+const LABELS = { audit: ["Audit report", "Department"], consultation: ["Consultation", "Department"], motion: ["Early day motion", "Tabled by"], standards: ["Standards report", "Committee"], privatebill: ["Private member's bill", "Brought in by"] };
 
 export function userMessage(source) {
   const report = source.kind === "report" || source.kind === "summary";

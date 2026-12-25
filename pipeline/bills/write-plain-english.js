@@ -13,7 +13,7 @@
 //   ANTHROPIC_API_KEY Anthropic's Claude API, which is paid.
 // A vote on a change to a bill, in either House, that nobody has explained by hand (voteExplained.json) is explained the same way, in three parts, into voteExplainedAuto.json.
 //
-// Audit reports, open consultations, the motions shown on MP pages and new standards reports that nobody has put into plain English by hand (plainEntries.json) get one line
+// Audit reports, open consultations, the motions shown on MP pages, new standards reports and last session's backbench bills that nobody has put into plain English by hand (plainEntries.json, backbenchLines.json) get one line
 // each in plainEntriesAuto.json. There are several hundred motions, so only a few dozen are done in a run and the rest follow on later days.
 // Without either it does nothing to the data apart from putting back rewrites already in the cache, and exits cleanly, so a copy of the site without a key never fails. A request
 // that fails leaves that record with the official wording only; the pages fall back to it. The free tier has daily limits, so when the service says "too many requests" the run
@@ -24,6 +24,7 @@
 import { existsSync, readFileSync, writeFileSync } from "fs";
 import { fetchRetry, mapLimit } from "../shared/httpFetch.js";
 import { headingKey } from "../shared/officialText.js";
+import { fingerprint } from "../../frontend/src/lib/billText.js";
 import { GEMINI_FALLBACKS, GEMINI_MODEL, MODEL, SYSTEM, checkExplained, checkRewrite, entrySource, explainSource, fromCache, instrumentSource, reportSource, toCache, userMessage, voteSource } from "./plainEnglish.js";
 
 const REPORTS = "frontend/src/data/committeeReports.json";
@@ -42,6 +43,9 @@ const AUDIT = "frontend/src/data/auditReports.json";
 const CONSULTATIONS = "frontend/src/data/consultations.json";
 const MOTIONS = "frontend/src/data/edmTexts.json";
 const STANDARDS = "frontend/src/data/standardsReportAuto.json";
+// Last session's backbench bills (fetch-backbench.js) and the lines written for them by hand, each tied to the official title it was written from.
+const BACKBENCH = "frontend/src/data/backbenchBills.json";
+const BACKBENCH_LINES = "frontend/src/data/backbenchLines.json";
 const MOTIONS_PER_RUN = 60;
 // The official wording read by fetch-official-text.js, which runs before this.
 const OFFICIAL = { reports: "frontend/src/data/officialReports.json", instruments: "frontend/src/data/officialInstruments.json", clauses: "frontend/src/data/officialClauses.json" };
@@ -134,6 +138,10 @@ async function main() {
   for (const r of read(AUDIT, { reports: [] }).reports) entry("audit", r.id, entrySource("audit", r.id, r.title, (r.departments ?? []).join(", "), [r.summary, ...(r.found ?? [])].join(" ").slice(0, 2500)));
   for (const c of read(CONSULTATIONS, { items: [] }).items) entry("consultations", c.url, entrySource("consultation", c.url, c.title, c.department, c.summary));
   for (const [id, d] of Object.entries(read(STANDARDS, {}))) entry("standards", id, entrySource("standards", id, "Committee on Standards report", "", [d.offence, d.sanction].filter(Boolean).join(" ")));
+  const billsByHand = read(BACKBENCH_LINES, {});
+  for (const b of read(BACKBENCH, { bills: [] }).bills) {
+    if (billsByHand[b.id]?.[0] !== fingerprint(b.longTitle)) entry("bills", b.id, entrySource("privatebill", b.id, b.title, b.sponsor, b.longTitle));
+  }
   // Motions come last: there are the most of them and they already show their own ask.
   for (const [id, m] of Object.entries(read(MOTIONS, {}))) entry("edms", id, entrySource("motion", id, m.title, "", m.text.slice(0, 2500)));
   const usable = items.filter((i) => i.source);
@@ -191,7 +199,7 @@ async function main() {
   cache = Object.fromEntries(Object.entries(cache).filter(([k]) => live.has(k)));
   let applied = 0;
   const auto = { lords: {}, commons: {} };
-  const entries = { audit: {}, consultations: {}, edms: {}, standards: {} };
+  const entries = { audit: {}, consultations: {}, edms: {}, standards: {}, bills: {} };
   for (const { record, explains, entry: line, source } of usable) {
     const text = fromCache(cache, source);
     if (line) {

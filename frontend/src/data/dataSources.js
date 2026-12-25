@@ -131,6 +131,7 @@ export const BY_HAND = [
   { hand: "election-day-notes", ...row("How each nation votes, and notes on the next polling day", ["GOV.UK, legislation.gov.uk and the Electoral Office for Northern Ireland", ""]) },
   { hand: "vote-lines", ...row("The plain-English line on each vote", COMMONS_VOTES) },
   { hand: "bill-lines", ...row("The plain-English line on each bill", BILLS) },
+  { hand: "backbench-lines", ...row("The plain-English line on each of last session’s backbench bills", BILLS) },
   { hand: "vote-promises", ...row("Which votes tested a manifesto promise", COMMONS_VOTES) },
   { hand: "quiz-positions", ...row("Where each party stands, for the quiz", ["The parties' own announcements and GOV.UK", ""]) },
   { hand: "party-positions", ...row("What each party's manifesto promised", ["Party manifestos and the Commons Library", "https://commonslibrary.parliament.uk/"]) },
