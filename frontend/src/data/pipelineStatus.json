@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-24T11:42:04.370Z",
-  "succeededCount": 70,
-  "totalCount": 71,
+  "generatedAt": "2026-12-25T12:08:06.482Z",
+  "succeededCount": 71,
+  "totalCount": 72,
   "sources": [
     {
       "label": "Financial interests",
@@ -232,6 +232,10 @@
       "succeeded": true
     },
     {
+      "label": "Companies House records for companies members hold shares in",
+      "succeeded": true
+    },
+    {
       "label": "Register entry details and end dates",
       "succeeded": true
     },
@@ -261,7 +265,7 @@
     },
     {
       "label": "Acts of Parliament made law this year (legislation.gov.uk)",
-      "succeeded": true
+      "succeeded": false
     },
     {
       "label": "What each report, instrument and amended clause says it is about (from the authors' own documents)",
@@ -269,7 +273,7 @@
     },
     {
       "label": "Plain-English rewrites of reports, instruments, votes on changes to bills, consultations and motions (AI, from the official wording)",
-      "succeeded": false
+      "succeeded": true
     },
     {
       "label": "Full Fact pledge list",
