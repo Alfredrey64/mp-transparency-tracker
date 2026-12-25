@@ -20,6 +20,7 @@ import SeatLookup from "./SeatLookup";
 import CompareElections from "./CompareElections";
 import { loadConstituencies } from "../lib/electionData";
 import { Reveal, CountUp } from "./Motion";
+import "../electionhistory.css";
 
 // The past elections tab: pick any general election since 1945 to see the balance of seats and votes, the government that followed, and a map
 // of who won where. Results are from Parliament's constituency data (see scripts/build-election-history.mjs).

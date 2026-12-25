@@ -1,0 +1,5 @@
+/* Styles used by one page only (PartyPolicies), kept out of the download for a first visit. */
+/* ---- Party promise cards ------------------------------------------------------------------------------------------------------------------------ */
+.party-card { display: flex; flex-direction: column; overflow: hidden; cursor: pointer; border: 1px solid var(--c-hairline); border-radius: 18px; background: var(--c-paper-card); box-shadow: var(--shadow-1); transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out); }
+.party-card:hover { transform: scale(1.018); box-shadow: var(--shadow-3); }
+.party-card-body { display: flex; flex-direction: column; flex: 1; padding: 20px 20px 20px; background: linear-gradient(180deg, color-mix(in srgb, var(--p) 8%, var(--c-paper-card)), var(--c-paper-card) 55%); }

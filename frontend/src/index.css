@@ -251,8 +251,6 @@ main:has(.ons-toolbar, .ma-jump, .tl-nav, .cr-sticky) :where(:focus-visible) { s
 
 /* Career tab: bars grow out from their left edge, once, when the tab opens. */
 @keyframes careerBar { from { transform: scaleX(0); opacity: 0.4; } to { transform: scaleX(1); opacity: 1; } }
-.career-bar { transform-origin: left center; }
-@media (prefers-reduced-motion: reduce) { .career-bar { animation: none; } }
 
 /* Touch screens: small text-link buttons (a row of 14px-high "Download" or
    "Glossary →" links) get an invisible, larger area to tap, without moving
@@ -318,38 +316,14 @@ main:has(.ons-toolbar, .ma-jump, .tl-nav, .cr-sticky) :where(:focus-visible) { s
   }
   body { background: #fff; }
   * { animation: none !important; transition: none !important; }
-  .tier-panel { opacity: 1 !important; transform: none !important; }
 }
-
-/* Britain in numbers: the range and jump bar stays in reach on a wide screen,
-   and the jump chips slide sideways rather than wrapping on a phone. */
-.ons-toolbar { background: color-mix(in srgb, var(--c-paper) 96%, transparent); z-index: 12; }
-
-@media (min-width: 900px) and (min-height: 680px) {
-  .ons-toolbar { position: sticky; top: 0; }
-}
-
-/* The fold-out explanation on each Britain in numbers card: no default marker, a turning chevron. */
-.ons-dive > summary::-webkit-details-marker { display: none; }
-.ons-dive[open] .ons-dive-chevron { transform: rotate(180deg); }
 
 /* Britain in numbers on touch screens: every control is a comfortable thumb target. */
 @media (pointer: coarse), (max-width: 700px) {
   .ons-tap { min-height: 44px; box-sizing: border-box; }
   button.ons-tap[role="radio"], a.ons-tap:not(.ons-inline) { display: inline-flex; align-items: center; padding-left: 16px; padding-right: 16px; }
-  .ons-inline { display: inline-flex; align-items: center; min-height: 44px; }
   summary.ons-tap { display: flex; align-items: center; }
-  
 }
-
-/* The headline tiles do not move on hover: lifting a tile under a stationary pointer makes it flicker while the page scrolls past. */
-.ons-tile { transition: box-shadow 0.25s ease, transform 0.3s var(--ease-out), border-color 0.25s; }
-.ons-tile:hover, .ons-tile:focus-visible { box-shadow: 0 16px 30px -18px rgba(0, 0, 0, 0.55); transform: scale(1.016); }
-.ons-tile:active { transform: translateY(-1px) scale(0.99); }
-@media (prefers-reduced-motion: reduce) { .ons-tile:hover, .ons-tile:active { transform: none; } }
-
-.ons-cardvalue { text-align: right; }
-@media (max-width: 700px) { .ons-cardvalue { text-align: left; flex: 1 1 100%; } }
 
 /* Chips, buttons and fields on the compare page. */
 @media (pointer: coarse), (max-width: 700px) {
@@ -400,10 +374,6 @@ main:has(.ons-toolbar, .ma-jump, .tl-nav, .cr-sticky) :where(:focus-visible) { s
 .bd-grid[data-active="0"] .bd-sq[data-row="0"], .bd-grid[data-active="1"] .bd-sq[data-row="1"], .bd-grid[data-active="2"] .bd-sq[data-row="2"],
 .bd-grid[data-active="3"] .bd-sq[data-row="3"], .bd-grid[data-active="4"] .bd-sq[data-row="4"], .bd-grid[data-active="5"] .bd-sq[data-row="5"],
 .bd-grid[data-active="6"] .bd-sq[data-row="6"], .bd-grid[data-active="7"] .bd-sq[data-row="7"] { opacity: 1; }
-
-/* A small text-style button: "See the chart". Big enough to tap, quiet enough to read around. */
-.ons-linkbtn { background: none; border: none; padding: 8px 0 0; font-family: 'Public Sans', system-ui, sans-serif; font-size: 13px; font-weight: 600; line-height: 1.2; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 32px; }
-@media (pointer: coarse), (max-width: 700px) { .ons-linkbtn { min-height: 44px; padding-top: 12px; } }
 
 /* Regions page: the map beside the league table on wide screens, stacked on narrow ones. */
 .regions-grid { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(300px, 1fr); gap: 20px; align-items: start; }
@@ -469,17 +439,10 @@ main:has(.ons-toolbar, .ma-jump, .tl-nav, .cr-sticky) :where(:focus-visible) { s
    Security" is read in full. A row that really needs one fixed line says so with .keep-line (the page-top breadcrumb, a band label inside a drawing). e2e/truncation.audit.mjs
    checks every page for text that is still cut. */
 main [style*="text-overflow: ellipsis"]:not(.keep-line), .dn-who b, .dn-row span, .cp-bar-name, .as-parties b, .rk-who, .rk-pod-party span, .lv-side b, .cb-label, .tier-pill { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere; }
-
-/* The Committees page's diagrams and cards animate in once, when the page loads. Plain CSS: nothing runs while the page scrolls. */
-.cm-seg { stroke-dasharray: var(--len) var(--rest); animation: cm-seg 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: calc(var(--i, 0) * 70ms); }
 @keyframes cm-seg { from { stroke-dasharray: 0 var(--C); } }
-.cm-bar { transform-origin: left center; animation: cm-bar 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: calc(var(--i, 0) * 60ms + 150ms); }
 @keyframes cm-bar { from { transform: scaleX(0); } }
-.cm-card { animation: cm-card 0.5s ease-out backwards; animation-delay: calc(min(var(--i, 0), 14) * 35ms); }
 @keyframes cm-card { from { opacity: 0; transform: translateY(10px); } }
-.cm-dot { animation: cm-dot 0.4s var(--ease-out) backwards; animation-delay: calc(var(--d, 0) * 22ms + 200ms); }
 @keyframes cm-dot { from { opacity: 0; transform: scale(0.2); } }
-@media (prefers-reduced-motion: reduce) { .cm-seg, .cm-bar, .cm-card, .cm-dot { animation: none; } }
 
 /* The most and least deprived lists sit side by side when there is room. */
 .dep-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 32px; }
@@ -490,9 +453,6 @@ main [style*="text-overflow: ellipsis"]:not(.keep-line), .dn-who b, .dn-row span
    never a lone box beside empty space. On a phone that works out as two to a row, with an odd last box running full width. */
 .box-row { --gap: 14px; display: flex; flex-wrap: wrap; gap: var(--gap); }
 .box-row > * { flex: 1 1 max(min(100%, var(--min, 150px)), calc((100% - (var(--n, 4) - 1) * var(--gap)) / var(--n, 4))); min-width: 0; }
-/* A headline tile sets its figure to fit: --chars is how many characters the figure has, and a figure takes at most 0.6 em a character of the room the tile has. */
-.ons-tile { container-type: inline-size; }
-.tile-num { font-size: clamp(16px, calc(100cqi / (var(--chars, 8) * 0.62)), 42px); }
 
 /* The whole-UK deprivation map: map beside its key on a wide screen, stacked on a phone. */
 .dep-uk-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
@@ -570,24 +530,6 @@ a[target="_blank"]::after { content: "" / " (opens in a new tab)"; }
 .ge-fadein { animation: geFadeIn 0.5s ease-out backwards; }
 .ge-tab { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease; }
 .ge-tab:hover { transform: scale(1.012); }
-/* The strip of elections on Past elections: each column is a bar and its year, and the chosen one has a box round the two with the same room on every side. */
-.eh-led { display: flex; align-items: center; gap: 10px; margin: 7px 0 0 18px; font-weight: 500; font-size: 13.5px; line-height: 1.35; color: var(--c-ink-soft); }
-.eh-faces { display: flex; flex: none; }
-.eh-faces img, .eh-faces i { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--gc); background: #fff; }
-.eh-faces > * + * { margin-left: -12px; }
-.eh-faces i { display: grid; place-items: center; font-style: normal; font-size: 13px; font-weight: 700; color: #333; }
-.eh-strip { display: flex; align-items: flex-start; gap: 1px; overflow-x: auto; margin-top: 8px; padding: 10px 2px 8px; }
-.eh-col { flex: 1 0 44px; display: flex; justify-content: center; margin: 0; padding: 0; border: 0; background: none; color: var(--c-ink); cursor: pointer; }
-.eh-pill { display: flex; flex-direction: column; align-items: center; gap: 6px; box-sizing: border-box; width: 44px; padding: 6px 0; border: 2px solid transparent; border-radius: 13px; transition: background-color 0.2s ease, border-color 0.2s ease; }
-.eh-col:hover .eh-pill { background: var(--c-paper-sunk); }
-.eh-col[aria-pressed="true"] .eh-pill { border-color: var(--gc); background: color-mix(in srgb, var(--gc) 10%, var(--c-paper-card)); }
-.eh-col:focus-visible { outline: none; }
-.eh-col:focus-visible .eh-pill { outline: 3px solid var(--c-brand); outline-offset: 2px; }
-.eh-bar { display: flex; flex-direction: column-reverse; width: 24px; height: 76px; border-radius: 7px; overflow: hidden; background: var(--c-paper); }
-.eh-bar > span { display: block; min-height: 1px; }
-.eh-year { display: grid; justify-items: center; font: 700 13px/16px "Public Sans", system-ui, sans-serif; font-variant-numeric: lining-nums tabular-nums; color: var(--c-ink-soft); }
-.eh-year small { font: 600 11px/14px "Public Sans", system-ui, sans-serif; }
-.eh-col[aria-pressed="true"] .eh-year { color: var(--c-ink); }
 .ge-pop { animation: gePop 0.5s var(--ease-out) backwards; }
 @keyframes gePop { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {

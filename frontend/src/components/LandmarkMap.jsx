@@ -4,6 +4,7 @@ import { COLORS, FONT_BODY, FONT_DISPLAY, readable } from "../theme";
 import { DOT, layoutLandmarks, nearestNode } from "../lib/landmarkLayout";
 import { watchWidth } from "../lib/watchWidth";
 import { toCss } from "../lib/zoom";
+import "../lmap.css";
 
 // Landmark votes at a glance: one dot for each vote, with time running across and the theme running down. Hover or tap a dot to read what it was;
 // "Read it below" jumps to its card. Filled dots are votes that were carried, hollow ones were lost or failed. The cards underneath hold the same

@@ -21,6 +21,7 @@ import { SinceList } from "./SinceThen";
 import { leaderOf } from "../lib/partyLeader";
 import LeaderPortrait from "./LeaderPortrait";
 import CloseX from "./CloseX";
+import "../partypolicies.css";
 
 // The party-colour dot is the only element that shares a layoutId between
 // the grid card and the modal — like the CommonsBadge morph elsewhere in

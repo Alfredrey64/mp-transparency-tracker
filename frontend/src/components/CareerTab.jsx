@@ -11,6 +11,7 @@ import CareerGlance from "./CareerGlance";
 import CareerBands from "./CareerBands";
 import { useGo } from "./story/useGo";
 import { toCss } from "../lib/zoom";
+import "../careerbar.css";
 
 // The box that says what an entry was, and the committee record it reads, are fetched when first needed.
 const RolePopup = lazy(() => import("./RolePopup"));

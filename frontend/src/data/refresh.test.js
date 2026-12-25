@@ -35,10 +35,12 @@ describe("weekly data refresh", () => {
     expect(brexit).toContain("latestRegionalTrade");
     expect(brexit).toContain("gdpBuilt");
   });
-  it("is run by a weekly workflow that opens a pull request instead of changing the site", () => {
+  it("is run by a weekly workflow that publishes what passes the tests and holds the rest for a person", () => {
     expect(workflow).toContain("cron:");
-    expect(workflow).toContain("gh pr create");
     expect(workflow).toContain("refresh-issue-data.mjs");
-    expect(workflow).not.toMatch(/git push origin main/);
+    // Each page's new figures are tried on their own before anything reaches the site.
+    expect(workflow.indexOf("publish-passing.mjs")).toBeGreaterThan(workflow.indexOf("check-saved-data.js"));
+    expect(workflow.indexOf("git push origin HEAD:main")).toBeGreaterThan(workflow.indexOf("publish-passing.mjs"));
+    expect(workflow).toContain("gh pr create");
   });
 });

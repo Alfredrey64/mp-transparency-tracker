@@ -1,0 +1,34 @@
+/* Styles used by one page only (SectorPage), kept out of the download for a first visit. */
+
+/* Britain in numbers: the range and jump bar stays in reach on a wide screen,
+   and the jump chips slide sideways rather than wrapping on a phone. */
+.ons-toolbar { background: color-mix(in srgb, var(--c-paper) 96%, transparent); z-index: 12; }
+@media (min-width: 900px) and (min-height: 680px) {
+  .ons-toolbar { position: sticky; top: 0; }
+}
+
+/* The fold-out explanation on each Britain in numbers card: no default marker, a turning chevron. */
+.ons-dive > summary::-webkit-details-marker { display: none; }
+.ons-dive[open] .ons-dive-chevron { transform: rotate(180deg); }
+@media (pointer: coarse), (max-width: 700px) {
+  .ons-inline { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+/* The headline tiles do not move on hover: lifting a tile under a stationary pointer makes it flicker while the page scrolls past. */
+.ons-tile { transition: box-shadow 0.25s ease, transform 0.3s var(--ease-out), border-color 0.25s; }
+.ons-tile:hover, .ons-tile:focus-visible { box-shadow: 0 16px 30px -18px rgba(0, 0, 0, 0.55); transform: scale(1.016); }
+.ons-tile:active { transform: translateY(-1px) scale(0.99); }
+@media (prefers-reduced-motion: reduce) { .ons-tile:hover, .ons-tile:active { transform: none; }
+}
+
+.ons-cardvalue { text-align: right; }
+@media (max-width: 700px) { .ons-cardvalue { text-align: left; flex: 1 1 100%; }
+}
+
+/* A small text-style button: "See the chart". Big enough to tap, quiet enough to read around. */
+.ons-linkbtn { background: none; border: none; padding: 8px 0 0; font-family: 'Public Sans', system-ui, sans-serif; font-size: 13px; font-weight: 600; line-height: 1.2; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 32px; }
+@media (pointer: coarse), (max-width: 700px) { .ons-linkbtn { min-height: 44px; padding-top: 12px; }
+}
+/* A headline tile sets its figure to fit: --chars is how many characters the figure has, and a figure takes at most 0.6 em a character of the room the tile has. */
+.ons-tile { container-type: inline-size; }
+.tile-num { font-size: clamp(16px, calc(100cqi / (var(--chars, 8) * 0.62)), 42px); }

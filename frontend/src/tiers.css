@@ -1,3 +1,8 @@
+/* Styles used by one page only (GovernmentTiers), kept out of the download for a first visit. */
+@media print {
+  .tier-panel { opacity: 1 !important; transform: none !important; }
+}
+
 /* "Who does what? The tiers of government" (components/GovernmentTiers.jsx).
    Each tier is a band, and each band is narrower than the one above because it covers a smaller area: the whole UK at the top, one village at the bottom. Between the bands an
    arrow shows what passes down (laws, rules, money). Down the right a green line starts at you, the voter, and reaches out to every tier you vote for; the one tier it passes by,

@@ -39,6 +39,7 @@ import { card, cardTitle, smallTitle, pillStyle, dateText } from "../lib/onsStyl
 import { IconTrend, IconBasket, IconBriefcase, IconLedger, IconPopulation, IconHeartbeat, IconHouse, IconGlobe, IconLeaf, IconShield, IconTaxes, IconRates, IconMigration, IconFactory } from "./icons";
 import Loading from "./Loading";
 import { glide } from "../lib/scrollBehavior";
+import "../sectortiles.css";
 
 // One page per sector, all built from the same pieces: a short story with a
 // spotlight figure, the headline numbers, then a card for every measure with its

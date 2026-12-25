@@ -42,6 +42,7 @@ import { navigate } from "../lib/route";
 import MpWaiting from "./MpWaiting";
 import { useReadyOnce } from "../lib/useReadyOnce";
 import { useBenchmarks } from "../lib/useBenchmarks";
+import "../mppage.css";
 
 const DETAIL_TABS = [
   { key: "all", label: "All" },

@@ -1,0 +1,4 @@
+/* Styles used by one page only (CareerTab), kept out of the download for a first visit. */
+.career-bar { transform-origin: left center; }
+@media (prefers-reduced-motion: reduce) { .career-bar { animation: none; }
+}

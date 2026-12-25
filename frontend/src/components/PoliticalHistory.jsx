@@ -13,6 +13,7 @@ import { BillIcon } from "./billIcons";
 import { supabase } from "../supabaseClient";
 import { withScrollPreserved } from "../lib/preserveScroll";
 import { FOLD } from "../lib/foldMotion";
+import "../lmap.css";
 
 const VOTE_THEMES = ["General", ...new Set(LANDMARK_VOTES.map((v) => v.theme))];
 

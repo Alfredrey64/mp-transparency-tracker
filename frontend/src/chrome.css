@@ -459,12 +459,10 @@ dialog[open]::backdrop { animation: fade-in 0.15s ease both; }
 /* The icon simply grows into place: no sideways or upward movement and no turn, so it does not wobble against the heading rising beside it. */
 @keyframes hero-icon-in { from { opacity: 0; transform: scale(0.78); } }
 .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 14px; line-height: 1.3; color: var(--c-on-navy-soft); }
-/* An MP's trail ends in their name, which can be very long: it stays on one line and is cut with an ellipsis (the full name is the heading below). */
-.crumbs:has(.mp-crumb) { flex-wrap: nowrap; }
-.crumbs:has(.mp-crumb) :not(.mp-crumb) { flex: none; white-space: nowrap; }
-.mp-crumb { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .crumbs a { color: var(--c-on-navy-soft); text-decoration: none; padding-block: 4px; margin-block: -4px; }
 .crumbs a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.crumbs:has(.mp-crumb) { flex-wrap: nowrap; }
+.crumbs:has(.mp-crumb) :not(.mp-crumb) { flex: none; white-space: nowrap; }
 .page-hero a:focus-visible, .page-hero button:focus-visible { outline-color: #fff; }
 .page-hero-title { margin: 0; display: flex; align-items: center; gap: 16px; font: 700 clamp(32px, 4.6vw, 48px)/1.1 "Figures", "Newsreader", Georgia, serif; letter-spacing: -0.02em; color: #fff; }
 .page-hero-icon {
@@ -645,64 +643,6 @@ html[data-nav] .page-hero-inner > *, html[data-nav] .page-hero::before { animati
 .seat-hero .page-hero-title { font-size: clamp(32px, 5.4vw, 52px); }
 .seat-mp { display: flex; align-items: center; gap: 16px; margin-top: 22px; flex-wrap: wrap; }
 .page-hero-inner.wide { max-width: none; }
-.crumb-btn { background: none; border: none; padding: 4px 0; margin-block: -4px; font: inherit; color: var(--c-on-navy-soft); cursor: pointer; }
-.crumb-btn:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-/* The top of an MP's page: the photo on the left, and on the right a name, then one line saying which party and seat, then one line of actions, all starting on the same left edge. */
-.mp-band { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(18px, 3.4vw, 36px); }
-.mp-band-photo { width: clamp(108px, 14vw, 140px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #fff; font-size: 38px; }
-.mp-band-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-.mp-band-text { min-width: 0; display: grid; gap: 14px; justify-items: start; }
-.mp-band-title { margin: 0; font-size: clamp(30px, 5vw, 48px) !important; line-height: 1.08; text-wrap: balance; }
-.mp-band-meta { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0; padding: 0; }
-.mp-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; box-sizing: border-box; padding: 0 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.28); color: #fff; font: 600 15px/1 "Public Sans", system-ui, sans-serif; }
-.mp-pill i { flex: none; width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8); }
-.mp-pill svg { flex: none; opacity: 0.9; }
-button.mp-pill-link { cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease; }
-button.mp-pill-link:hover { background: rgba(255, 255, 255, 0.22); border-color: rgba(255, 255, 255, 0.55); }
-button.mp-pill-link:focus-visible, .mp-band-star:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.mp-tenure { font: 500 15px/1.2 "Public Sans", system-ui, sans-serif; color: var(--c-on-navy-soft); }
-.mp-band-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
-.mp-band-star { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.1); color: #fff; font: 700 14px/1 "Public Sans", system-ui, sans-serif; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
-.mp-band-star:hover { background: rgba(255, 255, 255, 0.2); }
-.mp-band-star[aria-pressed="true"] { background: #fff; color: #0B1B33; border-color: #fff; }
-.mp-stat { display: grid; gap: 2px; padding: 0 0 0 16px; margin-left: 4px; border-left: 2px solid rgba(255, 255, 255, 0.35); color: #fff; }
-.mp-stat b { font: 700 22px/1 "Figures", "Newsreader", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; }
-.mp-stat span { font: 600 12.5px/1.2 "Public Sans", system-ui, sans-serif; color: var(--c-on-navy-soft); }
-/* On a phone the photo sits above everything and the whole banner is centred. */
-@media (max-width: 700px) {
-  .mp-band { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
-  .mp-band-photo { width: 104px; }
-  .mp-band-text { justify-items: center; width: 100%; }
-  .mp-band-meta, .mp-band-actions { justify-content: center; }
-  .mp-stat { border-left: 0; padding: 10px 0 0; margin: 0; border-top: 2px solid rgba(255, 255, 255, 0.35); width: min(240px, 100%); justify-items: center; }
-}
-@media (max-width: 420px) { .mp-pill { font-size: 14px; padding: 0 12px; } }
-
-/* ---- Contribution cards on an MP's page --------------------------------------------------------------------------------------------------- */
-.contrib {
-  --k: var(--c-brand); position: relative; overflow: hidden; display: flex; align-items: center; gap: 16px; padding: 18px 20px 18px 26px;
-  background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-radius: var(--radius-m); box-shadow: var(--shadow-1);
-  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
-}
-.contrib:hover { transform: scale(1.012); box-shadow: var(--shadow-2); border-color: color-mix(in srgb, var(--k) 50%, var(--c-hairline)); }
-.contrib-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--k); transition: width 0.25s var(--ease-out); }
-.contrib:hover .contrib-bar { width: 9px; }
-.contrib-icon {
-  flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 12px;
-  background: color-mix(in srgb, var(--k) 16%, var(--c-paper-card)); transition: transform 0.3s var(--ease-spring);
-}
-.contrib:hover .contrib-icon { transform: scale(1.08) rotate(-4deg); }
-.contrib-main { flex: 1; min-width: 0; }
-.contrib:has(> .rl) { flex-wrap: wrap; } /* the register's details take a row of their own under the heading (entrydetail.css) */
-.contrib-amount {
-  flex-shrink: 0; padding: 8px 14px; border-radius: 10px; white-space: nowrap; background: color-mix(in srgb, var(--k) 12%, var(--c-paper-card));
-  font: 700 18px/1 "Figures", "Public Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums lining-nums;
-}
-@media (max-width: 520px) {
-  .contrib { flex-wrap: wrap; padding: 16px 16px 16px 22px; gap: 12px; }
-  .contrib-main { flex-basis: calc(100% - 58px); } /* the whole row beside the icon, so a long entry is never squeezed by the amount, which drops below */
-  .contrib-amount { margin-left: 58px; }
-}
 
 /* A soft spotlight that follows the pointer over cards that carry .glow (set by lib/glow.js). */
 .glow { position: relative; }
@@ -726,84 +666,9 @@ button.mp-pill-link:focus-visible, .mp-band-star:focus-visible { outline: 3px so
   .drawer-recent { animation: none; }
 }
 
-/* ---- My MP ------------------------------------------------------------------------------------------------------------------------------------ */
-.my-mp-card {
-  --k: var(--c-brand); position: relative; overflow: hidden; display: flex; align-items: center; gap: clamp(16px, 3vw, 28px); flex-wrap: wrap;
-  padding: clamp(20px, 3.4vw, 32px) clamp(20px, 3.4vw, 32px) clamp(20px, 3.4vw, 32px) clamp(26px, 3.8vw, 38px); margin-bottom: 28px;
-  background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-radius: var(--radius-l); box-shadow: var(--shadow-2);
-}
-.my-mp-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--k); }
-.my-mp-actions { display: flex; flex-wrap: wrap; gap: 10px; flex-shrink: 0; }
-.my-mp-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
-.my-mp-col { display: grid; gap: 24px; min-width: 0; }
-@media (max-width: 800px) { .my-mp-cols { grid-template-columns: minmax(0, 1fr); } .my-mp-actions { width: 100%; } .my-mp-actions .btn { flex: 1 1 0; } }
-
 /* ---- Landmark votes: the chart at the top, the connected timeline below ---------------------------------------------------------------------- */
-.lm { position: relative; user-select: none; cursor: default; }
-.lm-plot { position: relative; }
-.lm-band { position: absolute; top: 0; background: color-mix(in srgb, var(--a) 7%, transparent); }
-.lm-band[data-alt="1"] { background: color-mix(in srgb, var(--a) 12%, transparent); }
-.lm-bandname { position: absolute; top: 6px; left: 8px; right: 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 700 11px/1.2 "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--a) 70%, var(--c-ink)); letter-spacing: 0.02em; }
-.lm-body { position: absolute; left: 0; right: 0; }
-.lm-lane { position: absolute; left: 0; right: 0; }
-.lm-lanelabel { position: absolute; left: 0; top: 2px; font: 700 12.5px/1.25 "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--c) 78%, var(--c-ink)); }
-.lm-lanecount { margin-left: 6px; font-weight: 600; color: var(--c-ink-soft); }
-.lm-laneline { position: absolute; bottom: 0; height: 1px; background: var(--c-hairline); }
-.lm-tick { position: absolute; font: 600 11.5px/1 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); font-variant-numeric: tabular-nums; }
-.lm-dot {
-  position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--c-paper-card);
-  transition: transform 0.18s var(--ease-spring), opacity 0.25s, box-shadow 0.18s;
-}
-.lm-dot[data-hollow="1"] { background: var(--c-paper-card); box-shadow: inset 0 0 0 2.5px var(--c), 0 0 0 2px var(--c-paper-card); }
-.lm-dot[data-dim="1"] { opacity: 0.18; }
-.lm-dot[data-on="1"] { transform: scale(1.7); box-shadow: 0 0 0 2px var(--c-paper-card), 0 0 0 5px color-mix(in srgb, var(--c) 35%, transparent); z-index: 3; }
-.lm[data-in="0"] .lm-dot { opacity: 0; transform: scale(0.2); }
-.lm[data-in="1"] .lm-dot { animation: lm-pop 0.5s var(--ease-spring) var(--d, 0ms) backwards; }
-.lm[data-in="0"] .lm-band { opacity: 0; }
-.lm[data-in="1"] .lm-band { animation: fade-in 0.7s var(--ease-out) calc(var(--i, 0) * 90ms) backwards; }
-@keyframes lm-pop { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: none; } }
-.lm-tip {
-  position: absolute; z-index: 6; padding: 12px 14px; border-radius: 12px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-top: 3px solid var(--c);
-  box-shadow: var(--shadow-3); animation: pop-in 0.16s var(--ease-out) both;
-}
-
-.lm-erahead {
-  position: sticky; top: calc(var(--header-h) + 8px); z-index: 5; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 18px; padding: 12px 18px;
-  border-radius: 14px; background: color-mix(in srgb, var(--a) 9%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--a) 28%, var(--c-hairline)); border-left: 5px solid var(--a);
-  box-shadow: var(--shadow-1);
-}
-.lm-erahead h2 { margin: 0; font: 600 21px/1.2 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); letter-spacing: -0.01em; }
-.lm-erayears { font: 700 13px/1 "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--a) 72%, var(--c-ink)); font-variant-numeric: tabular-nums; }
-.lm-eracount { margin-left: auto; font: 600 13px/1 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.lm-spine { position: relative; }
-.lm-line { position: absolute; left: 68px; top: 6px; bottom: 6px; width: 3px; border-radius: 2px; background: linear-gradient(var(--a), color-mix(in srgb, var(--a) 25%, var(--c-hairline))); transform-origin: top center; }
-.lm-item { position: relative; padding-left: 92px; }
-.lm-year { position: absolute; left: 0; top: 15px; width: 56px; text-align: right; font: 600 24px/1 "Figures", "Newsreader", Georgia, serif; color: color-mix(in srgb, var(--a) 72%, var(--c-ink)); font-variant-numeric: lining-nums tabular-nums; letter-spacing: -0.02em; }
-.lm-node { position: absolute; left: 62px; top: 20px; width: 15px; height: 15px; border-radius: 50%; background: var(--c-paper-card); border: 4px solid var(--a); box-sizing: border-box; z-index: 1; transition: transform 0.25s var(--ease-spring); }
-.lm-item:hover .lm-node { transform: scale(1.35); }
-.lm-flash > div { animation: lm-flash 1.8s var(--ease-out); }
 @keyframes lm-flash { 0%, 55% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--a) 45%, transparent); } 100% { box-shadow: 0 0 0 0 transparent; } }
-@media (max-width: 640px) {
-  .lm-line { left: 9px; }
-  .lm-item { padding-left: 28px; }
-  .lm-year { display: none; }
-  .lm-node { left: 3px; top: 22px; }
-  .lm-erahead { padding: 11px 14px; }
-  .lm-erahead h2 { font-size: 19px; }
-}
-@media (prefers-reduced-motion: reduce) { .lm-dot, .lm-band, .lm-tip, .lm-flash > div { animation: none !important; } .lm[data-in="0"] .lm-dot, .lm[data-in="0"] .lm-band { opacity: 1; transform: none; } }
-@media print { .lm { display: none; } .lm-erahead { position: static; } }
-.chip-grid { display: flex; flex-wrap: wrap; gap: 6px; }
-@media (max-width: 560px) {
-  .chip-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .chip-grid > button { width: 100%; min-height: 40px; }
-  .chip-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
-}
-
-/* ---- Party promise cards ------------------------------------------------------------------------------------------------------------------------ */
-.party-card { display: flex; flex-direction: column; overflow: hidden; cursor: pointer; border: 1px solid var(--c-hairline); border-radius: 18px; background: var(--c-paper-card); box-shadow: var(--shadow-1); transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out); }
-.party-card:hover { transform: scale(1.018); box-shadow: var(--shadow-3); }
-.party-card-body { display: flex; flex-direction: column; flex: 1; padding: 20px 20px 20px; background: linear-gradient(180deg, color-mix(in srgb, var(--p) 8%, var(--c-paper-card)), var(--c-paper-card) 55%); }
+@media print { .lm { display: none; } }
 .party-card-cta { margin-top: 18px; min-height: 46px; border: none; border-radius: 12px; font: 700 15px/1 "Public Sans", system-ui, sans-serif; cursor: pointer; transition: filter 0.2s, transform 0.2s var(--ease-out); }
 .party-card-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
@@ -929,7 +794,3 @@ html:not([data-nav]) #main-content > :not(.page-loading) { animation: page-in 0.
 :where([data-theme="dark"]) .drawer-list .ico { color: color-mix(in srgb, var(--g) 34%, var(--c-ink)); }
 :where([data-theme="dark"]) .dg-entry > ul a[aria-current="page"] { color: color-mix(in srgb, var(--g) 25%, var(--c-ink)); }
 :where([data-theme="dark"]) .feature-icon { color: color-mix(in srgb, var(--f) 32%, var(--c-ink)); }
-:where([data-theme="dark"]) .lm-bandname { color: color-mix(in srgb, var(--a) 32%, var(--c-ink)); }
-:where([data-theme="dark"]) .lm-lanelabel { color: color-mix(in srgb, var(--c) 35%, var(--c-ink)); }
-:where([data-theme="dark"]) .lm-erayears { color: color-mix(in srgb, var(--a) 32%, var(--c-ink)); }
-:where([data-theme="dark"]) .lm-year { color: color-mix(in srgb, var(--a) 32%, var(--c-ink)); }

@@ -1,0 +1,8 @@
+/* Styles used by one page only (Committees), kept out of the download for a first visit. */
+/* The Committees page's diagrams and cards animate in once, when the page loads. Plain CSS: nothing runs while the page scrolls. */
+.cm-seg { stroke-dasharray: var(--len) var(--rest); animation: cm-seg 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: calc(var(--i, 0) * 70ms); }
+.cm-bar { transform-origin: left center; animation: cm-bar 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: calc(var(--i, 0) * 60ms + 150ms); }
+.cm-card { animation: cm-card 0.5s ease-out backwards; animation-delay: calc(min(var(--i, 0), 14) * 35ms); }
+.cm-dot { animation: cm-dot 0.4s var(--ease-out) backwards; animation-delay: calc(var(--d, 0) * 22ms + 200ms); }
+@media (prefers-reduced-motion: reduce) { .cm-seg, .cm-bar, .cm-card, .cm-dot { animation: none; }
+}

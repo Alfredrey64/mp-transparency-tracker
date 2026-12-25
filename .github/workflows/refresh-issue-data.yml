@@ -1,12 +1,9 @@
 name: Refresh issue-page data
 
-# Every Monday, re-reads the official sources behind the Inequality, Defence, Education, Ageing and pensions, Brexit and NHS pages (see
-# frontend/scripts/refresh-issue-data.mjs) and runs the tests, which tie each sentence on those pages to its figure. When every step ran, no rebuilt file shrank or came out
-# empty (see check-saved-data.js) and the tests pass, the new figures are published at once, so the pages follow their sources within a week with nobody having to merge anything.
-# Anything doubtful (a step failed, a file looks broken, a test fails) is left as a pull request for a person to read instead. The ONS series these use are refreshed daily by
-# fetch-data.yml.
-#
-# A pull request opened with the built-in token does not start the CI workflow by itself, so the tests are run here and their result is in the pull request.
+# Every Monday, re-reads the official sources behind the issue pages (see frontend/scripts/refresh-issue-data.mjs) and runs the tests, which tie each sentence on those
+# pages to its figure. Each rebuilt file is judged on its own: those that pass (and did not shrink or come out empty, see check-saved-data.js) are published at once, so the
+# pages follow their sources within a week with nobody having to merge anything. Any that do not are left on a branch, with an issue saying why (see publish-passing.mjs).
+# The ONS series these use are refreshed daily by fetch-data.yml.
 
 on:
   schedule:
@@ -20,7 +17,7 @@ permissions:
 
 jobs:
   refresh:
-    name: Rebuild the data and open a pull request
+    name: Rebuild the data and publish what passes
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -44,18 +41,19 @@ jobs:
         id: guard
         continue-on-error: true
         run: node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/checks/check-saved-data.js
-      - name: Run the tests
+      # Each page's figures are tried against the tests on their own, so one broken source cannot hold back the others (see publish-passing.mjs).
+      - name: Work out which figures can be published
         id: tests
         continue-on-error: true
-        working-directory: frontend
-        run: npm test
-      - name: Open a pull request if anything changed
+        run: node frontend/scripts/publish-passing.mjs --held "$RUNNER_TEMP/held" --report "$RUNNER_TEMP/held.md"
+      - name: Publish what passed, and report the rest
         env:
           GH_TOKEN: ${{ github.token }}
           REFRESH: ${{ steps.refresh.outcome }}
           TESTS: ${{ steps.tests.outcome }}
           GUARD: ${{ steps.guard.outcome }}
         run: |
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           # Tells the owner something needs a look, as an issue that is updated rather than repeated.
           tell() {
             label="$1"; title="$2"; body_file="$3"
@@ -63,57 +61,50 @@ jobs:
             n=$(gh issue list --state open --label "$label" --json number --jq '.[0].number')
             if [ -z "$n" ]; then gh issue create --label "$label" --title "$title" --body-file "$body_file"; else gh issue comment "$n" --body-file "$body_file"; fi
           }
+          settled() { for n in $(gh issue list --state open --label "$1" --json number --jq '.[].number'); do gh issue close "$n" --comment "$2"; done; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # 1. The figures that pass go straight to main: pushing is what makes Vercel rebuild the site with them.
           if [ -z "$(git status --porcelain frontend/src/data)" ]; then
-            echo "No new figures this week."
-            # Nothing changed, but a step that failed is a source nobody is reading any more: say so, in an issue, as it would otherwise only show in a green run.
-            if [ "$REFRESH" != "success" ]; then
-              { echo "The weekly refresh could not rebuild some pages' data, so they are showing figures from an earlier week."; echo; cat refresh-summary.md; echo; echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; } > issue-body.md
-              tell data-refresh-failed "The weekly data refresh has a failing step" issue-body.md
-            else
-              for n in $(gh issue list --state open --label data-refresh-failed --json number --jq '.[].number'); do gh issue close "$n" --comment "Every step ran this week, so this is closed."; done
-            fi
-            exit 0
-          fi
-          # Every step ran, nothing looked broken and the tests pass: publish the new figures now. Pushing to main is what makes Vercel rebuild the site with them. If the push is
-          # refused (a protected branch, say) it falls through to the pull request below.
-          if [ "$REFRESH" = "success" ] && [ "$TESTS" = "success" ] && [ "$GUARD" = "success" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            echo "Nothing to publish this week."
+          else
             git add frontend/src/data
             git commit -m "chore: weekly issue-page data refresh ($(date +%F))" -m "$(head -c 3000 refresh-summary.md)"
             if git pull --rebase origin main && git push origin HEAD:main; then
-              echo "Published straight to main: every step ran, nothing looked broken and the tests pass."
-              for n in $(gh issue list --state open --label data-refresh-ready --json number --jq '.[].number'); do gh issue close "$n" --comment "The figures were published automatically."; done
-              for n in $(gh issue list --state open --label data-refresh-failed --json number --jq '.[].number'); do gh issue close "$n" --comment "Every step ran this week, so this is closed."; done
-              exit 0
+              echo "Published to main."
+            else
+              echo "The push to main was refused, so these figures are held with the rest."
+              git rebase --abort 2>/dev/null || true
+              mkdir -p "$RUNNER_TEMP/held"
+              git diff --name-only HEAD~1 HEAD -- frontend/src/data | while read -r f; do mkdir -p "$RUNNER_TEMP/held/$(dirname "$f")"; cp "$f" "$RUNNER_TEMP/held/$f"; done
+              git reset --hard HEAD~1
+              printf '\nThe push to main was refused.\n' >> "$RUNNER_TEMP/held.md"
             fi
-            echo "The push to main was refused, so the figures go in a pull request instead."
-            git rebase --abort 2>/dev/null || true
-            git reset --mixed HEAD~1
           fi
-          branch="data-refresh/$(date +%F)"
-          # An older refresh left open must not hide this week's figures: they still go on their own branch, and the issue says where.
-          older=$(gh pr list --state open --search 'head:data-refresh/' --json number --jq '.[0].number')
-          {
-            cat refresh-summary.md
-            echo
-            if [ "$TESTS" = "success" ]; then echo "Tests: passed."; else echo "Tests: **failed**. A check that ties a sentence to its figure may be pointing at something to update."; fi
-            if [ "$GUARD" != "success" ]; then echo "File check: **a rebuilt file looked broken** and was put back (see the run's log)."; fi
-            if [ "$REFRESH" != "success" ]; then echo "Rebuild: **a step failed**, so some pages kept an earlier week's figures."; fi
-          } > pr-body.md
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$branch"
-          git add frontend/src/data
-          git commit -m "Refresh issue-page data ($(date +%F))"
-          git push origin "$branch"
-          # GitHub only lets this job open a pull request if the repository's setting "Allow GitHub Actions to create and approve pull requests" is on (Settings, Actions, General).
-          # On 19 and 26 October it was off: the branch was pushed, the pull request was refused, and the new figures sat on the branch unseen. So if it is refused, say so in an issue
-          # with the link that opens the pull request in one click.
-          if [ -n "$older" ]; then
-            { echo "New figures for the issue pages are on the branch \`$branch\`. They were not published, and an older refresh pull request (#$older) is still open, so it can be closed."; echo; echo "**[Open the new one]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)**"; echo; cat pr-body.md; } > issue-body.md
-            tell data-refresh-ready "New issue-page figures are ready to review ($(date +%F))" issue-body.md
-          elif ! gh pr create --base main --head "$branch" --title "Refresh issue-page data ($(date +%F))" --body-file pr-body.md; then
-            { echo "New figures for the issue pages are on the branch \`$branch\`, ready to read and merge."; echo; echo "**[Open the pull request]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)**"; echo; echo "(The job could not open it itself because the repository setting \"Allow GitHub Actions to create and approve pull requests\" is off. Turn it on under Settings, Actions, General and it will.)"; echo; cat pr-body.md; } > issue-body.md
-            tell data-refresh-ready "New issue-page figures are ready to review ($(date +%F))" issue-body.md
+
+          # 2. Held figures go on a branch of their own, and the issue says where. A new branch each week, so an old one left open hides nothing.
+          if [ -d "$RUNNER_TEMP/held" ]; then
+            branch="data-refresh/$(date +%F)"
+            git checkout -B "$branch"
+            cp -R "$RUNNER_TEMP/held/." .
+            git add frontend/src/data
+            git commit -m "Held issue-page data ($(date +%F))"
+            git push --force origin "$branch"
+            { echo "Some new figures for the issue pages were not published and are waiting on the branch \`$branch\`."; echo; cat "$RUNNER_TEMP/held.md"; echo; echo "Run: $run_url"; } > held-body.md
+            older=$(gh pr list --state open --search 'head:data-refresh/' --json url --jq '.[0].url')
+            if [ -n "$older" ] || ! gh pr create --base main --head "$branch" --title "Held issue-page data ($(date +%F))" --body-file held-body.md; then
+              { cat held-body.md; echo; echo "**[Read them and open a pull request]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)**"; [ -z "$older" ] || echo "An earlier one is still open: $older"; } > issue-body.md
+              tell data-refresh-ready "New issue-page figures are waiting for a look" issue-body.md
+            fi
+          elif [ "$TESTS" = "success" ]; then
+            settled data-refresh-ready "This week's figures were all published, so this is closed."
+          fi
+
+          # 3. A source that could not be read, or a rebuilt file that looked broken, leaves that page on last week's figures: say so.
+          if [ "$REFRESH" != "success" ] || [ "$GUARD" != "success" ] || { [ "$TESTS" != "success" ] && [ ! -d "$RUNNER_TEMP/held" ]; }; then
+            { echo "Part of the weekly refresh failed, so some pages are showing figures from an earlier week."; echo; cat refresh-summary.md; echo; echo "Run: $run_url"; } > issue-body.md
+            tell data-refresh-failed "The weekly data refresh has a failing step" issue-body.md
+          else
+            settled data-refresh-failed "Every step ran this week, so this is closed."
           fi

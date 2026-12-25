@@ -7,6 +7,7 @@ import { partyColour } from "../lib/format";
 import { PageHeader } from "./shared";
 import { BiographyBox, ContactBox, CabinetRoleBox, VotingSummaryBox, RebellionRateBox, RecentActivityBox, NewsBox } from "./MpCards";
 import { IconPin, IconSearch } from "./icons";
+import "../mymp.css";
 
 const STORAGE_KEY = "mp-transparency-my-postcode";
 

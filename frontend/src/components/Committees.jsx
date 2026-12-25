@@ -13,6 +13,7 @@ import Loading from "./Loading";
 import { fetchAllRows } from "../lib/supabasePagination";
 import { navigate } from "../lib/route";
 import Portrait from "./Portrait";
+import "../committeecards.css";
 import "../committees.css";
 
 const HOUSE_FILTERS = ["All", "Commons", "Lords", "Joint"];
