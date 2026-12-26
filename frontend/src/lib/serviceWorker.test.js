@@ -31,11 +31,12 @@ function fakeCaches(getFetch) {
   };
 }
 
-function boot(fetchImpl) {
+function boot(fetchImpl, { userAgent = "" } = {}) {
   const listeners = {};
   const caches = fakeCaches(() => fetchImpl);
   const self = {
     location: { href: `${ORIGIN}/sw.js`, origin: ORIGIN },
+    navigator: { userAgent },
     addEventListener: (type, fn) => { listeners[type] = fn; },
     skipWaiting: vi.fn(),
     clients: { claim: vi.fn() },
@@ -54,10 +55,10 @@ function boot(fetchImpl) {
 
 const ok = (body = "ok") => () => Promise.resolve(new Response(body, { status: 200 }));
 const down = () => Promise.reject(new TypeError("offline"));
-// Copies are written once the page has been quiet for four seconds, so the tests run that time forward before expecting one.
+// Copies are written once the page has been quiet for a second, so the tests run that time forward before expecting one.
 const quiet = async () => {
   for (let i = 0; i < 20; i += 1) await Promise.resolve();
-  await vi.advanceTimersByTimeAsync(4100);
+  await vi.advanceTimersByTimeAsync(1100);
 };
 
 beforeEach(() => vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] }));
@@ -125,9 +126,9 @@ describe("service worker", () => {
     const searched = vi.spyOn(sw.caches, "match");
     const first = await sw.fire(sw.request("/assets/a.js"));
     expect(await first.response.text()).toBe("body{}");
-    await vi.advanceTimersByTimeAsync(3000);
+    await vi.advanceTimersByTimeAsync(700);
     await sw.fire(sw.request("/assets/b.js"));
-    await vi.advanceTimersByTimeAsync(3000);
+    await vi.advanceTimersByTimeAsync(700);
     expect(opened).not.toHaveBeenCalled();
     expect(searched).not.toHaveBeenCalled();
     await quiet();
@@ -193,5 +194,28 @@ describe("service worker", () => {
     expect(first.response.status).toBe(404);
     await quiet();
     expect(sw.caches.stores.get("sp-v2-files")?.size ?? 0).toBe(0);
+  });
+
+  it("in Safari's engine, holds copies back while the page is in use and writes them when it is put away", async () => {
+    const iphoneChrome = "Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/140.0 Mobile/15E148 Safari/604.1";
+    const sw = boot(ok("code"), { userAgent: iphoneChrome });
+    const asked = await sw.fire(sw.request("/assets/a.js"));
+    await quiet();
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(sw.caches.stores.get("sp-v2-files")?.size ?? 0).toBe(0);
+    let done;
+    sw.listeners.message({ data: { type: "save-now" }, waitUntil: (p) => { done = p; } });
+    await done;
+    await asked.settle();
+    expect(sw.caches.stores.get("sp-v2-files").size).toBe(1);
+  });
+
+  it("in Chrome's engine, writes after a second of quiet", async () => {
+    const desktopChrome = "Mozilla/5.0 (Macintosh) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36";
+    const sw = boot(ok("code"), { userAgent: desktopChrome });
+    const asked = await sw.fire(sw.request("/assets/a.js"));
+    await quiet();
+    await asked.settle();
+    expect(sw.caches.stores.get("sp-v2-files").size).toBe(1);
   });
 });

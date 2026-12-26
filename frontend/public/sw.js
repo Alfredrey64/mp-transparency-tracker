@@ -2,8 +2,9 @@
 //
 //   Everything is asked for from the network first. The saved copy is used when the network is gone, erroring or slow (4 s for pages and files, 5 s for figures).
 //   The built files never change under one name and are served marked so, so the browser's own cache answers for them at once.
-//   Copies are saved once the page has been quiet for a few seconds. Safari's engine can take a full second to open its saved store, and holds every other request
-//   while it does: reading it first, as this worker used to, put that second into page changes.
+//   Copies are not written while someone is using the page. A second or two after any write, Safari's engine holds every request for about a second, which showed
+//   as a stall when changing page. So in that engine copies wait until the page is put away (or has been left alone for a long while), and elsewhere for a second
+//   of quiet. Reading the saved store first, as this worker once did, caused the same stall, so it is only read when the network fails or is slow.
 //
 // Nothing here uses cookies or sends anything anywhere new. Uploads, posts and other requests are left alone.
 // Bump VERSION to throw away everything saved so far (v2 did: v1 could keep the home page's HTML under the address of a script that had been replaced by a newer
@@ -18,17 +19,21 @@ const MAX_FILES = 900;
 const MAX_DATA = 150;
 const DATA_WAIT_MS = 5000;
 const NAV_WAIT_MS = 4000;
-const QUIET_MS = 4000;
+// Every browser on an iPhone or iPad uses Safari's engine, whatever it is called, so they all count here.
+const AGENT = self.navigator?.userAgent ?? "";
+const SAFARI_ENGINE = /AppleWebKit/.test(AGENT) && !/Chrom(e|ium)\//.test(AGENT);
+const QUIET_MS = SAFARI_ENGINE ? 20000 : 1000;
 
 const OFFLINE_PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline | Domesday Live</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#EDE5D3;color:#1c1b22;font-family:system-ui,sans-serif;padding:24px;text-align:center}main{max-width:420px}h1{font-size:24px;margin:0 0 8px}p{line-height:1.55;margin:0 0 16px}a{color:#3730a3;font-weight:600}</style></head><body><main><h1>You are offline</h1><p>This page was not saved the last time you were connected. Pages you have already opened will still work, and everything loads again once you are back online.</p><p><a href="/">Try the home page</a></p></main></body></html>`;
 
+// The app itself and the loading picture, so both can be drawn without a connection.
+const saveShell = () => caches.open(PAGES).then((cache) => cache.add("/")).catch(() => {})
+  .then(() => caches.open(FILES)).then((cache) => cache.add("/chamber.svg")).catch(() => {});
+
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(PAGES).then((cache) => cache.add("/")).catch(() => {})
-      // The loading picture, so it can be drawn without a connection too.
-      .then(() => caches.open(FILES)).then((cache) => cache.add("/chamber.svg")).catch(() => {})
-      .then(() => self.skipWaiting()),
-  );
+  if (!SAFARI_ENGINE) return event.waitUntil(saveShell().then(() => self.skipWaiting()));
+  whenQuiet(saveShell); // not waited for: taking over the page must not wait for the write
+  event.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener("activate", (event) => {
@@ -41,6 +46,8 @@ self.addEventListener("activate", (event) => {
 
 // The page tells us which files it loaded, so the whole app is saved after the first visit, not only what is asked for from now on.
 self.addEventListener("message", (event) => {
+  // The page has been put away (another tab or app is in front), so nobody can be held up: write what is waiting now.
+  if (event.data?.type === "save-now") return event.waitUntil(saveNow());
   if (event.data?.type !== "cache-urls" || !Array.isArray(event.data.urls)) return;
   const wanted = event.data.urls.filter((u) => typeof u === "string" && isBuiltFile(new URL(u, self.location.href)));
   event.waitUntil(whenQuiet(async () => {
@@ -98,15 +105,19 @@ function whenQuiet(job) {
     turn = { done: new Promise((resolve) => { finish = resolve; }), finish };
   }
   clearTimeout(clock);
-  clock = setTimeout(async () => {
-    const jobs = waiting;
-    const { finish } = turn;
-    waiting = [];
-    turn = null;
-    for (const work of jobs) await work().catch(() => {});
-    finish();
-  }, QUIET_MS);
+  clock = setTimeout(saveNow, QUIET_MS);
   return turn.done;
+}
+
+async function saveNow() {
+  if (!turn) return;
+  clearTimeout(clock);
+  const jobs = waiting;
+  const { finish } = turn;
+  waiting = [];
+  turn = null;
+  for (const work of jobs) await work().catch(() => {});
+  finish();
 }
 
 // A built file never changes, so once this worker has saved one there is no need to write it again.

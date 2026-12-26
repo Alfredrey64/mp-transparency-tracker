@@ -40,6 +40,10 @@ async function saveWholeApp(ready) {
 
 export function registerOffline() {
   if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
+  // The worker holds back its saving while the page is in use (see public/sw.js). Leaving the page is the moment to do it.
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") navigator.serviceWorker.controller?.postMessage({ type: "save-now" });
+  });
   window.addEventListener("load", async () => {
     try {
       await navigator.serviceWorker.register("/sw.js");
