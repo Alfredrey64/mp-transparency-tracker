@@ -9,8 +9,8 @@
 .wn-next h2 { font: 700 clamp(20px, 3vw, 27px)/1.25 "Newsreader", Georgia, serif; }
 .wn-next > div p { margin-top: 8px; font: 500 14.5px/1.6 "Public Sans", system-ui, sans-serif; color: rgba(255, 255, 255, 0.92); }
 
-.wn-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.wn-filters button { --t: #2A2266; display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; cursor: pointer; font: 700 13px "Public Sans", system-ui, sans-serif; color: var(--c-ink); background: var(--c-paper-card); border: 1.5px solid color-mix(in srgb, var(--t) 35%, var(--c-hairline)); border-radius: 999px; }
+.wn-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+.wn-filters button { --t: #2A2266; display: inline-flex; align-items: center; gap: 6px; padding: 9px 12px; cursor: pointer; font: 700 13px "Public Sans", system-ui, sans-serif; color: var(--c-ink); background: var(--c-paper-card); border: 1.5px solid color-mix(in srgb, var(--t) 35%, var(--c-hairline)); border-radius: 999px; }
 .wn-filters button svg { color: var(--t); }
 .wn-filters button[aria-pressed="true"] { color: #fff; background: var(--t); border-color: var(--t); }
 .wn-filters button[aria-pressed="true"] svg { color: #fff; }
