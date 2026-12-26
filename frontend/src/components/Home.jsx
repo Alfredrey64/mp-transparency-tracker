@@ -1,5 +1,5 @@
 import { useWatchlistChanges } from "../lib/useWatchlistChanges";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, lazy, Suspense } from "react";
 import { m as motion } from "motion/react";
 import { tween } from "../lib/tween";
 import { supabase } from "../supabaseClient";
@@ -56,6 +56,9 @@ const FEATURES = [
   { key: "indicators", label: "Compare over time", line: "Pick any figures and watch how they moved under each government.", icon: IconCompareTime, color: "#D9A62A" },
   { key: "glossary", label: "Learn the language", line: "A jargon buster for the words used in politics and the news.", icon: IconGlossary, color: "#C0478A" },
 ];
+
+// Its own file, so the front page's first load does not carry the list of changes.
+const NextChanges = lazy(() => import("./NextChanges"));
 
 // A quiet line for anyone following MPs: how many new things there are for
 // them since the Watchlist was last opened. Shows nothing when there is
@@ -335,6 +338,17 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
 
       <div style={{ maxWidth: 1180, margin: "0 auto", padding: "clamp(28px, 5vw, 48px) clamp(16px, 5vw, 24px) 24px", position: "relative" }}>
         <WatchlistNote onNavigate={onNavigate} />
+
+        <section aria-labelledby="h-soon" style={{ marginBottom: 44 }}>
+          <h2 id="h-soon" style={{ ...panelTitle, fontSize: "clamp(22px, 2.8vw, 28px)", marginBottom: 14, textAlign: "center" }}>Changing soon</h2>
+          {/* each card keeps its height before it arrives, so nothing below moves */}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: 12 }}>
+            <Suspense fallback={[1, 2, 3].map((i) => <div key={i} aria-hidden="true" style={{ minHeight: 132 }} />)}>
+              <NextChanges />
+            </Suspense>
+          </div>
+          <p style={{ margin: "12px 0 0", textAlign: "center" }}><a className="btn btn-secondary" href="#/thisWeek/changes">See everything that changes, and when</a></p>
+        </section>
 
         <section aria-labelledby="h-can-do" style={{ marginBottom: 48 }}>
           <h2 id="h-can-do" style={{ ...panelTitle, fontSize: "clamp(26px, 3.4vw, 34px)" }}>What you can do here</h2>

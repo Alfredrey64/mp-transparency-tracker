@@ -242,7 +242,7 @@ export const PAGE_GUIDES = {
     notShown: "Parish and town councillors, contact details, declared interests or voting records, none of which are published as open data. Party changes are spotted by comparing yearly lists.",
   },
   thisWeek: {
-    what: "What changed lately in Parliament, what is on today, and the next four weeks: sitting days, bills due, committee evidence and ministers' questions.",
+    what: "What changed lately in Parliament, what is on today, and the next four weeks: sitting days, bills due, committee evidence and ministers' questions. A last tab lists dated changes to pay, benefits, tax, bills, work and renting.",
     why: "Seeing what happened, what is on and what is due in one place helps you follow a bill or committee you care about before it is in the headlines.",
     notShown: "Anything not yet published or announced, the reasons behind decisions, or speeches. The past follows the daily refresh, and the calendar lists planned business, which can change.",
   },

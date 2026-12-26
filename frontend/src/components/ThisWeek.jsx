@@ -19,6 +19,7 @@ import { stillListed } from "../lib/billStatus";
 
 // The Coming up part is the whole of the old Coming up in Parliament page, loaded only when it is asked for.
 const Ahead = lazy(() => import("./explainers/upcoming"));
+const ComingChanges = lazy(() => import("./ComingChanges"));
 
 // Parliament's activity in three tenses: what changed (the past), what the calendar lists for today (the present) and what is coming up over the next four weeks (the future).
 // What changed this week: bills that moved, votes held, interests declared, petitions answered, conduct reports and by-elections, newest first. Every
@@ -28,6 +29,7 @@ const TIMES = [
   { key: "past", title: "What changed", sub: "Votes, bills and money so far", colour: "#E0367A" },
   { key: "now", title: "Today", sub: "Who is sitting and what is on", colour: "#1F7A4D" },
   { key: "ahead", title: "Coming up", sub: "The next four weeks", colour: "#5A4FCF" },
+  { key: "changes", title: "For you", sub: "New rates and rules", colour: "#C2611C" },
 ];
 const timeOf = (param) => (TIMES.some((t) => t.key === param) ? param : "past");
 const WINDOWS = [{ days: 7, label: "7 days" }, { days: 14, label: "14 days" }, { days: 30, label: "30 days" }];
@@ -97,9 +99,9 @@ export default function ThisWeek({ param = null }) {
         icon={IconFeed}
         kicker="How it works"
         title="What changed this week"
-        subtitle="What Parliament has done, what it is doing today and what is coming up: new votes, bills that moved and money declared, then who is sitting today, then the next four weeks of business."
+        subtitle="What Parliament has done, what it is doing today, what is coming up, and the dated changes to pay, benefits, tax and bills that may reach you."
       />
-      <div className="tw-time" role="tablist" aria-label="Past, present or future" style={{ "--k": TIMES.findIndex((t) => t.key === time) }}>
+      <div className="tw-time" role="tablist" aria-label="Past, present, future, or what changes for you" style={{ "--k": TIMES.findIndex((t) => t.key === time) }}>
         {TIMES.map((t, i) => (
           <button key={t.key} type="button" role="tab" id={`tw-tab-${t.key}`} aria-selected={time === t.key} aria-controls="tw-panel" style={{ "--tc": t.colour, "--i": i }} onClick={() => pick(t.key)}>
             <i aria-hidden="true" />
@@ -115,6 +117,7 @@ export default function ThisWeek({ param = null }) {
           <Suspense fallback={<Loading />}><Ahead /></Suspense>
         </div>
       )}
+      {time === "changes" && <Suspense fallback={<Loading />}><ComingChanges /></Suspense>}
       {time === "past" && <>
       {state.loading && <Loading />}
       {allFailed && <div className="tw-note">We couldn't load the latest changes just now. Check your connection and try again in a minute.</div>}

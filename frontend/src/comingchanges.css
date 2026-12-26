@@ -1,0 +1,65 @@
+/* What changes for you: a countdown, a year at a glance and a card for each dated change. */
+.wn { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; color: var(--c-ink); padding-top: 8px; }
+.wn h2, .wn h3, .wn p { margin: 0; }
+
+.wn-next { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 22px; padding: 22px 26px; border-radius: 24px; color: #fff; background: linear-gradient(135deg, #2A2266, #5A4FCF); box-shadow: var(--shadow-2); }
+.wn-count { display: grid; justify-items: center; min-width: 118px; padding: 12px 10px; border-radius: 18px; background: rgba(255, 255, 255, 0.14); }
+.wn-count b { font: 700 60px/1 "Figures", "Newsreader", Georgia, serif; font-variant-numeric: tabular-nums; }
+.wn-count span { font: 700 13px "Public Sans", system-ui, sans-serif; }
+.wn-next h2 { font: 700 clamp(20px, 3vw, 27px)/1.25 "Newsreader", Georgia, serif; }
+.wn-next > div p { margin-top: 8px; font: 500 14.5px/1.6 "Public Sans", system-ui, sans-serif; color: rgba(255, 255, 255, 0.92); }
+
+.wn-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.wn-filters button { --t: #2A2266; display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; cursor: pointer; font: 700 13px "Public Sans", system-ui, sans-serif; color: var(--c-ink); background: var(--c-paper-card); border: 1.5px solid color-mix(in srgb, var(--t) 35%, var(--c-hairline)); border-radius: 999px; }
+.wn-filters button svg { color: var(--t); }
+.wn-filters button[aria-pressed="true"] { color: #fff; background: var(--t); border-color: var(--t); }
+.wn-filters button[aria-pressed="true"] svg { color: #fff; }
+
+.wn-strip { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); margin: 0; padding: 12px 8px 8px; list-style: none; border-radius: 18px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1); }
+.wn-strip li { display: grid; }
+.wn-strip button { display: grid; grid-template-rows: 56px auto auto; justify-items: center; gap: 2px; padding: 0 0 2px; cursor: pointer; color: var(--c-ink); background: none; border: 0; border-radius: 10px; }
+.wn-strip button:disabled { cursor: default; color: var(--c-ink-soft); }
+.wn-strip button:not(:disabled):hover { background: color-mix(in srgb, #5A4FCF 9%, transparent); }
+.wn-dots { display: flex; flex-direction: column-reverse; flex-wrap: wrap; align-content: center; gap: 4px; height: 52px; padding-bottom: 4px; border-bottom: 3px solid var(--c-hairline); align-self: stretch; }
+.wn-strip li[data-has] .wn-dots { border-bottom-color: #5A4FCF; }
+.wn-dots i { width: 9px; height: 9px; border-radius: 50%; }
+.wn-strip b { font: 700 12px "Public Sans", system-ui, sans-serif; }
+.wn-strip small { font: 500 10.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+
+.wn-month { display: grid; gap: 12px; scroll-margin-top: 100px; }
+.wn-month > h2 { display: flex; align-items: center; gap: 14px; font: 700 clamp(20px, 2.6vw, 24px)/1.25 "Newsreader", Georgia, serif; }
+.wn-month > h2::before, .wn-month > h2::after { content: ""; flex: 1; height: 2px; background: var(--c-hairline); }
+.wn-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(430px, 100%), 1fr)); gap: 12px; }
+.wn-card { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 16px; align-content: start; padding: 16px; scroll-margin-top: 100px; border-radius: 18px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-left: 6px solid var(--t); box-shadow: var(--shadow-1); }
+.wn-leaf { display: grid; align-self: start; justify-items: center; overflow: hidden; border-radius: 12px; border: 1.5px solid color-mix(in srgb, var(--t) 40%, var(--c-hairline)); }
+.wn-leaf span { justify-self: stretch; padding: 3px 0; text-align: center; font: 700 12px "Public Sans", system-ui, sans-serif; color: #fff; background: var(--t); }
+.wn-leaf b { padding: 6px 0; font: 700 25px/1.1 "Figures", "Newsreader", Georgia, serif; }
+.wn-body { display: grid; gap: 8px; align-content: start; }
+.wn-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; font: 600 12px "Public Sans", system-ui, sans-serif; }
+.wn-topic { display: inline-flex; align-items: center; gap: 6px; color: var(--t); }
+.wn-when { color: var(--c-ink-soft); }
+.wn-card h3 { font: 700 18px/1.3 "Newsreader", Georgia, serif; }
+.wn-figures { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 8px 12px; border-radius: 12px; background: color-mix(in srgb, var(--t) 9%, var(--c-paper-card)); }
+.wn-was { font: 600 17px "Figures", "Newsreader", Georgia, serif; color: var(--c-ink-soft); }
+.wn-figures i { align-self: center; width: 22px; height: 2px; background: var(--t); position: relative; }
+.wn-figures i::after { content: ""; position: absolute; right: -1px; top: -3px; width: 7px; height: 7px; border-top: 2px solid var(--t); border-right: 2px solid var(--t); transform: rotate(45deg); }
+.wn-figures strong { font: 700 27px/1.1 "Figures", "Newsreader", Georgia, serif; color: var(--t); }
+.wn-figures small { font: 500 12.5px "Public Sans", system-ui, sans-serif; }
+.wn-line { font: 400 13.5px/1.6 "Public Sans", system-ui, sans-serif; }
+.wn-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding-top: 8px; border-top: 1px solid var(--c-hairline); font: 400 12.5px/1.55 "Public Sans", system-ui, sans-serif; }
+.wn-foot a { font-weight: 700; color: var(--c-ink); text-decoration-color: var(--t); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.wn-done { padding: 14px 16px; border-radius: 16px; border: 1px dashed var(--c-hairline); }
+.wn-done summary { cursor: pointer; text-align: center; font: 700 13.5px "Public Sans", system-ui, sans-serif; }
+.wn-done .wn-cards { margin-top: 14px; }
+.wn-none, .wn-source { text-align: center; font: 500 12.5px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.wn-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .wn-next { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 12px; padding: 18px 14px; text-align: center; }
+  .wn-strip { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 10px; }
+  .wn-card { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .wn-leaf { display: none; }
+  .wn-meta { justify-content: center; text-align: center; }
+  .wn-card h3, .wn-line { text-align: center; }
+  .wn-figures, .wn-foot { justify-content: center; text-align: center; }
+}
