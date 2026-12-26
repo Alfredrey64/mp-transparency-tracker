@@ -193,7 +193,7 @@ export const QUESTIONS = [
     issue: "aid",
     statement: "The UK should increase its foreign aid budget back to 0.7% of national income.",
     explainer: "The UK spent 0.7% of national income on aid for years until 2021, when it was cut to 0.5%. In 2025 the government announced a further cut, to 0.3% by 2027, and part of the aid budget goes on supporting refugees in the UK.",
-    positions: { labour: -1, conservative: -2, "liberal-democrat": 2, "reform-uk": -2, green: 2, snp: 2, "plaid-cymru": 2 },
+    positions: { labour: 0, conservative: -2, "liberal-democrat": 2, "reform-uk": -2, green: 2, snp: 2, "plaid-cymru": 2 },
   },
   {
     id: "workers",

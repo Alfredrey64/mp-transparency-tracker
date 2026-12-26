@@ -41,6 +41,10 @@ describe("the quiz data", () => {
         expect(c.note.length, `${id} ${k}`).toBeGreaterThan(30);
         expect(c.source, `${id} ${k}`).toMatch(/^https:\/\//);
         expect(c.sourceName, `${id} ${k}`).toBeTruthy();
+        if (c.also) {
+          expect(c.also.source, `${id} ${k}`).toMatch(/^https:\/\//);
+          expect(c.also.sourceName, `${id} ${k}`).toBeTruthy();
+        }
       }
     }
   });

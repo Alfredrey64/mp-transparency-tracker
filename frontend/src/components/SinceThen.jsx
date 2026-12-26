@@ -7,12 +7,18 @@ const Source = ({ change }) => (
   <a href={change.source} target="_blank" rel="noreferrer">Source: {change.sourceName}<span className="sr-only"> (opens in a new tab)</span></a>
 );
 
+// A note that rests on two pages names the second one too.
+const Also = ({ change }) =>
+  change.also ? (
+    <a href={change.also.source} target="_blank" rel="noreferrer">and {change.also.sourceName}<span className="sr-only"> (opens in a new tab)</span></a>
+  ) : null;
+
 export function SinceNote({ id, partyKey }) {
   const change = SINCE[id]?.[partyKey];
   if (!change) return null;
   return (
     <span className="since-note">
-      <b>Since then, {change.when}:</b> {change.note} <Source change={change} />
+      <b>Since then, {change.when}:</b> {change.note} <Source change={change} /> <Also change={change} />
     </span>
   );
 }
@@ -26,7 +32,7 @@ export function SinceList({ partyKey }) {
       <b>Changed since the manifesto</b>
       <ul>
         {changes.map((c) => (
-          <li key={c.id}><small>{c.when}</small><span>{c.note}</span> <Source change={c} /></li>
+          <li key={c.id}><small>{c.when}</small><span>{c.note}</span> <Source change={c} /> <Also change={c} /></li>
         ))}
       </ul>
       <p>Changes that bear on the quiz statements only, checked {CHECKED_ON}.</p>

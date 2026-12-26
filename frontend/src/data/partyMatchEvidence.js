@@ -177,16 +177,16 @@ export const SINCE = {
     labour: { was: -2, when: "December 2026", note: "Its ten-year plan keeps the manifesto's limits for this Parliament, but lists joining the single market as one option for later. It says it will set out its preferred way before the next general election.", source: "https://www.gov.uk/government/news/prime-minister-launches-hope-for-britain-a-ten-year-plan-to-put-people-and-places-back-in-control", sourceName: "GOV.UK" },
   },
   pr: {
-    labour: { was: -1, when: "December 2026", note: "Its ten-year plan sets up a cross-party commission to recommend a new voting system for general elections. No system has been chosen.", source: "https://labourlist.org/2026/12/hope-for-britain-burnhams-ten-year-plan-for-the-country-summarised/", sourceName: "the plan, summarised on LabourList" },
+    labour: { was: -1, when: "December 2026", note: "Its ten-year plan says it will change how MPs are elected, with a cross-party commission recommending a new system to start after the next election. It stops short of saying the new system will be proportional.", source: "https://www.gov.uk/government/publications/hope-for-britain", sourceName: "the ten-year plan, GOV.UK" },
     "reform-uk": { was: 1, when: "September 2026", note: "Nigel Farage said he did not see changing the voting system as a priority, a cooler line than in its manifesto.", source: "https://theloop.ecpr.eu/why-has-reform-uk-gone-cold-on-proportional-representation/", sourceName: "The Loop (ECPR)" },
   },
   defence: {
-    labour: { was: 1, when: "2025 and 2026", note: "In government it committed to 2.5% of GDP from April 2027, then set targets of 3% in 2030 and 3.5% by 2035.", source: "https://www.gov.uk/government/speeches/cds-rusi-lecture-establishing-reality-and-offering-hope", sourceName: "Chief of the Defence Staff, GOV.UK" },
+    labour: { was: 1, when: "December 2026", note: "Its ten-year plan targets 3% of GDP on defence by 2030 and 3.5% by 2035, well above the 2.5% in its manifesto.", source: "https://www.gov.uk/government/publications/hope-for-britain", sourceName: "the ten-year plan, GOV.UK" },
     conservative: { was: 1, when: "August 2026", note: "It now says defence spending should reach 3% of GDP by 2030.", source: "https://www.lbc.co.uk/article/kemi-badenoch-commitment-defence-spending-goal-5Hjdg6f_2/", sourceName: "LBC" },
     "liberal-democrat": { was: 1, when: "March 2026", note: "It now calls for 3% of GDP by 2030.", source: "https://www.libdems.org.uk/press/release/spring-statement-govt-must-commit-to-reaching-3-of-gdp-for-defence-spending-by-2030", sourceName: "Liberal Democrats" },
   },
   aid: {
-    labour: { was: 1, when: "February 2025", note: "The government cut aid, from 0.5% of national income towards 0.3% by 2027, to pay for defence.", source: "https://www.gov.uk/government/news/prime-minister-sets-out-biggest-sustained-increase-in-defence-spending-since-the-cold-war-protecting-british-people-in-new-era-for-national-security", sourceName: "GOV.UK" },
+    labour: { was: 1, when: "December 2026", note: "In 2025 the government cut aid, from 0.5% of national income towards 0.3% by 2027. Its ten-year plan says it will restore 0.7% as soon as fiscal circumstances allow, without giving a date.", source: "https://www.gov.uk/government/publications/hope-for-britain", sourceName: "the ten-year plan, GOV.UK", also: { source: "https://www.gov.uk/government/news/prime-minister-sets-out-biggest-sustained-increase-in-defence-spending-since-the-cold-war-protecting-british-people-in-new-era-for-national-security", sourceName: "the 2025 cut, on GOV.UK" } },
     conservative: { was: 1, when: "October 2025", note: "It said it would cut aid to 0.1% of national income if it won the next election.", source: "https://www.civilsociety.co.uk/news/conservatives-plan-to-cut-aid-budget-further-morally-indefensible-warns-bond.html", sourceName: "Civil Society" },
   },
   workers: {
