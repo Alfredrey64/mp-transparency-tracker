@@ -224,7 +224,7 @@
  "councilSpending": {
   "title": "Where council money goes",
   "heads": [
-   "The big items",
+   "The money in and the money out",
    "When a council cannot balance its books",
    "Check your own council",
    "Where this comes from"
@@ -876,6 +876,7 @@
  "mayors": {
   "title": "Mayors and regional authorities",
   "heads": [
+   "Where the mayors are",
    "What a strategic authority is",
    "What a mayor can do",
    "London is the model",

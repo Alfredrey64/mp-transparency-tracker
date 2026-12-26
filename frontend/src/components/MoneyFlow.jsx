@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { BORROWING_BN, CATEGORIES, MONEY_IN, PER_HOUSEHOLD, RECEIPTS_BN, TOTAL_BN, YEAR } from "../data/publicSpending";
+import { DETAILS } from "../data/moneyDetails";
 import { flowLayout, inUnit, ribbon } from "../lib/flowLayout";
 import { useStage } from "../lib/useStage";
 import FlowDashes from "./FlowDashes";
@@ -12,15 +13,25 @@ import "../moneyflow.css";
 // Money in on the left, money out on the right, as flowing ribbons whose thickness is the amount. Press a ribbon or its label and a box says what it is (MoneyPopup).
 // The amounts can be read three ways.
 
-const SCALE = { total: TOTAL_BN, household: PER_HOUSEHOLD };
 const UNITS = [["bn", "£ billions"], ["pence", "Out of each £1"], ["household", "For each household"]];
-const bn = (n) => inUnit("bn", n, SCALE);
-const IN = MONEY_IN;
-const OUT = [...CATEGORIES].sort((a, b) => b.amountBn - a.amountBn);
 const SHORT = { welfare: "Welfare and pensions", otherAme: "Other managed spending", otherDept: "Other departments", capital: "Investment", debt: "Debt interest" };
 const PENCE = Math.round((MONEY_IN[0].amountBn / TOTAL_BN) * 100);
 
-export default function MoneyFlow() {
+// The whole UK public sector. Another body's money can be drawn the same way by giving `model` (data/councilMoney.js does, for English councils).
+const PUBLIC = {
+  in: MONEY_IN,
+  out: [...CATEGORIES].sort((a, b) => b.amountBn - a.amountBn).map((c) => ({ ...c, shortName: SHORT[c.key] })),
+  total: TOTAL_BN,
+  household: PER_HOUSEHOLD,
+  units: UNITS,
+  details: DETAILS,
+  period: `${YEAR} forecast`,
+  title: `Income tax and National Insurance pay for about ${PENCE}p of every £1 spent`,
+  intro: `Money in and money out, the whole UK public sector, ${YEAR} forecast. The thicker the ribbon, the more money. Press a ribbon or a label to find out what it is.`,
+  foot: `${inUnit("bn", RECEIPTS_BN, {})} is collected. The other ${inUnit("bn", BORROWING_BN, {})} is borrowed.`,
+};
+
+export default function MoneyFlow({ model = PUBLIC }) {
   const [ref, width, seen] = useStage();
   const [hover, setHover] = useState(null);
   const [paused, setPaused] = useState(false);
@@ -28,6 +39,8 @@ export default function MoneyFlow() {
   const [open, setOpen] = useState(null); // the ribbon whose box is showing
   const buttons = useRef({}); // each label, so focus can go back to it when its box closes
   const opener = useRef(null);
+  const { in: IN, out: OUT, total } = model;
+  const SCALE = { total, household: model.household };
   const amount = (n) => inUnit(unit, n, SCALE);
   const show = (key) => { opener.current = buttons.current[key] ?? null; setHover(null); setOpen(key); };
   const still = useReducedMotion() || lowData() || (typeof document !== "undefined" && document.documentElement.hasAttribute("data-calm"));
@@ -38,7 +51,7 @@ export default function MoneyFlow() {
   const bar = narrow ? 4 : 7, core = narrow ? 8 : 12;
   const xl = labelW, xr = width - labelW - bar, xm = Math.round(width / 2 - core / 2);
   const lit = open ?? hover;
-  const nameOf = (s) => (s.key === "borrowing" ? "Borrowing" : SHORT[s.key] ?? s.label);
+  const nameOf = (s) => (s.key === "borrowing" ? "Borrowing" : s.shortName ?? s.label);
   const opened = [...IN, ...OUT].find((s) => s.key === open);
   const state = (key) => (lit ? (lit === key ? "on" : "off") : undefined);
 
@@ -58,15 +71,15 @@ export default function MoneyFlow() {
   return (
     <figure className="mfl" data-still={still ? "1" : undefined} data-run={!still && !paused && seen ? "1" : "0"}>
       <figcaption className="mfl-head">
-        <b>Income tax and National Insurance pay for about {PENCE}p of every £1 spent</b>
-        <span>Money in and money out, the whole UK public sector, {YEAR} forecast. The thicker the ribbon, the more money. Press a ribbon or a label to find out what it is.</span>
+        <b>{model.title}</b>
+        <span>{model.intro}</span>
       </figcaption>
       <div className="mfl-units" role="group" aria-label="Show the amounts as">
-        {UNITS.map(([key, label]) => <button key={key} type="button" aria-pressed={unit === key} onClick={() => setUnit(key)}>{label}</button>)}
+        {model.units.map(([key, label]) => <button key={key} type="button" aria-pressed={unit === key} onClick={() => setUnit(key)}>{label}</button>)}
       </div>
       <div className="mfl-totals">
-        <span>In: {amount(TOTAL_BN)}</span>
-        <span>Out: {amount(TOTAL_BN)}</span>
+        <span>In: {amount(total)}</span>
+        <span>Out: {amount(total)}</span>
       </div>
       <div ref={ref} className="mfl-stage" style={{ height: layout.height }}>
         {width > 0 && (
@@ -74,7 +87,7 @@ export default function MoneyFlow() {
             <svg width={width} height={layout.height} viewBox={`0 0 ${width} ${layout.height}`} aria-hidden="true" focusable="false">
               {side(IN, layout.left, "in")}
               {side(OUT, layout.right, "out")}
-              <rect className="mfl-core" x={xm} y={layout.left[0].mid} width={core} height={TOTAL_BN * layout.perUnit} rx="2" />
+              <rect className="mfl-core" x={xm} y={layout.left[0].mid} width={core} height={total * layout.perUnit} rx="2" />
             </svg>
             <ul className="mfl-labels" data-side="in" aria-label="Money in">
               {IN.map((s, i) => (
@@ -89,7 +102,7 @@ export default function MoneyFlow() {
               {OUT.map((s, i) => (
                 <li key={s.key} data-state={state(s.key)} style={{ top: layout.right[i].y + layout.right[i].h / 2, width: labelW - 8, "--c": s.color }}>
                   <button type="button" ref={(el) => { buttons.current[s.key] = el; }} aria-haspopup="dialog" data-open={open === s.key ? "1" : undefined} onClick={() => show(s.key)} onPointerEnter={() => setHover(s.key)} onPointerLeave={() => setHover(null)} onFocus={() => setHover(s.key)} onBlur={() => setHover(null)}>
-                    <b>{amount(s.amountBn)}</b> <span>{SHORT[s.key] ?? s.label}</span>
+                    <b>{amount(s.amountBn)}</b> <span>{s.shortName ?? s.label}</span>
                   </button>
                 </li>
               ))}
@@ -98,10 +111,10 @@ export default function MoneyFlow() {
         )}
       </div>
       <div className="mfl-foot">
-        <p>{bn(RECEIPTS_BN)} is collected. The other {bn(BORROWING_BN)} is borrowed.</p>
+        <p>{model.foot}</p>
         {!still && <button type="button" onClick={() => setPaused((p) => !p)}>{paused ? "Play the flow" : "Pause the flow"}</button>}
       </div>
-      {opened && <MoneyPopup item={{ ...opened, name: nameOf(opened) }} side={IN.some((s) => s.key === open) ? "in" : "out"} onClose={() => setOpen(null)} returnFocusRef={opener} />}
+      {opened && <MoneyPopup item={{ ...opened, name: nameOf(opened) }} side={IN.some((s) => s.key === open) ? "in" : "out"} model={model} onClose={() => setOpen(null)} returnFocusRef={opener} />}
     </figure>
   );
 }

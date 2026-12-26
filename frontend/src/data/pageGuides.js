@@ -457,12 +457,12 @@ export const PAGE_GUIDES = {
     notShown: "Who has registered: no registrant is named. The entry count is a dated hand count, and some entries are never published.",
   },
   mayors: {
-    what: "What regional authorities and directly elected mayors in England are for, what the 2026 Act says about them, and how London compares.",
+    what: "Which areas of England have a regional mayor, shown on a map, what regional authorities are for, what the 2026 Act says about them, and how London compares.",
     why: "Decisions on transport, housing, skills and policing are moving to this level.",
-    notShown: "A current list of every mayor, because that changes as new authorities are set up.",
+    notShown: "The mayors of single councils and civic mayors. The names follow a list checked daily, which can run behind a change.",
   },
   councilSpending: {
-    what: "Where English councils plan to spend about \u00a3149 billion in 2026 to 2027, the big items, and what a section 114 notice is.",
+    what: "Where English councils plan to spend about \u00a3149 billion in 2026 to 2027, where that money comes from and goes, and what a section 114 notice is.",
     why: "Two services take much of a council's money, which explains the trade-offs councils describe.",
     notShown: "Your own council's budget. The national totals are estimates from 406 of 415 councils.",
   },

@@ -20,7 +20,7 @@ function WhereToWatch() {
         {WATCH.map((w) => (
           <li key={w.url} style={{ "--tc": w.colour }}>
             <a href={w.url} target="_blank" rel="noreferrer">
-              <span className="wp-tv" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{w.mark}</svg><i /></span>
+              <span className="wp-thumb" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{w.mark}</svg><i /></span>
               <b>{w.name}</b>
               <span>{w.text}</span>
               <em>{w.by}<span className="sr-only"> (opens in a new tab)</span></em>

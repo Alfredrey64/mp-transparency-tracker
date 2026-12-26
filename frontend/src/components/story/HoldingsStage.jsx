@@ -37,7 +37,7 @@ const calm = () => typeof document !== "undefined" && document.documentElement.h
 const ring = (r) => Math.min(3.2, Math.max(0.8, r * 0.15));
 
 // The dots on a canvas. `dots` is the arrangement to show; a change of arrangement glides there. `ids` are the members who declare, in the order of the first dots.
-function Field({ dots, w, h, lit, still, picked, hover, onPick, onHover, ids, names, label }) {
+function Field({ dots, most, w, h, lit, still, picked, hover, onPick, onHover, ids, names, label }) {
   const members = ids.length;
   const canvas = useRef(null);
   const now = useRef(null); // what is on screen: [x, y, r, alpha, red, green, blue, face] for each dot
@@ -46,7 +46,7 @@ function Field({ dots, w, h, lit, still, picked, hover, onPick, onHover, ids, na
   const box = useRef({ scale: 1 });
   const faces = useRef(null);
   const pending = useRef(0);
-  const goalRef = useRef({ dots, lit });
+  const goalRef = useRef({ dots, lit, most });
 
   const draw = useCallback(() => {
     const el = canvas.current;
@@ -109,11 +109,12 @@ function Field({ dots, w, h, lit, still, picked, hover, onPick, onHover, ids, na
 
   // asks for each face at the size it is about to be drawn; nothing is fetched until the picture has been scrolled to
   const want = useCallback(() => {
-    const { dots: goal, lit: on } = goalRef.current;
+    const { dots: goal, lit: on, most: largest } = goalRef.current;
     const { scale, dpr = 1 } = box.current;
     if (!on) return;
     faces.current ??= faceStore(redraw);
-    for (let i = 0; i < members; i++) faces.current.want(ids[i], goal[i].r * 2 * scale * dpr, names[i]);
+    // each photograph is fetched sharp enough for the largest it will be in any arrangement, so changing the arrangement never shows a soft copy
+    for (let i = 0; i < members; i++) faces.current.want(ids[i], Math.max(goal[i].r, largest?.[i]?.r ?? 0) * 2 * scale * dpr, names[i]);
   }, [ids, names, members, redraw]);
 
   useEffect(() => () => { cancelAnimationFrame(pending.current); pending.current = 0; faces.current?.close(); faces.current = null; }, [ids]);
@@ -146,7 +147,7 @@ function Field({ dots, w, h, lit, still, picked, hover, onPick, onHover, ids, na
       const [red, green, blue] = rgb(!lit && i < members ? DOTS.quiet : d.colour);
       return [d.x, d.y, d.r, d.show, red, green, blue, lit && i < members ? 1 : 0];
     });
-    goalRef.current = { dots, lit };
+    goalRef.current = { dots, lit, most };
     want();
     cancelAnimationFrame(frame.current);
     const from = now.current;
@@ -170,7 +171,7 @@ function Field({ dots, w, h, lit, still, picked, hover, onPick, onHover, ids, na
     };
     frame.current = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame.current);
-  }, [dots, lit, still, members, w, draw, want]);
+  }, [dots, most, lit, still, members, w, draw, want]);
 
   useEffect(() => {
     focus.current = { picked, hover };
@@ -246,7 +247,9 @@ export default function HoldingsStage({ view, houses }) {
     });
     return { dots: light, labels };
   }, [seen.party, members, first, narrow]);
-  const count = useMemo(() => (seen.count ? arrangeCount({ members, who: first.dots, narrow, colours: DOTS }) : null), [seen.count, members, first, narrow]);
+  // (worked out as soon as the picture is on screen, too: it is where the faces are largest)
+  const sizing = go === "1" || Boolean(seen.count);
+  const count = useMemo(() => (sizing ? arrangeCount({ members, who: first.dots, narrow, colours: DOTS }) : null), [sizing, members, first, narrow]);
   const dots = (mode === "party" ? party : mode === "count" ? count : null)?.dots ?? first.dots;
   const show = (key) => { setSeen((s) => (s[key] ? s : { ...s, [key]: true })); setMode(key); };
   const { w, h } = sizeFor(narrow);
@@ -293,7 +296,7 @@ export default function HoldingsStage({ view, houses }) {
         </header>
 
         <div className="hxs-field">
-          <Field dots={dots} w={w} h={h} lit={go === "1"} still={still} picked={picked} hover={hover} onPick={setPicked} onHover={setHover} ids={ids} names={names} label={labels[mode]} />
+          <Field dots={dots} most={count?.dots} w={w} h={h} lit={go === "1"} still={still} picked={picked} hover={hover} onPick={setPicked} onHover={setHover} ids={ids} names={names} label={labels[mode]} />
           {pointed && dots[hover] && (
             <p className="hxs-tip" aria-hidden="true" data-side={dots[hover].x < w * 0.18 ? "left" : dots[hover].x > w * 0.82 ? "right" : undefined} data-under={dots[hover].y < h * 0.22 ? "1" : undefined} style={at(dots[hover].x, dots[hover].y)}>
               <b>{pointed.person.name}</b>

@@ -4,6 +4,7 @@ import { IconMayor, IconPlanning } from "../newIcons";
 import { IconCouncil, IconParliament, IconMeeting, IconGroup, IconCoin } from "../icons";
 import { Diverge, Layers } from "../story/StateArt";
 import { Figures } from "../story/Vivid";
+import MayorMap from "../story/MayorMap";
 
 const PAGE = {
   look: "ledger",
@@ -27,6 +28,12 @@ const PAGE = {
     ]} />
   </>,
   chapters: [
+    {
+      title: "Where the mayors are",
+      lede: "The areas that have a directly elected regional mayor today.",
+      colour: "#5E4B8B",
+      blocks: [{ node: <MayorMap /> }],
+    },
     {
       title: "What a strategic authority is",
       lede: "The 2026 Act gives the regional tier one name: strategic authorities.",
@@ -73,16 +80,18 @@ const PAGE = {
       colour: "#A9701F",
       blocks: [
         { text: ["London's Greater London Authority provides London-wide government, including special responsibility for police, fire, strategic planning and transport. The 32 London boroughs provide nearly all the other services in their areas."] },
-        { text: [<>Outside London, the picture changes as new authorities are set up and new mayors are elected, so any list written today can be out of date within months. The government's local government guidance and the Electoral Commission's election pages are the places to check which authority and mayor cover your area. To see who runs your council, use <a href="#/councils">your council</a>.</>] },
+        { text: [<>Outside London, the picture changes as new authorities are set up and new mayors are elected, so check the map above against your area: it follows a list checked daily, which can run behind a brand-new authority. The government's local government guidance and the Electoral Commission's election pages are the places to check which authority and mayor cover your area. To see who runs your council, use <a href="#/councils">your council</a>.</>] },
       ],
     },
   ],
   sources: [
     { label: "English Devolution and Community Empowerment Act 2026 (c. 23)", url: "https://www.legislation.gov.uk/ukpga/2026/23/contents", note: "The meaning of strategic authority (section 1), the nine areas (section 2), mayors' powers and the rule on legislators (section 17)." },
     { label: "GOV.UK: local government structure and elections", url: "https://www.gov.uk/guidance/local-government-structure-and-elections", note: "How combined authorities work, and the Greater London Authority's responsibilities. Its list of combined authorities was last updated in 2023." },
+    { label: "Wikipedia: strategic authority mayors", url: "https://en.wikipedia.org/wiki/Strategic_authority_mayor", note: "The mayors’ names, parties and next elections on the map, collected daily. There is no official list in a form the site can collect." },
+    { label: "ONS Open Geography: which councils are in each combined authority, and council boundaries (May 2025)", url: "https://geoportal.statistics.gov.uk/", note: "The areas drawn on the map." },
     { label: "GOV.UK: planning powers for mayors in England (consultation, August 2026)", url: "https://www.gov.uk/government/consultations/planning-powers-for-mayors-in-england" },
   ],
-  checked: "28 October 2026",
+  checked: "26 December 2026",
 };
 
 export default function Mayors() {

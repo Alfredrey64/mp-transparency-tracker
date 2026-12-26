@@ -50,7 +50,7 @@ function simplify(points, eps) {
 
 // A ring starts and ends on the same point, which leaves nothing to measure against, so it is split
 // in two at the point farthest from the start and each half is simplified on its own.
-function simplifyRing(ring, eps) {
+export function simplifyRing(ring, eps) {
   const pts = ring.slice(0, -1);
   if (pts.length < 6) return ring;
   let far = 1;
@@ -73,7 +73,7 @@ const boxArea = (ring) => {
 
 // Project longitude and latitude flat, shrinking longitude by cos(latitude) so shapes look right.
 const k = Math.cos((55.5 * Math.PI) / 180);
-const project = ([lon, lat]) => [lon * k, -lat];
+export const project = ([lon, lat]) => [lon * k, -lat];
 
 // The code is in a column named after the year, such as RGN25CD or CTRY25CD.
 const codeOf = (feature) => Object.entries(feature.properties ?? {}).find(([name]) => /^(RGN|CTRY)\d\dCD$/.test(name))?.[1];

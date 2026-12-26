@@ -152,6 +152,7 @@ export const BY_HAND = [
   { hand: "organisation-notes", ...row("What the organisations named by ministers are", ["Wikipedia, each article matched by hand", "https://en.wikipedia.org"]) },
   { hand: "public-inquiries", ...row("Public inquiries", GOVUK) },
   { hand: "office-holder-stories", ...row("Past governments and chancellors", GOVUK) },
+  { hand: "council-money", ...row("Where council money comes from and goes", ["MHCLG, on GOV.UK", "https://www.gov.uk/government/statistics/local-authority-revenue-expenditure-and-financing-england-2026-to-2027-budget"]) },
   { hand: "spending-plans", ...row("Government spending plans", ["HM Treasury and the OBR", "https://www.gov.uk/government/organisations/hm-treasury"]) },
   { hand: "salary-yardsticks", ...row("Everyday figures money is compared with", ONS) },
   { hand: "inequality-hand-figures", ...row("Pay and wealth gaps", ONS) },

@@ -33,18 +33,16 @@ test("the guide's information request route can start from any step", async ({ p
   await expect(page.locator("#st-h-1")).toBeInViewport();
 });
 
-test("the council budget page is a ring chart whose slices open", async ({ page }) => {
+test("the council budget page is a flow whose sources and services open", async ({ page }) => {
   await page.goto("/councilSpending");
   await expect(page.getByRole("region", { name: "At a glance" })).toHaveCount(0);
-  const ring = page.getByRole("img", { name: /Council spending on services in England/ });
-  await expect(ring).toBeVisible();
-  const row = page.getByRole("button", { name: /Adult social care/ });
-  await expect(row).toHaveAttribute("aria-expanded", "false");
-  await row.click();
-  await expect(row).toHaveAttribute("aria-expanded", "true");
-  await expect(page.getByText(/councils themselves are responsible for arranging it/).first()).toBeVisible();
-  await row.click();
-  await expect(row).toHaveAttribute("aria-expanded", "false");
+  await page.getByRole("list", { name: "Money out" }).getByRole("button", { name: /Adult social care/ }).click();
+  const box = page.getByRole("dialog", { name: "Adult social care" });
+  await expect(box.getByText(/councils are responsible for arranging/)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(box).toHaveCount(0);
+  await page.getByRole("list", { name: "Money in" }).getByRole("button", { name: /Council tax/ }).click();
+  await expect(page.getByRole("dialog", { name: "Council tax" })).toBeVisible();
 });
 
 test("opening a council from the list starts at the top of its page", async ({ page }) => {
@@ -89,4 +87,13 @@ test("on the MP page, cards flow under a short left column on a wide screen and 
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), "no sideways scroll").toBe(true);
     await ctx.close();
   }
+});
+
+test("the map of mayors shows who runs an area and which councils are in it", async ({ page }) => {
+  await page.goto("/mayors");
+  await page.getByRole("button", { name: /^London/ }).click();
+  await expect(page.getByRole("heading", { name: "Mayor of London" })).toBeVisible();
+  await expect(page.getByText("The 32 boroughs and the City of London")).toBeVisible();
+  await page.getByRole("button", { name: "Show the whole country" }).click();
+  await expect(page.getByRole("heading", { name: "Mayor of London" })).toHaveCount(0);
 });

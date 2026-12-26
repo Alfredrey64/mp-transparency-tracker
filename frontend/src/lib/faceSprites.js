@@ -4,6 +4,8 @@ import { faceSources } from "./portrait";
 import blank from "../data/blankPortraits.json";
 
 const SMALL = 128;
+// no circle is cut smaller than this, so a dot that grows as the picture is rearranged is never a tiny copy stretched while the sharper one is on its way
+const FLOOR = 96;
 // members Parliament has no photograph of: it sends the same grey outline for each, so their initials are drawn instead
 const NO_PHOTO = new Set(blank);
 
@@ -87,6 +89,7 @@ export function faceStore(onReady) {
   return {
     want(id, need, name = "") {
       if (!id || typeof Image === "undefined") return;
+      need = Math.max(need, FLOOR);
       if (NO_PHOTO.has(id)) {
         const face = faces.get(id) ?? { need, sprite: null };
         faces.set(id, face);

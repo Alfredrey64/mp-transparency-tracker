@@ -1,7 +1,7 @@
 /** @jsxImportSource react */
 import ExplainerPage from "../story/ExplainerPage";
 import { IconCouncilBudget } from "../newIcons";
-import SpendPie from "../story/SpendPie";
+import CouncilFlow from "../story/CouncilFlow";
 
 const PAGE = {
   look: "field",
@@ -12,12 +12,12 @@ const PAGE = {
   why: { colour: "#5A7FA6", text: "Council tax is only part of the money, and two services take much of it. Knowing the split explains why councils talk about cutting libraries while their total budget grows." },
   chapters: [
     {
-      title: "The big items",
+      title: "The money in and the money out",
       lede: "Budgeted net spending on services by English councils in 2026 to 2027, as reported to the Ministry of Housing, Communities and Local Government.",
       colour: "#5A7FA6",
       blocks: [
-        { node: <SpendPie /> },
-        { note: "Net current expenditure. Not every service is shown separately: roads, planning, waste and others make up the rest of the £148.8 billion. The figures cover 406 of 415 councils, so the national totals are estimates." },
+        { node: <CouncilFlow /> },
+        { note: "Services are shown as net current expenditure. The figures cover 406 of 415 authorities, so the national totals are estimates." },
         { text: [
           "Much of the education figure is money passed on to schools and to early years and special needs places. Social care is different: councils themselves are responsible for arranging it.",
           "The department says education spending is £2.4 billion higher in real terms than the year before, mostly early years and special schools. Children's social care is £1.2 billion higher (7.4%), and spending on homelessness rose by £302 million.",
@@ -56,9 +56,10 @@ const PAGE = {
   ],
   sources: [
     { label: "GOV.UK: Local authority revenue expenditure and financing, England, 2026 to 2027 budget", url: "https://www.gov.uk/government/statistics/local-authority-revenue-expenditure-and-financing-england-2026-to-2027-budget", note: "Every figure on this page, published 11 June 2026. Based on returns from 406 of 415 authorities; totals for the rest are estimated." },
+    { label: "GOV.UK: local government structure and elections", url: "https://www.gov.uk/guidance/local-government-structure-and-elections", note: "Which kind of council provides which service." },
     { label: "Local Government Finance Act 1988, section 114", url: "https://www.legislation.gov.uk/ukpga/1988/41/section/114", note: "The duty of the chief finance officer to report when a council cannot balance its budget." },
   ],
-  checked: "28 October 2026",
+  checked: "26 December 2026",
   narrow: true,
 };
 
