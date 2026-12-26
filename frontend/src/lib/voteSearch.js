@@ -6,11 +6,11 @@ import { commonsLine, voteSize } from "./voteLines";
 // What people call things, and the words Parliament uses for them.
 export const TOPICS = [
   { key: "assisted dying", words: /terminally ill|assisted (dying|suicide)/ },
-  { key: "tax", also: ["taxes"], words: /\btax|finance bill|finance \(|national insurance|\bbudget\b|\bvat\b|\bduty\b|\blevy\b|non-domestic rating/ },
+  { key: "tax", also: ["taxes"], words: /\btax(es|ed|ation|able|payers?)?\b|finance bill|finance \(|national insurance|\bbudget\b|\bvat\b|\b(fuel|alcohol|tobacco|vaping|stamp|excise|passenger|customs|import) dut(y|ies)\b|\blevy\b|non-domestic rating/ },
   { key: "immigration", also: ["asylum", "migration"], words: /immigration|asylum|\bborders?\b/ },
   { key: "NHS", also: ["health", "hospitals"], words: /\bnhs\b|\bhealth\b|hospital/ },
   { key: "benefits", also: ["welfare", "universal credit"], words: /universal credit|\bbenefits?\b|welfare|social security|pension/ },
-  { key: "housing", also: ["renting", "homes"], words: /housing|renters|leasehold|commonhold|planning|\bhomes?\b/ },
+  { key: "housing", also: ["renting", "homes"], words: /housing|renters|leasehold|commonhold|planning|\bhomes\b|\bnew home\b/ },
   { key: "schools", also: ["education"], words: /\bschools?\b|education|academ|pupils/ },
   { key: "crime", also: ["police", "courts", "prisons"], words: /\bcrime|police|policing|sentenc|\bcourts?\b|prison/ },
   { key: "defence", also: ["army", "armed forces"], words: /armed forces|\bdefence\b|veteran|military/ },

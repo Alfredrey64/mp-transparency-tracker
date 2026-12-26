@@ -18,6 +18,16 @@ describe("finding an MP's votes", () => {
     expect(found("asylum")).toEqual([3]);
   });
 
+  it("does not take a legal duty for a tax, a taxi for a tax or the Home Office for housing", () => {
+    const odd = indexVotes([
+      vote(5, "Crime Bill: New Clause 1 (duty to report)", true),
+      vote(6, "Taxis and Private Hire Vehicles Bill: Third Reading", true),
+      vote(7, "Home Office Powers Bill: Third Reading", true),
+    ], []);
+    expect(odd.filter((r) => matches(r, { query: "tax" }))).toEqual([]);
+    expect(odd.filter((r) => matches(r, { query: "housing" }))).toEqual([]);
+  });
+
   it("otherwise needs every word typed", () => {
     expect(found("health reading")).toEqual([4]);
     expect(found("health sausages")).toEqual([]);
