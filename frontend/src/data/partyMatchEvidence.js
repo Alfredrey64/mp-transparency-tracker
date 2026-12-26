@@ -1,6 +1,6 @@
 // Why each party scores as it does on each quiz statement: one short note in our own words on what its 2024 manifesto says, with the page of the
 // manifesto PDF it comes from (counting the PDF's own pages), and, in SINCE, anything the party or its government has done since that moves the score.
-// Checked on 8 December 2026. A note that says "silent" means the manifesto does not address the statement; the score is then kept to +/-1 at most
+// Checked on 26 December 2026. A note that says "silent" means the manifesto does not address the statement; the score is then kept to +/-1 at most
 // unless SINCE records a later commitment. Plaid Cymru's server refuses the manifesto PDF, so its notes come from the summary on this site.
 //
 // To keep this right (scripts/hand-kept.mjs asks every fortnight): read what each party has announced since CHECKED_ON. Where one has clearly
@@ -16,7 +16,7 @@ export const MANIFESTO_SOURCES = {
   "plaid-cymru": "https://www.partyof.wales/manifesto",
 };
 
-export const CHECKED_ON = "8 December 2026";
+export const CHECKED_ON = "26 December 2026";
 
 export const EVIDENCE = {
   tax: {
@@ -173,12 +173,15 @@ export const SINCE = {
   climate: {
     conservative: { was: -1, when: "November 2026", note: "Its candidates must now back repealing the Climate Change Act and, with it, the 2050 net zero target.", source: "https://www.politics.co.uk/2026/11/badenoch-orders-tory-candidates-to-sign-covenant-on-leaving-echr-and-scrapping-net-zero/", sourceName: "Politics.co.uk" },
   },
+  europe: {
+    labour: { was: -2, when: "December 2026", note: "Its ten-year plan keeps the manifesto's limits for this Parliament, but lists joining the single market as one option for later. It says it will set out its preferred way before the next general election.", source: "https://www.gov.uk/government/news/prime-minister-launches-hope-for-britain-a-ten-year-plan-to-put-people-and-places-back-in-control", sourceName: "GOV.UK" },
+  },
   pr: {
-    labour: { was: -1, when: "September 2026", note: "Andy Burnham said Labour's next manifesto will commit to changing the electoral system, after a national commission. No new system has been chosen.", source: "https://labourlist.org/2026/09/andy-burnham-addresses-party-conference-first-speech/", sourceName: "the speech, on LabourList" },
+    labour: { was: -1, when: "December 2026", note: "Its ten-year plan sets up a cross-party commission to recommend a new voting system for general elections. No system has been chosen.", source: "https://labourlist.org/2026/12/hope-for-britain-burnhams-ten-year-plan-for-the-country-summarised/", sourceName: "the plan, summarised on LabourList" },
     "reform-uk": { was: 1, when: "September 2026", note: "Nigel Farage said he did not see changing the voting system as a priority, a cooler line than in its manifesto.", source: "https://theloop.ecpr.eu/why-has-reform-uk-gone-cold-on-proportional-representation/", sourceName: "The Loop (ECPR)" },
   },
   defence: {
-    labour: { was: 1, when: "2025 and 2026", note: "In government it committed to 2.5% of GDP from April 2027, and to reaching 3.5% by 2035.", source: "https://assets.publishing.service.gov.uk/media/6a44e989167a99cf0018da38/The_Defence_Investment_Plan.pdf", sourceName: "Defence Investment Plan, GOV.UK" },
+    labour: { was: 1, when: "2025 and 2026", note: "In government it committed to 2.5% of GDP from April 2027, then set targets of 3% in 2030 and 3.5% by 2035.", source: "https://www.gov.uk/government/speeches/cds-rusi-lecture-establishing-reality-and-offering-hope", sourceName: "Chief of the Defence Staff, GOV.UK" },
     conservative: { was: 1, when: "August 2026", note: "It now says defence spending should reach 3% of GDP by 2030.", source: "https://www.lbc.co.uk/article/kemi-badenoch-commitment-defence-spending-goal-5Hjdg6f_2/", sourceName: "LBC" },
     "liberal-democrat": { was: 1, when: "March 2026", note: "It now calls for 3% of GDP by 2030.", source: "https://www.libdems.org.uk/press/release/spring-statement-govt-must-commit-to-reaching-3-of-gdp-for-defence-spending-by-2030", sourceName: "Liberal Democrats" },
   },

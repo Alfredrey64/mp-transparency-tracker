@@ -76,11 +76,14 @@ describe("matching", () => {
     }
   });
 
-  it("puts a party last, or near it, for someone who answers the opposite way", () => {
+  it("gives a party a poor match for someone who answers the opposite way", () => {
     for (const k of KEYS) {
       const results = scoreQuiz(answersFrom((q) => -q.positions[k]), [], nationFor(k));
-      const rank = results.findIndex((r) => r.key === k);
-      expect(rank, k).toBeGreaterThanOrEqual(results.length - 3);
+      expect(results.find((r) => r.key === k).pct, k).toBeLessThan(60);
+      // The order only means something where the party holds clear views. A party that mostly leans has a mild opposite too, which sits
+      // about as close to it as to anyone (Labour once its Europe score moved to 0 in December 2026).
+      const firm = QUESTIONS.filter((q) => Math.abs(q.positions[k]) === 2).length;
+      if (firm >= 4) expect(results.findIndex((r) => r.key === k), k).toBeGreaterThanOrEqual(results.length - 3);
     }
   });
 

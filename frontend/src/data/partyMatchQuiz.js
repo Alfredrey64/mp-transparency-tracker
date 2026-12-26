@@ -8,7 +8,7 @@ import { IconNorthernIreland } from "../components/icons";
 //
 // Where a score comes from: the party's 2024 general election manifesto (a note and page reference for each is in partyMatchEvidence.js), unless the
 // party or the government it leads has since changed course. Every such change is listed in SINCE in partyMatchEvidence.js with the old score, the
-// date and a source, and the quiz shows it beside the manifesto note. Last checked 8 December 2026 against the text of six manifestos; Plaid
+// date and a source, and the quiz shows it beside the manifesto note. Last checked 26 December 2026 against the text of six manifestos; Plaid
 // Cymru's server refuses the PDF, so its scores rest on the summary on this site and are capped at +/-1 unless that summary is explicit.
 //
 // A score is +/-2 where the party commits to it or against it clearly, +/-1 for a lean, and 0 where it is silent or mixed.
@@ -137,7 +137,7 @@ export const QUESTIONS = [
     issue: "europe",
     statement: "The UK should seek to rejoin the EU single market.",
     explainer: "The UK left the EU single market and customs union at the end of 2020. Rejoining the single market alone, short of full membership, would mean accepting EU trade rules and free movement of people, in exchange for tariff-free trade in goods and wider access for services.",
-    positions: { labour: -2, conservative: -2, "liberal-democrat": 2, "reform-uk": -2, green: 2, snp: 2, "plaid-cymru": 2 },
+    positions: { labour: 0, conservative: -2, "liberal-democrat": 2, "reform-uk": -2, green: 2, snp: 2, "plaid-cymru": 2 },
   },
   {
     id: "sentencing",
