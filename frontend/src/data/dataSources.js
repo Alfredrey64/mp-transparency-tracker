@@ -130,6 +130,7 @@ export const COLLECTED = [
 // Rows of scripts/hand-kept.mjs that a person types in or checks.
 export const BY_HAND = [
   { hand: "election-day-notes", ...row("How each nation votes, and notes on the next polling day", ["GOV.UK, legislation.gov.uk and the Electoral Office for Northern Ireland", ""]) },
+  { hand: "stand-rules", ...row("Who can stand for election, and what it takes", ["legislation.gov.uk", "https://www.legislation.gov.uk/"]) },
   { hand: "vote-lines", ...row("The plain-English line on each vote", COMMONS_VOTES) },
   { hand: "bill-lines", ...row("The plain-English line on each bill", BILLS) },
   { hand: "backbench-lines", ...row("The plain-English line on each of last session’s backbench bills", BILLS) },

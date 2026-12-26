@@ -384,6 +384,14 @@
    "Where to look next"
   ]
  },
+ "standForElection": {
+  "title": "How to stand",
+  "heads": [
+   "Check you can stand",
+   "Campaign within the limit",
+   "If you win"
+  ]
+ },
  "electionDay": {
   "title": "Next election day",
   "heads": [

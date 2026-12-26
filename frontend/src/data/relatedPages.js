@@ -16,7 +16,7 @@ export const RELATED_PAIRS = [
   ["howBudgetWorks", "departments"], ["fundingFlow", "nhs"], ["fundingFlow", "education"], ["fundingFlow", "devolved"], ["fundingFlow", "councilSpending"], ["departments", "publicFinances"], ["taxRates", "calculators"], 
   ["writtenQuestions", "getThingsDone"], ["topics", "howitworks"],
   // Elections and your area
-  ["howtovote", "localElections"], ["electionDay", "localElections"], ["polling", "spotMisleadingStats"], ["polling", "mediaLiteracy"], ["spotMisleadingStats", "indicators"],
+  ["howtovote", "localElections"], ["electionDay", "localElections"], ["standForElection", "electionSpending"], ["polling", "spotMisleadingStats"], ["polling", "mediaLiteracy"], ["spotMisleadingStats", "indicators"],
   ["constituency", "myArea"], ["constituency", "generalElection"], ["myArea", "nearYou"], ["myArea", "councils"], ["councils", "localElections"], ["councils", "getThingsDone"],
   ["policeCommissioners", "crime"], ["policeCommissioners", "localElections"], ["planning", "housing"], ["mayors", "devolved"],
   ["formerMps", "byElections"], ["history", "generalElection"],

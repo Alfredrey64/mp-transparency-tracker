@@ -346,6 +346,11 @@ export const PAGE_GUIDES = {
     why: "The party with the most seats forms the government, which is not always the party most people voted for. Results, promises and outcomes together show how the system works.",
     notShown: "Seat maps before 2010 only cover seats that kept their name. Results before 1945, local elections and manifestos before 1997 are left out. Seven 2024 seats have since had by-elections.",
   },
+  standForElection: {
+    what: "The route to putting your name on a ballot paper, for a council or for Parliament: who can, what to hand in, what you may spend and what the job is.",
+    why: "Councils and Parliament are only as varied as the people who stand for them.",
+    notShown: "How each party picks its candidates, council rules in Scotland, Wales and Northern Ireland, and mayoral or parish elections.",
+  },
   electionDay: {
     what: "The next big day of voting: a countdown, the dates to act by, what is elected in each nation, how you mark the paper, and whether your council is voting.",
     why: "Many people miss a vote because they did not know it was on, or registered too late.",

@@ -83,6 +83,7 @@ export const LOADERS = {
   rates: sectorPage,
   indicators: () => import("./components/IndicatorTimeline"),
   howtovote: () => import("./components/HowToVote"),
+  standForElection: withData(() => import("./components/StandForElection"), () => import("./data/councilsIndex.json")),
   electionDay: withData(() => import("./components/ElectionDay"), () => import("./data/councilsIndex.json")),
   myBallot: () => import("./components/MyBallot"),
   teacher: () => import("./components/TeacherMode"),

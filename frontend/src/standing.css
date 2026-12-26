@@ -1,0 +1,117 @@
+/* How to stand: two doors in, then a road of numbered stops from "can I?" to the job itself. */
+.sf { --r: #0E7C7B; --r-ink: #0A5958; --r-wash: color-mix(in srgb, var(--r) 10%, var(--c-paper-card)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.sf[data-role="mp"] { --r: #5B46A8; --r-ink: #43347F; }
+.sf h2 { margin: 0; font: 700 clamp(20px, 2.6vw, 24px)/1.25 "Newsreader", Georgia, serif; }
+.sf h4 { margin: 0 0 10px; font: 700 14.5px "Public Sans", system-ui, sans-serif; }
+.sf p { margin: 0; font: 400 14.5px/1.6 "Public Sans", system-ui, sans-serif; }
+
+.sf-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.sf-pick button { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 18px 14px 20px; cursor: pointer; text-align: center; color: var(--c-ink); background: var(--c-paper-card); border: 2px solid var(--c-hairline); border-radius: 22px; box-shadow: var(--shadow-1); transition: background 0.25s, border-color 0.25s, color 0.25s; }
+.sf-pick button svg { width: 132px; max-width: 100%; height: 92px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.sf-pick button strong { font: 700 clamp(17px, 2.4vw, 22px)/1.25 "Newsreader", Georgia, serif; }
+.sf-pick button span { font: 500 13px/1.5 "Public Sans", system-ui, sans-serif; opacity: 0.85; }
+.sf-pick button[data-key="councillor"][aria-pressed="true"] { color: #fff; background: linear-gradient(160deg, #0F8F8D, #0A5958); border-color: #0A5958; }
+.sf-pick button[data-key="mp"][aria-pressed="true"] { color: #fff; background: linear-gradient(160deg, #6A52BD, #3B2D70); border-color: #3B2D70; }
+.sf-pick button:focus-visible { outline: 3px solid #C9972B; outline-offset: 3px; }
+.sf-where { text-align: center; font-weight: 600 !important; color: var(--c-ink-soft); }
+
+.sf-road { display: grid; gap: 18px; margin: 8px 0 0; padding: 0; list-style: none; }
+.sf-road > li { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; scroll-margin-top: 100px; }
+/* the road itself, running through the middle of the pins */
+.sf-road > li::before { content: ""; position: absolute; left: 23px; top: 0; bottom: -18px; width: 6px; border-radius: 3px; background: color-mix(in srgb, var(--r) 28%, transparent); }
+.sf-road > li:first-child::before { top: 24px; }
+.sf-road > li:last-child::before { bottom: auto; height: 24px; }
+.sf-pin { position: relative; display: grid; place-items: center; width: 52px; height: 52px; margin-top: 8px; border-radius: 50%; font: 700 21px/1 "Figures", "Newsreader", Georgia, serif; color: #fff; background: var(--r); box-shadow: 0 0 0 5px var(--c-paper), 0 6px 14px color-mix(in srgb, var(--r) 40%, transparent); }
+.sf-road section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 20px; border-radius: 22px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1); }
+.sf-road footer { display: flex; flex-wrap: wrap; gap: 6px 18px; padding-top: 10px; border-top: 1px solid var(--c-hairline); }
+.sf-source { font: 600 12.5px/1.6 "Public Sans", system-ui, sans-serif; color: var(--r-ink); text-underline-offset: 3px; }
+
+.sf-can { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.sf-can label { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 8px; padding: 11px 12px; cursor: pointer; border-radius: 14px; border: 1.5px solid var(--c-hairline); transition: background 0.2s, border-color 0.2s; }
+.sf-can label[data-on] { background: var(--r-wash); border-color: var(--r); }
+.sf-can input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--r); }
+.sf-can label span { display: grid; gap: 3px; font: 500 14px/1.45 "Public Sans", system-ui, sans-serif; }
+.sf-can small, .sf-barred small { display: block; font: 400 12.5px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.sf-verdict { padding: 8px 12px; border-radius: 12px; text-align: center; font-weight: 700 !important; background: var(--c-paper); }
+.sf-verdict[data-done] { color: #fff; background: var(--r); }
+.sf-barred { padding: 14px 16px; border-radius: 16px; background: color-mix(in srgb, #C4453D 8%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, #C4453D 28%, transparent); }
+.sf-barred ul { display: grid; gap: 9px; margin: 0 0 12px; padding: 0; list-style: none; }
+.sf-barred li { position: relative; padding-left: 28px; font: 500 14px/1.5 "Public Sans", system-ui, sans-serif; }
+.sf-barred li::before, .sf-barred li::after { content: ""; position: absolute; left: 4px; top: 9px; width: 14px; height: 2.5px; border-radius: 2px; background: #C4453D; transform: rotate(45deg); }
+.sf-barred li::after { transform: rotate(-45deg); }
+
+.sf-signers { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; padding: 16px 10px; border-radius: 16px; background: var(--r-wash); }
+.sf-signers figure { display: grid; justify-items: center; gap: 2px; width: 72px; margin: 0; }
+.sf-signers svg { width: 44px; height: 58px; fill: var(--r); }
+.sf-signers .sf-ink { fill: none; stroke: var(--c-ink); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 90; animation: sf-sign 0.7s ease-out both; animation-delay: calc(var(--i) * 0.16s + 0.3s); }
+@keyframes sf-sign { from { stroke-dashoffset: 90; } to { stroke-dashoffset: 0; } }
+.sf-signers[data-many] { display: grid; grid-template-columns: repeat(5, 72px); justify-content: center; }
+.sf-signers figcaption { font: 600 11.5px "Public Sans", system-ui, sans-serif; text-align: center; }
+
+.sf-free { display: grid; justify-items: center; padding: 14px; border-radius: 16px; background: var(--r-wash); }
+.sf-free strong { font: 700 56px/1.1 "Figures", "Newsreader", Georgia, serif; color: var(--r-ink); }
+.sf-free span { font: 700 14px "Public Sans", system-ui, sans-serif; }
+.sf-deposit { display: grid; justify-items: center; gap: 8px; padding: 18px; border-radius: 16px; background: var(--r-wash); }
+.sf-note { display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; width: min(260px, 100%); padding: 18px 16px; border-radius: 10px; color: #16402C; background: linear-gradient(135deg, #CFE8D4, #9FD0B0); border: 2px solid #2F6B4F; box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.55), 0 10px 18px rgba(0, 0, 0, 0.14); transition: filter 0.3s, opacity 0.3s; }
+.sf-note strong { font: 700 36px/1 "Figures", "Newsreader", Georgia, serif; }
+.sf-note i { width: 28px; height: 28px; border-radius: 50%; border: 2px solid currentColor; opacity: 0.55; }
+.sf-deposit[data-back="0"] .sf-note { filter: grayscale(1); opacity: 0.45; }
+.sf-deposit label, .sf-spend label { font: 500 14px "Public Sans", system-ui, sans-serif; text-align: center; }
+.sf-deposit input, .sf-spend input { width: min(420px, 100%); height: 28px; accent-color: var(--r); }
+.sf-scale { position: relative; width: min(420px, 100%); height: 16px; margin-top: -8px; }
+.sf-scale span { position: absolute; transform: translateX(-50%); font: 700 11px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.sf-scale span::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 2px; height: 8px; background: var(--c-ink-soft); }
+.sf-deposit p { font-weight: 700; color: #1E6B45; }
+.sf-deposit[data-back="0"] p { color: #A3362F; }
+
+.sf-spend { display: grid; justify-items: center; gap: 10px; padding: 18px; border-radius: 16px; background: var(--r-wash); }
+.sf-kind { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.sf-kind button { padding: 8px 14px; cursor: pointer; font: 600 12.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink); background: var(--c-paper-card); border: 1.5px solid var(--c-hairline); border-radius: 999px; }
+.sf-kind button[aria-pressed="true"] { color: #fff; background: var(--r); border-color: var(--r); }
+.sf-spend output { display: grid; justify-items: center; }
+.sf-spend output strong { font: 700 46px/1.1 "Figures", "Newsreader", Georgia, serif; font-variant-numeric: tabular-nums; color: var(--r-ink); }
+.sf-spend output span { font: 600 12.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.sf-sum { display: flex; gap: 3px; width: min(520px, 100%); font: 600 12px/1.35 "Public Sans", system-ui, sans-serif; text-align: center; }
+.sf-sum span { display: grid; flex-basis: 108px; padding: 8px 6px; border-radius: 10px; color: #fff; background: var(--r); }
+.sf-sum span + span { background: var(--r-ink); }
+.sf-sum b { font-size: 14px; }
+.sf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.sf-dates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.sf-dates li { position: relative; display: grid; align-content: start; justify-items: center; gap: 4px; padding: 28px 8px 0; text-align: center; }
+.sf-dates li::before { content: ""; position: absolute; top: 8px; left: 0; right: 0; height: 4px; background: color-mix(in srgb, var(--r) 35%, transparent); }
+.sf-dates li:first-child::before { left: 50%; }
+.sf-dates li:last-child::before { right: 50%; }
+.sf-dates li::after { content: ""; position: absolute; top: 1px; left: calc(50% - 9px); width: 12px; height: 12px; border: 3px solid var(--r); border-radius: 50%; background: var(--c-paper-card); }
+.sf-dates li:last-child::after { background: var(--r); }
+.sf-dates b { font: 700 13.5px/1.4 "Public Sans", system-ui, sans-serif; }
+.sf-dates span { font: 500 12.5px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+
+.sf-job { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.sf-job li { display: grid; align-content: start; gap: 4px; padding: 14px; border-radius: 14px; border-top: 4px solid var(--r); background: var(--r-wash); }
+.sf-job b { font: 700 14px "Public Sans", system-ui, sans-serif; }
+.sf-job span { font: 400 13px/1.55 "Public Sans", system-ui, sans-serif; }
+.sf-pay { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 12px; text-align: center; }
+.sf-pay strong { font: 700 30px/1.2 "Figures", "Newsreader", Georgia, serif; color: var(--r-ink); }
+.sf-pay span { font: 500 13.5px/1.5 "Public Sans", system-ui, sans-serif; }
+.sf-end { text-align: center; color: var(--c-ink-soft); }
+
+@media (max-width: 700px) {
+  .sf-pick { gap: 8px; }
+  .sf-pick button { padding: 14px 8px; }
+  .sf-pick button svg { width: 96px; height: 68px; }
+  /* the road moves to the card's top edge, so the cards get the whole width */
+  .sf-road > li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .sf-road > li::before, .sf-road > li:first-child::before, .sf-road > li:last-child::before { left: calc(50% - 3px); top: -18px; bottom: auto; height: 22px; }
+  .sf-road > li:first-child::before { display: none; }
+  .sf-pin { z-index: 1; justify-self: center; width: 44px; height: 44px; margin: 0 0 -22px; font-size: 18px; }
+  .sf-road section { padding: 34px 14px 16px; text-align: center; }
+  .sf-road footer { justify-content: center; }
+  .sf-can, .sf-job { grid-template-columns: minmax(0, 1fr); }
+  .sf-can { text-align: left; }
+  .sf-signers[data-many] { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px 2px; padding-inline: 4px; }
+  .sf-signers[data-many] figure { width: auto; }
+  .sf-signers[data-many] figcaption { font-size: 10.5px; }
+  .sf-can h4 { text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .sf-signers .sf-ink { animation: none; } .sf-pick button, .sf-can label, .sf-note { transition: none; } }

@@ -1105,3 +1105,14 @@ export function IconFrontBench({ size = 17 }) {
     </svg>
   );
 }
+
+// A rosette, as candidates wear.
+export function IconStand({ size = 17 }) {
+  return (
+    <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="9" r="6" />
+      <circle cx="12" cy="9" r="2" />
+      <path d="m9 14.2-2.5 6.3 3-1 1.5 2 1.6-6.2M15 14.2l2.5 6.3-3-1-1.5 2-1.6-6.2" />
+    </svg>
+  );
+}
