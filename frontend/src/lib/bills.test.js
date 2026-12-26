@@ -62,7 +62,7 @@ describe("every bill checked by hand", () => {
   it("uses only subjects the pages can draw", () => {
     const known = [...BILL_CATEGORIES.map((c) => c.label), "General"];
     expect(reviewed.filter(([, label]) => !known.includes(label))).toEqual([]);
-    const icons = readFileSync("src/components/VotingRecords.jsx", "utf8");
+    const icons = readFileSync("src/components/CategoryIcon.jsx", "utf8");
     for (const label of known) expect(icons, label).toMatch(new RegExp(`["{ ]${label.replace(/&/g, "&")}"?: Icon`));
   });
 });
