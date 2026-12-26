@@ -10,8 +10,15 @@ describe("electionLeaders.json", () => {
     }
   });
 
+  it("names a leader, with a photo, for every party in the comparison of the last two elections", () => {
+    for (const year of ["2019", "2024"]) for (const [party, people] of Object.entries(data.compared[year])) {
+      expect(people.length, `${year} ${party}`).toBeGreaterThan(0);
+      for (const p of people) expect(p.name && p.photo, `${year} ${party}`).toBeTruthy();
+    }
+  });
+
   it("only points portraits at the host the site's Content-Security-Policy allows, and only at free pictures", () => {
-    for (const e of Object.values(data.elections)) for (const p of Object.values(e).flat()) {
+    for (const e of [...Object.values(data.elections), ...Object.values(data.compared)]) for (const p of Object.values(e).flat()) {
       if (p.photo) expect(p.photo, p.name).toMatch(/^https:\/\/thumb\.wikimedia\.org\/wikipedia\/commons\//);
     }
   });

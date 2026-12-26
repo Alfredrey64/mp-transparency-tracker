@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-12-23",
+ "retrieved": "2026-12-26",
  "source": "Wikipedia's article on each general election; portraits from Wikimedia Commons",
  "elections": {
   "1945": {
@@ -545,6 +545,197 @@
     {
      "name": "Billy Wolfe",
      "page": "Billy_Wolfe_(politician)"
+    }
+   ]
+  }
+ },
+ "compared": {
+  "2019": {
+   "Labour": [
+    {
+     "name": "Jeremy Corbyn",
+     "page": "Jeremy_Corbyn",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Official_portrait_of_Jeremy_Corbyn_MP%2C_2024_%283x4_cropped%29.jpg/330px-Official_portrait_of_Jeremy_Corbyn_MP%2C_2024_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "Conservative": [
+    {
+     "name": "Boris Johnson",
+     "page": "Boris_Johnson",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Boris_Johnson_official_portrait_%28cropped%29.jpg/330px-Boris_Johnson_official_portrait_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "Liberal Democrat": [
+    {
+     "name": "Jo Swinson",
+     "page": "Jo_Swinson",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Official_portrait_of_Jo_Swinson_crop_2.jpg/330px-Official_portrait_of_Jo_Swinson_crop_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "Scottish National Party": [
+    {
+     "name": "Nicola Sturgeon",
+     "page": "Nicola_Sturgeon",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/NicolaSturgeon-byPhilipRomano.jpg/330px-NicolaSturgeon-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "Sinn Féin": [
+    {
+     "name": "Mary Lou McDonald",
+     "page": "Mary_Lou_McDonald",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Mary_Lou_McDonald_in_March_2026_%28cropped_3x4%29.jpg/330px-Mary_Lou_McDonald_in_March_2026_%28cropped_3x4%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "Democratic Unionist Party": [
+    {
+     "name": "Arlene Foster",
+     "page": "Arlene_Foster",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Official_portrait_of_Baroness_Foster_of_Aghadrumsee_crop_2.jpg/330px-Official_portrait_of_Baroness_Foster_of_Aghadrumsee_crop_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "Reform UK": [
+    {
+     "name": "Nigel Farage",
+     "page": "Nigel_Farage",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Official_portrait_of_Nigel_Farage_MP_%283x4_cropped%29.jpg/330px-Official_portrait_of_Nigel_Farage_MP_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "Plaid Cymru": [
+    {
+     "name": "Adam Price",
+     "page": "Adam_Price",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Cabinet_portrait_of_Adam_Price%2C_2026_%28cropped%29.jpg/330px-Cabinet_portrait_of_Adam_Price%2C_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "Green Party": [
+    {
+     "name": "Jonathan Bartley",
+     "page": "Jonathan_Bartley",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Sian_Berry_and_Jonathan_Bartley%2C_2018_%28cropped%29.jpg/330px-Sian_Berry_and_Jonathan_Bartley%2C_2018_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+     "name": "Siân Berry",
+     "page": "Siân_Berry",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Official_portrait_of_Si%C3%A2n_Berry_MP_crop_2.jpg/330px-Official_portrait_of_Si%C3%A2n_Berry_MP_crop_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "Social Democratic & Labour Party": [
+    {
+     "name": "Colum Eastwood",
+     "page": "Colum_Eastwood",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Colum_Eastwood_SDLP_Conference_2023.jpg/330px-Colum_Eastwood_SDLP_Conference_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "Alliance": [
+    {
+     "name": "Naomi Long",
+     "page": "Naomi_Long",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Naomi_Long_MLA.jpg/330px-Naomi_Long_MLA.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "Ulster Unionist Party": [
+    {
+     "name": "Steve Aiken",
+     "page": "Steve_Aiken",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Steve_Aiken_%282020%29.png/120px-Steve_Aiken_%282020%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ]
+  },
+  "2024": {
+   "Labour": [
+    {
+     "name": "Keir Starmer",
+     "page": "Keir_Starmer",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Prime_Minister_Keir_Starmer_Portrait_%28cropped%29.jpg/330px-Prime_Minister_Keir_Starmer_Portrait_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "Conservative": [
+    {
+     "name": "Rishi Sunak",
+     "page": "Rishi_Sunak",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Portrait_of_Prime_Minister_Rishi_Sunak_%28cropped%29.jpg/330px-Portrait_of_Prime_Minister_Rishi_Sunak_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "Liberal Democrat": [
+    {
+     "name": "Ed Davey",
+     "page": "Ed_Davey",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Official_portrait_of_Ed_Davey_MP_crop_2%2C_2024.jpg/330px-Official_portrait_of_Ed_Davey_MP_crop_2%2C_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "Scottish National Party": [
+    {
+     "name": "John Swinney",
+     "page": "John_Swinney",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/First_Minister_John_Swinney_%28cropped%29.jpg/330px-First_Minister_John_Swinney_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "Sinn Féin": [
+    {
+     "name": "Mary Lou McDonald",
+     "page": "Mary_Lou_McDonald",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Mary_Lou_McDonald_in_March_2026_%28cropped_3x4%29.jpg/330px-Mary_Lou_McDonald_in_March_2026_%28cropped_3x4%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "Democratic Unionist Party": [
+    {
+     "name": "Gavin Robinson",
+     "page": "Gavin_Robinson",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Official_portrait_of_Gavin_Robinson_MP_crop_2.jpg/330px-Official_portrait_of_Gavin_Robinson_MP_crop_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "Reform UK": [
+    {
+     "name": "Nigel Farage",
+     "page": "Nigel_Farage",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Official_portrait_of_Nigel_Farage_MP_%283x4_cropped%29.jpg/330px-Official_portrait_of_Nigel_Farage_MP_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "Plaid Cymru": [
+    {
+     "name": "Rhun ap Iorwerth",
+     "page": "Rhun_ap_Iorwerth",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Official_portrait_of_First_Minister_Rhun_ap_Iorwerth%2C_2026_%28cropped%29.jpg/330px-Official_portrait_of_First_Minister_Rhun_ap_Iorwerth%2C_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "Green Party": [
+    {
+     "name": "Carla Denyer",
+     "page": "Carla_Denyer",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Official_portrait_of_Carla_Denyer_MP_crop_2.jpg/330px-Official_portrait_of_Carla_Denyer_MP_crop_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+     "name": "Adrian Ramsay",
+     "page": "Adrian_Ramsay",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Official_portrait_of_Adrian_Ramsay_MP_crop_2.jpg/330px-Official_portrait_of_Adrian_Ramsay_MP_crop_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "Social Democratic & Labour Party": [
+    {
+     "name": "Colum Eastwood",
+     "page": "Colum_Eastwood",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Colum_Eastwood_SDLP_Conference_2023.jpg/330px-Colum_Eastwood_SDLP_Conference_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "Alliance": [
+    {
+     "name": "Naomi Long",
+     "page": "Naomi_Long",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Naomi_Long_MLA.jpg/330px-Naomi_Long_MLA.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "Ulster Unionist Party": [
+    {
+     "name": "Doug Beattie",
+     "page": "Doug_Beattie",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Doug_Beattie.png/120px-Doug_Beattie.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "Traditional Unionist Voice": [
+    {
+     "name": "Jim Allister",
+     "page": "Jim_Allister",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Official_portrait_of_Jim_Allister_MP_crop_2.jpg/330px-Official_portrait_of_Jim_Allister_MP_crop_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     }
    ]
   }

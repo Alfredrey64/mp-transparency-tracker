@@ -74,7 +74,7 @@ export const AUTOMATIC = [
 export const FIXED = [
   /^sicCodes\.json$/, // Companies House's list of business codes, set by the 2007 standard classification
   /^(ageing|care|defence|education|health|inequality|transport|trust|brexit|devolution|energy)\.js$/, // the page's own CHECKED date is watched (45 days); inequality.js is also a row above
-  /^(generalElection2024|spending2024|electionHistory|boundaryChanges|electionMargins|electionSeatNames|electionsHistory|electionLeaders|seatHexes|seatHexes2019|regionMap|mayorMap|regionalProfile)\.(js|json)$/,
+  /^(generalElection2024|spending2024|electionHistory|boundaryChanges|electionMargins|electionSeatNames|electionsHistory|electionLeaders|seatHexes|seatHexes2019|regionMap|mayorMap|councilSeats|regionalProfile)\.(js|json)$/,
   /^(pageGuides|siteMenu|menuGroups|sidebarSections|siteUpdates|explainerKeys|hubs|relatedPages|voteSteps|governmentTiers|compareStories|landmarkExplainers|teacherExtras|teacherMode)\.js$/,
   /^(ons[A-Z]\w+|regionMetrics)\.js$/, // series wiring and plain-English notes; the sector's CHECKED date is watched
   /^(taxEvents)\.js$/, // NEXT_BUDGET is watched by the weekly check (a Budget that has passed)

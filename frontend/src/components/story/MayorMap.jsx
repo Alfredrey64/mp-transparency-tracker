@@ -8,10 +8,11 @@ import { closeInlets, edgeOf, mayorAreas, partyOf, viewFor } from "../../lib/may
 import { repPhoto } from "../../lib/repPortrait";
 import { tween } from "../../lib/tween";
 import { lowData } from "../../lib/lowData";
+import CouncilPanel from "./CouncilPanel";
 import "../../mayormap.css";
 
 // England's regional mayors on a map of the UK: each mayor's area in its own colour (or their party's). Choosing one, from the map or the list, moves in on it and says who the
-// mayor is and which councils are inside. Names and areas come from the daily data (representatives.json), so a new mayor appears by itself.
+// mayor is and which councils are inside; pressing a council opens who runs it and its MPs (CouncilPanel.jsx). Names and areas come from the daily data (representatives.json), so a new mayor appears by itself.
 const BY_AREA = ["#3B7DD8", "#C2415D", "#1F9D6B", "#E07A12", "#8A4FC0", "#1F9D9D", "#B8860B", "#D1497A", "#4C5FA8", "#3F8F5F", "#D14B32", "#6B8E23", "#0E7490", "#A0522D", "#7C3AED", "#BE185D"];
 const BY_PARTY = { Labour: "#D3362E", Conservative: "#2F6FD6", "Reform UK": "#12A6B8", "Liberal Democrats": "#E89A1C", "Green Party": "#3F8F5F", Independent: "#6E7B95" };
 const day = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
@@ -36,10 +37,14 @@ export default function MayorMap() {
   const [picked, setPicked] = useState(null);
   const [hover, setHover] = useState(null);
   const [by, setBy] = useState("area");
+  const [council, setCouncil] = useState(null);
+  const district = useMemo(() => new Map(map.districts.map(([code, name, d]) => [name, { code, name, d }])), []);
   const still = useReducedMotion() || lowData();
   const svg = useRef(null);
   const view = useRef([0, 0, map.width, map.height]);
   const chosen = areas.find((a) => a.key === picked) ?? null;
+  // a council belongs to the area it was opened from: it closes when another area, or the whole country, is shown
+  const open = council && chosen?.councils.includes(council) ? district.get(council) : null;
 
   // glide the view to the chosen area (or back out), by writing the viewBox directly: the outlines are not redrawn for each frame
   useEffect(() => {
@@ -53,7 +58,7 @@ export default function MayorMap() {
 
   const colour = (a, i) => (by === "party" ? BY_PARTY[partyOf(a.party)] ?? "#6E7B95" : BY_AREA[i % BY_AREA.length]);
   const mapBox = useRef(null);
-  const choose = (key) => setPicked((p) => (p === key ? null : key));
+  const choose = (key) => { setCouncil(null); setPicked((p) => (p === key ? null : key)); };
   // on a phone the list is below the map: take the reader back up to watch it move in and to read the card under it
   const fromList = (key) => {
     choose(key);
@@ -87,6 +92,7 @@ export default function MayorMap() {
                 <path className="mym-ring" d={shapes.get(key)} />
               </g>
             ))}
+            {open && <path key={open.code} className="mym-one" d={open.d} />}
           </svg>
           {(() => {
             const shown = areas.find((a) => a.key === hover) ?? chosen;
@@ -96,7 +102,7 @@ export default function MayorMap() {
               </p>
             );
           })()}
-          {chosen && <button type="button" className="mym-back" onClick={() => setPicked(null)}>Show the whole country</button>}
+          {chosen && <button type="button" className="mym-back" onClick={() => { setCouncil(null); setPicked(null); }}>Show the whole country</button>}
         </figure>
 
         <div className="mym-side">
@@ -112,7 +118,10 @@ export default function MayorMap() {
                   </div>
                 </div>
                 <p className="mym-sub">{chosen.councils.length === 33 && chosen.area === "London" ? "The 32 boroughs and the City of London" : `The ${chosen.councils.length} council areas inside`}</p>
-                <ul className="mym-councils">{chosen.councils.map((c) => <li key={c}>{c}</li>)}</ul>
+                <p className="mym-press">Press one to see who runs it and its MPs.</p>
+                <ul className="mym-councils">
+                  {chosen.councils.map((c) => <li key={c}><button type="button" aria-expanded={open?.name === c} onClick={() => setCouncil((was) => (was === c ? null : c))}>{c}</button></li>)}
+                </ul>
                 {(() => {
                   const photo = repPhoto(portraits.people, "mayor", chosen.name);
                   return photo && <p className="mym-credit">Photo: {photo.page ? <a href={photo.page} target="_blank" rel="noreferrer">{photo.credit}</a> : photo.credit}{photo.licence ? `, ${photo.licence}` : ""}</p>;
@@ -134,6 +143,8 @@ export default function MayorMap() {
           </ul>
           {by === "party" && <p className="mym-key">{parties.map((p) => <span key={p} style={{ "--c": BY_PARTY[p] ?? "#6E7B95" }}><i aria-hidden="true" />{p}</span>)}</p>}
         </div>
+        {/* under the map and list on a wide screen; on a phone, straight under the mayor's card (mayormap.css) */}
+        {open && <div className="mym-panel"><CouncilPanel key={open.code} code={open.code} name={open.name} still={still} onClose={() => setCouncil(null)} /></div>}
       </div>
       {unmapped.length > 0 && <p className="mym-small">Not yet drawn: {unmapped.map((m) => `${m.post.replace(/^Mayor of (the )?/, "")} (${m.name})`).join(", ")}.</p>}
       <p className="mym-small">Mayors as listed on {day(reps.checked)}, checked daily. {map.attribution}</p>

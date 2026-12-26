@@ -75,12 +75,15 @@ export function resultRows(seats, official) {
   return rows;
 }
 
-// Seats won in 2019, from each seat's history (the old boundaries, 650 seats).
+// Seats won in 2019, from each seat's history (the old boundaries, 650 seats). The Speaker stands without a party label, and the 2024 figures count that seat with the
+// independents, so it is counted the same way here: otherwise the comparison shows a seat lost that never changed hands.
 export function seats2019(bySeat) {
   const seats = {};
   for (const results of Object.values(bySeat)) {
     const r = results.find((e) => e.y === 2019);
-    if (r?.c?.length) seats[r.c[0][0]] = (seats[r.c[0][0]] ?? 0) + 1;
+    if (!r?.c?.length) continue;
+    const party = r.c[0][0] === "Speaker" ? "Independent" : r.c[0][0];
+    seats[party] = (seats[party] ?? 0) + 1;
   }
   return seats;
 }

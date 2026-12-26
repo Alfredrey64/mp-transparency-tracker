@@ -12,6 +12,7 @@ import "../gecompare.css";
 import { Reveal, CountUp } from "./Motion";
 import Hemicycle from "./Hemicycle";
 import hexes2024 from "../data/seatHexes.json";
+import LEADERS from "../data/electionLeaders.json";
 import { GROUPS, NO_MATCH, groupOf2024, seatResults2024, shadeFor } from "../lib/electionHistory";
 
 // The 2024 general election: who won how many seats, how many votes that took, and why the two do not line up. Seats are counted from each
@@ -60,17 +61,61 @@ function PartyRow({ row, max }) {
   );
 }
 
-// Seats at the last two elections as a pair of bars for each party, on one scale, with the gain or loss beside them.
+// The page on Wikimedia Commons that says who took a photo and what it may be used for, worked out from the address of the small copy shown here.
+const creditPage = (photo) => {
+  const file = /\/wikipedia\/commons\/(?:thumb\/)?\w\/\w\w\/([^/?]+)/.exec(photo ?? "")?.[1];
+  return file ? `https://commons.wikimedia.org/wiki/File:${file}` : null;
+};
+const together = (people) => people.map((p) => p.name).join(" and ");
+
+// The faces of a party's leaders at the two elections, oldest first and the newer one larger. One who led at both is shown once.
+function LeaderFaces({ was, now, colour }) {
+  const same = was.length > 0 && together(was) === together(now);
+  const groups = (same ? [["2019 and 2024", now, 66]] : [["2019", was, 50], ["2024", now, 66]]).filter(([, people]) => people.length);
+  return (
+    <span className="gcmp-faces">
+      {groups.map(([years, people, size]) => (
+        <span key={years} className="gcmp-era">
+          <span>
+            {people.map((p) => {
+              const face = <Portrait name={p.name} photo={p.photo} colour={colour} size={people.length > 1 ? Math.round(size * 0.72) : size} />;
+              const credit = creditPage(p.photo);
+              return credit ? <a key={p.page} href={credit} target="_blank" rel="noreferrer" title={`${p.name}: photo credit and licence`} aria-label={`Photo of ${p.name}: credit and licence`}>{face}</a> : <span key={p.page}>{face}</span>;
+            })}
+          </span>
+          <small aria-hidden="true">{years}</small>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function LeaderNames({ party, was, now }) {
+  if (party === "Independent") return <small>No party leader. Includes the Speaker.</small>;
+  const brexit = party === "Reform UK" ? " (as the Brexit Party)" : "";
+  if (was.length && together(was) === together(now)) return <small><b>{together(now)}</b> led at both{brexit && ", as the Brexit Party in 2019"}</small>;
+  return (
+    <>
+      {now.length > 0 && <small>2024: <b>{together(now)}</b></small>}
+      {was.length > 0 && <small>2019: {together(was)}{brexit}</small>}
+    </>
+  );
+}
+
+// Seats at the last two elections as a pair of bars for each party, on one scale, with the gain or loss beside them and who led it each time.
 function SeatChanges({ changes }) {
   const most = changes.reduce((m, r) => Math.max(m, r.before, r.after), 1);
   return (
     <ul className="gcmp">
-      <li className="gcmp-head" aria-hidden="true"><span>Party</span><span><i data-year="2019" />2019<i data-year="2024" />2024</span><span>Change</span></li>
+      <li className="gcmp-head" aria-hidden="true"><span>Leader</span><span>Party</span><span><i data-year="2019" />2019<i data-year="2024" />2024</span><span>Change</span></li>
       {changes.map((r) => {
         const way = r.change > 0 ? "up" : r.change < 0 ? "down" : "same";
+        const was = LEADERS.compared[2019][r.party] ?? [];
+        const now = LEADERS.compared[2024][r.party] ?? [];
         return (
           <li key={r.party} style={{ "--pc": partyColourByName(r.party) }}>
-            <span className="gcmp-party">{shortName(r.party)}</span>
+            <LeaderFaces was={was} now={now} colour={partyColourByName(r.party)} />
+            <span className="gcmp-party">{shortName(r.party)}<LeaderNames party={r.party} was={was} now={now} /></span>
             <span className="gcmp-bars">
               {[["2019", r.before], ["2024", r.after]].map(([year, n]) => (
                 <span key={year} data-year={year}><i aria-hidden="true" style={{ "--w": n / most }} data-none={n ? undefined : "1"} /><b><span className="sr-only">{year}: </span>{n}</b></span>
@@ -281,6 +326,7 @@ export default function GeneralElection2024() {
             <h2 id="h-ge-2019" style={cardTitle}>Compared with 2019</h2>
             <p style={para}>Seats won by each party at the two elections. The 2019 figures use the seat boundaries of the time. The boundaries were redrawn for 2024, so a few seats are not exactly like for like.</p>
             <SeatChanges changes={view.changes} />
+            <p className="gcmp-note">Leaders as at each election. Portraits from Wikimedia Commons: press a face to see who took it and its licence.</p>
           </Reveal>
 
           <Reveal as="section" aria-labelledby="h-ge-close" style={{ ...card, marginTop: 18 }}>
