@@ -20,6 +20,8 @@ import { donorKeyWith } from "../../pipeline/donors/donorLinks.js";
 import { HAND_KEPT } from "./hand-kept.mjs";
 import { sortingFindings, searchedRecently } from "./sorting-checks.mjs";
 import { fromHereDue } from "./from-here.mjs";
+import { changeFindings, govPath } from "./coming-changes-lib.mjs";
+import { CHANGES } from "../src/data/comingChanges.js";
 import { yearlyOnsEditions, pinnedOnsFiles, newestOnsEdition, hbaiEndYear, pinnedHbaiSlug, newestHbaiSlug, pinnedSipriYear, newestSipriYear, editionFinding, citedStatistics, laterEdition } from "./source-editions-lib.mjs";
 import { fetchFeeds, silentFeeds } from "../src/lib/newsFeeds.js";
 import { BUDGET_SHOWN, datedState } from "../src/lib/dated.js";
@@ -195,6 +197,22 @@ async function newEditions() {
   }
   return out;
 }
+// "What changes for you" is typed by hand, so each entry is held against its GOV.UK page: still there, still saying the figure, not updated since it was read.
+async function comingChanges() {
+  const checked = HAND_KEPT.find((h) => h.id === "coming-changes")?.checked;
+  const today = now.toISOString().slice(0, 10);
+  const out = [];
+  const pages = new Map();
+  for (const change of CHANGES.filter((c) => c.date > today && govPath(c.source?.[1]))) {
+    const at = govPath(change.source[1]);
+    if (!pages.has(at)) pages.set(at, await ask(`https://www.gov.uk/api/content${at}`, "exists"));
+    const got = pages.get(at);
+    // "exists" reads the answer as text
+    const answer = got.failed || got.missing ? got : { body: JSON.parse(got.body) };
+    out.push(...changeFindings(change, answer, checked));
+  }
+  return out;
+}
 // The data service's address and a read key: the weekly workflow supplies them, and on this computer the site's own public ones in .env will do.
 function database() {
   let url = process.env.SUPABASE_URL, key = process.env.SUPABASE_KEY;
@@ -274,6 +292,7 @@ async function donorGaps() {
 const donorGapList = process.argv.includes("--no-links") ? [] : await donorGaps();
 const sortingList = process.argv.includes("--no-links") ? [] : await sorting();
 const editions = process.argv.includes("--no-links") ? [] : await newEditions();
+const changesList = process.argv.includes("--no-links") ? [] : await comingChanges();
 
 const quietFeeds = process.argv.includes("--no-links") ? [] : silentFeeds(await fetchFeeds(fetch, 20000));
 
@@ -285,6 +304,7 @@ const { text, total } = report([
   ["Pages whose figures are due a re-check", staleExplainers(pages, now)],
   ["Saved data that has stopped refreshing", stopped],
   ["Pages whose hand-written wording is due a re-check", staleCheckedConstants(checkedConstants, now)],
+  ["Dated changes that no longer match their source", changesList],
   ["Hand-typed data that is due another look", handKeptDue(HAND_KEPT, now, (r) => { try { return r.stamp ? JSON.parse(read(r.stamp.file))[r.stamp.key] : null; } catch { return null; } })],
   ["Facts with a built-in end date", [...moving, ...dueDates(DUE, now)]],
   ["Newer editions the site is not reading yet", editions],

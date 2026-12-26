@@ -87,7 +87,9 @@ async function main() {
 
   const todo = [...wanted.entries()].filter(([key]) => !people[key]);
   const wikiWanted = todo.filter(([, o]) => ["pcc", "mayor", "senedd"].includes(o.kind));
-  const titles = new Map(wikiWanted.map(([key, o]) => [key, wikiTitleFor(texts[o.kind], o.name)]));
+  // Where the list's plain link lands on a page of several people with the same name, the right article is named here.
+  const ARTICLE = { "mayor:richard-parker": "Richard Parker (mayor)" };
+  const titles = new Map(wikiWanted.map(([key, o]) => [key, ARTICLE[key] ?? wikiTitleFor(texts[o.kind], o.name)]));
 
   // Lead image of each article (file name and a small copy), 20 articles at a time.
   const pages = new Map();

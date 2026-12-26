@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import map from "../data/mayorMap.json";
 import reps from "../data/representatives.json";
-import { boundsOf, mayorAreas, partyOf, shortAuthority, viewFor } from "./mayorAreas";
+import { boundsOf, mayorAreas, partyOf, shortAuthority, viewFor, closeInlets, edgeOf } from "./mayorAreas";
 
 describe("mayors' areas", () => {
   it("shortens an authority's name to the one the ONS lookup uses", () => {
@@ -27,5 +27,21 @@ describe("mayors' areas", () => {
   it("groups Labour and Co-operative mayors as Labour", () => {
     expect(partyOf("Labour (Co-op)")).toBe("Labour");
     expect(partyOf("Independent politician")).toBe("Independent");
+  });
+});
+
+describe("the outline of an area", () => {
+  it("is the rim of its councils, the border between them dropped", () => {
+    const edge = edgeOf(["M0 0L1 0L1 1L0 1Z", "M1 0L2 0L2 1L1 1Z"]);
+    expect(edge.match(/M/g)).toHaveLength(1);
+    expect(edge).not.toContain("1 0L1 1");
+    expect(edge).not.toContain("1 1L1 0");
+  });
+
+  it("closes a river mouth a hair's width across, and leaves a neck of land alone", () => {
+    const inlet = "M0 0L20 0L20 9L5 9.5L20 10L20 20L0 20Z";
+    expect(closeInlets(inlet)).toBe("M0 0L20 0L20 9L20 10L20 20L0 20Z");
+    const neck = "M0 0L20 0L20 9L35 9.5L20 10L20 20L0 20Z";
+    expect(closeInlets(neck)).toBe(neck);
   });
 });

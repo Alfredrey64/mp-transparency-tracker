@@ -27,6 +27,8 @@ const NationFlag = ({ name }) => (
 const REST = "#C9CCD8";
 const fmt = (n) => Math.round(n).toLocaleString("en-GB");
 const plural = (n, word) => `${fmt(n)} ${word}${n === 1 ? "" : "s"}`;
+// A share of the councils, never rounded to nothing when there is at least one.
+const share = (n, all) => (n && all ? `${n / all < 0.005 ? "<1" : Math.round((n / all) * 100)}%` : "");
 const shortDay = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 const REGISTER = "https://www.gov.uk/register-to-vote";
 
@@ -86,13 +88,14 @@ function ControlRows({ nation }) {
   const rest = nation.control.slice(6).reduce((n, c) => n + c.count, 0);
   const rows = rest ? [...top, { group: "Others", count: rest, colour: REST }] : top;
   const most = Math.max(...rows.map((r) => r.count));
+  const all = nation.control.reduce((n, c) => n + c.count, 0);
   return (
     <ul className="ed-run">
       {rows.map((r, i) => (
         <li key={r.group} style={{ "--c": r.colour ?? colourOf(r.group), "--w": r.count / most, "--i": i }}>
-          <span>{r.group}</span>
-          <b>{r.count}</b>
+          <span className="ed-run-name">{r.group}</span>
           <em aria-hidden="true"><i /></em>
+          <span className="ed-run-fig"><b>{r.count}</b><small>{share(r.count, all)}</small></span>
         </li>
       ))}
     </ul>

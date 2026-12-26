@@ -3,7 +3,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import map from "../../data/mayorMap.json";
 import reps from "../../data/representatives.json";
-import { mayorAreas, partyOf, viewFor } from "../../lib/mayorAreas";
+import portraits from "../../data/repPortraits.json";
+import { closeInlets, edgeOf, mayorAreas, partyOf, viewFor } from "../../lib/mayorAreas";
+import { repPhoto } from "../../lib/repPortrait";
 import { tween } from "../../lib/tween";
 import { lowData } from "../../lib/lowData";
 import "../../mayormap.css";
@@ -14,9 +16,22 @@ const BY_AREA = ["#3B7DD8", "#C2415D", "#1F9D6B", "#E07A12", "#8A4FC0", "#1F9D9D
 const BY_PARTY = { Labour: "#D3362E", Conservative: "#2F6FD6", "Reform UK": "#12A6B8", "Liberal Democrats": "#E89A1C", "Green Party": "#3F8F5F", Independent: "#6E7B95" };
 const day = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
 
+// The mayor's photograph in a ring of their area's colour, or their initials where no freely licensed photo is held.
+function Face({ name, size }) {
+  const photo = repPhoto(portraits.people, "mayor", name);
+  return (
+    <span className="mym-face" data-size={size} aria-hidden="true">
+      {photo ? <img src={photo.src} alt="" loading="lazy" decoding="async" /> : <span>{name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>}
+    </span>
+  );
+}
+
 export default function MayorMap() {
   const { areas, unmapped } = useMemo(() => mayorAreas(reps.mayors, reps.councilAuthority, map.districts), []);
   const inArea = useMemo(() => new Set(areas.flatMap((a) => a.councils)), [areas]);
+  // each area as one shape: the councils inside share their borders exactly, so only the rim is left, with hair-thin river mouths closed over
+  const shapes = useMemo(() => new Map(areas.map((a) => [a.key, closeInlets(edgeOf([a.d]))])), [areas]);
+  const land = useMemo(() => [...map.behind.map(([, d]) => d), ...map.districts.map(([, , d]) => d)].join(""), []);
   const rest = useMemo(() => map.districts.filter(([, name]) => !inArea.has(name)).map(([, , d]) => d).join(""), [inArea]);
   const [picked, setPicked] = useState(null);
   const [hover, setHover] = useState(null);
@@ -58,17 +73,29 @@ export default function MayorMap() {
       <div className="mym-body">
         <figure className="mym-map" ref={mapBox}>
           <svg ref={svg} viewBox={`0 0 ${map.width} ${map.height}`} role="img" aria-label={`Map of the United Kingdom showing the areas with regional mayors: ${areas.map((a) => a.area).join(", ")}. The list beside it gives each one.`}>
+            <path className="mym-shadow" d={land} transform="translate(4 6)" />
             {map.behind.map(([name, d]) => <path key={name} className="mym-behind" d={d} />)}
             <path className="mym-none" d={rest} />
             {areas.map((a, i) => (
-              <g key={a.key} className="mym-area" data-state={picked || hover ? (a.key === picked || a.key === hover ? "on" : "off") : undefined} style={{ "--c": colour(a, i) }}
-                onClick={() => choose(a.key)} onPointerEnter={(e) => { if (e.pointerType === "mouse") setHover(a.key); }} onPointerLeave={() => setHover(null)}>
-                <path className="mym-edge" d={a.d} />
-                <path className="mym-fill" d={a.d} />
+              <path key={a.key} className="mym-area" fillRule="evenodd" d={shapes.get(a.key)} data-state={picked || hover ? (a.key === picked || a.key === hover ? "on" : "off") : undefined} style={{ "--c": colour(a, i) }}
+                onClick={() => choose(a.key)} onPointerEnter={(e) => { if (e.pointerType === "mouse") setHover(a.key); }} onPointerLeave={() => setHover(null)} />
+            ))}
+            {areas.map((a) => <path key={a.key} className="mym-rim" d={shapes.get(a.key)} />)}
+            {[hover, picked].filter(Boolean).map((key, i) => (
+              <g key={`${key}-${i}`} className="mym-lift" data-picked={key === picked ? "1" : undefined}>
+                <path className="mym-halo" d={shapes.get(key)} />
+                <path className="mym-ring" d={shapes.get(key)} />
               </g>
             ))}
           </svg>
-          <p className="mym-tip" aria-hidden="true">{hover ? areas.find((a) => a.key === hover)?.area : chosen ? chosen.area : "Grey areas have no regional mayor"}</p>
+          {(() => {
+            const shown = areas.find((a) => a.key === hover) ?? chosen;
+            return (
+              <p className="mym-tip" aria-hidden="true" data-who={shown ? "1" : undefined} style={shown ? { "--c": colour(shown, areas.indexOf(shown)) } : undefined}>
+                {shown ? <><Face key={shown.key} name={shown.name} size="tip" /><span><b>{shown.area}</b><small>{shown.name}</small></span></> : "Grey areas have no regional mayor"}
+              </p>
+            );
+          })()}
           {chosen && <button type="button" className="mym-back" onClick={() => setPicked(null)}>Show the whole country</button>}
         </figure>
 
@@ -76,11 +103,20 @@ export default function MayorMap() {
           <div className="mym-card" aria-live="polite" style={chosen ? { "--c": colour(chosen, areas.indexOf(chosen)) } : undefined} data-on={chosen ? "1" : undefined}>
             {chosen ? (
               <>
-                <h3>{chosen.post}</h3>
-                <p className="mym-who"><b>{chosen.name}</b><span>{chosen.party}</span></p>
-                <p className="mym-next">{chosen.next ? `Next election: ${chosen.next}` : "Next election not yet set"}</p>
+                <div className="mym-top">
+                  <Face key={chosen.key} name={chosen.name} size="big" />
+                  <div>
+                    <h3>{chosen.post}</h3>
+                    <p className="mym-who"><b>{chosen.name}</b><span>{chosen.party}</span></p>
+                    <p className="mym-next">{chosen.next ? `Next election: ${chosen.next}` : "Next election not yet set"}</p>
+                  </div>
+                </div>
                 <p className="mym-sub">{chosen.councils.length === 33 && chosen.area === "London" ? "The 32 boroughs and the City of London" : `The ${chosen.councils.length} council areas inside`}</p>
                 <ul className="mym-councils">{chosen.councils.map((c) => <li key={c}>{c}</li>)}</ul>
+                {(() => {
+                  const photo = repPhoto(portraits.people, "mayor", chosen.name);
+                  return photo && <p className="mym-credit">Photo: {photo.page ? <a href={photo.page} target="_blank" rel="noreferrer">{photo.credit}</a> : photo.credit}{photo.licence ? `, ${photo.licence}` : ""}</p>;
+                })()}
               </>
             ) : (
               <p className="mym-hint">Pick an area to see its mayor and the councils inside it.</p>
@@ -90,7 +126,7 @@ export default function MayorMap() {
             {areas.map((a, i) => (
               <li key={a.key}>
                 <button type="button" aria-pressed={picked === a.key} onClick={() => fromList(a.key)} onPointerEnter={(e) => { if (e.pointerType === "mouse") setHover(a.key); }} onPointerLeave={() => setHover(null)} style={{ "--c": colour(a, i) }}>
-                  <i aria-hidden="true" />
+                  <Face name={a.name} />
                   <span><b>{a.area}</b><small>{a.name}</small></span>
                 </button>
               </li>

@@ -6,11 +6,18 @@ import Loading from "./Loading";
 import FaceImg from "./FaceImg";
 import { IconFrontBench } from "./icons";
 import { useDataFile } from "../lib/useDataFile";
-import { frontBench } from "../lib/dataFiles";
+import { frontBench, frontBenchExamples } from "../lib/dataFiles";
 import { pairBenches, benchParty, people } from "../lib/frontBench";
 import { departmentOf } from "../lib/cabinetSeats";
 import { formatDate } from "../lib/format";
 import { glide } from "../lib/scrollBehavior";
+import { lowData } from "../lib/lowData";
+import { DRAWINGS, PLAIN } from "../lib/deptDrawings";
+import NationFlag from "./story/NationFlag";
+import BenchExamples from "./BenchExamples";
+import { useGo } from "./story/useGo";
+import { useStepper } from "./story/useStepper";
+import { useReducedMotion } from "motion/react";
 import "../frontbench.css";
 
 // Posts whose department says too little, or the wrong thing, about what the pair argue over.
@@ -25,7 +32,7 @@ const BRIEFS = [
 function briefFor(title) {
   const d = departmentOf(title);
   const own = BRIEFS.find(([test]) => test.test(title));
-  return { name: own?.[1] ?? d.name, what: own?.[2] ?? d.what, colour: d.colour };
+  return { key: d.key, name: own?.[1] ?? d.name, what: own?.[2] ?? d.what, colour: d.colour };
 }
 
 const initials = (name) => name.split(/\s+/).filter((w) => !/^(sir|dame|lord|baroness|of)$/i.test(w)).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
@@ -39,17 +46,53 @@ function Face({ who, size }) {
   );
 }
 
-// The two sides of the chamber. Each face sits across the table from the person they are paired with.
-function Chamber({ pairs, sides, hot, setHot, onPick }) {
-  const bench = (side, key) => (
-    <div className="fb-bench" data-side={key} style={{ "--p": sides[key].colour ?? "#5B6B84" }}>
-      <p><b>{key === "gov" ? "Government" : "Opposition"}</b><span>{sides[key].name}</span></p>
+const FLAGS = { scotland: "S", wales: "W", ni: "NI" };
+
+// What the pair look after, drawn (the three national offices have their flags).
+function Badge({ dept }) {
+  if (FLAGS[dept]) return <span className="fb-badge" aria-hidden="true"><NationFlag kind={FLAGS[dept]} className="fb-flag" /></span>;
+  const { fill, lines } = DRAWINGS[dept] ?? PLAIN;
+  return (
+    <span className="fb-badge" aria-hidden="true">
+      <svg viewBox="0 0 32 32">
+        <path className="fb-tint" d={fill} />
+        {lines.map((line, i) => {
+          const [d, turn] = Array.isArray(line) ? line : [line, 0];
+          return <path key={i} d={d} transform={turn ? `rotate(${turn} 16 16)` : undefined} />;
+        })}
+      </svg>
+    </span>
+  );
+}
+
+const Mace = () => (
+  <svg className="fb-mace" viewBox="0 0 120 22" aria-hidden="true">
+    <rect x="22" y="8.5" width="72" height="5" rx="2.5" />
+    <circle cx="14" cy="11" r="8" />
+    <path d="M9 4l2 4M14 2v5M19 4l-2 4" />
+    <rect x="92" y="6" width="6" height="10" rx="2" /><circle cx="104" cy="11" r="5" />
+  </svg>
+);
+
+// The two front benches facing across the table. Each face sits across from the person they are paired with; the pair on the table changes by itself until one is pointed at.
+function Chamber({ pairs, sides, onPick }) {
+  const [ref, go, box] = useGo(0.2);
+  const still = useReducedMotion() || lowData();
+  const [hot, setHot] = useState(null);
+  const st = useStepper(pairs.length, go, still || hot !== null, 3600, box);
+  const at = hot ?? st.step;
+  const shown = pairs[at];
+  const brief = briefFor(shown.gov.title);
+  const bench = (side) => (
+    <div className="fb-bench" data-side={side} style={{ "--p": sides[side].colour ?? "#5B6B84" }}>
+      <p><b>{side === "gov" ? "Government" : "Opposition"}</b><span>{sides[side].name}</span></p>
       <div className="fb-seats">
         {pairs.map((pair, i) => {
           const who = pair[side].holders[0];
           return (
-            <button key={pair.gov.id} type="button" data-hot={hot === i ? "1" : undefined} data-dim={hot !== null && hot !== i ? "1" : undefined}
-              aria-label={`${who.name}, ${pair[side].title}`} onPointerEnter={() => setHot(i)} onPointerLeave={() => setHot(null)} onFocus={() => setHot(i)} onBlur={() => setHot(null)} onClick={() => onPick(i)}>
+            <button key={pair.gov.id} type="button" data-hot={at === i ? "1" : undefined} data-dim={hot !== null && hot !== i ? "1" : undefined}
+              aria-label={`${who.name}, ${pair[side].title}`} onPointerEnter={(e) => { if (e.pointerType === "mouse") setHot(i); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") setHot(null); }}
+              onFocus={() => setHot(i)} onBlur={() => setHot(null)} onClick={() => { setHot(i); onPick(i); }}>
               <Face who={who} size={46} />
             </button>
           );
@@ -57,27 +100,31 @@ function Chamber({ pairs, sides, hot, setHot, onPick }) {
       </div>
     </div>
   );
-  const shown = hot === null ? null : pairs[hot];
   return (
-    <section className="fb-chamber" aria-label="The two front benches">
-      {bench("gov", "gov")}
+    <section className="fb-chamber" ref={ref} aria-label="The two front benches">
+      {bench("gov")}
       <div className="fb-floor">
-        <span className="fb-box" aria-hidden="true" data-side="gov" />
-        <div className="fb-say" aria-live="polite">
-          {shown ? (
-            <>
-              <strong>{briefFor(shown.gov.title).name}</strong>
-              <span>{shown.gov.holders[0].name}</span>
-              <i>faces</i>
-              <span>{shown.opp.holders[0].name}</span>
-            </>
-          ) : (
-            <span>Point at a face to see who they are up against. Press for more.</span>
-          )}
+        <Mace />
+        <div className="fb-say" key={shown.gov.id} style={{ "--d": brief.colour }} aria-live={hot === null ? "off" : "polite"}>
+          <Badge dept={brief.key} />
+          <strong>{brief.name}</strong>
+          <div className="fb-say-two">
+            {["gov", "opp"].map((side) => {
+              const who = shown[side].holders[0];
+              return (
+                <p key={side} style={{ "--p": who.colour ?? "#5B6B84" }}>
+                  <Face who={who} size={76} />
+                  <span>{who.name}</span>
+                </p>
+              );
+            })}
+            <i aria-hidden="true">faces</i>
+          </div>
+          <button type="button" className="fb-say-go" onClick={() => onPick(at)}>See this pair</button>
         </div>
-        <span className="fb-box" aria-hidden="true" data-side="opp" />
+        <span className="fb-boxes" aria-hidden="true"><b /><b /></span>
       </div>
-      {bench("opp", "opp")}
+      {bench("opp")}
     </section>
   );
 }
@@ -86,11 +133,12 @@ function Person({ post, side }) {
   const who = post.holders[0];
   return (
     <div className="fb-person" data-side={side} style={{ "--p": who.colour ?? "#5B6B84" }}>
-      <Face who={who} size={76} />
+      <span className="fb-arch"><Face who={who} size={132} /></span>
+      <a href={`https://members.parliament.uk/member/${who.id}/contact`} target="_blank" rel="noreferrer">{who.name}</a>
       <div>
-        <a href={`https://members.parliament.uk/member/${who.id}/contact`} target="_blank" rel="noreferrer">{who.name}</a>
         <span className="fb-title">{post.title}</span>
-        <span className="fb-small">{who.seat ? `MP for ${who.seat}` : who.house === "Lords" ? "Sits in the House of Lords" : ""}{who.since && `${who.seat || who.house === "Lords" ? " · " : ""}in post since ${formatDate(who.since)}`}</span>
+        <span className="fb-small">{who.seat ? `MP for ${who.seat}` : who.house === "Lords" ? "Sits in the House of Lords" : ""}</span>
+        {who.since && <span className="fb-small">In post since {formatDate(who.since)}</span>}
         {post.holders.slice(1).map((h) => <span key={h.id} className="fb-small">Shared with {h.name}</span>)}
       </div>
     </div>
@@ -112,14 +160,9 @@ function Lone({ posts, title, note }) {
   );
 }
 
-const WORK = [
-  ["Watches", "Each follows one department closely: what it spends, what it decides and what goes wrong."],
-  ["Questions", "In the Commons they question the minister opposite and answer their statements."],
-  ["Offers another way", "They set out what their party would do, so voters can compare the two."],
-];
-
 export default function FrontBench() {
   const { data, failed } = useDataFile(frontBench);
+  const { data: examples } = useDataFile(frontBenchExamples);
   const benches = useMemo(() => (data ? pairBenches(data) : null), [data]);
   const [hot, setHot] = useState(null);
   const [query, setQuery] = useState("");
@@ -139,12 +182,9 @@ export default function FrontBench() {
       {!failed && !data && <Loading />}
       {benches && (
         <div className="fb">
-          <Chamber pairs={benches.pairs} sides={sides} hot={hot} setHot={setHot} onPick={pick} />
+          <Chamber pairs={benches.pairs} sides={sides} onPick={pick} />
 
-          <h2 className="sr-only">What a shadow minister does</h2>
-          <ol className="fb-work">
-            {WORK.map(([head, text]) => <li key={head}><h3>{head}</h3><p>{text}</p></li>)}
-          </ol>
+          {examples && <BenchExamples examples={examples} posts={data} colours={{ gov: sides.gov.colour, opp: sides.opp.colour }} />}
 
           <section aria-labelledby="h-pairs">
             <h2 id="h-pairs">Who faces whom</h2>
@@ -152,9 +192,9 @@ export default function FrontBench() {
             <input type="search" className="fb-find" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Find a subject or a name" aria-label="Find a subject or a name" />
             <div className="fb-pairs">
               {rows.map(({ pair, i, brief }) => (
-                <article key={pair.gov.id} id={`fb-pair-${i}`} className="fb-pair" data-hot={hot === i ? "1" : undefined} style={{ "--d": brief.colour }}>
-                  <header><h3>{brief.name}</h3><p>{brief.what}</p></header>
-                  <div className="fb-two" style={{ "--g": pair.gov.holders[0].colour ?? "#5B6B84", "--o": pair.opp.holders[0].colour ?? "#5B6B84" }}>
+                <article key={pair.gov.id} id={`fb-pair-${i}`} className="fb-pair" data-hot={hot === i ? "1" : undefined} style={{ "--d": brief.colour, "--g": pair.gov.holders[0].colour ?? "#5B6B84", "--o": pair.opp.holders[0].colour ?? "#5B6B84" }}>
+                  <header><Badge dept={brief.key} /><h3>{brief.name}</h3><p>{brief.what}</p></header>
+                  <div className="fb-two">
                     <Person post={pair.gov} side="gov" />
                     <span className="fb-vs" aria-hidden="true">faces</span>
                     <Person post={pair.opp} side="opp" />

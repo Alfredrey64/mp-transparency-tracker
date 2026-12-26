@@ -50,7 +50,7 @@ export const LOADERS = {
   start: () => import("./components/StartHere"),
   rebels: () => import("./components/Rebels"),
   offices: () => import("./components/Offices"),
-  shadowCabinet: withData(() => import("./components/FrontBench"), () => import("./data/frontBench.json")),
+  shadowCabinet: withData(() => import("./components/FrontBench"), () => import("./data/frontBench.json"), () => import("./data/frontBenchExamples.json")),
   councils: withData(() => import("./components/Councils"), () => import("./data/councilsIndex.json")),
   constituency: withData(() => import("./components/ConstituencyHub"), () => import("./data/seatHexes.json"), () => import("./data/constituencies.json")),
   marginals: withData(() => import("./components/Marginals"), () => import("./data/constituencies.json")),

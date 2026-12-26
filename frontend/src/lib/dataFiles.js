@@ -67,3 +67,4 @@ export const privateRents = () => import("../data/privateRents.json");
 export const wasteRecycling = () => import("../data/wasteRecycling.json");
 export const gpAppointments = () => import("../data/gpAppointments.json");
 export const frontBench = () => import("../data/frontBench.json");
+export const frontBenchExamples = () => import("../data/frontBenchExamples.json");

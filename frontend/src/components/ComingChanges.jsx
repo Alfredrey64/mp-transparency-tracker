@@ -13,11 +13,17 @@ import "../comingchanges.css";
 const monthName = (key, style = "long") => new Date(`${key}-15T12:00:00Z`).toLocaleDateString("en-GB", { month: style, year: style === "long" ? "numeric" : undefined, timeZone: "UTC" });
 const dayOf = (date) => Number(date.slice(8));
 
+// The subject a change belongs to: its drawing in white on a disc of its colour, and its name.
+function Tag({ topic }) {
+  return <span className="wn-tag"><i><TopicMark topic={topic} size={14} /></i>{TOPICS[topic].label}</span>;
+}
+
+// Old figure above, new figure large below it, so the change reads at a glance.
 function Figures({ change }) {
   if (!change.to) return null;
   return (
     <p className="wn-figures">
-      {change.from && <><span className="wn-was"><span className="wn-sr">from </span>{change.from}</span><i aria-hidden="true" /><span className="wn-sr"> to </span></>}
+      {change.from && <><span className="wn-was"><span className="wn-sr">from </span><s>{change.from}</s></span><i aria-hidden="true" /><span className="wn-sr"> to </span></>}
       <strong>{change.to}</strong>
       {change.unit && <small>{change.unit}</small>}
     </p>
@@ -25,26 +31,27 @@ function Figures({ change }) {
 }
 
 function Card({ change, today }) {
-  const topic = TOPICS[change.topic];
   const days = daysTo(change.date, today);
   return (
-    <article className="wn-card" style={{ "--t": topic.colour }} id={`wn-${change.id}`}>
-      {/* a tear-off calendar leaf; where only the month is fixed it shows the month alone */}
-      <div className="wn-leaf" aria-hidden="true">
-        <span>{monthName(change.date.slice(0, 7), "short")}</span>
-        <b>{change.when ? change.date.slice(2, 4).padStart(3, "’") : dayOf(change.date)}</b>
-      </div>
-      <div className="wn-body">
-        <p className="wn-meta"><span className="wn-topic"><TopicMark topic={change.topic} size={14} />{topic.label}</span><span className="wn-when">{change.when ?? formatDate(change.date)}{days > 0 && `, ${inWords(days)}`}</span></p>
-        <h3>{change.title}</h3>
+    <li className="wn-item" style={{ "--t": TOPICS[change.topic].colour }}>
+      {/* the date on the line; where only the month is fixed it shows the month alone */}
+      <span className="wn-date" aria-hidden="true">
+        <b>{change.when ? monthName(change.date.slice(0, 7), "short") : dayOf(change.date)}</b>
+        <small>{change.when ? change.date.slice(0, 4) : monthName(change.date.slice(0, 7), "short")}</small>
+      </span>
+      <article className="wn-card" id={`wn-${change.id}`} data-figures={change.to ? "1" : undefined}>
+        <div className="wn-body">
+          <p className="wn-meta"><Tag topic={change.topic} /><span className="wn-when"><span className="wn-day">{change.when ?? formatDate(change.date)}{days > 0 && ", "}</span>{days > 0 && inWords(days)}</span></p>
+          <h3>{change.title}</h3>
+          <p className="wn-line">{change.line}</p>
+          <p className="wn-foot">
+            <span><b>Who it touches:</b> {change.who}</span>
+            {change.href ? <a href={change.href}>See the details</a> : <a href={change.source[1]} target="_blank" rel="noreferrer">{change.source[0]}</a>}
+          </p>
+        </div>
         <Figures change={change} />
-        <p className="wn-line">{change.line}</p>
-        <p className="wn-foot">
-          <span><b>Who it touches:</b> {change.who}</span>
-          {change.href ? <a href={change.href}>See the details</a> : <a href={change.source[1]} target="_blank" rel="noreferrer">{change.source[0]}</a>}
-        </p>
-      </div>
-    </article>
+      </article>
+    </li>
   );
 }
 
@@ -72,12 +79,14 @@ export default function ComingChanges() {
   return (
     <div className="wn">
       {next && (
-        <section className="wn-next" aria-label="The next change">
-          <p className="wn-count"><b>{daysTo(next.date, today)}</b><span>{daysTo(next.date, today) === 1 ? "day" : "days"}</span></p>
-          <div>
+        <section className="wn-next" aria-label="The next change" style={{ "--t": TOPICS[next.topic].colour }}>
+          <p className="wn-count"><b>{daysTo(next.date, today)}</b><span>{daysTo(next.date, today) === 1 ? "day to go" : "days to go"}</span></p>
+          <div className="wn-next-what">
+            <Tag topic={next.topic} />
             <h2>Next: {next.title.charAt(0).toLowerCase() + next.title.slice(1)}</h2>
-            <p>{next.when ?? formatDate(next.date)}. {next.line}{sameDay > 1 && ` ${sameDay - 1} more on the same day.`}</p>
+            <p>{next.when ?? formatDate(next.date)}.{sameDay > 1 && ` ${sameDay - 1} more on the same day.`}</p>
           </div>
+          <Figures change={next} />
         </section>
       )}
 
@@ -85,7 +94,7 @@ export default function ComingChanges() {
         <button type="button" aria-pressed={topic === "all"} onClick={() => setTopic("all")}>Everything</button>
         {kinds.map((k) => (
           <button key={k} type="button" aria-pressed={topic === k} style={{ "--t": TOPICS[k].colour }} onClick={() => setTopic(k)}>
-            <TopicMark topic={k} size={16} />{TOPICS[k].label}
+            <i><TopicMark topic={k} size={15} /></i>{TOPICS[k].label}
           </button>
         ))}
       </div>
@@ -94,7 +103,8 @@ export default function ComingChanges() {
         {strip.map((m) => (
           <li key={m.key} data-has={m.items.length ? "1" : undefined}>
             <button type="button" disabled={!m.items.length} onClick={() => jump(m.key)} aria-label={`${monthName(m.key)}: ${m.items.length} ${m.items.length === 1 ? "change" : "changes"}`}>
-              <span className="wn-dots" aria-hidden="true">{m.items.map((c) => <i key={c.id} style={{ background: TOPICS[c.topic].colour }} />)}</span>
+              {/* one block for each change, stacked, in its subject's colour */}
+              <span className="wn-stack" aria-hidden="true">{m.items.map((c) => <i key={c.id} style={{ background: TOPICS[c.topic].colour }} />)}</span>
               <b>{monthName(m.key, "short")}</b>
               <small>{m.key.endsWith("-01") || m === strip[0] ? m.key.slice(0, 4) : " "}</small>
             </button>
@@ -103,17 +113,20 @@ export default function ComingChanges() {
       </ol>
 
       {months.length === 0 && <p className="wn-none">Nothing dated is coming up under this heading yet.</p>}
+      <div className="wn-list" key={topic}>
       {months.map((m) => (
         <section key={m.key} id={`wn-m-${m.key}`} className="wn-month" aria-labelledby={`h-wn-${m.key}`}>
           <h2 id={`h-wn-${m.key}`}>{monthName(m.key)}</h2>
-          <div className="wn-cards">{m.items.map((c) => <Card key={c.id} change={c} today={today} />)}</div>
+          <ol className="wn-cards">{m.items.map((c) => <Card key={c.id} change={c} today={today} />)}</ol>
         </section>
       ))}
+
+      </div>
 
       {past.length > 0 && (
         <details className="wn-done">
           <summary>Already changed in the last few months ({past.length})</summary>
-          <div className="wn-cards">{past.map((c) => <Card key={c.id} change={c} today={today} />)}</div>
+          <ol className="wn-cards">{past.map((c) => <Card key={c.id} change={c} today={today} />)}</ol>
         </details>
       )}
 

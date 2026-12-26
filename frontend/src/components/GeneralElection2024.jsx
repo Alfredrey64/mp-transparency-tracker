@@ -70,7 +70,7 @@ function SeatChanges({ changes }) {
         const way = r.change > 0 ? "up" : r.change < 0 ? "down" : "same";
         return (
           <li key={r.party} style={{ "--pc": partyColourByName(r.party) }}>
-            <span className="gcmp-party"><i aria-hidden="true" />{shortName(r.party)}</span>
+            <span className="gcmp-party">{shortName(r.party)}</span>
             <span className="gcmp-bars">
               {[["2019", r.before], ["2024", r.after]].map(([year, n]) => (
                 <span key={year} data-year={year}><i aria-hidden="true" style={{ "--w": n / most }} data-none={n ? undefined : "1"} /><b><span className="sr-only">{year}: </span>{n}</b></span>

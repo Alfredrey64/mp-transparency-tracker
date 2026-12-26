@@ -1,6 +1,6 @@
 // Where English councils' money comes from and what it goes on, as budgeted for 2026-27, in £ billion, for the flow on "Where council money goes". Every figure is typed from
 // the GOV.UK release below (Tables 1a, 2a and 3a). When the release for a new year appears, the weekly content check names it: retype the figures and move the dates on.
-export const CHECKED = "2026-12-26";
+export const CHECKED = "26 December 2026";
 export const ENDS = "2027-03-31";
 const RELEASE = ["GOV.UK: Local authority revenue expenditure and financing, England, 2026 to 2027 budget", "https://www.gov.uk/government/statistics/local-authority-revenue-expenditure-and-financing-england-2026-to-2027-budget"];
 const DUTIES = ["GOV.UK: local government structure and elections (which council does what)", "https://www.gov.uk/guidance/local-government-structure-and-elections"];

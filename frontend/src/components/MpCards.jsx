@@ -299,8 +299,8 @@ export function VotingSummaryBox({ politician, onNavigate }) {
   return (
     <CardShell title="Voting Record">
       <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, marginBottom: 10 }}>
-        Their {votes.length} most recent recorded vote{votes.length === 1 ? "" : "s"}. Tap any of these, or their full
-        history below, to see every recorded vote.
+        Their {votes.length} most recent recorded vote{votes.length === 1 ? "" : "s"}. Tap any of these, or the button
+        below, to search every recorded vote by subject.
         <AiNote style={{ marginTop: 6 }} />
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -357,7 +357,7 @@ export function VotingSummaryBox({ politician, onNavigate }) {
           onClick={() => withScrollPreserved(() => onNavigate("voting", politician))}
           style={{ display: "block", marginTop: 10, fontSize: 13.5, color: COLORS.accentText, fontWeight: 600, background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: FONT_BODY }}
         >
-          See their full voting history
+          Search their votes by subject
         </button>
       ) : (
         <div style={{ marginTop: 10, fontSize: 13.5, color: COLORS.inkSoft }}>

@@ -1,7 +1,7 @@
 // Dated changes to pay, benefits, tax, bills, work and renting, for "What changes for you". Nothing official publishes one list, so these were read on
 // 26 December 2026 from the pages linked on each line; the weekly content check asks for a re-read when due (scripts/hand-kept.mjs). The minimum wage
 // comes from data/payWork.json and polling days from the council list, so neither is typed here. An entry moves to "already changed" by itself once its date passes.
-import { CAP_NOW, SOURCES as ENERGY_SOURCES } from "./energy";
+import { CAP_NOW, SOURCES as ENERGY_SOURCES } from "./energy.js";
 
 const GOV = "https://www.gov.uk";
 const WORK = `${GOV}/government/publications/implementing-the-plan-to-make-work-pay-and-employment-rights-act/plan-to-make-work-pay-and-employment-rights-act-timeline-update`;
