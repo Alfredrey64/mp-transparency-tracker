@@ -76,10 +76,10 @@ function Arrests({ data, accent }) {
 
       <h3 style={h3}>How the rate has moved</h3>
       <div {...scrollRegion("How the rate has moved, table")} style={{ overflowX: "auto" }}>
-        <table style={{ borderCollapse: "collapse", fontFamily: FONT_BODY, fontSize: 13, color: COLORS.ink, minWidth: 360 }}>
+        <table style={{ borderCollapse: "collapse", fontFamily: FONT_BODY, fontSize: 13, color: COLORS.ink, width: "100%", maxWidth: 520 }}>
           <caption style={{ captionSide: "bottom", textAlign: "left", fontSize: 12, color: COLORS.inkSoft, paddingTop: 6 }}>Arrests for every 1,000 people</caption>
-          <thead><tr><th scope="col" style={{ textAlign: "left", padding: "6px 14px 6px 0" }}>Year</th>{GROUPS.map((g) => <th key={g.id} scope="col" style={{ textAlign: "right", padding: "6px 10px", fontWeight: 700 }}>{g.label}</th>)}</tr></thead>
-          <tbody>{years.map((y) => <tr key={y.year}><th scope="row" style={{ textAlign: "left", padding: "5px 14px 5px 0", fontWeight: 600 }}>{y.year}</th>{GROUPS.map((g) => <td key={g.id} style={{ ...numeric, textAlign: "right", padding: "5px 10px" }}>{y.rates[g.id] != null ? f1(y.rates[g.id]) : "n/a"}</td>)}</tr>)}</tbody>
+          <thead><tr><th scope="col" style={{ textAlign: "left", padding: "6px 4px 6px 0" }}>Year</th>{GROUPS.map((g) => <th key={g.id} scope="col" style={{ textAlign: "right", padding: "6px clamp(2px, 1.2vw, 10px)", fontWeight: 700 }}>{g.label}</th>)}</tr></thead>
+          <tbody>{years.map((y) => <tr key={y.year}><th scope="row" style={{ textAlign: "left", padding: "5px 4px 5px 0", fontWeight: 600 }}>{y.year}</th>{GROUPS.map((g) => <td key={g.id} style={{ ...numeric, textAlign: "right", padding: "5px clamp(2px, 1.2vw, 10px)" }}>{y.rates[g.id] != null ? f1(y.rates[g.id]) : "n/a"}</td>)}</tr>)}</tbody>
         </table>
       </div>
 

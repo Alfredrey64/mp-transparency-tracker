@@ -1,0 +1,931 @@
+{
+ "retrieved": "2026-12-26",
+ "source": "Wikipedia's article on each election; portraits from Wikimedia Commons",
+ "elections": {
+  "scotland/1999": {
+   "lab": [
+    {
+     "name": "Donald Dewar",
+     "page": "Donald_Dewar",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Donald_Dewar_in_Strasbourg%2C_1999_%28cropped%29.jpg/330px-Donald_Dewar_in_Strasbourg%2C_1999_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "snp": [
+    {
+     "name": "Alex Salmond",
+     "page": "Alex_Salmond",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Alex_Salmond%2C_First_Minister_of_Scotland_%28cropped%29.jpg/330px-Alex_Salmond%2C_First_Minister_of_Scotland_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "con": [
+    {
+     "name": "David McLetchie",
+     "page": "David_McLetchie",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/DavidMcLetchieMSP20110509.JPG/120px-DavidMcLetchieMSP20110509.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "ld": [
+    {
+     "name": "Jim Wallace",
+     "page": "Jim_Wallace",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Official_portrait_of_Lord_Wallace_of_Tankerness_crop_2%2C_2019.jpg/330px-Official_portrait_of_Lord_Wallace_of_Tankerness_crop_2%2C_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "grn": [
+    {
+     "name": "Robin Harper",
+     "page": "Robin_Harper",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/RobinHarper.jpg/330px-RobinHarper.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "ssp": [
+    {
+     "name": "Tommy Sheridan",
+     "page": "Tommy_Sheridan",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/TommySheridan2007_%28cropped%29.jpg/120px-TommySheridan2007_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ]
+  },
+  "scotland/2003": {
+   "lab": [
+    {
+     "name": "Jack McConnell",
+     "page": "Jack_McConnell",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Official_portrait_of_Lord_McConnell_of_Glenscorrodale_crop_2%2C_2019.jpg/330px-Official_portrait_of_Lord_McConnell_of_Glenscorrodale_crop_2%2C_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "snp": [
+    {
+     "name": "John Swinney",
+     "page": "John_Swinney",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/First_Minister_John_Swinney_%28cropped%29.jpg/330px-First_Minister_John_Swinney_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "con": [
+    {
+     "name": "David McLetchie",
+     "page": "David_McLetchie",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/DavidMcLetchieMSP20110509.JPG/120px-DavidMcLetchieMSP20110509.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "ld": [
+    {
+     "name": "Jim Wallace",
+     "page": "Jim_Wallace,_Baron_Wallace_of_Tankerness",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Official_portrait_of_Lord_Wallace_of_Tankerness_crop_2%2C_2019.jpg/120px-Official_portrait_of_Lord_Wallace_of_Tankerness_crop_2%2C_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "grn": [
+    {
+     "name": "Robin Harper",
+     "page": "Robin_Harper",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/RobinHarper.jpg/330px-RobinHarper.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+     "name": "Eleanor Scott",
+     "page": "Eleanor_Scott",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Eleanor_scott_%2813338173734%29.jpg/330px-Eleanor_scott_%2813338173734%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "ssp": [
+    {
+     "name": "Tommy Sheridan",
+     "page": "Tommy_Sheridan",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/TommySheridan2007_%28cropped%29.jpg/120px-TommySheridan2007_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ]
+  },
+  "scotland/2007": {
+   "snp": [
+    {
+     "name": "Alex Salmond",
+     "page": "Alex_Salmond",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Alex_Salmond%2C_First_Minister_of_Scotland_%28cropped%29.jpg/330px-Alex_Salmond%2C_First_Minister_of_Scotland_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "lab": [
+    {
+     "name": "Jack McConnell",
+     "page": "Jack_McConnell",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Official_portrait_of_Lord_McConnell_of_Glenscorrodale_crop_2%2C_2019.jpg/330px-Official_portrait_of_Lord_McConnell_of_Glenscorrodale_crop_2%2C_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "con": [
+    {
+     "name": "Annabel Goldie",
+     "page": "Annabel_Goldie",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Official_portrait_of_Baroness_Goldie_crop_2%2C_2024.jpg/330px-Official_portrait_of_Baroness_Goldie_crop_2%2C_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "ld": [
+    {
+     "name": "Nicol Stephen",
+     "page": "Nicol_Stephen",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Nicol_Stephen.jpg/330px-Nicol_Stephen.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "grn": [
+    {
+     "name": "Robin Harper",
+     "page": "Robin_Harper",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/RobinHarper.jpg/330px-RobinHarper.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+     "name": "Shiona Baird",
+     "page": "Shiona_Baird"
+    }
+   ]
+  },
+  "scotland/2011": {
+   "snp": [
+    {
+     "name": "Alex Salmond",
+     "page": "Alex_Salmond",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Alex_Salmond%2C_First_Minister_of_Scotland_%28cropped%29.jpg/330px-Alex_Salmond%2C_First_Minister_of_Scotland_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "lab": [
+    {
+     "name": "Iain Gray",
+     "page": "Iain_Gray",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Iain_Gray_in_2008_%28cropped%29.jpg/330px-Iain_Gray_in_2008_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "con": [
+    {
+     "name": "Annabel Goldie",
+     "page": "Annabel_Goldie",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Official_portrait_of_Baroness_Goldie_crop_2%2C_2024.jpg/330px-Official_portrait_of_Baroness_Goldie_crop_2%2C_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "ld": [
+    {
+     "name": "Tavish Scott",
+     "page": "Tavish_Scott",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/TavishScottMSP20110510.JPG/120px-TavishScottMSP20110510.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "grn": [
+    {
+     "name": "Patrick Harvie",
+     "page": "Patrick_Harvie",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Official_portrait_of_Patrick_Harvie_2026_%28cropped%29.jpg/120px-Official_portrait_of_Patrick_Harvie_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+     "name": "Eleanor Scott",
+     "page": "Eleanor_Scott",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Eleanor_scott_%2813338173734%29.jpg/330px-Eleanor_scott_%2813338173734%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ]
+  },
+  "scotland/2016": {
+   "snp": [
+    {
+     "name": "Nicola Sturgeon",
+     "page": "Nicola_Sturgeon",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/NicolaSturgeon-byPhilipRomano.jpg/330px-NicolaSturgeon-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "con": [
+    {
+     "name": "Ruth Davidson",
+     "page": "Ruth_Davidson",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/RuthDavidsonMSP.jpg/120px-RuthDavidsonMSP.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "lab": [
+    {
+     "name": "Kezia Dugdale",
+     "page": "Kezia_Dugdale",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Kezia_Dugdale_MSP_-_May_2016.JPG/120px-Kezia_Dugdale_MSP_-_May_2016.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "grn": [
+    {
+     "name": "Patrick Harvie",
+     "page": "Patrick_Harvie",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Official_portrait_of_Patrick_Harvie_2026_%28cropped%29.jpg/120px-Official_portrait_of_Patrick_Harvie_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+     "name": "Maggie Chapman",
+     "page": "Maggie_Chapman",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Official_portrait_of_Maggie_Chapman_%28cropped%29.jpg/120px-Official_portrait_of_Maggie_Chapman_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "ld": [
+    {
+     "name": "Willie Rennie",
+     "page": "Willie_Rennie",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Official_portrait_of_Willie_Rennie_%28cropped%29.jpg/120px-Official_portrait_of_Willie_Rennie_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ]
+  },
+  "scotland/2021": {
+   "snp": [
+    {
+     "name": "Nicola Sturgeon",
+     "page": "Nicola_Sturgeon",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/NicolaSturgeon-byPhilipRomano.jpg/330px-NicolaSturgeon-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "con": [
+    {
+     "name": "Douglas Ross",
+     "page": "Douglas_Ross_(Scottish_politician)",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Douglas_Ross_2021.jpg/330px-Douglas_Ross_2021.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "lab": [
+    {
+     "name": "Anas Sarwar",
+     "page": "Anas_Sarwar",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Anas_Sarwar_official_portrait%2C_2026_%28cropped%29_3x4.jpg/330px-Anas_Sarwar_official_portrait%2C_2026_%28cropped%29_3x4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "grn": [
+    {
+     "name": "Patrick Harvie",
+     "page": "Patrick_Harvie",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Official_portrait_of_Patrick_Harvie_2026_%28cropped%29.jpg/120px-Official_portrait_of_Patrick_Harvie_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+     "name": "Lorna Slater",
+     "page": "Lorna_Slater",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Lorna_Slater%2C_Official_MSP_Portrait.png/330px-Lorna_Slater%2C_Official_MSP_Portrait.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "ld": [
+    {
+     "name": "Willie Rennie",
+     "page": "Willie_Rennie",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Official_portrait_of_Willie_Rennie_%28cropped%29.jpg/120px-Official_portrait_of_Willie_Rennie_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ]
+  },
+  "scotland/2026": {
+   "snp": [
+    {
+     "name": "John Swinney",
+     "page": "John_Swinney",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/First_Minister_John_Swinney_%28cropped%29.jpg/330px-First_Minister_John_Swinney_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "lab": [
+    {
+     "name": "Anas Sarwar",
+     "page": "Anas_Sarwar",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Anas_Sarwar_official_portrait%2C_2026_%28cropped%29_3x4.jpg/330px-Anas_Sarwar_official_portrait%2C_2026_%28cropped%29_3x4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "ref": [
+    {
+     "name": "Malcolm Offord",
+     "page": "Malcolm_Offord",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Official_portrait_of_Lord_Offord_of_Garvel_crop_2%2C_2025.jpg/330px-Official_portrait_of_Lord_Offord_of_Garvel_crop_2%2C_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "grn": [
+    {
+     "name": "Ross Greer",
+     "page": "Ross_Greer",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Green_Party_Group_Ross_Greer_%283x4_cropped%29.jpg/330px-Green_Party_Group_Ross_Greer_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+     "name": "Gillian Mackay",
+     "page": "Gillian_Mackay",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Gillian_Mackay_2026_%28cropped%29.jpg/330px-Gillian_Mackay_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "con": [
+    {
+     "name": "Russell Findlay",
+     "page": "Russell_Findlay",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Official_portrait_of_Russell_Findlay_MSP_%28cropped%29.jpg/330px-Official_portrait_of_Russell_Findlay_MSP_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "ld": [
+    {
+     "name": "Alex Cole-Hamilton",
+     "page": "Alex_Cole-Hamilton",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Official_portrait_of_Alex_Cole-Hamilton_%28cropped2%29.jpg/120px-Official_portrait_of_Alex_Cole-Hamilton_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ]
+  },
+  "wales/1999": {
+   "lab": [
+    {
+     "name": "Alun Michael",
+     "page": "Alun_Michael",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Official_portrait_of_Alun_Michael_PCC_%28cropped%29.jpg/330px-Official_portrait_of_Alun_Michael_PCC_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "pc": [
+    {
+     "name": "Dafydd Wigley",
+     "page": "Dafydd_Wigley",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Wigley%2C_Dafydd_%2853965497188%29_%28cropped%29.jpg/330px-Wigley%2C_Dafydd_%2853965497188%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "con": [
+    {
+     "name": "Rod Richards",
+     "page": "Rod_Richards",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Rodrogers1999.jpg/120px-Rodrogers1999.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "ld": [
+    {
+     "name": "Mike German",
+     "page": "Mike_German,_Baron_German",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Official_portrait_of_Lord_German_crop_2%2C_2022.jpg/330px-Official_portrait_of_Lord_German_crop_2%2C_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ]
+  },
+  "wales/2003": {
+   "lab": [
+    {
+     "name": "Rhodri Morgan",
+     "page": "Rhodri_Morgan",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Rhodri_Morgan_%2853965394061%29_%28cropped%29.jpg/330px-Rhodri_Morgan_%2853965394061%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "pc": [
+    {
+     "name": "Ieuan Wyn Jones",
+     "page": "Ieuan_Wyn_Jones",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Ieuan_Wyn_Jones_%2853965850270%29_%28cropped_3%C3%974%29.jpg/330px-Ieuan_Wyn_Jones_%2853965850270%29_%28cropped_3%C3%974%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "con": [
+    {
+     "name": "Nick Bourne",
+     "page": "Nick_Bourne",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Official_portrait_of_Lord_Bourne_of_Aberystwyth_crop_2%2C_2022.jpg/330px-Official_portrait_of_Lord_Bourne_of_Aberystwyth_crop_2%2C_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "ld": [
+    {
+     "name": "Mike German",
+     "page": "Mike_German,_Baron_German",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Official_portrait_of_Lord_German_crop_2%2C_2022.jpg/330px-Official_portrait_of_Lord_German_crop_2%2C_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "jmip": [
+    {
+     "name": "John Marek",
+     "page": "John_Marek",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/John_Marek.jpg/120px-John_Marek.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ]
+  },
+  "wales/2007": {
+   "lab": [
+    {
+     "name": "Rhodri Morgan",
+     "page": "Rhodri_Morgan",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Rhodri_Morgan_%2853965394061%29_%28cropped%29.jpg/330px-Rhodri_Morgan_%2853965394061%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "pc": [
+    {
+     "name": "Ieuan Wyn Jones",
+     "page": "Ieuan_Wyn_Jones",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Ieuan_Wyn_Jones_%2853965850270%29_%28cropped_3%C3%974%29.jpg/330px-Ieuan_Wyn_Jones_%2853965850270%29_%28cropped_3%C3%974%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "con": [
+    {
+     "name": "Nick Bourne",
+     "page": "Nick_Bourne",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Official_portrait_of_Lord_Bourne_of_Aberystwyth_crop_2%2C_2022.jpg/330px-Official_portrait_of_Lord_Bourne_of_Aberystwyth_crop_2%2C_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "ld": [
+    {
+     "name": "Mike German",
+     "page": "Mike_German,_Baron_German",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Official_portrait_of_Lord_German_crop_2%2C_2022.jpg/330px-Official_portrait_of_Lord_German_crop_2%2C_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ]
+  },
+  "wales/2011": {
+   "lab": [
+    {
+     "name": "Carwyn Jones",
+     "page": "Carwyn_Jones",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Official_portrait_of_Lord_Jones_of_Penybont_crop_2%2C_2025.jpg/330px-Official_portrait_of_Lord_Jones_of_Penybont_crop_2%2C_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "con": [
+    {
+     "name": "Nick Bourne",
+     "page": "Nick_Bourne",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Official_portrait_of_Lord_Bourne_of_Aberystwyth_crop_2%2C_2022.jpg/330px-Official_portrait_of_Lord_Bourne_of_Aberystwyth_crop_2%2C_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "pc": [
+    {
+     "name": "Ieuan Wyn Jones",
+     "page": "Ieuan_Wyn_Jones",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Ieuan_Wyn_Jones_%2853965850270%29_%28cropped_3%C3%974%29.jpg/330px-Ieuan_Wyn_Jones_%2853965850270%29_%28cropped_3%C3%974%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "ld": [
+    {
+     "name": "Kirsty Williams",
+     "page": "Kirsty_Williams",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Kirsty_Williams_AM_%2828092338171%29_%28cropped%29.jpg/330px-Kirsty_Williams_AM_%2828092338171%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ]
+  },
+  "wales/2016": {
+   "lab": [
+    {
+     "name": "Carwyn Jones",
+     "page": "Carwyn_Jones",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Official_portrait_of_Lord_Jones_of_Penybont_crop_2%2C_2025.jpg/330px-Official_portrait_of_Lord_Jones_of_Penybont_crop_2%2C_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "pc": [
+    {
+     "name": "Leanne Wood",
+     "page": "Leanne_Wood",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Leanne_Wood_AM_%2827555056394%29.jpg/330px-Leanne_Wood_AM_%2827555056394%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "con": [
+    {
+     "name": "Andrew RT Davies",
+     "page": "Andrew_RT_Davies",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Andrew_RT_Davies_official_photo_2026.jpg/330px-Andrew_RT_Davies_official_photo_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "ukip": [
+    {
+     "name": "Nathan Gill",
+     "page": "Nathan_Gill",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Nathan_Gill_official_portrait_as_an_MEP_in_2019.jpg/330px-Nathan_Gill_official_portrait_as_an_MEP_in_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "ld": [
+    {
+     "name": "Kirsty Williams",
+     "page": "Kirsty_Williams",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Kirsty_Williams_AM_%2828092338171%29_%28cropped%29.jpg/330px-Kirsty_Williams_AM_%2828092338171%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ]
+  },
+  "wales/2021": {
+   "lab": [
+    {
+     "name": "Mark Drakeford",
+     "page": "Mark_Drakeford",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Official_photograph_of_Mark_Drakeford_MS_Cabinet_Secretary_for_Finance_and_Welsh_Language_%28Landscape%29_%28cropped%29.jpg/330px-Official_photograph_of_Mark_Drakeford_MS_Cabinet_Secretary_for_Finance_and_Welsh_Language_%28Landscape%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "con": [
+    {
+     "name": "Andrew RT Davies",
+     "page": "Andrew_RT_Davies",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Andrew_RT_Davies_official_photo_2026.jpg/330px-Andrew_RT_Davies_official_photo_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "pc": [
+    {
+     "name": "Adam Price",
+     "page": "Adam_Price",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Cabinet_portrait_of_Adam_Price%2C_2026_%28cropped%29.jpg/330px-Cabinet_portrait_of_Adam_Price%2C_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "ld": [
+    {
+     "name": "Jane Dodds",
+     "page": "Jane_Dodds",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Jane_Dodds_official_photo_2026_%28cropped_3%C3%974%29.jpg/330px-Jane_Dodds_official_photo_2026_%28cropped_3%C3%974%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ]
+  },
+  "wales/2026": {
+   "pc": [
+    {
+     "name": "Rhun ap Iorwerth",
+     "page": "Rhun_ap_Iorwerth",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Official_portrait_of_First_Minister_Rhun_ap_Iorwerth%2C_2026_%28cropped%29.jpg/330px-Official_portrait_of_First_Minister_Rhun_ap_Iorwerth%2C_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "ref": [
+    {
+     "name": "Dan Thomas",
+     "page": "Dan_Thomas_(politician)",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Senedd_portrait_of_Dan_Thomas%2C_2026_%28cropped%29.jpg/330px-Senedd_portrait_of_Dan_Thomas%2C_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "lab": [
+    {
+     "name": "Eluned Morgan",
+     "page": "Eluned_Morgan",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Official_photograph_of_First_Minister_Eluned_Morgan_MS_%28Portrait%29_%28cropped%29.jpg/330px-Official_photograph_of_First_Minister_Eluned_Morgan_MS_%28Portrait%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "con": [
+    {
+     "name": "Darren Millar",
+     "page": "Darren_Millar",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Darren_Millar_MS%2C_official_portrait_2026_%28cropped%29.jpg/330px-Darren_Millar_MS%2C_official_portrait_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "grn": [
+    {
+     "name": "Anthony Slaughter",
+     "page": "Anthony_Slaughter",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Anthony_Slaughter_MS%2C_official_portrait_2026.jpg/330px-Anthony_Slaughter_MS%2C_official_portrait_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "ld": [
+    {
+     "name": "Jane Dodds",
+     "page": "Jane_Dodds",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Jane_Dodds_official_photo_2026_%28cropped_3%C3%974%29.jpg/330px-Jane_Dodds_official_photo_2026_%28cropped_3%C3%974%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ]
+  },
+  "ni/1998": {
+   "uup": [
+    {
+     "name": "David Trimble",
+     "page": "David_Trimble",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Official_portrait_of_Lord_Trimble_%283x4_cropped%29.jpg/330px-Official_portrait_of_Lord_Trimble_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "sdlp": [
+    {
+     "name": "John Hume",
+     "page": "John_Hume",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/John_Hume%2C_1994_%28cropped%29_2.jpg/330px-John_Hume%2C_1994_%28cropped%29_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "dup": [
+    {
+     "name": "Ian Paisley",
+     "page": "Ian_Paisley",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Ian_Paisley%2C_1994_2_%28cropped%29.jpg/330px-Ian_Paisley%2C_1994_2_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "sf": [
+    {
+     "name": "Gerry Adams",
+     "page": "Gerry_Adams",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Gerry_Adams_at_the_Fringe_Event_on_Citizens%27_Assembly_on_Irish_Unity_%28cropped%29.jpg/330px-Gerry_Adams_at_the_Fringe_Event_on_Citizens%27_Assembly_on_Irish_Unity_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "all": [
+    {
+     "name": "John Alderdice",
+     "page": "John_Alderdice,_Baron_Alderdice",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Official_portrait_of_Lord_Alderdice_crop_2%2C_2025.jpg/330px-Official_portrait_of_Lord_Alderdice_crop_2%2C_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "ukup": [
+    {
+     "name": "Robert McCartney",
+     "page": "Robert_McCartney_(Northern_Irish_politician)"
+    }
+   ],
+   "pup": [
+    {
+     "name": "Hugh Smyth",
+     "page": "Hugh_Smyth"
+    }
+   ],
+   "niwc": [
+    {
+     "name": "Monica McWilliams",
+     "page": "Monica_McWilliams",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Monica%2Bmcwilliams.jpg/120px-Monica%2Bmcwilliams.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+     "name": "Pearl Sagar",
+     "page": "Pearl_Sagar"
+    }
+   ]
+  },
+  "ni/2003": {
+   "dup": [
+    {
+     "name": "Ian Paisley",
+     "page": "Ian_Paisley",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Ian_Paisley%2C_1994_2_%28cropped%29.jpg/330px-Ian_Paisley%2C_1994_2_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "uup": [
+    {
+     "name": "David Trimble",
+     "page": "David_Trimble",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Official_portrait_of_Lord_Trimble_%283x4_cropped%29.jpg/330px-Official_portrait_of_Lord_Trimble_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "sf": [
+    {
+     "name": "Gerry Adams",
+     "page": "Gerry_Adams",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Gerry_Adams_at_the_Fringe_Event_on_Citizens%27_Assembly_on_Irish_Unity_%28cropped%29.jpg/330px-Gerry_Adams_at_the_Fringe_Event_on_Citizens%27_Assembly_on_Irish_Unity_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "sdlp": [
+    {
+     "name": "Mark Durkan",
+     "page": "Mark_Durkan",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/MarkDurkan.jpg/330px-MarkDurkan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "all": [
+    {
+     "name": "David Ford",
+     "page": "David_Ford_(politician)",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/DavidFordAlliance.jpg/120px-DavidFordAlliance.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "pup": [
+    {
+     "name": "David Ervine",
+     "page": "David_Ervine"
+    }
+   ],
+   "ukup": [
+    {
+     "name": "Robert McCartney",
+     "page": "Robert_McCartney_(Northern_Irish_politician)"
+    }
+   ]
+  },
+  "ni/2007": {
+   "dup": [
+    {
+     "name": "Ian Paisley",
+     "page": "Ian_Paisley",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Ian_Paisley%2C_1994_2_%28cropped%29.jpg/330px-Ian_Paisley%2C_1994_2_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "sf": [
+    {
+     "name": "Gerry Adams",
+     "page": "Gerry_Adams",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Gerry_Adams_at_the_Fringe_Event_on_Citizens%27_Assembly_on_Irish_Unity_%28cropped%29.jpg/330px-Gerry_Adams_at_the_Fringe_Event_on_Citizens%27_Assembly_on_Irish_Unity_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "uup": [
+    {
+     "name": "Reg Empey",
+     "page": "Reg_Empey",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Official_portrait_of_Lord_Empey_crop_2%2C_2025.jpg/330px-Official_portrait_of_Lord_Empey_crop_2%2C_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "sdlp": [
+    {
+     "name": "Mark Durkan",
+     "page": "Mark_Durkan",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/MarkDurkan.jpg/330px-MarkDurkan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "all": [
+    {
+     "name": "David Ford",
+     "page": "David_Ford_(politician)",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/DavidFordAlliance.jpg/120px-DavidFordAlliance.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "grn": [
+    {
+     "name": "John Barry",
+     "page": "John_Barry_(Green_Party_politician)",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/John_Barry_GPNI.JPG/330px-John_Barry_GPNI.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "pup": [
+    {
+     "name": "Dawn Purvis",
+     "page": "Dawn_Purvis",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Dawn_Purvis_2007_stretch_%28cropped%29.jpg/330px-Dawn_Purvis_2007_stretch_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ]
+  },
+  "ni/2011": {
+   "dup": [
+    {
+     "name": "Peter Robinson",
+     "page": "Peter_Robinson_(Northern_Ireland_politician)",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Peter_Robinson_headshot%2C_2011.jpg/330px-Peter_Robinson_headshot%2C_2011.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "sf": [
+    {
+     "name": "Martin McGuinness",
+     "page": "Martin_McGuinness",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/MartinMcGuinness2012.jpg/330px-MartinMcGuinness2012.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "uup": [
+    {
+     "name": "Tom Elliott",
+     "page": "Tom_Elliott_(politician)",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Official_portrait_of_Lord_Elliott_of_Ballinamallard_crop_2%2C_2025.jpg/330px-Official_portrait_of_Lord_Elliott_of_Ballinamallard_crop_2%2C_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "sdlp": [
+    {
+     "name": "Margaret Ritchie",
+     "page": "Margaret_Ritchie_(politician)",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Official_portrait_of_Baroness_Ritchie_of_Downpatrick_crop_2%2C_2025.jpg/330px-Official_portrait_of_Baroness_Ritchie_of_Downpatrick_crop_2%2C_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "all": [
+    {
+     "name": "David Ford",
+     "page": "David_Ford_(politician)",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/DavidFordAlliance.jpg/120px-DavidFordAlliance.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "grn": [
+    {
+     "name": "Steven Agnew",
+     "page": "Steven_Agnew",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Steven_Agnew_MLA_2016.png/120px-Steven_Agnew_MLA_2016.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "tuv": [
+    {
+     "name": "Jim Allister",
+     "page": "Jim_Allister",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Official_portrait_of_Jim_Allister_MP_crop_2.jpg/330px-Official_portrait_of_Jim_Allister_MP_crop_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ]
+  },
+  "ni/2016": {
+   "dup": [
+    {
+     "name": "Arlene Foster",
+     "page": "Arlene_Foster",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Official_portrait_of_Baroness_Foster_of_Aghadrumsee_crop_2.jpg/330px-Official_portrait_of_Baroness_Foster_of_Aghadrumsee_crop_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "sf": [
+    {
+     "name": "Martin McGuinness",
+     "page": "Martin_McGuinness",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/MartinMcGuinness2012.jpg/330px-MartinMcGuinness2012.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "uup": [
+    {
+     "name": "Mike Nesbitt",
+     "page": "Mike_Nesbitt",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Mike_Nesbitt_MLA.jpg/330px-Mike_Nesbitt_MLA.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "sdlp": [
+    {
+     "name": "Colum Eastwood",
+     "page": "Colum_Eastwood",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Colum_Eastwood_SDLP_Conference_2023.jpg/330px-Colum_Eastwood_SDLP_Conference_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "all": [
+    {
+     "name": "David Ford",
+     "page": "David_Ford_(politician)",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/DavidFordAlliance.jpg/120px-DavidFordAlliance.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "grn": [
+    {
+     "name": "Steven Agnew",
+     "page": "Steven_Agnew",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Steven_Agnew_MLA_2016.png/120px-Steven_Agnew_MLA_2016.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "pbp": [
+    {
+     "name": "Eamonn McCann",
+     "page": "Eamonn_McCann",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Eamonn_McCann.jpg/330px-Eamonn_McCann.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "tuv": [
+    {
+     "name": "Jim Allister",
+     "page": "Jim_Allister",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Official_portrait_of_Jim_Allister_MP_crop_2.jpg/330px-Official_portrait_of_Jim_Allister_MP_crop_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ]
+  },
+  "ni/2017": {
+   "dup": [
+    {
+     "name": "Arlene Foster",
+     "page": "Arlene_Foster",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Official_portrait_of_Baroness_Foster_of_Aghadrumsee_crop_2.jpg/330px-Official_portrait_of_Baroness_Foster_of_Aghadrumsee_crop_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "sf": [
+    {
+     "name": "Michelle O'Neill",
+     "page": "Michelle_O'Neill",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Michelle_O%27Neill_Bilateral_meetings_%28cropped%29.jpg/330px-Michelle_O%27Neill_Bilateral_meetings_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "sdlp": [
+    {
+     "name": "Colum Eastwood",
+     "page": "Colum_Eastwood",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Colum_Eastwood_SDLP_Conference_2023.jpg/330px-Colum_Eastwood_SDLP_Conference_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "uup": [
+    {
+     "name": "Mike Nesbitt",
+     "page": "Mike_Nesbitt",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Mike_Nesbitt_MLA.jpg/330px-Mike_Nesbitt_MLA.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "all": [
+    {
+     "name": "Naomi Long",
+     "page": "Naomi_Long",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Naomi_Long_MLA.jpg/330px-Naomi_Long_MLA.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "grn": [
+    {
+     "name": "Steven Agnew",
+     "page": "Steven_Agnew",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Steven_Agnew_MLA_2016.png/120px-Steven_Agnew_MLA_2016.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "pbp": [
+    {
+     "name": "Eamonn McCann",
+     "page": "Eamonn_McCann",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Eamonn_McCann.jpg/330px-Eamonn_McCann.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "tuv": [
+    {
+     "name": "Jim Allister",
+     "page": "Jim_Allister",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Official_portrait_of_Jim_Allister_MP_crop_2.jpg/330px-Official_portrait_of_Jim_Allister_MP_crop_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ]
+  },
+  "ni/2022": {
+   "sf": [
+    {
+     "name": "Michelle O'Neill",
+     "page": "Michelle_O'Neill",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Michelle_O%27Neill_Bilateral_meetings_%28cropped%29.jpg/330px-Michelle_O%27Neill_Bilateral_meetings_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "dup": [
+    {
+     "name": "Jeffrey Donaldson",
+     "page": "Jeffrey_Donaldson",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Official_portrait_of_Sir_Jeffrey_M._Donaldson_crop_2.jpg/330px-Official_portrait_of_Sir_Jeffrey_M._Donaldson_crop_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "all": [
+    {
+     "name": "Naomi Long",
+     "page": "Naomi_Long",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Naomi_Long_MLA.jpg/330px-Naomi_Long_MLA.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "uup": [
+    {
+     "name": "Doug Beattie",
+     "page": "Doug_Beattie",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Doug_Beattie.png/120px-Doug_Beattie.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "sdlp": [
+    {
+     "name": "Colum Eastwood",
+     "page": "Colum_Eastwood",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Colum_Eastwood_SDLP_Conference_2023.jpg/330px-Colum_Eastwood_SDLP_Conference_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "tuv": [
+    {
+     "name": "Jim Allister",
+     "page": "Jim_Allister",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Official_portrait_of_Jim_Allister_MP_crop_2.jpg/330px-Official_portrait_of_Jim_Allister_MP_crop_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ],
+   "pbp": [
+    {
+     "name": "Eamonn McCann",
+     "page": "Eamonn_McCann",
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Eamonn_McCann.jpg/330px-Eamonn_McCann.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+   ]
+  }
+ }
+}

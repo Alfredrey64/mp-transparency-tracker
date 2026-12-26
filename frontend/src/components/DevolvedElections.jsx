@@ -4,6 +4,10 @@ import { scrollRegion } from "../lib/a11y";
 import { NATIONS, PARTIES, devolvedFacts } from "../data/devolvedElections";
 import Hemicycle from "./Hemicycle";
 import ShareButton from "./ShareButton";
+import Portrait from "./Portrait";
+import NationFlag from "./story/NationFlag";
+import LEADERS from "../data/devolvedElectionLeaders.json";
+import "../devolved.css";
 import { CountUp, Reveal } from "./Motion";
 import { devolvedShareSpec } from "../lib/shareSpecs";
 
@@ -13,6 +17,32 @@ import { devolvedShareSpec } from "../lib/shareSpecs";
 const para = { fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: TEXT_WIDTH };
 const dateText = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const nameOf = (k) => PARTIES[k].short ?? PARTIES[k].label;
+const FLAG = { scotland: "S", wales: "W", ni: "NI" };
+
+// One party's row: whoever led it at that election, by face and name, and the seats it won. Independents and "others" had no leader.
+function PartyRow({ k, seats, most, people }) {
+  const { label, colour } = PARTIES[k];
+  const size = people.length > 1 ? 44 : 58;
+  return (
+    <tr style={{ "--pc": colour }}>
+      <th scope="row">
+        <span className="dvp-faces" data-n={people.length}>
+          {people.length
+            ? people.map((p) => <Portrait key={p.page} name={p.name} photo={p.photo} colour={colour} size={size} />)
+            : <span className="dvp-none" aria-hidden="true" />}
+        </span>
+        <span className="dvp-who">
+          <b>{label}</b>
+          {people.length > 0 && <small>Led by {people.map((p) => p.name).join(" and ")}</small>}
+        </span>
+      </th>
+      <td>
+        <span className="dvp-seats"><b>{seats}</b><span className="sr-only"> {seats === 1 ? "seat" : "seats"}</span></span>
+        <span className="dvp-bar" aria-hidden="true"><i style={{ width: `${(seats / most) * 100}%` }} /></span>
+      </td>
+    </tr>
+  );
+}
 
 function Strip({ nation, selected, onPick }) {
   return (
@@ -65,10 +95,13 @@ export default function DevolvedElections({ item, onPick }) {
               aria-pressed={on}
               onClick={() => onPick(`${n.key}/${n.elections[n.elections.length - 1].id}`)}
               className="ge-tab"
-              style={{ textAlign: "left", cursor: "pointer", padding: "13px 16px", borderRadius: 16, border: `1.5px solid ${on ? n.colour : COLORS.hairline}`, background: on ? n.colour : COLORS.paperCard, color: on ? "#fff" : COLORS.ink }}
+              style={{ display: "flex", alignItems: "center", gap: 14, textAlign: "left", cursor: "pointer", padding: "13px 16px", borderRadius: 16, border: `1.5px solid ${on ? n.colour : COLORS.hairline}`, background: on ? n.colour : COLORS.paperCard, color: on ? "#fff" : COLORS.ink }}
             >
+              <NationFlag kind={FLAG[n.key]} className="dvp-flag" aria-hidden="true" focusable="false" />
+              <span>
               <span style={{ display: "block", fontFamily: FONT_DISPLAY, fontSize: 18, fontWeight: 700 }}>{n.name}</span>
               <span style={{ display: "block", fontFamily: FONT_BODY, fontSize: 12.5, marginTop: 2, opacity: on ? 0.95 : 1, color: on ? "#fff" : COLORS.inkSoft }}>{n.body}, {n.elections.length} elections</span>
+              </span>
             </button>
           );
         })}
@@ -103,30 +136,22 @@ export default function DevolvedElections({ item, onPick }) {
         <div style={{ marginTop: 14 }}>
           <Hemicycle replayKey={`${nation.key}${e.id}`} parties={parties} label={`The ${f.total} seats after the ${e.id} ${nation.body} election: ${parties.map((p) => `${PARTIES[p.key].label} ${p.count}`).join(", ")}`} />
         </div>
-        <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: FONT_BODY, fontSize: 14, marginTop: 14 }}>
-          <caption style={{ position: "absolute", left: -9999 }}>Seats by party, {nation.body} {e.id}</caption>
+        <table className="dvp">
+          <caption className="sr-only">Seats by party, with each party's leader, {nation.body} {e.id}</caption>
           <thead>
-            <tr style={{ color: COLORS.inkSoft, textAlign: "right", fontSize: 12.5 }}>
-              <th scope="col" style={{ textAlign: "left", fontWeight: 600, padding: "6px 0" }}>Party</th>
-              <th scope="col" style={{ fontWeight: 600, padding: "6px 0" }}>Seats</th>
+            <tr>
+              <th scope="col">Party and leader at the time</th>
+              <th scope="col">Seats</th>
             </tr>
           </thead>
           <tbody>
-            {rows.map(([k, n]) => (
-              <tr key={k} style={{ borderTop: `1px solid ${COLORS.hairline}` }}>
-                <th scope="row" style={{ textAlign: "left", fontWeight: 600, color: COLORS.ink, padding: "8px 0" }}>
-                  <span aria-hidden="true" style={{ display: "inline-block", width: 10, height: 10, borderRadius: "50%", background: PARTIES[k].colour, marginRight: 8 }} />
-                  {PARTIES[k].label}
-                </th>
-                <td style={{ ...numeric, textAlign: "right", color: COLORS.ink, fontWeight: 700 }}>{n}</td>
-              </tr>
-            ))}
+            {rows.map(([k, n]) => <PartyRow key={k} k={k} seats={n} most={rows[0][1]} people={LEADERS.elections[`${nation.key}/${e.id}`]?.[k] ?? []} />)}
           </tbody>
         </table>
         {e.newSystem && <p style={{ ...para, marginTop: 14 }}>2026 was the first Senedd election under the new system, with 96 members instead of 60, so seat numbers are not directly comparable with earlier years.</p>}
         {ni && e.id === "2003" && <p style={{ ...para, marginTop: 14 }}>The Assembly was suspended from October 2002, and the 2003 election was held while it was suspended.</p>}
         <p style={{ ...para, fontSize: 12.5, marginTop: 12 }}>
-          Seats are as won at the election. Turnout is for the constituency vote where there are two votes, and sources differ by a few tenths of a point in places. Independents are shown together. Source: each parliament's published results, as listed by Wikipedia; seat totals checked to add up to the size of the chamber.
+          Seats are as won at the election. Turnout is for the constituency vote where there are two votes, and sources differ by a few tenths of a point in places. Independents are shown together. Source: each parliament's published results, as listed by Wikipedia; seat totals checked to add up to the size of the chamber. Leaders are from the same articles, with portraits from Wikimedia Commons; where none is free to use, initials are shown.
         </p>
       </Reveal>
 

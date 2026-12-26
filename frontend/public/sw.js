@@ -1,9 +1,9 @@
 // Domesday Live service worker: lets the site open and keep working without a connection, using what was loaded before.
 //
-//   Pages           network first; if offline, slow (4 s) or erroring, the copy saved last time (the app shell for the main address)
-//   Built files     (/assets, /fonts) cache first. Their names change whenever their contents do, so a saved copy is never stale
-//   Other files     (icons, manifest) saved copy at once, refreshed in the background
-//   Figures         Supabase reads are network first, with a short wait; if the connection is slow or gone, the last copy is used
+//   Everything is asked for from the network first. The saved copy is used when the network is gone, erroring or slow (4 s for pages and files, 5 s for figures).
+//   The built files never change under one name and are served marked so, so the browser's own cache answers for them at once.
+//   Copies are saved once the page has been quiet for a few seconds. Safari's engine can take a full second to open its saved store, and holds every other request
+//   while it does: reading it first, as this worker used to, put that second into page changes.
 //
 // Nothing here uses cookies or sends anything anywhere new. Uploads, posts and other requests are left alone.
 // Bump VERSION to throw away everything saved so far (v2 did: v1 could keep the home page's HTML under the address of a script that had been replaced by a newer
@@ -18,6 +18,7 @@ const MAX_FILES = 900;
 const MAX_DATA = 150;
 const DATA_WAIT_MS = 5000;
 const NAV_WAIT_MS = 4000;
+const QUIET_MS = 4000;
 
 const OFFLINE_PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline | Domesday Live</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#EDE5D3;color:#1c1b22;font-family:system-ui,sans-serif;padding:24px;text-align:center}main{max-width:420px}h1{font-size:24px;margin:0 0 8px}p{line-height:1.55;margin:0 0 16px}a{color:#3730a3;font-weight:600}</style></head><body><main><h1>You are offline</h1><p>This page was not saved the last time you were connected. Pages you have already opened will still work, and everything loads again once you are back online.</p><p><a href="/">Try the home page</a></p></main></body></html>`;
 
@@ -42,20 +43,20 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("message", (event) => {
   if (event.data?.type !== "cache-urls" || !Array.isArray(event.data.urls)) return;
   const wanted = event.data.urls.filter((u) => typeof u === "string" && isBuiltFile(new URL(u, self.location.href)));
-  event.waitUntil(
-    caches.open(FILES).then(async (cache) => {
-      for (const url of wanted) {
-        if (!(await cache.match(url, { ignoreVary: true }))) await cache.add(url).catch(() => {});
-      }
-      await trim(cache, MAX_FILES);
-    }),
-  );
+  event.waitUntil(whenQuiet(async () => {
+    const cache = await caches.open(FILES);
+    for (const url of wanted) {
+      if (!(await cache.match(url, { ignoreVary: true }))) await cache.add(url).catch(() => {});
+    }
+    await trim(cache, MAX_FILES);
+  }));
 });
 
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
+  whenQuiet(); // something is being asked for, so any saving waits a little longer
 
   if (url.origin === self.location.origin) {
     if (url.pathname.startsWith("/_vercel/")) return;
@@ -64,11 +65,10 @@ self.addEventListener("fetch", (event) => {
     // Asked for fresh, on purpose (the check for a newer version): leave it to the network and keep no copy.
     if (request.cache === "no-store") return;
     if (request.mode === "navigate") return event.respondWith(page(request, url, event));
-    if (isBuiltFile(url)) return event.respondWith(cacheFirst(request, FILES, MAX_FILES));
-    return event.respondWith(staleWhileRevalidate(request, FILES, MAX_FILES));
+    return event.respondWith(file(request, FILES, MAX_FILES, NAV_WAIT_MS, event));
   }
   if (url.hostname.endsWith(".supabase.co") && url.pathname.startsWith("/rest/v1/")) {
-    return event.respondWith(networkFirst(request, DATA, MAX_DATA));
+    return event.respondWith(file(request, DATA, MAX_DATA, DATA_WAIT_MS, event));
   }
 });
 
@@ -85,11 +85,58 @@ async function trim(cache, max) {
 const isPage = (response) => /text\/html/i.test(response?.headers?.get("Content-Type") ?? "");
 const gone = () => new Response("", { status: 404, statusText: "Not Found" });
 
+// Work on the saved store waits here until the page has stopped asking for things, so that opening the store never holds up something a person is waiting to see.
+let waiting = [];
+let clock = 0;
+let turn = null; // { done, finish } for the work now waiting
+
+function whenQuiet(job) {
+  if (job) waiting.push(job);
+  if (!waiting.length) return Promise.resolve();
+  if (!turn) {
+    let finish;
+    turn = { done: new Promise((resolve) => { finish = resolve; }), finish };
+  }
+  clearTimeout(clock);
+  clock = setTimeout(async () => {
+    const jobs = waiting;
+    const { finish } = turn;
+    waiting = [];
+    turn = null;
+    for (const work of jobs) await work().catch(() => {});
+    finish();
+  }, QUIET_MS);
+  return turn.done;
+}
+
+// A built file never changes, so once this worker has saved one there is no need to write it again.
+const saved = new Set();
+
 async function save(name, request, response, max) {
   if (!response || response.status !== 200 || (name !== PAGES && isPage(response))) return;
+  const address = String(request.url ?? request);
+  const built = name === FILES && isBuiltFile(new URL(address, self.location.href));
+  if (built && saved.has(address)) return;
   const cache = await caches.open(name);
   await cache.put(request, response);
+  if (built) saved.add(address);
   await trim(cache, max);
+}
+
+// Takes a copy of a good answer now, before the page reads it, and writes it down once things are quiet.
+function keepLater(event, network, name, key, max) {
+  event.waitUntil(network.then((response) => {
+    if (response.status !== 200) return null;
+    const copy = response.clone();
+    return whenQuiet(() => save(name, key, copy, max));
+  }).catch(() => {}));
+}
+
+// The network's answer if it comes in time, otherwise nothing (too slow, or failed).
+async function answerWithin(network, ms) {
+  let timer;
+  const late = new Promise((resolve) => { timer = setTimeout(resolve, ms, null); });
+  try { return await Promise.race([network, late]); } catch { return null; } finally { clearTimeout(timer); }
 }
 
 // The saved copy a page request can fall back on: the page itself if it was saved, otherwise (for any app address) the saved home page, which starts the app.
@@ -104,54 +151,22 @@ async function savedPage(request, url) {
 // phone is more common than being plainly offline) hands over the saved copy after NAV_WAIT_MS, and a server error does so at once. The network request carries on in
 // the background and refreshes the saved copy for next time.
 async function page(request, url, event) {
-  const network = fetch(request).then((response) => {
-    if (response.ok) save(PAGES, url.pathname === "/index.html" ? "/" : request, response.clone(), 60);
-    return response;
-  });
-  event.waitUntil(network.catch(() => {}));
-  const saved = await savedPage(request, url);
-  if (!saved) {
-    try { return await network; } catch { return new Response(OFFLINE_PAGE, { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }); }
-  }
-  const slow = new Promise((resolve) => setTimeout(() => resolve(saved), NAV_WAIT_MS));
-  return Promise.race([network.then((response) => (response.status >= 500 ? saved : response), () => saved), slow]);
+  const network = fetch(request);
+  keepLater(event, network, PAGES, url.pathname === "/index.html" ? "/" : request, 60);
+  const first = await answerWithin(network, NAV_WAIT_MS);
+  if (first && first.status < 500) return first;
+  const copy = await savedPage(request, url);
+  if (copy) return copy;
+  try { return await network; } catch { return new Response(OFFLINE_PAGE, { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }); }
 }
 
-async function cacheFirst(request, name, max) {
-  const hit = await caches.match(request, { ignoreVary: true });
-  if (hit && !isPage(hit)) return hit;
-  const response = await fetch(request);
-  if (isPage(response)) return gone();
-  save(name, request, response.clone(), max);
-  return response;
-}
-
-async function staleWhileRevalidate(request, name, max) {
-  const found = await caches.match(request, { ignoreVary: true });
-  const hit = found && !isPage(found) ? found : null;
-  const refresh = fetch(request).then((response) => {
-    if (isPage(response)) return gone();
-    save(name, request, response.clone(), max);
-    return response;
-  });
-  if (hit) {
-    refresh.catch(() => {});
-    return hit;
-  }
-  return refresh;
-}
-
-async function networkFirst(request, name, max) {
+// Files and figures: the same rule. The saved copy is read only when the network has not given the thing asked for.
+async function file(request, name, max, wait, event) {
+  const network = fetch(request).then((response) => (isPage(response) ? gone() : response));
+  keepLater(event, network, name, request, max);
+  const first = await answerWithin(network, wait);
+  // "opaque" is a picture or font from another site, which cannot be looked into but is a good answer
+  if (first && (first.status === 200 || first.type === "opaque")) return first;
   const cache = await caches.open(name);
-  const saved = await cache.match(request, { ignoreVary: true });
-  const network = fetch(request).then((response) => {
-    if (response.status === 200) {
-      cache.put(request, response.clone()).then(() => trim(cache, max));
-    }
-    return response;
-  });
-  if (!saved) return network;
-  // With a saved copy to fall back on, do not keep the visitor waiting on a slow connection.
-  const slow = new Promise((resolve) => setTimeout(() => resolve(saved), DATA_WAIT_MS));
-  return Promise.race([network.catch(() => saved), slow]);
+  return (await cache.match(request, { ignoreVary: true })) ?? network;
 }

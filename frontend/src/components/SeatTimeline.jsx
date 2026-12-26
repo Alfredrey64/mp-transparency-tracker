@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { COLORS, FONT_BODY, FONT_DISPLAY, TEXT_WIDTH } from "../theme";
-import { scrollRegion } from "../lib/a11y";
 import { GROUPS, shadeFor } from "../lib/electionHistory";
 import { loadConstituencies, loadSeatBook } from "../lib/electionData";
 import { buildIndex, findSeat, result2024, seatTimeline, summarise } from "../lib/seatNames";
@@ -43,9 +42,10 @@ export default function SeatTimeline({ name }) {
         <p style={para}>No general election results were found for a seat called "{name}". Seats are matched by name, so a seat that was renamed or created in 2024 has no earlier results under its new name.</p>
       ) : (
         <>
-          <ul {...scrollRegion("Winners by election")} style={{ listStyle: "none", margin: "12px 0 0", padding: "2px 0 8px", display: "flex", gap: 6, overflowX: "auto" }}>
+          {/* wrapped onto as many lines as it needs, so there is no scroll bar to lie over the words underneath */}
+          <ul aria-label="Winners by election" style={{ listStyle: "none", margin: "12px 0 0", padding: "2px 0 4px", display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(76px, 100%), 1fr))", gap: "12px 6px" }}>
             {line.map((t) => (
-              <li key={t.id} style={{ flexShrink: 0, textAlign: "center", minWidth: 54 }}>
+              <li key={t.id} style={{ minWidth: 0, textAlign: "center" }}>
                 <span title={`${GROUPS[t.group].label}${t.band != null ? `, lead of ${t.band * 5} to ${t.band === 9 ? "50+" : t.band * 5 + 5} points` : ""}`} style={{ display: "block", height: 34, borderRadius: 9, background: shadeFor(GROUPS[t.group].colour, t.band ?? 5), border: `1px solid ${COLORS.hairline}` }} />
                 <span style={{ display: "block", fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, marginTop: 4 }}>{label(t.id)}</span>
                 <span style={{ display: "block", fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.ink, fontWeight: 600 }}>{short(t.group)}</span>

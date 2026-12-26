@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -54,8 +54,13 @@ function boot(fetchImpl) {
 
 const ok = (body = "ok") => () => Promise.resolve(new Response(body, { status: 200 }));
 const down = () => Promise.reject(new TypeError("offline"));
-const tick = () => new Promise((r) => setTimeout(r, 0));
+// Copies are written once the page has been quiet for four seconds, so the tests run that time forward before expecting one.
+const quiet = async () => {
+  for (let i = 0; i < 20; i += 1) await Promise.resolve();
+  await vi.advanceTimersByTimeAsync(4100);
+};
 
+beforeEach(() => vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] }));
 afterEach(() => vi.useRealTimers());
 
 describe("service worker", () => {
@@ -63,7 +68,7 @@ describe("service worker", () => {
     let online = true;
     const sw = boot(() => (online ? ok("<html>shell</html>")() : down()));
     expect((await (await sw.fire(sw.request("/", { mode: "navigate" }))).response.text())).toBe("<html>shell</html>");
-    await tick();
+    await quiet();
     online = false;
     const offline = await sw.fire(sw.request("/", { mode: "navigate" }));
     expect(await offline.response.text()).toBe("<html>shell</html>");
@@ -73,9 +78,8 @@ describe("service worker", () => {
     let stalled = false;
     const sw = boot(() => (stalled ? new Promise(() => {}) : ok("<html>shell</html>")()));
     await sw.fire(sw.request("/", { mode: "navigate" }));
-    await tick();
+    await quiet();
     stalled = true;
-    vi.useFakeTimers();
     const pending = sw.fire(sw.request("/myArea", { mode: "navigate" }));
     await vi.advanceTimersByTimeAsync(4100);
     expect(await (await pending).response.text()).toBe("<html>shell</html>");
@@ -85,14 +89,13 @@ describe("service worker", () => {
     let broken = false;
     const sw = boot(() => (broken ? Promise.resolve(new Response("bad gateway", { status: 502 })) : ok("<html>shell</html>")()));
     await sw.fire(sw.request("/", { mode: "navigate" }));
-    await tick();
+    await quiet();
     broken = true;
     const { response } = await sw.fire(sw.request("/", { mode: "navigate" }));
     expect(await response.text()).toBe("<html>shell</html>");
   });
 
   it("waits for the network when there is nothing saved to fall back on", async () => {
-    vi.useFakeTimers();
     const sw = boot(() => new Promise((resolve) => setTimeout(() => resolve(new Response("late", { status: 200 })), 6000)));
     const pending = sw.fire(sw.request("/", { mode: "navigate" }));
     await vi.advanceTimersByTimeAsync(6100);
@@ -106,14 +109,29 @@ describe("service worker", () => {
     expect(await response.text()).toContain("You are offline");
   });
 
-  it("keeps built files and does not ask the network twice for them", async () => {
-    const fetchSpy = vi.fn(ok("body{}"));
-    const sw = boot(fetchSpy);
+  it("serves a saved built file when the network is gone", async () => {
+    let online = true;
+    const sw = boot(() => (online ? ok("body{}")() : down()));
     await sw.fire(sw.request("/assets/main-abc123.js"));
-    await tick();
+    await quiet();
+    online = false;
     const again = await sw.fire(sw.request("/assets/main-abc123.js"));
     expect(await again.response.text()).toBe("body{}");
-    expect(fetchSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not touch the saved store while a page is still asking for files (Safari holds every request while it opens it)", async () => {
+    const sw = boot(ok("body{}"));
+    const opened = vi.spyOn(sw.caches, "open");
+    const searched = vi.spyOn(sw.caches, "match");
+    const first = await sw.fire(sw.request("/assets/a.js"));
+    expect(await first.response.text()).toBe("body{}");
+    await vi.advanceTimersByTimeAsync(3000);
+    await sw.fire(sw.request("/assets/b.js"));
+    await vi.advanceTimersByTimeAsync(3000);
+    expect(opened).not.toHaveBeenCalled();
+    expect(searched).not.toHaveBeenCalled();
+    await quiet();
+    expect([...sw.caches.stores.get("sp-v2-files").keys()]).toEqual([`${ORIGIN}/assets/a.js`, `${ORIGIN}/assets/b.js`]);
   });
 
   it("leaves anything that is not a read alone", async () => {
@@ -128,7 +146,7 @@ describe("service worker", () => {
     const sw = boot(() => (online ? ok('[{"id":1}]')() : down()));
     const req = sw.request("https://abc.supabase.co/rest/v1/politicians?select=id");
     await sw.fire(req);
-    await tick();
+    await quiet();
     online = false;
     expect(await (await sw.fire(req)).response.text()).toBe('[{"id":1}]');
   });
@@ -138,9 +156,8 @@ describe("service worker", () => {
     const sw = boot(() => (slow ? new Promise(() => {}) : ok("saved")()));
     const req = sw.request("https://abc.supabase.co/rest/v1/bills?select=*");
     await sw.fire(req);
-    await tick();
+    await quiet();
     slow = true;
-    vi.useFakeTimers();
     const pending = sw.fire(req);
     await vi.advanceTimersByTimeAsync(5100);
     expect(await (await pending).response.text()).toBe("saved");
@@ -154,6 +171,7 @@ describe("service worker", () => {
       data: { type: "cache-urls", urls: [`${ORIGIN}/assets/a.js`, `${ORIGIN}/fonts/f.woff2`, "https://evil.test/assets/x.js", `${ORIGIN}/other.js`] },
       waitUntil: (p) => { done = p; },
     });
+    await quiet();
     await done;
     expect(fetchSpy).toHaveBeenCalledTimes(2);
   });
@@ -173,9 +191,7 @@ describe("service worker", () => {
     const sw = boot(fetchSpy);
     const first = await sw.fire(sw.request("/assets/gone-1.js"));
     expect(first.response.status).toBe(404);
-    await tick();
-    // and so it asks again next time, instead of being handed the page it kept
-    await sw.fire(sw.request("/assets/gone-1.js"));
-    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    await quiet();
+    expect(sw.caches.stores.get("sp-v2-files")?.size ?? 0).toBe(0);
   });
 });

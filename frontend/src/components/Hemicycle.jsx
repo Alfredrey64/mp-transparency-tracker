@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { COLORS, FONT_BODY, numeric } from "../theme";
-import { hemicycleDots } from "../lib/hemicycle";
+import { dotRadius, hemicycleDots } from "../lib/hemicycle";
 
 // A half-circle of dots, one dot for each seat in the Commons, grouped by party from left to right. It is a picture of the balance of
 // power, not a seating plan. The dots arrive in a sweep from left to right. `parties` is [{ key, colour, count, name }] in the order they
@@ -8,16 +8,10 @@ import { hemicycleDots } from "../lib/hemicycle";
 
 export default function Hemicycle({ parties, label, width = 720, replayKey = "" }) {
   const total = parties.reduce((n, p) => n + p.count, 0);
-  const rows = total > 400 ? 12 : total > 200 ? 9 : 7;
-  const dots = useMemo(() => hemicycleDots(total, rows), [total, rows]);
+  const dots = useMemo(() => hemicycleDots(total), [total]);
   const [active, setActive] = useState(null);
   const R = 100;
-  const size = useMemo(() => {
-    // The gap between neighbouring dots on the outer arc decides how large a dot can be.
-    const outer = Math.max(...dots.map((d) => d.r));
-    const n = dots.filter((d) => d.r === outer).length;
-    return Math.min((Math.PI * outer * R) / n, (R * 0.58) / rows) * 0.42;
-  }, [dots, rows]);
+  const size = useMemo(() => dotRadius(dots) * R, [dots]);
 
   const owners = useMemo(() => parties.flatMap((p) => Array.from({ length: p.count }, () => p.key)), [parties]);
   const colours = useMemo(() => Object.fromEntries(parties.map((p) => [p.key, p.colour])), [parties]);

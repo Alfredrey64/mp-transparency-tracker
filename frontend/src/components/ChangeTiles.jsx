@@ -18,7 +18,8 @@ export default function ChangeTiles({ total, windows, days, onDays, tiles, activ
         </p>
         {active !== "all" && <button type="button" className="ct-all" onClick={() => onPick("all")}>Show everything</button>}
       </div>
-      <ul className="ct-tiles">
+      {/* four across, two by two, or one under another; set here so the boxes are never drawn one way and then tidied into another */}
+      <ul className="ct-tiles" data-no-balance>
         {tiles.map((t, i) => {
           const Icon = t.icon;
           return (
