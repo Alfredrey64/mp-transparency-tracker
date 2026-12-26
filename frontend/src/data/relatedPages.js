@@ -4,7 +4,7 @@
 export const RELATED_PAIRS = [
   // Watching the government
   ["watchdogs", "auditWatch"], ["watchdogs", "committees"], ["auditWatch", "departments"], ["civilService", "specialAdvisers"], ["ministersInterests", "shareholdings"], ["ministersInterests", "cabinet"], ["auditWatch", "govContracts"], ["inquiries", "committeeReports"],
-  ["civilService", "cabinet"], ["civilService", "revolvingDoor"], ["cabinet", "revolvingDoor"], ["cabinet", "ministerialMeetings"],
+  ["civilService", "cabinet"], ["civilService", "revolvingDoor"], ["cabinet", "revolvingDoor"], ["shadowCabinet", "howitworks"], ["cabinet", "ministerialMeetings"],
   // Money and influence
   ["appg", "lobbyingRegister"], ["payWork", "jobs"], ["payWork", "care"], ["shareholdings", "list"], ["shareholdings", "lords"], ["shareholdings", "standards"], ["appg", "list"], ["appg", "donors"], ["foreignInfluence", "lobbyingRegister"], ["foreignInfluence", "darkMoney"],
   ["list", "standards"], ["standards", "appg"], ["standards", "rebels"], ["ministerialMeetings", "lobbyingRegister"],

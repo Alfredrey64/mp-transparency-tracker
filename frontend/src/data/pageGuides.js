@@ -181,6 +181,11 @@ export const PAGE_GUIDES = {
     why: "It's your money. These are the choices made on how to spend it.",
     notShown: "Which tax pays for which service (it mostly all goes into one pot), or whether money is spent well. These are forecasts.",
   },
+  shadowCabinet: {
+    what: "The opposition's team, set out beside the ministers they shadow, with what each pair argue over.",
+    why: "The opposition's job is to test the government and to offer another choice, so it helps to know who is doing that.",
+    notShown: "Junior shadow ministers and other parties' spokespeople, and what each side has actually said or promised.",
+  },
   cabinet: {
     what: "The senior ministers who run each part of government, with what their job involves.",
     why: "These few people take the biggest decisions in the country, so it helps to know who they are.",

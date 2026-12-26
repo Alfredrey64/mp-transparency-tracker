@@ -1,0 +1,72 @@
+/* Shadow cabinet: the two front benches facing across the floor, then each minister beside the person who shadows them. */
+.fb { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; color: var(--c-ink); }
+.fb h2 { margin: 0; text-align: center; font: 700 clamp(23px, 3.2vw, 29px)/1.2 "Newsreader", Georgia, serif; }
+.fb h3 { margin: 0; font: 700 18px/1.3 "Newsreader", Georgia, serif; }
+.fb p { margin: 0; }
+
+.fb-chamber { display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, 220px) minmax(0, 1fr); gap: 16px; padding: 20px; border-radius: 24px; background: linear-gradient(180deg, #173B2C, #0F2A20); box-shadow: var(--shadow-2); color: #fff; }
+.fb-bench { padding: 14px 12px; border-radius: 18px; background: rgba(255, 255, 255, 0.07); border-top: 5px solid var(--p); }
+.fb-bench p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; margin: 0 2px 12px; font: 600 13px "Public Sans", system-ui, sans-serif; }
+.fb-bench p b { font: 700 17px "Figures", "Newsreader", Georgia, serif; }
+.fb-bench p span { color: rgba(255, 255, 255, 0.8); }
+.fb-seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); gap: 10px 8px; justify-items: center; }
+/* the far bench fills from the right, so each pair sit opposite one another */
+.fb-bench[data-side="opp"] .fb-seats { direction: rtl; }
+.fb-seats button { display: block; padding: 0; line-height: 0; cursor: pointer; background: none; border: 0; border-radius: 50%; transition: opacity 0.25s, transform 0.25s; }
+.fb-seats button[data-dim] { opacity: 0.38; }
+.fb-seats button[data-hot] { transform: translateY(-4px); }
+.fb-seats button[data-hot] .fb-face { box-shadow: 0 0 0 3px #F2C14E, 0 8px 14px rgba(0, 0, 0, 0.45); }
+.fb-seats button:focus-visible { outline: 3px solid #7FE0C2; outline-offset: 3px; }
+
+.fb-face { display: inline-grid; place-items: center; flex: none; overflow: hidden; border-radius: 50%; background: #E9E6DA; box-shadow: 0 0 0 2.5px var(--p), 0 3px 8px rgba(0, 0, 0, 0.25); line-height: 1; }
+.fb-face img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.fb-face b { color: #23253f; font: 700 14px "Public Sans", system-ui, sans-serif; }
+
+/* the floor of the House, with the two red lines and a despatch box before each side */
+.fb-floor { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 14px; border-inline: 3px solid #C4453D; }
+.fb-box { width: 74px; height: 38px; border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg, #9A6B37, #6C4520); box-shadow: inset 0 4px 0 #C49A5C, inset 0 -5px 0 rgba(0, 0, 0, 0.22), 0 6px 10px rgba(0, 0, 0, 0.35); }
+.fb-say { display: grid; gap: 4px; justify-items: center; text-align: center; font: 500 13.5px/1.45 "Public Sans", system-ui, sans-serif; }
+.fb-say strong { margin-bottom: 4px; font: 700 18px/1.25 "Figures", "Newsreader", Georgia, serif; color: #F2C14E; }
+.fb-say i { font-size: 12px; color: rgba(255, 255, 255, 0.65); }
+
+.fb-work { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: work; }
+.fb-work li { padding: 18px; border-radius: 18px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-top: 5px solid #2F6B4F; box-shadow: var(--shadow-1); }
+.fb-work p { margin-top: 6px; font: 400 14px/1.6 "Public Sans", system-ui, sans-serif; }
+
+.fb-lead { margin-top: 6px !important; text-align: center; font: 500 14.5px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.fb-find { display: block; box-sizing: border-box; width: min(440px, 100%); margin: 14px auto 16px; padding: 11px 18px; font: 500 16px "Public Sans", system-ui, sans-serif; color: var(--c-ink); background: var(--c-paper-card); border: 1.5px solid var(--c-hairline); border-radius: 999px; }
+.fb-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 14px; }
+.fb-pair { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; overflow: hidden; scroll-margin-block: 100px; border-radius: 18px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1); transition: box-shadow 0.3s, border-color 0.3s; }
+.fb-pair[data-hot] { border-color: #C9972B; box-shadow: 0 0 0 2px #C9972B, var(--shadow-2); }
+.fb-pair header { align-content: center; padding: 12px 16px 11px; background: color-mix(in srgb, var(--d) 12%, var(--c-paper-card)); border-bottom: 3px solid var(--d); text-align: center; }
+.fb-pair header p { margin-top: 2px; font: 400 13px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.fb-two { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; background: linear-gradient(90deg, color-mix(in srgb, var(--g) 11%, transparent), transparent 46%, transparent 54%, color-mix(in srgb, var(--o) 11%, transparent)); }
+.fb-person { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 12px; text-align: center; }
+.fb-person > div { display: grid; gap: 3px; justify-items: center; }
+.fb-person a { font: 700 15px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); text-decoration-color: color-mix(in srgb, var(--p) 70%, transparent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.fb-title { font: 500 12.5px/1.4 "Public Sans", system-ui, sans-serif; }
+.fb-small { font: 400 11.5px/1.45 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.fb-vs { align-self: center; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; font: 700 10.5px "Public Sans", system-ui, sans-serif; color: #fff; background: #2F6B4F; box-shadow: 0 0 0 4px var(--c-paper-card); }
+.fb-none { padding: 18px; text-align: center; font: 500 14px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+
+.fb-lones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 14px; }
+.fb-lone { padding: 18px; border-radius: 18px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); }
+.fb-lone p { margin-top: 4px; font: 400 13px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.fb-lone ul { display: grid; gap: 12px; margin: 14px 0 0; padding: 0; list-style: none; }
+.fb-lone li { display: flex; align-items: center; gap: 12px; font: 400 12.5px/1.45 "Public Sans", system-ui, sans-serif; }
+.fb-lone li > span:last-child { display: grid; }
+.fb-lone b { font-size: 14px; }
+.fb-source { text-align: center; font: 500 12.5px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+
+@media (max-width: 760px) {
+  .fb-chamber { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+  .fb-floor { border-inline: 0; border-block: 3px solid #C4453D; flex-direction: row; min-height: 118px; }
+  .fb-box { width: 44px; height: 26px; }
+  .fb-say { flex: 1; }
+  .fb-bench[data-side="opp"] .fb-seats { direction: ltr; }
+  .fb-work { grid-template-columns: minmax(0, 1fr); }
+  .fb-two { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .fb-vs { width: 30px; height: 30px; font-size: 9px; }
+  .fb-person { padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .fb-seats button, .fb-pair { transition: none; } }

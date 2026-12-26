@@ -1094,3 +1094,14 @@ export function IconNews({ size = 17 }) {
     </svg>
   );
 }
+
+// Two front benches facing each other: a head and shoulders on either side of a despatch box.
+export function IconFrontBench({ size = 17 }) {
+  return (
+    <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="5.5" cy="7" r="2.5" />
+      <circle cx="18.5" cy="7" r="2.5" />
+      <path d="M2 19v-2.5a3.5 3.5 0 0 1 7 0V19M15 19v-2.5a3.5 3.5 0 0 1 7 0V19M10.5 14h3v5h-3Z" />
+    </svg>
+  );
+}

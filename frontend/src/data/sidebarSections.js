@@ -5,7 +5,7 @@ import {
   IconPartyFinance, IconByElection, IconLords, IconPetition, IconCompass, IconCommittee, IconCompare, IconMeeting,
   IconQuestion, IconGavel, IconRankings, IconDarkMoney, IconCurtain, IconThinkTank, IconDoor, IconRegister,
   IconSearch, IconBook, IconChartBars, IconTopic, IconRoute, IconSplit, IconHexMap, IconCouncil,
-  IconTaxes, IconCalculator, IconRates, IconMigration, IconMap, IconAsk, IconDeprivation, IconSwing, IconSeatCompare, IconFactory, IconTrend, IconBasket, IconBriefcase, IconLedger, IconPopulation, IconHeartbeat, IconBallot, IconCalendar, IconPollingDay, IconHouse, IconGlobe, IconLeaf, IconCompareTime, IconShield, IconLordsVote, IconCouncillor, IconFeed, IconNews, IconPinHome, IconWhoStands, IconCompareAreas, IconAbout, IconMail,
+  IconTaxes, IconCalculator, IconRates, IconMigration, IconMap, IconAsk, IconDeprivation, IconSwing, IconSeatCompare, IconFactory, IconTrend, IconBasket, IconBriefcase, IconLedger, IconPopulation, IconHeartbeat, IconBallot, IconCalendar, IconPollingDay, IconFrontBench, IconHouse, IconGlobe, IconLeaf, IconCompareTime, IconShield, IconLordsVote, IconCouncillor, IconFeed, IconNews, IconPinHome, IconWhoStands, IconCompareAreas, IconAbout, IconMail,
   IconBills, IconMethodology, IconPin,
 } from "../components/icons";
 import {
@@ -118,6 +118,7 @@ export const SECTIONS = [
     accent: "#D9A62A",
     items: [
       { key: "cabinet", label: "Cabinet ministers", icon: IconCabinet, hint: "The top government jobs", aka: ["cabinet", "prime minister"] },
+      { key: "shadowCabinet", label: "Shadow cabinet", icon: IconFrontBench, hint: "Who sits across from each minister", aka: ["shadow ministers", "opposition front bench", "who would run things instead", "shadow chancellor", "leader of the opposition", "official opposition"] },
       { key: "offices", label: "Who held which job", icon: IconCabinet, hint: "Search any minister's role", aka: ["who held office", "secretary of state"] },
       { key: "tracker", label: "Promises tracker", icon: IconTracker, hint: "Has the government kept its word?", aka: ["manifesto promises"] },
       { key: "specialAdvisers", label: "Special advisers", icon: IconGroup, hint: "How many, what they cost and who works for which minister", aka: ["spads", "spad", "special adviser", "political advisers", "ministers advisers", "downing street advisers", "adviser pay", "adviser salaries", "pay bands"] },
@@ -309,7 +310,7 @@ export const HUBS = [
   { key: "electionsexplained", label: "Elections explained", hint: "How a seat is won, and how far people trust the system", pages: [["howElectionsWork", "How elections work"], ["trust", "Trust and turnout"]] },
   { key: "partyhub", label: "Parties", hint: "What they promise, and which one suits you", pages: [["parties", "What parties promise"], ["partymatch", "Which party suits me?"]] },
   // Who's in charge
-  { key: "ministers", label: "Ministers and promises", hint: "The Cabinet, every past post, and whether promises were kept", pages: [["cabinet", "Cabinet now"], ["offices", "Who held which job"], ["tracker", "Promises tracker"], ["specialAdvisers", "Special advisers"]] },
+  { key: "ministers", label: "Ministers and promises", hint: "The Cabinet, every past post, and whether promises were kept", pages: [["cabinet", "Cabinet now"], ["shadowCabinet", "Shadow cabinet"], ["offices", "Who held which job"], ["tracker", "Promises tracker"], ["specialAdvisers", "Special advisers"]] },
   { key: "lords", label: "The House of Lords", hint: "The peers, how they vote, and how people become peers", pages: [["lords", "The peers"], ["lordsVotes", "How peers vote"], ["honours", "Peerages"]] },
   // How MPs behave
   { key: "mpvotes", label: "How MPs vote", hint: "Every vote, who breaks ranks, and the laws ministers make", pages: [["voting", "How MPs voted"], ["rebels", "MPs who defy their party"], ["statutoryInstruments", "Laws made by ministers"], ["backbench", "Backbench bills"]] },

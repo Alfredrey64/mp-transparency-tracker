@@ -65,6 +65,7 @@ const SCRIPTS = [
   { id: "fetch_committee_reports", label: "Committee reports and government replies" },
   { id: "fetch_statutory_instruments", label: "Statutory instruments" },
   { id: "fetch_backbench", label: "Backbench bills and early day motions" },
+  { id: "fetch_frontbench", label: "Government and opposition posts" },
   { id: "fetch_audit_reports", label: "National Audit Office reports" },
   { id: "fetch_charities", label: "Think tank charity register entries" },
   { id: "fetch_mp_speaking", label: "How often MPs speak (Hansard)" },

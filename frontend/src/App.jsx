@@ -74,6 +74,7 @@ const FormerMps = lazyPage(LOADERS.formerMps);
 const ByElections = lazyPage(LOADERS.byElections);
 const GovernmentBudget = lazyPage(LOADERS.budget);
 const Cabinet = lazyPage(LOADERS.cabinet);
+const FrontBench = lazyPage(LOADERS.shadowCabinet);
 const HouseOfLords = lazyPage(LOADERS.lords);
 const Petitions = lazyPage(LOADERS.petitions);
 const PartyMatch = lazyPage(LOADERS.partymatch);
@@ -227,7 +228,7 @@ function AfterSettle({ root, children }) {
 const VALID_VIEWS = new Set([
   ...EXPLAINER_KEYS,
   "home", "appg", "howitworks", "voting", "donors", "partyFinances", "parties", "history", "timeline",
-  "devolved", "tracker", "budget", "cabinet", "lords", "formerMps", "byElections", "petitions", "partymatch",
+  "devolved", "tracker", "budget", "cabinet", "shadowCabinet", "lords", "formerMps", "byElections", "petitions", "partymatch",
   "committees", "compare", "ministerialMeetings", "writtenQuestions", "standards", "rankings", "myMP",
   "mediaLiteracy", "methodology", "glossary", "settings", "privacy", "terms", "accessibility", "whatsnew", "list",
   "darkMoney", "revolvingDoor", "thinkTanks", "lobbyingRegister", "followTheMoney", "watchlist", "numbers", "topics", "constituency", "start", "rebels", "offices", "councils",
@@ -675,6 +676,7 @@ export default function App() {
             {view === "tracker" && <GovernmentTracker />}
             {view === "budget" && <GovernmentBudget />}
             {view === "cabinet" && <Cabinet onViewProfile={handleViewProfile} />}
+            {view === "shadowCabinet" && <FrontBench />}
             {view === "lords" && <HouseOfLords peerId={viewParam} />}
             {view === "formerMps" && <FormerMps />}
             {view === "byElections" && <ByElections />}
