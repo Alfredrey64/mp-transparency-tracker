@@ -7,6 +7,8 @@ import { GE2024, turnoutPct } from "../data/generalElection2024";
 import { LoadFailedNote } from "./LoadFailedNote";
 import Loading from "./Loading";
 import ElectionMap from "./ElectionMap";
+import Portrait from "./Portrait";
+import "../gecompare.css";
 import { Reveal, CountUp } from "./Motion";
 import Hemicycle from "./Hemicycle";
 import hexes2024 from "../data/seatHexes.json";
@@ -55,6 +57,51 @@ function PartyRow({ row, max }) {
         <div style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft, marginTop: 7 }}>One seat for every {fmt(row.votesPerSeat)} votes</div>
       )}
     </li>
+  );
+}
+
+// Seats at the last two elections as a pair of bars for each party, on one scale, with the gain or loss beside them.
+function SeatChanges({ changes }) {
+  const most = changes.reduce((m, r) => Math.max(m, r.before, r.after), 1);
+  return (
+    <ul className="gcmp">
+      <li className="gcmp-head" aria-hidden="true"><span>Party</span><span><i data-year="2019" />2019<i data-year="2024" />2024</span><span>Change</span></li>
+      {changes.map((r) => {
+        const way = r.change > 0 ? "up" : r.change < 0 ? "down" : "same";
+        return (
+          <li key={r.party} style={{ "--pc": partyColourByName(r.party) }}>
+            <span className="gcmp-party"><i aria-hidden="true" />{shortName(r.party)}</span>
+            <span className="gcmp-bars">
+              {[["2019", r.before], ["2024", r.after]].map(([year, n]) => (
+                <span key={year} data-year={year}><i aria-hidden="true" style={{ "--w": n / most }} data-none={n ? undefined : "1"} /><b><span className="sr-only">{year}: </span>{n}</b></span>
+              ))}
+            </span>
+            <span className="gcmp-change" data-way={way}>{way === "same" ? "No change" : <><i aria-hidden="true" /><span className="sr-only">{way === "up" ? "up " : "down "}</span>{Math.abs(r.change)}</>}</span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+// The seats decided by the fewest votes, each with the face of the MP who holds it.
+function ClosestSeats({ seats }) {
+  return (
+    <ol className="gclose">
+      {seats.map((s) => {
+        const colour = partyColourByName(s.party);
+        const name = s.mp?.name ?? s.party;
+        return (
+          <li key={s.name} style={{ "--pc": colour }}>
+            <Portrait name={name} photo={s.mp?.memberId ? `/portraits/${s.mp.memberId}.webp` : null} colour={colour} size={84} />
+            <a href={seatHref(s.name)}>{s.name}</a>
+            {s.mp?.name && <span className="gclose-mp">{s.mp.name}</span>}
+            <span className="gclose-gap"><b>{fmt(s.majority)}</b>{s.majority === 1 ? "vote" : "votes"}</span>
+            <span className="gclose-party">{shortName(s.party)} won{s.runnerUp ? `, ahead of ${shortName(s.runnerUp)}` : ""}</span>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
@@ -233,34 +280,13 @@ export default function GeneralElection2024() {
           <Reveal as="section" aria-labelledby="h-ge-2019" style={{ ...card, marginTop: 18 }}>
             <h2 id="h-ge-2019" style={cardTitle}>Compared with 2019</h2>
             <p style={para}>Seats won by each party at the two elections. The 2019 figures use the seat boundaries of the time. The boundaries were redrawn for 2024, so a few seats are not exactly like for like.</p>
-            <ul style={{ listStyle: "none", margin: "14px 0 0", padding: 0 }}>
-              {view.changes.map((r) => (
-                <li key={r.party} className="ge-change" style={{ padding: "10px 0", borderTop: `1px solid ${COLORS.hairline}`, fontFamily: FONT_BODY, fontSize: 14 }}>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 8, color: COLORS.ink, fontWeight: 600, minWidth: 0 }}>
-                    <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: "50%", background: partyColourByName(r.party), flexShrink: 0 }} />
-                    {shortName(r.party)}
-                  </span>
-                  <span style={{ color: COLORS.inkSoft }}>2019: <strong style={{ color: COLORS.ink }}>{r.before}</strong></span>
-                  <span style={{ color: COLORS.inkSoft }}>2024: <strong style={{ color: COLORS.ink }}>{r.after}</strong></span>
-                  <strong style={{ minWidth: 46, textAlign: "right", color: r.change > 0 ? "color-mix(in srgb, #14603A 60%, var(--c-ink))" : r.change < 0 ? "color-mix(in srgb, #9E2F27 60%, var(--c-ink))" : COLORS.inkSoft }}>
-                    {r.change > 0 ? `+${r.change}` : r.change === 0 ? "no change" : `${r.change}`}
-                  </strong>
-                </li>
-              ))}
-            </ul>
+            <SeatChanges changes={view.changes} />
           </Reveal>
 
           <Reveal as="section" aria-labelledby="h-ge-close" style={{ ...card, marginTop: 18 }}>
             <h2 id="h-ge-close" style={cardTitle}>The closest results</h2>
             <p style={para}>A handful of seats were decided by a few dozen votes. Each of these would have gone the other way if a small number of voters had chosen differently.</p>
-            <ol style={{ listStyle: "none", margin: "14px 0 0", padding: 0 }}>
-              {view.summary.closest.map((s) => (
-                <li key={s.name} style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, flexWrap: "wrap", padding: "10px 0", borderTop: `1px solid ${COLORS.hairline}`, fontFamily: FONT_BODY, fontSize: 14.5 }}>
-                  <a href={seatHref(s.name)} style={{ color: COLORS.ink, fontWeight: 700, textUnderlineOffset: 3 }}>{s.name}</a>
-                  <span style={{ color: COLORS.inkSoft }}>{shortName(s.party)} won by <strong style={{ color: COLORS.ink }}>{fmt(s.majority)}</strong> {s.majority === 1 ? "vote" : "votes"}</span>
-                </li>
-              ))}
-            </ol>
+            <ClosestSeats seats={view.summary.closest} />
             <p style={{ ...para, marginTop: 12 }}>
               {view.replaced.length > 0 && <>Seven seats have held by-elections since July 2024 ({view.replaced.join(", ")}), so they are not in the list above or in the figures on this page that come from each seat's own result. See <a href="#/byElections" style={{ color: COLORS.ink, fontWeight: 600 }}>By-elections</a> for what happened there. </>}
               For how close every seat was, and what it would take to flip each one, see <a href="#/marginals" style={{ color: COLORS.ink, fontWeight: 600 }}>Marginal seats</a>.

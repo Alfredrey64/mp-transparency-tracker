@@ -34,6 +34,14 @@ export function paintRoom(ctx) {
   quad(ctx, [[-0.6, 1.9, 15.7], [-0.6, 3.1, 15.7], [0.6, 3.1, 15.7], [0.6, 1.9, 15.7]], "#8f3430", "#e0b45a", 1.5);
 }
 
+// the arms of the Speaker's chair, drawn in front of whoever is in it so that they are seen to sit down into it
+export function paintChairArms(ctx) {
+  for (const n of [-1, 1]) {
+    quad(ctx, [[0.44 * n, 1.9, 15.38], [0.64 * n, 1.9, 15.38], [0.64 * n, 2.24, 15.38], [0.44 * n, 2.24, 15.38]], "#5b4120", "#c99a4c", 1.2);
+    quad(ctx, [[0.42 * n, 2.24, 15.38], [0.66 * n, 2.24, 15.38], [0.66 * n, 2.34, 15.38], [0.42 * n, 2.34, 15.38]], "#8a6a32", "#e0b45a", 1);
+  }
+}
+
 // A despatch box: dark wood with a sloping lid, brass corners, a strap, a lock and two hinges. The side facing the middle of the Table is the one in view.
 function paintBox(ctx, x) {
   const w = 0.27, near = 10.15, far = 10.75, base = 0.85, lip = 1.13, back = 1.22;
@@ -87,7 +95,7 @@ export function paintBench(ctx, side, k) {
 // One person, in metres about their own feet. Seated and standing are two outlines of their own, so the edge round whoever is talking runs unbroken from head to foot.
 const SITTING = "M-.29 0V-.36Q-.29-.64 0-.64Q.29-.64.29-.36V0Z";
 // `rise` is how far up they are, 0 to 1 (a little over while they spring up): the legs lengthen with it, so sitting down and standing up have no frame where the figure changes shape.
-const standing = (rise) => `M-.29 0V-.36Q-.29-.64 0-.64Q.29-.64.29-.36V0H.22V${(0.45 * rise).toFixed(3)}H.04V${(0.09 * rise).toFixed(3)}H-.04V${(0.45 * rise).toFixed(3)}H-.22V0Z`;
+const standing = (rise, left = 0.45, right = 0.45) => `M-.29 0V-.36Q-.29-.64 0-.64Q.29-.64.29-.36V0H.22V${(right * rise).toFixed(3)}H.04V${(0.09 * rise).toFixed(3)}H-.04V${(left * rise).toFixed(3)}H-.22V0Z`;
 let shapes = null;
 const outline = () => shapes ?? (shapes = { sit: new Path2D(SITTING), stand: new Path2D(standing(1)), collar: new Path2D("M-.1-.63 0-.4.1-.63Z") });
 
@@ -116,6 +124,7 @@ export function paintPerson(ctx, p) {
     ctx.beginPath(); ctx.ellipse(0, 0, 0.36, 0.09, 0, 0, Math.PI * 2); ctx.fill();
   }
   ctx.translate(0, p.bob);
+  if (p.lean) ctx.rotate(p.lean);
   if (p.ring) {
     ctx.globalAlpha = p.alpha * p.pulse;
     circle(ctx, 0, -0.5 - 0.45 * Math.min(1, rise), 0.8);
@@ -123,11 +132,13 @@ export function paintPerson(ctx, p) {
     ctx.strokeStyle = "#f2c14e"; ctx.lineWidth = 0.1; ctx.stroke();
   }
   ctx.globalAlpha = p.alpha;
+  // half way between standing and sitting the Speaker bends a little, as someone lowering themselves into a chair does
+  if (p.kind === "speaker" && rise > 0 && rise < 1) ctx.scale(1, 1 - 0.1 * Math.sin(Math.PI * rise));
   ctx.translate(0, -0.45 * rise);
   // turned to face their own bench: seen a little side on, with the head towards the wall
   const lean = (p.x < 0 ? -1 : 1) * p.turn;
   const body = new Path2D();
-  body.addPath(rise <= 0 ? shape.sit : rise === 1 ? shape.stand : new Path2D(standing(rise)), { a: 1 - 0.2 * p.turn, d: 1 });
+  body.addPath(rise <= 0 ? shape.sit : rise === 1 && p.legL == null ? shape.stand : new Path2D(standing(rise, p.legL, p.legR)), { a: 1 - 0.2 * p.turn, d: 1 });
   const head = new Path2D();
   head.arc(0.09 * lean, -0.82 + p.talk, 0.17, 0, Math.PI * 2);
   // The edge is drawn first, under both shapes, so it runs round the outside of the whole figure and is the same width on everyone, near or far, however close the camera is.

@@ -347,7 +347,7 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
               <NextChanges />
             </Suspense>
           </div>
-          <p style={{ margin: "12px 0 0", textAlign: "center" }}><a className="btn btn-secondary" href="#/thisWeek/changes">See everything that changes, and when</a></p>
+          <p style={{ margin: "12px 0 0", textAlign: "center" }}><a className="btn btn-secondary" href="#/thisWeek/changes" style={{ whiteSpace: "normal", textAlign: "center", lineHeight: 1.35, paddingBlock: 10 }}>See everything that changes, and when</a></p>
         </section>
 
         <section aria-labelledby="h-can-do" style={{ marginBottom: 48 }}>

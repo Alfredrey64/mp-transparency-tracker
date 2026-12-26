@@ -6,8 +6,10 @@
 .nfn-gate rect { fill: #5E4B8B; opacity: 0.85; }
 .nfn-frame rect, .nfn-frame path { stroke: #C8546B; }
 .nfn-person circle, .nfn-person path { fill: #5E4B8B; opacity: 0.22; }
-.nfn-box rect { fill: #5E4B8B; opacity: 0.85; }
-.nfn-box .nfn-slot { fill: #fff; opacity: 0.9; }
+.nfn-box rect { fill: #5E4B8B; }
+.nfn-box .nfn-lid { fill: #47386E; }
+.nfn-box .nfn-slit { fill: #140F26; stroke: #B9A9E4; stroke-width: 1; }
+.nfn-mark { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
 .nfn-rest { fill: #8A93A6; opacity: 0.5; }
 .nfn[data-go="1"][data-still="0"] .nfn-fly { animation: nfnFly var(--t, 4.6s) linear var(--w, 0s) infinite; }
 .nfn[data-playing="0"] .nfn-fly { animation-play-state: paused; }
@@ -25,6 +27,32 @@
 .nfn-tok[data-back="1"] { transition: none; animation: nfnIn 0.5s ease; }
 @keyframes nfnIn { from { opacity: 0; } }
 .nfn-dot { stroke: #fff; stroke-width: 3; transition: fill 0.6s ease; filter: drop-shadow(0 2px 2px rgba(10, 20, 50, 0.35)); }
+/* the end of the journey: a pause, the dot opens into a ballot paper, a cross goes on it and it drops into the box */
+.nfn-tok[data-cast] .nfn-dot { transform-box: fill-box; transform-origin: center; animation: nfnOpen 0.35s ease-in 1.5s forwards; }
+@keyframes nfnOpen { 60% { transform: scale(1.5); opacity: 1; } 100% { transform: scale(0.2); opacity: 0; } }
+.nfn-ripple { fill: none; stroke: #5E4B8B; stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; animation: nfnRipple 0.8s ease-out 0.95s; }
+@keyframes nfnRipple { from { opacity: 0.9; transform: scale(0.8); } to { opacity: 0; transform: scale(3); } }
+.nfn-burst { fill: none; stroke: #E0A437; stroke-width: 4; stroke-linecap: round; opacity: 0; transform-box: fill-box; transform-origin: center; animation: nfnBurst 0.7s ease-out 1.75s; }
+@keyframes nfnBurst { from { opacity: 1; transform: scale(0.45); } to { opacity: 0; transform: scale(1.15); } }
+.nfn-paper { opacity: 0; transform-box: fill-box; transform-origin: center; animation: nfnPaper 2.8s 1.7s both; }
+.nfn-paper rect { fill: #fff; stroke: #47386E; stroke-width: 2; }
+.nfn-lines { fill: none; stroke: #8A7FAE; stroke-width: 2; stroke-linecap: round; }
+.nfn-cross { fill: none; stroke: #16213A; stroke-width: 2.8; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: nfnCross 0.4s ease-out 2.45s forwards; }
+@keyframes nfnCross { to { stroke-dashoffset: 0; } }
+@keyframes nfnPaper {
+  0% { opacity: 0; transform: scale(0.2) rotate(-35deg); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  14% { opacity: 1; transform: scale(1.16) rotate(5deg); }
+  21% { opacity: 1; transform: scale(1) rotate(0deg); }
+  55% { opacity: 1; transform: translateY(0); animation-timing-function: ease-out; }
+  65% { opacity: 1; transform: translateY(-7px); animation-timing-function: cubic-bezier(0.55, 0, 0.8, 0.45); }
+  100% { opacity: 1; transform: translateY(52px); }
+}
+.nfn-box[data-cast] { animation: nfnThud 0.45s ease 4.45s; }
+@keyframes nfnThud { 35% { transform: translateY(4px); } 70% { transform: translateY(-1.5px); } }
+.nfn-done { opacity: 0; transform-box: fill-box; transform-origin: center; animation: nfnDone 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) 4.6s forwards; }
+.nfn-done circle { fill: #2E8B5F; }
+.nfn-done path { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes nfnDone { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: scale(1); } }
 .nfn-key { display: none; }
 .nfn-nodes { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; }
 .nfn-nodes li { display: block; min-width: 0; }

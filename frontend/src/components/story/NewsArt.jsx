@@ -4,6 +4,7 @@ import { AnimatePresence, m as motion } from "motion/react";
 import { IconBroadcast } from "../icons";
 import { useGo } from "./useGo";
 import { monogram, caseSpan } from "../../lib/newsView";
+import RuleArt from "./RuleArt";
 import "../../story.css";
 
 // The pictures and cards on the news regulation page (components/MediaLiteracy.jsx holds the words). Each plays once, when it scrolls into view.
@@ -73,8 +74,10 @@ export function Rules({ rules }) {
         const Icon = r.icon;
         return (
           <li key={r.title} style={{ "--tc": r.color, "--i": i }}>
-            <span className="na-n" aria-hidden="true">{i + 1}</span>
-            {Icon && <span className="na-ruleico" aria-hidden="true"><Icon size={26} /></span>}
+            <span className="na-ruletop">
+              <RuleArt kind={r.art} />
+              {Icon && <span className="na-ruleico" aria-hidden="true"><Icon size={24} /></span>}
+            </span>
             <b>{r.title}</b>
             <p>{r.short}</p>
             <details>
@@ -150,6 +153,13 @@ export function Quiz({ items }) {
   );
 }
 
+const LOGOS = { BBC: "bbc-wordmark", ITV: "itv", "Channel 4": "channel4", "Sky News": "skynews", "GB News": "gbnews-wordmark" };
+// The outlet's own logo on a white tile, so it reads the same in dark mode. The name is always written beside it or in its label.
+export function OutletLogo({ name, size = "m" }) {
+  const file = LOGOS[name];
+  return <span className="na-logo" data-size={size} data-logo={file} aria-hidden="true">{file ? <img src={`/outlets/${file}.png`} alt="" loading="lazy" decoding="async" /> : monogram(name)}</span>;
+}
+
 // How a broadcaster pays its way, in a few words: each kind of money gets its own colour.
 const FUNDING_KINDS = [[/licence/i, "#2C5F9E"], [/subscription/i, "#1F7A6E"], [/advert/i, "#A9701F"], [/invest/i, "#5E4B8B"]];
 const fundingColour = (text) => FUNDING_KINDS.find(([re]) => re.test(text))?.[1] ?? "#5C6B85";
@@ -166,14 +176,14 @@ export function Outlets({ outlets }) {
           <li key={o.name} style={{ "--tc": o.color, "--i": i }}>
             <details>
               <summary>
-                <span className="na-mono" aria-hidden="true">{monogram(o.name)}</span>
+                <OutletLogo name={o.name} size="l" />
                 <span className="na-outlet-name">{o.name}</span>
                 <span className="na-flow">
-                  <span className="na-step"><small>Paid for by</small><span className="na-chips">{pays.map((f) => <i key={f} style={{ "--fc": fundingColour(f) }}>{f}</i>)}</span></span>
+                  <span className="na-step" data-step="paid"><small>Paid for by</small><span className="na-chips">{pays.map((f) => <i key={f} style={{ "--fc": fundingColour(f) }}>{f}</i>)}</span></span>
                   <i className="na-arrow" aria-hidden="true" />
-                  <span className="na-step"><small>Owned as</small><b>{owner ?? "See detail"}</b></span>
+                  <span className="na-step" data-step="owned"><small>Owned as</small><b>{owner ?? "See detail"}</b></span>
                   <i className="na-arrow" aria-hidden="true" />
-                  <span className="na-step"><small>Regulated by</small><b>{/Ofcom/.test(o.regulator) ? "Ofcom" : "See detail"}</b></span>
+                  <span className="na-step" data-step="ruled"><small>Regulated by</small><b>{/Ofcom/.test(o.regulator) ? "Ofcom" : "See detail"}</b></span>
                 </span>
                 <span className="na-chev" aria-hidden="true" />
               </summary>
@@ -213,7 +223,7 @@ function CaseTimeline({ cases, verdicts }) {
         <ul>
           {cases.map((c, i) => (
             <li key={`${c.outlet}-${c.date}`} style={{ "--vc": verdicts[c.verdict].color, "--i": i, "--from": at(spans[i].start), "--w": `${((spans[i].end - spans[i].start + 1) / (hi - lo)) * 100}%` }}>
-              <span className="na-tl-name"><b>{c.outlet}</b> {c.programme}</span>
+              <span className="na-tl-name"><OutletLogo name={c.outlet} size="s" /><span><b className="sr-only">{c.outlet} </b>{c.programme}</span></span>
               <span className="na-tl-track"><i style={{ left: at(spans[i].start), width: `${((spans[i].end - spans[i].start + 1) / (hi - lo)) * 100}%` }} /><em style={(spans[i].end + 1 - lo) / (hi - lo) > 0.74 ? { right: `calc(100% - ${at(spans[i].start)})`, marginRight: 8 } : { left: at(spans[i].end + 1) }}>{spans[i].months === 0 ? "same month" : `${spans[i].months} months`}</em></span>
             </li>
           ))}
@@ -241,7 +251,7 @@ export function Cases({ cases, verdicts }) {
             <li key={`${c.outlet}-${c.programme}-${c.date}`} data-verdict={c.verdict} style={{ "--vc": v.color, "--oc": c.color, "--i": i }}>
               <div className="na-case-badge"><VerdictIcon kind={c.verdict} /><b>{v.label}</b></div>
               <div className="na-case-main">
-                <p className="na-case-meta"><span className="na-pill">{c.outlet}</span><span>{c.programme}</span></p>
+                <p className="na-case-meta"><OutletLogo name={c.outlet} /><span className="sr-only">{c.outlet}: </span><span>{c.programme}</span></p>
                 <h3>{c.headline}</h3>
                 <p className="na-case-facts"><span>Rule tested: <b>{c.rule}</b></span><span>{c.date}</span></p>
                 {span && <p className="na-took" aria-label={`Ofcom took ${span.months} months to rule`}><i style={{ "--m": Math.min(1, (span.months + 1) / 24) }} /><span>{span.months === 0 ? "Ruled in the same month" : `Ofcom took ${span.months} months to rule`}</span></p>}

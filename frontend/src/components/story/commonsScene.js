@@ -39,6 +39,8 @@ const WITHDRAWN = { x: -0.2, y: 0, z: 5.9 };
 const SIDE = { speaker: { x: -1.15, y: 0, z: 10.5 }, chaplain: { x: 1.15, y: 0, z: 10.5 } };
 const OUT = { x: 1.3, y: 0, z: 6.2 };
 const FOOT = { x: -2.05, y: 0, z: 15.4 };
+// where the Speaker stands on the way up: the floor, then the middle of each stair
+export const FLIGHT = [FOOT, ...STAIRS.map((st) => ({ x: st.x + STAIR / 2, y: st.top }))];
 const PROCESSION = [
   { speaker: { x: -0.7, y: 0, z: 7 }, serjeant: { x: -0.05, y: 0, z: 7.7 }, chaplain: { x: 0.65, y: 0, z: 6.6 }, leg: 0.3 },
   { speaker: { x: -0.95, y: 0, z: 8.3 }, serjeant: AT_TABLE, chaplain: { x: 0.95, y: 0, z: 8.1 }, leg: 1.5 },
@@ -46,7 +48,7 @@ const PROCESSION = [
   { ...SIDE, serjeant: WITHDRAWN, leg: 1.4, laid: true },
   { ...SIDE, serjeant: WITHDRAWN, leg: 0.3, laid: true, prayers: true },
   { speaker: FOOT, serjeant: WITHDRAWN, chaplain: OUT, leg: 1.5, laid: true },
-  { speaker: { x: STAIRS.at(-1).x + STAIR / 2, y: STAIRS.at(-1).top, z: 15.45 }, serjeant: WITHDRAWN, chaplain: OUT, leg: 2.2, laid: true, climbing: true },
+  { speaker: { x: STAIRS.at(-1).x + STAIR / 2, y: STAIRS.at(-1).top, z: 15.45 }, serjeant: WITHDRAWN, chaplain: OUT, leg: 3.1, laid: true, climbing: true },
   { speaker: CHAIR, serjeant: WITHDRAWN, chaplain: OUT, leg: 0.8, laid: true },
 ];
 export const SEATED_AT = PROCESSION.length - 1; // the stage at which the Speaker is in the chair

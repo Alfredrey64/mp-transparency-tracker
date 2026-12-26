@@ -1,10 +1,11 @@
 import { useState, useEffect, useMemo } from "react";
 import { m as motion } from "motion/react";
 import { supabase } from "../supabaseClient";
-import { COLORS, FONT_BODY, FONT_MONO } from "../theme";
+import { COLORS, FONT_BODY } from "../theme";
 import { partyColour } from "../lib/format";
 import { CommonsBadge } from "./shared";
 import { LoadFailedNote } from "./LoadFailedNote";
+import Portrait from "./Portrait";
 import { useGo } from "./story/useGo";
 import { usePhone } from "../lib/usePhone";
 import "../chamber.css";
@@ -13,10 +14,12 @@ const PER_ROW = 22;
 const SPACING = 15;
 const ROW_SPACING = 13;
 const DOT_R = 4.5;
-// The Government's benches start a little to the right of the centre line, and the Opposition's a little to the left, so the dotted line runs down the aisle between them and not through a row of seats.
+// The Government's benches start to the right of the centre line and the Opposition's to the left, leaving a floor between them wide enough for the table. The totals sit above the benches,
+// so they can never land on a seat however many MPs a side has.
 const AISLE = 400;
-const GOV_X = 418;
-const OPP_X = 382;
+const GOV_X = 442;
+const OPP_X = 358;
+const Y0 = 96;
 
 function packSeats(n, originX, originY, growLeft) {
   const seats = [];
@@ -45,7 +48,7 @@ function phonePlan(layout) {
   const oppTop = aisle + 104;
   const gov = layout.govSeats.map((seat, i) => {
     const row = Math.floor(i / P_PER);
-    return { ...seat, x: P_X0 + (i % P_PER) * P_SP, y: aisle - 23 - row * P_ROW, delay: +(row * 0.045 + (i % P_PER) * 0.01).toFixed(2) };
+    return { ...seat, x: P_X0 + (i % P_PER) * P_SP, y: aisle - 27 - row * P_ROW, delay: +(row * 0.045 + (i % P_PER) * 0.01).toFixed(2) };
   });
   const opp = layout.oppSeats.map((seat, i) => {
     const row = Math.floor(i / P_PER);
@@ -54,20 +57,65 @@ function phonePlan(layout) {
   return { gov, opp, aisle, oppTop, govRows, oppRows, height: oppTop + oppRows * P_ROW + 12 };
 }
 
+// The table of the House with the two despatch boxes and the mace, as in the overhead plan on Watching Parliament. Drawn lying along the chamber; turned on a phone.
+function TableOfTheHouse() {
+  return (
+    <g className="chm-table" aria-hidden="true">
+      <rect className="chm-wood" x={-16} y={-70} width={32} height={140} rx={5} />
+      <path className="chm-inlay" d="M-10-62V62M10-62V62" />
+      {[-13, 5].map((x) => <rect key={x} className="chm-box" x={x} y={4} width={8} height={14} rx={1.5} />)}
+      <path className="chm-mace" d="M-11 50H10" />
+      <circle className="chm-mace-head" cx={11} cy={50} r={3.6} />
+      <circle className="chm-mace-head" cx={-12} cy={50} r={2} />
+    </g>
+  );
+}
+
+const roleOf = (seat, layout) => (seat.mp.id === layout.pm?.id ? "Prime Minister" : seat.mp.id === layout.oppositionLeader?.id ? "Leader of the Opposition" : seat.speaker ? "Speaker of the House of Commons" : seat.mp.cabinet_role || null);
+
+// The card for one dot: who sits there. It follows the pointer, and a press holds it open so the link in it can be used.
+function SeatCard({ seat, layout, width, height, held, onClose }) {
+  const x = (seat.x / width) * 100;
+  const y = (seat.y / height) * 100;
+  const role = roleOf(seat, layout);
+  return (
+    <div className="chm-card" data-held={held ? "1" : undefined} style={{ "--pc": seat.color, left: `clamp(0px, calc(${x}% - 125px), calc(100% - 250px))`, ...(y < 55 ? { top: `calc(${y}% + 14px)` } : { bottom: `calc(${100 - y}% + 14px)` }) }}>
+      <Portrait key={seat.mp.id} name={seat.mp.name} photo={seat.mp.thumbnail_url} colour={seat.color} size={60} />
+      <div className="chm-card-t">
+        <b>{seat.mp.name}</b>
+        {role && <em>{role}</em>}
+        <span><i aria-hidden="true" />{seat.mp.party}</span>
+        {seat.mp.constituency && <span>{seat.mp.constituency}</span>}
+        {held && <a href={`#/mp/${seat.mp.id}`}>See their record</a>}
+      </div>
+      {held && <button type="button" className="chm-card-x" aria-label="Close" onClick={onClose}>×</button>}
+    </div>
+  );
+}
+
 export default function CommonsChamber() {
   const phone = usePhone();
   const [politicians, setPoliticians] = useState(null);
   const [failed, setFailed] = useState(false);
   const [hover, setHover] = useState(null);
   const [pinned, setPinned] = useState(null);
+  const [over, setOver] = useState(null);
+  const [held, setHeld] = useState(null);
   const [goRef, go] = useGo(0.3);
+
+  useEffect(() => {
+    if (!held) return undefined;
+    const close = (e) => { if (e.key === "Escape") setHeld(null); };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [held]);
 
   useEffect(() => {
     let cancelled = false;
     async function load() {
       const { data, error } = await supabase
         .from("politicians")
-        .select("id, name, party, party_colour, constituency, cabinet_role")
+        .select("id, name, party, party_colour, constituency, cabinet_role, thumbnail_url")
         .order("party");
       if (!cancelled) {
         setFailed(Boolean(error));
@@ -103,7 +151,7 @@ export default function CommonsChamber() {
     const oppositionLeader = rest.find((p) => (p.cabinet_role ?? "").toLowerCase().includes("leader of the opposition"));
 
     const govSeats = government
-      ? packSeats(government.members.length, GOV_X, 60, false).map((seat, i) => ({ ...seat, mp: government.members[i], color: government.color, g: 0 }))
+      ? packSeats(government.members.length, GOV_X, Y0, false).map((seat, i) => ({ ...seat, mp: government.members[i], color: government.color, g: 0 }))
       : [];
 
     let oppSeats = [];
@@ -113,7 +161,7 @@ export default function CommonsChamber() {
         const idx = cursor + i;
         const row = Math.floor(idx / PER_ROW);
         const col = idx % PER_ROW;
-        return { x: OPP_X - col * SPACING, y: 60 + row * ROW_SPACING, mp, color: group.color, g: gi + 1 };
+        return { x: OPP_X - col * SPACING, y: Y0 + row * ROW_SPACING, mp, color: group.color, g: gi + 1 };
       });
       oppSeats = oppSeats.concat(seats);
       cursor += group.members.length;
@@ -121,7 +169,7 @@ export default function CommonsChamber() {
 
     // Each seat appears a moment after the one nearer the aisle, so the benches fill from the middle outwards.
     [...govSeats, ...oppSeats].forEach((seat) => {
-      seat.delay = +((Math.abs(seat.x - AISLE) / AISLE) * 0.85 + ((seat.y - 60) % 97) / 1400).toFixed(2);
+      seat.delay = +((Math.abs(seat.x - AISLE) / AISLE) * 0.85 + ((seat.y - Y0) % 97) / 1400).toFixed(2);
     });
 
     const maxRow = Math.max(
@@ -172,9 +220,19 @@ export default function CommonsChamber() {
   // The Speaker does not vote, so a majority of the MPs who do: the seats drawn plus the Speaker, divided in half, plus one.
   const total = layout.govSeats.length + layout.oppSeats.length + (layout.speaker ? 1 : 0);
   const majority = Math.floor(total / 2) + 1;
-  const chamberHeight = 90 + layout.maxRow * ROW_SPACING;
-  const viewBoxHeight = chamberHeight + 40;
-  const govTint = `${layout.government?.color ?? COLORS.inkSoft}0f`;
+  const govColour = layout.government?.color ?? COLORS.inkSoft;
+  const pp = phone ? phonePlan(layout) : null;
+  const width = phone ? P_W : 800;
+  const height = phone ? pp.height : Y0 + layout.maxRow * ROW_SPACING + 12;
+  const seats = phone ? [...pp.gov, ...pp.opp] : [...layout.govSeats, ...layout.oppSeats];
+  const chair = phone ? { x: 73, y: pp.aisle } : { x: 400, y: 46 };
+  const speaker = layout.speaker ? { ...chair, mp: layout.speaker, color: "#e0b45a", speaker: true } : null;
+  const shown = held ?? over;
+  // the seat the card is about, at where it is drawn now (the plan is laid out again if the window changes shape)
+  const card = shown ? (shown.speaker ? speaker : seats.find((x) => x.mp.id === shown.mp.id)) : null;
+  const marked = (seat) => seat.mp.id === (seat.g === 0 ? layout.pm : layout.oppositionLeader)?.id;
+  const press = (seat) => setHeld((h) => (h?.mp.id === seat.mp.id ? null : seat));
+  const point = (seat) => (e) => { if (e.pointerType === "mouse") setOver(seat); };
 
   return (
     <motion.div
@@ -196,134 +254,89 @@ export default function CommonsChamber() {
         </div>
       </div>
       <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 12, marginLeft: 40 }}>
-        Live seat count from the current data, grouped by party. Hover a dot to see who it is.
+        Seen from above, one dot for each MP. Hover over or tap a dot to see who it is.
       </div>
 
       <div ref={goRef} className="chm-plan" data-go={go} data-phone={phone ? "1" : undefined}>
-        {phone ? (() => {
-          const pp = phonePlan(layout);
-          const gc = layout.government?.color ?? COLORS.inkSoft;
-          const seatsP = [...pp.gov, ...pp.opp];
-          return (
-            <svg role="img" aria-label="Seating plan of the House of Commons, one dot for each MP, grouped by party. The Government benches are in the top block and the Opposition benches in the block below it." width="100%" viewBox={`0 0 ${P_W} ${pp.height}`} style={{ display: "block", margin: "0 auto" }}>
-              <rect x={2} y={2} width={P_W - 4} height={pp.height - 4} rx={16} fill={COLORS.paper} stroke={COLORS.hairline} strokeWidth={1} />
-              <path d={`M2 ${pp.aisle}V18a16 16 0 0 1 16-16H${P_W - 18}a16 16 0 0 1 16 16V${pp.aisle}Z`} fill={`${gc}0f`} />
-              <line x1={14} y1={pp.aisle} x2={P_W - 14} y2={pp.aisle} stroke={COLORS.hairline} strokeWidth={1.5} strokeDasharray="3 5" />
-              {/* Speaker's chair, at the head of the aisle */}
-              <rect x={P_W / 2 - 43} y={pp.aisle - 11} width={86} height={26} rx={7} fill={COLORS.ink} />
-              <text x={P_W / 2} y={pp.aisle + 7.5} textAnchor="middle" fontFamily={FONT_MONO} fontSize={16} letterSpacing={0.3} fill="#fff">SPEAKER</text>
-              {layout.speaker && <title>{layout.speaker.name}, Speaker</title>}
-              {/* The size of each side, above its own block */}
-              <g className="chm-count" aria-hidden="true">
-                <text x={P_X0 - 6} y={26} fontFamily={FONT_BODY} fontWeight={700} fontSize={15.5} fill={gc}>Government · {layout.government?.name}</text>
-                <text x={P_X0 - 6} y={62} className="chm-count-n" fill={gc}>{layout.govSeats.length}</text>
-                <text x={P_X0 + 66} y={52} className="chm-count-l" fill={COLORS.inkSoft}>{layout.government?.name} MPs,</text>
-                <text x={P_X0 + 66} y={69} className="chm-count-l" fill={COLORS.inkSoft}>the Government side</text>
-                <text x={P_X0 - 6} y={pp.aisle + 40} fontFamily={FONT_BODY} fontWeight={700} fontSize={15.5} fill={COLORS.inkSoft}>Opposition benches</text>
-                <text x={P_X0 - 6} y={pp.aisle + 76} className="chm-count-n" fill={COLORS.ink}>{layout.oppSeats.length}</text>
-                <text x={P_X0 + 66} y={pp.aisle + 66} className="chm-count-l" fill={COLORS.inkSoft}>MPs on the</text>
-                <text x={P_X0 + 66} y={pp.aisle + 83} className="chm-count-l" fill={COLORS.inkSoft}>Opposition benches</text>
-              </g>
-              {seatsP.map((seat) => {
-                const leader = seat.g === 0 ? layout.pm : layout.oppositionLeader;
-                const marked = leader && seat.mp.id === leader.id;
-                return (
-                  <circle key={seat.mp.id} className="chm-seat" cx={seat.x} cy={seat.y} r={marked ? 6.2 : 4.9} fill={seat.color} stroke={marked ? COLORS.ink : "#fff"} strokeWidth={marked ? 1.5 : 0.75} style={{ "--d": `${seat.delay}s`, "--sc": seat.color, opacity: active == null || active === seat.g ? 1 : 0.14 }}>
-                    <title>{seat.mp.name}, {seat.mp.party}{marked ? (seat.g === 0 ? " (Prime Minister)" : " (Leader of the Opposition)") : ""}</title>
-                  </circle>
-                );
-              })}
-            </svg>
-          );
-        })() : (
-          <>
-        <svg
-          role="img"
-          aria-label="Seating plan of the House of Commons, one dot for each MP, grouped by party. The Government benches are on the right and the Opposition benches on the left."
-          width="100%"
-          viewBox={`0 0 800 ${viewBoxHeight}`}
-          style={{ maxWidth: 780, display: "block", margin: "0 auto" }}
-        >
-          <g>
-          {/* Chamber floor */}
-          <rect x={4} y={4} width={792} height={viewBoxHeight - 8} rx={18} fill={COLORS.paper} stroke={COLORS.hairline} strokeWidth={1} />
-          <path d={`M${AISLE} 4H778a18 18 0 0 1 18 18V${viewBoxHeight - 22}a18 18 0 0 1-18 18H${AISLE}Z`} fill={govTint} />
+        <div className="chm-board" onPointerLeave={() => setOver(null)}>
+          <svg
+            role="img"
+            aria-label={`Seating plan of the House of Commons seen from above, one dot for each MP, grouped by party. The Government benches are ${phone ? "in the top block and the Opposition benches in the block below it" : "on the right and the Opposition benches on the left"}, with the table of the House between them.`}
+            width="100%"
+            viewBox={`0 0 ${width} ${height}`}
+            style={{ display: "block" }}
+          >
+            {/* the floor of the chamber */}
+            <rect className="chm-floor" x={2} y={2} width={width - 4} height={height - 4} rx={18} onClick={() => setHeld(null)} />
 
-          {/* Centre aisle */}
-          <line x1={AISLE} y1={54} x2={AISLE} y2={viewBoxHeight - 14} stroke={COLORS.hairline} strokeWidth={1.5} strokeDasharray="3 5" />
+            {phone ? (
+              <>
+                <path className="chm-sword" d={`M96 ${pp.aisle - 18}H${P_W - 16}M96 ${pp.aisle + 18}H${P_W - 16}`} />
+                <g transform={`translate(188 ${pp.aisle}) rotate(-90) scale(0.82 1.1)`}><TableOfTheHouse /></g>
+                <rect className="chm-chair" x={14} y={pp.aisle - 15} width={70} height={30} rx={7} />
+                <text className="chm-chair-t" x={40} y={pp.aisle + 3.5} textAnchor="middle" fontSize={9}>SPEAKER</text>
+                <g className="chm-count" aria-hidden="true">
+                  <text className="chm-side chm-side-gov" x={P_X0 - 6} y={28}>Government · {layout.government?.name}</text>
+                  <text x={P_X0 - 6} y={64} className="chm-count-n">{layout.govSeats.length}</text>
+                  <rect x={P_X0 - 6} y={70} width={58} height={4} rx={2} fill={govColour} />
+                  <text x={P_X0 + 66} y={54} className="chm-count-l">{layout.government?.name} MPs, the</text>
+                  <text x={P_X0 + 66} y={71} className="chm-count-l">Government side</text>
+                  <text className="chm-side" x={P_X0 - 6} y={pp.aisle + 46}>Opposition benches</text>
+                  <text x={P_X0 - 6} y={pp.aisle + 82} className="chm-count-n">{layout.oppSeats.length}</text>
+                  <text x={P_X0 + 66} y={pp.aisle + 72} className="chm-count-l">MPs from every</text>
+                  <text x={P_X0 + 66} y={pp.aisle + 89} className="chm-count-l">other party</text>
+                </g>
+              </>
+            ) : (
+              <>
+                {Array.from({ length: layout.maxRow }, (_, r) => (
+                  <g key={r} className="chm-bench" aria-hidden="true">
+                    <rect x={GOV_X - 9} y={Y0 + r * ROW_SPACING - 5.5} width={(PER_ROW - 1) * SPACING + 18} height={11} rx={5.5} />
+                    <rect x={OPP_X - (PER_ROW - 1) * SPACING - 9} y={Y0 + r * ROW_SPACING - 5.5} width={(PER_ROW - 1) * SPACING + 18} height={11} rx={5.5} />
+                  </g>
+                ))}
+                <path className="chm-sword" d={`M372 76V${height - 14}M428 76V${height - 14}`} />
+                <g transform="translate(400 150)"><TableOfTheHouse /></g>
+                <rect className="chm-chair" x={376} y={16} width={48} height={42} rx={7} />
+                <text className="chm-chair-t" x={400} y={29} textAnchor="middle" fontSize={8}>SPEAKER</text>
+                <g className="chm-count" aria-hidden="true">
+                  <text x={43} y={58} className="chm-count-n">{layout.oppSeats.length}</text>
+                  <text x={116} y={40} className="chm-side">Opposition benches</text>
+                  <text x={116} y={56} className="chm-count-l">MPs from every other party</text>
+                  <text x={757} y={58} textAnchor="end" className="chm-count-n">{layout.govSeats.length}</text>
+                  <rect x={696} y={65} width={61} height={4} rx={2} fill={govColour} />
+                  <text x={684} y={40} textAnchor="end" className="chm-side chm-side-gov">Government · {layout.government?.name}</text>
+                  <text x={684} y={56} textAnchor="end" className="chm-count-l">the Government side</text>
+                </g>
+              </>
+            )}
 
-          {/* Speaker's chair */}
-          <rect x={366} y={20} width={7} height={14} rx={2} fill={COLORS.ink} />
-          <rect x={427} y={20} width={7} height={14} rx={2} fill={COLORS.ink} />
-          <rect x={372} y={24} width={56} height={10} rx={3} fill={COLORS.ink} />
-          <rect x={380} y={7} width={40} height={21} rx={4} fill={COLORS.ink} />
-          <text x={400} y={21} textAnchor="middle" fontFamily={FONT_MONO} fontSize={7.5} letterSpacing={0.3} fill="#fff">SPEAKER</text>
-
-          {/* Despatch table */}
-          <rect x={350} y={46} width={100} height={7} rx={3} fill={COLORS.hairline} />
-
-          {/* Side labels */}
-          <text x={770} y={64} textAnchor="end" fontFamily={FONT_BODY} fontWeight={700} fontSize={12} fill={layout.government?.color ?? COLORS.inkSoft}>
-            Government · {layout.government?.name}
-          </text>
-          <text x={30} y={64} textAnchor="start" fontFamily={FONT_BODY} fontWeight={700} fontSize={12} fill={COLORS.inkSoft}>
-            Opposition benches
-          </text>
-
-          {/* The benches: a green strip behind each row of seats, as in the real Chamber */}
-          {Array.from({ length: layout.maxRow }, (_, r) => (
-            <g key={r} className="chm-bench" aria-hidden="true">
-              <rect x={GOV_X - 9} y={60 + r * ROW_SPACING + 20 - 5.5} width={(PER_ROW - 1) * SPACING + 18} height={11} rx={5.5} fill={layout.government?.color ?? COLORS.inkSoft} />
-              <rect x={OPP_X - (PER_ROW - 1) * SPACING - 9} y={60 + r * ROW_SPACING + 20 - 5.5} width={(PER_ROW - 1) * SPACING + 18} height={11} rx={5.5} fill={COLORS.inkSoft} />
-            </g>
-          ))}
-
-          {/* The size of each side, in the space the shorter side leaves */}
-          <g className="chm-count" aria-hidden="true">
-            <text x={30} y={viewBoxHeight - 48} className="chm-count-n" fill={COLORS.ink}>{layout.oppSeats.length}</text>
-            <text x={30} y={viewBoxHeight - 28} className="chm-count-l" fill={COLORS.inkSoft}>MPs on the Opposition benches</text>
-            <text x={770} y={viewBoxHeight - 48} textAnchor="end" className="chm-count-n" fill={layout.government?.color ?? COLORS.ink}>{layout.govSeats.length}</text>
-            <text x={770} y={viewBoxHeight - 28} textAnchor="end" className="chm-count-l" fill={COLORS.inkSoft}>{layout.government?.name} MPs, the Government side</text>
-          </g>
-
-          {/* Seats: one dot for each MP, on their party's benches, filling from the aisle outwards. */}
-          {[...layout.govSeats, ...layout.oppSeats].map((seat) => {
-            const leader = seat.g === 0 ? layout.pm : layout.oppositionLeader;
-            const marked = leader && seat.mp.id === leader.id;
-            return (
+            {/* Seats: one dot for each MP, on their party's benches, filling from the aisle outwards. */}
+            {seats.map((seat) => (
               <circle
                 key={seat.mp.id}
                 className="chm-seat"
+                data-on={card?.mp.id === seat.mp.id ? "1" : undefined}
                 cx={seat.x}
-                cy={seat.y + 20}
-                r={marked ? DOT_R + 1.5 : DOT_R}
+                cy={seat.y}
+                r={(phone ? 4.9 : DOT_R) + (marked(seat) ? 1.5 : 0)}
                 fill={seat.color}
-                stroke={marked ? COLORS.ink : "#fff"}
-                strokeWidth={marked ? 1.5 : 0.75}
+                stroke={marked(seat) ? "#f7d27a" : "#fff"}
+                strokeWidth={marked(seat) ? 2 : 0.75}
                 style={{ "--d": `${seat.delay}s`, "--sc": seat.color, opacity: active == null || active === seat.g ? 1 : 0.14 }}
-              >
-                <title>{seat.mp.name}, {seat.mp.party}{marked ? (seat.g === 0 ? " (Prime Minister)" : " (Leader of the Opposition)") : ""}</title>
-              </circle>
-            );
-          })}
+              />
+            ))}
+            {speaker && <circle className="chm-speaker" data-on={card?.speaker ? "1" : undefined} cx={speaker.x} cy={speaker.y} r={phone ? 6.5 : 6} />}
 
-          {/* Speaker dot */}
-          {layout.speaker && (
-            <circle
-              cx={400}
-              cy={40}
-              r={5}
-              fill={COLORS.ink}
-              stroke="#fff"
-              strokeWidth={1}
-            >
-              <title>{layout.speaker.name}, Speaker</title>
-            </circle>
-          )}
-          </g>
-        </svg>
-          </>
-        )}
+            {/* a larger invisible target over each dot, so a finger or a pointer does not need to be exact */}
+            <g aria-hidden="true">
+              {[...seats, ...(speaker ? [speaker] : [])].map((seat) => (
+                <circle key={seat.mp.id} className="chm-hit" cx={seat.x} cy={seat.y} r={seat.speaker ? 13 : phone ? 8 : 7.4} onPointerEnter={point(seat)} onClick={() => press(seat)} />
+              ))}
+            </g>
+          </svg>
+          {card && <SeatCard seat={card} layout={layout} width={width} height={height} held={held?.mp.id === card.mp.id} onClose={() => setHeld(null)} />}
+        </div>
       </div>
 
       <div className="chm-maj" data-go={go}>

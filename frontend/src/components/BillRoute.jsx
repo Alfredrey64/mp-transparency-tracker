@@ -17,9 +17,9 @@ import "../billroute.css";
 // back and forth between the two while they disagree, then down to Royal Assent and the Act coming into force.
 const STOPS = {
   idea: [80, 40], first: [80, 100], second: [80, 160], committee: [80, 220], report: [80, 280], third: [80, 340],
-  otherhouse: [280, 410], pingpong: [190, 491], assent: [180, 604], implementation: [180, 684],
+  otherhouse: [280, 410], pingpong: [250, 510], assent: [180, 604], implementation: [180, 684],
 };
-const ROUTE = "M80 40 L80 340 C80 388 280 362 280 410 L280 440 L110 470 L260 510 L130 545 L180 578 L180 684";
+const ROUTE = "M80 40 L80 340 C80 388 280 362 280 410 L280 440 L110 470 L250 510 L130 545 L180 578 L180 684";
 const ON_RIGHT = new Set(["otherhouse"]);
 
 

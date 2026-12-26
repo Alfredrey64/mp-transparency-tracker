@@ -17,14 +17,9 @@ html[data-calm] .chm-plan[data-go="1"] .chm-seat { animation: none; }
 .chm-hint { margin-top: 8px; font: 400 11.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 
 /* The benches behind the seats, the size of each side in the space the shorter side leaves, and the bar that shows what a majority is. */
-.chm-bench rect { opacity: 0.09; }
-.chm-count-n { font: 800 34px "Figures", "Newsreader", Georgia, serif; font-variant-numeric: lining-nums; }
-.chm-count-l { font: 600 10.5px "Public Sans", system-ui, sans-serif; }
 .chm-plan[data-go="0"] .chm-count { opacity: 0; }
 .chm-plan[data-go="1"] .chm-count { animation: chmCount 0.8s ease 0.9s backwards; }
 @keyframes chmCount { from { opacity: 0; } }
-.chm-seat { transform-box: fill-box; transform-origin: center; }
-.chm-seat:hover { transform: scale(1.5); }
 .chm-maj { margin-top: 16px; }
 .chm-maj-bar { position: relative; height: 14px; border-radius: 7px; background: color-mix(in srgb, var(--c-ink-soft) 18%, transparent); }
 .chm-maj-gov { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; background: var(--pc); transform-origin: left; }
@@ -38,11 +33,49 @@ html[data-calm] .chm-plan[data-go="1"] .chm-seat { animation: none; }
 html[data-calm] .chm-plan[data-go="1"] .chm-count, html[data-calm] .chm-maj[data-go="1"] .chm-maj-gov { animation: none; }
 
 /* Phone: the side-on plan has room for bigger figures, and the party tags are made smaller so they do not crowd the plan. */
-.chm-plan[data-phone="1"] .chm-count-n { font-size: 30px; }
-.chm-plan[data-phone="1"] .chm-count-l { font-size: 15px; }
 @media (max-width: 560px) {
   .chm-chips { gap: 6px; margin-top: 12px; }
   .chm-chip { min-height: 30px; gap: 5px; padding: 3px 10px 3px 8px; font-size: 12px; }
   .chm-chip-dot { width: 7px; height: 7px; }
   .chm-chip-n { font-size: 11.5px; }
 }
+
+/* the floor, benches and table: the same colours as the overhead plan on Watching Parliament */
+.chm-board { position: relative; max-width: 780px; margin: 0 auto; }
+.chm-floor { fill: #223f31; stroke: #a87c3a; stroke-width: 2.5; }
+.chm-bench rect { fill: #35704f; opacity: 0.55; }
+.chm-sword { fill: none; stroke: #c0564c; stroke-width: 1.6; opacity: 0.8; }
+.chm-wood { fill: #4c2f18; stroke: #b88a44; stroke-width: 1.8; }
+.chm-inlay { fill: none; stroke: #b88a44; stroke-width: 0.6; opacity: 0.5; }
+.chm-box { fill: #8a5a2c; stroke: #e0b45a; stroke-width: 1; }
+.chm-mace { stroke: #f0c86a; stroke-width: 3; stroke-linecap: round; }
+.chm-mace-head { fill: #f0c86a; }
+.chm-chair { fill: #8f3430; stroke: #e0b45a; stroke-width: 1.5; }
+.chm-chair-t { fill: #fff3da; font: 700 8px "Public Sans", system-ui, sans-serif; letter-spacing: 0.04em; }
+.chm-plan[data-phone="1"] .chm-chair-t { font-size: 9px; }
+.chm-count-n { fill: #fbf5e2; font: 800 34px "Figures", "Newsreader", Georgia, serif; font-variant-numeric: lining-nums; }
+.chm-count-l { fill: #cfd8c9; font: 500 10.5px "Public Sans", system-ui, sans-serif; }
+.chm-side { fill: #efe8d2; font: 700 12px "Public Sans", system-ui, sans-serif; }
+.chm-side-gov { fill: #f7d27a; }
+.chm-plan[data-phone="1"] .chm-count-n { font-size: 30px; }
+.chm-plan[data-phone="1"] .chm-count-l { font-size: 14px; }
+.chm-plan[data-phone="1"] .chm-side { font-size: 15.5px; }
+
+.chm-seat[data-on] { stroke: #fff; stroke-width: 2.5; filter: drop-shadow(0 0 3px #fff); opacity: 1 !important; }
+.chm-speaker { fill: #14110c; stroke: #f7d27a; stroke-width: 1.8; }
+.chm-speaker[data-on] { stroke: #fff; stroke-width: 2.5; }
+.chm-hit { fill: transparent; cursor: pointer; }
+
+.chm-card { position: absolute; z-index: 3; width: 250px; box-sizing: border-box; display: flex; gap: 11px; align-items: flex-start; padding: 12px; border-radius: 14px; border-top: 4px solid var(--pc); background: var(--c-paper-card); color: var(--c-ink); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38); pointer-events: none; font: 500 12.5px/1.4 "Public Sans", system-ui, sans-serif; animation: chmCard 0.16s ease both; }
+.chm-card[data-held] { pointer-events: auto; }
+.chm-card-t { display: grid; gap: 2px; min-width: 0; }
+.chm-card-t b { font: 700 16px/1.25 "Newsreader", Georgia, serif; }
+.chm-card-t em { font-style: normal; font-weight: 700; }
+.chm-card-t span { color: var(--c-ink-soft); }
+.chm-card-t i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--pc); }
+.chm-card-t a { justify-self: start; margin-top: 5px; font-weight: 700; color: var(--c-ink); text-underline-offset: 3px; }
+.chm-card[data-held] .chm-card-t { padding-right: 14px; }
+.chm-card-x { position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; color: var(--c-ink-soft); font: 500 19px/1 "Public Sans", system-ui, sans-serif; cursor: pointer; }
+.chm-card-x:hover { background: color-mix(in srgb, var(--c-ink) 8%, transparent); color: var(--c-ink); }
+@keyframes chmCard { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .chm-card { animation: none; } }

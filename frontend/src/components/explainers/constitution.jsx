@@ -1,9 +1,9 @@
 /** @jsxImportSource react */
 import ExplainerPage from "../story/ExplainerPage";
 import { IconCourt } from "../newIcons";
-import { IconBook, IconGavel, IconScales, IconShield, IconManifesto, IconParliament } from "../icons";
+import { IconBook, IconGavel, IconScales, IconShield, IconManifesto } from "../icons";
 import { Converge, Flow, Seats } from "../story/StateArt";
-import { Hero } from "../story/Vivid";
+import JudgeTest from "../story/JudgeTest";
 
 const PAGE = {
   look: "vivid",
@@ -11,21 +11,7 @@ const PAGE = {
   kicker: "How it works",
   title: "Courts and the constitution",
   subtitle: "The United Kingdom has no single written constitution. What stands in for one is a set of Acts, court decisions and conventions. This page covers what judges can and cannot do to an Act of Parliament, and the rules that protect them from pressure.",
-  lead: <Hero
-    colours={["#1A1C33", "#5E4B8B", "#2C4A6E"]}
-    why="When the courts rule against the government, it can look like judges are overruling voters. Knowing what the courts can actually do explains why, and why ministers are barred from leaning on them."
-    stops={[
-      { icon: IconParliament, title: "Parliament passes an Act", text: "Parliament is sovereign", colour: "#E2BE7A" },
-      { icon: IconGavel, title: "Courts apply it", text: "And judge government decisions", colour: "#8DB7E8" },
-      { icon: IconScales, title: "A clash with human rights?", text: "A court can only make a declaration", colour: "#E59AA6" },
-      { icon: IconBook, title: "Parliament decides", text: "What happens next is its choice", colour: "#7CCBB3" },
-    ]}
-    figures={[
-      { value: "12", label: "Most judges the Supreme Court can have", sub: "Counted in full-time equivalent terms, set by law" },
-      { value: "0", label: "Acts of Parliament a court can strike down", sub: "It can only declare one incompatible with human rights" },
-      { value: "By law", label: "Ministers must uphold judicial independence", sub: "Constitutional Reform Act 2005, section 3" },
-    ]}
-  />,
+  lead: <JudgeTest why="When the courts rule against the government, it can look like judges are overruling voters. Knowing what the courts can actually do explains why, and why ministers are barred from leaning on them." />,
   chapters: [
     {
       title: "No single document",
@@ -81,6 +67,8 @@ const PAGE = {
   ],
   sources: [
     { label: "Human Rights Act 1998, section 4: declaration of incompatibility", url: "https://www.legislation.gov.uk/ukpga/1998/42/section/4", note: "Which courts can make one, and that it does not affect the validity of the law or bind the parties." },
+    { label: "Senior Courts Act 1981, section 31: judicial review", url: "https://www.legislation.gov.uk/ukpga/1981/54/section/31", note: "The High Court’s quashing order, which cancels a decision, and its power to send the matter back." },
+    { label: "Judicial Review and Courts Act 2022, explanatory notes on quashing orders", url: "https://www.legislation.gov.uk/ukpga/2022/35/notes/division/6/index.htm", note: "An official worked example of a court quashing a government’s regulation." },
     { label: "Constitutional Reform Act 2005, section 3: guarantee of continued judicial independence", url: "https://www.legislation.gov.uk/ukpga/2005/4/section/3" },
     { label: "Constitutional Reform Act 2005, section 23: the Supreme Court", url: "https://www.legislation.gov.uk/ukpga/2005/4/section/23", note: "The maximum of 12 full-time equivalent judges and how it can be changed." },
   ],

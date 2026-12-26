@@ -2,7 +2,7 @@
 .sf { --r: #0E7C7B; --r-ink: #0A5958; --r-wash: color-mix(in srgb, var(--r) 10%, var(--c-paper-card)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .sf[data-role="mp"] { --r: #5B46A8; --r-ink: #43347F; }
 .sf h2 { margin: 0; font: 700 clamp(20px, 2.6vw, 24px)/1.25 "Newsreader", Georgia, serif; }
-.sf h4 { margin: 0 0 10px; font: 700 14.5px "Public Sans", system-ui, sans-serif; }
+.sf h3 { margin: 0 0 10px; font: 700 14.5px "Public Sans", system-ui, sans-serif; }
 .sf p { margin: 0; font: 400 14.5px/1.6 "Public Sans", system-ui, sans-serif; }
 
 .sf-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -112,6 +112,6 @@
   .sf-signers[data-many] { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px 2px; padding-inline: 4px; }
   .sf-signers[data-many] figure { width: auto; }
   .sf-signers[data-many] figcaption { font-size: 10.5px; }
-  .sf-can h4 { text-align: center; }
+  .sf-can h3 { text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { .sf-signers .sf-ink { animation: none; } .sf-pick button, .sf-can label, .sf-note { transition: none; } }

@@ -698,8 +698,7 @@
   background: radial-gradient(90% 100% at 100% 0%, color-mix(in srgb, var(--tc) 62%, #fff 8%), transparent 70%), color-mix(in srgb, var(--tc) 70%, #0B1226); box-shadow: 0 18px 30px -22px color-mix(in srgb, var(--tc) 85%, transparent);
   opacity: 0; transform: translateY(14px) rotate(-1deg); transition: opacity 0.45s ease calc(var(--i) * 0.1s), transform 0.55s var(--ease-out) calc(var(--i) * 0.1s); }
 [data-go="1"].na-rules li { opacity: 1; transform: none; }
-.na-n { position: absolute; z-index: -1; right: 12px; top: -10px; font: 800 96px/1 "Figures", "Newsreader", Georgia, serif; color: rgba(255, 255, 255, 0.16); letter-spacing: -0.04em; }
-.na-ruleico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.1); }
+.na-ruleico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; }
 .na-rules b { font: 700 clamp(19px, 2vw, 22px)/1.25 "Figures", "Newsreader", Georgia, serif; color: #fff; text-wrap: balance; }
 .na-rules li > p, .na-rules details p { color: #fff; }
 .na-rules li > p { font-weight: 500; }
@@ -865,8 +864,7 @@
 .st[data-look="vivid"] .na-radio span { background: var(--tc); color: #fff; box-shadow: none; }
 .st[data-look="vivid"] .na-paper .na-sheet { background-color: var(--c-paper-card); border-color: color-mix(in srgb, var(--tc) 50%, var(--c-hairline)); }
 .na-rules li { color: var(--c-ink); background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-top: 3px solid var(--tc); border-radius: 18px; box-shadow: var(--shadow-1); }
-.na-n { color: color-mix(in srgb, var(--tc) 14%, var(--c-paper-card)); }
-.na-ruleico { background: color-mix(in srgb, var(--tc) 13%, var(--c-paper-card)); color: color-mix(in srgb, var(--tc) 78%, var(--c-ink)); box-shadow: none; width: 46px; height: 46px; }
+.na-ruleico { position: absolute; left: 50%; bottom: -23px; transform: translateX(-50%); width: 46px; height: 46px; background: var(--c-paper-card); color: color-mix(in srgb, var(--tc) 78%, var(--c-ink)); border: 2px solid color-mix(in srgb, var(--tc) 45%, var(--c-paper-card)); box-sizing: border-box; }
 .na-rules b { color: var(--c-ink); }
 .na-rules li > p, .na-rules details p { color: var(--c-ink-soft); }
 .na-rules summary { color: color-mix(in srgb, var(--tc) 80%, var(--c-ink)); background: color-mix(in srgb, var(--tc) 11%, var(--c-paper-card)); }
@@ -921,9 +919,18 @@
 .na-outlets > li { border-radius: 16px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-left: 6px solid var(--tc); box-shadow: var(--shadow-1); opacity: 0; transform: translateX(-12px); transition: opacity 0.5s ease calc(var(--i) * 90ms), transform 0.6s var(--ease-out) calc(var(--i) * 90ms), box-shadow 0.2s ease; }
 [data-go="1"].na-outlets > li { opacity: 1; transform: none; }
 .na-outlets > li:hover { box-shadow: var(--shadow-2); }
-.na-outlets summary { position: relative; display: grid; grid-template-columns: 58px 150px minmax(0, 1fr) 20px; align-items: center; gap: 6px 18px; padding: 16px 20px 16px 18px; min-height: 44px; cursor: pointer; list-style: none; }
+.na-outlets summary { position: relative; display: grid; grid-template-columns: 96px 118px minmax(0, 1fr) 20px; align-items: center; gap: 6px 18px; padding: 16px 20px 16px 18px; min-height: 44px; cursor: pointer; list-style: none; }
 .na-outlets summary::-webkit-details-marker { display: none; }
-.na-mono { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 14px; background: var(--tc); color: #fff; font: 800 19px "Figures", "Public Sans", system-ui, sans-serif; letter-spacing: 0.02em; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18); }
+.na-logo { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; flex: none; box-sizing: border-box; width: 76px; height: 40px; padding: 5px 8px; overflow: hidden; border-radius: 10px; background: #fff; border: 1px solid #D8DEEA; color: #0B1B33; font: 800 13px "Public Sans", system-ui, sans-serif; }
+.na-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.na-logo[data-logo="channel4"], .na-logo[data-logo="gbnews-wordmark"] { padding: 0; }
+/* GB News’s file is square with space above and below the letters, so it fills the tile and the space is trimmed off */
+.na-logo[data-logo="gbnews-wordmark"] img { object-fit: cover; }
+.na-logo[data-logo="channel4"] { background: #AAFF89; }
+.na-logo[data-size="l"] { width: 96px; height: 62px; padding: 9px 11px; border-radius: 14px; box-shadow: 0 2px 8px rgba(11, 27, 51, 0.1); }
+.na-logo[data-size="l"][data-logo="channel4"], .na-logo[data-size="l"][data-logo="gbnews-wordmark"] { padding: 0; }
+.na-logo[data-size="s"] { width: 46px; height: 26px; padding: 3px 4px; border-radius: 7px; }
+.na-logo[data-size="s"][data-logo="channel4"], .na-logo[data-size="s"][data-logo="gbnews-wordmark"] { padding: 0; }
 .na-outlet-name { font: 700 22px/1.15 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
 .na-flow { display: grid; grid-template-columns: minmax(0, 1.5fr) 26px minmax(0, 1.1fr) 26px minmax(0, 0.8fr); align-items: center; gap: 4px 8px; min-width: 0; }
 .na-step { display: grid; gap: 4px; min-width: 0; }
@@ -969,7 +976,6 @@
 .na-case-main { display: grid; gap: 8px; min-width: 0; padding: 18px 22px 14px; }
 .na-case-list p { margin: 0; font: 400 14.5px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .na-case-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-weight: 600; }
-.na-pill { padding: 3px 12px; border-radius: 999px; background: var(--oc); color: #fff; font: 800 12.5px/1.4 "Public Sans", system-ui, sans-serif; }
 .na-case-list h3 { margin: 0; font: 700 clamp(19px, 2.3vw, 23px)/1.3 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
 .na-case-facts { display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 13.5px; }
 .na-case-facts b { color: var(--c-ink); }
@@ -981,8 +987,8 @@
 .na-case-list summary { color: color-mix(in srgb, var(--vc) 80%, var(--c-ink)); }
 .na-case-list details p { margin-top: 4px; color: var(--c-ink); }
 @media (max-width: 860px) {
-  .na-outlets summary { grid-template-columns: 52px minmax(0, 1fr) 20px; gap: 12px; padding: 14px 16px 14px 14px; }
-  .na-mono { width: 52px; height: 52px; font-size: 17px; grid-column: 1; grid-row: 1; }
+  .na-outlets summary { grid-template-columns: 96px minmax(0, 1fr) 20px; gap: 12px; padding: 14px 16px 14px 14px; }
+  .na-outlets .na-logo { grid-column: 1; grid-row: 1; }
   .na-outlet-name { grid-column: 2; grid-row: 1; }
   .na-chev { grid-column: 3; grid-row: 1; }
   .na-flow { grid-row: 2; }
@@ -1687,3 +1693,32 @@ html[data-calm] .st-rich li, html[data-calm] .st-rich .st-card-icon { transition
 /* Dark theme: these fills turn pale or the accent is light, so white text on them is dark ink / the fill is deepened. */
 [data-theme="dark"] .na-case-badge, [data-theme="dark"] .na-split span, [data-theme="dark"] .na-pill { color: var(--c-paper); }
 [data-theme="dark"] .st-n { background: color-mix(in srgb, var(--tc) 72%, #000); }
+
+/* The rules: a drawing across the head of each card, with the rule's icon sitting on its lower edge. */
+.na-rules li { padding-top: 0; }
+.na-ruletop { position: relative; display: block; margin: 0 -22px 22px; border-bottom: 1px solid color-mix(in srgb, var(--tc) 25%, var(--c-hairline)); background: color-mix(in srgb, var(--tc) 9%, var(--c-paper-card)); }
+.ra { display: block; width: 100%; height: 112px; color: var(--tc); }
+.ra :is(path, circle) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ra .ra-line { stroke: currentColor; stroke-width: 4; }
+.ra .ra-thin { stroke: color-mix(in srgb, currentColor 65%, var(--c-paper-card)); stroke-width: 3; }
+.ra :is(.ra-solid, .ra-solid :is(path, circle)) { fill: currentColor; stroke: none; }
+.ra .ra-paper { fill: var(--c-paper-card); stroke: currentColor; stroke-width: 3; }
+.ra .ra-glass { fill: color-mix(in srgb, currentColor 16%, var(--c-paper-card)); stroke: currentColor; stroke-width: 5; }
+.ra .ra-light { stroke: var(--c-paper-card); stroke-width: 3.5; }
+.ra .ra-ban { stroke: #B4232F; stroke-width: 5; }
+.ra .ra-slot { stroke: var(--c-paper-card); stroke-width: 4; }
+.ra .ra-pop { opacity: 0; transform: translateY(8px); transition: opacity 0.5s ease 0.45s, transform 0.6s var(--ease-out) 0.45s; }
+.ra .ra-drop { transform: translateY(-14px); transition: transform 0.8s var(--ease-out) 0.55s; }
+.ra .ra-sway { transform: translateY(-6px); transition: transform 1.1s var(--ease-out) calc(0.35s + var(--d, 0s)); }
+[data-go="1"].na-rules .ra :is(.ra-pop, .ra-drop, .ra-sway) { opacity: 1; transform: none; }
+
+/* Who owns and funds each broadcaster: the three links of the chain as matching tiles. */
+.na-outlets > li { border-left-width: 1px; border-top: 3px solid var(--tc); }
+.na-outlets summary { background: linear-gradient(100deg, color-mix(in srgb, var(--tc) 9%, transparent), transparent 42%); border-radius: 14px; }
+.na-outlets .na-step { align-content: center; justify-items: center; align-self: stretch; padding: 9px 10px; border-radius: 12px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); text-align: center; }
+.na-outlets .na-chips { justify-content: center; }
+
+.na-tl-name { display: flex; align-items: center; gap: 8px; }
+.na-case-meta .na-logo { width: 92px; height: 40px; }
+.na-case-meta .na-logo[data-logo="gbnews-wordmark"] { width: 92px; }
+@media (prefers-reduced-motion: reduce) { .ra :is(.ra-pop, .ra-drop, .ra-sway) { transition: none !important; } }

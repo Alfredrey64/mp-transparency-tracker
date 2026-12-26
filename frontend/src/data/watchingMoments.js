@@ -20,12 +20,12 @@ export const MOMENTS = [
     beats: [{ at: 0 }],
   },
   {
-    key: "prayers", part: "start", label: "Prayers", heard: "Nothing: the cameras are not on yet", who: null, hold: 16,
+    key: "prayers", part: "start", label: "Prayers", heard: "Nothing: the cameras are not on yet", who: null, hold: 17.5,
     means: [
       "The Speaker walks into the Chamber in a short procession behind the Serjeant at Arms, who carries the Mace and places it on the Table. The Mace shows that the House is sitting.",
       "The day then begins with three minutes of prayers, read by the Speaker’s Chaplain, with MPs standing to face the benches. Prayers are held in private and are not broadcast.",
     ],
-    beats: [0, 0.3, 2, 3, 4.6, 8, 9.6, 11.85, 13.2].map((at) => ({ at })),
+    beats: [0, 0.3, 2, 3, 4.6, 8, 9.6, 12.8, 14.3].map((at) => ({ at })),
   },
   {
     key: "number", part: "questions", label: "“Number three!”", heard: "“Number three!”", who: "A backbencher", hold: 14,

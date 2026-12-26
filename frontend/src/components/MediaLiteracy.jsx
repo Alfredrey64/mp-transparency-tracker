@@ -64,6 +64,7 @@ const QUIZ_ITEMS = [
 const CODE_REQUIREMENTS = [
   {
     title: "Due impartiality",
+    art: "balance",
     icon: IconScales,
     short: "Give the different sides of a big political argument a fair share of airtime.",
     color: "#2C5F9E",
@@ -72,6 +73,7 @@ const CODE_REQUIREMENTS = [
   },
   {
     title: "Due accuracy",
+    art: "check",
     icon: IconSearch,
     short: "Check the facts, and correct big mistakes.",
     color: "#1F7A6E",
@@ -80,6 +82,7 @@ const CODE_REQUIREMENTS = [
   },
   {
     title: "No politicians as newsreaders or interviewers",
+    art: "desk",
     icon: IconBroadcast,
     short: "A sitting MP can't read the news or interview people on a news show.",
     color: "#A9701F",
@@ -88,6 +91,7 @@ const CODE_REQUIREMENTS = [
   },
   {
     title: "Fairness",
+    art: "reply",
     icon: IconShield,
     short: "If a programme criticises you, you should get the chance to reply.",
     color: "#9A3F55",
@@ -96,6 +100,7 @@ const CODE_REQUIREMENTS = [
   },
   {
     title: "Extra care at elections and referendums",
+    art: "ballot",
     icon: IconBallot,
     short: "During a campaign the rules get stricter.",
     color: "#5E4B8B",

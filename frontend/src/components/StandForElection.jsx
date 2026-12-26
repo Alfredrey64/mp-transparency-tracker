@@ -53,7 +53,7 @@ function CanYou({ role }) {
   return (
     <div className="sf-can">
       <div>
-        <h4>You need all of these</h4>
+        <h3>You need all of these</h3>
         {role.must.map((m) => (
           <label key={m.id} data-on={ticked[m.id] ? "1" : undefined}>
             <input type="checkbox" checked={Boolean(ticked[m.id])} onChange={() => setTicked((t) => ({ ...t, [m.id]: !t[m.id] }))} />
@@ -65,7 +65,7 @@ function CanYou({ role }) {
         </p>
       </div>
       <div className="sf-barred">
-        <h4>Any of these rules you out</h4>
+        <h3>Any of these rules you out</h3>
         <ul>{role.barred.map((b) => <li key={b}>{b}</li>)}</ul>
         <small>There are a few other cases, so read the full rules before you file.</small>
       </div>

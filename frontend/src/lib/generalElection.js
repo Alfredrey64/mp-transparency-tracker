@@ -34,7 +34,7 @@ export function summarise2024(constituencies, replaced = REPLACED_SEAT_WINNERS) 
       turnoutVotes += result.turnout ?? 0;
       winnerVotes += winner.votes;
       if (winner.share < 0.5) underHalf += 1;
-      closest.push({ name: seat.name, party: winner.party, majority: result.majority, runnerUp: result.candidates[1]?.party ?? null });
+      closest.push({ name: seat.name, party: winner.party, majority: result.majority, runnerUp: result.candidates[1]?.party ?? null, mp: seat.mp ?? null });
     } else if (replaced[key]) {
       seats[replaced[key]] = (seats[replaced[key]] ?? 0) + 1;
     } else {

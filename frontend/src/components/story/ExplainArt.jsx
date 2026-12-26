@@ -30,14 +30,38 @@ const REST = Array.from({ length: 40 }, (_, i) => {
   return { x, y };
 }).filter((d) => Math.hypot(d.x - STAGE_X[0], d.y - STAGE_Y[0]) > 22).slice(0, 19);
 
+// The last stage takes longer: the story turns into a ballot paper and goes into the box.
+const funnelTime = (step) => (step === STAGE_X.length - 1 ? 5600 : 2700);
+
+// What happens to the story once it gets to "act": the dot pauses, opens out into a ballot paper, is marked with a cross and drops through the slit in the lid.
+// The paper is cut off at the slit, so it is seen to go into the box and not in front of it. The cross is drawn lines, not a letter.
+function CastVote() {
+  return (
+    <g className="nfn-end">
+      <circle className="nfn-ripple" cx="900" cy="60" r="11" />
+      <path className="nfn-burst" d="M900 28v-12M900 84v12M868 56h-12M932 56h12M877 33l-9-9M923 33l9-9M877 79l-9 9M923 79l9 9" />
+      <g clipPath="url(#nfnSlit)">
+        <g className="nfn-paper">
+          <rect x="884" y="36" width="32" height="40" rx="3" />
+          <path className="nfn-lines" d="M889 45h11M889 56h11M889 67h11" />
+          <path className="nfn-lines" d="M904 41h8v8h-8zM904 52h8v8h-8zM904 63h8v8h-8z" />
+          <path className="nfn-cross" pathLength="1" d="M903 51l10 10M913 51l-10 10" />
+        </g>
+      </g>
+      <g className="nfn-done"><circle cx="900" cy="46" r="17" /><path d="M892 46l6 6 11-12" /></g>
+    </g>
+  );
+}
+
 export function StoryFunnel({ nodes, label }) {
   const [ref, go, box] = useGo(0.25);
   const still = useReducedMotion() || lowData();
-  const st = useStepper(nodes.length, go, still, 2700, box);
+  const st = useStepper(nodes.length, go, still, funnelTime, box);
   const { step } = st;
   // when the story goes back to the start it reappears there instead of flying back across the picture
   const back = st.wrap;
   const shown = still ? 0 : step;
+  const casting = !still && shown === nodes.length - 1;
   return (
     <section ref={ref} className="nfn" data-go={go} data-still={still ? "1" : "0"} data-playing={st.running ? "1" : "0"} style={{ "--n": nodes.length }} aria-label={label}>
       <svg className="nfn-svg" viewBox="0 -38 1000 232" aria-hidden="true">
@@ -46,6 +70,7 @@ export function StoryFunnel({ nodes, label }) {
           <linearGradient id="nfnBand" gradientUnits="userSpaceOnUse" x1="0" x2="1000" y1="0" y2="0">
             {nodes.map((s, j) => <stop key={s.title} offset={STAGE_X[j] / 1000} stopColor={j === 0 ? GREY : s.colour} stopOpacity={j === 0 ? 0.22 : 0.42} />)}
           </linearGradient>
+          <clipPath id="nfnSlit"><rect x="820" y="-40" width="160" height="126" /></clipPath>
         </defs>
         {/* the funnel: wide where events come in, narrow at the newsroom's gate, wider again for the audience */}
         <path className="nfn-band" d="M0 6C160 6 220 52 300 62V108C220 118 160 164 0 164Z" fill="url(#nfnBand)" />
@@ -57,7 +82,12 @@ export function StoryFunnel({ nodes, label }) {
         <g className="nfn-frame"><rect x="470" y="48" width="60" height="74" rx="8" fill="none" strokeWidth="4" /><path d="M482 64h36M482 77h36M482 90h22" strokeWidth="3" strokeLinecap="round" /></g>
         {/* the audience: a person, and the ballot box at the end */}
         <g className="nfn-person"><circle cx="700" cy="70" r="14" /><path d="M672 124c0-18 12-30 28-30s28 12 28 30z" /></g>
-        <g className="nfn-box"><rect x="866" y="82" width="68" height="52" rx="6" /><rect x="886" y="82" width="28" height="7" rx="3" className="nfn-slot" /></g>
+        <g className="nfn-box" data-cast={casting ? "1" : undefined}>
+          <rect x="860" y="92" width="80" height="54" rx="6" />
+          <rect className="nfn-lid" x="850" y="80" width="100" height="14" rx="5" />
+          <rect className="nfn-slit" x="880" y="83.5" width="40" height="5" rx="2.5" />
+          <path className="nfn-mark" d="M889 119l8 8 15-16" />
+        </g>
         {/* the five stages, numbered above the funnel: the number for the stage the story is at lights up, and so do its words below */}
         {nodes.map((s, j) => (
           <g key={s.title} className="nfn-st" data-on={!still && j === step ? "1" : "0"} style={{ "--tc": s.colour }}>
@@ -79,9 +109,10 @@ export function StoryFunnel({ nodes, label }) {
           return <circle key={i} className={flies ? "nfn-rest nfn-fly" : "nfn-rest"} cx={d.x} cy={d.y} r="5.5" style={style} />;
         })}
         {/* the one story that is followed */}
-        <g className="nfn-tok" data-back={back ? "1" : "0"} style={{ transform: `translate(${STAGE_X[shown]}px, ${STAGE_Y[shown]}px)` }}>
+        <g className="nfn-tok" data-back={back ? "1" : "0"} data-cast={casting ? "1" : undefined} style={{ transform: `translate(${STAGE_X[shown]}px, ${STAGE_Y[shown]}px)` }}>
           <circle className="nfn-dot" r="9" style={{ fill: shown >= 2 ? nodes[shown].colour : GREY }} />
         </g>
+        {casting && <CastVote />}
       </svg>
       {/* the two captions again as ordinary text, for narrow screens, where the picture is too small to carry words */}
       <p className="nfn-key" aria-hidden="true"><span><b>{REST.length + 1}</b> things happen</span><span>only a few are covered</span></p>

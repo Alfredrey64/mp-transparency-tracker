@@ -29,7 +29,7 @@ test("the stepper line runs through the middle of its dots", async ({ page }) =>
     const lineMid = b.top + parseFloat(line.top) + parseFloat(line.height) / 2;
     return [...bar.querySelectorAll("button i")].map((i) => { const r = i.getBoundingClientRect(); return Math.abs(r.top + r.height / 2 - lineMid); });
   });
-  expect(m.length).toBe(3);
+  expect(m.length).toBe(4);
   for (const off of m) expect(off).toBeLessThan(1);
 });
 

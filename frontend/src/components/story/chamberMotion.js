@@ -35,3 +35,24 @@ export function aim(tween, to, now, dur = 0, delay = 0, ease = easeInOut) {
   if (tween.to === to) return tween;
   return dur <= 0 ? still(to) : { from: valueAt(tween, now), to, t0: now + delay, dur, ease };
 }
+
+// Going up a flight of stairs a step at a time: the leading foot lifts over the next step and plants, the body follows it up, the other foot joins it, and there is a moment's rest
+// before the next. `u` is how far through the whole climb, 0 to 1; `stops` are the places stood on, the floor first. `legL` and `legR` are how long each leg is drawn, from the hips
+// (0.45 standing), so a raised foot bends its leg; `lean` is the tilt of the body into the climb, in radians.
+const LEG = 0.45;
+const between = (a, b, s) => easeInOut(Math.min(1, Math.max(0, (s - a) / (b - a))));
+const arc = (a, b, s) => (s <= a || s >= b ? 0 : Math.sin((Math.PI * (s - a)) / (b - a)));
+export function climb(u, stops) {
+  const steps = stops.length - 1;
+  const at = Math.min(1, Math.max(0, u)) * steps;
+  const k = Math.min(steps - 1, Math.floor(at));
+  const s = at - k;
+  const [from, to] = [stops[k], stops[k + 1]];
+  const rise = to.y - from.y;
+  const y = from.y + rise * between(0.2, 0.8, s);
+  const x = from.x + (to.x - from.x) * between(0.1, 0.8, s);
+  const lead = from.y + rise * between(0, 0.4, s) + 0.1 * arc(0, 0.4, s);
+  const trail = from.y + rise * between(0.45, 0.85, s) + 0.1 * arc(0.45, 0.85, s);
+  const length = (foot) => Math.min(0.62, Math.max(0.14, LEG - (foot - y)));
+  return { x, y, legR: length(lead), legL: length(trail), lean: 0.09 * Math.sin(Math.PI * Math.min(1, s / 0.85)) ** 2 };
+}

@@ -141,7 +141,8 @@ export default function FrontBench() {
         <div className="fb">
           <Chamber pairs={benches.pairs} sides={sides} hot={hot} setHot={setHot} onPick={pick} />
 
-          <ol className="fb-work" aria-label="What a shadow minister does">
+          <h2 className="sr-only">What a shadow minister does</h2>
+          <ol className="fb-work">
             {WORK.map(([head, text]) => <li key={head}><h3>{head}</h3><p>{text}</p></li>)}
           </ol>
 

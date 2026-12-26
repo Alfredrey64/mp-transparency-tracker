@@ -1,0 +1,41 @@
+/* The 2024 election page: the seats compared with 2019, and the closest results. */
+.gcmp { margin: 14px 0 0; padding: 0; list-style: none; font: 500 14px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.gcmp li { display: grid; grid-template-columns: minmax(0, 168px) minmax(0, 1fr) 96px; align-items: center; gap: 6px 18px; padding: 9px 10px; border-radius: 12px; }
+.gcmp li:nth-child(even) { background: color-mix(in srgb, var(--c-ink) 4%, transparent); }
+.gcmp .gcmp-head { padding-top: 0; font-size: 12.5px; font-weight: 700; color: var(--c-ink-soft); border-bottom: 2px solid var(--c-hairline); border-radius: 0; }
+.gcmp-head > span:nth-child(2) { display: flex; align-items: center; gap: 6px; }
+.gcmp-head i { width: 18px; height: 9px; margin-left: 10px; border-radius: 3px; background: var(--c-ink-soft); }
+.gcmp-head i[data-year="2019"] { margin-left: 0; opacity: 0.35; }
+.gcmp-head > span:last-child { text-align: center; }
+.gcmp-party { display: flex; align-items: center; gap: 9px; min-width: 0; font-weight: 700; }
+.gcmp-party i { flex: none; width: 6px; height: 30px; border-radius: 3px; background: var(--pc); }
+.gcmp-bars { display: grid; gap: 4px; min-width: 0; }
+.gcmp-bars > span { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.gcmp-bars i { flex: none; width: calc((100% - 44px) * var(--w)); min-width: 3px; height: 11px; border-radius: 0 6px 6px 0; background: var(--pc); }
+.gcmp-bars i[data-none] { min-width: 0; }
+.gcmp-bars [data-year="2019"] i { background: color-mix(in srgb, var(--pc) 34%, var(--c-paper-card)); }
+.gcmp-bars b { font: 700 13px/1.3 "Public Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.gcmp-bars [data-year="2019"] b { font-weight: 500; color: var(--c-ink-soft); }
+.gcmp-change { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 8px; border-radius: 999px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.gcmp-change[data-way="up"] { color: color-mix(in srgb, #14603A 68%, var(--c-ink)); background: color-mix(in srgb, #1F9D63 15%, var(--c-paper-card)); }
+.gcmp-change[data-way="down"] { color: color-mix(in srgb, #9E2F27 68%, var(--c-ink)); background: color-mix(in srgb, #D0453A 14%, var(--c-paper-card)); }
+.gcmp-change[data-way="same"] { font-weight: 600; font-size: 12.5px; color: var(--c-ink-soft); }
+.gcmp-change i { border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 7px solid currentColor; }
+.gcmp-change[data-way="down"] i { border-bottom: 0; border-top: 7px solid currentColor; }
+
+.gclose { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+.gclose li { flex: 1 1 160px; max-width: 230px; display: grid; grid-template-rows: auto auto auto 1fr auto; justify-items: center; gap: 4px; padding: 16px 10px 14px; text-align: center; font: 500 13px/1.45 "Public Sans", system-ui, sans-serif; color: var(--c-ink); border: 1px solid var(--c-hairline); border-top: 5px solid var(--pc); border-radius: 18px; background: linear-gradient(180deg, color-mix(in srgb, var(--pc) 10%, var(--c-paper-card)), var(--c-paper-card) 55%); box-shadow: var(--shadow-1); }
+.gclose a { margin-top: 6px; font: 700 16.5px/1.3 "Newsreader", Georgia, serif; color: var(--c-ink); text-underline-offset: 3px; text-wrap: balance; }
+.gclose-mp { color: var(--c-ink-soft); }
+.gclose-gap { align-self: end; display: flex; align-items: baseline; gap: 6px; margin-top: 4px; }
+.gclose-gap b { font: 700 36px/1.3 "Figures", "Newsreader", Georgia, serif; font-variant-numeric: tabular-nums; }
+.gclose-party { font-size: 12.5px; color: var(--c-ink-soft); }
+
+@media (max-width: 560px) {
+  .gcmp li { grid-template-columns: minmax(0, 1fr) auto; }
+  .gcmp .gcmp-head { display: flex; justify-content: center; }
+  .gcmp-head > span:first-child, .gcmp-head > span:last-child { display: none; }
+  .gcmp-party { grid-column: 1; }
+  .gcmp-change { grid-column: 2; grid-row: 1; min-width: 72px; }
+  .gcmp-bars { grid-column: 1 / -1; }
+}
