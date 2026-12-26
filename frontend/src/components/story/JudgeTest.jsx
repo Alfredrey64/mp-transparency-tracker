@@ -254,7 +254,8 @@ export default function JudgeTest({ why }) {
         </div></div>
         <div className="jt-verdict" data-answer={c.answer} aria-live={st.running ? "off" : "polite"}>
           <p className="jt-answer">
-            <svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="44" /><text x="48" y="60.5" textAnchor="middle">{c.answer}</text></svg>
+            <span className="sr-only">{c.answer}. </span>
+            <svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" /><text x="48" y="60.5" textAnchor="middle">{c.answer}</text></svg>
           </p>
           <div>
             <h3>{c.title}</h3>
