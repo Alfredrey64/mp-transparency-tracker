@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-26T11:01:36.031Z",
+  "generatedAt": "2026-12-27T11:08:01.553Z",
   "succeededCount": 73,
-  "totalCount": 73,
+  "totalCount": 74,
   "sources": [
     {
       "label": "Financial interests",
@@ -188,6 +188,10 @@
       "succeeded": true
     },
     {
+      "label": "What the opposition asked and voted on",
+      "succeeded": true
+    },
+    {
       "label": "National Audit Office reports",
       "succeeded": true
     },
@@ -269,7 +273,7 @@
     },
     {
       "label": "Acts of Parliament made law this year (legislation.gov.uk)",
-      "succeeded": true
+      "succeeded": false
     },
     {
       "label": "What each report, instrument and amended clause says it is about (from the authors' own documents)",
