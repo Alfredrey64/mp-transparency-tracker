@@ -24,3 +24,7 @@
   .wd-row { grid-template-columns: minmax(0, 1fr); }
   .wd-cells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* on a phone, neighbouring boxes stretch to one height, so their words are set in the middle rather than left at the top */
+@media (max-width: 700px) {
+  .wd-cell { align-content: center; }
+}

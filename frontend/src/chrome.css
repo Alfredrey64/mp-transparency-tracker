@@ -510,6 +510,7 @@ dialog[open]::backdrop { animation: fade-in 0.15s ease both; }
 @keyframes seg-pop { 0% { transform: scale(0.96); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .seg-btn[aria-selected="true"], .seg-btn[aria-pressed="true"], .seg-btn[aria-selected="true"]::before, .seg-btn[aria-pressed="true"]::before { animation: none; } }
 .seg-sm { flex-wrap: nowrap; }
+.seg-fit { display: inline-flex; }
 .tab-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 /* On a phone the toggles become an even grid, and an odd one out spans the full row, so no row ends on a stray button. */
 @media (max-width: 560px) {
@@ -823,3 +824,7 @@ html:not([data-nav]) #main-content > :not(.page-loading) { animation: page-in 0.
 :where([data-theme="dark"]) .drawer-list .ico { color: color-mix(in srgb, var(--g) 34%, var(--c-ink)); }
 :where([data-theme="dark"]) .dg-entry > ul a[aria-current="page"] { color: color-mix(in srgb, var(--g) 25%, var(--c-ink)); }
 :where([data-theme="dark"]) .feature-icon { color: color-mix(in srgb, var(--f) 32%, var(--c-ink)); }
+/* on a phone, neighbouring boxes stretch to one height, so their words are set in the middle rather than left at the top */
+@media (max-width: 700px) {
+  .stat-tile { display: flex; flex-direction: column; justify-content: center; }
+}

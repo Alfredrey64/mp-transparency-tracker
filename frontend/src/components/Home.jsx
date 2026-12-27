@@ -343,9 +343,9 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
 
         <section aria-labelledby="h-soon" style={{ marginBottom: 44 }}>
           <h2 id="h-soon" style={{ ...panelTitle, fontSize: "clamp(22px, 2.8vw, 28px)", marginBottom: 14, textAlign: "center" }}>Changing soon</h2>
-          {/* each card keeps its height before it arrives, so nothing below moves */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: 12 }}>
-            <Suspense fallback={[1, 2, 3].map((i) => <div key={i} aria-hidden="true" style={{ minHeight: phone ? 290 : 132 }} />)}>
+          {/* the row keeps its height before it arrives, so nothing below moves */}
+          <div style={{ containerType: "inline-size", containerName: "soonrow" }}>
+            <Suspense fallback={<div aria-hidden="true" style={{ minHeight: phone ? 900 : 300 }} />}>
               <NextChanges />
             </Suspense>
           </div>

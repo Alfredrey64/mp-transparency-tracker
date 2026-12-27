@@ -32,6 +32,8 @@
 .nw-outlets { display: flex; flex-wrap: wrap; gap: 8px; }
 .nw-outlets button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 12px; border: 2px solid transparent; background: transparent; cursor: pointer; transition: transform 0.18s ease, border-color 0.18s ease, opacity 0.18s ease; }
 .nw-outlets button:hover { transform: translateY(-3px); }
+.nw-outlets button[data-quiet] { border: 2px dashed var(--c-hairline); }
+.nw-outlets button[data-quiet] .nw-mark { opacity: 0.55; }
 .nw-outlets button[aria-pressed="true"] { border-color: var(--c-brand); background: color-mix(in srgb, var(--c-brand) 14%, transparent); }
 .nw-outlets:has([aria-pressed="true"]) button[aria-pressed="false"] { opacity: 0.45; }
 
@@ -327,7 +329,7 @@ html[data-calm] .nw-art *, html[data-calm] .nw-senate .nw-band, html[data-calm] 
 .nw-stance[data-party]::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #c8102e; }
 .nw-stance[data-party="con"]::before { background: #0a6bc2; }
 .nw-stance[data-flag] { font-weight: 700; color: var(--c-ink); }
-.nw-stance[data-flag]::before { content: "!"; flex: none; display: grid; place-items: center; width: 13px; height: 13px; border-radius: 50%; background: #e6a100; color: #1d1400; font: 800 9px/1 system-ui, sans-serif; }
+.nw-stance[data-flag]::before { content: ""; flex: none; width: 13px; height: 13px; border-radius: 50%; background: linear-gradient(#1d1400, #1d1400) center 2.5px / 2px 5.2px no-repeat, radial-gradient(circle, #1d1400 1.1px, transparent 1.45px) center 8px / 3px 3px no-repeat, #e6a100; }
 .nw-byline { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; min-width: 0; margin: 0 0 4px; line-height: 1.35; }
 .nw-byline b { font-size: 13px; color: var(--c-ink); }
 .nw-byline .nw-when { font-size: 12px; font-weight: 500; color: var(--c-ink-soft); white-space: nowrap; }

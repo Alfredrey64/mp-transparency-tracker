@@ -45,9 +45,10 @@ export default function MoneyFlow({ model = PUBLIC }) {
   const show = (key) => { opener.current = buttons.current[key] ?? null; setHover(null); setOpen(key); };
   const still = useReducedMotion() || lowData() || (typeof document !== "undefined" && document.documentElement.hasAttribute("data-calm"));
   const narrow = width < 640;
-  const size = narrow ? { solid: 340, slot: 48, gap: 4 } : { solid: 520, slot: 40, gap: 6 };
+  const size = narrow ? { solid: 440, slot: 48, gap: 5 } : { solid: 520, slot: 40, gap: 6 };
   const layout = flowLayout(IN.map((s) => s.amountBn), OUT.map((s) => s.amountBn), size);
-  const labelW = narrow ? Math.round(width * 0.31) : Math.min(230, Math.round(width * 0.22));
+  // on a narrow screen the ribbons take the whole width and the words sit on them; elsewhere the words have a column each side
+  const labelW = narrow ? 0 : Math.min(230, Math.round(width * 0.22));
   const bar = narrow ? 4 : 7, core = narrow ? 8 : 12;
   const xl = labelW, xr = width - labelW - bar, xm = Math.round(width / 2 - core / 2);
   const lit = open ?? hover;
@@ -81,7 +82,7 @@ export default function MoneyFlow({ model = PUBLIC }) {
         <span>In: {amount(total)}</span>
         <span>Out: {amount(total)}</span>
       </div>
-      <div ref={ref} className="mfl-stage" style={{ height: layout.height }}>
+      <div ref={ref} className="mfl-stage" data-over={narrow ? "1" : undefined} style={{ height: layout.height }}>
         {width > 0 && (
           <>
             <svg width={width} height={layout.height} viewBox={`0 0 ${width} ${layout.height}`} aria-hidden="true" focusable="false">
@@ -91,7 +92,7 @@ export default function MoneyFlow({ model = PUBLIC }) {
             </svg>
             <ul className="mfl-labels" data-side="in" aria-label="Money in">
               {IN.map((s, i) => (
-                <li key={s.key} data-state={state(s.key)} style={{ top: layout.left[i].y + layout.left[i].h / 2, width: labelW - 8, "--c": s.color }} onPointerEnter={() => setHover(s.key)} onPointerLeave={() => setHover(null)}>
+                <li key={s.key} data-state={state(s.key)} style={{ top: layout.left[i].y + layout.left[i].h / 2, width: narrow ? Math.round(width * 0.43) : labelW - 8, "--c": s.color }} onPointerEnter={() => setHover(s.key)} onPointerLeave={() => setHover(null)}>
                   <button type="button" ref={(el) => { buttons.current[s.key] = el; }} aria-haspopup="dialog" data-open={open === s.key ? "1" : undefined} onClick={() => show(s.key)} onFocus={() => setHover(s.key)} onBlur={() => setHover(null)}>
                     <b>{amount(s.amountBn)}</b> <span>{narrow ? s.short : s.label}</span>
                   </button>
@@ -100,7 +101,7 @@ export default function MoneyFlow({ model = PUBLIC }) {
             </ul>
             <ul className="mfl-labels" data-side="out" aria-label="Money out">
               {OUT.map((s, i) => (
-                <li key={s.key} data-state={state(s.key)} style={{ top: layout.right[i].y + layout.right[i].h / 2, width: labelW - 8, "--c": s.color }}>
+                <li key={s.key} data-state={state(s.key)} style={{ top: layout.right[i].y + layout.right[i].h / 2, width: narrow ? Math.round(width * 0.43) : labelW - 8, "--c": s.color }}>
                   <button type="button" ref={(el) => { buttons.current[s.key] = el; }} aria-haspopup="dialog" data-open={open === s.key ? "1" : undefined} onClick={() => show(s.key)} onPointerEnter={() => setHover(s.key)} onPointerLeave={() => setHover(null)} onFocus={() => setHover(s.key)} onBlur={() => setHover(null)}>
                     <b>{amount(s.amountBn)}</b> <span>{s.shortName ?? s.label}</span>
                   </button>

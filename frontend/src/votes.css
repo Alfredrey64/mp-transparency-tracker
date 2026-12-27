@@ -84,3 +84,7 @@
 @media (max-width: 480px) { .vf-votes li { grid-template-columns: minmax(0, 1fr); } .vf-side { justify-self: start; } }
 [data-theme="dark"] .vf-flag, [data-theme="dark"] .vf-summary { background: linear-gradient(100deg, color-mix(in srgb, #B7791F 22%, var(--c-paper-card)), var(--c-paper-card) 75%); }
 @media (pointer: coarse) { .vf-morechip button { min-height: 44px; padding: 8px 16px; } }
+/* on a phone, neighbouring boxes stretch to one height, so their words are set in the middle rather than left at the top */
+@media (max-width: 700px) {
+  .vf-chips li { display: inline-flex; align-items: center; }
+}

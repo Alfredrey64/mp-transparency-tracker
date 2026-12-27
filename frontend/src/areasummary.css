@@ -44,3 +44,7 @@
 .as-count small { font: 600 12px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .as-hint { margin: 0; font: 400 13px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 @media (prefers-reduced-motion: reduce) { .as-arc, .as-tile, .as-mini-fg, .as-track > i { animation: none; } }
+/* on a phone, neighbouring boxes stretch to one height, so their words are set in the middle rather than left at the top */
+@media (max-width: 700px) {
+  .as-tile { align-content: center; }
+}

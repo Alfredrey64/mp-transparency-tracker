@@ -32,6 +32,14 @@ export function splitChanges(all, today = new Date(), keepDays = 150) {
   return { coming: sorted.filter((c) => c.date > now), done: sorted.filter((c) => c.date <= now && c.date >= oldest).reverse() };
 }
 
+// The days shown being torn off a calendar on the way to a date: today first, then up to three between.
+export function pagesTo(date, today = new Date()) {
+  const from = Date.parse(`${iso(today)}T12:00:00Z`);
+  const days = daysTo(date, today);
+  const count = Math.max(0, Math.min(4, days));
+  return Array.from({ length: count }, (_, i) => new Date(from + Math.floor((days * i) / count) * 86400000).toISOString().slice(0, 10));
+}
+
 export function daysTo(date, today = new Date()) {
   return Math.round((Date.parse(`${date}T12:00:00Z`) - Date.parse(`${iso(today)}T12:00:00Z`)) / 86400000);
 }

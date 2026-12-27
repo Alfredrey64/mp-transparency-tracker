@@ -66,6 +66,7 @@ function StatCard({ value, label, color, index }) {
         borderRadius: 12,
         padding: "14px 16px",
         textAlign: "center",
+        display: "flex", flexDirection: "column", justifyContent: "center",
       }}
     >
       <div style={{ fontFamily: FONT_DISPLAY, fontSize: 26, color: readable(color) }}>{value}</div>

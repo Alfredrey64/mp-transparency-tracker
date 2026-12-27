@@ -24,6 +24,7 @@ import { changeFindings, govPath } from "./coming-changes-lib.mjs";
 import { CHANGES } from "../src/data/comingChanges.js";
 import { yearlyOnsEditions, pinnedOnsFiles, newestOnsEdition, hbaiEndYear, pinnedHbaiSlug, newestHbaiSlug, pinnedSipriYear, newestSipriYear, editionFinding, citedStatistics, laterEdition } from "./source-editions-lib.mjs";
 import { fetchFeeds, silentFeeds } from "../src/lib/newsFeeds.js";
+import { outletDrift } from "./outlet-drift.mjs";
 import { BUDGET_SHOWN, datedState } from "../src/lib/dated.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -295,6 +296,7 @@ const editions = process.argv.includes("--no-links") ? [] : await newEditions();
 const changesList = process.argv.includes("--no-links") ? [] : await comingChanges();
 
 const quietFeeds = process.argv.includes("--no-links") ? [] : silentFeeds(await fetchFeeds(fetch, 20000));
+const outletChanges = process.argv.includes("--no-links") ? [] : await outletDrift();
 
 const budget = datedState({ shown: BUDGET_SHOWN, latest: JSON.parse(read("latestBudget.json")), today: now.toISOString().slice(0, 10) }).newer;
 const overtaken = budget ? [{ name: "The Budget pictures", problem: `${budget.name} (${budget.date}) is newer than the Budget they were drawn for, so visitors now see them folded away: redraw howBudgetWorks.jsx, BudgetHome and publicSpending.js, then move BUDGET_SHOWN in src/lib/dated.js` }] : [];
@@ -312,6 +314,7 @@ const { text, total } = report([
   ["Labels and categories to check", sortingList],
   ["Pictures overtaken by a newer Budget", overtaken],
   ["Headline feeds on In the news that have gone quiet", quietFeeds],
+  ["Editors and bosses on In the news that may have changed", outletChanges],
   ["Source links that have gone", brokenLinks(links)],
 ]);
 console.log(text);

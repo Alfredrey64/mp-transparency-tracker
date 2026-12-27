@@ -16,6 +16,17 @@ export const SOURCES = [
   { key: "cityam", name: "City AM", url: "https://www.cityam.com/category/politics/feed/", home: "https://www.cityam.com/category/politics/" },
   { key: "scotsman", name: "The Scotsman", url: "https://www.scotsman.com/news/politics/rss", home: "https://www.scotsman.com/news/politics" },
   { key: "newsletter", name: "News Letter (Belfast)", url: "https://www.newsletter.co.uk/news/politics/rss", home: "https://www.newsletter.co.uk/news/politics" },
+  { key: "c4", name: "Channel 4 News", url: "https://www.channel4.com/news/politics/feed", home: "https://www.channel4.com/news/politics" },
+  { key: "stv", name: "STV News", url: "https://news.stv.tv/section/politics/feed", home: "https://news.stv.tv/section/politics" },
+  { key: "ft", name: "Financial Times", url: "https://www.ft.com/uk-politics?format=rss", home: "https://www.ft.com/uk-politics" },
+  { key: "herald", name: "The Herald (Glasgow)", url: "https://www.heraldscotland.com/politics/rss/", home: "https://www.heraldscotland.com/politics/" },
+  { key: "national", name: "The National (Scotland)", url: "https://www.thenational.scot/politics/rss/", home: "https://www.thenational.scot/politics/" },
+  { key: "beltel", name: "Belfast Telegraph", url: "https://www.belfasttelegraph.co.uk/news/politics/rss/", home: "https://www.belfasttelegraph.co.uk/news/politics/" },
+  { key: "walesonline", name: "WalesOnline", url: "https://www.walesonline.co.uk/news/politics/?service=rss", home: "https://www.walesonline.co.uk/news/politics/" },
+  { key: "conhome", name: "ConservativeHome", url: "https://conservativehome.com/feed/", home: "https://conservativehome.com/" },
+  { key: "libdemvoice", name: "Liberal Democrat Voice", url: "https://www.libdemvoice.org/feed", home: "https://www.libdemvoice.org/" },
+  { key: "guido", name: "Guido Fawkes", url: "https://order-order.com/feed/", home: "https://order-order.com/" },
+  { key: "novara", name: "Novara Media", url: "https://novaramedia.com/feed/", home: "https://novaramedia.com/" },
   { key: "politicshome", name: "PoliticsHome", url: "https://www.politicshome.com/news/rss", home: "https://www.politicshome.com/" },
   { key: "politicscouk", name: "politics.co.uk", url: "https://www.politics.co.uk/feed/", home: "https://www.politics.co.uk/" },
   { key: "fullfact", name: "Full Fact (fact checks)", url: "https://fullfact.org/feed/all/", home: "https://fullfact.org/" },
@@ -77,7 +88,7 @@ export function cluster(items) {
 
 const HOURS = 3600e3;
 // What the page shows: the stories of the last two days, from whatever feeds answered. `fetched` is a map of source key to feed text.
-export function headlines(fetched, now = Date.now(), { perSource = 25, keep = 80 } = {}) {
+export function headlines(fetched, now = Date.now(), { perSource = 25, keep = 150 } = {}) {
   const items = [];
   const answered = [];
   for (const s of SOURCES) {

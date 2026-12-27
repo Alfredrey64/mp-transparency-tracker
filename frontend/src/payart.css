@@ -182,3 +182,7 @@ html[data-calm] .pw-board *, html[data-calm] .pw-ladder *, html[data-calm] .pw-s
 
 /* The tallest bar's figure: lightened in the dark theme so the blue reads on the dark label behind it. */
 :where([data-theme="dark"]) .pw-acol.most b { color: color-mix(in srgb, #2C7DA0 40%, var(--c-ink)); }
+/* on a phone, neighbouring boxes stretch to one height, so their words are set in the middle rather than left at the top */
+@media (max-width: 700px) {
+  .pw-slip-out div { align-content: center; }
+}

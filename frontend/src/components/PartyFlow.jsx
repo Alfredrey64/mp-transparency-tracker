@@ -119,8 +119,9 @@ export default function PartyFlow({ rows, to, colourOf }) {
   if (flow.total <= 0) return null;
 
   const narrow = width < 640;
-  const layout = flowNodes(flow, narrow ? { solid: 300, slot: 50, gap: 6 } : { solid: 420, slot: 46, gap: 10 });
-  const labelW = narrow ? Math.round(width * 0.31) : Math.min(230, Math.round(width * 0.22));
+  const layout = flowNodes(flow, narrow ? { solid: 400, slot: 50, gap: 8 } : { solid: 420, slot: 46, gap: 10 });
+  // on a narrow screen the ribbons take the whole width and the words sit on them
+  const labelW = narrow ? 0 : Math.min(230, Math.round(width * 0.22));
   const bar = narrow ? 5 : 9;
   const x0 = labelW + bar, x1 = width - labelW - bar;
   const amount = (n) => (unit === "pence" ? pence(n / flow.total) : shortMoney(n));
@@ -187,7 +188,7 @@ export default function PartyFlow({ rows, to, colourOf }) {
       {nodes.map((n) => {
         const at = { [keyName]: n.key };
         return (
-          <li key={n.key} data-state={state(at)} style={{ top: n.y + n.h / 2, width: labelW - 8, "--c": keyName === "party" ? colour(n.key) : "#5B6577" }}>
+          <li key={n.key} data-state={state(at)} style={{ top: n.y + n.h / 2, width: narrow ? Math.round(width * 0.4) : labelW - 8, "--c": keyName === "party" ? colour(n.key) : "#5B6577" }}>
             <button type="button" aria-haspopup="dialog" data-open={same(open, at) ? "1" : undefined} onClick={(e) => show(at, e.currentTarget)}
               onPointerEnter={() => setHover(at)} onPointerLeave={() => setHover(null)} onFocus={() => setHover(at)} onBlur={() => setHover(null)}>
               <b>{amount(n.total)}</b> <span>{text(n)}</span>
@@ -208,7 +209,7 @@ export default function PartyFlow({ rows, to, colourOf }) {
         {UNITS.map(([key, label]) => <button key={key} type="button" aria-pressed={unit === key} onClick={() => setUnit(key)}>{label}</button>)}
       </div>
       <div className="mfl-totals"><span>Given by</span><span>Received by</span></div>
-      <div ref={ref} className="mfl-stage" style={{ height: layout.height }}>
+      <div ref={ref} className="mfl-stage" data-over={narrow ? "1" : undefined} style={{ height: layout.height }}>
         {width > 0 && (
           <>
             <svg width={width} height={layout.height} viewBox={`0 0 ${width} ${layout.height}`} aria-hidden="true" focusable="false">

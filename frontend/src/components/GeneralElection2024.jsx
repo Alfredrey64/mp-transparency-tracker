@@ -237,7 +237,7 @@ export default function GeneralElection2024() {
                 [view.lead.seats, "", `seats for ${view.lead.party}`, view.leadColour],
                 [Math.round(turnoutPct()), "%", "of voters turned out", "#0E9AA7"],
               ].map(([n, suffix, label, c]) => (
-                <div key={label} style={{ padding: "12px 14px", borderRadius: 14, background: COLORS.paper, border: `1px solid ${COLORS.hairline}`, borderLeft: `4px solid ${c}` }}>
+                <div key={label} style={{ padding: "12px 14px", borderRadius: 14, background: COLORS.paper, border: `1px solid ${COLORS.hairline}`, borderLeft: `4px solid ${c}`, display: "grid", alignContent: "center" }}>
                   <div style={{ ...numeric, fontSize: 28, fontWeight: 600, color: COLORS.ink, letterSpacing: "-0.02em" }}><CountUp value={n} suffix={suffix} /></div>
                   <div style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft, marginTop: 2 }}>{label}</div>
                 </div>

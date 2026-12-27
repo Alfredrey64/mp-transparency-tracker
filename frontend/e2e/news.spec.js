@@ -45,6 +45,12 @@ test("an MP named in a headline has their picture beside it, and a logo narrows 
   await expect(page.locator("ul.nw-list > li", { hasText: "waiting times" }).locator(".nw-people")).toHaveCount(0);
   await page.locator(".nw-outlets").getByRole("button", { name: /Guardian/ }).click();
   await expect(page.locator("ul.nw-list > li")).toHaveCount(1);
+  await expect(page.locator(".gk")).toContainText("Scott Trust");
+  // an outlet with nothing new can still be picked and got to know
+  await expect(page.locator(".nw-outlets button")).toHaveCount(28);
+  await page.locator(".nw-outlets").getByRole("button", { name: /^GB News, nothing/ }).click();
+  await expect(page.locator(".gk")).toContainText("On the record");
+  await expect(page.getByText("Nothing from GB News in the last two days")).toBeVisible();
 });
 
 test("keeps the last headlines it read when the service stops answering", async ({ page }) => {
@@ -89,7 +95,7 @@ test("says so, and points to the outlets, when the headlines cannot be loaded", 
   await page.route("**/api/news", (r) => r.fulfill({ status: 502, json: { error: "x" } }));
   await page.goto("/news");
   await expect(page.getByRole("heading", { name: "The headlines can’t be loaded just now" })).toBeVisible();
-  await expect(page.locator(".nw-empty li")).toHaveCount(17);
+  await expect(page.locator(".nw-empty li")).toHaveCount(28);
   await page.goto("/news/proposals");
   await expect(page.locator(".nw-plan")).toHaveCount(9);
 });

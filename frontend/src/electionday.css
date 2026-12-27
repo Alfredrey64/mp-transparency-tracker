@@ -117,3 +117,7 @@
 @media (prefers-reduced-motion: reduce) {
   .ed-road::after, .ed-run i, .ed-dots i, .ed-shown, .ed-ink path { animation: none; }
 }
+/* on a phone, neighbouring boxes stretch to one height, so their words are set in the middle rather than left at the top */
+@media (max-width: 700px) {
+  .ed-list summary { display: inline-flex; align-items: center; justify-content: center; }
+}

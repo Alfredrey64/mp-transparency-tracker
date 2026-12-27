@@ -1,0 +1,24 @@
+/* "Get to know" box for one outlet (GetToKnow.jsx). */
+.gk { --gk: var(--c-brand); margin: 0 0 18px; padding: clamp(16px, 2.6vw, 24px); border-radius: 22px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-top: 5px solid var(--gk); box-shadow: var(--shadow-1); animation: gk-in 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.gk[data-flag] { --gk: #C98A00; }
+.gk-head { display: flex; align-items: center; gap: 14px; }
+.gk-head h3 { margin: 0; font: 700 clamp(20px, 2.6vw, 26px)/1.2 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
+.gk-head p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 4px 0 0; }
+.gk-since { font: 600 13px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.gk-history { margin: 14px 0 0; font: 500 16px/1.55 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.gk-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; margin: 16px 0 0; }
+.gk-facts div { padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--gk) 7%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--gk) 22%, var(--c-hairline)); }
+.gk-facts dt { display: flex; align-items: center; gap: 7px; font: 700 13px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.gk-facts dd { margin: 6px 0 0; font: 600 14.5px/1.45 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.gk-stance { margin: 14px 0 0; font: 400 14px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.gk-record { margin: 14px 0 0; padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, #B42318 6%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, #B42318 24%, var(--c-hairline)); }
+.gk-record[data-clear] { background: var(--c-paper-sunk); border-color: var(--c-hairline); }
+.gk-record h4 { margin: 0; font: 700 14px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.gk-record ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.gk-record li { position: relative; padding-left: 16px; font: 500 14px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.gk-record li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 7px; height: 7px; border-radius: 50%; background: #B42318; }
+.gk-record p { margin: 6px 0 0; font: 400 13.5px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.gk-from { margin: 12px 0 0; font: 400 12.5px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.gk-from a { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }
+@keyframes gk-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .gk { animation: none; } }

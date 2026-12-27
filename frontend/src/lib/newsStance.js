@@ -5,6 +5,8 @@ const PG = { name: "Press Gazette, 2024 election endorsements", url: "https://pr
 const OFCOM = { name: "Ofcom Broadcasting Code, Section 5: due impartiality", url: "https://www.ofcom.org.uk/tv-radio-and-on-demand/broadcast-standards/broadcast-code" };
 const GBN = { name: "Wikipedia: GB News", url: "https://en.wikipedia.org/wiki/GB_News" };
 
+const wikiOf = (title, page) => ({ name: `Wikipedia: ${title}`, url: `https://en.wikipedia.org/wiki/${page}` });
+
 const backed = (party, key) => ({ tag: `Backed ${party} in 2024`, party: key, note: `A newspaper, so free to take sides. It backed ${party === "Conservatives" ? "the Conservatives" : party} at the 2024 general election.`, sources: [PG] });
 const broadcaster = (tag, note) => ({ tag, note, sources: [OFCOM] });
 
@@ -22,6 +24,17 @@ export const STANCE = {
   cityam: { tag: "Backed no party", note: "A business newspaper. In 2024 it backed no party, though it argued against the Conservatives.", sources: [PG] },
   scotsman: { tag: "Newspaper, Edinburgh", note: "A Scottish daily newspaper.", sources: [] },
   newsletter: { tag: "Newspaper, Belfast", note: "A Northern Irish daily newspaper.", sources: [] },
+  c4: broadcaster("Broadcaster", "Publicly owned, paid for mainly by advertising, and required by law to be duly impartial."),
+  stv: broadcaster("Broadcaster, Scotland", "A Scottish broadcaster, required by law to be duly impartial."),
+  ft: backed("Labour", "lab"),
+  herald: { tag: "Newspaper, Glasgow", note: "A Scottish daily newspaper.", sources: [] },
+  national: { tag: "Backs independence", note: "A newspaper, so free to take sides. It openly supports Scottish independence.", sources: [wikiOf("The National (Scotland)", "The_National_(Scotland)")] },
+  beltel: { tag: "Newspaper, Belfast", note: "A Northern Irish daily newspaper.", sources: [] },
+  walesonline: { tag: "News site, Wales", note: "Covers Welsh news and politics.", sources: [] },
+  conhome: { tag: "Supports Conservatives", flag: true, note: "A party-supporting website: independent of the Conservative Party, but on its side.", sources: [wikiOf("ConservativeHome", "ConservativeHome")] },
+  libdemvoice: { tag: "Lib Dem members’ site", flag: true, note: "A blog run by Liberal Democrat members, so it writes from inside the party.", sources: [wikiOf("Liberal Democrat Voice", "Liberal_Democrat_Voice")] },
+  guido: { tag: "Right-wing site", flag: true, note: "A political website written from the right, mixing news, comment and gossip.", sources: [wikiOf("Guido Fawkes", "Guido_Fawkes")] },
+  novara: { tag: "Left-wing outlet", flag: true, note: "A media organisation that describes itself as left-wing.", sources: [wikiOf("Novara Media", "Novara_Media")] },
   politicshome: { tag: "Politics news site", note: "Reports mainly for people who work in and around Westminster.", sources: [] },
   politicscouk: { tag: "Politics news site", note: "An online politics news site.", sources: [] },
   fullfact: { tag: "Fact checker", note: "A charity that checks claims made in public life.", sources: [] },

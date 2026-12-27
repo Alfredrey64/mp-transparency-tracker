@@ -141,6 +141,7 @@ export const BY_HAND = [
   { hand: "party-positions", ...row("What each party's manifesto promised", ["Party manifestos and the Commons Library", "https://commonslibrary.parliament.uk/"]) },
   { hand: "pledge-selection", ...row("The pledges picked out for tracking", ["Full Fact", "https://fullfact.org/government-tracker/"]) },
   { hand: "news-outlets", ...row("The label on each news outlet, on In the news", ["Press Gazette, Ofcom and others, linked on the page", "https://pressgazette.co.uk/publishers/nationals/general-election-2024-press-endorsements/"]) },
+  { hand: "outlet-profiles", ...row("Each news outlet’s history, owner, editor and findings against it, on In the news", ["Wikipedia and others, linked in each box", "https://en.wikipedia.org/"]) },
   { hand: "news-proposals", ...row("The ten-year plan’s proposals, on In the news", ["GOV.UK", "https://www.gov.uk/government/publications/hope-for-britain"]) },
   { hand: "watching-commons", ...row("Commons customs on Watching Parliament", ["GOV.UK: Guide to Parliamentary Work and others", "https://www.gov.uk/government/publications/guide-to-parliamentary-work"]) },
   { hand: "agenda-power", ...row("Who decides what Parliament debates", ["UK Parliament guides", "https://www.parliament.uk/"]) },

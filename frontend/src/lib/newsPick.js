@@ -3,7 +3,7 @@ import { STANCE } from "./newsStance";
 
 export const LEAD_OUTLET = "bbc";
 // How many stories that no other outlet is carrying one outlet may add.
-export const OWN = 7;
+export const OWN = 5;
 export const OWN_FLAGGED = 3;
 export const OWN_LEAD = 25;
 

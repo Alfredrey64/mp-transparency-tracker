@@ -1001,7 +1001,7 @@
 }
 @media (max-width: 640px) {
   .na-case-list > li { grid-template-columns: minmax(0, 1fr); }
-  .na-case-badge { grid-auto-flow: column; justify-content: start; justify-items: start; align-content: center; gap: 12px; padding: 12px 16px; text-align: left; }
+  .na-case-badge { grid-auto-flow: column; justify-content: start; justify-items: start; align-content: center; align-items: center; gap: 12px; padding: 12px 16px; text-align: left; }
   .na-case-badge svg { width: 36px; height: 36px; }
   .na-case-main { padding: 14px 16px 12px; }
   .na-took { grid-template-columns: 96px minmax(0, 1fr); }
@@ -1727,4 +1727,8 @@ html[data-calm] .st-rich li, html[data-calm] .st-rich .st-card-icon { transition
   .rb-filter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .rb-filter button { width: 100%; height: 100%; min-width: 0; justify-content: center; text-align: center; border-radius: 12px; line-height: 1.25; padding-left: 8px; padding-right: 8px; }
   .rb-filter > button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* on a phone, neighbouring boxes stretch to one height, so their words are set in the middle rather than left at the top */
+@media (max-width: 700px) {
+  .st-tile { align-content: center; }
 }

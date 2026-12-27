@@ -16,7 +16,7 @@ export function Segmented({ label, value, options, onChange, accent = COLORS.ink
     requestAnimationFrame(() => e.currentTarget.parentElement?.querySelector('[aria-checked="true"]')?.focus());
   };
   return (
-    <div role="radiogroup" aria-label={label} className="seg" style={{ display: "inline-flex", flexWrap: "wrap", maxWidth: "100%", gap: 2, padding: 3, border: `1px solid ${COLORS.hairline}`, borderRadius: 14, background: COLORS.paper }}>
+    <div role="radiogroup" aria-label={label} className="seg seg-fit" style={{ flexWrap: "wrap", maxWidth: "100%", gap: 2, padding: 3, border: `1px solid ${COLORS.hairline}`, borderRadius: 14, background: COLORS.paper }}>
       {options.map((o) => {
         const on = o.id === value;
         return (

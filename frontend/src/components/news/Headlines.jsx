@@ -7,6 +7,7 @@ import { Byline, Out, OutletMark, People, Stance } from "./bits";
 import { arrange, LEAD_OUTLET, OWN, OWN_FLAGGED } from "../../lib/newsPick";
 import { STANCE } from "../../lib/newsStance";
 import Desks from "./Desks";
+import GetToKnow from "./GetToKnow";
 import { ago, NAMES } from "./words";
 
 // The headlines: the stories carried in the most places set out large, then everything else by subject or newest first. An outlet's logo can be pressed to read only that outlet.
@@ -101,11 +102,15 @@ export default function Headlines({ news, people }) {
         <p className="nw-status">
           {news.failed
             ? <><b>The live read failed just now.</b> These are the headlines read {ago(news.data.at)}. </>
-            : <>Read from {answered.length} of {SOURCES.length} outlets {ago(news.data.at)}. Press a logo to read just that one. </>}
+            : <>Read from {answered.length} of {SOURCES.length} outlets {ago(news.data.at)}. Press a logo to read just that one and get to know it. A dashed logo has posted nothing in the last two days. </>}
           <button type="button" className="nw-link" onClick={news.again}>Check again</button>
         </p>
         <div className="nw-outlets" role="group" aria-label="Read one outlet">
-          {answered.map((k) => <button key={k} type="button" aria-pressed={outlet === k} aria-label={NAMES[k]} title={NAMES[k]} onClick={() => pick(outlet === k ? null : k)}><OutletMark source={k} size={34} /></button>)}
+          {/* every outlet, so each one can be got to know, including one with nothing new just now */}
+          {SOURCES.map(({ key: k }) => {
+            const label = answered.includes(k) ? NAMES[k] : `${NAMES[k]}, nothing in the last two days`;
+            return <button key={k} type="button" data-quiet={answered.includes(k) ? undefined : "1"} aria-pressed={outlet === k} aria-label={label} title={label} onClick={() => pick(outlet === k ? null : k)}><OutletMark source={k} size={34} /></button>;
+          })}
         </div>
       </div>
       <div className="nw-subjects" role="group" aria-label="Show headlines about">
@@ -124,7 +129,7 @@ export default function Headlines({ news, people }) {
       )}
 
       <div className="nw-restbar">
-        <h2 className="nw-h">{outlet ? `${NAMES[outlet]}, newest first` : big.length ? "Everything else" : "The headlines"}</h2>
+        <h2 className="nw-h">{outlet ? (rest.length ? `${NAMES[outlet]}, newest first` : NAMES[outlet]) : big.length ? "Everything else" : "The headlines"}</h2>
         {!outlet && (
           <div className="nw-switch nw-order" role="group" aria-label="Arrange the headlines">
             <button type="button" aria-pressed={order === "subject"} onClick={() => setOrder("subject")}>By subject</button>
@@ -133,7 +138,10 @@ export default function Headlines({ news, people }) {
         )}
       </div>
       {outlet && <p className="nw-intro"><button type="button" className="nw-link" onClick={() => pick(null)}>Back to every outlet</button></p>}
-      {rest.length === 0 && <p className="nw-intro">No headlines on that subject here.</p>}
+      {outlet && <GetToKnow source={outlet} />}
+      {rest.length === 0 && (outlet && !answered.includes(outlet)
+        ? <p className="nw-intro">Nothing from {NAMES[outlet]} in the last two days, or its feed could not be read just now. <Out href={SOURCES.find((s) => s.key === outlet).home}>Go to its own site</Out></p>
+        : <p className="nw-intro">No headlines on that subject here.</p>)}
       {!outlet && order === "subject" ? <Desks stories={rest} people={people.about} /> : (
         <>
           <ul className="nw-list nw-cards">

@@ -75,3 +75,7 @@
 @media (max-width: 430px) { .mr-squares { grid-template-columns: repeat(10, minmax(0, 1fr)); max-width: 250px; } }
 html[data-calm] .mr * { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .mr * { animation: none !important; transition: none !important; } }
+/* on a phone, neighbouring boxes stretch to one height, so their words are set in the middle rather than left at the top */
+@media (max-width: 700px) {
+  .mr-says p { display: grid; align-content: center; }
+}

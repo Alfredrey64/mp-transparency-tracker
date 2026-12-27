@@ -232,3 +232,8 @@ html[data-calm] .fla-r-tile, html[data-calm] .fla-r-tok { transition: none; }
 :where([data-theme="dark"]) .fla-w-card b { color: color-mix(in srgb, var(--tc) 32%, var(--c-ink)); }
 :where([data-theme="dark"]) .fla-g-hd b { color: color-mix(in srgb, var(--tc) 32%, var(--c-ink)); }
 :where([data-theme="dark"]) .fla-g-duty b { color: color-mix(in srgb, var(--tc) 32%, var(--c-ink)); }
+/* on a phone, neighbouring boxes stretch to one height, so their words are set in the middle rather than left at the top */
+@media (max-width: 700px) {
+  .fla-w-stage { justify-content: flex-start; padding-block: 16px; }
+  .fla-w-lens { bottom: -24px; }
+}

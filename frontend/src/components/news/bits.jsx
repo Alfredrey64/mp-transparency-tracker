@@ -3,7 +3,10 @@ import { STANCE } from "../../lib/newsStance";
 import Portrait from "../Portrait";
 import { NAMES, WITH_ICON } from "./words";
 
-const LETTERS = { sky: ["SKY", "#0f2c63"], scotsman: ["TS", "#1f4b7a"], newsletter: ["NL", "#7a1f2b"] };
+const LETTERS = {
+  sky: ["SKY", "#0f2c63"], scotsman: ["TS", "#1f4b7a"], newsletter: ["NL", "#7a1f2b"], c4: ["C4", "#111111"], stv: ["STV", "#0a1f8f"], ft: ["FT", "#8a3b12"], herald: ["HE", "#5b2a86"],
+  national: ["TN", "#0b5fa5"], beltel: ["BT", "#14532d"], walesonline: ["WO", "#a4161a"], conhome: ["CH", "#0a5ea8"], libdemvoice: ["LV", "#9a5b00"], guido: ["GF", "#3f3f46"], novara: ["NM", "#b3261e"],
+};
 
 // A small square logo for an outlet. Decorative: its name is always written beside it or given by the button it is in.
 export function OutletMark({ source, size = 22 }) {
