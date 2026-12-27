@@ -69,6 +69,8 @@
 
 @media (max-width: 760px) {
   .mym-body { grid-template-columns: minmax(0, 1fr); }
+  /* under the area's name: at the foot of the map it sat beneath the floating "On this page" button */
+  .mym-back { top: 64px; bottom: auto; }
   /* one column: the map, the mayor's card, the council opened from it, then the list */
   .mym-side { display: contents; }
   .mym-card { order: 1; }

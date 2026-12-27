@@ -43,3 +43,9 @@ export function dotRadius(dots) {
   const between = arcs.length > 1 ? arcs[1] - arcs[0] : along;
   return Math.min(along, between) * 0.41;
 }
+
+// The drawing's frame, for an outer arc of radius R: a margin wide enough for the dots at both ends and along the bottom, whose size grows as seats get fewer.
+export function hemicycleBox(dots, R) {
+  const pad = Math.max(4, Math.ceil(dotRadius(dots) * R + 1));
+  return { x: -R - pad, y: -R - pad, width: 2 * (R + pad), height: R + 2 * pad };
+}

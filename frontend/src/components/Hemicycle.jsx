@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { COLORS, FONT_BODY, numeric } from "../theme";
-import { dotRadius, hemicycleDots } from "../lib/hemicycle";
+import { dotRadius, hemicycleBox, hemicycleDots } from "../lib/hemicycle";
 
 // A half-circle of dots, one dot for each seat in the Commons, grouped by party from left to right. It is a picture of the balance of
 // power, not a seating plan. The dots arrive in a sweep from left to right. `parties` is [{ key, colour, count, name }] in the order they
@@ -12,6 +12,7 @@ export default function Hemicycle({ parties, label, width = 720, replayKey = "" 
   const [active, setActive] = useState(null);
   const R = 100;
   const size = useMemo(() => dotRadius(dots) * R, [dots]);
+  const box = useMemo(() => hemicycleBox(dots, R), [dots]);
 
   const owners = useMemo(() => parties.flatMap((p) => Array.from({ length: p.count }, () => p.key)), [parties]);
   const colours = useMemo(() => Object.fromEntries(parties.map((p) => [p.key, p.colour])), [parties]);
@@ -19,7 +20,7 @@ export default function Hemicycle({ parties, label, width = 720, replayKey = "" 
 
   return (
     <figure style={{ margin: 0 }}>
-      <svg key={`${replayKey}${sweep}${total}`} role="img" aria-label={label} viewBox={`${-R - 4} ${-R - 4} ${2 * R + 8} ${R + 12}`} style={{ width: "100%", maxWidth: width, height: "auto", display: "block", margin: "0 auto" }}>
+      <svg key={`${replayKey}${sweep}${total}`} role="img" aria-label={label} viewBox={`${box.x} ${box.y} ${box.width} ${box.height}`} style={{ width: "100%", maxWidth: width, height: "auto", display: "block", margin: "0 auto" }}>
         {dots.map((d, i) => (
           <circle
             key={i}
