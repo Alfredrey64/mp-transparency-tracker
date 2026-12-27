@@ -42,7 +42,7 @@ function MoneyField({ id, text, onChange, hint }) {
 
 function Presets({ values, current, onPick, format = money }) {
   return (
-    <div role="group" aria-label="Quick picks" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 10 }}>
+    <div role="group" aria-label="Quick picks" className="chipgrid chip-3" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 10 }}>
       {values.map((v) => (
         <button
           key={v} type="button" aria-pressed={current === v} onClick={() => onPick(v)}

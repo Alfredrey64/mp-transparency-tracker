@@ -655,7 +655,7 @@ export default function VotingRecords({ initialMp = null, initialBill = null, in
           <AiNote style={{ marginTop: 6 }} />
         </div>
 
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 18 }}>
+        <div className="chipgrid chip-lead" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 18 }}>
           <FilterPill active={billCategory === "All" || (bills.length > 0 && !categoryHasBills)} color={COLORS.ink} onClick={() => withScrollPreserved(() => setBillCategory("All"))}>
             All ({bills.length})
           </FilterPill>

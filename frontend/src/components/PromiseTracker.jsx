@@ -218,7 +218,7 @@ export default function PromiseTracker() {
       </div>
 
       {/* Filter by status */}
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 22 }}>
+      <div className="chipgrid chip-lead" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 22 }}>
         <FilterPill active={activeFilter === "all"} color={COLORS.ink} onClick={() => withScrollPreserved(() => setActiveFilter("all"))}>
           All categories
         </FilterPill>

@@ -44,7 +44,7 @@ export default function InequalityPoverty() {
         lead={`Share of people in relative low income, ${financialYear(years[0])} to ${financialYear(yr)}.`}
         sources={[SOURCES.hbai]}
       >
-        <div role="group" aria-label="Chart options" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>
+        <div role="group" aria-label="Chart options" className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>
           <button type="button" aria-pressed={basis === "ahc"} onClick={() => setBasis("ahc")} style={pillStyle(basis === "ahc")}>After housing costs</button>
           <button type="button" aria-pressed={basis === "bhc"} onClick={() => setBasis("bhc")} style={pillStyle(basis === "bhc")}>Before housing costs</button>
           <button type="button" aria-pressed={governments} onClick={() => setGovernments((v) => !v)} style={pillStyle(governments)}>Show who was in government</button>

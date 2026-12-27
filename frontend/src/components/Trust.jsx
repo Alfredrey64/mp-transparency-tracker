@@ -134,7 +134,7 @@ function Compare() {
   const countries = rows.filter((x) => !x.avg);
   return (
     <Panel id="h-tt-compare" title="How the UK compares" lead={`${m.blurb} Countries are in order, highest first, in the 2023 survey. The OECD average is shown for reference.`} sources={[SOURCES.oecd]}>
-      <div role="group" aria-label="Institution" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
+      <div role="group" aria-label="Institution" className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
         {INSTITUTION_KEYS.map((k) => <button key={k} type="button" aria-pressed={k === key} onClick={() => setKey(k)} style={pillStyle(k === key)}>{INSTITUTIONS[k].label}</button>)}
       </div>
       <BarRows

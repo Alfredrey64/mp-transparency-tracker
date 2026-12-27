@@ -43,7 +43,7 @@ export default function RegionalExplorer({ id, title, intro, categories, accent,
       {!cat && <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft }}>Loading…</p>}
       {cat && group && (
         <>
-          <div role="radiogroup" aria-label="Kind of fact" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          <div role="radiogroup" aria-label="Kind of fact" className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
             {categories.map((c) => (
               <button key={c.id} type="button" role="radio" aria-checked={cat.id === c.id} className="ons-chip" onClick={() => setCatId(c.id)}
                 style={{ ...pillStyle(cat.id === c.id), background: cat.id === c.id ? solid(accent) : "transparent", borderColor: cat.id === c.id ? solid(accent) : COLORS.hairline, color: cat.id === c.id ? "#fff" : COLORS.inkSoft }}>
@@ -53,7 +53,7 @@ export default function RegionalExplorer({ id, title, intro, categories, accent,
           </div>
           <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "12px 0 10px", maxWidth: TEXT_WIDTH }}>{cat.blurb}</p>
           {cat.groups.length > 1 && (
-            <div role="radiogroup" aria-label="Group" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+            <div role="radiogroup" aria-label="Group" className="chipgrid chip-lead" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
               {cat.groups.map((g) => (
                 <button key={g.id} type="button" role="radio" aria-checked={group.id === g.id} className="ons-chip" onClick={() => setGroupIds((cur) => ({ ...cur, [cat.id]: g.id }))} style={pillStyle(group.id === g.id)}>
                   {g.label}

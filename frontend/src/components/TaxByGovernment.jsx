@@ -43,7 +43,7 @@ export default function TaxByGovernment({ govId, onPick }) {
       <p style={{ ...para, marginTop: 8 }}>
         Pick a government to see every change to the rates we follow that it decided, and the main rates when it began and when it ended. The count of changes depends on which rates we follow and when each record starts, so it is not a score.
       </p>
-      <div role="group" aria-label="Choose a government" style={{ display: "flex", gap: 8, flexWrap: "wrap", padding: "12px 2px 6px" }}>
+      <div role="group" aria-label="Choose a government" className="chipgrid" style={{ display: "flex", gap: 8, flexWrap: "wrap", padding: "12px 2px 6px" }}>
         {GOVERNMENTS.map((g) => {
           const on = g.id === gov.id;
           const c = partyColour(g.party);
@@ -98,7 +98,7 @@ export default function TaxByGovernment({ govId, onPick }) {
 
         <h3 style={{ fontFamily: FONT_DISPLAY, fontSize: 17, fontWeight: 700, color: COLORS.ink, margin: "24px 0 0" }}>Every change it decided</h3>
         {changes.length > 0 && (
-          <div role="group" aria-label="Show changes to" style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "10px 0 4px" }}>
+          <div role="group" aria-label="Show changes to" className="chipgrid" style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "10px 0 4px" }}>
             <button type="button" aria-pressed={groupKey === "all"} onClick={() => setGroupKey("all")} style={pillStyle(groupKey === "all")}>All {changes.length}</button>
             {GROUPS.filter((g) => changes.some((c) => c.tax.group.key === g.key)).map((g) => (
               <button key={g.key} type="button" aria-pressed={groupKey === g.key} onClick={() => setGroupKey(g.key)} style={pillStyle(groupKey === g.key)}>{g.label} {changes.filter((c) => c.tax.group.key === g.key).length}</button>

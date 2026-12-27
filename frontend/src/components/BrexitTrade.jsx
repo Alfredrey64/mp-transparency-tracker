@@ -51,7 +51,7 @@ function ByNation() {
       lead={`HMRC splits the UK's goods trade by where it starts or ends. Choose a nation to see its exports and imports with the EU and the rest of the world each quarter from the start of 2021, and the latest year (${nt.quarters.at(-4)} to ${nt.quarters.at(-1)}).`}
       sources={[SOURCES.hmrcRegional]}
     >
-      <div role="group" aria-label="Nation" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
+      <div role="group" aria-label="Nation" className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
         {NATIONS.map((n) => <button key={n.key} type="button" aria-pressed={key === n.key} onClick={() => setKey(n.key)} style={pillStyle(key === n.key)}>{n.name}</button>)}
       </div>
       <Stats

@@ -29,6 +29,7 @@ function CrownGraphic() {
 }
 
 function DeliveryDiagram() {
+  const phone = usePhone();
   const steps = [
     { label: "Parliament", note: "Passes the law" },
     { label: "Whitehall Departments", note: "Civil servants write the detailed rules" },
@@ -40,15 +41,15 @@ function DeliveryDiagram() {
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35 }}
-      style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginTop: 14 }}
+      style={{ display: "flex", flexDirection: phone ? "column" : "row", flexWrap: phone ? "nowrap" : "wrap", alignItems: phone ? "stretch" : "center", gap: phone ? 4 : 8, marginTop: 14 }}
     >
       {steps.map((step, i) => (
-        <div key={step.label} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <div style={{ background: COLORS.paper, border: `1px solid ${COLORS.hairline}`, borderRadius: 10, padding: "10px 14px", minWidth: 130 }}>
+        <div key={step.label} style={{ display: "flex", flexDirection: phone ? "column" : "row", alignItems: phone ? "stretch" : "center", gap: phone ? 4 : 8 }}>
+          <div style={{ background: COLORS.paper, border: `1px solid ${COLORS.hairline}`, borderRadius: 10, padding: "10px 14px", minWidth: 130, textAlign: phone ? "center" : "left" }}>
             <div style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 12.5, color: COLORS.ink }}>{step.label}</div>
             <div style={{ fontFamily: FONT_BODY, fontSize: 11, color: COLORS.inkSoft, marginTop: 2 }}>{step.note}</div>
           </div>
-          {i < steps.length - 1 && <span style={{ color: COLORS.inkSoft, opacity: 0.5, fontSize: 16 }}>›</span>}
+          {i < steps.length - 1 && <span aria-hidden="true" style={{ color: COLORS.inkSoft, opacity: 0.5, fontSize: 16, alignSelf: "center", lineHeight: 1, transform: phone ? "rotate(90deg)" : "none" }}>›</span>}
         </div>
       ))}
     </motion.div>

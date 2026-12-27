@@ -85,7 +85,7 @@ export default function TaxPay() {
             <label htmlFor="tp-pay" style={label}>Yearly pay, before tax</label>
             <input id="tp-pay" inputMode="numeric" value={text} onChange={onText} aria-describedby="tp-pay-help" style={{ fontFamily: FONT_BODY, fontSize: 18, padding: "10px 12px", borderRadius: 12, border: `1px solid ${COLORS.hairline}`, background: COLORS.paper, color: COLORS.ink, width: "100%", boxSizing: "border-box" }} />
             <div id="tp-pay-help" style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft, marginTop: 4 }}>Between £5,000 and £1,000,000.</div>
-            <div role="group" aria-label="Example salaries" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
+            <div role="group" aria-label="Example salaries" className="chipgrid chip-3" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
               {PRESETS.map((p) => <button key={p} type="button" aria-pressed={salary === p} onClick={() => setPay(p)} style={pillStyle(salary === p)}>{money(p)}</button>)}
             </div>
           </div>

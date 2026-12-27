@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
 import { COLORS, FONT_DISPLAY, FONT_BODY, numeric } from "../theme";
 import { partyColour } from "../lib/format";
+import { usePhone } from "../lib/usePhone";
 
 // A real chamber seating chart, not a bar or donut standing in for one —
 // the single most recognisable diagram in UK politics (the shape every
@@ -157,19 +158,21 @@ export function PartyHemicycleSection({
   politicians,
   onSelectParty,
   heading = "The Commons, seat by seat",
-  subtitle = "Every current seat, coloured by party. Hover a party below to pick it out.",
+  subtitle,
   noPartyLabel = "Independent",
   legendCount = 8,
   maxWidth = null,
   ...shape
 }) {
+  const tapWord = usePhone() ? "Tap" : "Hover";
+  const line = subtitle ?? `Every current seat, coloured by party. ${tapWord} a party below to pick it out.`;
   return (
     <div style={{ marginBottom: 40 }}>
       <div style={{ fontFamily: FONT_DISPLAY, fontSize: 20, fontWeight: 700, color: COLORS.ink, marginBottom: 4, textAlign: "center" }}>
         {heading}
       </div>
       <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, textAlign: "center", marginBottom: 8 }}>
-        {subtitle}
+        {line}
       </div>
       <PartyHemicycle politicians={politicians} onSelectParty={onSelectParty} noPartyLabel={noPartyLabel} legendCount={legendCount} maxWidth={maxWidth} {...shape} />
     </div>

@@ -149,7 +149,7 @@ export function PaySlip({ current, next }) {
   return (
     <figure ref={ref} className="pw-slip" data-go={go}>
       <div className="pw-slip-in">
-        <div role="group" aria-label="Age group" className="pw-chips">
+        <div role="group" aria-label="Age group" className="pw-chips chipgrid">
           {current.bands.map((b) => (
             <button key={b.band} type="button" aria-pressed={b.band === now.band} onClick={() => setBand(b.band)}>{b.band}</button>
           ))}

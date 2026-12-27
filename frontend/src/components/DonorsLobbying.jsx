@@ -25,11 +25,13 @@ import { withScrollPreserved } from "../lib/preserveScroll";
 import { fetchAllRows } from "../lib/supabasePagination";
 import { LoadFailedNote } from "./LoadFailedNote";
 import Loading from "./Loading";
+import { usePhone } from "../lib/usePhone";
 
 const UNTAGGED_COLOR = COLORS.inkSoft;
 const UNTAGGED_LABEL = "Individuals and unclassified donors";
 
 export default function DonorsLobbying() {
+  const phone = usePhone();
   const [rows, setRows] = useState(null);
   const [failed, setFailed] = useState(false);
   const [expandedDonor, setExpandedDonor] = useState(null);
@@ -291,6 +293,7 @@ export default function DonorsLobbying() {
                   <AnimatePresence initial={false}>
                     {isOpen && (
                       <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.2 }} style={{ overflow: "hidden" }}>
+                        {phone && <p className="pf-gift-src">{labelSource(d.tag)}</p>}
                         <ul className="pf-gift-to">
                           {d.recipients.map((r, ri) => (
                             <li key={ri} style={{ "--pc": r.partyColor }}>
@@ -415,7 +418,7 @@ export default function DonorsLobbying() {
               to what a specific donation was for, especially for consultancies and investment firms.
             </li>
             <li style={{ marginBottom: 8 }}>
-              Hover any donor name to see exactly which company record (or list) a tag came from.
+              {phone ? "Open a donor under Largest donors overall to see which company record (or list) its tag came from." : "Hover any donor name to see exactly which company record (or list) a tag came from."}
             </li>
             <li>
               This shows correlation, not intent. It does not mean a donation caused any vote or position.

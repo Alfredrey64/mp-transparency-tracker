@@ -125,7 +125,7 @@ export default function TaxRates({ param }) {
         {nav.tab === "taxes" && <TaxExplorer taxId={nav.item} onPick={(id) => go("taxes", id)} />}
         {nav.tab === "who" && (
           <>
-            <div role="group" aria-label="Group the changes by" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
+            <div role="group" aria-label="Group the changes by" className="chipgrid" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
               {MODES.map(([k, text]) => <button key={k} type="button" aria-pressed={nav.mode === k} onClick={() => go("who", null, k)} style={pillStyle(nav.mode === k)}>{text}</button>)}
             </div>
             {nav.mode === "government" && <TaxByGovernment govId={nav.item} onPick={(id) => go("who", id, "government")} />}

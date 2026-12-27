@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { usePhone } from "../lib/usePhone";
 import { m as motion, useReducedMotion, useInView } from "motion/react";
 import { COLORS, FONT_BODY, FONT_DISPLAY, numeric } from "../theme";
 import { counted, partyColour } from "../lib/format";
@@ -53,6 +54,10 @@ export function Figure({ value, format, label, note, size = 38, onOpen }) {
 
 export function SeatsChart({ stats, onOpen }) {
   const reduce = useReducedMotion();
+  // On a phone there is no room for a name, a bar and two figures side by side, so the bar goes underneath and takes the whole width.
+  const phone = usePhone();
+  const columns = phone ? "minmax(0, 1fr) 40px 56px" : COLUMNS;
+  const under = phone ? { gridColumn: "1 / -1", order: 1 } : null;
   const total = stats.total;
   const major = stats.majorityLine;
   const big = stats.seatsByParty.filter((r) => r.count >= 3);
@@ -64,9 +69,9 @@ export function SeatsChart({ stats, onOpen }) {
   const ticks = [0, 0.25, 0.5, 0.75, 1];
   return (
     <div>
-      <div style={{ display: "grid", gridTemplateColumns: COLUMNS, columnGap: 12, marginBottom: 4 }}>
+      <div style={{ display: "grid", gridTemplateColumns: columns, columnGap: 12, marginBottom: 4 }}>
         <span />
-        <div style={{ position: "relative", height: 18 }}>
+        <div style={{ position: "relative", height: 18, ...under }}>
           {ticks.map((t) => (
             <span key={t} style={{ position: "absolute", left: `${t * 100}%`, transform: t === 0 ? "none" : t === 1 ? "translateX(-100%)" : "translateX(-50%)", fontFamily: FONT_BODY, fontSize: 11, color: COLORS.inkSoft, whiteSpace: "nowrap" }}>
               {fmt(Math.round(total * t))}
@@ -91,10 +96,10 @@ export function SeatsChart({ stats, onOpen }) {
             }
           }}
           title={r.title ?? `${r.label}: ${counted(r.count, "seat")}`}
-          style={{ display: "grid", gridTemplateColumns: COLUMNS, columnGap: 12, alignItems: "center", padding: "5px 0" }}
+          style={{ display: "grid", gridTemplateColumns: columns, columnGap: 12, rowGap: 4, alignItems: "center", padding: "5px 0" }}
         >
-          <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.label}</div>
-          <div style={{ position: "relative", height: 14, background: COLORS.paper, borderRadius: 4 }}>
+          <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.ink, lineHeight: 1.25 }}>{r.label}</div>
+          <div style={{ position: "relative", height: 14, background: COLORS.paper, borderRadius: 4, ...under }}>
             {[0.25, 0.75].map((t) => (
               <span key={t} aria-hidden="true" style={{ position: "absolute", left: `${t * 100}%`, top: 0, bottom: 0, borderLeft: `1px solid ${COLORS.hairline}` }} />
             ))}
@@ -111,12 +116,12 @@ export function SeatsChart({ stats, onOpen }) {
           <div style={{ ...numeric, textAlign: "right", whiteSpace: "nowrap", fontSize: 13.5, fontWeight: 500, color: COLORS.inkSoft }}>{pct1(r.pct)}</div>
         </div>
       ))}
-      <div style={{ display: "grid", gridTemplateColumns: COLUMNS, columnGap: 12, marginTop: 6 }}>
-        <span />
-        <div style={{ position: "relative", height: 16 }}>
+      <div style={{ display: "grid", gridTemplateColumns: columns, columnGap: 12, marginTop: 6 }}>
+        {!phone && <span />}
+        <div style={{ position: "relative", height: 16, ...under }}>
           <span style={{ position: "absolute", left: `${(major / total) * 100}%`, transform: "translateX(-50%)", fontFamily: FONT_BODY, fontSize: 11, fontWeight: 700, color: COLORS.ink, whiteSpace: "nowrap" }}>{major} = majority</span>
         </div>
-        <span /><span />
+        {!phone && <><span /><span /></>}
       </div>
     </div>
   );

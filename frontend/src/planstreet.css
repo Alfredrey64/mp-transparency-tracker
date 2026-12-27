@@ -41,7 +41,9 @@
 .ps-names g[data-lit] rect { fill: #ffd98a; fill-opacity: 1; }
 .ps-scene[data-narrow] .ps-names text { font-size: 18px; }
 /* on a phone the view is a close-up: a name it would cut in half is left out */
-.ps-names g[data-off] { display: none; }
+/* a name comes in only once the view has finished moving, so it is never seen half off the edge */
+.ps-scene[data-narrow] .ps-names g { transition: opacity 0.25s ease 0.85s, visibility 0s linear 0.85s; }
+.ps-scene[data-narrow] .ps-names g[data-off] { opacity: 0; visibility: hidden; transition: none; }
 .ps-walk-in, .ps-arrive { animation: psArrive 0.8s cubic-bezier(0.3, 1.1, 0.5, 1) var(--d, 0s) both; }
 .ps-bubble { animation: psPop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) var(--d) both; }
 .ps-mouth { animation: psTalk 0.5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }

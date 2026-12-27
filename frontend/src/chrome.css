@@ -342,6 +342,12 @@ dialog[open]::backdrop { animation: fade-in 0.15s ease both; }
 .drawer-recent li { display: contents; }
 .drawer-recent .ico { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 50%; background: var(--g); color: #fff; }
 .drawer-recent a:active { transform: scale(0.96); }
+/* on a phone the pages looked at lately are two even columns */
+@media (max-width: 560px) {
+  .drawer-recent ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .drawer-recent a { width: 100%; box-sizing: border-box; padding: 6px 10px 6px 8px; border-radius: 14px; line-height: 1.25; }
+  .drawer-recent li:last-child:nth-child(odd) a { grid-column: 1 / -1; }
+}
 .drawer-foot { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--c-hairline); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .drawer-foot a { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 12px; border-radius: var(--radius-s); border: 1px solid var(--c-hairline); background: var(--c-paper-card); box-shadow: var(--shadow-1); font-size: 14.5px; font-weight: 600; line-height: 1.25; color: var(--c-ink); text-decoration: none; transition: transform 0.2s var(--ease-out), border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out); }
 .drawer-foot a:hover { border-color: var(--c-brand); box-shadow: var(--shadow-2); transform: translateY(-1px); }
@@ -510,8 +516,31 @@ dialog[open]::backdrop { animation: fade-in 0.15s ease both; }
   .seg:not(.seg-sm):has(> :nth-child(4)), .tab-pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .tab-pills { gap: 8px; }
   .seg:not(.seg-sm):has(> :nth-child(4)) .seg-btn { padding: 8px 10px; text-align: center; }
+  /* in a grid each choice needs its own face, or it reads as loose words in a box */
+  .seg:not(.seg-sm):has(> :nth-child(4)) .seg-btn:not([aria-selected="true"]):not([aria-pressed="true"]):not([aria-checked="true"]) { background: var(--c-paper-card); box-shadow: inset 0 0 0 1px var(--c-hairline); }
   .tab-pills > button { width: 100%; padding: 9px 12px !important; }
   .seg:not(.seg-sm):has(> :nth-child(4)) > :last-child:nth-child(odd), .tab-pills > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .tab-pills > button { justify-content: center; text-align: center; }
+  /* rows of filter buttons: two even columns, so they do not break wherever the words happen to run out */
+  .chipgrid { display: grid !important; width: 100%; box-sizing: border-box; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch !important; gap: 6px !important; }
+  .chipgrid > button { width: 100%; height: 100%; min-width: 0; margin: 0 !important; justify-content: center !important; text-align: center !important; white-space: normal !important; line-height: 1.25; border-radius: 12px !important; }
+  .chipgrid > :not(button) { grid-column: 1 / -1; }
+  .chipgrid > button:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
+  /* where the first button means "all", it has a line to itself and the rest pair up */
+  .chipgrid.chip-lead > button:first-of-type { grid-column: 1 / -1; }
+  .chipgrid.chip-lead > button:last-of-type:nth-of-type(odd):not(:first-of-type) { grid-column: auto; }
+  .chipgrid.chip-lead > button:last-of-type:nth-of-type(even) { grid-column: 1 / -1; }
+  /* longer choices, one under another */
+  .chipgrid.chip-stack { grid-template-columns: minmax(0, 1fr); }
+  .chipgrid.chip-stack > button { justify-content: flex-start !important; text-align: left !important; }
+  /* short choices can go three across */
+  /* a colour key that can be pressed: two tidy columns */
+  .legendgrid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px !important; align-items: start !important; }
+  .legendgrid > * { min-width: 0; text-align: left !important; justify-content: flex-start !important; }
+  .chipgrid.chip-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .chipgrid.chip-3 > button { padding-left: 6px !important; padding-right: 6px !important; }
+  .chipgrid.chip-3 > button:last-of-type:nth-of-type(odd) { grid-column: auto; }
+  .chipgrid.chip-3 > button:last-of-type:nth-of-type(3n + 1) { grid-column: 1 / -1; }
 }
 .seg-sm .seg-btn { min-height: 40px; padding: 0 14px; font-size: 14px; }
 

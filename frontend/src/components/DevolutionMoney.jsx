@@ -39,7 +39,7 @@ function Functions() {
   const rows = functionRows(place);
   return (
     <Panel id="h-dm-func" title="What it is spent on" lead={`Identifiable spending per person in ${yearText(S.functionsYear)}, by what it is spent on, in the chosen place against England.`} sources={[SOURCES.cra]}>
-      <div role="group" aria-label="Place" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
+      <div role="group" aria-label="Place" className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
         {["scotland", "wales", "ni", "london", "ne", "se"].map((k) => <button key={k} type="button" aria-pressed={k === place} onClick={() => setPlace(k)} style={pillStyle(k === place)}>{NAMES[k]}</button>)}
       </div>
       <PairBars

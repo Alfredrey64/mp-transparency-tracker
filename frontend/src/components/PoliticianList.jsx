@@ -143,7 +143,7 @@ export default function PoliticianList({ onSelect, initialCareer = null }) {
         </label>
       </div>
 
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 24 }}>
+      <div className="chipgrid chip-lead" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 24 }}>
         <button
           onClick={() => withScrollPreserved(() => setActiveParty("All"))}
           style={{
@@ -198,7 +198,7 @@ export default function PoliticianList({ onSelect, initialCareer = null }) {
       {careers && (
         <div className="pl-careers" style={{ marginBottom: 20 }}>
           <div style={{ fontFamily: FONT_BODY, fontSize: 12.5, fontWeight: 700, color: COLORS.inkSoft, marginBottom: 8 }}>Filter by career</div>
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+          <div className="chipgrid" style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
             {CAREER_FILTERS.map((f) => {
               const on = careerKeys.includes(f.key);
               return (

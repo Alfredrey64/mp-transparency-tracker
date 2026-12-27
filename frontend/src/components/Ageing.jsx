@@ -245,7 +245,7 @@ function People() {
         lead="The ONS projects the UK population by age. The number of people of State Pension age grows faster than any other group, even after allowing for the pension age rising."
         sources={[SOURCES.onsProjections]}
       >
-        <div role="group" aria-label="Show as" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
+        <div role="group" aria-label="Show as" className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
           <button type="button" aria-pressed={mode === "numbers"} onClick={() => setMode("numbers")} style={pillStyle(mode === "numbers")}>Millions of people</button>
           <button type="button" aria-pressed={mode === "share"} onClick={() => setMode("share")} style={pillStyle(mode === "share")}>Share of the population</button>
         </div>

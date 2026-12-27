@@ -174,7 +174,7 @@ function Gaps() {
       </Panel>
 
       <Panel id="h-edug-groups" title="How groups of pupils compare" lead={`Results for the ${academicYear(lastYear)} school year, for pupils in state-funded schools in England.`} sources={[SOURCES.ks4]}>
-        <div role="group" aria-label="Measure" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
+        <div role="group" aria-label="Measure" className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
           {Object.entries(GROUP_METRICS).map(([k, m]) => <button key={k} type="button" aria-pressed={metric === k} onClick={() => setMetric(k)} style={pillStyle(metric === k)}>{m.label}</button>)}
         </div>
         <GroupBars metric={metric} groups={[...bothMetric, ...bySex, { label: "All pupils", series: A8.all, tone: COLORS.inkSoft }]} />
@@ -237,7 +237,7 @@ function Send() {
       </Panel>
 
       <Panel id="h-edus-results" title="Results for pupils with special needs" lead={`Key stage 4 results in ${academicYear(lastYear)}. A pupil's needs differ a great deal, so these are averages across very different children.`} sources={[SOURCES.ks4]}>
-        <div role="group" aria-label="Measure" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
+        <div role="group" aria-label="Measure" className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
           {Object.entries(GROUP_METRICS).map(([k, m]) => <button key={k} type="button" aria-pressed={metric === k} onClick={() => setMetric(k)} style={pillStyle(metric === k)}>{m.label}</button>)}
         </div>
         <GroupBars metric={metric} groups={groups} />

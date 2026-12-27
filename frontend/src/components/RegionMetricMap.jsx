@@ -72,7 +72,7 @@ export default function RegionMetricMap({ id, title, lead, metrics, defaultMetri
     >
       <div style={{ display: "grid", gap: 12, marginBottom: 12 }}>
         {groups.map((g) => (
-          <div key={g} role="group" aria-label={g} style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+          <div key={g} role="group" aria-label={g} className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
             <span style={{ fontFamily: FONT_BODY, fontSize: 12.5, fontWeight: 700, color: COLORS.inkSoft, flexBasis: "100%" }}>{g}</span>
             {metrics.filter((m) => m.group === g).map((m) => <button key={m.id} type="button" aria-pressed={m.id === metricId} onClick={() => setMetricId(m.id)} style={pillStyle(m.id === metricId)}>{m.label}</button>)}
           </div>

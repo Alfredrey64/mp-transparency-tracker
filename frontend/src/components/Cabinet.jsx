@@ -99,9 +99,10 @@ function CabinetCard({ member, index, onToggle, open, panelId, boss }) {
               <span className="cab-rank" data-rank={rankOf(member.cabinet_role)}>{RANK_LABEL[rankOf(member.cabinet_role)]}</span>
               {boss && <span className="cab-boss">Works for {boss.name}</span>}
             </div>
-            <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 6, flexWrap: "wrap" }}>
-              <span style={{ width: 6, height: 6, borderRadius: "50%", background: color, flexShrink: 0 }} />
-              <span style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft }}>
+            {/* the dot stays beside the first line however long the party and seat are */}
+            <div style={{ display: "flex", alignItems: "flex-start", gap: 6, marginTop: 6 }}>
+              <span style={{ width: 6, height: 6, borderRadius: "50%", background: color, flexShrink: 0, marginTop: 6 }} />
+              <span style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft, minWidth: 0 }}>
                 {member.party} · {member.constituency}
               </span>
             </div>

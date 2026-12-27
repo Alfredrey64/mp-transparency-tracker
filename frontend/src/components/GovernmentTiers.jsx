@@ -39,7 +39,7 @@ function Heading({ children }) {
 
 function Segmented({ label, value, onChange, options, small }) {
   return (
-    <div role="radiogroup" aria-label={label} style={{ display: "inline-flex", flexWrap: "wrap", gap: 6 }}>
+    <div role="radiogroup" aria-label={label} className={options.length > 3 ? "chipgrid" : undefined} style={{ display: "inline-flex", flexWrap: "wrap", gap: 6 }}>
       {options.map((o) => {
         const on = value === o.key;
         return (
@@ -447,7 +447,7 @@ export default function GovernmentTiers() {
 
           <div className="tier-panelcol">
           <div className="tier-panel" data-c="1" style={{ background: COLORS.paper, border: `1px solid ${COLORS.hairline}`, borderTop: `4px solid ${action ? tokenColor : colors[selKey]}`, borderRadius: 14, padding: "18px 20px", transition: "border-color 0.4s" }}>
-            <div className="tier-walk" role="group" aria-label="Watch it happen">
+            <div className="tier-walk chipgrid chip-stack" role="group" aria-label="Watch it happen">
               <span>Watch it happen</span>
               {SCENARIOS.map((sc) => <button key={sc.key} type="button" aria-pressed={scenarioKey === sc.key} onClick={() => onScenario(sc.key)}>{scenarioKey === sc.key ? StopGlyph : PlayGlyph}{sc.label}</button>)}
             </div>

@@ -58,7 +58,7 @@ export default function ChartActions({ cardId, getInfo, embed }) {
 
   const style = { ...pillStyle(false), textDecoration: "none" };
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 10px" }}>
+    <div className="cardacts-in" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 10px" }}>
       <button type="button" className="ons-tap" style={style} onClick={copyLink}>Copy link</button>
       <button type="button" className="ons-tap" style={style} onClick={saveImage}>Save as picture</button>
       <button type="button" className="ons-tap" style={style} onClick={downloadData}>Download data</button>

@@ -92,7 +92,7 @@ function Pledges({ m }) {
       <div role="img" aria-label={`Outcomes: ${kinds.map((k) => `${counts[k]} ${STATUS[k].label.toLowerCase()}`).join(", ")}`} style={{ display: "flex", gap: 3, height: 12, borderRadius: 6, overflow: "hidden", marginTop: 12 }}>
         {kinds.map((k) => <span key={k} style={{ flex: `${counts[k]} 1 0`, background: STATUS[k].colour }} />)}
       </div>
-      <div role="group" aria-label="Filter by outcome" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
+      <div role="group" aria-label="Filter by outcome" className="chipgrid" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
         <button type="button" aria-pressed={filter === null} onClick={() => setFilter(null)} style={{ ...pillStyle(filter === null), fontSize: 13 }}>All {m.pledges.length}</button>
         {kinds.map((k) => (
           <button key={k} type="button" aria-pressed={filter === k} onClick={() => setFilter(filter === k ? null : k)} style={{ fontFamily: FONT_BODY, fontSize: 13, fontWeight: 600, padding: "7px 13px", borderRadius: 999, cursor: "pointer", border: `1.5px solid ${STATUS[k].colour}`, background: filter === k ? STATUS[k].colour : "transparent", color: filter === k ? "#fff" : tone(k), transition: "background 0.2s, color 0.2s" }}>

@@ -82,7 +82,7 @@ export default function PromiseExplorer({ initialQuestion }) {
       </p>
 
       <StepLabel number={1} text="Choose a topic" />
-      <div role="group" aria-label="Topic" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+      <div role="group" aria-label="Topic" className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
         {GROUPS.map((g) => (
           <button key={g.topic} type="button" className="ons-tap" aria-pressed={g.topic === group.topic} onClick={() => g.topic !== group.topic && pick(g.items[0].id)} style={{ ...pillStyle(g.topic === group.topic), display: "inline-flex", alignItems: "center", gap: 8 }}>
             {g.topic}
@@ -92,7 +92,7 @@ export default function PromiseExplorer({ initialQuestion }) {
       </div>
 
       <StepLabel number={2} text={`Choose a question about ${group.topic.toLowerCase()}`} />
-      <div role="group" aria-label="Question" style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "0 0 22px" }}>
+      <div role="group" aria-label="Question" className="chipgrid chip-stack" style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "0 0 22px" }}>
         {group.items.map((q) => {
           const on = q.id === qid;
           return (

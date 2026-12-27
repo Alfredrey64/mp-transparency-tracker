@@ -59,3 +59,10 @@ button.mp-pill-link:focus-visible, .mp-band-star:focus-visible { outline: 3px so
   .contrib-main { flex-basis: calc(100% - 58px); } /* the whole row beside the icon, so a long entry is never squeezed by the amount, which drops below */
   .contrib-amount { margin-left: 58px; }
 }
+
+/* On a phone the eight filters are two even rows of four, so they do not break wherever the words happen to run out. */
+@media (max-width: 560px) {
+  .mp-filters { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px !important; overflow: visible !important; }
+  .mp-filters > button { min-height: 44px; padding: 6px 4px !important; border-radius: 12px !important; line-height: 1.25; background: var(--c-paper-card) !important; box-shadow: inset 0 0 0 1px var(--c-hairline); isolation: isolate; }
+  .mp-filters > button > span { border-radius: 12px !important; }
+}

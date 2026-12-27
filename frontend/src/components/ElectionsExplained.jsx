@@ -35,12 +35,12 @@ function Demo() {
   const seats = system === "fptp" ? fptp : pr;
   return (
     <div style={{ marginTop: 14 }}>
-      <div role="group" aria-label="How the seats are decided" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+      <div role="group" aria-label="How the seats are decided" className="chipgrid" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         <button type="button" aria-pressed={system === "fptp"} onClick={() => setSystem("fptp")} style={pillStyle(system === "fptp")}>First past the post</button>
         <button type="button" aria-pressed={system === "pr"} onClick={() => setSystem("pr")} style={pillStyle(system === "pr")}>Seats in proportion to votes</button>
       </div>
       <div style={{ overflowX: "auto", marginTop: 12 }}>
-        <table style={{ width: "100%", minWidth: 380, borderCollapse: "collapse", fontFamily: FONT_BODY, fontSize: 14 }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: FONT_BODY, fontSize: 14 }}>
           <caption style={{ position: "absolute", left: -9999 }}>An example with five seats and three parties: share of the vote in each seat</caption>
           <thead>
             <tr style={{ color: COLORS.inkSoft, fontSize: 12.5, textAlign: "right" }}>

@@ -28,7 +28,7 @@ function Compare() {
       lead={`Real income per head in each economy, set to 100 in the quarter of the referendum, to ${quarterLabel(g.times.at(-1))}. Choose up to ${MAX_PICKED} lines; the UK stays on.`}
       sources={[SOURCES.oecdGdp]}
     >
-      <div role="group" aria-label="Economies" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
+      <div role="group" aria-label="Economies" className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
         {GDP_PICKS.map((c) => (
           <button key={c} type="button" aria-pressed={picked.includes(c)} disabled={c === "GBR"} onClick={() => toggle(c)} style={{ ...pillStyle(picked.includes(c)), display: "inline-flex", alignItems: "center", gap: 7, opacity: c === "GBR" ? 0.85 : 1 }}>
             <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: 5, background: GDP_COLOURS[c], boxShadow: picked.includes(c) ? "0 0 0 2px #fff" : "none", opacity: picked.includes(c) ? 1 : 0.55 }} />{g.names[c]}

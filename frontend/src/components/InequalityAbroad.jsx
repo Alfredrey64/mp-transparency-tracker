@@ -32,10 +32,10 @@ function Ranking() {
       lead={`${m.blurb} Countries are in order, most unequal first, and only countries with a figure from ${RECENT_FROM} or later are shown.`}
       sources={[SOURCES.oecd]}
     >
-      <div role="group" aria-label="Measure" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>
+      <div role="group" aria-label="Measure" className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>
         {Object.entries(MEASURES).map(([k, x]) => <button key={k} type="button" aria-pressed={k === measure} onClick={() => setMeasure(k)} style={pillStyle(k === measure)}>{x.label}</button>)}
       </div>
-      <div role="group" aria-label="Which countries" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
+      <div role="group" aria-label="Which countries" className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
         <button type="button" aria-pressed={membersOnly} onClick={() => setMembersOnly(true)} style={pillStyle(membersOnly)}>OECD members</button>
         <button type="button" aria-pressed={!membersOnly} onClick={() => setMembersOnly(false)} style={pillStyle(!membersOnly)}>Also Brazil, China, India and others</button>
       </div>
@@ -69,7 +69,7 @@ function Redistribution() {
       lead="Inequality of market income, before any tax or benefits, depends on wages, savings and who has them. What a government then does with tax and benefits changes it. Here is each country before and after."
       sources={[SOURCES.oecd]}
     >
-      <div role="group" aria-label="Which countries" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
+      <div role="group" aria-label="Which countries" className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
         <button type="button" aria-pressed={!showAll} onClick={() => setShowAll(false)} style={pillStyle(!showAll)}>The UK and well-known comparisons</button>
         <button type="button" aria-pressed={showAll} onClick={() => setShowAll(true)} style={pillStyle(showAll)}>All {everyone.length} OECD members</button>
       </div>
@@ -98,7 +98,7 @@ function OverTime() {
   const ukPeak = ukG.values.reduce((a, v, i) => (v > a.v ? { v, y: ukG.years[i] } : a), { v: 0, y: 0 });
   return (
     <Panel id="h-abroad-time" title="Has it changed?" lead={`Gini after tax and benefits each year, from the OECD. Choose up to ${MAX_PICKED} countries; each line starts when the OECD's series for that country does.`} sources={[SOURCES.oecd]}>
-      <div role="group" aria-label="Countries" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
+      <div role="group" aria-label="Countries" className="chipgrid chip-3" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
         {OPTIONS.map((o) => (
           <button key={o.code} type="button" aria-pressed={picked.includes(o.code)} onClick={() => toggle(o.code)} style={{ ...pillStyle(picked.includes(o.code)), display: "inline-flex", alignItems: "center", gap: 7 }}>
             <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: 5, background: colourOf(o.code), boxShadow: picked.includes(o.code) ? "0 0 0 2px #fff" : "none", opacity: picked.includes(o.code) ? 1 : 0.55 }} />{o.name}

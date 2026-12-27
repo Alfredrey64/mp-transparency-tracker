@@ -1089,7 +1089,6 @@
 /* ARROWS. Every arrow on the site is built the same way: a line, and a head cut from one chevron shape (--chev), so the head is always the same size, always sits at the end of the line
    and never leans. The head is drawn inside the box the connector owns, so it cannot slip behind the next card. An arrow draws itself in by a wipe along its length (the head arrives last),
    and then the head nods gently. For anyone who has asked for calmer motion the arrow is simply there. */
-:root { --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4.5 2.5 10 7l-5.5 4.5' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 
 /* Steps in a row (Flow) */
 .sa-link { z-index: 1; flex: 0 0 54px; height: 14px; }

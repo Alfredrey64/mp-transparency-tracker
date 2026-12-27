@@ -343,7 +343,7 @@ export default function AppgMemberships() {
       <section className="ap-sec" aria-labelledby="h-ap-ex">
         <h2 id="h-ap-ex">A few real examples</h2>
         <p className="ap-lead">APPGs cover almost every topic. Pick a kind to filter, and tap anyone to open their profile. Officers and who runs each group are as listed on the official register dated {AS_AT}, so some may have changed since.</p>
-        <div className="ap-tags" role="group" aria-label="Kind of group">
+        <div className="ap-tags chipgrid" role="group" aria-label="Kind of group">
           {TAGS.map((t) => <button key={t} type="button" aria-pressed={tag === t} onClick={() => setTag(t)}>{t}</button>)}
         </div>
         <div className="ap-grid">

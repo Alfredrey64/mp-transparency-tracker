@@ -15,6 +15,7 @@ import { navigate } from "../lib/route";
 import Portrait from "./Portrait";
 import "../committeecards.css";
 import "../committees.css";
+import { usePhone } from "../lib/usePhone";
 
 const HOUSE_FILTERS = ["All", "Commons", "Lords", "Joint"];
 
@@ -308,6 +309,7 @@ const SORTS = [
 ];
 
 export default function Committees() {
+  const phone = usePhone();
   const [committees, setCommittees] = useState(null);
   const [failed, setFailed] = useState(false);
   const [houseFilter, setHouseFilter] = useState("All");
@@ -469,7 +471,7 @@ export default function Committees() {
             })}
           </div>
           <p style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft, marginTop: 18, lineHeight: 1.55 }}>
-            Each dot is one member, in their party's colour; a ringed dot is the chair. Hover a dot for the name.
+            Each dot is one member, in their party's colour; a ringed dot is the chair. {phone ? "Open a committee to see who is on it." : "Hover a dot for the name."}
           </p>
         </>
       )}

@@ -105,13 +105,16 @@ export async function fetchFeeds(fetcher = fetch, timeout = 6000) {
 const DEPARTMENT = /^(prime minister|department |ministry |hm treasury|home office|cabinet office|foreign|northern ireland office|office of the secretary of state|scotland office|attorney general)/i;
 const ANNOUNCEMENTS = "https://www.gov.uk/api/search.json?filter_content_store_document_type=press_release&order=-public_timestamp&count=80&fields=title&fields=description&fields=link&fields=public_timestamp&fields=organisations";
 
+// a long summary is cut between words and marked, not stopped in the middle of one
+const shortened = (text, most) => (text.length <= most ? text : `${text.slice(0, most).replace(/\s+\S*$/, "").replace(/[\s,;:.]+$/, "")}…`);
+
 export function announcements(body, keep = 12) {
   return (body?.results ?? []).flatMap((r) => {
     const at = Date.parse(r.public_timestamp);
     const by = r.organisations?.find((o) => DEPARTMENT.test(o.title ?? ""))?.title;
     if (!r.title || !r.link?.startsWith("/") || !Number.isFinite(at) || !by) return [];
     // the description is GOV.UK’s own one-line summary of the release
-    return [{ title: r.title, link: `https://www.gov.uk${r.link}`, at, by, about: String(r.description ?? "").slice(0, 320) }];
+    return [{ title: r.title, link: `https://www.gov.uk${r.link}`, at, by, about: shortened(String(r.description ?? ""), 320) }];
   }).slice(0, keep);
 }
 

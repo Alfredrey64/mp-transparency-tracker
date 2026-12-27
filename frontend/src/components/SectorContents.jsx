@@ -1,11 +1,15 @@
+import { useState } from "react";
 import { COLORS, FONT_BODY, FONT_DISPLAY } from "../theme";
+import { usePhone } from "../lib/usePhone";
 import { card, cardTitle } from "../lib/onsStyles";
 import { scrollToCard } from "../lib/scrollToCard";
 import { glide } from "../lib/scrollBehavior";
 
 // "What is on this page": every chart and explorer on a Britain in numbers page as one grid of buttons, so nothing hides off the edge
 // of a scrolling row. A switch turns it into a menu: pick one and only that chart is shown, or leave it off and the buttons jump down
-// the page.
+// the page. On a phone a long list would push the charts far down, so it starts at the first few and opens on a tap.
+
+const FIRST_ON_PHONE = 6;
 
 function Item({ n, item, on, accent, onPick }) {
   return (
@@ -36,6 +40,9 @@ export default function SectorContents({ groups, focusId, onFocus, accent }) {
   };
   // Each group's first number, so the badges run on from one group to the next.
   const starts = groups.map((_, i) => groups.slice(0, i).reduce((n, g) => n + g.items.length, 0));
+  const [open, setOpen] = useState(false);
+  const foldable = usePhone() && all.length > FIRST_ON_PHONE + 2;
+  const limit = foldable && !open ? FIRST_ON_PHONE : all.length;
   return (
     <section id="ons-contents" aria-labelledby="h-contents" className="ons-noprint" style={{ ...card, marginTop: 22, scrollMarginTop: 70 }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "10px 20px" }}>
@@ -53,14 +60,19 @@ export default function SectorContents({ groups, focusId, onFocus, accent }) {
           Show one chart at a time
         </button>
       </div>
-      {groups.map((g, gi) => g.items.length > 0 && (
+      {groups.map((g, gi) => g.items.length > 0 && starts[gi] < limit && (
         <div key={g.title} style={{ marginTop: 16 }}>
           <h3 style={{ fontFamily: FONT_DISPLAY, fontSize: 14, fontWeight: 700, color: COLORS.inkSoft, margin: "0 0 8px" }}>{g.title}</h3>
           <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(230px, 100%), 1fr))", gap: 8 }}>
-            {g.items.map((item, i) => <Item key={item.id} n={starts[gi] + i + 1} item={item} on={focusMode && focusId === item.id} accent={accent} onPick={pick} />)}
+            {g.items.slice(0, limit - starts[gi]).map((item, i) => <Item key={item.id} n={starts[gi] + i + 1} item={item} on={focusMode && focusId === item.id} accent={accent} onPick={pick} />)}
           </ul>
         </div>
       ))}
+      {foldable && (
+        <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="ons-tap" style={{ display: "block", width: "100%", marginTop: 12, fontFamily: FONT_BODY, fontSize: 14, fontWeight: 700, color: COLORS.ink, background: `${accent}14`, border: `1px solid ${accent}55`, borderRadius: 12, padding: "11px 16px", cursor: "pointer" }}>
+          {open ? "Show fewer" : `Show all ${all.length}`}
+        </button>
+      )}
       {focusMode && (
         <button type="button" onClick={() => onFocus(null)} className="ons-tap" style={{ marginTop: 14, fontFamily: FONT_BODY, fontSize: 13.5, fontWeight: 700, color: COLORS.ink, background: "transparent", border: `1px solid ${COLORS.hairline}`, borderRadius: 999, padding: "8px 16px", cursor: "pointer" }}>
           Show every chart again

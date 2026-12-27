@@ -347,7 +347,7 @@ export default function CommonsChamber() {
         <p className="chm-maj-l"><b>{majority}</b> of {total} seats is a majority. {layout.govSeats.length >= majority ? `${layout.government?.name} holds ${layout.govSeats.length}, which is ${layout.govSeats.length - majority} more than a majority.` : `${layout.government?.name} holds ${layout.govSeats.length}, short of a majority.`}</p>
       </div>
 
-      <div className="chm-chips" onMouseLeave={() => setHover(null)}>
+      <div className="chm-chips chipgrid" onMouseLeave={() => setHover(null)}>
         {layout.partyGroups.map((g, gi) => (
           <button
             key={g.name}

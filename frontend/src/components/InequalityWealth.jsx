@@ -58,7 +58,7 @@ export default function InequalityWealth() {
       >
         <Legend items={[{ name: "Richest tenth", colour: ACCENT }, { name: "Poorest half", colour: POOR }]} />
         <div role="table" aria-label="Share of all wealth over time" style={{ overflowX: "auto" }}>
-          <table style={{ width: "100%", minWidth: 360, borderCollapse: "collapse", fontSize: 13.5 }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13.5 }}>
             <thead><tr style={{ textAlign: "left" }}><th scope="col" style={{ padding: "6px 0" }}>Period</th><th scope="col" style={{ padding: "6px 8px" }}>Richest tenth</th><th scope="col" style={{ padding: "6px 8px" }}>Poorest half</th></tr></thead>
             <tbody>
               {timeRows.map((r) => (

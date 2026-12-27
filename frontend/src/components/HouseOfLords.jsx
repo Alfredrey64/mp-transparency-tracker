@@ -18,6 +18,7 @@ import MinisterBox from "./MinisterBox";
 const MinisterTripsBox = lazy(() => import("./MinisterTripsBox"));
 import PeerInterestVotes from "./PeerInterestVotes";
 import { withScrollPreserved, swapView } from "../lib/preserveScroll";
+import { usePhone } from "../lib/usePhone";
 
 // The Career tab loads its chart and career data only when opened.
 const CareerTab = lazy(() => import("./CareerTab"));
@@ -342,6 +343,7 @@ function PeerDetail({ peer, onBack, formerMp }) {
 }
 
 export default function HouseOfLords({ peerId = null }) {
+  const phone = usePhone();
   const [peers, setPeers] = useState([]);
   const [formerMps, setFormerMps] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -447,7 +449,7 @@ export default function HouseOfLords({ peerId = null }) {
           politicians={peers}
           onSelectParty={(name) => withScrollPreserved(() => setActiveParty(name))}
           heading="The Lords, seat by seat"
-          subtitle="Every current peer, coloured by party. Hover a party below to pick it out, or tap one to filter the list."
+          subtitle={phone ? "Every current peer, coloured by party. Tap a party below to filter the list." : "Every current peer, coloured by party. Hover a party below to pick it out, or tap one to filter the list."}
           noPartyLabel="Crossbench"
           legendCount={10}
           // Nearly 850 peers: more, finer rows than the Commons so each seat is its own dot, and the whole width of the page rather than a narrow arc.
@@ -470,7 +472,7 @@ export default function HouseOfLords({ peerId = null }) {
         />
       </div>
 
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 10 }}>
+      <div className="chipgrid chip-lead" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 10 }}>
         <button
           onClick={() => withScrollPreserved(() => setActiveParty("All"))}
           style={{
@@ -501,7 +503,7 @@ export default function HouseOfLords({ peerId = null }) {
         })}
       </div>
 
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 24 }}>
+      <div className="chipgrid" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 24 }}>
         {["All", ...PEERAGE_TYPES].map((t) => (
           <button
             key={t}

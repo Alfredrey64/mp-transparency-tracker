@@ -32,3 +32,22 @@
 /* A headline tile sets its figure to fit: --chars is how many characters the figure has, and a figure takes at most 0.6 em a character of the room the tile has. */
 .ons-tile { container-type: inline-size; }
 .tile-num { font-size: clamp(16px, calc(100cqi / (var(--chars, 8) * 0.62)), 42px); }
+
+/* Phone: the choice of years in three even columns, the last taking two, so none is left on a line by itself. */
+@media (max-width: 560px) {
+  .rangebar { display: grid !important; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rangebar > button { justify-content: center; min-width: 0; }
+  .rangebar > button:last-child { grid-column: span 2; }
+}
+
+/* Phone: the buttons under a chart in two even columns. "Compare over time" leads on a line of its own. */
+@media (max-width: 560px) {
+  .cardacts { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px !important; align-items: stretch !important; }
+  .cardacts > a { grid-column: 1 / -1; justify-content: center; text-align: center; }
+  .cardacts .cardacts-in { display: contents !important; }
+  .cardacts .cardacts-in > button { width: 100%; min-width: 0; justify-content: center; text-align: center; }
+  .cardacts .cardacts-in > span:empty { position: absolute; }
+  .cardacts .cardacts-in > span:not(:empty) { grid-column: 1 / -1; }
+  /* where there is no "Compare over time", the wrapper is the only child */
+  .cardacts > div.cardacts-in:only-child { display: contents !important; }
+}

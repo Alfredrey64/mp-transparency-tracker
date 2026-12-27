@@ -118,7 +118,7 @@ export default function TaxCompare({ item, onChange }) {
           </div>
           <div>
             <span style={label}>Years</span>
-            <div role="group" aria-label="Years to show" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <div role="group" aria-label="Years to show" className="chipgrid chip-3" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               {RANGES.map((r) => <button key={r.key} type="button" aria-pressed={rangeKey === r.key} onClick={() => setRangeKey(r.key)} style={pillStyle(rangeKey === r.key)}>{r.label}</button>)}
             </div>
           </div>
@@ -126,7 +126,7 @@ export default function TaxCompare({ item, onChange }) {
 
         <div style={{ marginTop: 16 }}>
           <span style={label}>National figure</span>
-          <div role="group" aria-label="National figure" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <div role="group" aria-label="National figure" className="chipgrid" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             {METRICS.map((m) => {
               const on = m.id === metric.id;
               return (

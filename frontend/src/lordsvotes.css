@@ -198,3 +198,10 @@
 [data-theme="dark"] .lv-pill[data-tone="ok"] { color: color-mix(in srgb, #1F7A6E 45%, var(--c-ink)); }
 [data-theme="dark"] .lv-pill[data-tone="no"] { color: color-mix(in srgb, #9A3F55 45%, var(--c-ink)); }
 [data-theme="dark"] .lv-pill[data-tone="warn"] { color: color-mix(in srgb, #8A5A14 45%, var(--c-ink)); }
+
+/* On a phone the choices are two even columns, and a lone last one takes the row. */
+@media (max-width: 560px) {
+  .lv-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .lv-picks button { justify-content: center; text-align: center; padding: 8px 10px; border-radius: 12px; line-height: 1.25; }
+  .lv-picks button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}

@@ -132,7 +132,7 @@ function IntroScreen({ onStart }) {
           verdict, and nothing you answer here is saved or sent anywhere; it only exists in your browser for this
           session.
         </div>
-        <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} onClick={onStart} style={primaryButtonStyle}>
+        <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} onClick={onStart} className="pm-start" style={primaryButtonStyle}>
           Start
         </motion.button>
       </div>

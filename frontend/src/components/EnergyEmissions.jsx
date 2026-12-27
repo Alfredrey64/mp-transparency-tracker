@@ -131,7 +131,7 @@ function Abroad() {
   const ukRank = rows.findIndex((r) => r.code === "GBR") + 1;
   return (
     <Panel id="h-ne-compare" title="How the UK compares" lead={`${m.blurb} Countries are in order, highest first, with the latest year the World Bank has for each.`} sources={[SOURCES.worldBank]}>
-      <div role="group" aria-label="Measure" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
+      <div role="group" aria-label="Measure" className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
         {["ghgPerHead", "energyPerHead"].map((k) => <button key={k} type="button" aria-pressed={k === measure} onClick={() => setMeasure(k)} style={pillStyle(k === measure)}>{COMPARE_MEASURES[k].label}</button>)}
       </div>
       <BarRows

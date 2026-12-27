@@ -56,3 +56,5 @@
 .pm-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
 .pm-result button:focus-visible, .pm-result a:focus-visible { outline: 3px solid var(--c-brand); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .pm-chev, .pm-tally button { transition: none; } .pm-result .pm-band > .ph-arch, .pm-result .pb-bar i { animation: none !important; } .pm-tally button:hover { transform: none; } }
+
+@media (max-width: 560px) { .pm-start { display: block; width: 100%; } }

@@ -119,7 +119,7 @@ function CostPanel() {
       lead={`Try a share of the economy. The sums use the size of the UK economy over the four quarters to ${quarterText}, £${n(gdp)} billion in the prices of the time.`}
       sources={[SOURCES.nato, SOURCES.onsGdp]}
     >
-      <div role="group" aria-label="Targets" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
+      <div role="group" aria-label="Targets" className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
         {TARGETS.map((t) => <button key={t.share} type="button" aria-pressed={share === t.share} onClick={() => setShare(t.share)} style={pillStyle(share === t.share)}>{t.share}%: {t.label}</button>)}
       </div>
       <RangeField id="def-share" label="Defence spending as a share of the economy" value={share} min={1.5} max={5} step={0.1} onChange={(v) => setShare(Math.round(v * 10) / 10)} text={`${share.toFixed(1)}%`} accent={ACCENT} />
@@ -166,12 +166,12 @@ function Spending() {
         lead={`Choose up to ${MAX_PICKED} countries. Spending is as SIPRI counts it, the same way for every country. The UK is shown first; tap a name to add or remove it.`}
         sources={[SOURCES.sipri]}
       >
-        <div role="group" aria-label="Countries" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>
+        <div role="group" aria-label="Countries" className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>
           {COMPARE.map((k) => (
             <button key={k} type="button" aria-pressed={picked.includes(k)} onClick={() => toggle(k)} style={{ ...pillStyle(picked.includes(k)), display: "inline-flex", alignItems: "center", gap: 7 }}><span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: 5, background: SIPRI_COLOURS[k], boxShadow: picked.includes(k) ? "0 0 0 2px #fff" : "none", opacity: picked.includes(k) ? 1 : 0.55 }} />{names[k]}</button>
           ))}
         </div>
-        <div role="group" aria-label="Chart options" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>
+        <div role="group" aria-label="Chart options" className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>
           <button type="button" aria-pressed={metric === "share"} onClick={() => setMetric("share")} style={pillStyle(metric === "share")}>Share of the economy</button>
           <button type="button" aria-pressed={metric === "real"} onClick={() => setMetric("real")} style={pillStyle(metric === "real")}>Real-terms spending</button>
           <button type="button" aria-pressed={governments} onClick={() => setGovernments((v) => !v)} style={pillStyle(governments)}>Show who was in UK government</button>
@@ -190,7 +190,7 @@ function Spending() {
         lead={`Thirteen countries side by side. By this count the UK is ${ukRank}${["st", "nd", "rd"][ukRank - 1] ?? "th"} of the thirteen on ${rankMetric === "share" ? "share of the economy" : "real-terms spending"}.`}
         sources={[SOURCES.sipri]}
       >
-        <div role="group" aria-label="Rank by" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
+        <div role="group" aria-label="Rank by" className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
           <button type="button" aria-pressed={rankMetric === "share"} onClick={() => setRankMetric("share")} style={pillStyle(rankMetric === "share")}>Share of the economy</button>
           <button type="button" aria-pressed={rankMetric === "real"} onClick={() => setRankMetric("real")} style={pillStyle(rankMetric === "real")}>Real-terms spending</button>
         </div>
@@ -271,7 +271,7 @@ function People() {
         lead={`Fully trained, full-time strength each quarter. It fell from ${n(first)} in April 2012 to ${n(Math.min(...t.all))} in October 2025, and has risen a little since.`}
         sources={[SOURCES.personnel]}
       >
-        <div role="group" aria-label="Show" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>
+        <div role="group" aria-label="Show" className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>
           <button type="button" aria-pressed={view === "total"} onClick={() => setView("total")} style={pillStyle(view === "total")}>All services</button>
           <button type="button" aria-pressed={view === "services"} onClick={() => setView("services")} style={pillStyle(view === "services")}>By service</button>
         </div>

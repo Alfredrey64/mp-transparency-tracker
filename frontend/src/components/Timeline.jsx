@@ -339,7 +339,7 @@ function EraNav({ groups, idPrefix = "", onJump }) {
     return () => io.disconnect();
   }, [groups, idPrefix]);
   return (
-    <nav className="tl-nav" aria-label="Jump to an era">
+    <nav className="tl-nav chipgrid" aria-label="Jump to an era">
       {groups.map((era) => (
         <button key={era.key} type="button" aria-current={active === era.key ? "true" : undefined} style={{ "--ea": era.accent }} onClick={() => onJump(`${idPrefix}${era.key}`)}>
           <span aria-hidden="true" />{era.label}

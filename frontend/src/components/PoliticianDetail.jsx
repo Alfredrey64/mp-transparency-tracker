@@ -278,7 +278,7 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
           left={(
             <>
             <div
-              className="mp-bill-track"
+              className="mp-bill-track mp-filters"
               style={{ position: "relative", display: "flex", justifyContent: "center", flexWrap: "wrap", gap: 2, paddingBottom: 12, overflowX: "auto" }}
             >
               {DETAIL_TABS.map((tab) => (

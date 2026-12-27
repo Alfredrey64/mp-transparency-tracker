@@ -21,3 +21,4 @@
 @keyframes bill-cap-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .bill-cap-step[data-on="1"] { animation: none; } .bill-cap-bar i { animation: none; transform: scaleX(1); opacity: 0.4; } }
 @media (max-width: 520px) { .bill-cap { padding: 14px 14px 18px; } .bill-cap-btn { width: 100%; justify-content: center; } }
+@media (max-width: 560px) { .bill-cap-phases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .bill-cap-phases li { text-align: center; } }

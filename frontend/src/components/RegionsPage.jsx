@@ -322,7 +322,7 @@ export default function RegionsPage({ param }) {
 
       {data && series && timeline.length > 1 && (
         <>
-          <div role="radiogroup" aria-label="What to show" style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "22px 0 14px" }}>
+          <div role="radiogroup" aria-label="What to show" className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "22px 0 14px" }}>
             {METRICS.map((m) => (
               <button
                 key={m.id} type="button" role="radio" aria-checked={metricId === m.id} className="ons-chip" onClick={() => pickMetric(m.id)}

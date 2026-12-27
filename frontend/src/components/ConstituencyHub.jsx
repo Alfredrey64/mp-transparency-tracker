@@ -22,6 +22,7 @@ import { navigate } from "../lib/route";
 import { glide } from "../lib/scrollBehavior";
 
 import Loading from "./Loading";
+import { usePhone } from "../lib/usePhone";
 // Your Constituency and the seat map, as one page. The map is the way in:
 // every one of the 650 seats is a hexagon, coloured by whichever view is
 // chosen. Tap a seat and everything about it opens beside the map (result,
@@ -144,7 +145,7 @@ function Legend({ mode, cells, focusParty, onFocusParty }) {
     const changed = cells.filter((c) => c.change).length;
     return (
       <>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 16px", marginTop: 14 }}>
+      <div className="legendgrid" style={{ display: "flex", flexWrap: "wrap", gap: "8px 16px", marginTop: 14 }}>
         {partyKey(cells, 9).map((p) => {
           const on = focusParty === p.party;
           return (
@@ -192,6 +193,7 @@ const chip = (on) => ({
 });
 
 export default function ConstituencyHub({ seat, onSelectPolitician }) {
+  const phone = usePhone();
   const [hexes, setHexes] = useState(null);
   const [data, setData] = useState(null);
   const [mps, setMps] = useState(null);
@@ -282,7 +284,7 @@ export default function ConstituencyHub({ seat, onSelectPolitician }) {
           </div>
 
           <div style={{ fontFamily: FONT_BODY, fontSize: 12, fontWeight: 700, color: COLORS.inkSoft, margin: "20px 0 8px" }}>Colour the map by</div>
-          <div role="group" aria-label="Choose a view" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <div role="group" aria-label="Choose a view" className="chipgrid chip-3" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             {MODES.map((m) => (
               <button
                 key={m.key}
@@ -304,7 +306,7 @@ export default function ConstituencyHub({ seat, onSelectPolitician }) {
           </p>
 
           <div style={{ fontFamily: FONT_BODY, fontSize: 12, fontWeight: 700, color: COLORS.inkSoft, margin: "16px 0 8px" }}>Focus on a region</div>
-          <div role="group" aria-label="Focus on a region" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+          <div role="group" aria-label="Focus on a region" className="chipgrid chip-lead" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
             <button type="button" aria-pressed={focusRegion === null} onClick={() => setFocusRegion(null)} style={{ ...chip(focusRegion === null), padding: "5px 12px", fontSize: 12.5 }}>
               All UK
             </button>
@@ -351,7 +353,7 @@ export default function ConstituencyHub({ seat, onSelectPolitician }) {
                       We couldn't find a constituency called “{seat}”. It may be vacant, or spelled differently. Try searching, or tap the map.
                     </div>
                   )}
-                  <AreaSummary summary={regionSummary} label={focusRegion ? regionName(focusRegion) : "The whole UK"} onSeat="Hover over the map for a quick look." />
+                  <AreaSummary summary={regionSummary} label={focusRegion ? regionName(focusRegion) : "The whole UK"} onSeat={phone ? "Tap the map for a quick look." : "Hover over the map for a quick look."} />
                 </>
               )}
             </div>

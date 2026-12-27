@@ -17,6 +17,7 @@ import Loading from "./Loading";
 import { keyboardActivate } from "../lib/a11y";
 import CloseX from "./CloseX";
 import { stageText, stillListed } from "../lib/billStatus";
+import { usePhone } from "../lib/usePhone";
 
 // Loaded with the first request for money entries rather than with the page, to keep the first visit small.
 const moneyRules = () => Promise.all([import("../lib/registerRows"), import("../lib/moneyKinds")]).then(([rows, kinds]) => ({ uniqueEntries: rows.uniqueEntries, FUNDING_CATEGORIES: kinds.FUNDING_CATEGORIES }));
@@ -100,6 +101,7 @@ function CountUp({ value }) {
 let lastPoliticians = [];
 
 export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
+  const phone = usePhone();
   const [activeTab, setActiveTab] = useState("donations");
   const [donations, setDonations] = useState([]);
   const [roles, setRoles] = useState([]);
@@ -327,7 +329,7 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
             {allPoliticians.length > 0 ? (
               <>
                 <PartyHemicycle politicians={allPoliticians} onSelectParty={() => onNavigate?.("list")} legendCount={6} light />
-                <p className="home-hero-caption"><b>The Commons, seat by seat.</b> Every current seat, coloured by party. Hover a party below to pick it out. Labour (Co-op) MPs are Labour MPs who also belong to the Co-operative Party.</p>
+                <p className="home-hero-caption"><b>The Commons, seat by seat.</b> Every current seat, coloured by party. {phone ? "Tap" : "Hover"} a party below to pick it out. Labour (Co-op) MPs are Labour MPs who also belong to the Co-operative Party.</p>
               </>
             ) : (
               <div className="home-hero-placeholder" aria-hidden="true" />
@@ -343,7 +345,7 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
           <h2 id="h-soon" style={{ ...panelTitle, fontSize: "clamp(22px, 2.8vw, 28px)", marginBottom: 14, textAlign: "center" }}>Changing soon</h2>
           {/* each card keeps its height before it arrives, so nothing below moves */}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: 12 }}>
-            <Suspense fallback={[1, 2, 3].map((i) => <div key={i} aria-hidden="true" style={{ minHeight: 132 }} />)}>
+            <Suspense fallback={[1, 2, 3].map((i) => <div key={i} aria-hidden="true" style={{ minHeight: phone ? 290 : 132 }} />)}>
               <NextChanges />
             </Suspense>
           </div>
@@ -397,8 +399,8 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
                     {...(item.politicians?.id ? keyboardActivate(() => handleSelectPoliticianById(item.politicians.id)) : {})}
                     style={{ borderBottom: i < items.length - 1 ? `1px solid ${COLORS.hairline}` : "none", cursor: item.politicians?.id ? "pointer" : "default" }}
                   >
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-                      <div style={{ minWidth: 0 }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
+                      <div style={{ minWidth: 0, flex: 1 }}>
                         <div style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 17, color: COLORS.ink }}>{item.politicians?.name ?? "Unknown MP"}</div>
                         {item.politicians?.party && (
                           <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 2 }}>

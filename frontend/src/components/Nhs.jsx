@@ -238,7 +238,7 @@ function Money() {
       </Panel>
 
       <Panel id="h-hm-compare" title="How the UK compares" lead={`${m.blurb} The countries are in order, highest first, with the latest year the World Bank has for each.`} sources={[SOURCES.worldBank]}>
-        <div role="group" aria-label="Measure" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
+        <div role="group" aria-label="Measure" className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
           {Object.entries(COMPARE_MEASURES).map(([k, x]) => <button key={k} type="button" aria-pressed={k === measure} onClick={() => setMeasure(k)} style={pillStyle(k === measure)}>{x.label}</button>)}
         </div>
         <BarRows

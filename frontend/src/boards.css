@@ -31,3 +31,4 @@
 .pf-gift-to strong { color: var(--c-ink); white-space: nowrap; }
 @media (max-width: 420px) { .pf-gift { grid-template-columns: minmax(0, 1fr) auto; } .pf-gift strong { grid-column: 1; grid-row: 2; margin-top: 4px; } .pf-gift i { grid-column: 2; grid-row: 1 / span 2; } }
 @media (prefers-reduced-motion: reduce) { .pf-gift, .pf-gift i { transition: none; } }
+.pf-gift-src { margin: 0; padding: 2px 14px 8px; font-size: 12.5px; color: var(--c-ink-soft); }

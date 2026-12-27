@@ -261,14 +261,14 @@ export function TrendExplorer({ options, accent, height = 260, sources }) {
   return (
     <div>
       {options.length > 1 && (
-        <div role="group" aria-label="Choose what to chart" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
+        <div role="group" aria-label="Choose what to chart" className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
           {options.map((o) => (
             <button key={o.key} type="button" aria-pressed={o.key === opt.key} onClick={() => setKey(o.key)} style={pillStyle(o.key === opt.key)}>{o.label}</button>
           ))}
         </div>
       )}
       {opt.governments && (
-        <div role="group" aria-label="Chart options" style={{ marginBottom: 10 }}>
+        <div role="group" aria-label="Chart options" className="chipgrid" style={{ marginBottom: 10 }}>
           <button type="button" aria-pressed={gov} onClick={() => setGov((v) => !v)} style={pillStyle(gov)}>Show who was in government</button>
         </div>
       )}

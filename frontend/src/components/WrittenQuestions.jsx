@@ -12,6 +12,7 @@ import DownloadCsvButton from "./DownloadCsvButton";
 import { WRITTEN_QUESTION_COLUMNS } from "../lib/exportColumns";
 import Loading from "./Loading";
 import FaceImg from "./FaceImg";
+import "../writtenquestions.css";
 
 const WINDOW_DAYS = 30;
 
@@ -319,6 +320,7 @@ export default function WrittenQuestions({ onSelectPolitician, initialQuery = ""
       </div>
 
       <div
+        className="wq-filters"
         style={{
           display: "flex", flexWrap: "wrap", gap: "18px 28px", alignItems: "flex-end",
           background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 12, padding: "14px 16px", marginBottom: 24,
@@ -345,7 +347,7 @@ export default function WrittenQuestions({ onSelectPolitician, initialQuery = ""
           </div>
         </div>
 
-        <div style={{ width: 1, alignSelf: "stretch", background: COLORS.hairline, minHeight: 44 }} />
+        <div className="wq-rule" style={{ width: 1, alignSelf: "stretch", background: COLORS.hairline, minHeight: 44 }} />
 
         <div>
           <div style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 11, color: COLORS.inkSoft, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 7 }}>
@@ -368,7 +370,7 @@ export default function WrittenQuestions({ onSelectPolitician, initialQuery = ""
           </div>
         </div>
 
-        <div style={{ width: 1, alignSelf: "stretch", background: COLORS.hairline, minHeight: 44 }} />
+        <div className="wq-rule" style={{ width: 1, alignSelf: "stretch", background: COLORS.hairline, minHeight: 44 }} />
 
         <div style={{ flex: "1 1 220px", minWidth: 200 }}>
           <div style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 11, color: COLORS.inkSoft, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 7 }}>

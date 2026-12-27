@@ -1,0 +1,7 @@
+/* On a phone the three filters sit one under another, each the full width, with no dividing lines left hanging. */
+@media (max-width: 560px) {
+  .wq-filters { flex-direction: column; align-items: stretch !important; gap: 14px !important; }
+  .wq-filters > .wq-rule { display: none; }
+  .wq-filters > div > div:last-child { width: 100%; }
+  .wq-filters button { flex: 1 1 0; justify-content: center; }
+}

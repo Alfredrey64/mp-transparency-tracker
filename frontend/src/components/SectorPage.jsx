@@ -1,4 +1,5 @@
 import { memo, useEffect, useId, useMemo, useRef, useState } from "react";
+import { usePhone } from "../lib/usePhone";
 import { flushSync } from "react-dom";
 import { m as motion, useReducedMotion } from "motion/react";
 import { COLORS, FONT_BODY, FONT_DISPLAY, PAGE_PADDING, numeric, readable, solid, TEXT_WIDTH } from "../theme";
@@ -93,13 +94,14 @@ function Spark({ points, color, height = 44, all = false }) {
 }
 
 function ChangeChip({ change, accent }) {
+  const phone = usePhone();
   if (!change) return null;
   const flat = Math.abs(change.amount) < 0.05;
   const up = change.amount > 0;
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontFamily: FONT_BODY, fontSize: 12.5, fontWeight: 600, color: COLORS.ink, background: `${accent}1f`, borderRadius: 999, padding: "4px 10px" }}>
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontFamily: FONT_BODY, fontSize: 12.5, fontWeight: 600, color: COLORS.ink, background: `${accent}1f`, borderRadius: 14, padding: "4px 10px", lineHeight: 1.35, textAlign: "center" }}>
       <span aria-hidden="true" style={{ color: readable(accent), fontSize: 10 }}>{flat ? "●" : up ? "▲" : "▼"}</span>
-      <span>{changeWords(change)}</span>
+      <span>{phone ? changeWords(change).replace("percentage points", "pts").replace("percentage point", "pt") : changeWords(change)}</span>
     </span>
   );
 }
@@ -332,7 +334,7 @@ const SeriesCard = memo(function SeriesCard({ def, item, range, accent, showGove
       )}
       <Explain explain={def.explain} why={def.why} accent={accent} />
       <DeepDive id={def.id} accent={accent} />
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "10px 14px", alignItems: "center", marginTop: 16 }}>
+      <div className="cardacts" style={{ display: "flex", flexWrap: "wrap", gap: "10px 14px", alignItems: "center", marginTop: 16 }}>
         <a className="ons-tap" href={`#/indicators/${sectorKey}.${def.id}`} style={{ ...pillStyle(false), textDecoration: "none", color: COLORS.ink, borderColor: `${accent}88` }}>Compare over time</a>
         <ChartActions cardId={`s-${def.id}`} getInfo={getInfo} embed={{ kind: "chart", sector: sectorKey, id: def.id }} />
       </div>
@@ -643,7 +645,7 @@ export default function SectorPage({ sector, param = null, embedded = false }) {
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "10px 24px" }}>
               <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10 }}>
                 <span style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 700, color: COLORS.ink }}>Years of history to show<span style={{ fontWeight: 500, color: COLORS.inkSoft }}> (changes every chart and trend line below)</span></span>
-                <div role="radiogroup" aria-label="How far back to show" style={{ display: "inline-flex", flexWrap: "wrap", gap: 6 }}>
+                <div role="radiogroup" aria-label="How far back to show" className="rangebar" style={{ display: "inline-flex", flexWrap: "wrap", gap: 6 }}>
                   {RANGES.map((r) => (
                     <button key={r.years} className="ons-tap" role="radio" aria-checked={range === r.years} onClick={() => setRange(r.years)} style={pillStyle(range === r.years)}>{r.label}</button>
                   ))}

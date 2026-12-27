@@ -135,12 +135,12 @@ function PlacesChart({ group, sector, series, range, real, deflator, showGovernm
       <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.55, color: COLORS.ink, margin: "10px 0 14px", maxWidth: TEXT_WIDTH }}>{group.blurb}</p>
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: "10px 16px", alignItems: "center", marginBottom: 12 }}>
-        <div role="radiogroup" aria-label="How to show the places" style={{ display: "inline-flex", gap: 6 }}>
+        <div role="radiogroup" aria-label="How to show the places" className="chipgrid" style={{ display: "inline-flex", gap: 6 }}>
           <button type="button" role="radio" aria-checked={!indexed} className="ons-tap" style={pillStyle(!indexed)} onClick={() => setIndexed(false)}>Actual figures</button>
           <button type="button" role="radio" aria-checked={indexed} className="ons-tap" style={pillStyle(indexed)} onClick={() => setIndexed(true)}>Growth (start = 100)</button>
         </div>
         {canSquash && (extreme || squashPref !== null) && (
-          <div role="radiogroup" aria-label="Vertical scale" style={{ display: "inline-flex", gap: 6 }}>
+          <div role="radiogroup" aria-label="Vertical scale" className="chipgrid" style={{ display: "inline-flex", gap: 6 }}>
             <button type="button" role="radio" aria-checked={!squash} className="ons-tap" style={pillStyle(!squash)} onClick={() => setSquashPref(false)}>Even scale</button>
             <button type="button" role="radio" aria-checked={squash} className="ons-tap" style={pillStyle(squash)} onClick={() => setSquashPref(true)}>Squeeze the extremes</button>
           </div>
@@ -148,7 +148,7 @@ function PlacesChart({ group, sector, series, range, real, deflator, showGovernm
         <span style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft }}>{selected.length} of {MAX_PLACES} places ticked</span>
       </div>
 
-      <div role="group" aria-label="Places to show" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
+      <div role="group" aria-label="Places to show" className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
         {places.map((p) => {
           const at = slotOf(p.id);
           const on = at >= 0;
@@ -224,7 +224,7 @@ function PlacesChart({ group, sector, series, range, real, deflator, showGovernm
         </p>
       )}
 
-      <div style={{ marginTop: 16 }}><ChartActions cardId={cardId} getInfo={getInfo} /></div>
+      <div className="cardacts" style={{ marginTop: 16 }}><ChartActions cardId={cardId} getInfo={getInfo} /></div>
     </motion.section>
   );
 }

@@ -67,7 +67,7 @@ function PanelView({ tax, panel, range, now, nowT }) {
         )}
       </div>
       {panel.lines.length > 1 && (
-        <div role="group" aria-label={`Lines on the chart: ${panel.title}`} style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "10px 0 6px" }}>
+        <div role="group" aria-label={`Lines on the chart: ${panel.title}`} className="chipgrid" style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "10px 0 6px" }}>
           {panel.lines.map((l) => {
             const on = !off.includes(l.key);
             return (
@@ -164,7 +164,7 @@ function TaxDetail({ tax, now, nowT }) {
       </div>
 
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 10, marginTop: 20 }}>
-        <div role="group" aria-label="Time range" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <div role="group" aria-label="Time range" className="chipgrid chip-3" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           {RANGES.map((r) => <button key={r.key} type="button" aria-pressed={rangeKey === r.key} onClick={() => setRangeKey(r.key)} style={pillStyle(rangeKey === r.key)}>{r.label}</button>)}
         </div>
         <EmbedButton spec={{ kind: "tax", id: tax.id }} title={`${tax.name}: tax rates over time`} />
@@ -200,7 +200,7 @@ function TaxDetail({ tax, now, nowT }) {
       <div style={{ marginTop: 28 }}>
         <h3 style={sectionTitle}>Every change, and who set it</h3>
         {tax.lines.length > 1 && (
-          <div role="group" aria-label="Show changes to" style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "10px 0 4px" }}>
+          <div role="group" aria-label="Show changes to" className="chipgrid" style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "10px 0 4px" }}>
             <button type="button" aria-pressed={lineKey === "all"} onClick={() => setLineKey("all")} style={pillStyle(lineKey === "all")}>All</button>
             {tax.lines.map((l) => <button key={l.key} type="button" aria-pressed={lineKey === l.key} onClick={() => setLineKey(l.key)} style={pillStyle(lineKey === l.key)}>{l.label}</button>)}
           </div>
@@ -241,7 +241,7 @@ export default function TaxExplorer({ taxId, onPick }) {
     <div>
       <h2 style={{ ...sectionTitle, fontSize: 19, marginTop: 22 }}>Pick a tax</h2>
       <p style={{ ...para, margin: "4px 0 0", fontSize: 14.5 }}>Choose a kind of tax, then one tax. Its chart appears below. A line stays flat until a government changes the rate, and the coloured bands behind it show who was in power.</p>
-      <div role="group" aria-label="Kinds of tax" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
+      <div role="group" aria-label="Kinds of tax" className="chipgrid" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
         {GROUPS.map((g) => {
           const on = g.key === group.key;
           return (
