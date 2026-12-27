@@ -314,7 +314,7 @@ export function Overview({ data }) {
       {/* Every council */}
       <Card id="all-councils" accent="#1E4FB8">
         <SectionHead kicker="Browse" accent="#1E4FB8" title="Every council" blurb="Tap one to see its councillors, ward by ward, and its recent changes." />
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14, alignItems: "center" }}>
+        <div className="chipgrid" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14, alignItems: "center" }}>
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Filter by name" aria-label="Filter the list of councils" style={{ ...input, maxWidth: 260, padding: "9px 14px", fontSize: 14 }} />
           {CONTROL_ORDER.filter((k) => (nowCounts[k] ?? 0) > 0).map((k) => (
             <button key={k} type="button" aria-pressed={controlFilter === k} onClick={() => setControlFilter(controlFilter === k ? null : k)} style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: FONT_BODY, fontSize: 12.5, fontWeight: 600, padding: "6px 12px", borderRadius: 999, cursor: "pointer", border: `1px solid ${controlFilter === k ? controlColourOf(k) : COLORS.hairline}`, background: controlFilter === k ? `${controlColourOf(k)}26` : "transparent", color: COLORS.ink }}>

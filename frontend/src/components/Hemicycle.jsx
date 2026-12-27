@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import "../seatkeys.css";
 import { COLORS, FONT_BODY, numeric } from "../theme";
 import { dotRadius, hemicycleBox, hemicycleDots } from "../lib/hemicycle";
 
@@ -33,7 +34,7 @@ export default function Hemicycle({ parties, label, width = 720, replayKey = "" 
           />
         ))}
       </svg>
-      <ul style={{ listStyle: "none", margin: "10px 0 0", padding: 0, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "6px 8px" }}>
+      <ul className="seatkeys" style={{ listStyle: "none", margin: "10px 0 0", padding: 0, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "6px 8px" }}>
         {parties.map((p) => (
           <li key={p.key}>
             <button

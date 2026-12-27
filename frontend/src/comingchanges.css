@@ -86,3 +86,12 @@
   .wn-meta, .wn-foot { justify-content: center; text-align: center; }
   .wn-card h3, .wn-line { text-align: center; }
 }
+
+/* On a phone these choices are an even grid rather than wrapping wherever the words run out. */
+@media (max-width: 560px) {
+  .wn-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .wn-filters button { width: 100%; height: 100%; min-width: 0; justify-content: center; text-align: center; border-radius: 12px; line-height: 1.25; padding-left: 8px; padding-right: 8px; }
+  .wn-filters > button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .wn-filters button, .wn-filters button:first-child { justify-content: flex-start; text-align: left; padding-left: 6px; }
+  .wn-filters > button:last-child:nth-child(odd) { grid-column: auto; }
+}

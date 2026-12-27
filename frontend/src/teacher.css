@@ -300,3 +300,9 @@
 :where([data-theme="dark"]) .t-chap-n { color: color-mix(in srgb, var(--c) 32%, var(--c-ink)); }
 :where([data-theme="dark"]) .t-kicker { color: color-mix(in srgb, var(--tc) 34%, var(--c-ink)); }
 :where([data-theme="dark"]) .t-term { color: color-mix(in srgb, var(--tc) 35%, var(--c-ink)); }
+
+/* On a phone the three sections are listed one under another, each the full width. */
+@media (max-width: 560px) {
+  .seg:has(> #tm-tab-lessons) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .seg:has(> #tm-tab-lessons) > .seg-btn { text-align: center; }
+}

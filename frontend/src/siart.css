@@ -299,3 +299,10 @@
 
 /* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
 :where([data-theme="dark"]) .sif-power { color: color-mix(in srgb, var(--tc) 25%, var(--c-ink)); }
+
+/* On a phone these choices are an even grid rather than wrapping wherever the words run out. */
+@media (max-width: 560px) {
+  .sif-ctl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .sin-ctl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .sif-ctl button, .sin-ctl button { border-radius: 12px; line-height: 1.25; padding-top: 6px; padding-bottom: 6px; }
+}

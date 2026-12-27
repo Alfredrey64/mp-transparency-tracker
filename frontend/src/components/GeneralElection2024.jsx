@@ -260,7 +260,7 @@ export default function GeneralElection2024() {
           <Reveal as="section" aria-labelledby="h-ge-map" style={{ ...card, marginTop: 18 }}>
             <h2 id="h-ge-map" style={cardTitle}>Who won where</h2>
             <p style={para}>One hexagon for each of the 650 seats, all the same size so a crowded city counts as much as a whole Highland county. Tap a seat to see how it voted.</p>
-            <div role="group" aria-label="What the map shows" style={{ display: "flex", gap: 8, margin: "14px 0", flexWrap: "wrap" }}>
+            <div role="group" aria-label="What the map shows" className="chipgrid" style={{ display: "flex", gap: 8, margin: "14px 0", flexWrap: "wrap" }}>
               {[["winner", "Winner"], ["lead", "How big the lead was"], ["second", "Who came second"], ["gains", "Seats that changed hands"]].map(([k, label]) => (
                 <button key={k} type="button" aria-pressed={mode === k} onClick={() => setMode(k)} style={pillStyle(mode === k)}>{label}</button>
               ))}

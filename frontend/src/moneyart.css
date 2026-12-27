@@ -80,3 +80,11 @@
   .mm-art *, .mm-art { transition: none !important; animation: none !important; }
 }
 html[data-calm] .mm-art *, html[data-calm] .mm-art { transition: none !important; animation: none !important; }
+
+/* On a phone these choices are an even grid rather than wrapping wherever the words run out. */
+@media (max-width: 560px) {
+  .mm-parties { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .mm-parties button { width: 100%; height: 100%; min-width: 0; justify-content: center; text-align: center; border-radius: 12px; line-height: 1.25; padding-left: 8px; padding-right: 8px; }
+  .mm-parties > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .mm-parties button { justify-content: flex-start; text-align: left; }
+}

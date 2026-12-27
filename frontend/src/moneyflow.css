@@ -45,3 +45,9 @@
 html[data-calm] .mfl * { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .mfl-dash { animation: none; } .mfl-flow, .mfl-labels li { transition: none; } }
 @media print { .mfl-foot button, .mfl-units { display: none; } }
+
+/* On a phone these choices are an even grid rather than wrapping wherever the words run out. */
+@media (max-width: 560px) {
+  .mfl-units { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mfl-units button { padding: 6px; border-radius: 12px; line-height: 1.25; }
+}
