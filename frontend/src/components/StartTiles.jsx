@@ -9,56 +9,56 @@ const times = (n) => Array.from({ length: n }, (_, i) => i);
 
 // each picture is drawn on a stage 200 by 104, which shrinks to fit a narrow box
 const MapArt = () => (
-  <span className="st-map">
+  <span className="way-map">
     {[[2, 4], [1, 6], [0, 7], [1, 6], [2, 4]].map(([start, count], row) => times(count).map((i) => <i key={`${row}-${i}`} style={{ left: 40 + (start + i) * 17 - row, top: 10 + row * 17 }} />))}
-    <b className="st-ring" />
-    <b className="st-pin"><i /></b>
+    <b className="way-ring" />
+    <b className="way-pin"><i /></b>
   </span>
 );
 
 const MoneyArt = () => (
-  <span className="st-money">
-    <span className="st-end" data-side="from"><i /><i /><i /></span>
-    <span className="st-path" />
-    {times(3).map((i) => <span key={i} className="st-coin" style={{ "--n": i }}>£</span>)}
-    <span className="st-end" data-side="to"><i /><i /></span>
+  <span className="way-money">
+    <span className="way-end" data-side="from"><i /><i /><i /></span>
+    <span className="way-path" />
+    {times(3).map((i) => <span key={i} className="way-coin" style={{ "--n": i }}>£</span>)}
+    <span className="way-end" data-side="to"><i /><i /></span>
   </span>
 );
 
 const BillArt = () => (
-  <span className="st-bill">
-    <span className="st-paper">{times(4).map((i) => <i key={i} style={{ "--n": i }} />)}</span>
-    <span className="st-steps">{times(5).map((i) => <i key={i} style={{ "--n": i }} />)}</span>
-    <span className="st-tick">✓</span>
+  <span className="way-bill">
+    <span className="way-paper">{times(4).map((i) => <i key={i} style={{ "--n": i }} />)}</span>
+    <span className="way-steps">{times(5).map((i) => <i key={i} style={{ "--n": i }} />)}</span>
+    <span className="way-tick">✓</span>
   </span>
 );
 
 const AskArt = () => (
-  <span className="st-ask">
-    <span className="st-q">Why?</span>
-    <span className="st-a"><span className="st-dots"><i /><i /><i /></span><span className="st-lines"><i /><i /><i /></span></span>
+  <span className="way-ask">
+    <span className="way-q">Why?</span>
+    <span className="way-a"><span className="way-dots"><i /><i /><i /></span><span className="way-lines"><i /><i /><i /></span></span>
   </span>
 );
 
 const NumbersArt = () => (
-  <span className="st-nums">
+  <span className="way-nums">
     {[38, 52, 44, 66, 58, 82].map((h, i) => <i key={i} style={{ "--h": `${h}px`, "--n": i }} />)}
-    <span className="st-trend"><svg width="160" height="92" viewBox="0 0 160 92" fill="none"><path d="M6 70 L34 54 L62 62 L90 36 L118 44 L150 14" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" /><circle cx="150" cy="14" r="5" fill="currentColor" /></svg></span>
+    <span className="way-trend"><svg width="160" height="92" viewBox="0 0 160 92" fill="none"><path d="M6 70 L34 54 L62 62 L90 36 L118 44 L150 14" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" /><circle cx="150" cy="14" r="5" fill="currentColor" /></svg></span>
   </span>
 );
 
 const SeatArt = () => (
-  <span className="st-seat">
-    <span className="st-dial" />
-    <span className="st-needle" />
-    <span className="st-hub" />
+  <span className="way-seat">
+    <span className="way-dial" />
+    <span className="way-needle" />
+    <span className="way-hub" />
   </span>
 );
 
 const CompareArt = () => (
-  <span className="st-compare">
-    <span className="st-bands"><i /><i /><i /></span>
-    <span className="st-drawn">
+  <span className="way-compare">
+    <span className="way-bands"><i /><i /><i /></span>
+    <span className="way-drawn">
       <svg width="176" height="88" viewBox="0 0 176 88" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3.5">
         <path d="M4 66 C30 60 38 30 62 36 S100 62 124 44 S158 18 172 14" stroke="#fff" />
         <path d="M4 38 C28 46 46 68 70 62 S108 26 130 32 S160 56 172 60" stroke="#FFE08A" />
@@ -68,9 +68,9 @@ const CompareArt = () => (
 );
 
 const WordArt = () => (
-  <span className="st-words">
+  <span className="way-words">
     {[["Whip", "keeps MPs in line"], ["Hansard", "the written record"], ["Division", "a counted vote"]].map(([word, means], i) => (
-      <span key={word} className="st-card" style={{ "--n": i }}><b>{word}</b><small>{means}</small></span>
+      <span key={word} className="way-card" style={{ "--n": i }}><b>{word}</b><small>{means}</small></span>
     ))}
   </span>
 );
@@ -96,15 +96,15 @@ export default function StartTiles({ onNavigate }) {
     return () => seen.disconnect();
   }, []);
   return (
-    <div ref={ref} className={live ? "st-grid is-live" : "st-grid"}>
+    <div ref={ref} className={live ? "way-grid is-live" : "way-grid"}>
       {FEATURES.map((f, i) => (
-        <button key={f.key} type="button" className="st-tile" onClick={() => onNavigate?.(f.key)} style={{ "--f": f.color, "--i": i }}>
-          <span className="st-art" aria-hidden="true"><span className="st-stage"><f.Art /></span></span>
-          <span className="st-body">
-            <span className="st-title"><span className="st-icon" aria-hidden="true"><f.icon size={18} /></span>{f.label}</span>
-            <span className="st-line">{f.line}</span>
+        <button key={f.key} type="button" className="way-tile" onClick={() => onNavigate?.(f.key)} style={{ "--f": f.color, "--i": i }}>
+          <span className="way-art" aria-hidden="true"><span className="way-stage"><f.Art /></span></span>
+          <span className="way-body">
+            <span className="way-title"><span className="way-icon" aria-hidden="true"><f.icon size={18} /></span>{f.label}</span>
+            <span className="way-line">{f.line}</span>
           </span>
-          <span className="st-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg></span>
+          <span className="way-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg></span>
         </button>
       ))}
     </div>
