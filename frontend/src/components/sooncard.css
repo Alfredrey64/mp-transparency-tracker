@@ -8,21 +8,21 @@
 .soon.is-seen { opacity: 1; animation: soon-rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--card) * 110ms) backwards; }
 @media (hover: hover) { .soon:hover { translate: 0 -4px; box-shadow: 0 14px 30px color-mix(in srgb, var(--t) 22%, transparent); } }
 .soon-head { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 16px 16px 18px; background: linear-gradient(135deg, color-mix(in srgb, var(--t) 18%, var(--c-paper-card)), color-mix(in srgb, var(--t) 5%, var(--c-paper-card))); }
-/* The calendar: a clean pad on two rings, whose pages peel off from the corner, one after another, until the day is showing. */
+/* The calendar: a slim pad on two fine loops, with the edges of the pages beneath showing. Its pages peel off from the corner until the day is showing. */
 .soon-pad { position: relative; flex: 0 0 86px; height: 94px; margin-top: 4px; }
-/* one page edge peeping out underneath */
-.soon-pad::before { content: ""; position: absolute; inset: 8px 4px -5px; border-radius: 14px; background: color-mix(in srgb, var(--t) 22%, #fff); box-shadow: 0 10px 20px color-mix(in srgb, var(--t) 28%, transparent); }
 .soon-leaf { position: absolute; inset: 0; z-index: 1; }
-.soon-face { position: absolute; inset: 0; display: grid; grid-template-rows: 30px minmax(0, 1fr); overflow: hidden; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px rgba(19, 26, 43, 0.09); }
-.soon-month { display: flex; align-items: center; justify-content: center; padding-top: 4px; background: var(--t); color: #fff; font-weight: 800; font-size: 14px; line-height: 1; }
+.soon-face { position: absolute; inset: 0; display: grid; grid-template-rows: 30px minmax(0, 1fr); overflow: hidden; border-radius: 12px; background: linear-gradient(#fff 62%, #f3f5fa); box-shadow: 0 0 0 1px rgba(19, 26, 43, 0.1); }
+.soon-leaf::before, .soon-leaf::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: -3px; height: 14px; border-radius: 0 0 10px 10px; background: #e6e9f1; box-shadow: 0 0 0 1px rgba(19, 26, 43, 0.08); z-index: -1; }
+.soon-leaf::after { left: 9px; right: 9px; bottom: -6px; background: #d5dae6; z-index: -2; box-shadow: 0 6px 10px rgba(19, 26, 43, 0.2); }
+.soon-month { display: flex; align-items: center; justify-content: center; padding-top: 3px; background: linear-gradient(color-mix(in srgb, var(--t) 86%, #fff), var(--t)); color: #fff; font-weight: 700; font-size: 14px; line-height: 1; }
 /* Public Sans figures sit evenly in their line, so they centre in the white part */
-.soon-day { display: flex; align-items: center; justify-content: center; color: #131a2b; background: #fff; font: 800 38px/1 "Public Sans", system-ui, sans-serif; letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; }
+.soon-day { display: flex; align-items: center; justify-content: center; color: #131a2b; font: 800 38px/1 "Public Sans", system-ui, sans-serif; letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; }
 .soon-day.soon-year { font-size: 22px; letter-spacing: 0; }
 
-/* the pages being torn off, with room round the pad for them to lift over (the margins match lib/pagePeel.js) */
-.soon-pages { position: absolute; z-index: 1; left: -100px; top: -44px; width: calc(100% + 110px); height: calc(100% + 78px); max-width: none; pointer-events: none; }
-.soon-rings { position: absolute; z-index: 2; top: -7px; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 20px; }
-.soon-rings i { width: 7px; height: 17px; border-radius: 4px; background: linear-gradient(#fff, #cfd5e2); box-shadow: 0 0 0 1px rgba(19, 26, 43, 0.22), 0 2px 3px rgba(19, 26, 43, 0.25); }
+/* the pages being torn off, with room round the pad for them to lift over and fall past (the margins match lib/pagePeel.js) */
+.soon-pages { position: absolute; z-index: 1; left: -100px; top: -44px; width: calc(100% + 110px); height: calc(100% + 96px); max-width: none; pointer-events: none; }
+.soon-rings { position: absolute; z-index: 2; top: -5px; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 23px; }
+.soon-rings i { width: 4px; height: 13px; border-radius: 2px; background: linear-gradient(90deg, #aab2c3, #fff 45%, #aab2c3); box-shadow: 0 1px 2px rgba(19, 26, 43, 0.35); }
 .soon-when { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; min-width: 0; }
 .soon-topic { display: flex; align-items: center; gap: 6px; color: var(--t); font-weight: 700; font-size: 13px; }
 .soon-when > b { font: 700 25px/1.15 "Newsreader", Georgia, serif; }

@@ -54,10 +54,22 @@ const AskArt = () => (
   </span>
 );
 
+// five columns on a white card with a line joining their tops: the line is drawn from the same heights, so each dot sits over its own column
+const BARS = [20, 30, 26, 42, 54];
+const barX = (i) => 23 + i * 26;
+const barTop = (h) => 88 - 12 - h - 9;
+
 const NumbersArt = () => (
   <span className="way-scene way-nums">
-    {[38, 52, 44, 66, 58, 82].map((h, i) => <i key={i} style={{ "--h": `${h}px`, "--n": i }} />)}
-    <span className="way-trend"><svg width="160" height="92" viewBox="0 0 160 92" fill="none"><path d="M6 70 L34 54 L62 62 L90 36 L118 44 L150 14" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" /><circle cx="150" cy="14" r="5" fill="currentColor" /></svg></span>
+    <span className="way-sheet">
+      {BARS.map((h, i) => <i key={i} style={{ "--h": `${h}px`, "--n": i, left: barX(i) - 8 }} />)}
+      <span className="way-trend">
+        <svg width="150" height="88" viewBox="0 0 150 88" fill="none">
+          <path d={BARS.map((h, i) => `${i ? "L" : "M"}${barX(i)} ${barTop(h)}`).join(" ")} stroke="#1B2333" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          {BARS.map((h, i) => <circle key={i} cx={barX(i)} cy={barTop(h)} r={i === BARS.length - 1 ? 5 : 3} fill={i === BARS.length - 1 ? "#FFC53D" : "#fff"} stroke="#1B2333" strokeWidth="2" />)}
+        </svg>
+      </span>
+    </span>
   </span>
 );
 
@@ -69,14 +81,20 @@ const SeatArt = () => (
   </span>
 );
 
+// two figures tracked across three governments (the strip along the bottom: Labour, Conservative, Labour), with a marker moving through the years
 const CompareArt = () => (
   <span className="way-scene way-compare">
-    <span className="way-bands"><i /><i /><i /></span>
-    <span className="way-drawn">
-      <svg width="176" height="88" viewBox="0 0 176 88" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3.5">
-        <path d="M4 66 C30 60 38 30 62 36 S100 62 124 44 S158 18 172 14" stroke="#fff" />
-        <path d="M4 38 C28 46 46 68 70 62 S108 26 130 32 S160 56 172 60" stroke="#FFE08A" />
-      </svg>
+    <span className="way-sheet">
+      <span className="way-eras"><i /><i /><i /></span>
+      <span className="way-drawn">
+        <svg width="168" height="72" viewBox="0 0 168 72" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3">
+          <path d="M12 56C30 54 40 30 58 32S86 50 108 39S138 17 154 14" stroke="#12965A" />
+          <path d="M12 24C30 26 46 44 64 49S96 36 112 43S140 56 154 55" stroke="#F09D0C" />
+          <circle cx="154" cy="14" r="4.500" fill="#12965A" stroke="none" />
+          <circle cx="154" cy="55" r="4.500" fill="#F09D0C" stroke="none" />
+        </svg>
+      </span>
+      <span className="way-cursor" />
     </span>
   </span>
 );

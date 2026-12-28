@@ -9,7 +9,7 @@ html body .way-tile, html body .way-tile:hover { color: var(--c-ink); text-decor
 }
 .way-tile:active { translate: 0 -2px; }
 /* the picture's window */
-.way-art { position: relative; justify-self: stretch; display: flex; align-items: center; justify-content: center; height: 128px; overflow: hidden; container-type: inline-size; color: #fff; background: radial-gradient(130% 150% at 100% 0, color-mix(in srgb, var(--f) 58%, var(--c-navy)), color-mix(in srgb, var(--f) 30%, var(--c-navy)) 70%); }
+.way-art { position: relative; justify-self: stretch; display: flex; align-items: center; justify-content: center; height: 128px; overflow: hidden; container-type: inline-size; color: #fff; background: radial-gradient(90% 120% at 88% -10%, color-mix(in srgb, var(--f) 62%, #fff) 0%, transparent 62%), linear-gradient(150deg, var(--f) 30%, color-mix(in srgb, var(--f) 76%, var(--c-navy))); }
 .way-art::after { content: ""; position: absolute; inset: 0; background: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1.6px) 0 0 / 14px 14px; pointer-events: none; }
 .way-stage { position: relative; z-index: 1; display: block; flex: none; width: 200px; height: 104px; transition: scale 0.35s var(--ease-out); }
 .way-body { display: grid; align-content: start; gap: 8px; padding: 16px 18px 6px; }
