@@ -1,89 +1,39 @@
 /** @jsxImportSource react */
-// The front page's "What you can do here": eight ways in, each with a small moving picture of what it does. The pictures are ordinary page elements moved with
-// CSS (not shapes inside a drawing, which Safari places wrongly when the page is magnified), and they only run while the boxes are on screen.
-import { useEffect, useRef, useState } from "react";
-import { IconSearch, IconBills, IconTrend, IconAsk, IconPin, IconSwing, IconCompareTime, IconGlossary } from "./icons";
+// The front page's "What you can do here": eight ways in, each with a small moving picture of what it does (StartArt.jsx, loaded just after). The pictures only
+// run while the boxes are on screen.
+import { useEffect, useRef, useState, lazy, Suspense } from "react";
 import "./starttiles.css";
 
-const times = (n) => Array.from({ length: n }, (_, i) => i);
+// the pictures are decoration: if their file cannot be fetched the boxes simply go without them
+const StartArt = lazy(() => import("./StartArt").catch(() => ({ default: () => null })));
 
-// each picture is drawn on a stage 200 by 104, which shrinks to fit a narrow box
-const MapArt = () => (
-  <span className="way-map">
-    {[[2, 4], [1, 6], [0, 7], [1, 6], [2, 4]].map(([start, count], row) => times(count).map((i) => <i key={`${row}-${i}`} style={{ left: 40 + (start + i) * 17 - row, top: 10 + row * 17 }} />))}
-    <b className="way-ring" />
-    <b className="way-pin"><i /></b>
-  </span>
-);
-
-const MoneyArt = () => (
-  <span className="way-money">
-    <span className="way-end" data-side="from"><i /><i /><i /></span>
-    <span className="way-path" />
-    {times(3).map((i) => <span key={i} className="way-coin" style={{ "--n": i }}>£</span>)}
-    <span className="way-end" data-side="to"><i /><i /></span>
-  </span>
-);
-
-const BillArt = () => (
-  <span className="way-bill">
-    <span className="way-paper">{times(4).map((i) => <i key={i} style={{ "--n": i }} />)}</span>
-    <span className="way-steps">{times(5).map((i) => <i key={i} style={{ "--n": i }} />)}</span>
-    <span className="way-tick">✓</span>
-  </span>
-);
-
-const AskArt = () => (
-  <span className="way-ask">
-    <span className="way-q">Why?</span>
-    <span className="way-a"><span className="way-dots"><i /><i /><i /></span><span className="way-lines"><i /><i /><i /></span></span>
-  </span>
-);
-
-const NumbersArt = () => (
-  <span className="way-nums">
-    {[38, 52, 44, 66, 58, 82].map((h, i) => <i key={i} style={{ "--h": `${h}px`, "--n": i }} />)}
-    <span className="way-trend"><svg width="160" height="92" viewBox="0 0 160 92" fill="none"><path d="M6 70 L34 54 L62 62 L90 36 L118 44 L150 14" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" /><circle cx="150" cy="14" r="5" fill="currentColor" /></svg></span>
-  </span>
-);
-
-const SeatArt = () => (
-  <span className="way-seat">
-    <span className="way-dial" />
-    <span className="way-needle" />
-    <span className="way-hub" />
-  </span>
-);
-
-const CompareArt = () => (
-  <span className="way-compare">
-    <span className="way-bands"><i /><i /><i /></span>
-    <span className="way-drawn">
-      <svg width="176" height="88" viewBox="0 0 176 88" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3.5">
-        <path d="M4 66 C30 60 38 30 62 36 S100 62 124 44 S158 18 172 14" stroke="#fff" />
-        <path d="M4 38 C28 46 46 68 70 62 S108 26 130 32 S160 56 172 60" stroke="#FFE08A" />
-      </svg>
-    </span>
-  </span>
-);
-
-const WordArt = () => (
-  <span className="way-words">
-    {[["Whip", "keeps MPs in line"], ["Hansard", "the written record"], ["Division", "a counted vote"]].map(([word, means], i) => (
-      <span key={word} className="way-card" style={{ "--n": i }}><b>{word}</b><small>{means}</small></span>
-    ))}
-  </span>
+// each icon is an outline over a soft fill of the same shape
+const ICONS = {
+  myMP: ["M12 21.500s7-6.200 7-12a7 7 0 1 0-14 0c0 5.800 7 12 7 12Z", "M12 12a2.600 2.600 0 1 0 0-5.200 2.600 2.600 0 0 0 0 5.200Z"],
+  followTheMoney: ["M10.500 18a7.500 7.500 0 1 0 0-15 7.500 7.500 0 0 0 0 15Z", "m16 16 5 5M12.800 8c-.4-.9-1.2-1.4-2.200-1.400-1.400 0-2.200.9-2.200 2.200v4.600h4.800M7.600 11h3.600"],
+  voting: ["M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z", "M14 3v5h5M8.500 14.500l2.300 2.300 4.700-4.800"],
+  answers: ["M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z", "M9.800 8.700c.2-1.2 1.100-1.900 2.300-1.900 1.300 0 2.200.8 2.200 1.900 0 1.600-2.200 1.600-2.200 3.100M12.100 14.300h.01"],
+  economy: ["M4 13h4v8H4zM10 9h4v12h-4zM16 5h4v16h-4z", "M3 21h18"],
+  marginals: ["M3 17a9 9 0 0 1 18 0v1H3Z", "m12 17 4-5.500"],
+  indicators: ["M3 4v16h18V9l-5 5-4-4-5 4z", "m3 14 4-4 5 4 4-6 5 3"],
+  glossary: ["M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2Z", "M4 20a2 2 0 0 0 2 2h14v-4M9 8h7M9 12h4"],
+};
+const Glyph = ({ name }) => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+    <path d={ICONS[name][0]} fill="currentColor" fillOpacity="0.28" />
+    <path d={ICONS[name][1]} />
+  </svg>
 );
 
 const FEATURES = [
-  { key: "myMP", label: "Find your MP", line: "See who represents you, how they vote and what they have declared.", icon: IconPin, color: "#1E4FB8", Art: MapArt },
-  { key: "followTheMoney", label: "Follow the money", line: "Trace a donor to every MP and party they have given money to.", icon: IconSearch, color: "#D9531C", Art: MoneyArt },
-  { key: "voting", label: "Understand the bills", line: "Plain-English guides to the laws being debated, and how MPs voted.", icon: IconBills, color: "#8A3DD1", Art: BillArt },
-  { key: "answers", label: "Ask a question", line: "Why is housing so expensive? Get a short answer, the latest figures and what each party says.", icon: IconAsk, color: "#2068CF", Art: AskArt },
-  { key: "economy", label: "See the numbers", line: "Prices, jobs, housing, crime and more, in charts you can actually read.", icon: IconTrend, color: "#0B7F8A", Art: NumbersArt },
-  { key: "marginals", label: "Check your seat", line: "How close your seat was at the last election, and what could flip it.", icon: IconSwing, color: "#C9343A", Art: SeatArt },
-  { key: "indicators", label: "Compare over time", line: "Pick any figures and watch how they moved under each government.", icon: IconCompareTime, color: "#96690B", Art: CompareArt },
-  { key: "glossary", label: "Learn the language", line: "A jargon buster for the words used in politics and the news.", icon: IconGlossary, color: "#A8336F", Art: WordArt },
+  { key: "myMP", label: "Find your MP", line: "See who represents you, how they vote and what they have declared.", color: "#1E4FB8" },
+  { key: "followTheMoney", label: "Follow the money", line: "Trace a donor to every MP and party they have given money to.", color: "#D9531C" },
+  { key: "voting", label: "Understand the bills", line: "Plain-English guides to the laws being debated, and how MPs voted.", color: "#8A3DD1" },
+  { key: "answers", label: "Ask a question", line: "Why is housing so expensive? Get a short answer, the latest figures and what each party says.", color: "#2068CF" },
+  { key: "economy", label: "See the numbers", line: "Prices, jobs, housing, crime and more, in charts you can actually read.", color: "#0B7F8A" },
+  { key: "marginals", label: "Check your seat", line: "How close your seat was at the last election, and what could flip it.", color: "#C9343A" },
+  { key: "indicators", label: "Compare over time", line: "Pick any figures and watch how they moved under each government.", color: "#96690B" },
+  { key: "glossary", label: "Learn the language", line: "A jargon buster for the words used in politics and the news.", color: "#A8336F" },
 ];
 
 export default function StartTiles({ onNavigate }) {
@@ -99,9 +49,9 @@ export default function StartTiles({ onNavigate }) {
     <div ref={ref} className={live ? "way-grid is-live" : "way-grid"}>
       {FEATURES.map((f, i) => (
         <button key={f.key} type="button" className="way-tile" onClick={() => onNavigate?.(f.key)} style={{ "--f": f.color, "--i": i }}>
-          <span className="way-art" aria-hidden="true"><span className="way-stage"><f.Art /></span></span>
+          <span className="way-art" aria-hidden="true"><span className="way-stage"><Suspense fallback={null}><StartArt kind={f.key} /></Suspense></span></span>
           <span className="way-body">
-            <span className="way-title"><span className="way-icon" aria-hidden="true"><f.icon size={18} /></span>{f.label}</span>
+            <span className="way-title"><span className="way-icon" aria-hidden="true"><Glyph name={f.key} /></span>{f.label}</span>
             <span className="way-line">{f.line}</span>
           </span>
           <span className="way-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg></span>

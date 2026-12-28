@@ -24,6 +24,7 @@
 .ow-split div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 14px; background: var(--c-paper-sunk); }
 .ow-split dt { flex: 1 1 100%; font: 700 13.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .ow-split dd { margin: 0; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--oc) 14%, var(--c-paper-card)); font: 500 13px/1.6 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.ow-crew h3 { margin: 18px 0 0; font: 700 16px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .ow-lead { margin: 0 0 12px; font: 400 15px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .ow-key { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; margin: 0 0 6px; padding: 0; }
 .ow-key li { display: flex; align-items: center; gap: 7px; font: 600 13px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }

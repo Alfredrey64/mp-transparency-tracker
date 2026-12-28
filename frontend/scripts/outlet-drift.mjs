@@ -15,6 +15,19 @@ export function ownerGone(owner, wikitext) {
   return !new RegExp(near, "i").test(plainText(wikitext));
 }
 
+// a post shown as empty: has the source page since named someone other than whoever left?
+export function filledAgain(profile, wikitext) {
+  const box = /\|\s*(?:chief_?editor|editor)\s*=([^\n]*)/i.exec(plainText(wikitext));
+  if (!box || !box[1].trim() || /vacant/i.test(box[1])) return false;
+  return !(profile.former && new RegExp(profile.former, "i").test(box[1]));
+}
+
+// a company's leader: looked for by surname, as pages write middle names and titles differently
+export function leaderGone(boss, wikitext) {
+  const surname = boss.name.split(" ").at(-1);
+  return !plainText(wikitext).includes(surname);
+}
+
 const pageOfSource = (profile) => decodeURIComponent(profile.sources[0].url.split("/wiki/")[1] ?? "").replace(/_/g, " ");
 
 export async function outletDrift(fetcher = fetch, today = new Date().toISOString().slice(0, 10)) {
@@ -54,13 +67,20 @@ export async function outletDrift(fetcher = fetch, today = new Date().toISOStrin
     }
     if (profile.vacant) {
       const text = await textOf(pageOfSource(profile));
-      if (text && /\|\s*editor\s*=/i.test(text) && !/\|\s*editor\s*=\s*Vacant/i.test(text)) found.push({ name: `${key}: editor`, problem: "the post is no longer shown as vacant, so check src/data/outletProfiles.js" });
+      if (text && filledAgain(profile, text)) found.push({ name: `${key}: editor`, problem: "the post is no longer shown as vacant, so check src/data/outletProfiles.js" });
     }
     const owners = (STAKES[key] ?? []).map(([id]) => OWNERS[id]).filter((o) => o.find);
     const page = pageOfSource(profile);
     if (!owners.length || !page) continue;
     const text = await textOf(page);
     for (const o of owners) if (text && ownerGone(o, text)) found.push({ name: `${key}: ${o.name}`, problem: `owner no longer found on “${page}”, so check src/data/outletProfiles.js` });
+  }
+  // whoever leads each owner, on the page that was used to describe it
+  for (const o of Object.values(OWNERS)) {
+    const page = decodeURIComponent(o.source?.url.split("/wiki/")[1] ?? "").replace(/_/g, " ");
+    if (!page || !o.who) continue;
+    const text = await textOf(page);
+    for (const boss of o.who) if (text && leaderGone(boss, text)) found.push({ name: `${o.name}: ${boss.name}`, problem: `${boss.role} no longer found on “${page}”, so check src/data/outletOwners.js` });
   }
   return found;
 }

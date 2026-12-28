@@ -17,6 +17,9 @@
 .gk-people li > span { display: grid; gap: 2px; min-width: 0; }
 .gk-people b { font: 700 16px/1.25 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .gk-people li > span span { font: 500 13px/1.35 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.gk-hint { margin: 10px 0 0; font: 400 12.5px/1.45 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.gk-mark[data-face] { padding: 4px; border-radius: 50%; }
+.gk .gk-mark[data-face] > * { max-width: none; }
 .gk-soon { margin: 12px 0 0; padding: 9px 12px; border-radius: 12px; background: var(--c-paper-card); border: 1px dashed color-mix(in srgb, var(--gk) 45%, var(--c-hairline)); font: 500 13px/1.45 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .gk-owner-line { margin: 8px 0 0; font: 600 14px/1.45 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .gk-owners li { display: flex; align-items: flex-start; gap: 12px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--gk) 18%, var(--c-hairline)); }

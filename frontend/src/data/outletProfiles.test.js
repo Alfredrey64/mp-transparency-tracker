@@ -6,7 +6,8 @@ import { PHOTOS } from "./outletPeople";
 import { GROUPS, MARK_FILE } from "../components/news/words";
 import { SOURCES } from "../lib/newsFeeds";
 import { STANCE } from "../lib/newsStance";
-import { driftOf, ownerGone } from "../../scripts/outlet-drift.mjs";
+import { driftOf, ownerGone, filledAgain, leaderGone } from "../../scripts/outlet-drift.mjs";
+import { BIOS, OWNER_STORIES } from "./newsBios";
 
 describe("outlet profiles", () => {
   it("has a label and a profile for every outlet read, and nothing for outlets that are not", () => {
@@ -41,6 +42,30 @@ describe("outlet profiles", () => {
       expect(existsSync(`public/outlets/people/${p.file}.jpg`), name).toBe(true);
       expect(p.by && p.licence && p.page.startsWith("https://commons.wikimedia.org/"), name).toBeTruthy();
     }
+  });
+  it("has a career, with its sources, for everyone named as running an outlet or an owner", () => {
+    const named = new Set([...Object.values(PROFILES).flatMap((p) => (p.people ?? []).map((x) => x.name)), ...Object.values(OWNERS).flatMap((o) => (o.who ?? []).map((x) => x.name)), ...Object.values(OWNERS).filter((o) => o.kind === "person" && o.source && !o.mark).map((o) => o.name)]);
+    for (const name of named) {
+      expect(BIOS[name]?.about.length, name).toBeGreaterThan(0);
+      expect(BIOS[name].sources.every((s) => s.url.startsWith("https://")), name).toBe(true);
+    }
+  });
+  it("tells each owner's story, with its dates in order and its sources", () => {
+    for (const id of Object.keys(OWNERS)) {
+      if (["charity", "nonprofit", "lffboard"].includes(id)) continue;
+      const story = OWNER_STORIES[id];
+      expect(story?.about.length, id).toBeGreaterThan(40);
+      expect(story.sources.length, id).toBeGreaterThan(0);
+      const years = story.dates.map(([year]) => Number(year));
+      expect(years, id).toEqual([...years].sort((a, b) => a - b));
+    }
+  });
+  it("notices a filled post and a leader who has gone", () => {
+    expect(filledAgain(PROFILES.metro, "| editor = Deborah Arthurs\n")).toBe(false);
+    expect(filledAgain(PROFILES.metro, "| editor = [[Someone New]]\n")).toBe(true);
+    expect(filledAgain(PROFILES.metro, "| editor = Vacant\n")).toBe(false);
+    expect(leaderGone({ name: "Brian L. Roberts" }, "| key_people = [[Brian L. Roberts]]")).toBe(false);
+    expect(leaderGone({ name: "Piers North" }, "| key_people = Someone Else")).toBe(true);
   });
   it("puts every outlet in one group of logos, with its mark saved", () => {
     expect(GROUPS.flatMap((g) => g.keys).sort()).toEqual(SOURCES.map((s) => s.key).sort());

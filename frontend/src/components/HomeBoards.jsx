@@ -130,7 +130,7 @@ function Interests({ onOpenPerson }) {
     ? (read && read.donations.length ? <><b className="hb-total">£{Math.round(total).toLocaleString("en-GB")}</b> declared across these {read.donations.length} entries</> : "Gifts, donations and visits MPs have declared")
     : "Paid jobs and other work MPs have declared";
   return (
-    <Board tone="interest" id="h-interests" title="Latest declared interests" controls={<Switch options={[["donations", "Gifts and donations"], ["roles", "Roles"]]} value={tab} onChange={setTab} />} note={note} items={items} empty="No entries found." failed="recent declared interests" more={["#/followTheMoney", "Trace any donor"]}>
+    <Board tone="interest" id="h-interests" title="Latest declared interests" controls={<Switch options={[["donations", "Gifts and donations"], ["roles", "Roles"]]} value={tab} onChange={setTab} />} note={note} items={items} empty="No entries found." failed="recent declared interests" more={["#/list", "See every MP’s declared interests"]}>
       {(item) => {
         const p = item.politicians;
         return (

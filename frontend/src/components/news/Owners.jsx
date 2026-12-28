@@ -9,6 +9,8 @@ import { Face, OutletMark, OwnerMark } from "./bits";
 import { GROUPS, NAMES, day, inPost } from "./words";
 import GetToKnow from "./GetToKnow";
 import AboutOwner from "./AboutOwner";
+import AboutPerson from "./AboutPerson";
+import { everyone, placeOf } from "./people";
 import CloseX from "../CloseX";
 import "./owners.css";
 
@@ -86,14 +88,14 @@ function Card({ source, today, onOpen }) {
 function Box({ view, onOpen, onClose }) {
   const ref = useRef(null);
   useEffect(() => { if (!ref.current) return; if (!ref.current.open) ref.current.showModal(); ref.current.scrollTop = 0; }, [view]);
-  const label = view.owner ? `About ${OWNERS[view.owner].name}` : `Get to know ${NAMES[view.outlet]}`;
+  const label = view.person ? `About ${view.person.name}` : view.owner ? `About ${OWNERS[view.owner].name}` : `Get to know ${NAMES[view.outlet]}`;
   return (
     <dialog ref={ref} className="ow-box" aria-label={label} onClose={onClose} onClick={(e) => { if (e.target === ref.current) ref.current.close(); }}>
       <div>
         <button type="button" className="ow-shut" aria-label="Close" onClick={() => ref.current.close()}><CloseX /></button>
-        {view.owner
-          ? <AboutOwner key={view.owner} id={view.owner} onOutlet={(key) => onOpen({ outlet: key })} />
-          : <GetToKnow source={view.outlet} onOwner={(id) => onOpen({ owner: id })} />}
+        {view.person && <AboutPerson key={view.person.name} person={view.person} onOutlet={(key) => onOpen({ outlet: key })} onOwner={(id) => onOpen({ owner: id })} />}
+        {view.owner && <AboutOwner key={view.owner} id={view.owner} onOutlet={(key) => onOpen({ outlet: key })} />}
+        {view.outlet && <GetToKnow source={view.outlet} onOwner={(id) => onOpen({ owner: id })} />}
       </div>
     </dialog>
   );
@@ -149,6 +151,25 @@ export default function Owners() {
             </li>
           ))}
         </ul>
+      </section>
+      <section aria-labelledby="ow-who">
+        <h2 id="ow-who">Meet the people in charge</h2>
+        <p className="ow-lead">Press anyone to read about their career.</p>
+        {[["Running the newsrooms", (x) => x.outlets.length > 0], ["Behind the owners", (x) => !x.outlets.length]].map(([title, which]) => (
+          <div key={title} className="ow-crew">
+            <h3>{title}</h3>
+            <ul className="ow-people">
+              {everyone(today).filter(which).map((person) => (
+                <li key={person.name}>
+                  <button type="button" aria-haspopup="dialog" style={{ "--oc": person.owners.length ? colourOf(person.owners[0]) : GROUPS.find((g) => g.keys.includes(person.outlets[0]))?.colour }} onClick={(e) => open({ person }, e.currentTarget)}>
+                    <Face name={person.name} size={60} />
+                    <span><b>{person.name}</b><small>{person.role}, {placeOf(person)}</small></span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </section>
       <p className="ow-note">Shares are shown where a source gave one. Checked {day(PROFILES_CHECKED)}; sources and photo credits are in each box. People and owners change, so check before quoting.</p>
       {view && <Box view={view} onOpen={open} onClose={close} />}

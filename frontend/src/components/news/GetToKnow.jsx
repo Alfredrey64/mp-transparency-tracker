@@ -4,9 +4,12 @@
 import { PROFILES, PROFILES_CHECKED } from "../../data/outletProfiles";
 import { OWNERS, STAKES } from "../../data/outletOwners";
 import { PHOTOS } from "../../data/outletPeople";
+import { OWNER_STORIES } from "../../data/newsBios";
 import { STANCE } from "../../lib/newsStance";
-import { Face, OutletMark, OwnerMark, Out, Stance } from "./bits";
-import { GROUPS, NAMES, day, inPost, nextInPost } from "./words";
+import { OutletMark, OwnerMark, Out, Stance } from "./bits";
+import { GROUPS, NAMES, day } from "./words";
+import { PersonList } from "./Career";
+import { running } from "./people";
 import "./getknow.css";
 
 const ICONS = {
@@ -30,8 +33,7 @@ export default function GetToKnow({ source, onOwner }) {
   const p = PROFILES[source];
   if (!p) return null;
   const today = new Date().toISOString().slice(0, 10);
-  const people = inPost(p.people, today);
-  const next = nextInPost(p.people, today);
+  const people = running(source, today);
   const stakes = STAKES[source] ?? [];
   const group = GROUPS.find((g) => g.keys.includes(source));
   return (
@@ -53,12 +55,8 @@ export default function GetToKnow({ source, onOwner }) {
         <div className="gk-two">
           <section className="gk-sec" aria-label="Who runs it">
             <h4>Who runs it</h4>
-            {people.length > 0 && (
-              <ul className="gk-people">
-                {people.map((x) => <li key={x.name}><Face name={x.name} size={56} /><span><b>{x.name}</b><span>{x.role}</span></span></li>)}
-              </ul>
-            )}
-            {next && <p className="gk-soon">{next.name} takes over on {day(next.from)}.</p>}
+            {people.length > 0 && <PersonList key={source} people={people} />}
+            {people.length > 0 && <p className="gk-hint">Press a name to read about their career.</p>}
             {p.vacant && <p className="gk-soon">{p.vacant}</p>}
           </section>
           <section className="gk-sec" aria-label="Who owns it">
@@ -71,6 +69,7 @@ export default function GetToKnow({ source, onOwner }) {
                   <div>
                     <p><b>{OWNERS[id].name}</b>{share && <span className="gk-share">{share}%</span>}</p>
                     <p>{OWNERS[id].about}</p>
+                    {OWNER_STORIES[id] && <p>{OWNER_STORIES[id].about}</p>}
                     {onOwner && <button type="button" className="gk-more" onClick={() => onOwner(id)}>More about {OWNERS[id].short ?? OWNERS[id].name}</button>}
                   </div>
                 </li>

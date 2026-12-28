@@ -13,4 +13,7 @@ export const PHOTOS = {
   "Rupert Murdoch": { file: "murdoch", by: "Eva Rinaldi", licence: "CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:Rupert_Murdoch_-_Flickr_-_Eva_Rinaldi_Celebrity_and_Live_Music_Photographer.jpg" },
   "Aaron Bastani": { file: "bastani", by: "Novara Media", licence: "CC BY 3.0", page: "https://commons.wikimedia.org/wiki/File:Aaron_Bastani_2021.png" },
   "Ash Sarkar": { file: "sarkar", by: "TheCraftyCailleach", licence: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Ash_Sarkar_13.6.2026_(cropped).jpg" },
+  "Lachlan Murdoch": { file: "lmurdoch", by: "Eva Rinaldi", licence: "CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:Lachlan_Murdoch_in_May_2013_(cropped).jpg" },
+  "Brian L. Roberts": { file: "roberts", by: "Scott McLeod", licence: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:Brian_Roberts_Comcast.jpg" },
+  "Christopher Chandler": { file: "chandler", by: "ARC Forum", licence: "CC0", page: "https://commons.wikimedia.org/wiki/File:Christopher_Chandler_shares_remarks_at_the_evening_function_of_ARC_Forum_2023,_30_October_2023_(cropped).jpg" },
 };

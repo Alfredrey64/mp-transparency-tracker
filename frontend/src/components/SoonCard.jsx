@@ -1,4 +1,4 @@
-// One of the front page's dated changes: a tear-off calendar whose pages peel away from the corner until the day it happens, how long there is to go, and the figure before and after.
+// One of the front page's dated changes: a calendar whose pages flip over until the day it happens, how long there is to go, and the figure before and after.
 import TopicMark from "./TopicMark";
 import { TOPICS } from "../data/comingChanges";
 import { daysTo, inWords, pagesTo } from "../lib/comingChanges";
@@ -7,6 +7,22 @@ import "./sooncard.css";
 const month = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" });
 const dayOf = (date) => Number(date.slice(8));
 const longDay = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+
+// A turning page is five strips, each hinged to the one above, so the paper can bend as it goes over. Every strip shows its own band of the same page.
+const STRIPS = 5;
+function Strip({ date, at = 0 }) {
+  return (
+    <span className="soon-strip" style={{ "--s": at }} data-end={at === STRIPS - 1 ? "1" : undefined}>
+      <span className="soon-front">
+        <span className="soon-face">
+          <span className="soon-month">{month(date)}</span>
+          <b className="soon-day">{dayOf(date)}</b>
+        </span>
+      </span>
+      {at < STRIPS - 1 && <Strip date={date} at={at + 1} />}
+    </span>
+  );
+}
 
 export default function SoonCard({ change: c, today, seen, order = 0 }) {
   const wait = inWords(daysTo(c.date, today));
@@ -25,13 +41,9 @@ export default function SoonCard({ change: c, today, seen, order = 0 }) {
             </span>
             {pages.map((date, i) => (
               <span key={date} className="soon-page" style={{ "--page": i, zIndex: pages.length - i }}>
-                {/* the shadow the lifting corner throws, what is left of the page, and the back of the part folded over */}
+                {/* the shadow the turning page throws on the one below, then the page itself */}
                 <span className="soon-cast" />
-                <span className="soon-face">
-                  <span className="soon-month">{month(date)}</span>
-                  <b className="soon-day">{dayOf(date)}</b>
-                </span>
-                <span className="soon-fold"><span className="soon-back" /></span>
+                <Strip date={date} />
               </span>
             ))}
           </span>

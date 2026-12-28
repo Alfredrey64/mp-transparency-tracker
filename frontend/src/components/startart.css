@@ -1,0 +1,85 @@
+/* The moving pictures on the front page's eight ways in (StartArt.jsx). Each is drawn on a stage 200 by 104 whose middle is (100, 52), and everything is centred
+   on that point. Every loop ends where it began, or is out of sight when it starts again, so none of them jumps. --f is the box's colour. */
+.way-scene { position: absolute; inset: 0; display: block; animation: way-appear 0.4s ease-out both; }
+.way-grid:not(.is-live) .way-scene * { animation-play-state: paused !important; }
+
+/* a map of seats, a pin dropping onto the middle one */
+.way-map i { position: absolute; width: 14px; height: 16px; background: rgba(255, 255, 255, 0.34); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.way-map i[data-you] { background: #fff; animation: way-you 3.8s ease-in-out infinite; }
+.way-ring { position: absolute; left: 91px; top: 48px; width: 18px; height: 8px; box-sizing: border-box; border-radius: 50%; border: 2px solid #fff; opacity: 0; animation: way-ripple 3.8s ease-out infinite; }
+.way-pin { position: absolute; left: 89px; top: 25.44px; width: 22px; height: 22px; border-radius: 50% 50% 50% 0; rotate: -45deg; background: #FFD14D; box-shadow: -2px 4px 9px rgba(0, 0, 0, 0.28); animation: way-hop 3.8s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.way-pin i { position: absolute; left: 7px; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--f); clip-path: none; }
+
+/* money moving from a company to an MP */
+.way-end { position: absolute; top: 29px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: #fff; color: var(--f); box-shadow: 0 8px 14px rgba(0, 0, 0, 0.22); }
+.way-end[data-side="from"] { left: 8px; }
+.way-end[data-side="to"] { right: 8px; border-radius: 50%; animation: way-receive 1.2s ease-in-out -0.6s infinite; }
+.way-path { position: absolute; left: 60px; right: 60px; top: 50.5px; border-top: 3px dashed rgba(255, 255, 255, 0.45); }
+.way-coin { position: absolute; left: 47px; top: 38.5px; display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: linear-gradient(145deg, #FFE27A, #E3A008); color: #6B4700; font: 800 15px/1 "Public Sans", system-ui, sans-serif; box-shadow: 0 0 0 2px #FFF1B8 inset, 0 4px 8px rgba(0, 0, 0, 0.25); opacity: 0; animation: way-pay 3.6s linear calc(var(--n) * -1.2s) infinite; }
+
+/* a bill working through its stages */
+.way-paper { position: absolute; left: 58px; top: 3px; display: grid; align-content: center; gap: 8px; width: 84px; height: 76px; padding: 0 12px; box-sizing: border-box; border-radius: 10px; background: #fff; box-shadow: 0 10px 18px rgba(0, 0, 0, 0.26); }
+.way-paper i { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--f) 45%, #fff); transform-origin: left; animation: way-write 4.2s ease-out calc(var(--n) * 0.22s) infinite both; }
+.way-paper i:first-child { background: var(--f); width: 70%; }
+.way-paper i:last-child { width: 55%; }
+.way-steps { position: absolute; left: 40px; right: 40px; bottom: 3px; display: flex; justify-content: space-between; }
+.way-steps::before { content: ""; position: absolute; left: 6px; right: 6px; top: 5px; border-top: 2px solid rgba(255, 255, 255, 0.45); }
+.way-steps i { position: relative; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25); animation: way-step 4.2s ease-out calc(0.9s + var(--n) * 0.36s) infinite both; }
+.way-tick { position: absolute; left: 126px; top: 53px; display: grid; place-items: center; width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; background: #1F9D5B; border: 2.5px solid #fff; color: #fff; font: 800 15px/1 "Public Sans", system-ui, sans-serif; animation: way-stamp 4.2s cubic-bezier(0.3, 1.6, 0.5, 1) infinite both; }
+
+/* a question, then its answer */
+.way-q { position: absolute; left: 16px; top: 8px; padding: 9px 16px; border-radius: 18px 18px 18px 4px; background: #fff; color: var(--f); font: 800 17px/1.2 "Public Sans", system-ui, sans-serif; box-shadow: 0 8px 14px rgba(0, 0, 0, 0.22); animation: way-say 4.8s cubic-bezier(0.3, 1.5, 0.5, 1) infinite both; }
+.way-a { position: absolute; right: 16px; top: 50px; width: 108px; height: 46px; box-sizing: border-box; border-radius: 18px 18px 4px 18px; background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255, 255, 255, 0.75); animation: way-say 4.8s cubic-bezier(0.3, 1.5, 0.5, 1) 0.7s infinite both; }
+.way-dots, .way-lines { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.way-dots { gap: 6px; opacity: 0; animation: way-typing 4.8s linear 0.7s infinite both; }
+.way-dots i { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: way-bob 0.8s ease-in-out infinite alternate; }
+.way-dots i:nth-child(2) { animation-delay: 0.18s; }
+.way-dots i:nth-child(3) { animation-delay: 0.36s; }
+.way-lines { flex-direction: column; align-items: flex-start; gap: 6px; padding-left: 15px; animation: way-answered 4.8s ease-out 0.7s infinite both; }
+.way-lines i { width: 74px; height: 5px; border-radius: 3px; background: #fff; }
+.way-lines i:nth-child(2) { width: 58px; }
+.way-lines i:nth-child(3) { width: 42px; }
+
+/* bars and a rising line */
+.way-nums i { position: absolute; bottom: 11px; left: calc(23.5px + var(--n) * 27px); width: 18px; height: var(--h); border-radius: 5px 5px 2px 2px; background: linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.26)); transform-origin: bottom; animation: way-grow 4.4s cubic-bezier(0.3, 1.3, 0.5, 1) calc(var(--n) * 0.1s) infinite both; }
+.way-trend { position: absolute; left: 20px; top: 0; width: 160px; height: 92px; color: #FFE08A; animation: way-reveal 4.4s ease-in-out infinite both; }
+
+/* a swingometer */
+.way-dial { position: absolute; left: 40px; top: 7px; width: 120px; height: 60px; overflow: hidden; }
+.way-dial::before { content: ""; position: absolute; left: 0; top: 0; width: 120px; height: 120px; border-radius: 50%; background: conic-gradient(from 270deg, #7FB2FF 0 25%, #fff 0 25.6%, #FFD14D 0 50%, transparent 0); -webkit-mask: radial-gradient(circle, transparent 37px, #000 38px); mask: radial-gradient(circle, transparent 37px, #000 38px); filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.25)); }
+.way-needle { position: absolute; left: 98px; top: 23px; width: 4px; height: 46px; border-radius: 3px; background: #fff; transform-origin: 50% 44px; rotate: 24deg; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); animation: way-swing 5.2s ease-in-out infinite; }
+.way-hub { position: absolute; left: 91px; top: 58px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.3); }
+.way-seat::after { content: "swing"; position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font: 700 13px/1 "Public Sans", system-ui, sans-serif; color: rgba(255, 255, 255, 0.9); }
+
+/* two measures across three governments */
+.way-bands { position: absolute; inset: 8px 12px; display: flex; gap: 4px; }
+.way-bands i { flex: 1; border-radius: 8px; background: rgba(255, 255, 255, 0.12); }
+.way-bands i:nth-child(2) { flex: 1.4; background: rgba(255, 255, 255, 0.22); }
+.way-drawn { position: absolute; left: 12px; top: 8px; width: 176px; height: 88px; animation: way-reveal 5s ease-in-out infinite both; }
+
+/* cards of words, one after another */
+.way-card { position: absolute; left: 34px; top: 16px; display: grid; justify-items: center; align-content: center; gap: 3px; width: 132px; height: 72px; border-radius: 12px; background: #fff; color: #1B2333; box-shadow: 0 10px 18px rgba(0, 0, 0, 0.26); backface-visibility: hidden; opacity: 0; animation: way-flip 7.2s cubic-bezier(0.4, 0, 0.2, 1) calc((var(--n) - 3) * 2.4s) infinite both; }
+.way-card b { font: 700 22px/1.1 "Newsreader", Georgia, serif; color: var(--f); }
+.way-card small { font: 600 11.5px/1.2 "Public Sans", system-ui, sans-serif; color: #4B5468; }
+.way-words::before, .way-words::after { content: ""; position: absolute; left: 46px; top: 17px; width: 108px; height: 70px; border-radius: 12px; background: rgba(255, 255, 255, 0.28); rotate: -7deg; }
+.way-words::after { rotate: 7deg; }
+
+@keyframes way-appear { from { opacity: 0; } }
+@keyframes way-hop { 0%, 30%, 100% { translate: 0 0; } 48% { translate: 0 -13px; } 64% { translate: 0 0; } 71% { translate: 0 -3px; } 78% { translate: 0 0; } }
+@keyframes way-ripple { 0%, 62% { scale: 0.5; opacity: 0; } 66% { opacity: 1; } 96% { scale: 3.2; opacity: 0; } 100% { scale: 3.2; opacity: 0; } }
+@keyframes way-you { 0%, 56%, 100% { opacity: 0.6; } 68%, 86% { opacity: 1; } }
+@keyframes way-pay { 0% { translate: 0 0; opacity: 0; scale: 0.6; } 9% { opacity: 1; scale: 1; } 24% { translate: 39px -14px; } 40% { translate: 78px 0; opacity: 1; scale: 1; } 48%, 100% { translate: 92px 0; opacity: 0; scale: 0.6; } }
+@keyframes way-receive { 0%, 55%, 100% { scale: 1; } 76% { scale: 1.1; } }
+@keyframes way-write { 0% { transform: scaleX(0); opacity: 1; } 20%, 90% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes way-step { 0% { scale: 0.55; opacity: 0.45; } 7% { scale: 1.35; opacity: 1; } 12%, 70% { scale: 1; opacity: 1; } 100% { scale: 0.55; opacity: 0.45; } }
+@keyframes way-stamp { 0%, 62% { scale: 0; opacity: 0; } 70%, 90% { scale: 1; opacity: 1; } 100% { scale: 1; opacity: 0; } }
+@keyframes way-say { 0% { scale: 0.4; opacity: 0; } 10%, 90% { scale: 1; opacity: 1; } 100% { scale: 0.9; opacity: 0; } }
+@keyframes way-typing { 0%, 14% { opacity: 0; } 18%, 36% { opacity: 1; } 40%, 100% { opacity: 0; } }
+@keyframes way-answered { 0%, 40% { opacity: 0; transform: translateY(5px); } 48%, 100% { opacity: 1; transform: none; } }
+@keyframes way-bob { to { translate: 0 -5px; } }
+@keyframes way-grow { 0% { transform: scaleY(0.18); } 24%, 88% { transform: scaleY(1); } 100% { transform: scaleY(0.18); } }
+@keyframes way-reveal { 0% { clip-path: inset(-8px 100% -8px -8px); opacity: 1; } 45%, 88% { clip-path: inset(-8px -8px -8px -8px); opacity: 1; } 100% { clip-path: inset(-8px -8px -8px -8px); opacity: 0; } }
+@keyframes way-swing { 0%, 100% { rotate: -36deg; } 25% { rotate: 28deg; } 50% { rotate: -10deg; } 75% { rotate: 42deg; } }
+@keyframes way-flip { 0% { transform: rotateX(-90deg); opacity: 0; } 3.5%, 29.8% { transform: none; opacity: 1; } 33.3% { transform: rotateX(90deg); opacity: 0; } 100% { transform: rotateX(90deg); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .way-scene, .way-scene * { animation: none !important; } .way-coin:nth-of-type(3) { opacity: 1; translate: 39px 0; } .way-card:first-child { opacity: 1; } }

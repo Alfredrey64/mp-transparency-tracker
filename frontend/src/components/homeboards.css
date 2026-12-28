@@ -3,13 +3,15 @@
 .hb-board { --hb: #B4570F; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: 22px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1); }
 .hb-board[data-tone="change"] { --hb: #6A47D9; }
 .hb-board[data-tone="bill"] { --hb: #1E4FB8; }
-.hb-board > header { display: grid; align-content: start; gap: 10px; min-height: 104px; box-sizing: border-box; padding: 16px 16px 14px; background: radial-gradient(130% 160% at 100% 0, color-mix(in srgb, var(--hb) 70%, #fff), var(--hb) 55%, color-mix(in srgb, var(--hb) 78%, #000)); color: #fff; }
-.hb-board h2 { margin: 0; font: 700 20px/1.2 "Figures", "Newsreader", Georgia, serif; color: #fff; }
-.hb-switch { display: flex; flex-wrap: wrap; gap: 4px; justify-self: start; padding: 4px; border-radius: 999px; background: rgba(0, 0, 0, 0.22); }
-.hb-switch button { min-height: 32px; padding: 6px 13px; border: 0; border-radius: 999px; background: transparent; color: #fff; font: 700 13px "Public Sans", system-ui, sans-serif; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
-.hb-switch button[aria-pressed="true"] { background: #fff; color: color-mix(in srgb, var(--hb) 85%, #000); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); }
-.hb-switch button:focus-visible { outline: 3px solid #fff; outline-offset: 1px; }
-.hb-note { min-height: 62px; box-sizing: border-box; margin: 0; display: flex; flex-wrap: wrap; align-content: center; align-items: baseline; column-gap: 5px; padding: 10px 16px; border-bottom: 1px solid var(--c-hairline); background: color-mix(in srgb, var(--hb) 7%, var(--c-paper-card)); font: 500 13px/1.45 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+/* a pale wash of the board's colour with a band of it along the top, so the three can be told apart without shouting */
+.hb-board > header { display: grid; align-content: center; justify-items: center; gap: 11px; min-height: 108px; box-sizing: border-box; padding: 14px 14px 13px; text-align: center; border-top: 4px solid var(--hb); border-bottom: 1px solid color-mix(in srgb, var(--hb) 20%, var(--c-hairline)); background: color-mix(in srgb, var(--hb) 7%, var(--c-paper-card)); }
+.hb-board h2 { margin: 0; font: 700 20px/1.2 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); text-wrap: balance; }
+.hb-switch { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 3px; border-radius: 999px; background: var(--c-paper-card); border: 1px solid color-mix(in srgb, var(--hb) 24%, var(--c-hairline)); }
+.hb-switch button { min-height: 32px; padding: 6px 13px; border: 0; border-radius: 999px; background: transparent; color: var(--c-ink-soft); font: 700 13px "Public Sans", system-ui, sans-serif; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+.hb-switch button[aria-pressed="true"] { background: color-mix(in srgb, var(--hb) 15%, var(--c-paper-card)); color: color-mix(in srgb, var(--hb) 82%, var(--c-ink)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hb) 38%, transparent); }
+.hb-switch button:focus-visible { outline: 3px solid var(--hb); outline-offset: 1px; }
+[data-theme="dark"] .hb-switch button[aria-pressed="true"] { color: color-mix(in srgb, var(--hb) 35%, var(--c-ink)); }
+.hb-note { min-height: 62px; box-sizing: border-box; margin: 0; display: flex; flex-wrap: wrap; align-content: center; align-items: baseline; column-gap: 5px; padding: 10px 16px; border-bottom: 1px solid var(--c-hairline); justify-content: center; text-align: center; font: 500 13px/1.45 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .hb-total { font: 800 20px/1.2 "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--hb) 85%, var(--c-ink)); }
 .hb-board ul { flex: 1; display: flex; flex-direction: column; list-style: none; margin: 0; padding: 4px 8px; }
 .hb-board li { flex: 1 0 auto; display: flex; min-width: 0; border-bottom: 1px solid var(--c-hairline); animation: hb-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
@@ -56,7 +58,8 @@ button.hb-row:hover, a.hb-row:hover { background: color-mix(in srgb, var(--c, va
 .hb-house em { font: normal 600 11px/1.2 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .hb-house em[data-here] { font-weight: 800; color: var(--c-ink); }
 
-.hb-more { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 14px; border-top: 1px solid var(--c-hairline); background: color-mix(in srgb, var(--hb) 7%, var(--c-paper-card)); font: 700 14px "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--hb) 80%, var(--c-ink)); text-align: center; }
+.hb-more { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 14px; border-top: 1px solid var(--c-hairline); background: color-mix(in srgb, var(--hb) 7%, var(--c-paper-card)); font: 700 14px "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--hb) 80%, var(--c-ink)); text-align: center; text-decoration: none; }
+.hb-more:hover { text-decoration: underline; }
 .hb-none { align-items: center; justify-content: center; padding: 14px; text-align: center; font: 500 14px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .hb-board li.hb-wait { flex-direction: column; justify-content: center; gap: 9px; min-height: 84px; padding: 0 8px; }
 .hb-wait i { display: block; height: 11px; border-radius: 6px; background: var(--c-paper-sunk); }

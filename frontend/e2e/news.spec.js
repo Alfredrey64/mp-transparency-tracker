@@ -111,6 +111,23 @@ test("shows who owns the outlets, traces an owner's titles and opens a title's b
   await expect(box).toHaveCount(0);
 });
 
+test("opens the career of anyone named, from the list of people and from inside a box", async ({ page }) => {
+  await page.goto("/news/owners");
+  await page.getByRole("button", { name: /^Victoria Newton/ }).click();
+  const box = page.getByRole("dialog");
+  await expect(box.getByRole("heading", { name: "Victoria Newton" })).toBeVisible();
+  await expect(box).toContainText("Born in Liverpool");
+  await box.getByRole("button", { name: "The Sun" }).click();
+  await expect(box.getByRole("heading", { name: "Get to know The Sun" })).toBeVisible();
+  const person = box.getByRole("button", { name: /Victoria Newton/ });
+  await expect(person).toHaveAttribute("aria-expanded", "false");
+  await person.click();
+  await expect(person).toHaveAttribute("aria-expanded", "true");
+  await expect(box).toContainText("Born in Liverpool");
+  await box.getByRole("button", { name: "More about News Corp" }).click();
+  await expect(box.getByRole("region", { name: "How it got here" })).toContainText("1969");
+});
+
 test("says so, and points to the outlets, when the headlines cannot be loaded", async ({ page }) => {
   await page.route("**/api/news", (r) => r.fulfill({ status: 502, json: { error: "x" } }));
   await page.goto("/news");

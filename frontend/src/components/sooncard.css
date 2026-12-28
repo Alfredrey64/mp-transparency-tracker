@@ -8,42 +8,36 @@
 .soon.is-seen { opacity: 1; animation: soon-rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--card) * 110ms) backwards; }
 @media (hover: hover) { .soon:hover { translate: 0 -4px; box-shadow: 0 14px 30px color-mix(in srgb, var(--t) 22%, transparent); } }
 .soon-head { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 16px 16px 18px; background: linear-gradient(135deg, color-mix(in srgb, var(--t) 18%, var(--c-paper-card)), color-mix(in srgb, var(--t) 5%, var(--c-paper-card))); }
-/* The calendar: a pad on two rings whose pages peel away from the bottom corner, one after another, until the day is showing. */
+/* The calendar: a clean pad on two rings, whose pages flip up and over, one after another, until the day is showing. */
 .soon-pad { position: relative; flex: 0 0 86px; height: 94px; margin-top: 4px; }
-/* the edges of the pages still under the top one give the pad its thickness, on a board in the subject's colour */
-.soon-pad::before, .soon-pad::after { content: ""; position: absolute; border-radius: 13px; }
-.soon-pad::before { inset: 10px -1px -7px; background: linear-gradient(color-mix(in srgb, var(--t) 70%, #000), color-mix(in srgb, var(--t) 55%, #000)); box-shadow: 0 12px 20px color-mix(in srgb, var(--t) 34%, transparent), 0 3px 6px rgba(19, 26, 43, 0.2); }
-.soon-pad::after { inset: 8px 1px -4px; background: repeating-linear-gradient(to top, #c9ceda 0 1px, #fbfcfe 1px 2.5px); }
+/* one page edge peeping out underneath */
+.soon-pad::before { content: ""; position: absolute; inset: 8px 4px -5px; border-radius: 14px; background: color-mix(in srgb, var(--t) 22%, #fff); box-shadow: 0 10px 20px color-mix(in srgb, var(--t) 28%, transparent); }
 .soon-leaf { position: absolute; inset: 0; z-index: 1; }
-.soon-face { position: absolute; inset: 0; display: grid; grid-template-rows: 32px minmax(0, 1fr); overflow: hidden; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px rgba(19, 26, 43, 0.1); }
-.soon-month { position: relative; display: flex; align-items: center; justify-content: center; padding-top: 6px; background: linear-gradient(color-mix(in srgb, var(--t) 80%, #000), var(--t) 70%, color-mix(in srgb, var(--t) 88%, #fff)); color: #fff; font-weight: 800; font-size: 14px; line-height: 1; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); }
-/* the line of holes a page tears along */
-.soon-month::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 2px; border-bottom: 1.5px dotted rgba(255, 255, 255, 0.65); }
+.soon-face { position: absolute; inset: 0; display: grid; grid-template-rows: 30px minmax(0, 1fr); overflow: hidden; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px rgba(19, 26, 43, 0.09); }
+.soon-month { display: flex; align-items: center; justify-content: center; padding-top: 4px; background: var(--t); color: #fff; font-weight: 800; font-size: 14px; line-height: 1; }
 /* Public Sans figures sit evenly in their line, so they centre in the white part */
-.soon-day { display: flex; align-items: center; justify-content: center; color: #131a2b; background: linear-gradient(#e9ebf1, #fff 14%, #fff 66%, #f1f3f8); font: 800 38px/1 "Public Sans", system-ui, sans-serif; letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; }
+.soon-day { display: flex; align-items: center; justify-content: center; color: #131a2b; background: #fff; font: 800 38px/1 "Public Sans", system-ui, sans-serif; letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; }
 .soon-day.soon-year { font-size: 22px; letter-spacing: 0; }
 
-/* --k is where the fold crosses the page: 2 leaves it flat, and it falls towards 0 as the bottom corner is drawn up and across to the top left. */
-@property --k { syntax: "<number>"; inherits: true; initial-value: 2; }
-.soon-page { position: absolute; inset: 0; pointer-events: none; --k: 2; }
-.soon-page > .soon-face { clip-path: polygon(0 0, calc(min(1, var(--k)) * 100%) 0, calc(min(1, var(--k)) * 100%) calc(max(0, var(--k) - 1) * 100%), calc(max(0, var(--k) - 1) * 100%) calc(min(1, var(--k)) * 100%), 0 calc(min(1, var(--k)) * 100%)); }
-.soon-cast { position: absolute; inset: 0; border-radius: 12px; background: linear-gradient(to bottom right, transparent calc(var(--k) * 50%), rgba(19, 26, 43, 0.34) calc(var(--k) * 50%), rgba(19, 26, 43, 0.08) calc(var(--k) * 50% + 14%), transparent calc(var(--k) * 50% + 24%)); }
-/* the folded part reaches up and left past the pad, so it is drawn on a layer twice the size */
-.soon-fold { position: absolute; inset: -100% 0 0 -100%; filter: drop-shadow(-2px -2px 3px rgba(19, 26, 43, 0.14)) drop-shadow(3px 4px 5px rgba(19, 26, 43, 0.28)); }
-.soon-back { position: absolute; inset: 0;
-  clip-path: polygon(
-    calc((max(0, var(--k) - 1) + 1) * 50%) calc((min(1, var(--k)) + 1) * 50%),
-    calc(var(--k) * 50%) calc((min(1, var(--k)) + 1) * 50%),
-    calc(var(--k) * 50%) calc(var(--k) * 50%),
-    calc((min(1, var(--k)) + 1) * 50%) calc(var(--k) * 50%),
-    calc((min(1, var(--k)) + 1) * 50%) calc((max(0, var(--k) - 1) + 1) * 50%));
-  /* the underside of the paper: in shade at the crease, catching the light where it curls over, then dimming towards the tip */
-  background: linear-gradient(to bottom right, #dfe2ea calc((var(--k) + 2) * 25% - 34%), #fdfdfe calc((var(--k) + 2) * 25% - 15%), #fff calc((var(--k) + 2) * 25% - 8%), #e3e6ee calc((var(--k) + 2) * 25% - 3%), #b9bfce calc((var(--k) + 2) * 25%)); }
-.soon.is-seen .soon-page { animation: soon-peel 0.66s cubic-bezier(0.45, 0.05, 0.6, 0.9) calc(0.5s + var(--card) * 110ms + var(--page) * 200ms) forwards; }
-/* chrome rings, each through a punched hole */
-.soon-rings { position: absolute; z-index: 2; top: -8px; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 17px; }
-.soon-rings i { position: relative; width: 8px; height: 22px; border-radius: 4px; background: linear-gradient(90deg, #39425a, #f4f6fa 36%, #b4bccd 56%, #555f76 82%, #8d96aa); box-shadow: 0 2px 3px rgba(10, 14, 24, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.8); }
-.soon-rings i::before { content: ""; position: absolute; z-index: -1; left: -3px; right: -3px; bottom: -3px; height: 9px; border-radius: 50%; background: rgba(10, 14, 24, 0.55); box-shadow: inset 0 2px 2px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.4); }
+.soon-page { position: absolute; inset: 0; pointer-events: none; perspective: 300px; }
+.soon-cast { position: absolute; inset: 0; border-radius: 14px; background: linear-gradient(rgba(19, 26, 43, 0.3), rgba(19, 26, 43, 0.04) 75%); opacity: 0; }
+/* the first strip is hinged at the top of the pad; each of the rest hangs from the one above it */
+.soon-strip { position: absolute; left: 0; right: 0; top: 100%; height: 100%; transform-origin: 50% 0; transform-style: preserve-3d; }
+.soon-page > .soon-strip { top: 0; height: 20%; }
+.soon-front { position: absolute; left: 0; right: 0; top: 0; height: calc(100% + 1.4px); overflow: hidden; }
+.soon-front .soon-face { bottom: auto; height: 94px; top: calc(var(--s) * -18.8px); }
+/* the blank reverse of the page, drawn over the front as it passes upright (this behaves the same everywhere, unlike a true back face) */
+.soon-front::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#cfd4e0, #eceef4); opacity: 0; }
+/* the lifting edge catches the light and throws a thin shadow */
+.soon-strip[data-end] > .soon-front { box-shadow: 0 1.5px 2px rgba(19, 26, 43, 0.3); border-radius: 0 0 14px 14px; }
+.soon.is-seen .soon-page > .soon-strip { animation: soon-flip 0.85s cubic-bezier(0.42, 0, 0.36, 1) calc(0.55s + var(--card) * 110ms + var(--page) * 260ms) forwards; }
+.soon.is-seen .soon-strip .soon-strip { animation: soon-bend 0.85s cubic-bezier(0.42, 0, 0.36, 1) calc(0.55s + var(--card) * 110ms + var(--page) * 260ms) forwards; }
+/* the page fades as it goes over the top (the fade is on the paper itself: fading the hinged strips would flatten them) */
+.soon.is-seen .soon-front { animation: soon-gone 0.85s linear calc(0.55s + var(--card) * 110ms + var(--page) * 260ms) forwards; }
+.soon.is-seen .soon-front::after { animation: soon-turned 0.85s linear calc(0.55s + var(--card) * 110ms + var(--page) * 260ms + var(--s) * 22ms) forwards; }
+.soon.is-seen .soon-cast { animation: soon-shade 0.85s ease-in-out calc(0.55s + var(--card) * 110ms + var(--page) * 260ms); }
+.soon-rings { position: absolute; z-index: 2; top: -7px; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 20px; }
+.soon-rings i { width: 7px; height: 17px; border-radius: 4px; background: linear-gradient(#fff, #cfd5e2); box-shadow: 0 0 0 1px rgba(19, 26, 43, 0.22), 0 2px 3px rgba(19, 26, 43, 0.25); }
 .soon-when { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; min-width: 0; }
 .soon-topic { display: flex; align-items: center; gap: 6px; color: var(--t); font-weight: 700; font-size: 13px; }
 .soon-when > b { font: 700 25px/1.15 "Newsreader", Georgia, serif; }
@@ -76,12 +70,12 @@
 [data-theme="dark"] .soon-topic { color: color-mix(in srgb, var(--t) 45%, #fff); }
 [data-theme="dark"] .soon-arrow { color: color-mix(in srgb, var(--t) 45%, #fff); }
 @keyframes soon-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-/* the corner lifts and is drawn across; the page fades as it comes away */
-@keyframes soon-peel {
-  0% { --k: 2; opacity: 1; }
-  48% { opacity: 1; }
-  100% { --k: 0.42; opacity: 0; }
-}
+/* the whole page swings up over the top, while the lower strips trail behind and then catch up */
+@keyframes soon-flip { from { transform: rotateX(0deg); } to { transform: rotateX(176deg); } }
+@keyframes soon-bend { 0% { transform: rotateX(0deg); } 40% { transform: rotateX(-15deg); } 70% { transform: rotateX(-9deg); } 100% { transform: rotateX(0deg); } }
+@keyframes soon-gone { 0%, 62% { opacity: 1; } 94%, 100% { opacity: 0; visibility: hidden; } }
+@keyframes soon-turned { 0% { opacity: 0; } 34% { opacity: 0.14; } 46% { opacity: 0.4; } 54%, 100% { opacity: 1; } }
+@keyframes soon-shade { 0%, 100% { opacity: 0; } 35% { opacity: 1; } }
 @keyframes soon-nudge { 50% { transform: translateX(4px); } }
 @keyframes soon-land { from { opacity: 0; transform: scale(0.86); } to { opacity: 1; transform: none; } }
 @keyframes soon-sheen { to { translate: 100% 0; } }
