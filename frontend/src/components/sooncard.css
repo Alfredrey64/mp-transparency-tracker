@@ -8,7 +8,7 @@
 .soon.is-seen { opacity: 1; animation: soon-rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--card) * 110ms) backwards; }
 @media (hover: hover) { .soon:hover { translate: 0 -4px; box-shadow: 0 14px 30px color-mix(in srgb, var(--t) 22%, transparent); } }
 .soon-head { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 16px 16px 18px; background: linear-gradient(135deg, color-mix(in srgb, var(--t) 18%, var(--c-paper-card)), color-mix(in srgb, var(--t) 5%, var(--c-paper-card))); }
-/* The calendar: a clean pad on two rings, whose pages flip up and over, one after another, until the day is showing. */
+/* The calendar: a clean pad on two rings, whose pages peel off from the corner, one after another, until the day is showing. */
 .soon-pad { position: relative; flex: 0 0 86px; height: 94px; margin-top: 4px; }
 /* one page edge peeping out underneath */
 .soon-pad::before { content: ""; position: absolute; inset: 8px 4px -5px; border-radius: 14px; background: color-mix(in srgb, var(--t) 22%, #fff); box-shadow: 0 10px 20px color-mix(in srgb, var(--t) 28%, transparent); }
@@ -19,23 +19,8 @@
 .soon-day { display: flex; align-items: center; justify-content: center; color: #131a2b; background: #fff; font: 800 38px/1 "Public Sans", system-ui, sans-serif; letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; }
 .soon-day.soon-year { font-size: 22px; letter-spacing: 0; }
 
-.soon-page { position: absolute; inset: 0; pointer-events: none; perspective: 300px; }
-.soon-cast { position: absolute; inset: 0; border-radius: 14px; background: linear-gradient(rgba(19, 26, 43, 0.3), rgba(19, 26, 43, 0.04) 75%); opacity: 0; }
-/* the first strip is hinged at the top of the pad; each of the rest hangs from the one above it */
-.soon-strip { position: absolute; left: 0; right: 0; top: 100%; height: 100%; transform-origin: 50% 0; transform-style: preserve-3d; }
-.soon-page > .soon-strip { top: 0; height: 20%; }
-.soon-front { position: absolute; left: 0; right: 0; top: 0; height: calc(100% + 1.4px); overflow: hidden; }
-.soon-front .soon-face { bottom: auto; height: 94px; top: calc(var(--s) * -18.8px); }
-/* the blank reverse of the page, drawn over the front as it passes upright (this behaves the same everywhere, unlike a true back face) */
-.soon-front::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#cfd4e0, #eceef4); opacity: 0; }
-/* the lifting edge catches the light and throws a thin shadow */
-.soon-strip[data-end] > .soon-front { box-shadow: 0 1.5px 2px rgba(19, 26, 43, 0.3); border-radius: 0 0 14px 14px; }
-.soon.is-seen .soon-page > .soon-strip { animation: soon-flip 0.85s cubic-bezier(0.42, 0, 0.36, 1) calc(0.55s + var(--card) * 110ms + var(--page) * 260ms) forwards; }
-.soon.is-seen .soon-strip .soon-strip { animation: soon-bend 0.85s cubic-bezier(0.42, 0, 0.36, 1) calc(0.55s + var(--card) * 110ms + var(--page) * 260ms) forwards; }
-/* the page fades as it goes over the top (the fade is on the paper itself: fading the hinged strips would flatten them) */
-.soon.is-seen .soon-front { animation: soon-gone 0.85s linear calc(0.55s + var(--card) * 110ms + var(--page) * 260ms) forwards; }
-.soon.is-seen .soon-front::after { animation: soon-turned 0.85s linear calc(0.55s + var(--card) * 110ms + var(--page) * 260ms + var(--s) * 22ms) forwards; }
-.soon.is-seen .soon-cast { animation: soon-shade 0.85s ease-in-out calc(0.55s + var(--card) * 110ms + var(--page) * 260ms); }
+/* the pages being torn off, with room round the pad for them to lift over (the margins match lib/pagePeel.js) */
+.soon-pages { position: absolute; z-index: 1; left: -100px; top: -44px; width: calc(100% + 110px); height: calc(100% + 78px); max-width: none; pointer-events: none; }
 .soon-rings { position: absolute; z-index: 2; top: -7px; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 20px; }
 .soon-rings i { width: 7px; height: 17px; border-radius: 4px; background: linear-gradient(#fff, #cfd5e2); box-shadow: 0 0 0 1px rgba(19, 26, 43, 0.22), 0 2px 3px rgba(19, 26, 43, 0.25); }
 .soon-when { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; min-width: 0; }
@@ -70,18 +55,12 @@
 [data-theme="dark"] .soon-topic { color: color-mix(in srgb, var(--t) 45%, #fff); }
 [data-theme="dark"] .soon-arrow { color: color-mix(in srgb, var(--t) 45%, #fff); }
 @keyframes soon-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-/* the whole page swings up over the top, while the lower strips trail behind and then catch up */
-@keyframes soon-flip { from { transform: rotateX(0deg); } to { transform: rotateX(176deg); } }
-@keyframes soon-bend { 0% { transform: rotateX(0deg); } 40% { transform: rotateX(-15deg); } 70% { transform: rotateX(-9deg); } 100% { transform: rotateX(0deg); } }
-@keyframes soon-gone { 0%, 62% { opacity: 1; } 94%, 100% { opacity: 0; visibility: hidden; } }
-@keyframes soon-turned { 0% { opacity: 0; } 34% { opacity: 0.14; } 46% { opacity: 0.4; } 54%, 100% { opacity: 1; } }
-@keyframes soon-shade { 0%, 100% { opacity: 0; } 35% { opacity: 1; } }
 @keyframes soon-nudge { 50% { transform: translateX(4px); } }
 @keyframes soon-land { from { opacity: 0; transform: scale(0.86); } to { opacity: 1; transform: none; } }
 @keyframes soon-sheen { to { translate: 100% 0; } }
 @media (prefers-reduced-motion: reduce) {
   .soon, .soon.is-seen, .soon.is-seen * { animation: none !important; }
   .soon { opacity: 1; }
-  .soon-page { display: none; }
+  .soon-pages { display: none; }
 }
-@media print { .soon { opacity: 1; } .soon-page { display: none; } }
+@media print { .soon { opacity: 1; } .soon-pages { display: none; } }
