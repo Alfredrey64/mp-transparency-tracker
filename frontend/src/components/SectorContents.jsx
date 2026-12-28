@@ -4,6 +4,7 @@ import { usePhone } from "../lib/usePhone";
 import { card, cardTitle } from "../lib/onsStyles";
 import { scrollToCard } from "../lib/scrollToCard";
 import { glide } from "../lib/scrollBehavior";
+import { useGrow } from "../lib/useGrow";
 
 // "What is on this page": every chart and explorer on a Britain in numbers page as one grid of buttons, so nothing hides off the edge
 // of a scrolling row. A switch turns it into a menu: pick one and only that chart is shown, or leave it off and the buttons jump down
@@ -43,6 +44,7 @@ export default function SectorContents({ groups, focusId, onFocus, accent }) {
   const [open, setOpen] = useState(false);
   const foldable = usePhone() && all.length > FIRST_ON_PHONE + 2;
   const limit = foldable && !open ? FIRST_ON_PHONE : all.length;
+  const grow = useGrow(open);
   return (
     <section id="ons-contents" aria-labelledby="h-contents" className="ons-noprint" style={{ ...card, marginTop: 22, scrollMarginTop: 70 }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "10px 20px" }}>
@@ -60,6 +62,7 @@ export default function SectorContents({ groups, focusId, onFocus, accent }) {
           Show one chart at a time
         </button>
       </div>
+      <div ref={grow} style={{ display: "flow-root" }}>
       {groups.map((g, gi) => g.items.length > 0 && starts[gi] < limit && (
         <div key={g.title} style={{ marginTop: 16 }}>
           <h3 style={{ fontFamily: FONT_DISPLAY, fontSize: 14, fontWeight: 700, color: COLORS.inkSoft, margin: "0 0 8px" }}>{g.title}</h3>
@@ -68,6 +71,7 @@ export default function SectorContents({ groups, focusId, onFocus, accent }) {
           </ul>
         </div>
       ))}
+      </div>
       {foldable && (
         <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="ons-tap" style={{ display: "block", width: "100%", marginTop: 12, fontFamily: FONT_BODY, fontSize: 14, fontWeight: 700, color: COLORS.ink, background: `${accent}14`, border: `1px solid ${accent}55`, borderRadius: 12, padding: "11px 16px", cursor: "pointer" }}>
           {open ? "Show fewer" : `Show all ${all.length}`}

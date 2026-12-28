@@ -9,6 +9,7 @@ import { STANCE } from "../../lib/newsStance";
 import Desks from "./Desks";
 import GetToKnow from "./GetToKnow";
 import { ago, GROUPS, NAMES, SHORT } from "./words";
+import { useGrow } from "../../lib/useGrow";
 
 // The headlines: the stories carried in the most places set out large, then everything else by subject or newest first. An outlet's logo can be pressed to read only that outlet.
 
@@ -89,6 +90,8 @@ export default function Headlines({ news, people }) {
   const stories = useMemo(() => all.filter((s) => (outlet ? s.items.some((i) => i.source === outlet) : !s.spare)), [all, outlet]);
   const subjects = useMemo(() => sectorsIn(stories.map(titleOf)).map(named), [stories]);
 
+  const viewGrow = useGrow(outlet, { fade: true });
+  const listGrow = useGrow(count);
   if (!news.data && !news.failed) return <div className="nw-wait"><Loading compact /></div>;
   if (!news.data) {
     return (
@@ -135,6 +138,7 @@ export default function Headlines({ news, people }) {
           ))}
         </div>
       </div>
+      <div ref={viewGrow} style={{ display: "flow-root" }}>
       <div className="nw-subjects" role="group" aria-label="Show headlines about">
         <button type="button" aria-pressed={subject === "all"} onClick={() => { setSubject("all"); setCount(18); }}>Everything <b>{stories.length}</b></button>
         {subjects.map((s) => <button key={s.key} type="button" aria-pressed={subject === s.key} style={{ "--sc": s.colour }} onClick={() => { setSubject(s.key); setCount(18); }}><i aria-hidden="true" />{s.label} <b>{s.n}</b></button>)}
@@ -166,9 +170,11 @@ export default function Headlines({ news, people }) {
         : <p className="nw-intro">No headlines on that subject here.</p>)}
       {!outlet && order === "subject" ? <Desks stories={rest} people={people.about} /> : (
         <>
-          <ul className="nw-list nw-cards">
-            {rest.slice(0, count).map((s) => <Card key={s.items[0].link} story={s} people={people.about} only={outlet} />)}
-          </ul>
+          <div ref={listGrow} style={{ display: "flow-root" }}>
+            <ul className="nw-list nw-cards">
+              {rest.slice(0, count).map((s) => <Card key={s.items[0].link} story={s} people={people.about} only={outlet} />)}
+            </ul>
+          </div>
           {rest.length > count && <button type="button" className="nw-btn" onClick={() => setCount((n) => n + 18)}>Show more headlines</button>}
         </>
       )}
@@ -188,6 +194,7 @@ export default function Headlines({ news, people }) {
         </ul>
       </details>
       <p className="nw-note">Each headline is the outlet’s own wording, shown as published and not checked by this site. A story carried by more outlets is more widely covered, not more true or more important. Stories are matched by the words in their headlines, so two can occasionally be joined or kept apart by mistake. A face means the headline names that MP. Logos belong to the outlets.</p>
+      </div>
     </>
   );
 }

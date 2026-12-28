@@ -4,6 +4,7 @@ import { dayLong, dayShort, relDay, londonToday } from "../../lib/upcoming";
 import EntryRows from "./EntryRows";
 import { useEntryDialog } from "./useEntryDialog";
 import "../../entries.css";
+import { useGrow } from "../../lib/useGrow";
 
 // The list rows and the panel they open, shared by the Today, Coming up and What changed views. Every row is a button: it opens a panel that says, in plain English, what the
 // entry is and what it is for or proposes (lib/entryExplain.js), with the dates, the house and a link to Parliament's own page. The panel for a bill also looks up the bill's
@@ -42,9 +43,12 @@ export function EntryList({ items, label, dateColumn, banded = true, limit = 0, 
   const [open, dialog] = useEntryDialog();
   const [all, setAll] = useState(false);
   const shown = limit && !all ? items.slice(0, limit) : items;
+  const grow = useGrow(all);
   return (
     <>
-      {banded ? <BandedRows items={shown} open={open} label={label} /> : <EntryRows items={shown} open={open} label={label} dateColumn={dateColumn} />}
+      <div ref={grow} style={{ display: "flow-root" }}>
+        {banded ? <BandedRows items={shown} open={open} label={label} /> : <EntryRows items={shown} open={open} label={label} dateColumn={dateColumn} />}
+      </div>
       {limit > 0 && items.length > limit && (
         <button type="button" className="en-more" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer" : `Show ${items.length - limit} ${noun}`}</button>
       )}
