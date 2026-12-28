@@ -125,7 +125,7 @@ export default function Headlines({ news, people }) {
               <p>
                 <i aria-hidden="true"><GroupIcon name={g.key} /></i>
                 <span><b>{g.label}</b><small>{g.note}</small></span>
-                <em>{g.keys.length} <span className="sr-only">outlets</span></em>
+                <em>{g.keys.length} <span>outlets</span></em>
               </p>
               {/* every outlet, so each one can be got to know, including one with nothing new just now */}
               <div>

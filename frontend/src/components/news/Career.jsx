@@ -1,19 +1,20 @@
 /** @jsxImportSource react */
 // Careers of the people behind the news, and how each owner came to own what it does.
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { BIOS, OWNER_STORIES } from "../../data/newsBios";
 import { Face, Out } from "./bits";
+import Dossier from "./Dossier";
+import { loadDossiers } from "../../lib/newsDossiers";
 import "./career.css";
 
-const From = ({ sources }) => <p className="cr-from">From: {sources.map((s, i) => <span key={s.url}>{i > 0 && ", "}<Out href={s.url}>{s.name}</Out></span>)}.</p>;
+const From = ({ sources }) => <p className="cr-from">From: {sources.map((s, i) => <span key={s.url}>{i > 0 && "\u2060, "}<Out href={s.url}>{s.name}</Out></span>)}{"\u2060."}</p>;
 
 export function Career({ name }) {
   const bio = BIOS[name];
   if (!bio) return null;
   return (
     <div className="cr-bio">
-      {bio.about.map((line) => <p key={line}>{line}</p>)}
-      <From sources={bio.sources} />
+      <Dossier kind="person" id={name} sources={bio.sources} lead={<div className="cr-lead">{bio.about.map((line) => <p key={line}>{line}</p>)}</div>} />
     </div>
   );
 }
@@ -22,6 +23,7 @@ export function Career({ name }) {
 export function PersonList({ people }) {
   const [open, setOpen] = useState(null);
   const id = useId();
+  useEffect(() => { loadDossiers("person").catch(() => {}); }, []); // ready before a name is pressed
   return (
     <ul className="cr-list">
       {people.map((x, i) => (
@@ -39,13 +41,14 @@ export function PersonList({ people }) {
 }
 
 // an owner's story: a short account and the dates that matter
-export function OwnerStory({ id, title = "How it got here" }) {
+// datesOnly where the fuller profile above already tells the story in words
+export function OwnerStory({ id, title = "How it got here", datesOnly }) {
   const story = OWNER_STORIES[id];
   if (!story) return null;
   return (
     <section className="gk-sec" aria-label={title}>
       <h4>{title}</h4>
-      <p className="cr-story">{story.about}</p>
+      {!datesOnly && <p className="cr-story">{story.about}</p>}
       <ol className="cr-line">
         {story.dates.map(([year, what]) => <li key={year + what}><b>{year}</b><span>{what}</span></li>)}
       </ol>

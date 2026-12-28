@@ -1,0 +1,48 @@
+/* The fuller profile inside a "Get to know" box (Dossier.jsx). --gk is the box's colour. */
+.ds { container-type: inline-size; display: grid; gap: 14px; margin-top: 12px; animation: ds-in 0.3s ease both; }
+.ds:empty { display: none; }
+.ds > * { min-width: 0; }
+.ds-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 8px; margin: 0; }
+.ds-facts > div { padding: 10px 13px 11px; border-radius: 13px; background: var(--c-paper-card); border: 1px solid color-mix(in srgb, var(--gk) 24%, var(--c-hairline)); border-top: 3px solid color-mix(in srgb, var(--gk) 70%, var(--c-paper-card)); }
+.ds-facts dt { font: 600 12px/1.35 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.ds-facts dd { margin: 3px 0 0; font: 700 14.5px/1.35 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); overflow-wrap: anywhere; }
+.gk .ds-story { margin: 0; font: 500 14.5px/1.65 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
+.ds-part { min-width: 0; }
+.gk .ds-part h5 { margin: 0; font: 700 13px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+/* dates can be words ("Early", "About 10 years"), so the first column is wider than in the owners' timeline */
+.ds-line { margin: 11px 0 0; }
+.ds-line li { grid-template-columns: 76px minmax(0, 1fr); }
+.ds-line li::before { left: 86px; }
+.ds-line li::after { left: 81px; }
+.ds-points { list-style: none; margin: 9px 0 0; padding: 0; display: grid; gap: 7px; }
+.ds-points li { position: relative; padding-left: 17px; font: 500 14px/1.55 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.ds-points li::before { content: ""; position: absolute; left: 1px; top: 0.5em; width: 7px; height: 7px; border-radius: 2px; background: color-mix(in srgb, var(--gk) 70%, var(--c-ink)); transform: rotate(45deg); }
+.ds-part[data-tone] { padding: 12px 14px 13px; border-radius: 14px; }
+.ds-part[data-tone="politics"] { background: color-mix(in srgb, #4A44C4 7%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, #4A44C4 24%, var(--c-hairline)); }
+.ds-part[data-tone="politics"] li::before { background: #4A44C4; }
+.ds-part[data-tone="record"] { background: color-mix(in srgb, #B42318 6%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, #B42318 24%, var(--c-hairline)); }
+.ds-part[data-tone="record"] li::before { background: #B42318; }
+.gk .ds-from { margin: 0; font: 400 12px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.ds-from a { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }
+/* inside an opened name in a list, the box is narrower */
+.cr-list .ds-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+.cr-list .ds-line li { grid-template-columns: 64px minmax(0, 1fr); gap: 20px; }
+.cr-list .ds-line li::before { left: 73px; }
+.cr-list .ds-line li::after { left: 68px; }
+@media (max-width: 560px) {
+  .ds-facts { grid-template-columns: 1fr 1fr; }
+  .ds-line li, .cr-list .ds-line li { grid-template-columns: 60px minmax(0, 1fr); gap: 18px; }
+  .ds-line li::before, .cr-list .ds-line li::before { left: 68px; }
+  .ds-line li::after, .cr-list .ds-line li::after { left: 63px; }
+}
+/* where there is room the timeline runs across, one column to a date, with the thread along the top */
+@container (min-width: 560px) {
+  .ds .ds-line, .cr-list .ds .ds-line { grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); row-gap: 14px; }
+  .ds .ds-line li { display: flex; flex-direction: column; gap: 0; padding: 0 14px 0 0; }
+  .ds .ds-line b { padding-bottom: 24px; font-size: 15px; }
+  .ds .ds-line li::before { display: block; left: 12px; right: 0; top: 29px; bottom: auto; width: auto; height: 2px; }
+  .ds .ds-line li:last-child::before { display: none; }
+  .ds .ds-line li::after { left: 0; top: 24px; }
+}
+@keyframes ds-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ds { animation: none; } }

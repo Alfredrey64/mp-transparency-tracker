@@ -2,8 +2,9 @@
 // The box shown when an owner is picked on "Who owns the news": who or what it is in plain words, who leads it, and which of the outlets read here it owns.
 import { OWNERS, OWNER_KINDS, titlesOf } from "../../data/outletOwners";
 import { OutletMark, OwnerMark, Out } from "./bits";
-import { Career, OwnerStory, PersonList } from "./Career";
+import { OwnerStory, PersonList } from "./Career";
 import { Credits } from "./GetToKnow";
+import Dossier from "./Dossier";
 import { NAMES } from "./words";
 import "./getknow.css";
 
@@ -25,13 +26,9 @@ export default function AboutOwner({ id, onOutlet }) {
       </header>
       <div className="gk-body">
         <p className="gk-history">{o.about}</p>
-        {o.kind === "person" && !o.mark && (
-          <section className="gk-sec" aria-label="Career">
-            <h4>Career</h4>
-            <Career name={o.name} />
-          </section>
-        )}
-        <OwnerStory id={id} title={o.kind === "person" ? "In the news business" : "How it got here"} />
+        <Dossier key={id} kind="owner" id={id} />
+        {/* only these two have no fuller profile, so their timeline keeps its own words */}
+        <OwnerStory id={id} title={o.kind === "person" ? "In the news business" : "How it got here"} datesOnly={id !== "members" && id !== "senate"} />
         {o.who && (
           <section className="gk-sec" aria-label="Who leads it">
             <h4>Who leads it</h4>

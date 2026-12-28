@@ -10,6 +10,7 @@ import { STANCE } from "../../lib/newsStance";
 import { OutletMark, OwnerMark, Out, Stance } from "./bits";
 import { GROUPS, NAMES, day } from "./words";
 import { PersonList } from "./Career";
+import Dossier from "./Dossier";
 import { running } from "./people";
 import "./getknow.css";
 
@@ -26,7 +27,7 @@ export function Credits({ names }) {
   if (!shown.length) return null;
   return (
     <p className="gk-from">
-      {shown.length > 1 ? "Photos" : "Photo"} from Wikimedia Commons: {shown.map((n, i) => <span key={n}>{i > 0 && ", "}<Out href={PHOTOS[n].page}>{n} by {PHOTOS[n].by} ({PHOTOS[n].licence})</Out></span>)}.
+      {shown.length > 1 ? "Photos" : "Photo"} from Wikimedia Commons: {shown.map((n, i) => <span key={n}>{i > 0 && "\u2060, "}<Out href={PHOTOS[n].page}>{n} by {PHOTOS[n].by} ({PHOTOS[n].licence})</Out></span>)}{"\u2060."}
     </p>
   );
 }
@@ -55,6 +56,7 @@ export default function GetToKnow({ source, onOwner }) {
       </header>
       <div className="gk-body">
         <p className="gk-history">{p.history}</p>
+        <Dossier key={source} kind="outlet" id={source} />
         <div className="gk-two">
           <section className="gk-sec" aria-label="Who runs it">
             <h4>Who runs it</h4>
@@ -99,7 +101,7 @@ export default function GetToKnow({ source, onOwner }) {
             : <p>No court or regulator finding against it turned up in what was read. That is not proof there has never been one.</p>}
         </div>
         <p className="gk-from">
-          Checked {day(PROFILES_CHECKED)}, against: {p.sources.map((s, i) => <span key={s.url}>{i > 0 && ", "}<Out href={s.url}>{s.name}</Out></span>)}. Editors and owners change, so check before quoting.
+          Checked {day(PROFILES_CHECKED)}, against: {p.sources.map((s, i) => <span key={s.url}>{i > 0 && "\u2060, "}<Out href={s.url}>{s.name}</Out></span>)}{"\u2060."} Editors and owners change, so check before quoting.
         </p>
         <Credits names={[...people.map((x) => x.name), ...writers.map((x) => x.name), ...stakes.map(([id]) => OWNERS[id].name)]} />
       </div>

@@ -1,19 +1,21 @@
 /* Careers and owners' stories (Career.jsx), inside the "Get to know" boxes. --gk is the box's colour. */
 .cr-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
-.cr-list li { border-radius: 14px; border: 1px solid color-mix(in srgb, var(--gk) 22%, var(--c-hairline)); background: var(--c-paper-card); transition: border-color 0.2s, box-shadow 0.2s; }
-.cr-list li[data-open] { border-color: color-mix(in srgb, var(--gk) 55%, var(--c-hairline)); box-shadow: var(--shadow-1); }
+.cr-list > li { border-radius: 14px; border: 1px solid color-mix(in srgb, var(--gk) 22%, var(--c-hairline)); background: var(--c-paper-card); transition: border-color 0.2s, box-shadow 0.2s; }
+.cr-list > li[data-open] { border-color: color-mix(in srgb, var(--gk) 55%, var(--c-hairline)); box-shadow: var(--shadow-1); }
 .cr-list button { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; text-align: left; border: 0; border-radius: 14px; background: none; color: var(--c-ink); font: inherit; cursor: pointer; }
 .cr-list button > span:not(.nw-face) { display: grid; gap: 2px; min-width: 0; }
-.cr-list b { font: 700 16px/1.25 "Public Sans", system-ui, sans-serif; }
+.cr-list button b { font: 700 16px/1.25 "Public Sans", system-ui, sans-serif; }
 .cr-list button > span > span { font: 500 13px/1.35 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .cr-list svg { color: var(--c-ink-soft); transition: transform 0.25s ease; }
-.cr-list li[data-open] svg { transform: rotate(180deg); }
+.cr-list > li[data-open] svg { transform: rotate(180deg); }
 .cr-fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .cr-fold > div { overflow: hidden; min-height: 0; }
-.cr-list li[data-open] .cr-fold { grid-template-rows: 1fr; }
+.cr-list > li[data-open] .cr-fold { grid-template-rows: 1fr; }
 .cr-list .cr-bio { padding: 2px 14px 12px; }
 .cr-bio { display: grid; gap: 9px; }
 .gk-sec > .cr-bio { margin-top: 10px; }
+.cr-bio > .ds { margin-top: 0; }
+.cr-lead { display: grid; gap: 9px; }
 .gk .cr-bio p, .cr-story { margin: 0; font: 500 14.5px/1.6 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
 .gk .cr-from { margin: 0; font: 400 12px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .cr-from a { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }

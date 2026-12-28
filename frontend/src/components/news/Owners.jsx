@@ -11,6 +11,7 @@ import GetToKnow from "./GetToKnow";
 import AboutOwner from "./AboutOwner";
 import AboutPerson from "./AboutPerson";
 import { everyone, placeOf } from "./people";
+import { preloadDossiers } from "../../lib/newsDossiers";
 import CloseX from "../CloseX";
 import "./owners.css";
 
@@ -105,6 +106,7 @@ export default function Owners() {
   const map = useMemo(() => layout(STAKES), []);
   const [view, setView] = useState(null); // { outlet } or { owner } shown in the box
   const opener = useRef(null);
+  useEffect(() => { preloadDossiers(); }, []); // so a box opens with its whole story
   const open = (next, from) => { if (from) opener.current = from; setView(next); };
   const close = () => { setView(null); opener.current?.focus({ preventScroll: true }); };
   const today = new Date().toISOString().slice(0, 10);
