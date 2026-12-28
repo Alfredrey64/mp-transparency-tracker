@@ -4,10 +4,13 @@
 export const ROW = 48;
 export const GAP = 18;
 
+// these stand for a kind of ownership rather than one owner, so outlets under them are not joined together
+const GENERIC = new Set(["charity", "nonprofit"]);
+
 export function sharedOwners(stakes) {
   const count = new Map();
   for (const list of Object.values(stakes)) for (const [owner] of list) count.set(owner, (count.get(owner) ?? 0) + 1);
-  return new Set([...count].filter(([owner, n]) => n > 1 && owner !== "unknown" && owner !== "charity").map(([owner]) => owner));
+  return new Set([...count].filter(([owner, n]) => n > 1 && !GENERIC.has(owner)).map(([owner]) => owner));
 }
 
 // Outlets joined by any owner in common, in the order the stakes are listed.

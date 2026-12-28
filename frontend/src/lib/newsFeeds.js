@@ -31,7 +31,21 @@ export const SOURCES = [
   { key: "politicscouk", name: "politics.co.uk", url: "https://www.politics.co.uk/feed/", home: "https://www.politics.co.uk/" },
   { key: "fullfact", name: "Full Fact (fact checks)", url: "https://fullfact.org/feed/all/", home: "https://fullfact.org/" },
   { key: "ifg", name: "Institute for Government", url: "https://www.instituteforgovernment.org.uk/rss.xml", home: "https://www.instituteforgovernment.org.uk/" },
+  // `general`: the feed carries everything the outlet publishes, so only headlines about UK politics are kept
+  { key: "mail", name: "Daily Mail", url: "https://www.dailymail.co.uk/news/index.rss", home: "https://www.dailymail.co.uk/news/politics/index.html", general: true },
+  { key: "record", name: "Daily Record", url: "https://www.dailyrecord.co.uk/news/politics/?service=rss", home: "https://www.dailyrecord.co.uk/news/politics/" },
+  { key: "metro", name: "Metro", url: "https://metro.co.uk/news/politics/feed/", home: "https://metro.co.uk/news/politics/" },
+  { key: "statesman", name: "New Statesman", url: "https://www.newstatesman.com/feed", home: "https://www.newstatesman.com/politics", general: true },
+  { key: "nationcymru", name: "Nation.Cymru", url: "https://nation.cymru/feed/", home: "https://nation.cymru/", general: true },
+  { key: "byline", name: "Byline Times", url: "https://bylinetimes.com/feed/", home: "https://bylinetimes.com/", general: true },
+  { key: "conversation", name: "The Conversation", url: "https://theconversation.com/uk/politics/articles.atom", home: "https://theconversation.com/uk/politics" },
+  { key: "lff", name: "Left Foot Forward", url: "https://leftfootforward.org/feed/", home: "https://leftfootforward.org/" },
 ];
+
+// words that mark a headline as being about politics here; the initials are matched only in capitals, so "Ms" is not a Member of the Senedd
+const INITIALS = /\b(MPs?|MSPs?|MSs|MLAs?|PM|SNP|DUP|UUP|SDLP)\b/;
+const POLITICS = /\b(politics|political|westminster|prime minister|ministers?|chancellor|government|parliament|parliamentary|commons|house of lords|senedd|holyrood|stormont|downing street|no ?10|whitehall|treasury|home office|home secretary|foreign secretary|health secretary|education secretary|labour|tory|tories|conservatives?|reform uk|lib dems?|liberal democrats?|green party|plaid|sinn f[eé]in|farage|badenoch|starmer|burnham|reeves|streeting|polanski|sarwar|swinney|election|by-election|referendum|council tax|councillors?|mayor|brexit|devolution)\b/i;
+export const aboutPolitics = (title) => INITIALS.test(title) || POLITICS.test(title);
 
 const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", ldquo: "“", rdquo: "”", ndash: "–", mdash: "—", hellip: "…", pound: "£", euro: "€" };
 const decode = (s) => s.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (all, e) => (e[0] === "#" ? String.fromCodePoint(e[1].toLowerCase() === "x" ? parseInt(e.slice(2), 16) : Number(e.slice(1))) : NAMED[e.toLowerCase()] ?? all));
@@ -92,7 +106,7 @@ export function headlines(fetched, now = Date.now(), { perSource = 25, keep = 15
   const items = [];
   const answered = [];
   for (const s of SOURCES) {
-    const got = fetched[s.key] ? parseFeed(fetched[s.key]).filter((i) => now - i.at < 48 * HOURS && i.at < now + HOURS).sort((a, b) => b.at - a.at).slice(0, perSource) : [];
+    const got = fetched[s.key] ? parseFeed(fetched[s.key]).filter((i) => now - i.at < 48 * HOURS && i.at < now + HOURS && (!s.general || aboutPolitics(i.title))).sort((a, b) => b.at - a.at).slice(0, perSource) : [];
     if (got.length) answered.push(s.key);
     items.push(...got.map((i) => ({ ...i, source: s.key })));
   }

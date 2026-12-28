@@ -47,7 +47,7 @@ test("an MP named in a headline has their picture beside it, and a logo narrows 
   await expect(page.locator("ul.nw-list > li")).toHaveCount(1);
   await expect(page.locator(".gk")).toContainText("Scott Trust");
   // an outlet with nothing new can still be picked and got to know
-  await expect(page.locator(".nw-outlets button")).toHaveCount(28);
+  await expect(page.locator(".nw-outlets button")).toHaveCount(36);
   await page.locator(".nw-outlets").getByRole("button", { name: /^GB News, nothing/ }).click();
   await expect(page.locator(".gk")).toContainText("On the record");
   await expect(page.getByText("Nothing from GB News in the last two days")).toBeVisible();
@@ -94,14 +94,19 @@ test("the proposals view draws the Senate and moves a stage on from the bill rec
 test("shows who owns the outlets, traces an owner's titles and opens a title's box", async ({ page }) => {
   await page.route("**/api/news", (r) => r.fulfill({ json: NEWS }));
   await page.goto("/news/owners");
-  await expect(page.locator(".ow-col[data-side='outlet'] li")).toHaveCount(10);
+  await expect(page.locator(".ow-col[data-side='outlet'] li")).toHaveCount(13);
+  await expect(page.locator(".ow-outlet")).toHaveCount(36);
   const reach = page.getByRole("button", { name: /^Reach plc:/ });
+  await reach.hover();
+  await expect(page.locator(".ow-col[data-side='outlet'] li[data-lit]")).toHaveCount(4);
   await reach.click();
-  await expect(reach).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".ow-col[data-side='outlet'] li[data-lit]")).toHaveCount(3);
-  await page.locator(".ow-col[data-side='outlet']").getByRole("button", { name: "Daily Mirror" }).click();
   const box = page.getByRole("dialog");
+  await expect(box.getByRole("heading", { name: "Reach plc" })).toBeVisible();
+  await expect(box).toContainText("Piers North");
+  await box.getByRole("button", { name: /Daily Mirror/ }).click();
   await expect(box.getByRole("heading", { name: "Get to know Daily Mirror" })).toBeVisible();
+  await box.getByRole("button", { name: "More about Reach plc" }).click();
+  await expect(box.getByRole("heading", { name: "Reach plc" })).toBeVisible();
   await box.getByRole("button", { name: "Close" }).click();
   await expect(box).toHaveCount(0);
 });
@@ -110,7 +115,7 @@ test("says so, and points to the outlets, when the headlines cannot be loaded", 
   await page.route("**/api/news", (r) => r.fulfill({ status: 502, json: { error: "x" } }));
   await page.goto("/news");
   await expect(page.getByRole("heading", { name: "The headlines can’t be loaded just now" })).toBeVisible();
-  await expect(page.locator(".nw-empty li")).toHaveCount(28);
+  await expect(page.locator(".nw-empty li")).toHaveCount(36);
   await page.goto("/news/proposals");
   await expect(page.locator(".nw-plan")).toHaveCount(9);
 });

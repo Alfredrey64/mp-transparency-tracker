@@ -1,4 +1,4 @@
-// One of the front page's dated changes: a tear-off calendar that flicks forward to the day it happens, how long there is to go, and the figure before and after.
+// One of the front page's dated changes: a tear-off calendar whose pages peel away from the corner until the day it happens, how long there is to go, and the figure before and after.
 import TopicMark from "./TopicMark";
 import { TOPICS } from "../data/comingChanges";
 import { daysTo, inWords, pagesTo } from "../lib/comingChanges";
@@ -24,9 +24,14 @@ export default function SoonCard({ change: c, today, seen, order = 0 }) {
               <b className={whole ? "soon-day" : "soon-day soon-year"}>{whole ? dayOf(c.date) : c.date.slice(0, 4)}</b>
             </span>
             {pages.map((date, i) => (
-              <span key={date} className="soon-face soon-page" style={{ "--page": i, zIndex: pages.length - i }}>
-                <span className="soon-month">{month(date)}</span>
-                <b className="soon-day">{dayOf(date)}</b>
+              <span key={date} className="soon-page" style={{ "--page": i, zIndex: pages.length - i }}>
+                {/* the shadow the lifting corner throws, what is left of the page, and the back of the part folded over */}
+                <span className="soon-cast" />
+                <span className="soon-face">
+                  <span className="soon-month">{month(date)}</span>
+                  <b className="soon-day">{dayOf(date)}</b>
+                </span>
+                <span className="soon-fold"><span className="soon-back" /></span>
               </span>
             ))}
           </span>

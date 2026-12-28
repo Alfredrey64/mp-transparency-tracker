@@ -1,10 +1,10 @@
 import { describe, it, expect } from "vitest";
 import { layout, sharedOwners, ROW } from "./ownerMap";
-import { STAKES } from "../data/outletProfiles";
+import { STAKES } from "../data/outletOwners";
 
 describe("the ownership picture", () => {
   it("picks out the owners with more than one title", () => {
-    const shared = sharedOwners({ a: [["x"]], b: [["x"]], c: [["y"]], d: [["unknown"]], e: [["unknown"]] });
+    const shared = sharedOwners({ a: [["x"]], b: [["x"]], c: [["y"]], d: [["charity"]], e: [["charity"]] });
     expect([...shared]).toEqual(["x"]);
   });
   it("keeps every name on its own line, and a ribbon for each stake", () => {

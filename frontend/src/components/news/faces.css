@@ -1,0 +1,9 @@
+/* Faces and owners' logos (bits.jsx), used by the outlet boxes and "Who owns the news". */
+.nw-face { display: inline-grid; place-items: center; flex: none; border-radius: 50%; object-fit: cover; background: var(--c-paper-sunk); box-shadow: 0 0 0 2px var(--c-paper-card), 0 1px 5px rgba(19, 26, 43, 0.22); }
+.nw-face[data-initials] { color: #fff; font-family: "Public Sans", system-ui, sans-serif; font-weight: 700; line-height: 1; background: linear-gradient(145deg, hsl(var(--hue) 42% 46%), hsl(var(--hue) 48% 30%)); }
+/* logos are drawn for white, so they keep a white tile in the dark theme too */
+.nw-logo { display: inline-grid; place-items: center; flex: none; overflow: hidden; border-radius: 22%; background: #fff; box-shadow: inset 0 0 0 1px rgba(19, 26, 43, 0.12); }
+.nw-logo img { display: block; width: 84%; height: 84%; object-fit: contain; }
+.nw-logo[data-wide] { border-radius: 9px; }
+.nw-logo[data-wide] img { width: 88%; }
+.nw-logo[data-icon] { color: #7a5af0; }

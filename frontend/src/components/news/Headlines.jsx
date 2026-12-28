@@ -159,7 +159,7 @@ export default function Headlines({ news, people }) {
       )}
       <details className="nw-where">
         <summary>Where each outlet stands, and how headlines are chosen</summary>
-        <p>BBC News fronts a story whenever it is carrying it. So that no single feed fills the page, each other outlet adds at most {OWN} stories that nobody else has, and an outlet flagged as leaning adds {OWN_FLAGGED}. Press an outlet’s logo to read all it has sent.</p>
+        <p>BBC News fronts a story whenever it is carrying it. So that no single feed fills the page, each other outlet adds at most {OWN} stories that nobody else has, and an outlet flagged as leaning adds {OWN_FLAGGED}. Press an outlet’s logo to read all it has sent. Some outlets publish one feed for everything, so from those only headlines that mention UK politics are kept.</p>
         <p>Newspapers are free to take sides. Broadcasters are not: the law requires them to be duly impartial. A label is about the outlet as a whole, not about any one headline.</p>
         <ul>
           {SOURCES.map((s) => (

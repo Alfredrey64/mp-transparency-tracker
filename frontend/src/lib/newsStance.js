@@ -7,6 +7,7 @@ const GBN = { name: "Wikipedia: GB News", url: "https://en.wikipedia.org/wiki/GB
 
 const wikiOf = (title, page) => ({ name: `Wikipedia: ${title}`, url: `https://en.wikipedia.org/wiki/${page}` });
 
+const ENDORSE = wikiOf("Endorsements in the 2024 United Kingdom general election", "Endorsements_in_the_2024_United_Kingdom_general_election");
 const backed = (party, key) => ({ tag: `Backed ${party} in 2024`, party: key, note: `A newspaper, so free to take sides. It backed ${party === "Conservatives" ? "the Conservatives" : party} at the 2024 general election.`, sources: [PG] });
 const broadcaster = (tag, note) => ({ tag, note, sources: [OFCOM] });
 
@@ -39,4 +40,12 @@ export const STANCE = {
   politicscouk: { tag: "Politics news site", note: "An online politics news site.", sources: [] },
   fullfact: { tag: "Fact checker", note: "A charity that checks claims made in public life.", sources: [] },
   ifg: { tag: "Think tank", note: "A charity that researches how government works.", sources: [] },
+  mail: { ...backed("Conservatives", "con"), sources: [ENDORSE] },
+  record: backed("Labour", "lab"),
+  metro: { tag: "Backed no party", note: "A free newspaper. Its front page on polling day in 2024 was neutral.", sources: [PG] },
+  statesman: { ...backed("Labour", "lab"), note: "A magazine, so free to take sides. It backed Labour at the 2024 general election.", sources: [ENDORSE] },
+  nationcymru: { tag: "News site, Wales", note: "A not-for-profit English-language news service for Wales.", sources: [] },
+  byline: { tag: "Independent news site", note: "A paper and website that sets out to report what it says other papers miss.", sources: [wikiOf("Byline Times", "Byline_Times")] },
+  conversation: { tag: "Written by academics", note: "Articles by academics, edited by journalists and published by a non-profit.", sources: [wikiOf("The Conversation (website)", "The_Conversation_(website)")] },
+  lff: { tag: "Left-wing site", flag: true, note: "A news and comment site that describes itself as left-wing and progressive.", sources: [wikiOf("Left Foot Forward", "Left_Foot_Forward")] },
 };

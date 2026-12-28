@@ -1,6 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { existsSync } from "node:fs";
-import { PROFILES, OWNERS, OWNER_KINDS, STAKES } from "./outletProfiles";
+import { PROFILES } from "./outletProfiles";
+import { OWNERS, OWNER_KINDS, STAKES } from "./outletOwners";
+import { PHOTOS } from "./outletPeople";
 import { GROUPS, MARK_FILE } from "../components/news/words";
 import { SOURCES } from "../lib/newsFeeds";
 import { STANCE } from "../lib/newsStance";
@@ -20,9 +22,25 @@ describe("outlet profiles", () => {
     }
   });
   it("notices when a named editor is no longer on the source page", () => {
-    const { boss } = PROFILES.guardian;
+    const [boss] = PROFILES.guardian.people;
     expect(driftOf(boss, "| chief_editor = [[Katharine Viner]]\n")).toBe(false);
     expect(driftOf(boss, "| chief_editor = [[Someone Else]]\n\nKatharine Viner left.")).toBe(true);
+  });
+  it("names who runs each one, or says the post is empty", () => {
+    for (const [key, p] of Object.entries(PROFILES)) {
+      expect(p.people?.length || p.vacant, key).toBeTruthy();
+      for (const person of p.people ?? []) expect(person.role && person.name && (person.page || person.url) && person.find, `${key} ${person.name}`).toBeTruthy();
+    }
+  });
+  it("explains every owner in words, with a logo that is saved, and credits every photo", () => {
+    for (const [id, o] of Object.entries(OWNERS)) {
+      expect(o.about?.length, id).toBeGreaterThan(30);
+      if (o.logo) expect(existsSync(`public/outlets/owners/${o.logo}.png`), id).toBe(true);
+    }
+    for (const [name, p] of Object.entries(PHOTOS)) {
+      expect(existsSync(`public/outlets/people/${p.file}.jpg`), name).toBe(true);
+      expect(p.by && p.licence && p.page.startsWith("https://commons.wikimedia.org/"), name).toBeTruthy();
+    }
   });
   it("puts every outlet in one group of logos, with its mark saved", () => {
     expect(GROUPS.flatMap((g) => g.keys).sort()).toEqual(SOURCES.map((s) => s.key).sort());

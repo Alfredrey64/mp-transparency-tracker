@@ -1,5 +1,6 @@
 // Editors and owners change. For each outlet, looks on its source page for the names the site gives and reports any no longer there.
-import { PROFILES, OWNERS, STAKES } from "../src/data/outletProfiles.js";
+import { PROFILES } from "../src/data/outletProfiles.js";
+import { OWNERS, STAKES } from "../src/data/outletOwners.js";
 
 // links and bold marks would sit between the words being looked for
 const plainText = (wikitext) => String(wikitext).replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, "$1").replace(/'''?/g, "");
@@ -16,7 +17,7 @@ export function ownerGone(owner, wikitext) {
 
 const pageOfSource = (profile) => decodeURIComponent(profile.sources[0].url.split("/wiki/")[1] ?? "").replace(/_/g, " ");
 
-export async function outletDrift(fetcher = fetch) {
+export async function outletDrift(fetcher = fetch, today = new Date().toISOString().slice(0, 10)) {
   const found = [];
   const read = new Map();
   const textOf = async (page) => {
@@ -32,11 +33,28 @@ export async function outletDrift(fetcher = fetch) {
     read.set(page, text);
     return text;
   };
+  const pageAt = async (url) => {
+    if (read.has(url)) return read.get(url);
+    let text = null;
+    try {
+      const r = await fetcher(url, { headers: { "User-Agent": "reference-reader/1.0" }, signal: AbortSignal.timeout(20000) });
+      // the words only, without the page's tags
+      if (r.ok) text = (await r.text()).replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    } catch { /* unreachable is not evidence of a change */ }
+    read.set(url, text);
+    return text;
+  };
   for (const [key, profile] of Object.entries(PROFILES)) {
-    const { boss } = profile;
-    if (boss) {
-      const text = await textOf(boss.page);
-      if (text && driftOf(boss, text)) found.push({ name: `${key}: ${boss.name}`, problem: `${boss.role} no longer found on “${boss.page}”, so check src/data/outletProfiles.js` });
+    for (const person of profile.people ?? []) {
+      // someone whose time is over is not looked for, and a successor not yet in post is
+      if (person.until && person.until <= today) continue;
+      const text = person.page ? await textOf(person.page) : await pageAt(person.url);
+      const where = person.page ?? person.url;
+      if (text && driftOf(person, text)) found.push({ name: `${key}: ${person.name}`, problem: `${person.role} no longer found on “${where}”, so check src/data/outletProfiles.js` });
+    }
+    if (profile.vacant) {
+      const text = await textOf(pageOfSource(profile));
+      if (text && /\|\s*editor\s*=/i.test(text) && !/\|\s*editor\s*=\s*Vacant/i.test(text)) found.push({ name: `${key}: editor`, problem: "the post is no longer shown as vacant, so check src/data/outletProfiles.js" });
     }
     const owners = (STAKES[key] ?? []).map(([id]) => OWNERS[id]).filter((o) => o.find);
     const page = pageOfSource(profile);
