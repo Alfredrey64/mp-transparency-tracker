@@ -12,7 +12,7 @@ import { getWatchlist, removeFromWatchlist } from "../lib/watchlist";
 import { IconSearch, IconGroup, IconRoute, IconClassroom } from "./icons";
 import { PartyHemicycle } from "./PartyHemicycle";
 import CloseX from "./CloseX";
-import { usePhone } from "../lib/usePhone";
+import { usePhone, useBannerColumns } from "../lib/usePhone";
 
 // One orchestrated reveal for the masthead (headline + ticker rail together,
 // staggered as a single moment) rather than every section fading in
@@ -24,6 +24,7 @@ const panelTitle = { fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 22, le
 
 // Its own file, so the front page's first load does not carry the list of changes.
 const NextChanges = lazy(() => import("./NextChanges"));
+const HeroChanges = lazy(() => import("./HeroChanges"));
 const HomeBoards = lazy(() => import("./HomeBoards"));
 
 // A quiet line for anyone following MPs: how many new things there are for
@@ -67,6 +68,8 @@ let lastPoliticians = [];
 
 export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
   const phone = usePhone();
+  // where the banner has two columns, what is changing soon sits in it, under the chamber
+  const columns = useBannerColumns();
   const [allPoliticians, setAllPoliticians] = useState(lastPoliticians);
   const [seatsFailed, setSeatsFailed] = useState(false);
   const heroReady = useReadyOnce(allPoliticians.length > 0 || seatsFailed, 2500);
@@ -115,7 +118,7 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
     <>
       <section className="home-hero" aria-labelledby="home-title">
         {/* The whole top of the page arrives together, once the chart has its seats. Until then it is the same dark field the page was sent with. */}
-        <motion.div className="home-hero-inner" initial={heroReady ? false : { opacity: 0 }} animate={{ opacity: heroReady ? 1 : 0 }} transition={{ duration: 0.45, ease: "easeOut" }}>
+        <motion.div className="home-hero-inner" data-stack={columns ? "1" : undefined} initial={heroReady ? false : { opacity: 0 }} animate={{ opacity: heroReady ? 1 : 0 }} transition={{ duration: 0.45, ease: "easeOut" }}>
           <div className="home-hero-copy">
             <p className="home-pill"><span aria-hidden="true" />Independent and unofficial</p>
             <h1 id="home-title">A simple breakdown of UK politics.</h1>
@@ -147,10 +150,17 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
             {allPoliticians.length > 0 ? (
               <>
                 <PartyHemicycle politicians={allPoliticians} onSelectParty={() => onNavigate?.("list")} legendCount={6} light />
-                <p className="home-hero-caption"><b>The Commons, seat by seat.</b> Every current seat, coloured by party. {phone ? "Tap" : "Hover"} a party below to pick it out. Labour (Co-op) MPs are Labour MPs who also belong to the Co-operative Party.</p>
+                <p className="home-hero-caption"><b>The Commons, seat by seat.</b> Every current seat, coloured by party. {phone ? "Tap" : "Hover"} a party to pick it out. Labour (Co-op) MPs also belong to the Co-operative Party.</p>
               </>
             ) : (
               <div className="home-hero-placeholder" aria-hidden="true" />
+            )}
+            {columns && (
+              <section aria-labelledby="h-soon" style={{ marginTop: "auto", paddingTop: 18, minHeight: 300 }}>
+                <Suspense fallback={null}>
+                  <HeroChanges />
+                </Suspense>
+              </section>
             )}
           </div>
         </motion.div>
@@ -167,7 +177,7 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
           <StartTiles onNavigate={onNavigate} />
         </section>
 
-        <section aria-labelledby="h-soon" style={{ marginBottom: 48 }}>
+        {!columns && <section aria-labelledby="h-soon" style={{ marginBottom: 48, paddingTop: 32, borderTop: `1px solid ${COLORS.hairline}` }}>
           <h2 id="h-soon" style={{ ...panelTitle, fontSize: "clamp(22px, 2.8vw, 28px)", marginBottom: 14, textAlign: "center" }}>Changing soon</h2>
           {/* the row keeps its height before it arrives, so nothing below moves */}
           <div style={{ containerType: "inline-size", containerName: "soonrow" }}>
@@ -176,7 +186,7 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
             </Suspense>
           </div>
           <p style={{ margin: "12px 0 0", textAlign: "center" }}><a className="btn btn-secondary" href="#/thisWeek/changes" style={{ whiteSpace: "normal", textAlign: "center", lineHeight: 1.35, paddingBlock: 10 }}>See everything that changes, and when</a></p>
-        </section>
+        </section>}
 
         <div style={{ marginBottom: 20 }}>
           {/* its height is kept before it arrives, so nothing below moves */}

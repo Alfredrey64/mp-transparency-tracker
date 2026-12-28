@@ -555,6 +555,7 @@ dialog[open]::backdrop { animation: fade-in 0.15s ease both; }
   position: relative; max-width: 1280px; margin: 0 auto; padding: clamp(36px, 6vw, 84px) clamp(20px, 4vw, 40px) clamp(40px, 6vw, 80px);
   display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center;
 }
+.home-hero-copy { min-width: 0; }
 .home-pill { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.28); font-size: 14px; font-weight: 600; color: var(--c-on-navy); }
 .home-pill span { width: 8px; height: 8px; border-radius: 50%; background: #5FD4A6; }
 .home-hero h1 { margin: 22px 0 0; font: 700 clamp(40px, 5.6vw, 72px)/1.04 "Figures", "Newsreader", Georgia, serif; letter-spacing: -0.025em; color: #fff; text-wrap: balance; }
@@ -573,6 +574,11 @@ dialog[open]::backdrop { animation: fade-in 0.15s ease both; }
 .home-stats dd { margin: 0; font: 700 clamp(26px, 2.8vw, 34px)/1.1 "Figures", "Newsreader", Georgia, serif; letter-spacing: -0.01em; color: #fff; }
 .home-stats dt { margin-top: 4px; font-size: 14px; color: var(--c-on-navy-soft); }
 .home-hero-visual { min-width: 0; }
+/* two columns: the chamber starts level with the top of the words and what is changing soon ends level with the bottom of them */
+.home-hero-inner[data-stack] { align-items: stretch; }
+.home-hero-inner[data-stack] > * { display: flex; flex-direction: column; justify-content: space-between; }
+.home-hero-inner[data-stack] .home-pill { align-self: flex-start; }
+.home-hero-inner[data-stack] .home-hero-visual > :first-child { width: 100%; max-width: 470px; margin-inline: auto; }
 .home-hero-caption { margin: 14px auto 0; max-width: 520px; text-align: center; font-size: 13.5px; line-height: 1.55; color: var(--c-on-navy-soft); }
 .home-hero-caption b { color: #fff; font-weight: 600; }
 .home-hero-placeholder { aspect-ratio: 2 / 1; border-radius: 50% 50% 0 0 / 100% 100% 0 0; border: 1px dashed rgba(255, 255, 255, 0.2); }

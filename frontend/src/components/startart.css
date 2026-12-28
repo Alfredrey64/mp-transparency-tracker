@@ -82,4 +82,8 @@
 @keyframes way-swing { 0%, 100% { rotate: -36deg; } 25% { rotate: 28deg; } 50% { rotate: -10deg; } 75% { rotate: 42deg; } }
 @keyframes way-flip { 0% { transform: rotateX(-90deg); opacity: 0; } 3.5%, 29.8% { transform: none; opacity: 1; } 33.3% { transform: rotateX(90deg); opacity: 0; } 100% { transform: rotateX(90deg); opacity: 0; } }
 
+/* At rest each picture holds its finished frame, so eight of them never move at once. It plays while its box is pointed at or has the keyboard. */
+.way-tile:not(:hover):not(:focus-visible) .way-scene * { animation: none !important; }
+.way-tile:not(:hover):not(:focus-visible) .way-coin:nth-of-type(3) { opacity: 1; translate: 39px 0; }
+.way-tile:not(:hover):not(:focus-visible) .way-card:first-child { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .way-scene, .way-scene * { animation: none !important; } .way-coin:nth-of-type(3) { opacity: 1; translate: 39px 0; } .way-card:first-child { opacity: 1; } }

@@ -1,8 +1,8 @@
 // One of the front page's dated changes: a calendar whose pages flip over until the day it happens, how long there is to go, and the figure before and after.
 import TopicMark from "./TopicMark";
-import CalendarPages from "./CalendarPages";
+import CalendarPad from "./CalendarPad";
 import { TOPICS } from "../data/comingChanges";
-import { daysTo, inWords, pagesTo } from "../lib/comingChanges";
+import { daysTo, inWords } from "../lib/comingChanges";
 import "./sooncard.css";
 
 const month = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" });
@@ -14,20 +14,10 @@ export default function SoonCard({ change: c, today, seen, order = 0 }) {
   // where only the month is known, the leaf shows the year in place of a day
   const whole = !c.when;
   const after = `From ${whole ? `${dayOf(c.date)} ${month(c.date)}` : month(c.date)}`;
-  const pages = pagesTo(c.date, today);
   return (
     <a className={seen ? "soon is-seen" : "soon"} href="#/thisWeek/changes" style={{ "--t": TOPICS[c.topic].colour, "--card": order }}>
       <span className="soon-head">
-        <span className="soon-pad" aria-hidden="true">
-          <span className="soon-leaf">
-            <span className="soon-face">
-              <span className="soon-month">{month(c.date)}</span>
-              <b className={whole ? "soon-day" : "soon-day soon-year"}>{whole ? dayOf(c.date) : c.date.slice(0, 4)}</b>
-            </span>
-          </span>
-          <CalendarPages dates={pages} colour={TOPICS[c.topic].colour} seen={seen} order={order} />
-          <span className="soon-rings"><i /><i /></span>
-        </span>
+        <CalendarPad change={c} today={today} seen={seen} order={order} />
         <span className="soon-when">
           <span className="soon-topic"><TopicMark topic={c.topic} size={14} />{TOPICS[c.topic].label}</span>
           <b>{wait[0].toUpperCase() + wait.slice(1)}</b>
