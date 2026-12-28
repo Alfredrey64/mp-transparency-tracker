@@ -24,15 +24,21 @@ export default function Loading({ compact = false }) {
     if (performance.now() - lastLeft < 600) el?.setAttribute("data-again", "1");
     return () => { lastLeft = performance.now(); };
   }, []);
-  // If a page's placeholder was on screen long enough to be seen, the page that takes its place fades in instead of appearing all at once.
+  // If a page's placeholder was on screen long enough to be seen, what takes its place fades in instead of appearing all at once. Only what is new: a banner that
+  // was already showing above the placeholder stays exactly as it is, since fading the whole page made it dim and come back.
   useLayoutEffect(() => {
     if (compact) return undefined;
     const born = Date.now();
-    const main = ref.current?.closest("main");
+    const box = ref.current?.parentElement;
+    const before = new Set(box?.children ?? []);
     return () => {
       if (Date.now() - born < 400 || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-      // from half-strength, never from nothing: a page that goes fully clear between its placeholder and its figures reads as a blank page
-      main?.animate?.([{ opacity: 0.55 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
+      // by the next frame the page is in place, and nothing has been painted yet
+      requestAnimationFrame(() => {
+        if (!box?.isConnected) return;
+        // from half-strength, never from nothing: a page that goes fully clear between its placeholder and its figures reads as a blank page
+        for (const child of box.children) if (!before.has(child)) child.animate?.([{ opacity: 0.55 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
+      });
     };
   }, [compact]);
   useEffect(() => {

@@ -26,12 +26,12 @@ const Glyph = ({ name }) => (
 );
 
 const FEATURES = [
-  { key: "myMP", label: "Find your MP", line: "See who represents you, how they vote and what they have declared.", color: "#1E4FB8" },
-  { key: "followTheMoney", label: "Follow the money", line: "Trace a donor to every MP and party they have given money to.", color: "#D9531C" },
+  { key: "myMP", to: "myArea", label: "Find your MP", line: "Put in your postcode to see your MP, your council and your next vote.", color: "#1E4FB8" },
+  { key: "followTheMoney", to: "donors", label: "Follow the money", line: "See who funds MPs: the industries and the donors that give the most.", color: "#D9531C" },
   { key: "voting", label: "Understand the bills", line: "Plain-English guides to the laws being debated, and how MPs voted.", color: "#8A3DD1" },
   { key: "answers", label: "Ask a question", line: "Why is housing so expensive? Get a short answer, the latest figures and what each party says.", color: "#2068CF" },
   { key: "economy", label: "See the numbers", line: "Prices, jobs, housing, crime and more, in charts you can actually read.", color: "#0B7F8A" },
-  { key: "marginals", label: "Check your seat", line: "How close your seat was at the last election, and what could flip it.", color: "#C9343A" },
+  { key: "marginals", to: "constituency", label: "Check your seat", line: "Find your seat on the map: how it voted and how safe it is.", color: "#C9343A" },
   { key: "indicators", label: "Compare over time", line: "Pick any figures and watch how they moved under each government.", color: "#96690B" },
   { key: "glossary", label: "Learn the language", line: "A jargon buster for the words used in politics and the news.", color: "#A8336F" },
 ];
@@ -45,17 +45,23 @@ export default function StartTiles({ onNavigate }) {
     seen.observe(ref.current);
     return () => seen.disconnect();
   }, []);
+  const open = (e, to) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onNavigate?.(to);
+  };
   return (
     <div ref={ref} className={live ? "way-grid is-live" : "way-grid"}>
+      {/* real links, so pointing at or touching a box starts fetching its page, and it can be opened in a new tab */}
       {FEATURES.map((f, i) => (
-        <button key={f.key} type="button" className="way-tile" onClick={() => onNavigate?.(f.key)} style={{ "--f": f.color, "--i": i }}>
+        <a key={f.key} href={`/${f.to ?? f.key}`} className="way-tile" onClick={(e) => open(e, f.to ?? f.key)} style={{ "--f": f.color, "--i": i }}>
           <span className="way-art" aria-hidden="true"><span className="way-stage"><Suspense fallback={null}><StartArt kind={f.key} /></Suspense></span></span>
           <span className="way-body">
             <span className="way-title"><span className="way-icon" aria-hidden="true"><Glyph name={f.key} /></span>{f.label}</span>
             <span className="way-line">{f.line}</span>
           </span>
           <span className="way-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg></span>
-        </button>
+        </a>
       ))}
     </div>
   );

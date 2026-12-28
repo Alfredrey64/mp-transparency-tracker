@@ -1,0 +1,62 @@
+/* Your area before a postcode is in (AreaWelcome.jsx). */
+.aw { margin-top: 22px; }
+.aw-panel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); border-radius: 26px; overflow: hidden; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-2); }
+.aw-ask { padding: clamp(22px, 3.4vw, 40px); align-self: center; min-width: 0; }
+.aw-ask h2 { margin: 0; font-family: Fraunces, Georgia, serif; font-size: clamp(26px, 3.2vw, 34px); line-height: 1.15; color: var(--c-ink); text-wrap: balance; }
+.aw-lede { margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: var(--c-ink-soft); }
+.aw .ma-form { max-width: none; margin: 20px 0 0; }
+.aw .ma-form input { border-width: 2px; border-color: color-mix(in srgb, #E0367A 40%, var(--c-hairline)); }
+.aw .ma-form input:focus { border-color: #E0367A; }
+@media (max-width: 520px) { .aw .ma-form .btn { flex: 1 1 100%; } .aw .ma-form input { text-align: center; } }
+.aw .ma-help, .aw .ma-err { text-align: left; max-width: none; margin-left: 0; margin-right: 0; }
+.aw-other { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--c-hairline); font-size: 14.5px; color: var(--c-ink-soft); }
+
+/* the picture: a patch of the seat map, one seat picked out, and what comes with it */
+.aw-scene { display: grid; place-items: center; min-width: 0; padding: 20px 12px; background: radial-gradient(circle at 50% 45%, #3A2A5C 0%, #1D2144 62%, #141A36 100%); }
+.aw-stage { position: relative; width: min(100%, 360px); aspect-ratio: 240 / 184; container-type: inline-size; }
+.aw-stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.aw-hex { fill: #ffffff; fill-opacity: 0.09; stroke: #ffffff; stroke-opacity: 0.16; }
+.aw-s1 { fill-opacity: 0.14; }
+.aw-s2 { fill-opacity: 0.19; }
+.aw-s3 { fill-opacity: 0.06; }
+.aw-mine { fill: #E0367A; stroke: #fff; stroke-width: 2; }
+.aw-ring { position: absolute; left: 50%; top: 50%; width: 15%; aspect-ratio: 1; margin: -7.5% 0 0 -7.5%; border-radius: 50%; border: 2px solid #FF8FBF; opacity: 0; animation: aw-ring 3.2s ease-out infinite; }
+.aw-ring-2 { animation-delay: 1.6s; }
+.aw-pin { position: absolute; left: 50%; top: 50%; width: 11%; margin-left: -5.5%; transform: translateY(-100%); animation: aw-hop 3.2s ease-in-out infinite; }
+.aw-pin svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.4)); }
+.aw-pin path { fill: #fff; }
+.aw-pin circle { fill: #E0367A; }
+.aw-chip { position: absolute; padding: 0.5em 0.85em; border-radius: 999px; background: #fff; color: #141A36; font: 700 clamp(11px, 3.6cqw, 13px) "Public Sans", system-ui, sans-serif; white-space: nowrap; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); animation: aw-bob 4.6s ease-in-out infinite; }
+.aw-chip-mp { left: 0; top: 4%; }
+.aw-chip-council { right: 0; top: 14%; animation-delay: -1.2s; }
+.aw-chip-vote { left: 0; bottom: 12%; animation-delay: -2.3s; }
+.aw-chip-streets { right: 0; bottom: 2%; animation-delay: -3.4s; }
+
+.aw-h { margin: 34px 0 14px; text-align: center; font-family: Fraunces, Georgia, serif; font-size: clamp(22px, 2.6vw, 28px); color: var(--c-ink); }
+.aw-gets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; }
+.aw-gets li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 0 16px 18px; border-radius: 18px; overflow: hidden; background: var(--c-paper-card); border: 1px solid color-mix(in srgb, var(--g) 28%, var(--c-hairline)); animation: aw-in 0.45s ease both; animation-delay: calc(var(--i) * 0.05s); }
+.aw-draw { display: grid; place-items: center; align-self: stretch; margin: 0 -16px 6px; padding: 14px 0; background: color-mix(in srgb, var(--g) 11%, var(--c-paper-card)); color: var(--g); }
+.aw-draw svg { width: 96px; height: 56px; }
+[data-theme="dark"] .aw-draw { color: color-mix(in srgb, var(--g) 55%, #fff); }
+.aw-gets h3 { margin: 0; font-size: 17px; color: var(--c-ink); }
+.aw-gets p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--c-ink-soft); }
+
+@media (max-width: 820px) {
+  .aw-panel { grid-template-columns: minmax(0, 1fr); }
+  .aw-ask { text-align: center; }
+  .aw .ma-help, .aw .ma-err { text-align: center; }
+  .aw-gets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .aw-gets li { padding: 0 10px 14px; }
+  .aw-draw { margin: 0 -10px 4px; }
+  .aw-gets h3 { font-size: 15.5px; }
+  .aw-gets p { font-size: 13px; }
+}
+
+@keyframes aw-ring { 0% { transform: scale(0.5); opacity: 0.9; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes aw-hop { 0%, 100% { transform: translateY(-100%); } 45% { transform: translateY(-122%); } 60% { transform: translateY(-100%); } 70% { transform: translateY(-106%); } 80% { transform: translateY(-100%); } }
+@keyframes aw-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@keyframes aw-in { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .aw-ring { animation: none; opacity: 0; }
+  .aw-pin, .aw-chip, .aw-gets li { animation: none; }
+}

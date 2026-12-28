@@ -593,9 +593,9 @@ dialog[open]::backdrop { animation: fade-in 0.15s ease both; }
 .find-card > * { position: relative; }
 /* across the whole page, the words sit beside the search */
 @media (min-width: 900px) { html body .find-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px; align-items: center; } .find-card p { margin-bottom: 0 !important; } }
-.find-card input:focus-visible { outline-color: #fff !important; }
-.find-result { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 8px; border: none; border-radius: 8px; background: none; cursor: pointer; text-align: left; font-family: "Public Sans", system-ui, sans-serif; }
-.find-result:hover { background: rgba(255, 255, 255, 0.1); }
+.find-go { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border-radius: 12px; background: #fff; color: #0A1424; font: 700 16.5px "Public Sans", system-ui, sans-serif; text-decoration: none; transition: translate 0.18s ease, box-shadow 0.18s ease; }
+.find-go:hover { translate: 0 -2px; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35); color: #0A1424; }
+.find-card a.find-go:focus-visible { outline-color: #fff; }
 .find-card button:focus-visible { outline-color: #fff; }
 
 /* ---- Motion ------------------------------------------------------------------------------------------------------------------------------------- */
@@ -751,7 +751,7 @@ html[data-vt] .ra-bar { view-transition-name: vt-readbar; }
 ::view-transition-old(vt-header), ::view-transition-old(vt-tools), ::view-transition-old(vt-progress), ::view-transition-old(vt-readbar) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(vt-header), ::view-transition-new(vt-tools), ::view-transition-new(vt-progress), ::view-transition-new(vt-readbar) { display: none; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0s; mix-blend-mode: normal; }
-::view-transition-old(root) { animation: vt-out 140ms linear 100ms both; }
+::view-transition-old(root) { animation: vt-out 130ms ease-out both; }
 ::view-transition-new(root) { animation: vt-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both; }
 /* The page that is leaving lifts away a little and the next one rises into place, so the change has a direction as well as a fade. Both are the graphics chip moving a picture. */
 @keyframes vt-out { to { opacity: 0; transform: translateY(-6px); } }

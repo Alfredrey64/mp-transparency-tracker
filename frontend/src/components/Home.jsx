@@ -70,7 +70,6 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
   const [allPoliticians, setAllPoliticians] = useState(lastPoliticians);
   const [seatsFailed, setSeatsFailed] = useState(false);
   const heroReady = useReadyOnce(allPoliticians.length > 0 || seatsFailed, 2500);
-  const [constituencyQuery, setConstituencyQuery] = useState("");
   const [watchlist, setWatchlist] = useState(() => getWatchlist());
 
   useEffect(() => {
@@ -89,11 +88,6 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
     return map;
   }, [allPoliticians]);
 
-  const constituencyMatches = useMemo(() => {
-    const q = constituencyQuery.trim().toLowerCase();
-    if (q.length < 2) return [];
-    return allPoliticians.filter((p) => p.constituency?.toLowerCase().includes(q)).slice(0, 6);
-  }, [allPoliticians, constituencyQuery]);
 
   function handleSelectPolitician(p) {
     onViewProfile?.(p);
@@ -195,7 +189,7 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
             <div>
             <h2 id="h-find" style={{ ...panelTitle, color: "#fff" }}>Find your MP</h2>
             <p style={{ fontFamily: FONT_BODY, fontSize: 15, color: "var(--c-on-navy-soft)", lineHeight: 1.5, margin: "6px 0 16px" }}>
-              Search by constituency to jump straight to their profile.
+              Put in your postcode to see your MP, your council, your next vote and how your area compares.
             </p>
             </div>
             <div>
@@ -215,34 +209,10 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
               </div>
             )}
 
-            <div style={{ position: "relative" }}>
-              <span style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "#3A465A", display: "flex" }}><IconSearch size={17} /></span>
-              <input
-                value={constituencyQuery}
-                onChange={(e) => setConstituencyQuery(e.target.value)}
-                aria-label="Search by constituency"
-                placeholder="e.g. Holborn and St Pancras"
-                style={{ width: "100%", boxSizing: "border-box", minHeight: 50, padding: "12px 14px 12px 42px", fontFamily: FONT_BODY, fontSize: 16, border: "1px solid transparent", borderRadius: 10, background: "#fff", color: "#0A1424" }}
-              />
-            </div>
-
-            {constituencyQuery.trim().length >= 2 && (
-              <div style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 2 }}>
-                {constituencyMatches.length === 0 ? (
-                  <div style={{ fontFamily: FONT_BODY, fontSize: 14, color: "var(--c-on-navy-soft)", padding: "8px 2px" }}>No constituency matches that search.</div>
-                ) : (
-                  constituencyMatches.map((p) => (
-                    <button key={p.id} type="button" className="find-result" onClick={() => handleSelectPolitician(p)}>
-                      <span style={{ width: 9, height: 9, borderRadius: "50%", background: partyColour(p.party_colour, "#B9C5DB"), flexShrink: 0, boxShadow: "0 0 0 2px rgba(255,255,255,0.7)" }} />
-                      <span style={{ minWidth: 0 }}>
-                        <span style={{ display: "block", fontSize: 15, fontWeight: 600, color: "#fff", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.constituency}</span>
-                        <span style={{ display: "block", fontSize: 13.5, color: "var(--c-on-navy-soft)" }}>{p.name} · {p.party}</span>
-                      </span>
-                    </button>
-                  ))
-                )}
-              </div>
-            )}
+            <a className="find-go" href="/myArea" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); onNavigate?.("myArea"); }}>
+              <IconSearch size={18} />
+              <span>Enter your postcode</span>
+            </a>
             </div>
           </section>
       </div>

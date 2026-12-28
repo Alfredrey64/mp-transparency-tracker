@@ -3,7 +3,7 @@ import { toCss } from "./zoom.js";
 // of the page's own markup (not a screenshot), placed where the old page was on screen, under the header and everything fixed to the screen. On a very large page only what
 // is on the screen is copied (the rest is left as empty boxes of the same size), and nothing in the copy can be clicked, focused or read out.
 const MAX_NODES = 3500;
-const FADE_MS = 260;
+const FADE_MS = 210;
 
 // A copy of a very large page: everything on the screen in full, and each block above or below it as an empty box of the same size, so nothing on the screen moves.
 // Tables are copied whole, since emptying cells would change their columns. Returns null if what is on screen is itself too much to copy.
@@ -72,7 +72,7 @@ function fading(ghost) {
       if (gone) { done?.(); return; }
       const finish = () => { remove(); done?.(); };
       if (!ghost.animate) { finish(); return; }
-      ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE_MS, easing: "cubic-bezier(0.25, 0.6, 0.3, 1)", fill: "forwards" }).finished.then(finish, finish);
+      ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE_MS, easing: "cubic-bezier(0.15, 0.75, 0.25, 1)", fill: "forwards" }).finished.then(finish, finish);
     },
   };
 }

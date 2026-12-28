@@ -1,4 +1,5 @@
 /* Your area: one postcode, everything about where you live. Loaded only with that page. */
+.ma-wait { min-height: 640px; display: grid; justify-items: center; align-content: start; padding-top: 60px; }
 .ma-form { display: flex; flex-wrap: wrap; gap: 10px; max-width: 620px; margin: 22px auto 0; }
 .ma-form input { flex: 1 1 240px; font: 500 17px "Public Sans", system-ui, sans-serif; color: var(--c-ink); background: var(--c-paper-card); border: 1.5px solid var(--c-hairline); border-radius: 14px; padding: 0 16px; min-height: 52px; box-sizing: border-box; text-transform: uppercase; }
 .ma-form input::placeholder { text-transform: none; }

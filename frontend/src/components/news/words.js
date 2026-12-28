@@ -2,6 +2,9 @@ import { SOURCES } from "../../lib/newsFeeds";
 
 export const NAMES = Object.fromEntries(SOURCES.map((s) => [s.key, s.name]));
 
+// What is written under a logo, where the full name is too long for the tile.
+export const SHORT = { ...NAMES, guardian: "Guardian", independent: "Independent", newsletter: "News Letter", herald: "The Herald", national: "The National", libdemvoice: "Lib Dem Voice", fullfact: "Full Fact", ifg: "Inst. for Government", conhome: "Conservative Home", beltel: "Belfast Telegraph", ft: "Financial Times" };
+
 // Each outlet's mark is saved in public/outlets under its key, apart from these.
 export const MARK_FILE = { c4: "channel4" };
 

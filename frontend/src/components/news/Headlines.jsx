@@ -8,7 +8,7 @@ import { arrange, LEAD_OUTLET, OWN, OWN_FLAGGED } from "../../lib/newsPick";
 import { STANCE } from "../../lib/newsStance";
 import Desks from "./Desks";
 import GetToKnow from "./GetToKnow";
-import { ago, GROUPS, NAMES } from "./words";
+import { ago, GROUPS, NAMES, SHORT } from "./words";
 
 // The headlines: the stories carried in the most places set out large, then everything else by subject or newest first. An outlet's logo can be pressed to read only that outlet.
 
@@ -113,7 +113,7 @@ export default function Headlines({ news, people }) {
               <div>
                 {g.keys.map((k) => {
                   const label = answered.includes(k) ? NAMES[k] : `${NAMES[k]}, nothing in the last two days`;
-                  return <button key={k} type="button" data-quiet={answered.includes(k) ? undefined : "1"} aria-pressed={outlet === k} aria-label={label} title={label} onClick={() => pick(outlet === k ? null : k)}><OutletMark source={k} size={34} /></button>;
+                  return <button key={k} type="button" data-quiet={answered.includes(k) ? undefined : "1"} aria-pressed={outlet === k} aria-label={label} title={label} onClick={() => pick(outlet === k ? null : k)}><OutletMark source={k} size={34} /><span aria-hidden="true">{SHORT[k]}</span></button>;
                 })}
               </div>
             </div>

@@ -68,9 +68,11 @@ export default function News({ param = null }) {
       <div className="nw-views" role="group" aria-label="Choose what to see">
         {VIEWS.map((v) => <button key={v.key} type="button" aria-pressed={view === v.key} style={{ "--sc": v.colour }} onClick={() => pick(v.key)}><b>{v.title}</b><span>{v.sub}</span></button>)}
       </div>
-      {view === "headlines" && <Headlines news={news} people={people} />}
-      {view === "proposals" && <Proposals news={news} people={people} />}
-      {view === "owners" && <Owners />}
+      <div className="nw-view" key={view}>
+        {view === "headlines" && <Headlines news={news} people={people} />}
+        {view === "proposals" && <Proposals news={news} people={people} />}
+        {view === "owners" && <Owners />}
+      </div>
     </div>
   );
 }

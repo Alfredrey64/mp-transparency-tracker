@@ -21,6 +21,8 @@ import { useAreaExtras } from "../lib/useAreaExtras";
 import { yearsSince } from "../lib/areaProfile";
 import FaceImg from "./FaceImg";
 import { WeekSection } from "./YourWeek";
+import AreaWelcome from "./AreaWelcome";
+import Loading from "./Loading";
 import "../myarea.css";
 
 // My area: type a postcode once and see your MP, constituency, council, councillors, next elections and how your region compares, on one page. The
@@ -239,7 +241,8 @@ export default function MyArea({ param = null }) {
     try { window.history.replaceState(null, "", pathOf(key)); } catch { /* the address stays as it was */ }
   };
   const [postcode, setPostcode] = useState(read);
-  const [state, setState] = useState({ status: "idle", data: null, error: null });
+  const [returning] = useState(() => Boolean(read()));
+  const [state, setState] = useState(() => ({ status: returning ? "loading" : "idle", data: null, error: null }));
 
   const run = useCallback(async (value) => {
     setState({ status: "loading", data: null, error: null });
@@ -264,15 +267,10 @@ export default function MyArea({ param = null }) {
         title="Your area"
         subtitle="Enter your postcode once to see your MP, your council and councillors, your next elections and how your part of the country compares, all on one page."
       />
-      {state.status !== "ready" && (
-        <>
-          <form className="ma-form" onSubmit={submit}>
-            <input value={postcode} onChange={(e) => setPostcode(e.target.value)} placeholder="Your postcode, for example SW1A 0AA" aria-label="Your postcode" autoComplete="postal-code" />
-            <button type="submit" className="btn btn-primary" disabled={state.status === "loading"}>{state.status === "loading" ? "Looking…" : "Show my area"}</button>
-          </form>
-          {state.error && <p className="ma-err" role="alert">{state.error}</p>}
-          <p className="ma-help">Your postcode is looked up once with postcodes.io and saved only in this browser, so you can skip this step next time. We never see it. See the <a href="#/privacy">privacy policy</a>.</p>
-        </>
+      {/* someone whose postcode is already saved waits for their own page, instead of seeing the welcome flash past first */}
+      {state.status === "loading" && returning && <div className="ma-wait"><Loading compact /></div>}
+      {state.status !== "ready" && !(state.status === "loading" && returning) && (
+        <AreaWelcome postcode={postcode} onPostcode={setPostcode} onSubmit={submit} looking={state.status === "loading"} error={state.error} />
       )}
       {state.status === "ready" && <Dashboard data={state.data} onForget={forget} view={view} onView={pickView} />}
       <p style={{ fontFamily: FONT_BODY, fontSize: 12, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 26, maxWidth: TEXT_WIDTH }}>
