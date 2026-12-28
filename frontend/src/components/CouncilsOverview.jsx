@@ -82,7 +82,7 @@ export function Hero({ index, subtitle, title, kicker }) {
     <HeroBand crumbs={[kicker]} accent={COLORS.accent} wide>
       <h1 className="page-hero-title">{title}</h1>
       <p className="page-hero-sub">{subtitle}</p>
-      <div style={{ marginTop: 24, maxWidth: 940 }}>
+      <div style={{ marginTop: 24 }}>
         <Finder index={index} />
       </div>
     </HeroBand>

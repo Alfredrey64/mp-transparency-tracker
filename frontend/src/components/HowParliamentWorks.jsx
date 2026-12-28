@@ -94,7 +94,7 @@ function MajorityBarDiagram() {
   const majority = 326;
   const pct = (majority / total) * 100;
   return (
-    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} style={{ marginTop: 14, maxWidth: 420 }}>
+    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} style={{ marginTop: 14 }}>
       <div style={{ position: "relative", height: 16, borderRadius: 999, background: `${COLORS.accent}14`, overflow: "visible" }}>
         <motion.div
           initial={{ width: 0 }}
@@ -125,7 +125,7 @@ function FPTPDiagram() {
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35 }}
-      style={{ marginTop: 14, maxWidth: 420, display: "flex", flexDirection: "column", gap: 9 }}
+      style={{ marginTop: 14, display: "flex", flexDirection: "column", gap: 9 }}
     >
       {candidates.map((c) => (
         <div key={c.name}>
@@ -221,7 +221,7 @@ function SalaryBar({ label, amount, max, color, note }) {
 
 function SalaryDiagram() {
   return (
-    <div style={{ marginTop: 14, maxWidth: 420 }}>
+    <div style={{ marginTop: 14 }}>
       <SalaryBar label="MP's basic salary" amount={98599} max={190000} color="#4C6FA6" note="From April 2026. Set independently by IPSA, not by MPs themselves, reviewed each year." />
       <SalaryBar label="Cabinet minister (total)" amount={173769} max={190000} color="#4C6FA6" note="Basic salary plus £75,170 for the ministerial role. In practice most take about £8,000 less, because the ministerial pay has been voluntarily waived in part since 2008." />
       <SalaryBar label="Prime Minister (total)" amount={182436} max={190000} color="#4C6FA6" note="Basic salary plus £83,837 for the role, before the same voluntary reduction." />
@@ -236,7 +236,7 @@ function WeekSplitDiagram() {
     { label: "Constituency (Fri–Sun)", pct: 43, color: COLORS.accentText },
   ];
   return (
-    <div style={{ marginTop: 14, maxWidth: 420 }}>
+    <div style={{ marginTop: 14 }}>
       <div style={{ display: "flex", height: 14, borderRadius: 999, overflow: "hidden" }}>
         {segments.map((s) => (
           <motion.div

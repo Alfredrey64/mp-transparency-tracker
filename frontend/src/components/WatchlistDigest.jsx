@@ -210,7 +210,7 @@ export default function WatchlistDigest({ onSelectPolitician, onSelectBill }) {
       />
 
       {watchlist.length === 0 && bills.length === 0 && (
-        <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft, marginTop: 20, lineHeight: 1.6, maxWidth: 560 }}>
+        <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft, marginTop: 20, lineHeight: 1.6 }}>
           Nothing to show yet. Visit any MP's profile and tap the star next to their name to start following them, or open a bill on the voting page and press Follow this bill.
           Come back to this page any time to see what's changed since your last visit. This list lives only in this
           browser; there's no account, nothing is sent anywhere, and we can't email you.

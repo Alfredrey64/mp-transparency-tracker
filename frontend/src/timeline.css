@@ -7,7 +7,7 @@
 .tl-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin: 22px 0 6px; font: 500 13px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .tl-key span { display: inline-flex; align-items: center; gap: 7px; }
 .tl-key i { width: 12px; height: 12px; border-radius: 4px; }
-.tl-lead { margin: 22px auto 6px; max-width: 640px; text-align: center; font: 400 15px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.tl-lead { margin: 22px auto 6px; text-align: center; font: 400 15px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .tl-nav { position: sticky; top: 0; z-index: 8; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px -8px 18px; padding: 12px 8px; background: color-mix(in srgb, var(--c-paper) 92%, transparent);  }
 .tl-nav button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; cursor: pointer; font: 600 13px "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--ea) 70%, var(--c-ink)); background: color-mix(in srgb, var(--ea) 9%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--ea) 34%, transparent); transition: background 0.25s, color 0.25s, transform 0.25s var(--ease-out), box-shadow 0.25s; }
 .tl-nav button span { width: 9px; height: 9px; border-radius: 50%; background: var(--ea); transition: transform 0.25s var(--ease-out); }

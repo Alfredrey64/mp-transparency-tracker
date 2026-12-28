@@ -69,7 +69,7 @@ export default function InequalityOverview({ onPick }) {
       </Panel>
 
       <Panel id="h-ineq-read" title="How to read these figures" lead="A few measures do most of the work on this page. None is perfect, and they can tell different stories.">
-        <ul style={{ ...para, margin: 0, paddingLeft: 20, maxWidth: 780 }}>
+        <ul style={{ ...para, margin: 0, paddingLeft: 20 }}>
           <li style={li}><strong style={strong}>Gini.</strong> A score from 0 to 100. At 0 everyone has the same. At 100 one person has everything. It is one number for the whole spread, so it can hide what happens at the very top or bottom.</li>
           <li style={li}><strong style={strong}>Richest fifth against poorest fifth.</strong> Line everyone up by income and split them into five equal groups. This is the average income of the top group divided by the average of the bottom group.</li>
           <li style={li}><strong style={strong}>Relative poverty.</strong> Living in a household with income below 60% of the typical household's income that year. It rises and falls with how the middle is doing, not only the bottom. "Before housing costs" and "after housing costs" show how much rent and mortgages take.</li>
@@ -94,7 +94,7 @@ export default function InequalityOverview({ onPick }) {
       </Panel>
 
       <Panel id="h-ineq-stands" title="What stands out" sources={[SOURCES.hdii, SOURCES.hbai, SOURCES.wealthTables, SOURCES.gdhi]}>
-        <ul style={{ ...para, margin: 0, paddingLeft: 20, maxWidth: 780 }}>
+        <ul style={{ ...para, margin: 0, paddingLeft: 20 }}>
           <li style={li}>Taxes and benefits do a great deal. Before them, income inequality is {inc.latest.original.toFixed(1)} on the Gini scale. After them it is {inc.latest.gini.toFixed(1)}.</li>
           <li style={li}>Wealth is shared far less evenly than income. The Gini for household wealth is {Math.round(w.gini * 100)}, against {inc.latest.gini.toFixed(0)} for income, though the two come from different surveys and are not strictly comparable.</li>
           <li style={li}>Housing costs matter. {Math.round(pov.all.bhc)}% of people are in relative poverty before housing costs and {Math.round(pov.all.ahc)}% after.</li>

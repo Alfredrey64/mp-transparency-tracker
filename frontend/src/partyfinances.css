@@ -71,7 +71,7 @@
 .pf-d-body { display: grid; gap: 12px; min-width: 0; padding: 14px 18px 18px; }
 .pf-d-bar { display: block; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--c) 14%, var(--c-paper-sunk, #eef1f6)); overflow: hidden; }
 .pf-d-bar u { display: block; height: 100%; border-radius: 3px; background: var(--c); text-decoration: none; }
-.pf-d-desc { margin: 0; max-width: 78ch; padding: 11px 14px 12px; border-left: 3px solid var(--c); border-radius: 4px 12px 12px 4px; background: color-mix(in srgb, var(--c) 6%, var(--c-paper-card)); font: 400 14.5px/1.65 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.pf-d-desc { margin: 0; padding: 11px 14px 12px; border-left: 3px solid var(--c); border-radius: 4px 12px 12px 4px; background: color-mix(in srgb, var(--c) 6%, var(--c-paper-card)); font: 400 14.5px/1.65 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .pf-d-src { display: inline-block; margin-left: 8px; padding: 1px 9px; border: 1px solid var(--c-hairline); border-radius: 999px; background: var(--c-paper-card); font: 700 12px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-brand-deep, var(--c-brand)); text-decoration: none; white-space: nowrap; }
 .pf-d-src:hover { border-color: var(--c-brand-deep, var(--c-brand)); }
 .pf-d-more { display: grid; gap: 10px; }
@@ -79,7 +79,7 @@
 .pf-d-facts > div { display: grid; gap: 2px; padding: 9px 14px 10px; background: var(--c-paper-card); }
 .pf-d-facts dt { font: 700 10.5px/1.2 "Public Sans", system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-ink-soft); }
 .pf-d-facts dd { margin: 0; font: 700 15px/1.3 "Public Sans", system-ui, sans-serif; font-variant-numeric: lining-nums tabular-nums; color: var(--c-ink); }
-.pf-d-also { margin: 0; max-width: 78ch; font: 400 14px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.pf-d-also { margin: 0; font: 400 14px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .pf-d-also b { font-weight: 700; color: var(--c-ink); }
 .pf-d-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
 .pf-d-links a { display: inline-flex; align-items: center; padding: 7px 14px; border: 1px solid var(--c-hairline); border-radius: 999px; font: 700 13px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-brand-deep, var(--c-brand)); text-decoration: none; }

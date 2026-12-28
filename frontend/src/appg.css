@@ -1,5 +1,5 @@
 .ap-sec { margin: 34px 0 0; max-width: none; }
-.ap-sec h2, .ap-lead { margin: 0 0 14px; max-width: 680px; font: 400 14.5px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.ap-sec h2, .ap-lead { margin: 0 0 14px; font: 400 14.5px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .ap-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .ap-tags button { min-height: 38px; padding: 0 16px; border-radius: 999px; cursor: pointer; font: 700 13.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink); background: var(--c-paper-card); border: 1px solid var(--c-hairline); transition: background 0.2s, border-color 0.2s; }
 .ap-tags button:hover { border-color: var(--c-ink-soft); }
@@ -18,7 +18,7 @@
 .ap-src { padding-block: 5px; justify-self: start; font: 700 13px "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--gc) 78%, var(--c-ink)); }
 .ap-why { margin: 34px 0 0; padding: 22px 26px 24px; border-radius: 22px; max-width: none; background: linear-gradient(135deg, color-mix(in srgb, #C7871A 12%, var(--c-paper-card)), var(--c-paper-card) 80%); border: 1px solid color-mix(in srgb, #C7871A 30%, var(--c-hairline)); border-left: 6px solid #C7871A; }
 .ap-why h2 { margin: 0 0 8px; font: 700 20px/1.25 "Newsreader", Georgia, serif; color: var(--c-ink); }
-.ap-why p { margin: 0; max-width: 780px; font: 400 15px/1.7 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.ap-why p { margin: 0; font: 400 15px/1.7 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .ap-rules { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px; }
 .ap-rules li { position: relative; display: grid; align-content: start; gap: 6px; padding: 18px 18px 18px; border-radius: 18px; background: var(--c-paper-card); border: 1px solid color-mix(in srgb, var(--rc) 26%, var(--c-hairline)); box-shadow: var(--shadow-1); overflow: hidden; transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease; }
 .ap-rules li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--rc); }
@@ -28,7 +28,7 @@
 .ap-rules li > span:not(.ap-rule-ico) { font: 400 14px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .ap-look { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin: 34px 0 0; padding: 22px 26px; border-radius: 22px; max-width: none; background: linear-gradient(135deg, #1E3A6E, #16264A); color: #fff; }
 .ap-look h2 { margin: 0; font: 700 22px "Newsreader", Georgia, serif; color: #fff; }
-.ap-look p { margin: 4px 0 0; max-width: 560px; font: 400 14.5px/1.55 "Public Sans", system-ui, sans-serif; color: rgba(255, 255, 255, 0.85); }
+.ap-look p { margin: 4px 0 0; font: 400 14.5px/1.55 "Public Sans", system-ui, sans-serif; color: rgba(255, 255, 255, 0.85); }
 .ap-look a { padding: 12px 22px; border-radius: 999px; background: #fff; color: #16264A; font: 700 14.5px "Public Sans", system-ui, sans-serif; text-decoration: none; }
 
 /* How a group comes about: four steps joined by a line along which a pulse travels once the picture is in view. */

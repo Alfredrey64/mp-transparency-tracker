@@ -57,7 +57,7 @@ function Step({ n, title, children }) {
   );
 }
 
-const body = { fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.65, color: COLORS.inkSoft, margin: "0 0 12px", maxWidth: 620 };
+const body = { fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.65, color: COLORS.inkSoft, margin: "0 0 12px" };
 
 export default function StartHere({ onNavigate, onNavigateForMp, onViewProfile }) {
   const [seats, setSeats] = useState(null);

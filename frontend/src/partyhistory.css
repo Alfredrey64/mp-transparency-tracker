@@ -5,7 +5,7 @@
 /* The chart of how long each party has existed: graph-paper bands every fifty years, a bar for each party that runs to today, a dot at every step in its story */
 .ph-tree { display: grid; gap: 18px; padding: clamp(18px, 3vw, 28px); border-radius: 24px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1); }
 .ph-tree-head h2 { font: 700 clamp(24px, 3vw, 30px)/1.15 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
-.ph-tree-head p { margin: 6px 0 0; max-width: 680px; font: 400 15px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.ph-tree-head p { margin: 6px 0 0; font: 400 15px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .ph-chart { position: relative; padding: 30px 0 34px; }
 .ph-grid { position: absolute; top: 0; bottom: 0; left: 232px; right: 0; pointer-events: none; }
 .ph-grid i { position: absolute; top: 24px; bottom: 0; background: color-mix(in srgb, var(--c-ink) 4.5%, transparent); }

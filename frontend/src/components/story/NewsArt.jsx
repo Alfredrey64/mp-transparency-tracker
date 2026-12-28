@@ -188,9 +188,7 @@ export function Outlets({ outlets }) {
                 <span className="na-chev" aria-hidden="true" />
               </summary>
               <dl>
-                <dt>Ownership</dt><dd>{o.ownership}</dd>
-                <dt>Funding</dt><dd>{o.funding}</dd>
-                <dt>Regulation</dt><dd>{o.regulator}</dd>
+                {[["Ownership", o.ownership], ["Funding", o.funding], ["Regulation", o.regulator]].map(([term, words]) => <div key={term}><dt>{term}</dt><dd>{words}</dd></div>)}
               </dl>
             </details>
           </li>

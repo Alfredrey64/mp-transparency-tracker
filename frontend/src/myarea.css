@@ -115,7 +115,7 @@
 .ma-section > header::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px; background: color-mix(in srgb, var(--mc) 70%, var(--c-hairline)); transform-origin: left; transition: transform 1s var(--ease-out); }
 .ma-section:not([data-in="true"]) > header::before { transform: scaleX(0); }
 .ma-section > header h2 { margin: 0; font: 700 clamp(24px, 3.2vw, 32px)/1.2 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
-.ma-section > header p { margin: 6px 0 0; max-width: 700px; font: 400 16px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.ma-section > header p { margin: 6px 0 0; font: 400 16px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .ma-section .ma-bento { margin-top: 18px; }
 .ma-card h4 { margin: 4px 0 -4px; font: 700 14px "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--mc) 70%, var(--c-ink)); }
 .ma-card p.ma-callout { padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--mc) 8%, var(--c-paper)); }

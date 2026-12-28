@@ -337,9 +337,9 @@ function VoteRow({ vote, index, pulse }) {
               {vote.theme}
             </span>
           </div>
-          <div style={{ fontFamily: FONT_DISPLAY, fontSize: 17, fontWeight: 700, color: COLORS.ink, lineHeight: 1.35, marginBottom: 10, maxWidth: 560 }}>{vote.title}</div>
+          <div style={{ fontFamily: FONT_DISPLAY, fontSize: 17, fontWeight: 700, color: COLORS.ink, lineHeight: 1.35, marginBottom: 10 }}>{vote.title}</div>
           <ResultPill outcome={vote.outcome}>{vote.result}</ResultPill>
-          <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, lineHeight: 1.65, marginTop: 11, maxWidth: 620 }}>
+          <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, lineHeight: 1.65, marginTop: 11 }}>
             {splitActNames(vote.detail).map((part, i) => (part.bold ? <strong key={i} style={{ color: COLORS.ink, fontWeight: 700 }}>{part.text}</strong> : part.text))}
           </div>
           {more && (
@@ -358,7 +358,7 @@ function VoteRow({ vote, index, pulse }) {
                   {[["The story behind it", more.b], ["Why it matters", more.w], ["What it means today", more.t]].map(([heading, text]) => (
                     <div key={heading} style={{ paddingTop: 10 }}>
                       <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, fontWeight: 700, color: readable(themeColor), marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.04em" }}>{heading}</div>
-                      <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, lineHeight: 1.7, color: COLORS.ink, maxWidth: 640 }}>
+                      <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, lineHeight: 1.7, color: COLORS.ink }}>
                         {splitActNames(text).map((part, i) => (part.bold ? <strong key={i} style={{ fontWeight: 700 }}>{part.text}</strong> : part.text))}
                       </div>
                     </div>

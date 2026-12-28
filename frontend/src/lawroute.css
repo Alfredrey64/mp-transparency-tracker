@@ -42,7 +42,7 @@
 .lwr-ctl button:hover:not(:disabled) { border-color: var(--cc); }
 .lwr-ctl button:disabled { opacity: 0.4; cursor: default; }
 .lwr-ctl .lwr-pri { background: var(--cc); border-color: var(--cc); color: #fff; }
-.lwr figcaption { max-width: 640px; margin: 12px auto 6px; text-align: center; font: 500 13.5px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.lwr figcaption { margin: 12px auto 6px; text-align: center; font: 500 13.5px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 /* the bill pulses as it sets off and as it arrives; it never leaves the line, so it is always on the centre of the stop it is heading for */
 @keyframes lwrHop { 0% { transform: scale(1); } 35% { transform: scale(1.14); } 100% { transform: scale(1); } }
 

@@ -26,7 +26,7 @@
 .cb[data-go="1"] .cb-bar { animation: cbGrow 0.9s var(--ease-out, ease-out) calc(var(--k) * 90ms + 200ms) backwards; }
 .cb[data-go="1"] .cb-val { animation: cbFade 0.5s ease calc(var(--k) * 90ms + 800ms) backwards; }
 .cb[data-go="1"] li { animation: cbRise 0.5s var(--ease-out, ease-out) calc(var(--k) * 90ms) backwards; }
-.cb-note { margin: 0; font: 500 13.5px/1.55 var(--font-body, "Public Sans", system-ui, sans-serif); color: var(--c-ink-soft); max-width: 70ch; }
+.cb-note { margin: 0; font: 500 13.5px/1.55 var(--font-body, "Public Sans", system-ui, sans-serif); color: var(--c-ink-soft); }
 @keyframes cbGrow { from { transform: scaleX(0); } }
 @keyframes cbFade { from { opacity: 0; } }
 @keyframes cbRise { from { opacity: 0; transform: translateY(8px); } }

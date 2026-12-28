@@ -51,7 +51,7 @@
 .td-group h2 { margin: 0 0 10px; font: 700 18px "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
 .td-empty { margin: 0; padding: 22px; border-radius: 18px; border: 1.5px dashed var(--c-hairline); font: 500 15px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .td-empty button { border: 0; background: none; padding: 0; font: 700 15px "Public Sans", system-ui, sans-serif; color: var(--c-brand); text-decoration: underline; cursor: pointer; }
-.td-foot { margin: 4px 0 0; font: 400 12.5px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); max-width: 760px; }
+.td-foot { margin: 4px 0 0; font: 400 12.5px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 
 /* The summary at the top: the time now, what is next, and how the day divides. */
 .td-next { max-width: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; width: 100%; box-sizing: border-box; margin: 0; padding: 14px 18px; text-align: left; font: inherit; border-radius: 20px; border: 0; background: #fff; color: var(--c-ink); }
@@ -80,7 +80,7 @@ button.td-next:hover { box-shadow: 0 0 0 4px rgba(92, 224, 160, 0.35); transform
 .dt { margin: 0; padding: 16px 0 14px 18px; border-radius: 20px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1); min-width: 0; }
 .dt figcaption { display: grid; gap: 2px; padding-right: 18px; margin-bottom: 10px; }
 .dt figcaption b { font: 700 18px "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
-.dt figcaption span { font: 400 13.5px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); max-width: 70ch; }
+.dt figcaption span { font: 400 13.5px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .dt-scroll { overflow-x: auto; padding: 4px 0 10px; scrollbar-width: thin; }
 .dt-plot { position: relative; min-width: 780px; padding-right: 54px; box-sizing: border-box; }
 .dt-axis { position: relative; height: 22px; margin-left: 118px; margin-right: 14px; }

@@ -23,7 +23,7 @@
 @keyframes hwk-in-l { from { opacity: 0; transform: translateX(-22px); } }
 .hwk-count { position: relative; margin: 0 0 2px; font: 700 12.5px "Public Sans", system-ui, sans-serif; color: var(--cr); }
 .hwk-title { position: relative; margin: 0 0 10px; font: 700 clamp(24px, 3.4vw, 32px)/1.15 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
-.hwk-desc { position: relative; margin: 0; max-width: 720px; font: 400 15px/1.65 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hwk-desc { position: relative; margin: 0; font: 400 15px/1.65 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .hwk-visual { position: relative; }
 @media (min-width: 900px) {
   .hwk-panel[data-vis="1"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 36px; align-content: start; }
@@ -56,7 +56,6 @@
 .hwk-layer-n { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--c); color: #fff; font: 800 19px "Figures", "Newsreader", Georgia, serif; box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 18%, transparent); }
 .hwk-layer-title { margin: 0; font: 700 clamp(21px, 2.6vw, 26px)/1.15 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
 .hwk-layer-tag { margin: 3px 0 0; font: 600 13px/1.35 "Public Sans", system-ui, sans-serif; color: var(--cr); }
-.hwk-layer-body > .hwk-desc { max-width: 760px; }
 .hwk-layer-body > :not(.hwk-desc) { margin-top: 18px !important; }
 
 /* ---- The two Houses, a dot for every member --------------------------------------------------------------------------------------------------------------------------- */

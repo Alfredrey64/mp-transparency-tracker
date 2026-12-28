@@ -88,7 +88,7 @@ export default function SeatLocalNumbers({ record, regionCode }) {
 
       {region && (
         <Panel title={`Money and work in ${region.name}`}>
-          <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft, lineHeight: 1.6, margin: "0 0 14px", maxWidth: 680 }}>{REGION_NOTE}</p>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft, lineHeight: 1.6, margin: "0 0 14px" }}>{REGION_NOTE}</p>
           {!sectors && <Loading compact />}
           {sectors && snapshot.length === 0 && <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft }}>The regional figures could not be loaded.</div>}
           {snapshot.length > 0 && (
@@ -120,7 +120,7 @@ export default function SeatLocalNumbers({ record, regionCode }) {
 
       {region && place && (
         <Panel title={`Income and poverty in ${region.name}`}>
-          <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft, lineHeight: 1.6, margin: "0 0 14px", maxWidth: 680 }}>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft, lineHeight: 1.6, margin: "0 0 14px" }}>
             These too are for the whole region. Official figures for income and poverty are published for regions, not single seats, so your own area can be better or worse off than {region.name} as a whole. The seat's own deprivation is above.
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(230px, 100%), 1fr))", gap: 12 }}>

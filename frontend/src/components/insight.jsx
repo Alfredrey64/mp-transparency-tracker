@@ -44,7 +44,7 @@ export function PageToggles({ tabs, current, onPick, label, idPrefix }) {
         })}
       </div>
       {/* Every tab's blurb sits in the same grid cell and only the current one shows, so the line is as tall as the longest and nothing below it moves when a tab is picked. */}
-      <div className="tab-blurbs" style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.55, color: COLORS.inkSoft, margin: "12px 2px 0", maxWidth: 780 }}>
+      <div className="tab-blurbs" style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.55, color: COLORS.inkSoft, margin: "12px 2px 0" }}>
         {tabs.map((t) => <p key={t.key} aria-hidden={t.key === active.key ? undefined : "true"} data-on={t.key === active.key ? "1" : "0"}>{t.blurb}</p>)}
       </div>
       {panel && (next || prev) && createPortal(

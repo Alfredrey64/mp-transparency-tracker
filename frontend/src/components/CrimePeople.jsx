@@ -41,7 +41,7 @@ function Bars({ rows, accent, mark = null, unit = "", digits = 1, note = null })
 
 function Callout({ children, tone = "note" }) {
   return (
-    <div role="note" style={{ margin: "14px 0 0", padding: "12px 14px", borderRadius: 12, border: `1px solid ${COLORS.hairline}`, borderLeft: `4px solid ${tone === "income" ? "#B8862E" : COLORS.inkSoft}`, background: COLORS.paper, fontFamily: FONT_BODY, fontSize: 13.5, lineHeight: 1.6, color: COLORS.ink, maxWidth: 780 }}>
+    <div role="note" style={{ margin: "14px 0 0", padding: "12px 14px", borderRadius: 12, border: `1px solid ${COLORS.hairline}`, borderLeft: `4px solid ${tone === "income" ? "#B8862E" : COLORS.inkSoft}`, background: COLORS.paper, fontFamily: FONT_BODY, fontSize: 13.5, lineHeight: 1.6, color: COLORS.ink }}>
       {children}
     </div>
   );
@@ -76,7 +76,7 @@ function Arrests({ data, accent }) {
 
       <h3 style={h3}>How the rate has moved</h3>
       <div {...scrollRegion("How the rate has moved, table")} style={{ overflowX: "auto" }}>
-        <table style={{ borderCollapse: "collapse", fontFamily: FONT_BODY, fontSize: 13, color: COLORS.ink, width: "100%", maxWidth: 520 }}>
+        <table style={{ borderCollapse: "collapse", fontFamily: FONT_BODY, fontSize: 13, color: COLORS.ink, width: "100%" }}>
           <caption style={{ captionSide: "bottom", textAlign: "left", fontSize: 12, color: COLORS.inkSoft, paddingTop: 6 }}>Arrests for every 1,000 people</caption>
           <thead><tr><th scope="col" style={{ textAlign: "left", padding: "6px 4px 6px 0" }}>Year</th>{GROUPS.map((g) => <th key={g.id} scope="col" style={{ textAlign: "right", padding: "6px clamp(2px, 1.2vw, 10px)", fontWeight: 700 }}>{g.label}</th>)}</tr></thead>
           <tbody>{years.map((y) => <tr key={y.year}><th scope="row" style={{ textAlign: "left", padding: "5px 4px 5px 0", fontWeight: 600 }}>{y.year}</th>{GROUPS.map((g) => <td key={g.id} style={{ ...numeric, textAlign: "right", padding: "5px clamp(2px, 1.2vw, 10px)" }}>{y.rates[g.id] != null ? f1(y.rates[g.id]) : "n/a"}</td>)}</tr>)}</tbody>
@@ -236,7 +236,7 @@ export default function CrimePeople({ accent }) {
       <p style={para}>
         Official figures broken down by ethnic group, sex and (for victims) age, household income and area: who the police arrest, what for, who is a victim, and who ends up in prison. Please read the note below before the numbers.
       </p>
-      <details className="dep-more" open style={{ maxWidth: 780, marginTop: 12 }}>
+      <details className="dep-more" open style={{ marginTop: 12 }}>
         <summary className="ons-tap" style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 700, color: COLORS.ink, cursor: "pointer", padding: "6px 0" }}>Read this first: what these figures can and cannot tell you</summary>
         <ul style={{ fontFamily: FONT_BODY, fontSize: 13.5, lineHeight: 1.65, color: COLORS.ink, margin: "6px 0 0", paddingLeft: 20 }}>
           <li><strong>They count contact with the police and courts, not crime itself.</strong> An arrest is not a conviction, and much crime is never reported or solved. Who gets arrested depends partly on where police patrol and how they use their powers.</li>

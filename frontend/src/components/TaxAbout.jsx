@@ -51,7 +51,7 @@ export default function TaxAbout() {
           {NOT_COVERED.map(([term, why]) => (
             <div key={term}>
               <dt style={{ fontFamily: FONT_BODY, fontSize: 14.5, fontWeight: 700, color: COLORS.ink }}>{term}</dt>
-              <dd style={{ margin: "2px 0 0", fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.6, color: COLORS.inkSoft, maxWidth: 780 }}>{why}</dd>
+              <dd style={{ margin: "2px 0 0", fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.6, color: COLORS.inkSoft }}>{why}</dd>
             </div>
           ))}
         </dl>

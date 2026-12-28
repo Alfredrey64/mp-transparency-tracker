@@ -185,7 +185,7 @@ function DonorResultCard({ result, index, onSelectPolitician }) {
             </span>
           ))}
         </div>
-        <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft, lineHeight: 1.55, margin: "10px 0 0", maxWidth: 640 }}>
+        <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft, lineHeight: 1.55, margin: "10px 0 0" }}>
           The registers record who gave what and how it was declared. They do not record what a gift was meant to achieve, and a donation is not evidence that it changed anything.
         </p>
       </div>
@@ -325,7 +325,7 @@ export default function FollowTheMoney({ onSelectPolitician, initialQuery = null
         {!isTooShort && hasSearched && !loading && !failed && activeResults?.length === 0 && (
           <div style={{ padding: "22px 24px", borderRadius: 18, border: `1px dashed ${COLORS.hairline}`, background: COLORS.paperCard }}>
             <div style={{ fontFamily: FONT_DISPLAY, fontSize: 18, fontWeight: 700, color: COLORS.ink }}>No donor called &ldquo;{debounced}&rdquo; in either register</div>
-            <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft, lineHeight: 1.6, maxWidth: 600, margin: "8px 0 0" }}>
+            <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft, lineHeight: 1.6, margin: "8px 0 0" }}>
               If it is a company, try a shorter piece of the name. The search only matches text that appears exactly as typed, so punctuation like &ldquo;K.G.L&rdquo; won&apos;t be found by searching &ldquo;KGL&rdquo;.
             </p>
           </div>

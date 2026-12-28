@@ -83,7 +83,7 @@
 .nfn-st text { font: 800 15px "Figures", "Public Sans", system-ui, sans-serif; fill: var(--c-ink); font-variant-numeric: lining-nums; }
 .nfn-cn { font: 800 30px "Figures", "Newsreader", Georgia, serif; fill: var(--c-ink); font-variant-numeric: lining-nums; }
 .nfn-cl { font: 600 13px "Figures", "Public Sans", system-ui, sans-serif; fill: var(--c-ink-soft); }
-.nfn-note { max-width: 70ch; margin: 12px auto 4px; text-align: center; font: 400 12.5px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.nfn-note { margin: 12px auto 4px; text-align: center; font: 400 12.5px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 /* the number for the stage the story is at lights up, the words below it lift (both from the same step) */
 .nfn-st circle { transition: fill 0.4s ease, stroke-width 0.4s ease; }
 .nfn-st[data-on="1"] circle { fill: var(--tc); stroke-width: 4.5; }

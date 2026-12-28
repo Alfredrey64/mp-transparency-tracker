@@ -112,7 +112,7 @@ function SeatHero({ record, mpInfo, safety, onOpenProfile, opening }) {
           )}
         </div>
       </div>
-      <PartyChangeNote change={change} style={{ marginTop: 16, maxWidth: 640 }} />
+      <PartyChangeNote change={change} style={{ marginTop: 16 }} />
     </>
   );
 }

@@ -3,7 +3,7 @@
   background: radial-gradient(110% 80% at 50% 0%, #1c3a6e 0%, #0f1e3d 52%, #0a1429 100%); }
 .mm-art > figcaption { display: grid; gap: 4px; margin-bottom: 14px; text-align: center; justify-items: center; }
 .mm-art > figcaption b { font: 700 clamp(21px, 3vw, 29px)/1.2 "Figures", "Newsreader", Georgia, serif; letter-spacing: -0.01em; }
-.mm-art > figcaption span { max-width: 62ch; font: 400 14.5px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: #b9c8e6; }
+.mm-art > figcaption span { font: 400 14.5px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: #b9c8e6; }
 
 .mm-stage { position: relative; }
 .mm-hemi-wrap { position: relative; }

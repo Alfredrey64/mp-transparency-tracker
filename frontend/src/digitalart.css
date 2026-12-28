@@ -2,7 +2,7 @@
 .dp { margin: 0 0 28px; padding: clamp(18px, 3vw, 32px); border-radius: 24px; color: #EAF1FF; background: radial-gradient(120% 90% at 50% 0%, #1B3566 0%, #0F1E3D 55%, #0B162E 100%); border: 1px solid rgba(155, 190, 255, 0.2); box-shadow: var(--shadow-1); overflow: hidden; }
 .dp > figcaption { display: grid; gap: 4px; margin-bottom: 26px; text-align: center; justify-items: center; }
 .dp > figcaption b { font: 700 clamp(22px, 3.2vw, 30px)/1.2 "Figures", "Newsreader", Georgia, serif; letter-spacing: -0.01em; }
-.dp > figcaption span { max-width: 62ch; font: 400 15px/1.55 "Figures", "Public Sans", system-ui, sans-serif; color: #B9C8E6; }
+.dp > figcaption span { font: 400 15px/1.55 "Figures", "Public Sans", system-ui, sans-serif; color: #B9C8E6; }
 
 .dp-path { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; }
 .dp-path::before { content: ""; position: absolute; left: 16.67%; right: 16.67%; top: 16px; height: 0; border-top: 3px dashed rgba(155, 190, 255, 0.4); }

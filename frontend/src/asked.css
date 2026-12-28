@@ -5,7 +5,7 @@
 .ab-tile-icon { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 6px; border-radius: 13px; color: #fff; background: linear-gradient(145deg, var(--tc), color-mix(in srgb, var(--tc) 68%, #000)); box-shadow: 0 10px 16px -10px var(--tc); }
 .ab-tile b { font: 800 20px/1.2 "Newsreader", Georgia, serif; text-transform: capitalize; }
 .ab-tile small { font: 500 13px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.ab-note { margin: 20px 0 0; max-width: 640px; font: 400 14px/1.65 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.ab-note { margin: 20px 0 0; font: 400 14px/1.65 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 
 /* The three headline figures beside the big count: each in a box of its own. */
 .ab-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; flex: 2 1 340px; }

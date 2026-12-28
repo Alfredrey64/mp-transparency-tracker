@@ -8,7 +8,7 @@
 .cf-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
 .cf-btn { min-height: 40px; padding: 8px 14px; font-size: 14px; white-space: nowrap; }
 .cf-dl { font: 600 13px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); text-decoration: underline; text-underline-offset: 3px; padding: 8px 4px; min-height: 24px; }
-.cf-note { margin: 14px 0 0; font: 400 13px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); max-width: 760px; }
+.cf-note { margin: 14px 0 0; font: 400 13px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 @media (max-width: 720px) {
   .cf-item { grid-template-columns: minmax(0, 1fr); }
   .cf-actions { justify-content: flex-start; }

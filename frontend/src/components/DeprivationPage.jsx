@@ -230,7 +230,7 @@ export default function DeprivationPage() {
               The government has ranked every small neighbourhood in England (about 33,000 of them, each with around 1,500 people) from the most deprived to the least. &ldquo;Deprived&rdquo; means more than being short of money. It also covers being out of work, poor health, few qualifications, crime, housing problems and a run-down local area.
             </p>
             <HowToRead place="England" />
-            <details className="dep-more" style={{ maxWidth: 780, marginTop: 10 }}>
+            <details className="dep-more" style={{ marginTop: 10 }}>
               <summary className="ons-tap" style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 700, color: COLORS.ink, cursor: "pointer", padding: "6px 0" }}>Three things to keep in mind</summary>
               <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, lineHeight: 1.6, color: COLORS.inkSoft, margin: "4px 0 0" }}>
                 It compares places with each other, so it shows where is worse off than elsewhere, not how badly off anyone is. It describes neighbourhoods, not individuals: poorer people live in every area. And it covers England only: Wales, Scotland and Northern Ireland have their own versions, built differently, so they can&apos;t be compared with these. Use the buttons at the top to see them.

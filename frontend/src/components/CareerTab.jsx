@@ -326,7 +326,7 @@ export default function CareerTab({ politician, house = "commons" }) {
       {hasAnything && (
         <section>
           <h2 style={{ fontFamily: FONT_DISPLAY, fontSize: 21, color: COLORS.ink, margin: "0 0 4px" }}>The career on one chart</h2>
-          <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft, lineHeight: 1.55, margin: "0 0 12px", maxWidth: 640 }}>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft, lineHeight: 1.55, margin: "0 0 12px" }}>
             <span className="cl-say-wide">Each bar is a spell in a seat, a party, a post or a committee. A rounded right end means it is still going. Point at a bar for its dates, or press it to see what it was.</span>
             <span className="cl-say-phone">When they held each kind of role. A filled stretch means they held at least one then; every one is named and dated in the list below.</span>
           </p>

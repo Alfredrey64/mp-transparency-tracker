@@ -101,7 +101,7 @@ export function CompanyDonorsView() {
       <div
         style={{
           background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 12,
-          padding: "14px 18px", marginBottom: 24, maxWidth: 820,
+          padding: "14px 18px", marginBottom: 24, 
           fontFamily: FONT_BODY, fontSize: 13, lineHeight: 1.6, color: COLORS.inkSoft,
         }}
       >
@@ -110,7 +110,7 @@ export function CompanyDonorsView() {
         we've been able to confidently match to a donor; see Data & Methodology for how that matching works.
       </div>
 
-      <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 16, flexWrap: "wrap", maxWidth: 900 }}>
+      <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 16, flexWrap: "wrap" }}>
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -122,7 +122,7 @@ export function CompanyDonorsView() {
         />
       </div>
 
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 20, maxWidth: 900 }}>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 20 }}>
         <FilterPill active={sectorFilter === "All"} color={COLORS.ink} onClick={() => withScrollPreserved(() => setSectorFilter("All"))}>
           All sectors ({companies?.length ?? 0})
         </FilterPill>
@@ -139,7 +139,7 @@ export function CompanyDonorsView() {
         <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft }}>No matching companies found.</div>
       )}
 
-      <div style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 900 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {filtered.map((c) => (
           <CompanyRow
             key={c.companyNumber}

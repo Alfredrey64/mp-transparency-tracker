@@ -108,7 +108,7 @@ function Pledges({ m }) {
               <span aria-hidden="true">{STATUS[p.status].mark} </span>{STATUS[p.status].label}
             </span>
             <div style={{ fontFamily: FONT_BODY, fontSize: 15, fontWeight: 600, color: COLORS.ink, lineHeight: 1.4 }}>{p.text}</div>
-            <div style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft, lineHeight: 1.55, marginTop: 3, maxWidth: 720 }}>{p.note}</div>
+            <div style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft, lineHeight: 1.55, marginTop: 3 }}>{p.note}</div>
             {p.rates && windowFor(m.election) && <PledgeRates keys={p.rates} from={windowFor(m.election).from} to={windowFor(m.election).to} />}
             <div style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft, marginTop: 3 }}>Source: {p.source}</div>
           </li>
@@ -169,7 +169,7 @@ export default function GovernmentsTab({ id, onSelect, onOpenElection }) {
         </div>
 
         <h3 style={{ fontFamily: FONT_DISPLAY, fontSize: 18, margin: "22px 0 0", color: COLORS.ink }}>The main changes</h3>
-        <ul style={{ margin: "8px 0 0", paddingLeft: 20, display: "grid", gap: 8, fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.6, color: COLORS.ink, maxWidth: 760 }}>
+        <ul style={{ margin: "8px 0 0", paddingLeft: 20, display: "grid", gap: 8, fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.6, color: COLORS.ink }}>
           {gov.changes.map((c, i) => <li key={c} className="ge-fade" style={{ animationDelay: `${120 + i * 70}ms`, "--bullet": partyColour(gov.party) }}>{c}</li>)}
         </ul>
         <p style={{ ...para, fontSize: 13, marginTop: 10 }}>A selection of the best-documented events, not everything, and not a verdict on any of it.</p>

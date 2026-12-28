@@ -2,7 +2,7 @@
 .jc, .jp, .co { margin: 0 0 28px; padding: clamp(18px, 3vw, 30px); border-radius: 24px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-top: 4px solid var(--c-brand); box-shadow: var(--shadow-1); }
 .jc > figcaption, .jp > figcaption, .co > figcaption { display: grid; gap: 4px; margin-bottom: 20px; }
 .jc > figcaption b, .jp > figcaption b, .co > figcaption b { font: 700 clamp(21px, 3vw, 27px)/1.2 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); letter-spacing: -0.01em; }
-.jc > figcaption span, .jp > figcaption span, .co > figcaption span { max-width: 68ch; font: 400 15px/1.55 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.jc > figcaption span, .jp > figcaption span, .co > figcaption span { font: 400 15px/1.55 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 
 /* ---- the chain: three cards of one size with a link between each ---- */
 .jc-row { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
@@ -95,7 +95,7 @@
 .jp-key li::before { content: ""; display: inline-block; width: 16px; height: 11px; margin-right: 7px; border-radius: 3px; vertical-align: -1px; background: #6E4B6E; }
 .jp-key li[data-k="proj"]::before { background: repeating-linear-gradient(135deg, #8A678A 0 4px, #A583A5 4px 8px); }
 .jp-key li[data-k="cap"]::before { height: 0; border-top: 2.5px dashed var(--c-ink); border-radius: 0; background: none; vertical-align: 3px; }
-.jp-note { margin: 12px 0 0; max-width: 74ch; font: 400 14px/1.55 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.jp-note { margin: 12px 0 0; font: 400 14px/1.55 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .jp[data-go="0"] .jp-bar { transform: scaleY(0); }
 .jp[data-go="1"] .jp-bar { animation: jpGrow 0.9s cubic-bezier(0.3, 0.9, 0.3, 1) calc(0.2s + var(--i) * 0.28s) backwards; }
 @keyframes jpGrow { from { transform: scaleY(0); } }
@@ -132,7 +132,7 @@
 .co-chips small { font: 700 12.5px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .co-chips b { font: 700 25px/1.1 "Figures", "Newsreader", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; color: var(--c-ink); }
 .co-chips span { font: 400 12.5px/1.4 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.co-src { margin: 16px 0 0; max-width: 80ch; font: 400 12.5px/1.55 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.co-src { margin: 16px 0 0; font: 400 12.5px/1.55 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 @media (max-width: 700px) { .co-body { grid-template-columns: 1fr; } .co-grid { max-width: 320px; } }
 
 /* Calmer motion: the pictures are simply finished, and the travelling squares between the links stay away. */

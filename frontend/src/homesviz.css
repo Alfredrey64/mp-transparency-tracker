@@ -57,7 +57,7 @@
 .hv-axis li:last-child { transform: translateX(-100%); }
 .hv-axis-note { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 16px 0 0; font: 500 11.5px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .hv-axis-note b { font-weight: 700; text-align: center; }
-.hv-explain { margin: 4px 0 0; font: 500 13.5px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); max-width: 70ch; }
+.hv-explain { margin: 4px 0 0; font: 500 13.5px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 
 @media (max-width: 560px) {
   .hv-houses { height: 156px; gap: 3px; }

@@ -155,7 +155,7 @@ export default function ElectionsExplained({ onOpen }) {
           ))}
         </ol>
         <h3 style={h3}>Three ways a hung parliament has been settled</h3>
-        <ul style={{ margin: "8px 0 0", paddingLeft: 20, display: "grid", gap: 8, fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.6, color: COLORS.ink, maxWidth: 760 }}>
+        <ul style={{ margin: "8px 0 0", paddingLeft: 20, display: "grid", gap: 8, fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.6, color: COLORS.ink }}>
           <li><strong>February 1974.</strong> No party had a majority. Talks between Edward Heath's Conservatives and the Liberals failed, Harold Wilson formed a minority Labour government, and a second election in October gave Labour a majority of three.</li>
           <li><strong>2010.</strong> The Conservatives were the largest party, 20 seats short. They formed a coalition with the Liberal Democrats, the first since the Second World War.</li>
           <li><strong>2017.</strong> The Conservatives lost their majority. They stayed in government as a minority, with a deal under which the DUP's ten MPs backed them on key votes.</li>

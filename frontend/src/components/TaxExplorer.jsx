@@ -211,7 +211,7 @@ function TaxDetail({ tax, now, nowT }) {
       {tax.notes.length > 0 && (
         <div style={{ marginTop: 28 }}>
           <h3 style={sectionTitle}>Worth knowing</h3>
-          <ul style={{ margin: "10px 0 0", paddingLeft: 20, display: "grid", gap: 8, fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.6, color: COLORS.inkSoft, maxWidth: 780 }}>
+          <ul style={{ margin: "10px 0 0", paddingLeft: 20, display: "grid", gap: 8, fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.6, color: COLORS.inkSoft }}>
             {tax.notes.map((n) => <li key={n}>{n}</li>)}
           </ul>
         </div>

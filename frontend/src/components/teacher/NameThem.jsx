@@ -76,7 +76,7 @@ export default function NameThem({ names, onChange }) {
       <div className="tm-names-head">
         <div>
           <h2 id="h-tm-names" style={{ fontFamily: FONT_DISPLAY, fontSize: 26, fontWeight: 700, color: COLORS.ink, margin: 0 }}>Name the characters</h2>
-          <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.55, color: COLORS.inkSoft, margin: "6px 0 0", maxWidth: 640 }}>
+          <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.55, color: COLORS.inkSoft, margin: "6px 0 0" }}>
             Four children star in the stories in chapter 1. Type the names you want, pick them at random or take them from your class list. The new names appear in the words and on name tags in the pictures. You can also change them during the lesson with the Names button. They are kept on this device only.
           </p>
         </div>

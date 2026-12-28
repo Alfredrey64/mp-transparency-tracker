@@ -94,7 +94,7 @@ function Boundaries({ name }) {
   const { data } = useDataFile(boundaryChanges);
   const note = boundaryNote(name, data);
   if (!note) return null;
-  const para = { fontFamily: FONT_BODY, fontSize: 14, color: COLORS.ink, lineHeight: 1.6, margin: 0, maxWidth: 640 };
+  const para = { fontFamily: FONT_BODY, fontSize: 14, color: COLORS.ink, lineHeight: 1.6, margin: 0 };
   const small = { fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft, lineHeight: 1.55, margin: "8px 0 0" };
   return (
     <Panel title="Its boundaries">
@@ -128,7 +128,7 @@ export default function SeatElections({ record, history, parties, loading }) {
           </div>
         ) : (
           <>
-            <p style={{ fontFamily: FONT_DISPLAY, fontSize: "clamp(18px, 3vw, 22px)", lineHeight: 1.3, color: COLORS.ink, margin: "0 0 14px", maxWidth: 640 }}>
+            <p style={{ fontFamily: FONT_DISPLAY, fontSize: "clamp(18px, 3vw, 22px)", lineHeight: 1.3, color: COLORS.ink, margin: "0 0 14px" }}>
               {changes.length === 0
                 ? `${list[0].parties[0].name} won this seat at every general election from ${list[0].year} to ${list.at(-1).year}.`
                 : `The seat changed party ${changes.length === 1 ? "once" : `${changes.length} times`} between ${list[0].year} and ${list.at(-1).year}: ${changes.map((c) => `${c.year} (${c.from} to ${c.to})`).join(", ")}.`}

@@ -23,7 +23,7 @@
 /* The track is the whole; the bar is this slice's share of it, the same share the ring shows. */
 .sp-track { grid-column: 2 / -1; grid-row: 2; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--c) 11%, var(--c-hairline)); overflow: hidden; }
 .sp-track i { display: block; height: 100%; width: var(--w); border-radius: 4px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 70%, #fff), var(--c)); transform-origin: left; }
-.sp-about { margin: 0; padding: 0 18px 14px 80px; font: 500 15px/1.6 var(--font-body, "Public Sans", system-ui, sans-serif); color: var(--c-ink-soft); max-width: 62ch; }
+.sp-about { margin: 0; padding: 0 18px 14px 80px; font: 500 15px/1.6 var(--font-body, "Public Sans", system-ui, sans-serif); color: var(--c-ink-soft); }
 @keyframes spSweep { from { stroke-dasharray: 0 100; } }
 @keyframes spRise { from { opacity: 0; transform: translateX(18px); } }
 @keyframes spFill { from { transform: scaleX(0); } }
@@ -40,5 +40,5 @@
 @media (min-width: 1066px) { html[data-text-size="2"] .sp { grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .sp *, .sp { animation: none !important; transition: none !important; } .sp[data-go="0"] .sp-row, .sp[data-go="0"] .sp-mid { opacity: 1; } .sp[data-go="0"] .sp-slice { stroke-dasharray: var(--len) 100; } }
 .sp-title { grid-column: 1 / -1; font: 700 clamp(17px, 2vw, 20px) var(--font-display, "Newsreader", Georgia, serif); color: var(--c-ink); }
-.sp-note { grid-column: 1 / -1; margin: 0; font: 500 13.5px/1.55 var(--font-body, "Public Sans", system-ui, sans-serif); color: var(--c-ink-soft); max-width: 70ch; }
+.sp-note { grid-column: 1 / -1; margin: 0; font: 500 13.5px/1.55 var(--font-body, "Public Sans", system-ui, sans-serif); color: var(--c-ink-soft); }
 @media (max-width: 420px) { .sp-row button { grid-template-columns: 48px minmax(0, 1fr) auto auto; } .sp-share { font-size: 14px; } .sp-val b { font-size: 17px; } .sp-about { padding-left: 14px; } }

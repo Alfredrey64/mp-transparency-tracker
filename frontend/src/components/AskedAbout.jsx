@@ -45,7 +45,7 @@ function Section({ title, note, children }) {
   return (
     <section style={{ marginTop: 44 }}>
       <h2 style={{ fontFamily: FONT_DISPLAY, fontSize: 24, color: COLORS.ink, margin: "0 0 6px", letterSpacing: "-0.01em" }}>{title}</h2>
-      {note && <p style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, lineHeight: 1.55, margin: "0 0 14px", maxWidth: 620 }}>{note}</p>}
+      {note && <p style={{ fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, lineHeight: 1.55, margin: "0 0 14px" }}>{note}</p>}
       {!note && <div style={{ height: 8 }} />}
       {children}
     </section>

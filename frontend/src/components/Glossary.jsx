@@ -167,8 +167,8 @@ function WordOfTheDay({ onOpen }) {
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={word.term} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
           <h2 style={{ fontFamily: FONT_DISPLAY, fontSize: "clamp(28px, 6vw, 44px)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.1, color: COLORS.ink, margin: "6px 0 10px" }}>{word.term}</h2>
-          <p style={{ fontFamily: FONT_BODY, fontSize: 16, lineHeight: 1.65, color: COLORS.ink, margin: 0, maxWidth: 640 }}>{word.def}</p>
-          {word.example && <p style={{ fontFamily: FONT_BODY, fontSize: 14, lineHeight: 1.6, color: COLORS.inkSoft, margin: "10px 0 0", maxWidth: 640 }}><strong style={{ color: COLORS.ink }}>Example:</strong> {word.example}</p>}
+          <p style={{ fontFamily: FONT_BODY, fontSize: 16, lineHeight: 1.65, color: COLORS.ink, margin: 0 }}>{word.def}</p>
+          {word.example && <p style={{ fontFamily: FONT_BODY, fontSize: 14, lineHeight: 1.6, color: COLORS.inkSoft, margin: "10px 0 0" }}><strong style={{ color: COLORS.ink }}>Example:</strong> {word.example}</p>}
         </motion.div>
       </AnimatePresence>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: "auto", paddingTop: 18 }}>

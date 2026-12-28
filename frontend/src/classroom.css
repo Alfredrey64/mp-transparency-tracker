@@ -1,7 +1,7 @@
 /* Teacher mode classroom activities: the mock election and the budget game. Built to be shown on a big screen, so everything is large. */
 .cr { margin-top: 34px; }
 .cr > h2 { margin: 0; font: 700 26px "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
-.cr > p { margin: 6px 0 16px; max-width: 700px; font: 400 15px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.cr > p { margin: 6px 0 16px; font: 400 15px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .cr-panel { border-radius: 24px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1); padding: clamp(18px, 3vw, 30px); }
 .cr-steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
 .cr-steps li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; border: 1.5px solid var(--c-hairline); font: 700 13.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
@@ -16,7 +16,7 @@
 .cr-party { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
 .cr-party > i { width: 22px; height: 22px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pc) 25%, transparent); }
 .cr-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 6px; }
-.cr-hint { font: 400 13.5px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); margin: 8px 0 0; max-width: 640px; }
+.cr-hint { font: 400 13.5px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); margin: 8px 0 0; }
 .cr-areas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 14px; }
 .cr-area { border-radius: 20px; border: 1.5px solid var(--c-hairline); padding: 14px; background: var(--c-paper); display: grid; gap: 10px; }
 .cr-area h3 { margin: 0; font: 700 18px "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
@@ -79,7 +79,7 @@
 .cr-changes li { font: 500 15px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink); padding-left: 16px; border-left: 4px solid var(--pc); }
 .cr-card { margin-top: 18px; padding: 18px 20px; border-radius: 18px; background: color-mix(in srgb, #E8741A 9%, var(--c-paper)); border: 1.5px solid color-mix(in srgb, #E8741A 40%, var(--c-hairline)); }
 .cr-card p { margin: 0 0 10px; font: 700 18px/1.5 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
-.cr-note { margin-top: 14px; font: 400 12.5px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); max-width: 720px; }
+.cr-note { margin-top: 14px; font: 400 12.5px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 @media (max-width: 560px) { .cr-bar { grid-template-columns: minmax(0, 1fr) auto; } .cr-bar .cr-track { grid-column: 1 / -1; order: 3; } .cr-vote { grid-template-columns: minmax(0, 1fr) auto auto; } }
 @media (prefers-reduced-motion: reduce) { .cr-track > i, .cr-seat { animation: none; } }
 /* The certificate, on paper only. */
@@ -154,7 +154,7 @@
 .cm { margin-top: 34px; }
 .cm h2 { margin: 0; font: 700 26px "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
 .cm h3 { margin: 22px 0 0; font: 700 20px "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
-.cm-lede { margin: 6px 0 14px; max-width: 760px; font: 400 15px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.cm-lede { margin: 6px 0 14px; font: 400 15px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .cm-rows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 12px; }
 .cm-rows li { display: grid; gap: 6px; align-content: start; padding: 14px 16px; border-radius: 18px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-left: 6px solid var(--c); box-shadow: var(--shadow-1); }
 .cm-tag { justify-self: start; padding: 3px 11px; border-radius: 999px; background: color-mix(in srgb, var(--c) 14%, transparent); font: 700 12.5px "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--c) 75%, var(--c-ink)); }

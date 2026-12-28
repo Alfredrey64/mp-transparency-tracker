@@ -66,7 +66,7 @@ export function ControlBar({ children }) {
 // "How to read the numbers": ten blocks, one picked out, so "1 in 10" and "twice the fair share" make sense before any figure appears.
 export function HowToRead({ place, counts = "people", unit = "neighbourhood" }) {
   return (
-    <div style={{ marginTop: 16, padding: "14px 16px", borderRadius: 14, background: COLORS.paper, border: `1px solid ${COLORS.hairline}`, maxWidth: 780 }}>
+    <div style={{ marginTop: 16, padding: "14px 16px", borderRadius: 14, background: COLORS.paper, border: `1px solid ${COLORS.hairline}` }}>
       <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, fontWeight: 700, color: COLORS.ink }}>How to read the numbers</div>
       <div aria-hidden="true" style={{ display: "grid", gridTemplateColumns: "repeat(10, 1fr)", gap: 4, margin: "10px 0 8px", maxWidth: 360 }}>
         {Array.from({ length: 10 }, (_, i) => <span key={i} style={{ height: 14, borderRadius: 4, background: i === 0 ? ACCENT : `${COLORS.inkSoft}4d` }} />)}

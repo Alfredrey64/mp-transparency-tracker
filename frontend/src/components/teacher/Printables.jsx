@@ -261,7 +261,7 @@ export default function Printables() {
   return (
     <section aria-labelledby="h-tm-print" style={{ marginTop: 34 }}>
       <h2 id="h-tm-print" style={{ fontFamily: FONT_DISPLAY, fontSize: 26, fontWeight: 700, color: COLORS.ink, margin: 0 }}>Print and take away</h2>
-      <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.55, color: COLORS.inkSoft, margin: "6px 0 18px", maxWidth: 680 }}>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.55, color: COLORS.inkSoft, margin: "6px 0 18px" }}>
         Four sheets for the classroom. Each one prints on its own, in black and white if you like, with nothing else from the page.
       </p>
       <div className="box-row" style={{ "--n": 4, "--min": "230px", "--gap": "16px" }}>

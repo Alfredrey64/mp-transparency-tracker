@@ -163,7 +163,7 @@ function Legend({ mode, cells, focusParty, onFocusParty }) {
           );
         })}
       </div>
-      <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.5, color: COLORS.inkSoft, margin: "10px 0 0", maxWidth: 640 }}>
+      <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.5, color: COLORS.inkSoft, margin: "10px 0 0" }}>
         Colours show the party each MP sits for today, which can differ from the party they were elected for.{changed > 0 ? ` ${counted(changed, "MP")} ${changed === 1 ? "has" : "have"} changed party since the 2024 election. Pick a seat to see who, and the party they were elected for.` : ""}
       </p>
       </>

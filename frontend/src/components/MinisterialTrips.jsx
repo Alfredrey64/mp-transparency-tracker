@@ -174,7 +174,7 @@ function Trips({ file }) {
         </aside>
 
         <div style={{ minWidth: 0 }}>
-          <p style={{ ...text, margin: "0 0 4px", maxWidth: 640 }}>
+          <p style={{ ...text, margin: "0 0 4px" }}>
             Each cost is the total the department reports for the trip: the travel itself and the costs that go with it. The Prime Minister's trips are in the Cabinet Office's
             return, and flights the government arranges for itself, such as RAF planes, are counted as RAF or chartered. This covers each department's last four quarterly
             returns, collected from GOV.UK automatically and last checked on {longDate(file.generated)}. For earlier ones, browse{" "}

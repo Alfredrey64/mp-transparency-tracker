@@ -122,7 +122,7 @@
 .wp-mode button:focus-visible { outline: 3px solid #a87c3a; outline-offset: 2px; }
 /* real examples differ a lot in length, so only the open one takes up room */
 .wp-captions[data-real] .wp-caption:not([data-on]) { display: none; }
-.wp-record { width: 100%; max-width: 760px; margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; text-align: left; }
+.wp-record { width: 100%; margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; text-align: left; }
 .wp-record li { display: grid; gap: 2px; padding: 9px 14px 10px; border-left: 4px solid #a87c3a; border-radius: 0 10px 10px 0; background: var(--c-paper-sunk); font: 400 14.5px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .wp-record b { font-size: 12.5px; color: var(--c-ink-soft); }
 .wp-source { margin-top: 12px; font: 600 13.5px "Public Sans", system-ui, sans-serif; }
@@ -134,7 +134,7 @@
 .wp-heard { margin: 0; font: 700 clamp(20px, 3.6cqw, 27px)/1.2 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); text-wrap: balance; }
 .wp-heard::before { content: ""; display: block; width: 46px; height: 4px; margin: 0 auto 12px; border-radius: 2px; background: #a87c3a; }
 .wp-who { margin: 6px 0 0; font: 600 13px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.wp-means { max-width: 62ch; margin: 12px 0 0; font: 400 15.5px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink); text-wrap: pretty; }
+.wp-means { margin: 12px 0 0; font: 400 15.5px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink); text-wrap: pretty; }
 
 /* the running order */
 .wp-order { min-width: 0; }

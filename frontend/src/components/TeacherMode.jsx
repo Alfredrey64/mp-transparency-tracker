@@ -159,7 +159,7 @@ export default function TeacherMode({ param = null }) {
 
       <section aria-labelledby="h-tm-chapters" style={{ marginTop: 34 }}>
         <h2 id="h-tm-chapters" style={{ fontFamily: FONT_DISPLAY, fontSize: 26, fontWeight: 700, color: COLORS.ink, margin: 0 }}>The five chapters</h2>
-        <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.55, color: COLORS.inkSoft, margin: "6px 0 18px", maxWidth: 640 }}>Start anywhere. Each chapter has a question to ask the class.</p>
+        <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.55, color: COLORS.inkSoft, margin: "6px 0 18px" }}>Start anywhere. Each chapter has a question to ask the class.</p>
         <Route calm={calm} onStart={start} />
         <div className="box-row" style={{ "--n": 3, "--min": "300px", "--gap": "18px" }}>
           {CHAPTERS.map((c, n) => (
@@ -195,7 +195,7 @@ export default function TeacherMode({ param = null }) {
 
       <section aria-labelledby="h-tm-fair" style={{ ...card, marginTop: 34 }}>
         <h2 id="h-tm-fair" style={cardTitle}>Fair to every party</h2>
-        <p style={{ fontFamily: FONT_BODY, fontSize: 15.5, lineHeight: 1.65, color: COLORS.inkSoft, margin: "8px 0 0", maxWidth: 760 }}>
+        <p style={{ fontFamily: FONT_BODY, fontSize: 15.5, lineHeight: 1.65, color: COLORS.inkSoft, margin: "8px 0 0" }}>
           Nothing in Teacher mode tells a child who to vote for. In the stories, people weigh up ideas, and the ideas are described, not ranked. On the party
           slides each party gets the same space: who leads it, its main ideas, and what it promised at the 2024 election, taken from the summaries on
           the <a href="#/parties" style={{ color: COLORS.ink, fontWeight: 700 }}>party promises page</a>. Where a number or a leader can change, the slide says when it was last

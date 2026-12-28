@@ -184,7 +184,7 @@ export default function DeprivationNations({ nation, kind: domain = "imd" }) {
         <h2 id={`h-dep-${nation}-what`} style={cardTitle}>What this shows for {note.place}</h2>
         <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.6, color: COLORS.ink, margin: "10px 0 0", maxWidth: TEXT_WIDTH }}>{note.intro}</p>
         <HowToRead place={note.place} counts={note.counts} unit={note.counts === "wards" ? "ward" : "neighbourhood"} />
-        <details className="dep-more" style={{ maxWidth: 780, marginTop: 10 }}>
+        <details className="dep-more" style={{ marginTop: 10 }}>
           <summary className="ons-tap" style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 700, color: COLORS.ink, cursor: "pointer", padding: "6px 0" }}>Three things to keep in mind</summary>
           <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, lineHeight: 1.6, color: COLORS.inkSoft, margin: "4px 0 0" }}>{note.kept}</p>
         </details>
