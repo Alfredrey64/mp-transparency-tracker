@@ -588,30 +588,11 @@ dialog[open]::backdrop { animation: fade-in 0.15s ease both; }
   .home-stats dt { font-size: 13px; }
 }
 
-.home-features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.feature-card {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 22px; text-align: left; cursor: pointer; border-radius: var(--radius-m);
-  background: linear-gradient(160deg, color-mix(in srgb, var(--f, var(--c-brand)) 13%, var(--c-paper-card)), var(--c-paper-card) 62%); border: 1px solid color-mix(in srgb, var(--f, var(--c-brand)) 26%, var(--c-hairline)); box-shadow: var(--shadow-1);
-  transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out), border-color 0.22s var(--ease-out);
-}
-.feature-card:hover { transform: scale(1.016); box-shadow: var(--shadow-2); border-color: var(--f, var(--c-brand)); }
-.feature-card:active { transform: translateY(-1px) scale(0.99); }
-.feature-icon { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 12px; margin-bottom: 6px; background: color-mix(in srgb, var(--f) 22%, var(--c-paper-card)); color: color-mix(in srgb, var(--f) 70%, var(--c-ink)); transition: background-color 0.22s var(--ease-out), color 0.22s var(--ease-out); }
-.feature-card:hover .feature-icon { background: var(--f); color: #fff; }
-.feature-title { font: 700 20px/1.2 "Figures", "Newsreader", Georgia, serif; letter-spacing: -0.01em; color: var(--c-ink); }
-.feature-line { font-size: 15px; line-height: 1.5; color: var(--c-ink-soft); }
-@media (max-width: 1000px) { .home-features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 520px) { .home-features { gap: 10px; } .feature-card { padding: 16px; } .feature-title { font-size: 18px; } .feature-line { font-size: 14px; } }
-
-.home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
-.home-col { display: grid; gap: 20px; min-width: 0; }
-@media (max-width: 900px) { .home-grid { grid-template-columns: minmax(0, 1fr); } }
-.row-link { padding: 14px 10px; margin: 0 -10px; border-radius: 8px; transition: background-color 0.15s var(--ease-out); }
-.row-link:hover { background: var(--c-paper); }
-.btn-link { white-space: nowrap; flex-shrink: 0; background: none; border: none; padding: 8px 4px; font: 700 14px/1 "Public Sans", system-ui, sans-serif; color: var(--c-brand-deep); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .find-card { border-radius: var(--radius-m); padding: clamp(20px, 3vw, 28px); background: var(--c-navy); box-shadow: var(--shadow-2); position: relative; overflow: hidden; }
 .find-card::before { content: ""; position: absolute; right: -40px; bottom: -20px; width: 320px; aspect-ratio: 520 / 270; opacity: 0.08; background: var(--hemicycle) center / contain no-repeat; pointer-events: none; }
 .find-card > * { position: relative; }
+/* across the whole page, the words sit beside the search */
+@media (min-width: 900px) { html body .find-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px; align-items: center; } .find-card p { margin-bottom: 0 !important; } }
 .find-card input:focus-visible { outline-color: #fff !important; }
 .find-result { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 8px; border: none; border-radius: 8px; background: none; cursor: pointer; text-align: left; font-family: "Public Sans", system-ui, sans-serif; }
 .find-result:hover { background: rgba(255, 255, 255, 0.1); }
@@ -823,7 +804,6 @@ html:not([data-nav]) #main-content > :not(.page-loading) { animation: page-in 0.
 :where([data-theme="dark"]) .drawer-list a[aria-current="page"] b { color: color-mix(in srgb, var(--g) 29%, var(--c-ink)); }
 :where([data-theme="dark"]) .drawer-list .ico { color: color-mix(in srgb, var(--g) 34%, var(--c-ink)); }
 :where([data-theme="dark"]) .dg-entry > ul a[aria-current="page"] { color: color-mix(in srgb, var(--g) 25%, var(--c-ink)); }
-:where([data-theme="dark"]) .feature-icon { color: color-mix(in srgb, var(--f) 32%, var(--c-ink)); }
 /* on a phone, neighbouring boxes stretch to one height, so their words are set in the middle rather than left at the top */
 @media (max-width: 700px) {
   .stat-tile { display: flex; flex-direction: column; justify-content: center; }

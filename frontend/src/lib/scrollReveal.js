@@ -1,7 +1,7 @@
 // Cards that start below the fold rise into place as they scroll into view, one after another when they sit side by side; bars and lines inside
 // them draw in at the same moment (see .rv-in in chrome.css). Anything already on screen when a page opens is left alone, so nothing flashes, and
 // people who ask for less motion get none of it.
-const TARGETS = "section, aside, article, .box-row > *, .home-features > *, .home-col > *";
+const TARGETS = "section, aside, article, .box-row > *";
 const SKIP = "[role='dialog'], .page-hero, .site-header, .site-footer, .ons-noprint, .tm-print-card";
 
 export function installScrollReveal(root) {

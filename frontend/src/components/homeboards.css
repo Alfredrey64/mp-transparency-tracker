@@ -1,0 +1,71 @@
+/* The front page's three boards (HomeBoards.jsx). --hb is each board's colour, --c a row's. */
+.hb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.hb-board { --hb: #B4570F; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: 22px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1); }
+.hb-board[data-tone="change"] { --hb: #6A47D9; }
+.hb-board[data-tone="bill"] { --hb: #1E4FB8; }
+.hb-board > header { display: grid; align-content: start; gap: 10px; min-height: 104px; box-sizing: border-box; padding: 16px 16px 14px; background: radial-gradient(130% 160% at 100% 0, color-mix(in srgb, var(--hb) 70%, #fff), var(--hb) 55%, color-mix(in srgb, var(--hb) 78%, #000)); color: #fff; }
+.hb-board h2 { margin: 0; font: 700 20px/1.2 "Figures", "Newsreader", Georgia, serif; color: #fff; }
+.hb-switch { display: flex; flex-wrap: wrap; gap: 4px; justify-self: start; padding: 4px; border-radius: 999px; background: rgba(0, 0, 0, 0.22); }
+.hb-switch button { min-height: 32px; padding: 6px 13px; border: 0; border-radius: 999px; background: transparent; color: #fff; font: 700 13px "Public Sans", system-ui, sans-serif; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+.hb-switch button[aria-pressed="true"] { background: #fff; color: color-mix(in srgb, var(--hb) 85%, #000); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); }
+.hb-switch button:focus-visible { outline: 3px solid #fff; outline-offset: 1px; }
+.hb-note { min-height: 62px; box-sizing: border-box; margin: 0; display: flex; flex-wrap: wrap; align-content: center; align-items: baseline; column-gap: 5px; padding: 10px 16px; border-bottom: 1px solid var(--c-hairline); background: color-mix(in srgb, var(--hb) 7%, var(--c-paper-card)); font: 500 13px/1.45 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hb-total { font: 800 20px/1.2 "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--hb) 85%, var(--c-ink)); }
+.hb-board ul { flex: 1; display: flex; flex-direction: column; list-style: none; margin: 0; padding: 4px 8px; }
+.hb-board li { flex: 1 0 auto; display: flex; min-width: 0; border-bottom: 1px solid var(--c-hairline); animation: hb-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hb-board li:last-child { border-bottom: 0; }
+.hb-board li:nth-child(2) { animation-delay: 45ms; }
+.hb-board li:nth-child(3) { animation-delay: 90ms; }
+.hb-board li:nth-child(4) { animation-delay: 135ms; }
+.hb-board li:nth-child(5) { animation-delay: 180ms; }
+.hb-board li:nth-child(6) { animation-delay: 225ms; }
+.hb-board li:nth-child(n + 7) { animation-delay: 270ms; }
+.hb-row { flex: 1; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 6px 12px; min-width: 0; margin: 2px 0; padding: 10px 8px; border: 0; border-radius: 12px; background: transparent; color: var(--c-ink); font: inherit; text-align: left; text-decoration: none; transition: background-color 0.18s ease; }
+button.hb-row, a.hb-row { cursor: pointer; }
+button.hb-row:hover, a.hb-row:hover { background: color-mix(in srgb, var(--c, var(--hb)) 10%, transparent); }
+.hb-row > .portrait { flex: none; box-shadow: 0 0 0 3px var(--pc); }
+.hb-text { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.hb-title { font: 700 15.5px/1.3 "Figures", "Newsreader", Georgia, serif; overflow-wrap: anywhere; }
+.hb-line { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font: 500 13.5px/1.4 "Figures", "Public Sans", system-ui, sans-serif; }
+.hb-board small { font: 500 12px/1.4 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hb-board small.hb-kind { font-weight: 700; color: color-mix(in srgb, var(--c) 82%, var(--c-ink)); }
+[data-theme="dark"] .hb-board small.hb-kind, [data-theme="dark"] .hb-total, [data-theme="dark"] .hb-sum, [data-theme="dark"] .hb-board .hb-more { color: color-mix(in srgb, var(--c, var(--hb)) 40%, var(--c-ink)); }
+
+/* declared interests: the sum, and a bar comparing it with the largest shown */
+.hb-sum { flex: none; padding: 5px 10px; border-radius: 10px; background: color-mix(in srgb, var(--hb) 13%, var(--c-paper-card)); font: 800 15px/1.2 "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--hb) 88%, var(--c-ink)); white-space: nowrap; }
+.hb-bar { flex: 0 0 100%; height: 5px; border-radius: 999px; background: var(--c-paper-sunk); overflow: hidden; }
+.hb-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--hb), color-mix(in srgb, var(--hb) 55%, #FFD14D)); transform-origin: left; animation: hb-grow 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s both; }
+
+/* what's changed: a line down the side joining the entries */
+.hb-timeline li { position: relative; border-bottom: 0; }
+.hb-timeline li:not(:last-child)::before { content: ""; position: absolute; left: 25px; top: 50%; bottom: -50%; border-left: 2px solid var(--c-hairline); }
+.hb-timeline .hb-row { flex-wrap: nowrap; position: relative; }
+.hb-node { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: color-mix(in srgb, var(--c) 16%, var(--c-paper-card)); color: color-mix(in srgb, var(--c) 85%, var(--c-ink)); box-shadow: 0 0 0 4px var(--c-paper-card), 0 0 0 5.5px color-mix(in srgb, var(--c) 40%, transparent); }
+.hb-year { flex: none; display: grid; place-items: center; width: 46px; height: 28px; margin-left: -4px; border-radius: 8px; background: var(--c-navy); color: #fff; font: 700 13px "Figures", "Public Sans", system-ui, sans-serif; position: relative; }
+
+/* bills: a mark in the subject's colour, and how far along the road to law */
+[data-tone="bill"] li .hb-row { border-left: 4px solid var(--c); border-radius: 4px 12px 12px 4px; margin-block: 5px; }
+.hb-track { display: block; margin-top: 6px; }
+.hb-track > span[aria-hidden] { display: flex; gap: 7px; }
+.hb-house { flex: 5; display: grid; gap: 3px; }
+.hb-house[data-end] { flex: 2; }
+.hb-house > span { display: flex; gap: 2px; }
+.hb-house i { flex: 1; height: 7px; border-radius: 3px; background: var(--c-paper-sunk); box-shadow: inset 0 0 0 1px var(--c-hairline); }
+.hb-house i[data-done] { background: color-mix(in srgb, var(--c) 55%, var(--c-paper-card)); box-shadow: none; }
+.hb-house i[data-now] { background: var(--c); box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 35%, transparent); animation: hb-now 2.2s ease-in-out infinite; }
+.hb-house em { font: normal 600 11px/1.2 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hb-house em[data-here] { font-weight: 800; color: var(--c-ink); }
+
+.hb-more { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 14px; border-top: 1px solid var(--c-hairline); background: color-mix(in srgb, var(--hb) 7%, var(--c-paper-card)); font: 700 14px "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--hb) 80%, var(--c-ink)); text-align: center; }
+.hb-none { align-items: center; justify-content: center; padding: 14px; text-align: center; font: 500 14px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hb-board li.hb-wait { flex-direction: column; justify-content: center; gap: 9px; min-height: 84px; padding: 0 8px; }
+.hb-wait i { display: block; height: 11px; border-radius: 6px; background: var(--c-paper-sunk); }
+.hb-wait i:nth-child(1) { width: 60%; }
+.hb-wait i:nth-child(2) { width: 88%; }
+.hb-wait i:nth-child(3) { width: 36%; }
+
+@keyframes hb-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes hb-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes hb-now { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 12%, transparent); } }
+@media (max-width: 1040px) { .hb { grid-template-columns: minmax(0, 1fr); max-width: 640px; margin-inline: auto; } .hb-board > header, .hb-note { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .hb-board li, .hb-bar i, .hb-house i { animation: none !important; } .hb-row, .hb-switch button { transition: none; } }
