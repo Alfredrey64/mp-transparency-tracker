@@ -21,7 +21,6 @@ export const WRITERS = {
 
 export const PAID = {
   bbc: "Mainly the television licence fee.",
-  sky: "Adverts and sponsorship around its programmes, as part of the Sky business.",
   gbnews: "Adverts and its owners’ money. It has made a loss every year, and its owners had put in £141 million by 2025.",
   c4: "Mainly advertising, through Channel 4.",
   guardian: "Free to read online, where it asks readers to support it through a membership scheme. It also sells a printed paper.",
