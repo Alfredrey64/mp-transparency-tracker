@@ -1,5 +1,6 @@
 // Editors and owners change. For each outlet, looks on its source page for the names the site gives and reports any no longer there.
 import { PROFILES } from "../src/data/outletProfiles.js";
+import { WRITERS } from "../src/data/outletWriters.js";
 import { OWNERS, STAKES } from "../src/data/outletOwners.js";
 
 // links and bold marks would sit between the words being looked for
@@ -74,6 +75,12 @@ export async function outletDrift(fetcher = fetch, today = new Date().toISOStrin
     if (!owners.length || !page) continue;
     const text = await textOf(page);
     for (const o of owners) if (text && ownerGone(o, text)) found.push({ name: `${key}: ${o.name}`, problem: `owner no longer found on “${page}”, so check src/data/outletProfiles.js` });
+  }
+  for (const [key, writers] of Object.entries(WRITERS)) {
+    for (const w of writers) {
+      const text = await textOf(w.page);
+      if (text && driftOf(w, text)) found.push({ name: `${key}: ${w.name}`, problem: `${w.role} no longer found on “${w.page}”, so check src/data/outletWriters.js` });
+    }
   }
   // whoever leads each owner, on the page that was used to describe it
   for (const o of Object.values(OWNERS)) {

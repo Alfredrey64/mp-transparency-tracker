@@ -65,3 +65,5 @@
 }
 @keyframes gk-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .gk { animation: none; } }
+/* several writers sit side by side where there is room */
+.gk-writers .cr-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; }

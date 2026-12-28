@@ -8,6 +8,7 @@ import { SOURCES } from "../lib/newsFeeds";
 import { STANCE } from "../lib/newsStance";
 import { driftOf, ownerGone, filledAgain, leaderGone } from "../../scripts/outlet-drift.mjs";
 import { BIOS, OWNER_STORIES } from "./newsBios";
+import { PAID, WRITERS } from "./outletWriters";
 
 describe("outlet profiles", () => {
   it("has a label and a profile for every outlet read, and nothing for outlets that are not", () => {
@@ -49,6 +50,16 @@ describe("outlet profiles", () => {
       expect(BIOS[name]?.about.length, name).toBeGreaterThan(0);
       expect(BIOS[name].sources.every((s) => s.url.startsWith("https://")), name).toBe(true);
     }
+  });
+  it("knows each political writer's outlet, job and career, and only says how outlets it reads are paid", () => {
+    for (const [key, writers] of Object.entries(WRITERS)) {
+      expect(PROFILES[key], key).toBeTruthy();
+      for (const w of writers) {
+        expect(w.role && w.page && w.find, `${key} ${w.name}`).toBeTruthy();
+        expect(BIOS[w.name]?.about.length, w.name).toBeGreaterThan(0);
+      }
+    }
+    for (const [key, line] of Object.entries(PAID)) expect(PROFILES[key] && line.length > 10, key).toBeTruthy();
   });
   it("tells each owner's story, with its dates in order and its sources", () => {
     for (const id of Object.keys(OWNERS)) {
