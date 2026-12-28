@@ -68,6 +68,17 @@ function Card({ story, people, only }) {
   );
 }
 
+// a picture for each kind of outlet, on its banner
+const GROUP_ICONS = {
+  broadcast: "M4 9h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1ZM8 3l4 5 4-5",
+  papers: "M4 4h13v15a1.500 1.500 0 0 0 3 0V9h-3M4 4v14a2 2 0 0 0 2 2h12M8 8h5M8 12h5M8 16h5",
+  specialist: "M10.500 18a7.500 7.500 0 1 0 0-15 7.500 7.500 0 0 0 0 15ZM16 16l5 5M7.500 10.500l2.200 2.200 3.800-4.200",
+  party: "M3 10v4h3l8 5V5l-8 5H3ZM18 9a4.500 4.500 0 0 1 0 6M7 14l1.500 6h3",
+};
+const GroupIcon = ({ name }) => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d={GROUP_ICONS[name]} /></svg>
+);
+
 export default function Headlines({ news, people }) {
   const [subject, setSubject] = useState("all");
   const [outlet, setOutlet] = useState(null);
@@ -108,7 +119,11 @@ export default function Headlines({ news, people }) {
         <div className="nw-outlets" role="group" aria-label="Read one outlet">
           {GROUPS.map((g) => (
             <div key={g.key} className="nw-group" data-group={g.key} style={{ "--gc": g.colour }} role="group" aria-label={g.label}>
-              <p><b>{g.label}</b><span>{g.note}</span></p>
+              <p>
+                <i aria-hidden="true"><GroupIcon name={g.key} /></i>
+                <span><b>{g.label}</b><small>{g.note}</small></span>
+                <em>{g.keys.length} <span className="sr-only">outlets</span></em>
+              </p>
               {/* every outlet, so each one can be got to know, including one with nothing new just now */}
               <div>
                 {g.keys.map((k) => {
