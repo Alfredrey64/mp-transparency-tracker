@@ -14,7 +14,7 @@ export function wageChanges(payWork) {
     const was = before?.bands.find((b) => b.band === "21 and over");
     if (!now || !was || !row.from) return [];
     const rest = row.bands.filter((b) => b !== now).map((b) => `${b.band.toLowerCase()} ${money(b.rate)}`).join(", ");
-    return [{ id: `wage-${row.from}`, date: `${row.from}-01`, topic: "pay", title: "Minimum wage goes up", line: `The rate for people aged 21 and over. Other rates: ${rest}.`, who: "Workers on the minimum wage", from: money(was.rate), to: money(now.rate), unit: "an hour", source: ["GOV.UK", href] }];
+    return [{ id: `wage-${row.from}`, date: `${row.from}-01`, topic: "pay", title: "Minimum wage goes up", line: `The rate for people aged 21 and over. Other rates: ${rest}.`, who: "Workers on the minimum wage", from: money(was.rate), to: money(now.rate), unit: "an hour", measure: "Hourly rate, 21 and over", source: ["GOV.UK", href] }];
   });
 }
 
@@ -32,11 +32,11 @@ export function splitChanges(all, today = new Date(), keepDays = 150) {
   return { coming: sorted.filter((c) => c.date > now), done: sorted.filter((c) => c.date <= now && c.date >= oldest).reverse() };
 }
 
-// The days shown being torn off a calendar on the way to a date: today first, then up to three between.
+// The days shown being flicked off a calendar on the way to a date: today first, then up to six between.
 export function pagesTo(date, today = new Date()) {
   const from = Date.parse(`${iso(today)}T12:00:00Z`);
   const days = daysTo(date, today);
-  const count = Math.max(0, Math.min(4, days));
+  const count = Math.max(0, Math.min(7, days));
   return Array.from({ length: count }, (_, i) => new Date(from + Math.floor((days * i) / count) * 86400000).toISOString().slice(0, 10));
 }
 

@@ -8,7 +8,7 @@ import { arrange, LEAD_OUTLET, OWN, OWN_FLAGGED } from "../../lib/newsPick";
 import { STANCE } from "../../lib/newsStance";
 import Desks from "./Desks";
 import GetToKnow from "./GetToKnow";
-import { ago, NAMES } from "./words";
+import { ago, GROUPS, NAMES } from "./words";
 
 // The headlines: the stories carried in the most places set out large, then everything else by subject or newest first. An outlet's logo can be pressed to read only that outlet.
 
@@ -106,11 +106,18 @@ export default function Headlines({ news, people }) {
           <button type="button" className="nw-link" onClick={news.again}>Check again</button>
         </p>
         <div className="nw-outlets" role="group" aria-label="Read one outlet">
-          {/* every outlet, so each one can be got to know, including one with nothing new just now */}
-          {SOURCES.map(({ key: k }) => {
-            const label = answered.includes(k) ? NAMES[k] : `${NAMES[k]}, nothing in the last two days`;
-            return <button key={k} type="button" data-quiet={answered.includes(k) ? undefined : "1"} aria-pressed={outlet === k} aria-label={label} title={label} onClick={() => pick(outlet === k ? null : k)}><OutletMark source={k} size={34} /></button>;
-          })}
+          {GROUPS.map((g) => (
+            <div key={g.key} className="nw-group" data-group={g.key} style={{ "--gc": g.colour }} role="group" aria-label={g.label}>
+              <p><b>{g.label}</b><span>{g.note}</span></p>
+              {/* every outlet, so each one can be got to know, including one with nothing new just now */}
+              <div>
+                {g.keys.map((k) => {
+                  const label = answered.includes(k) ? NAMES[k] : `${NAMES[k]}, nothing in the last two days`;
+                  return <button key={k} type="button" data-quiet={answered.includes(k) ? undefined : "1"} aria-pressed={outlet === k} aria-label={label} title={label} onClick={() => pick(outlet === k ? null : k)}><OutletMark source={k} size={34} /></button>;
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
       <div className="nw-subjects" role="group" aria-label="Show headlines about">

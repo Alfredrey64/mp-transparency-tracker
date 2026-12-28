@@ -1,0 +1,51 @@
+/* "Who owns the news" (Owners.jsx). */
+.ow h2 { margin: 0 0 6px; font: 700 clamp(22px, 2.8vw, 28px)/1.2 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
+.ow-card { padding: clamp(14px, 2.6vw, 26px); margin: 0 0 30px; border-radius: 24px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1); }
+.ow-card > p { margin: 0 0 20px; font: 400 15px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.ow-map { --w: 34%; position: relative; }
+.ow-map svg { position: absolute; top: 0; left: var(--w); width: calc(100% - 2 * var(--w)); animation: ow-draw 1.1s cubic-bezier(0.4, 0, 0.2, 1) 0.15s both; }
+.ow-map path { opacity: 0.55; transition: opacity 0.2s ease; }
+.ow-map[data-on] path { opacity: 0.1; }
+.ow-map[data-on] path[data-lit] { opacity: 0.95; }
+.ow-col { list-style: none; margin: 0; padding: 0; }
+.ow-col li { position: absolute; width: var(--w); transform: translateY(-50%); transition: opacity 0.2s ease; }
+.ow-col[data-side="owner"] li { left: 0; }
+.ow-col[data-side="outlet"] li { right: 0; }
+.ow-map[data-on] .ow-col li:not([data-lit]) { opacity: 0.3; }
+.ow-col button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 42px; padding: 4px 12px; border-radius: 12px; border: 1px solid var(--c-hairline); background: var(--c-paper); color: var(--c-ink); font: inherit; cursor: pointer; }
+.ow-col button b { display: block; font: 700 13.5px/1.2 "Public Sans", system-ui, sans-serif; overflow-wrap: anywhere; }
+.ow-col button span { min-width: 0; }
+.ow-col[data-side="owner"] button { justify-content: flex-end; text-align: right; border-right: 6px solid var(--oc); background: color-mix(in srgb, var(--oc) 9%, var(--c-paper-card)); }
+.ow-col[data-side="outlet"] button { text-align: left; }
+.ow-col button:hover { border-color: var(--c-brand); }
+.ow-col .nw-mark { flex: none; border-radius: 8px; }
+.ow-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 10px; margin: 20px 0 0; }
+.ow-split div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 14px; background: var(--c-paper-sunk); }
+.ow-split dt { flex: 1 1 100%; font: 700 13.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.ow-split dd { margin: 0; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--oc) 14%, var(--c-paper-card)); font: 500 13px/1.6 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.ow-kind { margin: 14px 0 0; }
+.ow-kind h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font: 700 14px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.ow-kind h3::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: var(--oc); }
+.ow-kind ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 10px; }
+.ow-kind li { display: flex; }
+.ow-kind button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; text-align: left; border-radius: 16px; border: 1px solid var(--c-hairline); border-left: 6px solid var(--oc); background: var(--c-paper-card); color: var(--c-ink); font: inherit; cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.ow-kind button:hover { transform: translateY(-2px); box-shadow: var(--shadow-1); }
+.ow-kind button > span { display: grid; gap: 1px; min-width: 0; }
+.ow-kind button b { font: 700 14.5px/1.25 "Public Sans", system-ui, sans-serif; }
+.ow-by { font: 600 13.5px/1.35 "Figures", "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--oc) 62%, var(--c-ink)); }
+.ow-kind button small { font: 400 12px/1.35 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.ow-note { margin: 22px 0 0; font: 400 12.5px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.ow-box { width: min(720px, calc(100% - 24px)); max-height: min(calc(86vh / var(--ui-zoom, 1)), 900px); padding: 0; border: 0; border-radius: 24px; background: transparent; overscroll-behavior: contain; }
+.ow-box::backdrop { background: rgba(8, 16, 40, 0.6); }
+.ow-box > div { position: relative; }
+.ow-box .gk { margin: 0; }
+.ow-box .gk-head { padding-right: 48px; }
+.ow-shut { position: absolute; top: 16px; right: 14px; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid var(--c-hairline); background: var(--c-paper-card); color: var(--c-ink); cursor: pointer; }
+@keyframes ow-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (max-width: 700px) {
+  .ow-map { --w: 43%; }
+  .ow-col button { gap: 7px; padding: 4px 8px; }
+  .ow-col button b { font-size: 12px; overflow-wrap: normal; }
+  .ow-col .nw-mark { width: 24px !important; height: 24px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .ow-map svg { animation: none; } .ow-map path, .ow-col li, .ow-kind button { transition: none; } }

@@ -3,6 +3,7 @@ import { PageHeader } from "./shared";
 import { IconNews } from "./icons";
 import Headlines from "./news/Headlines";
 import Proposals from "./news/Proposals";
+import Owners from "./news/Owners";
 import { usePeople } from "./news/usePeople";
 import { PAGE_PADDING } from "../theme";
 import "../news.css";
@@ -47,12 +48,14 @@ function useNews() {
 const VIEWS = [
   { key: "headlines", title: "Headlines", sub: "What the outlets are reporting", colour: "#2F80ED" },
   { key: "proposals", title: "What’s being proposed", sub: "Plans, bills and announcements", colour: "#7A5AF0" },
+  { key: "owners", title: "Who owns the news", sub: "The owners behind the outlets", colour: "#C2611C" },
 ];
+const viewOf = (param) => (VIEWS.some((v) => v.key === param) ? param : "headlines");
 
 export default function News({ param = null }) {
-  const [view, setView] = useState(param === "proposals" ? "proposals" : "headlines");
+  const [view, setView] = useState(() => viewOf(param));
   const [seen, setSeen] = useState(param);
-  if (param !== seen) { setSeen(param); setView(param === "proposals" ? "proposals" : "headlines"); }
+  if (param !== seen) { setSeen(param); setView(viewOf(param)); }
   const news = useNews();
   const people = usePeople();
   const pick = (key) => {
@@ -65,7 +68,9 @@ export default function News({ param = null }) {
       <div className="nw-views" role="group" aria-label="Choose what to see">
         {VIEWS.map((v) => <button key={v.key} type="button" aria-pressed={view === v.key} style={{ "--sc": v.colour }} onClick={() => pick(v.key)}><b>{v.title}</b><span>{v.sub}</span></button>)}
       </div>
-      {view === "headlines" ? <Headlines news={news} people={people} /> : <Proposals news={news} people={people} />}
+      {view === "headlines" && <Headlines news={news} people={people} />}
+      {view === "proposals" && <Proposals news={news} people={people} />}
+      {view === "owners" && <Owners />}
     </div>
   );
 }

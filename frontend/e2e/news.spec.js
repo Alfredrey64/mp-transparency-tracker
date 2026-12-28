@@ -91,6 +91,21 @@ test("the proposals view draws the Senate and moves a stage on from the bill rec
   await expect(senate).toContainText("About 800");
 });
 
+test("shows who owns the outlets, traces an owner's titles and opens a title's box", async ({ page }) => {
+  await page.route("**/api/news", (r) => r.fulfill({ json: NEWS }));
+  await page.goto("/news/owners");
+  await expect(page.locator(".ow-col[data-side='outlet'] li")).toHaveCount(10);
+  const reach = page.getByRole("button", { name: /^Reach plc:/ });
+  await reach.click();
+  await expect(reach).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".ow-col[data-side='outlet'] li[data-lit]")).toHaveCount(3);
+  await page.locator(".ow-col[data-side='outlet']").getByRole("button", { name: "Daily Mirror" }).click();
+  const box = page.getByRole("dialog");
+  await expect(box.getByRole("heading", { name: "Get to know Daily Mirror" })).toBeVisible();
+  await box.getByRole("button", { name: "Close" }).click();
+  await expect(box).toHaveCount(0);
+});
+
 test("says so, and points to the outlets, when the headlines cannot be loaded", async ({ page }) => {
   await page.route("**/api/news", (r) => r.fulfill({ status: 502, json: { error: "x" } }));
   await page.goto("/news");
@@ -103,7 +118,7 @@ test("says so, and points to the outlets, when the headlines cannot be loaded", 
 test("fits a phone without sideways scrolling", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.route("**/api/news", (r) => r.fulfill({ json: NEWS }));
-  for (const path of ["/news", "/news/proposals"]) {
+  for (const path of ["/news", "/news/proposals", "/news/owners"]) {
     await page.goto(path);
     await expect(page.locator(".nw-wait")).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBeLessThanOrEqual(0);

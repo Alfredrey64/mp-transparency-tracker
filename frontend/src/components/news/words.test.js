@@ -1,15 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { existsSync } from "fs";
 import { SOURCES } from "../../lib/newsFeeds";
-import { WITH_ICON } from "./words";
+import { MARK_FILE } from "./words";
 import { aboutDepartment } from "../../lib/departments";
 
 describe("outlet logos", () => {
-  it("has a saved picture for every outlet said to have one, and names only real outlets", () => {
-    for (const key of WITH_ICON) {
-      expect(SOURCES.map((s) => s.key), key).toContain(key);
-      expect(existsSync(new URL(`../../../public/outlets/${key}.png`, import.meta.url)), key).toBe(true);
-    }
+  it("has a saved picture for every outlet", () => {
+    for (const { key } of SOURCES) expect(existsSync(new URL(`../../../public/outlets/${MARK_FILE[key] ?? key}.png`, import.meta.url)), key).toBe(true);
+    for (const key of Object.keys(MARK_FILE)) expect(SOURCES.map((s) => s.key)).toContain(key);
   });
 });
 

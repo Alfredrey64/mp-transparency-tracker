@@ -60,6 +60,7 @@ const FEATURES = [
 
 // Its own file, so the front page's first load does not carry the list of changes.
 const NextChanges = lazy(() => import("./NextChanges"));
+const WeekBoard = lazy(() => import("./WeekBoard"));
 
 // A quiet line for anyone following MPs: how many new things there are for
 // them since the Watchlist was last opened. Shows nothing when there is
@@ -351,6 +352,11 @@ export default function Home({ onBrowse, onNavigate, onViewProfile, mpCount }) {
           </div>
           <p style={{ margin: "12px 0 0", textAlign: "center" }}><a className="btn btn-secondary" href="#/thisWeek/changes" style={{ whiteSpace: "normal", textAlign: "center", lineHeight: 1.35, paddingBlock: 10 }}>See everything that changes, and when</a></p>
         </section>
+
+        {/* its height is kept before it arrives, so nothing below moves */}
+        <Suspense fallback={<div aria-hidden="true" style={{ minHeight: phone ? 1720 : 700 }} />}>
+          <WeekBoard />
+        </Suspense>
 
         <section aria-labelledby="h-can-do" style={{ marginBottom: 48 }}>
           <h2 id="h-can-do" style={{ ...panelTitle, fontSize: "clamp(26px, 3.4vw, 34px)" }}>What you can do here</h2>

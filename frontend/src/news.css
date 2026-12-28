@@ -1,5 +1,6 @@
 /* "In the news" (components/News.jsx and components/news/). Prefix nw-. Loaded with the page. */
-.nw-views { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 22px; }
+.nw-views { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 22px; }
+@media (max-width: 700px) { .nw-views { grid-template-columns: 1fr; } .nw-views button { text-align: center; } }
 .nw-views button { text-align: left; padding: 14px 18px; border-radius: 14px; border: 2px solid var(--c-hairline); background: var(--c-paper-card); color: var(--c-ink); cursor: pointer; font: inherit; display: grid; gap: 2px; }
 .nw-views button b { font-size: 17px; }
 .nw-views button span { font-size: 13px; color: var(--c-ink-soft); }
@@ -29,7 +30,13 @@
 .nw-rail { margin: 0 0 16px; padding: 14px 16px; border-radius: 16px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); }
 .nw-status { font-size: 14px; color: var(--c-ink-soft); margin: 0 0 10px; line-height: 1.5; }
 .nw-status b { color: var(--c-ink); }
-.nw-outlets { display: flex; flex-wrap: wrap; gap: 8px; }
+.nw-outlets { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+.nw-group { flex: 1 1 280px; padding: 10px 12px 12px; border-radius: 16px; background: color-mix(in srgb, var(--gc) 7%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--gc) 26%, var(--c-hairline)); border-top: 4px solid var(--gc); }
+.nw-group[data-group="papers"] { flex: 3 1 420px; }
+.nw-group p { margin: 0 0 8px; display: grid; gap: 1px; }
+.nw-group p b { font: 700 13.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.nw-group p span { font: 500 12px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.nw-group > div { display: flex; flex-wrap: wrap; gap: 6px; }
 .nw-outlets button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 12px; border: 2px solid transparent; background: transparent; cursor: pointer; transition: transform 0.18s ease, border-color 0.18s ease, opacity 0.18s ease; }
 .nw-outlets button:hover { transform: translateY(-3px); }
 .nw-outlets button[data-quiet] { border: 2px dashed var(--c-hairline); }
@@ -278,7 +285,8 @@
   .nw-views button { padding: 10px 12px; text-align: center; align-content: center; justify-items: center; }
   .nw-views button span { display: none; }
   /* the outlet logos sit in two even rows, so none is left on a line of its own */
-  .nw-outlets { display: grid; grid-template-columns: repeat(6, 42px); justify-content: center; gap: 6px; }
+  .nw-group, .nw-group[data-group="papers"] { flex: 1 1 100%; text-align: center; }
+  .nw-group > div { display: grid; grid-template-columns: repeat(auto-fit, 42px); justify-content: center; }
   .nw-outlets button { width: 42px; height: 42px; }
   .nw-cover > span { display: grid; grid-template-columns: repeat(6, max-content); }
   .nw-meta > span:last-child { flex: none; white-space: nowrap; }

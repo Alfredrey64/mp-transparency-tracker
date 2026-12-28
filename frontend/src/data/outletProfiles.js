@@ -258,3 +258,56 @@ export const PROFILES = {
     sources: [wiki("Novara_Media")],
   },
 };
+
+// Who owns what, for the "Who owns the news" picture. `kind` sets its colour. `find` is the name the weekly check looks for beside "owner" or "publisher" on the outlet’s
+// source page, or anywhere on it where `anywhere` is set (the page names a holding company in that place).
+export const OWNER_KINDS = {
+  company: { label: "Companies", colour: "#2F80ED" },
+  person: { label: "Individuals and groups of people", colour: "#C2611C" },
+  public: { label: "Publicly owned", colour: "#1F7A4D" },
+  trust: { label: "Trusts, charities and non-profits", colour: "#7A5AF0" },
+  unknown: { label: "Not confirmed", colour: "#667085" },
+};
+
+export const OWNERS = {
+  charter: { name: "The public, under a Royal Charter", kind: "public" },
+  c4corp: { name: "Channel 4, publicly owned", kind: "public" },
+  stvgroup: { name: "STV", kind: "company" },
+  comcast: { name: "Comcast", note: "American, through Sky Group", kind: "company", find: "Comcast" },
+  marshall: { name: "Paul Marshall", note: "Also owns The Spectator and UnHerd", kind: "person", find: "Marshall", anywhere: true },
+  legatum: { name: "Legatum", note: "Investment firm", kind: "company", find: "Legatum", anywhere: true },
+  scott: { name: "The Scott Trust", note: "Through Guardian Media Group", kind: "trust", find: "Scott Trust", anywhere: true },
+  abuljadayel: { name: "Sultan Muhammad Abuljadayel", kind: "person", find: "Abuljadayel", anywhere: true, short: "Abuljadayel" },
+  byamshaw: { name: "Justin Byam Shaw", kind: "person", find: "Byam Shaw", anywhere: true, short: "Byam Shaw" },
+  lebedev: { name: "Evgeny Lebedev", kind: "person", find: "Lebedev", short: "Lebedev" },
+  dmgt: { name: "Daily Mail and General Trust", note: "Also behind the Daily Mail", kind: "company", find: "DMG|Daily Mail and General", short: "DMGT" },
+  reach: { name: "Reach plc", kind: "company", find: "Reach" },
+  newscorp: { name: "News Corp", note: "Rupert Murdoch’s company", kind: "company", find: "News UK|News Corp" },
+  thg: { name: "THG Ingenuity", kind: "company", find: "THG" },
+  nikkei: { name: "Nikkei", note: "Japanese media company", kind: "company", find: "Nikkei" },
+  concierge: { name: "Media Concierge", note: "Through National World and Iconic Media", kind: "company", find: "Media Concierge|National World|Iconic" },
+  usatoday: { name: "USA Today Co.", note: "American, through Newsquest", kind: "company", find: "USA Today|Newsquest|Gannett" },
+  mediahuis: { name: "Mediahuis", note: "Through Mediahuis Ireland", kind: "company", find: "Mediahuis" },
+  senate: { name: "Senate Media", kind: "company", find: "Senate Media" },
+  charity: { name: "A registered charity", kind: "trust" },
+  nonprofit: { name: "Independent non-profit", kind: "trust" },
+  members: { name: "Volunteer party members", kind: "person" },
+  staines: { name: "Paul Staines", kind: "person", find: "Staines" },
+  unknown: { name: "Not confirmed", note: "None of the sources read says who", kind: "unknown" },
+};
+
+// For each outlet, its owners and, where a source gave one, each one's share in per cent. In the order the picture draws them.
+export const STAKES = {
+  mirror: [["reach"]], express: [["reach"]], walesonline: [["reach"]],
+  independent: [["abuljadayel", 30], ["byamshaw", 26], ["lebedev", 41]],
+  standard: [["lebedev", 63], ["dmgt", 24.9]],
+  inews: [["dmgt"]],
+  scotsman: [["concierge"]], newsletter: [["concierge"]],
+  herald: [["usatoday"]], national: [["usatoday"]],
+  sun: [["newscorp"]], sky: [["comcast"]], ft: [["nikkei"]], beltel: [["mediahuis"]], cityam: [["thg"]], politicscouk: [["senate"]], stv: [["stvgroup"]],
+  gbnews: [["marshall"], ["legatum"]],
+  guido: [["staines"]], libdemvoice: [["members"]],
+  bbc: [["charter"]], c4: [["c4corp"]],
+  guardian: [["scott"]], fullfact: [["charity"]], ifg: [["charity"]], novara: [["nonprofit"]],
+  politicshome: [["unknown"]], conhome: [["unknown"]],
+};
