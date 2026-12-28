@@ -42,7 +42,8 @@ function useNews() {
       .finally(() => clearTimeout(timer));
     return () => { alive = false; clearTimeout(timer); stop.abort(); };
   }, [attempt]); // eslint-disable-line react-hooks/exhaustive-deps
-  return { ...state, again: () => { setState({ data: null, failed: false }); setAttempt((n) => n + 1); } };
+  // what is showing stays while it is read again, so nothing collapses under the button that was pressed
+  return { ...state, again: () => { setState((s) => ({ ...s, busy: true })); setAttempt((n) => n + 1); } };
 }
 
 const VIEWS = [

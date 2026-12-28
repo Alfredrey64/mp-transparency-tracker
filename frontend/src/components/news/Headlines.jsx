@@ -85,7 +85,7 @@ export default function Headlines({ news, people }) {
         <h2>The headlines can’t be loaded just now</h2>
         <p>Try again in a minute, or go straight to the outlets:</p>
         <ul>{SOURCES.map((s) => <li key={s.key}><OutletMark source={s.key} size={20} /><Out href={s.home}>{s.name}</Out></li>)}</ul>
-        <button type="button" className="nw-btn" onClick={news.again}>Try again</button>
+        <button type="button" className="nw-btn" aria-busy={news.busy || undefined} onClick={news.again}>{news.busy ? "Trying again…" : "Try again"}</button>
       </div>
     );
   }
@@ -103,7 +103,7 @@ export default function Headlines({ news, people }) {
           {news.failed
             ? <><b>The live read failed just now.</b> These are the headlines read {ago(news.data.at)}. </>
             : <>Read from {answered.length} of {SOURCES.length} outlets {ago(news.data.at)}. Press a logo to read just that one and get to know it. A dashed logo has posted nothing in the last two days. </>}
-          <button type="button" className="nw-link" onClick={news.again}>Check again</button>
+          <button type="button" className="nw-link" aria-busy={news.busy || undefined} onClick={news.again}>{news.busy ? "Checking…" : "Check again"}</button>
         </p>
         <div className="nw-outlets" role="group" aria-label="Read one outlet">
           {GROUPS.map((g) => (
