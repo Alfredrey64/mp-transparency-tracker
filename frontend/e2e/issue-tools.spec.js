@@ -1,4 +1,8 @@
+import fs from "node:fs";
 import { test, expect } from "@playwright/test";
+
+// The size of the economy is refreshed on its own, so a figure worked out from it is worked out here too.
+const { economy } = JSON.parse(fs.readFileSync(new URL("../src/data/defenceData.json", import.meta.url), "utf8"));
 
 // Which region comes top changes whenever a source publishes new figures (the weekly refresh publishes them on its own), so these check the sentence's shape, not one region's name.
 const HIGHEST = /\w[\w ]+ is highest/;
@@ -73,7 +77,7 @@ test("the cost tool follows the slider and the target buttons", async ({ page })
   await expect(cost.getByRole("button", { name: /2.5%: Promised/ })).toHaveAttribute("aria-pressed", "true");
   await cost.locator("#def-share").fill("3.5");
   await expect(cost.locator("output")).toHaveText("3.5%");
-  await expect(cost).toContainText("£109bn");
+  await expect(cost).toContainText(`£${Math.round(0.035 * economy.gdpBillions).toLocaleString("en-GB")}bn`);
 });
 
 test("countries can be added to and removed from the comparison, up to six", async ({ page }) => {
