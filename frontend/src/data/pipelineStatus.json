@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-27T11:08:01.553Z",
-  "succeededCount": 73,
+  "generatedAt": "2026-12-28T12:40:07.083Z",
+  "succeededCount": 74,
   "totalCount": 74,
   "sources": [
     {
@@ -273,7 +273,7 @@
     },
     {
       "label": "Acts of Parliament made law this year (legislation.gov.uk)",
-      "succeeded": false
+      "succeeded": true
     },
     {
       "label": "What each report, instrument and amended clause says it is about (from the authors' own documents)",
