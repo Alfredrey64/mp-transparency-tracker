@@ -1,265 +1,279 @@
-// The calendar pages on the front page's "Changing soon" boxes, peeling off from the bottom corner. The paper is wrapped round a cylinder that rolls up the page,
-// so it curls, shows its blank back, shades the page beneath and then ripples and flutters down like a torn-off sheet. The page that stays (the real date) is ordinary HTML underneath: nothing is swapped at the end.
-export const PAGE_MS = 1040;
-export const GAP_MS = 330;
-export const MARGIN = { left: 100, top: 44, right: 10, bottom: 52 };
+// The calendar pages on the front page's "Changing soon" cards. Each page is a real 3D sheet: held along the top, bent round a cone so the bottom corner leads and curls
+// tighter than the rest (paper bends like that and never stretches), then swung up over the rings, where it comes away and fades. Lit so the flat page matches the HTML
+// underneath, with a soft shadow on the page below. The date that stays is ordinary HTML, so nothing is swapped at the end. No WebGL, no animation: the date is simply there.
+export const PAGE_MS = 1150;
+export const GAP_MS = 340;
+export const MARGIN = { left: 44, top: 104, right: 40, bottom: 24 };
+export const HEAD = 32; // the height of the month band, shared with .soon-face in sooncard.css
 
-const RADIUS = 12;
+const COLS = 26, ROWS = 30, RADIUS = 13, EYE = 380;
 const clamp = (v) => Math.max(0, Math.min(1, v));
 const smooth = (a, b, v) => { const x = clamp((v - a) / (b - a)); return x * x * (3 - 2 * x); };
-// the corner is slow to lift, whips over, then settles
-const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2) * 0.62 + t * 0.38;
+// the corner is slow to lift, the sheet whips over, then eases out
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2) * 0.7 + t * 0.3;
 
-// Where the fold is when a page is this far through its turn: the dragged corner travels from the bottom right, along the bottom, then up and over the top left.
-export function foldAt(progress, width, height) {
+// [how far through, half angle of the cone, how far the sheet has swung over, where the cone's tip sits (in page widths, past the right edge)]
+const KEYS = [[0, 90, 0, 2.4], [0.16, 54, 3, 0.55], [0.34, 27, 17, 0.14], [0.55, 26, 62, 0.16], [0.76, 42, 112, 0.42], [1, 66, 156, 1.1]];
+
+// smooth through the keys (Catmull-Rom), so the sheet never changes speed with a jerk
+function along(t, column) {
+  let i = 0;
+  while (i < KEYS.length - 2 && t > KEYS[i + 1][0]) i++;
+  const [a, b, c, d] = [KEYS[Math.max(0, i - 1)], KEYS[i], KEYS[i + 1], KEYS[Math.min(KEYS.length - 1, i + 2)]];
+  const k = clamp((t - b[0]) / (c[0] - b[0]));
+  const m1 = ((c[column] - a[column]) / (c[0] - a[0])) * (c[0] - b[0]), m2 = ((d[column] - b[column]) / (d[0] - b[0])) * (c[0] - b[0]);
+  const k2 = k * k, k3 = k2 * k;
+  return (2 * k3 - 3 * k2 + 1) * b[column] + (k3 - 2 * k2 + k) * m1 + (3 * k2 - 2 * k3) * c[column] + (k3 - k2) * m2;
+}
+
+export const shapeAt = (progress) => {
   const t = ease(clamp(progress));
-  const corner = { x: width, y: height };
-  const via = { x: width * -0.2, y: height * 0.95 };
-  const end = { x: width * -1.2, y: height * -0.45 };
-  const at = (a, b, c) => (1 - t) ** 2 * a + 2 * (1 - t) * t * b + t * t * c;
-  const p = { x: at(corner.x, via.x, end.x), y: at(corner.y, via.y, end.y) };
-  const length = Math.hypot(corner.x - p.x, corner.y - p.y);
-  if (length < 0.01) return null;
-  // n points from the fold towards the lifted corner
-  const n = { x: (corner.x - p.x) / length, y: (corner.y - p.y) / length };
-  // a loose, wide curl: thin paper does not crease tightly
-  const radius = Math.min(19, length / 3.6);
-  const reach = (length + Math.PI * radius) / 2;
-  return { n, radius, origin: { x: corner.x - n.x * reach, y: corner.y - n.y * reach } };
+  return { cone: (Math.min(90, along(t, 1)) * Math.PI) / 180, swing: (Math.max(0, along(t, 2)) * Math.PI) / 180, tip: Math.max(0.05, along(t, 3)) };
+};
+
+// Where the point of the page `u` across and `v` down ends up: x, y on the screen and z towards the reader, in page pixels.
+export function place(u, v, width, height, { cone, swing, tip }) {
+  const s = v * height; // distance from the binding
+  const apex = -tip * width;
+  const q = (1 - u) * width - apex; // distance along the binding from the cone's tip
+  const R = Math.hypot(s, q);
+  const sin = Math.sin(cone), r = R * sin;
+  const turn = Math.asin(Math.min(1, s / R)) / sin;
+  const down = r * Math.sin(turn);
+  const rise = r * (1 - Math.cos(turn));
+  const across = R + apex - rise * sin;
+  const lift = rise * Math.cos(cone);
+  return [width - across, down * Math.cos(swing) - lift * Math.sin(swing), down * Math.sin(swing) + lift * Math.cos(swing)];
 }
 
-// How far from the fold a point that was d away ends up: round the cylinder first, then flat and upside down over the top of the page.
-export function curled(d, radius) {
-  if (d <= 0) return d;
-  return d < Math.PI * radius ? radius * Math.sin(d / radius) : -(d - Math.PI * radius);
-}
+const VERTEX = `
+attribute vec3 p; attribute vec3 n; attribute vec2 uv;
+uniform mediump vec2 size; uniform mediump float shadow; uniform vec2 margin, box, shift, jitter; uniform float spin;
+varying vec3 vn; varying vec2 vuv; varying vec3 at;
+void main() {
+  vec3 q = p;
+  // a page coming away turns a little about its own middle and drifts off
+  vec2 mid = vec2(size.x * 0.5, q.y);
+  float c = cos(spin), s = sin(spin);
+  vec2 d = vec2(q.x - size.x * 0.5, q.y);
+  q.xy = vec2(size.x * 0.5 + d.x * c - d.y * s, d.x * s + d.y * c) + shift;
+  at = q; vn = n; vuv = uv;
+  // the shadow is the same sheet laid flat on the page below, away from the light
+  if (shadow > 0.0) { q.xy += vec2(0.32, 0.46) * max(q.z, 0.0) * 0.55 + jitter * (1.8 + max(q.z, 0.0) * 0.12); at = vec3(q.xy, max(q.z, 0.0)); q.z = 0.0; }
+  float f = ${EYE}.0 / (${EYE}.0 - q.z);
+  vec2 eye = vec2(size.x * 0.5, size.y * 0.3);
+  vec2 screen = eye + (q.xy - eye) * f + margin;
+  gl_Position = vec4(screen.x / box.x * 2.0 - 1.0, 1.0 - screen.y / box.y * 2.0, -q.z / 800.0, 1.0);
+}`;
 
-function outline(width, height) {
-  const points = [];
-  const corner = (cx, cy, from) => { for (let i = 0; i <= 5; i++) { const a = from + (i / 5) * (Math.PI / 2); points.push({ x: cx + RADIUS * Math.cos(a), y: cy + RADIUS * Math.sin(a) }); } };
-  corner(RADIUS, RADIUS, Math.PI);
-  corner(width - RADIUS, RADIUS, -Math.PI / 2);
-  corner(width - RADIUS, height - RADIUS, 0);
-  corner(RADIUS, height - RADIUS, Math.PI / 2);
-  return points;
-}
+const FRAGMENT = `
+precision mediump float;
+uniform sampler2D face; uniform mediump vec2 size; uniform mediump float shadow; uniform float fade;
+varying vec3 vn; varying vec2 vuv; varying vec3 at;
+void main() {
+  if (shadow > 0.0) {
+    // only where there is a page underneath to fall on, rounded corners and all
+    vec2 corner = max(abs(at.xy - size * 0.5) - (size * 0.5 - ${RADIUS}.0), 0.0);
+    if (length(corner) > ${RADIUS}.0) discard;
+    float a = shadow * smoothstep(0.5, 9.0, at.z) * fade;
+    gl_FragColor = vec4(0.07, 0.10, 0.17, 1.0) * a;
+    return;
+  }
+  vec4 ink = texture2D(face, vuv);
+  if (ink.a < 0.05) discard;
+  vec3 light = normalize(vec3(-0.32, -0.46, 0.83));
+  vec3 n = normalize(vn);
+  if (!gl_FrontFacing) n = -n;
+  // exactly 1 for a page lying flat, so nothing changes colour as it starts. The back stays bright: thin paper lets the light through
+  float lit = gl_FrontFacing ? clamp(0.64 + 0.36 * dot(n, light) / light.z, 0.6, 1.07) : clamp(0.93 + 0.14 * dot(n, light), 0.82, 1.03);
+  vec3 colour = ink.rgb / ink.a;
+  // the back of the page is blank paper with the print faintly showing through
+  if (!gl_FrontFacing) colour = mix(vec3(0.945, 0.952, 0.968), colour, 0.07);
+  float a = ink.a * fade;
+  gl_FragColor = vec4(colour * lit * a, a);
+}`;
 
-// the part of a shape on one side of a line: keep(point) is positive inside
-function cut(points, keep) {
+// the sheet's edges, for the triangles and their normals
+const INDICES = (() => {
   const out = [];
-  points.forEach((a, i) => {
-    const b = points[(i + 1) % points.length];
-    const va = keep(a), vb = keep(b);
-    if (va >= 0) out.push(a);
-    if ((va >= 0) !== (vb >= 0)) { const k = va / (va - vb); out.push({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k }); }
-  });
-  return out;
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+    const a = y * (COLS + 1) + x, b = a + 1, c = a + COLS + 1, d = c + 1;
+    out.push(a, c, b, b, c, d);
+  }
+  return new Uint16Array(out);
+})();
+
+// position, normal and texture point for every corner of the mesh
+export function mesh(width, height, shape, into = new Float32Array((COLS + 1) * (ROWS + 1) * 8)) {
+  for (let y = 0; y <= ROWS; y++) for (let x = 0; x <= COLS; x++) {
+    const k = (y * (COLS + 1) + x) * 8;
+    const [px, py, pz] = place(x / COLS, y / ROWS, width, height, shape);
+    into[k] = px; into[k + 1] = py; into[k + 2] = pz;
+    into[k + 6] = x / COLS; into[k + 7] = y / ROWS;
+  }
+  const at = (x, y, i) => into[(y * (COLS + 1) + x) * 8 + i];
+  for (let y = 0; y <= ROWS; y++) for (let x = 0; x <= COLS; x++) {
+    const l = Math.max(0, x - 1), r = Math.min(COLS, x + 1), t = Math.max(0, y - 1), b = Math.min(ROWS, y + 1);
+    const ax = at(r, y, 0) - at(l, y, 0), ay = at(r, y, 1) - at(l, y, 1), az = at(r, y, 2) - at(l, y, 2);
+    const bx = at(x, b, 0) - at(x, t, 0), by = at(x, b, 1) - at(x, t, 1), bz = at(x, b, 2) - at(x, t, 2);
+    const nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
+    const long = Math.hypot(nx, ny, nz) || 1;
+    const k = (y * (COLS + 1) + x) * 8;
+    into[k + 3] = nx / long; into[k + 4] = ny / long; into[k + 5] = nz / long;
+  }
+  return into;
 }
 
-const trace = (ctx, points) => { ctx.beginPath(); points.forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y))); ctx.closePath(); };
-
-function sheet(width, height, scale) {
+// the front of a page, drawn to match the finished date in the HTML
+function face(width, height, scale, { month, day, week }, colour) {
   const c = document.createElement("canvas");
   c.width = Math.round(width * scale);
   c.height = Math.round(height * scale);
   const ctx = c.getContext("2d");
-  ctx?.setTransform(scale, 0, 0, scale, 0, 0);
-  return { c, ctx };
-}
-
-function face(width, height, scale, month, day, colour) {
-  const { c, ctx } = sheet(width, height, scale);
-  trace(ctx, outline(width, height));
+  if (!ctx) return c;
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  ctx.beginPath();
+  ctx.moveTo(RADIUS, 0);
+  ctx.arcTo(width, 0, width, height, RADIUS);
+  ctx.arcTo(width, height, 0, height, RADIUS);
+  ctx.arcTo(0, height, 0, 0, RADIUS);
+  ctx.arcTo(0, 0, width, 0, RADIUS);
+  ctx.closePath();
   ctx.save();
   ctx.clip();
-  const paper = ctx.createLinearGradient(0, 30, 0, height);
-  paper.addColorStop(0.45, "#fff");
-  paper.addColorStop(1, "#f3f5fa");
+  const paper = ctx.createLinearGradient(0, HEAD, 0, height);
+  paper.addColorStop(0.4, "#fff");
+  paper.addColorStop(1, "#f1f3f9");
   ctx.fillStyle = paper;
   ctx.fillRect(0, 0, width, height);
   ctx.fillStyle = colour;
-  ctx.fillRect(0, 0, width, 30);
-  const shine = ctx.createLinearGradient(0, 0, 0, 30);
-  shine.addColorStop(0, "rgba(255, 255, 255, 0.14)");
+  ctx.fillRect(0, 0, width, HEAD);
+  const shine = ctx.createLinearGradient(0, 0, 0, HEAD);
+  shine.addColorStop(0, "rgba(255, 255, 255, 0.18)");
   shine.addColorStop(1, "rgba(255, 255, 255, 0)");
   ctx.fillStyle = shine;
-  ctx.fillRect(0, 0, width, 30);
+  ctx.fillRect(0, 0, width, HEAD);
+  // the two holes the rings pass through
+  ctx.fillStyle = "rgba(10, 16, 30, 0.34)";
+  for (const x of [25, width - 25]) { ctx.beginPath(); ctx.arc(x, 7.5, 3.6, 0, Math.PI * 2); ctx.fill(); }
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = "#fff";
-  ctx.font = '700 14px "Public Sans", system-ui, sans-serif';
-  ctx.fillText(month, width / 2, 17.5);
+  ctx.font = '700 13px "Public Sans", system-ui, sans-serif';
+  ctx.fillText(month, width / 2, 20.5);
   ctx.fillStyle = "#131a2b";
-  ctx.font = '800 38px "Public Sans", system-ui, sans-serif';
-  ctx.fillText(day, width / 2, 30 + (height - 30) / 2 + 1);
+  ctx.font = '800 36px "Public Sans", system-ui, sans-serif';
+  ctx.fillText(day, width / 2, week ? HEAD + 25.5 : HEAD + (height - HEAD) / 2 + 1);
+  ctx.fillStyle = "#5b6478";
+  ctx.font = '600 11px "Public Sans", system-ui, sans-serif';
+  if (week) ctx.fillText(week, width / 2, HEAD + 50);
   ctx.restore();
-  trace(ctx, outline(width, height));
-  ctx.strokeStyle = "rgba(19, 26, 43, 0.12)";
+  ctx.strokeStyle = "rgba(19, 26, 43, 0.14)";
   ctx.lineWidth = 1;
   ctx.stroke();
   return c;
 }
 
-// the blank back of a page, with the print faintly showing through
-function back(width, height, scale, front) {
-  const { c, ctx } = sheet(width, height, scale);
-  trace(ctx, outline(width, height));
-  ctx.clip();
-  const g = ctx.createLinearGradient(0, 0, width, height);
-  g.addColorStop(0, "#f4f5f9");
-  g.addColorStop(1, "#fdfdfe");
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, width, height);
-  ctx.globalAlpha = 0.05;
-  ctx.drawImage(front, 0, 0, width, height);
-  return c;
+function program(gl) {
+  const made = gl.createProgram();
+  for (const [kind, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
+    const shader = gl.createShader(kind);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    gl.attachShader(made, shader);
+  }
+  gl.linkProgram(made);
+  return gl.getProgramParameter(made, gl.LINK_STATUS) ? made : null;
 }
 
-// one page part-way through its turn, drawn on its own layer
-function drawTurn(ctx, scale, width, height, fold, front, rear) {
-  const { n, origin, radius } = fold;
-  const page = outline(width, height);
-  const depth = (q) => (q.x - origin.x) * n.x + (q.y - origin.y) * n.y;
-  const paint = (image) => ctx.drawImage(image, 0, 0, width, height);
-  const place = (a = 1, b = 0, c = 0, d = 1, e = 0, f = 0) => ctx.setTransform(scale * a, scale * b, scale * c, scale * d, scale * (e + MARGIN.left), scale * (f + MARGIN.top));
-
-  // what is still lying flat
-  const flat = cut(page, (q) => -depth(q));
-  if (flat.length > 2) { ctx.save(); place(); trace(ctx, flat); ctx.clip(); paint(front); ctx.restore(); }
-
-  const far = Math.max(...page.map(depth));
-  if (far <= 0) return;
-  const round = Math.PI * radius;
-  const edges = [];
-  for (let d = 0; d < Math.min(far, round); d += 1.2) edges.push(d);
-  edges.push(Math.min(far, round));
-  if (far > round) edges.push(far);
-  for (let i = 0; i < edges.length - 1; i++) {
-    const d0 = edges[i], d1 = edges[i + 1];
-    if (d1 - d0 < 0.02) continue;
-    const a = curled(d0, radius), b = curled(d1, radius);
-    const k = (b - a) / (d1 - d0);
-    const band = cut(cut(page, (q) => depth(q) - d0), (q) => d1 + 0.5 - depth(q));
-    if (band.length < 3 || Math.abs(k) < 0.01) continue;
-    const s = -(k - 1) * (origin.x * n.x + origin.y * n.y) + a - k * d0;
-    const angle = Math.min(Math.PI, (d0 + d1) / 2 / radius);
-    ctx.save();
-    place(1 + (k - 1) * n.x * n.x, (k - 1) * n.x * n.y, (k - 1) * n.x * n.y, 1 + (k - 1) * n.y * n.y, n.x * s, n.y * s);
-    trace(ctx, band);
-    ctx.clip();
-    const turned = angle > Math.PI / 2;
-    paint(turned ? rear : front);
-    // shade by how steeply the paper is standing, with a soft glint just past the top of the curl
-    const dark = turned ? 0.02 + 0.2 * Math.max(0, 1 - (angle - Math.PI / 2) / 1.2) : 0.24 * Math.sin(angle) ** 2;
-    ctx.fillStyle = "rgba(19, 26, 43, " + dark.toFixed(3) + ")";
-    ctx.fill();
-    const light = turned ? 0.55 * Math.max(0, 1 - Math.abs(angle - 2.45) / 0.5) : 0;
-    if (light > 0) { ctx.fillStyle = "rgba(255, 255, 255, " + light.toFixed(3) + ")"; ctx.fill(); }
-    ctx.restore();
-  }
+// How one page of the stack looks `elapsed` ms after the first began to turn.
+export function pageAt(elapsed, index) {
+  const t = clamp((elapsed - index * GAP_MS) / PAGE_MS);
+  const away = smooth(0.55, 1, t);
+  return { t, fade: 1 - smooth(0.5, 0.78, t), shape: shapeAt(t), spin: -0.42 * away, shift: [30 * away, -4 * away + 22 * away * away] };
 }
 
-// the soft shadow a lifted page throws on the one beneath, just past the curl
-function underShadow(ctx, scale, width, height, fold, strength) {
-  if (strength <= 0) return;
-  const { n, origin, radius } = fold;
-  const at = (d) => ({ x: origin.x + n.x * d, y: origin.y + n.y * d });
-  const from = at(radius * 0.55), to = at(radius + 20);
-  ctx.save();
-  ctx.setTransform(scale, 0, 0, scale, scale * MARGIN.left, scale * MARGIN.top);
-  const beneath = cut(outline(width, height), (q) => (q.x - from.x) * n.x + (q.y - from.y) * n.y);
-  if (beneath.length > 2) {
-    trace(ctx, beneath);
-    ctx.clip();
-    const shade = ctx.createLinearGradient(from.x, from.y, to.x, to.y);
-    shade.addColorStop(0, "rgba(19, 26, 43, " + (0.3 * strength).toFixed(3) + ")");
-    shade.addColorStop(1, "rgba(19, 26, 43, 0)");
-    ctx.fillStyle = shade;
-    ctx.fillRect(0, 0, width, height);
-  }
-  ctx.restore();
-}
-
-// The loose end of a page does not stay flat. The sheet is redrawn in thin upright strips, each lifted or lowered along a wave that grows towards the free end
-// (left of `pivot`, the part still on the pad does not move), then lit on one side of each ripple and shaded on the other.
-function flex(target, source, scale, width, pivot, amount, phase) {
-  const { c, ctx } = target;
-  const length = width * 1.05 * scale;
-  const loose = (x) => clamp((pivot - x) / (width * scale * 0.9));
-  const angle = (x) => (x / length) * Math.PI * 2 + phase;
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.globalCompositeOperation = "source-over";
-  ctx.clearRect(0, 0, c.width, c.height);
-  const step = Math.max(2, Math.round(1.5 * scale));
-  const lift = (x) => Math.sin(angle(x)) * 11 * scale * amount * loose(x);
-  for (let x = 0; x < c.width; x += step) {
-    // each strip is tilted to run into the next, so the edges of the sheet stay smooth rather than stepping
-    const from = lift(x), tilt = (lift(x + step) - from) / step;
-    ctx.setTransform(1, tilt, 0, 1, 0, from - tilt * x);
-    ctx.drawImage(source, x, 0, step, source.height, x, 0, step + 0.6, source.height);
-  }
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.globalCompositeOperation = "source-atop";
-  const light = ctx.createLinearGradient(0, 0, c.width, 0);
-  for (let i = 0; i <= 32; i++) {
-    const x = (i / 32) * c.width;
-    const slope = Math.cos(angle(x)) * loose(x) * amount;
-    light.addColorStop(i / 32, slope > 0 ? "rgba(19, 26, 43, " + (0.24 * slope).toFixed(3) + ")" : "rgba(255, 255, 255, " + (-0.6 * slope).toFixed(3) + ")");
-  }
-  ctx.fillStyle = light;
-  ctx.fillRect(0, 0, c.width, c.height);
-  return c;
-}
-
-// Plays the pages of one calendar. Returns a function that stops it. `onDone` runs once the last page has gone.
-export function playPages(canvas, { pages, colour, start, onDone }) {
-  const ctx = canvas.getContext?.("2d");
-  if (!ctx) return () => {};
-  const width = canvas.offsetWidth - MARGIN.left - MARGIN.right;
-  const height = canvas.offsetHeight - MARGIN.top - MARGIN.bottom;
+// Plays the pages of one calendar inside `host`. Returns a function that stops it. `onDone` runs once the last page has gone.
+export function playPages(host, { pages, colour, start, onDone }) {
+  const width = host.offsetWidth - MARGIN.left - MARGIN.right;
+  const height = host.offsetHeight - MARGIN.top - MARGIN.bottom;
   if (width <= 0 || height <= 0) return () => {};
+  const canvas = document.createElement("canvas");
+  const gl = canvas.getContext?.("webgl", { premultipliedAlpha: true, antialias: true, stencil: true });
+  const made = gl && program(gl);
+  if (!made) { const skip = window.setTimeout(() => onDone?.(), 0); return () => window.clearTimeout(skip); }
   const scale = Math.min(4, Math.max(2, (window.devicePixelRatio || 1) * 1.5));
-  canvas.width = Math.round(canvas.offsetWidth * scale);
-  canvas.height = Math.round(canvas.offsetHeight * scale);
-  const layer = sheet(canvas.offsetWidth, canvas.offsetHeight, scale);
-  const rippled = sheet(canvas.offsetWidth, canvas.offsetHeight, scale);
-  let sheets = [];
-  const build = () => { sheets = pages.map(({ month, day }) => { const front = face(width, height, scale, month, day, colour); return { front, rear: back(width, height, scale, front) }; }); };
+  canvas.width = Math.round(host.offsetWidth * scale);
+  canvas.height = Math.round(host.offsetHeight * scale);
+  canvas.style.cssText = "display:block;width:100%;height:100%";
+  host.append(canvas);
 
+  gl.useProgram(made);
+  const uniform = Object.fromEntries(["size", "margin", "box", "shift", "spin", "shadow", "jitter", "fade", "face"].map((n) => [n, gl.getUniformLocation(made, n)]));
+  gl.uniform2f(uniform.size, width, height);
+  gl.uniform2f(uniform.margin, MARGIN.left, MARGIN.top);
+  gl.uniform2f(uniform.box, host.offsetWidth, host.offsetHeight);
+  const vertices = gl.createBuffer(), order = gl.createBuffer();
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, order);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, INDICES, gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER, vertices);
+  [["p", 3, 0], ["n", 3, 12], ["uv", 2, 24]].forEach(([name, count, offset]) => {
+    const where = gl.getAttribLocation(made, name);
+    gl.enableVertexAttribArray(where);
+    gl.vertexAttribPointer(where, count, gl.FLOAT, false, 32, offset);
+  });
+  gl.viewport(0, 0, canvas.width, canvas.height);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.depthFunc(gl.LEQUAL);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+
+  let textures = [];
+  const build = () => {
+    textures.forEach((t) => gl.deleteTexture(t));
+    textures = pages.map((page) => {
+      const texture = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, face(width, height, scale, page, colour));
+      for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+      return texture;
+    });
+  };
+
+  const data = mesh(width, height, shapeAt(0));
+  // many faint copies of the shadow, spread on a spiral, make one soft edge
+  const JITTER = Array.from({ length: 30 }, (_, i) => [Math.cos(i * 2.4) * Math.sqrt((i + 0.5) / 30), Math.sin(i * 2.4) * Math.sqrt((i + 0.5) / 30)]);
   const draw = (elapsed) => {
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    let waiting = false;
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
     // bottom page first, so each page lies over the ones beneath it
     for (let i = pages.length - 1; i >= 0; i--) {
-      const t = clamp((elapsed - i * GAP_MS) / PAGE_MS);
-      if (t >= 1) continue;
-      // pages under the next one still lying flat cannot be seen
-      if (t === 0) { if (waiting) continue; if (i > 0 && elapsed - (i - 1) * GAP_MS <= 0) continue; waiting = true; }
-      layer.ctx.setTransform(1, 0, 0, 1, 0, 0);
-      layer.ctx.clearRect(0, 0, layer.c.width, layer.c.height);
-      const fold = t > 0 && foldAt(t, width, height);
-      if (fold) drawTurn(layer.ctx, scale, width, height, fold, sheets[i].front, sheets[i].rear);
-      else { layer.ctx.setTransform(scale, 0, 0, scale, scale * MARGIN.left, scale * MARGIN.top); layer.ctx.drawImage(sheets[i].front, 0, 0, width, height); }
-      const gone = smooth(0.54, 0.92, t);
-      const bend = smooth(0.24, 0.55, t);
-      const lift = smooth(0.4, 0.8, t);
-      // once over, the sheet comes away: it drops faster as it goes, swaying and flexing
-      const fall = smooth(0.55, 1, t) ** 1.6;
-      const sway = Math.sin(fall * 6.5) * fall;
-      if (fold) underShadow(ctx, scale, width, height, fold, smooth(0.04, 0.22, t) * (1 - smooth(0.5, 0.8, t)));
-      ctx.save();
-      ctx.globalAlpha = 1 - gone;
-      ctx.shadowColor = "rgba(19, 26, 43, " + (0.3 * smooth(0, 0.2, t)).toFixed(3) + ")";
-      ctx.shadowBlur = 7 * scale;
-      ctx.shadowOffsetY = 3 * scale;
-      const px = scale * (MARGIN.left + width * 0.3), py = scale * MARGIN.top;
-      ctx.translate(px + (4 * lift + 6 * fall + 7 * sway) * scale, py + (8 * lift + 40 * fall) * scale);
-      ctx.rotate(-0.04 * lift - 0.3 * fall + 0.07 * sway);
-      ctx.transform(1 - 0.14 * Math.abs(sway), 0, 0.12 * sway, 1, 0, 0);
-      const page = bend > 0 ? flex(rippled, layer.c, scale, width, (MARGIN.left + width * 0.75) * scale, bend, t * 10) : layer.c;
-      ctx.drawImage(page, -px, -py);
-      ctx.restore();
+      const page = pageAt(elapsed, i);
+      // gone, or hidden under a page that has not started to move
+      if (page.t >= 1 || (i > 0 && page.t === 0 && elapsed - (i - 1) * GAP_MS <= 0)) continue;
+      gl.bindTexture(gl.TEXTURE_2D, textures[i]);
+      gl.bufferData(gl.ARRAY_BUFFER, mesh(width, height, page.shape, data), gl.DYNAMIC_DRAW);
+      gl.uniform2f(uniform.shift, ...page.shift);
+      gl.uniform1f(uniform.spin, page.spin);
+      gl.uniform1f(uniform.fade, page.fade);
+      if (page.t > 0) {
+        gl.disable(gl.DEPTH_TEST);
+        gl.enable(gl.STENCIL_TEST);
+        gl.uniform1f(uniform.shadow, 0.012);
+        for (const [x, y] of JITTER) {
+          // the stencil keeps a folded sheet from shading the same spot twice
+          gl.clear(gl.STENCIL_BUFFER_BIT);
+          gl.stencilFunc(gl.EQUAL, 0, 255);
+          gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR);
+          gl.uniform2f(uniform.jitter, x, y);
+          gl.drawElements(gl.TRIANGLES, INDICES.length, gl.UNSIGNED_SHORT, 0);
+        }
+        gl.disable(gl.STENCIL_TEST);
+      }
+      gl.enable(gl.DEPTH_TEST);
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+      gl.uniform1f(uniform.shadow, 0);
+      gl.drawElements(gl.TRIANGLES, INDICES.length, gl.UNSIGNED_SHORT, 0);
     }
   };
 
@@ -275,7 +289,13 @@ export function playPages(canvas, { pages, colour, start, onDone }) {
   build();
   draw(0);
   // drawn again if the page's own typeface arrives after the first frame
-  document.fonts?.load('800 38px "Public Sans"').then(() => { if (!stopped && !began) { build(); draw(0); } }).catch(() => {});
+  document.fonts?.load('800 36px "Public Sans"').then(() => { if (!stopped && !began) { build(); draw(0); } }).catch(() => {});
   if (start !== null) timer = window.setTimeout(() => { frame = requestAnimationFrame(tick); }, start);
-  return () => { stopped = true; window.clearTimeout(timer); cancelAnimationFrame(frame); };
+  return () => {
+    stopped = true;
+    window.clearTimeout(timer);
+    cancelAnimationFrame(frame);
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    canvas.remove();
+  };
 }

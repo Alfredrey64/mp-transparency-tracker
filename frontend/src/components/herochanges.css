@@ -3,7 +3,10 @@
 .hc { border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.16); background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04)); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28); }
 .hc-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; padding: 12px 12px 10px 16px; }
 .hc-head h2 { display: flex; align-items: center; gap: 10px; margin: 0; font: 700 21px/1.2 "Figures", "Newsreader", Georgia, serif; color: #fff; }
-.hc-head h2 i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #FFC53D; animation: hc-pulse 2.4s ease-out infinite; }
+/* the dot sits level with the middle of the capitals, which in this typeface is above the middle of the line. Its pulse is a ring that grows from behind it, which the screen
+   can move without repainting */
+.hc-head h2 i { flex: none; position: relative; top: -2px; width: 9px; height: 9px; border-radius: 50%; background: #FFC53D; }
+.hc-head h2 i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #FFC53D; opacity: 0; animation: hc-pulse 2.4s ease-out infinite; }
 .hc-head a { padding: 6px 13px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.22); font: 700 12.5px/1.3 "Public Sans", system-ui, sans-serif; color: #fff; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease; }
 .hc-head a:hover { background: #fff; color: #0A1424; }
 .hc ul { list-style: none; margin: 0; padding: 0 10px 10px; display: grid; gap: 8px; }
@@ -12,7 +15,7 @@
 .hc-row:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 /* the calendar the boxes use, at two thirds the size */
 .hc-cal { flex: none; zoom: 0.68; }
-.hc-cal .soon-pad { display: block; width: 86px; margin: 4px 0; }
+.hc-cal .soon-pad { display: block; width: 86px; margin: 5px 0 6px; }
 .hc-words { flex: 1; display: grid; gap: 3px; min-width: 0; }
 .hc-topic { font: 700 12px/1.3 "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--t) 38%, #fff); }
 .hc-words > b { font: 700 15.5px/1.3 "Public Sans", system-ui, sans-serif; text-wrap: balance; }
@@ -23,5 +26,5 @@
 .hc-count b { font: 800 23px/1 "Public Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums lining-nums; }
 .hc-count small { font: 600 11px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-on-navy-soft); }
 .hc-count[data-word] b { font-size: 12.5px; }
-@keyframes hc-pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 197, 61, 0.6); } 70%, 100% { box-shadow: 0 0 0 9px rgba(255, 197, 61, 0); } }
-@media (prefers-reduced-motion: reduce) { .hc-row { transition: none; } .hc-head h2 i { animation: none; } }
+@keyframes hc-pulse { 0% { opacity: 0.6; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(3); } }
+@media (prefers-reduced-motion: reduce) { .hc-row { transition: none; } .hc-head h2 i::after { animation: none; } }
