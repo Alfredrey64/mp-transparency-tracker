@@ -614,7 +614,6 @@
   .vv-hero::after { animation: vvDrift 18s ease-in-out -6s infinite alternate-reverse; }
   [data-go="1"].vv-hero .vv-badge { animation: vvBob 4.2s ease-in-out calc(var(--i) * 0.35s + 1.6s) infinite alternate; }
 }
-@keyframes vvMarch { to { background-position: 17px 0; } }
 @keyframes vvDrift { to { transform: translate(40px, 30px); } }
 @keyframes vvBob { to { translate: 0 -4px; } }
 @media (max-width: 760px) {
@@ -632,7 +631,7 @@
   .vv-figs li:first-child { padding-top: 4px; border-top: 0; }
   .vv-figs li:last-child { padding-bottom: 0; }
 }
-@keyframes vvMarchDown { to { background-position: 0 17px; } }
+@keyframes vvMarchDown { to { transform: translateY(14px); } }
 
 /* Chapters on the bold pages: a solid band of colour with the part number large and faint behind the title. */
 .st[data-look="vivid"] .st-chapter > header { position: relative; align-items: center; gap: 4px clamp(12px, 2vw, 22px); margin-bottom: 18px; padding: clamp(16px, 2.6vw, 24px) clamp(18px, 3vw, 30px); border-radius: 24px; color: #fff; overflow: hidden;
@@ -821,7 +820,7 @@
 .vv-link i { background: rgba(255, 255, 255, 0.16); }
 .vv-link i::before { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0 5px, transparent 5px 14px); background-size: 14px 100%; }
 .vv-link::after { width: 9px; height: 9px; top: -3.5px; border-width: 2px; border-radius: 1px; }
-@keyframes vvMarch { to { background-position: 14px 0; } }
+@keyframes vvMarch { to { transform: translateX(14px); } }
 .vv-figs b { font-weight: 600; }
 /* Parts: a plain heading with a coloured edge and a numeral, on paper. */
 .st[data-look="vivid"] .st-chapter > header { padding: clamp(14px, 2.2vw, 20px) clamp(16px, 2.6vw, 26px); border-radius: 18px; color: var(--c-ink); background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-left: 5px solid var(--tc); box-shadow: var(--shadow-1); }
@@ -1198,7 +1197,8 @@
 .vv-stop b { color: var(--c-ink); }
 .vv-stop small { color: var(--c-ink-soft); }
 .vv-link i { background: color-mix(in srgb, var(--c-ink-soft) 22%, transparent); }
-.vv-link i::before { background: repeating-linear-gradient(90deg, var(--c-ink-soft) 0 5px, transparent 5px 14px); background-size: 14px 100%; }
+/* one dash longer than the line, so it can slide along without repainting */
+.vv-link i::before { inset: 0 0 0 -14px; background: repeating-linear-gradient(90deg, var(--c-ink-soft) 0 5px, transparent 5px 14px); background-size: 14px 100%; }
 .vv-link::after { background: var(--c-ink-soft); }
 .vv-figs { border-top-color: var(--c-hairline); }
 .vv-figs li { border-left-color: var(--c-hairline); }
@@ -1206,7 +1206,7 @@
 .vv-figs li > span { color: var(--c-ink); }
 .vv-figs em { color: var(--c-ink-soft); }
 @media (max-width: 760px) {
-  .vv-link i::before { background: repeating-linear-gradient(180deg, var(--c-ink-soft) 0 5px, transparent 5px 14px); background-size: 100% 14px; }
+  .vv-link i::before { inset: -14px 0 0 0; background: repeating-linear-gradient(180deg, var(--c-ink-soft) 0 5px, transparent 5px 14px); background-size: 100% 14px; }
   .vv-figs li { border-top-color: var(--c-hairline); }
 }
 
@@ -1690,7 +1690,7 @@ html[data-calm] .st-rich li, html[data-calm] .st-rich .st-card-icon { transition
 
 :where([data-theme="dark"]) .st-firm span { color: color-mix(in srgb, #3F5F85 45%, var(--c-ink)); }
 /* Dark theme: these fills turn pale or the accent is light, so white text on them is dark ink / the fill is deepened. */
-[data-theme="dark"] .na-case-badge, [data-theme="dark"] .na-split span, [data-theme="dark"] .na-pill { color: var(--c-paper); }
+[data-theme="dark"] .na-case-badge, [data-theme="dark"] .na-split span { color: var(--c-paper); }
 [data-theme="dark"] .st-n { background: color-mix(in srgb, var(--tc) 72%, #000); }
 
 /* The rules: a drawing across the head of each card, with the rule's icon sitting on its lower edge. */

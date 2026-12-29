@@ -509,7 +509,6 @@ dialog[open]::backdrop { animation: fade-in 0.15s ease both; }
 @keyframes seg-line { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
 @keyframes seg-pop { 0% { transform: scale(0.96); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .seg-btn[aria-selected="true"], .seg-btn[aria-pressed="true"], .seg-btn[aria-selected="true"]::before, .seg-btn[aria-pressed="true"]::before { animation: none; } }
-.seg-sm { flex-wrap: nowrap; }
 .seg-fit { display: inline-flex; }
 .tab-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 /* On a phone the toggles become an even grid, and an odd one out spans the full row, so no row ends on a stray button. */
@@ -543,7 +542,6 @@ dialog[open]::backdrop { animation: fade-in 0.15s ease both; }
   .chipgrid.chip-3 > button:last-of-type:nth-of-type(odd) { grid-column: auto; }
   .chipgrid.chip-3 > button:last-of-type:nth-of-type(3n + 1) { grid-column: 1 / -1; }
 }
-.seg-sm .seg-btn { min-height: 40px; padding: 0 14px; font-size: 14px; }
 
 /* ---- Home --------------------------------------------------------------------------------------------------------------------------------------- */
 .home-hero { position: relative; background: var(--c-navy); color: #fff; overflow: hidden; }

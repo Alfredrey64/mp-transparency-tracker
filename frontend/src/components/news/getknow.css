@@ -12,11 +12,7 @@
 .gk-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; align-items: stretch; }
 .gk h4 { display: flex; align-items: center; gap: 8px; margin: 0; font: 700 14px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .gk-sec { padding: 14px 16px 16px; border-radius: 16px; background: color-mix(in srgb, var(--gk) 5%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--gk) 20%, var(--c-hairline)); }
-.gk-people, .gk-owners { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
-.gk-people li { display: flex; align-items: center; gap: 12px; }
-.gk-people li > span { display: grid; gap: 2px; min-width: 0; }
-.gk-people b { font: 700 16px/1.25 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
-.gk-people li > span span { font: 500 13px/1.35 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.gk-owners { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
 .gk-hint { margin: 10px 0 0; font: 400 12.5px/1.45 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .gk-mark[data-face] { padding: 4px; border-radius: 50%; }
 .gk .gk-mark[data-face] > * { max-width: none; }

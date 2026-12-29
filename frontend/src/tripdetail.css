@@ -28,7 +28,6 @@
 /* The card on a minister's profile. */
 .mtb-intro { margin: 0 0 14px; font: 400 14.5px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .mtb-intro b { color: var(--c-ink); }
-.mtb-list { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
 .mtb-trip { border: 1px solid var(--c-hairline); border-top: 4px solid #E0367A; border-radius: 16px; padding: 16px 16px 14px; background: var(--c-paper-card); display: grid; gap: 12px; }
 .mtb-head { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 4px 14px; align-items: start; }
 .mtb-day { font: 800 30px/1 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); font-variant-numeric: lining-nums; }

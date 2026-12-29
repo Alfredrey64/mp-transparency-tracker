@@ -23,12 +23,15 @@ Each collector sits with its own rules and tests. File names are unique across t
 | `donors/` | party donations, matching donor names, donor industries, charities |
 | `people/` | MPs, peers, office holders, party leaders, portraits, careers, news, activity |
 | `parliament/` | committees, standards, petitions, questions, calendar, consultations, audit reports |
+| `news/` | who controls each news publisher, from the company register |
 | `constituencies/` | seats, election results, councils, deprivation, local jobs |
 | `statistics/` | national and area figures: ONS, NHS, crime, roads, house prices, pay |
 | `checks/` | what compares saved data with its source and reports what failed |
 | `shared/` | readers and helpers used by several folders |
 
 Always run a script from the top of the repository, for example `node pipeline/bills/fetch-bills.js`: that is where `.env` and the data folders are found. `npm run from-here` collects the datasets GitHub cannot reach.
+
+Some scripts are run by hand, when their subject changes, and no timetable calls them: the maps (`constituencies/build-*-map.js`, `fetch-seat-hexes.js`), past elections (`fetch-election-history.js`, `frontend/scripts/build-election-leaders.mjs` and `build-devolved-election-leaders.mjs`) and `frontend/scripts/check-links.mjs`. Keep them.
 
 ## The timetable
 
@@ -54,6 +57,8 @@ Always run a script from the top of the repository, for example `node pipeline/b
 | Sections, diagrams and pictures used by pages | `components/story/` |
 | Logic with no screen (dates, matching, sorting) | `lib/` |
 | Saved data and hand-written wording | `data/` |
+| The In the news page | `components/news/`; its long profiles are `data/newsDossiers/`, its ownership `data/outlet*.js`, the register chain `lib/companyChain.js` |
+| The front page calendar pages that turn | `lib/pagePeel.js` (the sheet), `components/CalendarPad.jsx` (the pad) |
 | Styles | one `.css` file per area, next to these; `index.css` and `chrome.css` are site-wide |
 | Offline copy and first paint | `public/sw.js`, `public/early.js`, `index.html` |
 
@@ -67,6 +72,7 @@ Change these with care: each fixes a jump or flash that was seen.
 - `lib/useDialog.js` and `lib/useExit.js`: every pop-up traps the keyboard, locks scrolling and eases out the same way. Use both for a new one.
 - `components/Collapse.jsx`, `components/FoldList.jsx`: opening and closing long content.
 - `lib/chunkReload.js`: reloads an old tab only when a newer version has really been published.
+- An animation that never ends should move only `transform` or `opacity`; a changing shadow or background repaints the screen every frame.
 
 ## Checks
 

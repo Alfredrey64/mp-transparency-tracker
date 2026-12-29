@@ -2,13 +2,6 @@
 
 /* ---- Routes: pick a service, see the pipe ---- */
 .ffl { margin: 0 0 18px; padding: 18px clamp(10px, 2vw, 22px) 14px; border-radius: 22px; border: 1px solid var(--c-hairline); background: linear-gradient(165deg, color-mix(in srgb, var(--rc) 7%, var(--c-paper-card)), var(--c-paper-card) 60%); box-shadow: var(--shadow-1); }
-.ffl-pick { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 0 18px; }
-.ffl-pick button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 8px; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--tc) 35%, var(--c-hairline)); background: var(--c-paper-card); font: 700 14px/1.2 "Public Sans", system-ui, sans-serif; color: var(--c-ink); cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-out); }
-.ffl-pick button:hover { border-color: var(--tc); transform: translateY(-1px); }
-.ffl-pick button[aria-pressed="true"] { background: var(--tc); border-color: var(--tc); color: #fff; }
-.ffl-pick button:focus-visible { outline: 3px solid var(--c-brand); outline-offset: 2px; }
-.ffl-pick-ico { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--tc) 14%, var(--c-paper-card)); color: var(--tc); }
-.ffl-pick button[aria-pressed="true"] .ffl-pick-ico { background: rgba(255, 255, 255, 0.22); color: #fff; }
 
 .ffl-pipe { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 30px; }
 .ffl-stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 16px 18px; text-align: center; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--rc) 30%, var(--c-hairline)); border-top: 5px solid var(--rc); background: var(--c-paper-card); animation: mfIn 0.5s var(--ease-out) both; animation-delay: calc(var(--i) * 110ms); }
@@ -96,7 +89,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ffl-stage, .ffl-split span, .ffl-pair i, .ffl[data-go="1"] .ffl-pipe-link i { animation: none !important; }
-  .ffl-pick button, .ffl-need button, .ffl-bar-track i { transition: none; }
+  .ffl-need button, .ffl-bar-track i { transition: none; }
 }
 
 /* ---- The launcher: one tile for each service, and a picture that follows the choice ---- */
@@ -142,7 +135,6 @@
 @keyframes fflPulse { 50% { transform: scale(1.3); opacity: 0.8; } }
 .ffl[data-go="1"] .m-bob { animation: fflBob 1.4s ease-in-out infinite; animation-delay: var(--d); }
 @keyframes fflBob { 50% { transform: translateY(-6px); } }
-.ffl[data-go="1"] .m-drop { animation: fflDrop 2s ease-in infinite; animation-delay: var(--d); }
 @keyframes fflDrop { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 70% { transform: translateY(46px); opacity: 1; } 100% { transform: translateY(54px); opacity: 0; } }
 .m-light.a { fill: #D6362F; } .m-light.b { fill: #2B5BD6; }
 .ffl[data-go="1"] .m-light { animation: fflFlash 0.8s steps(1) infinite; }
@@ -210,7 +202,7 @@
 .ffc-limit-sum { margin: 12px 0 0; font: 400 14px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 
 @media (prefers-reduced-motion: reduce) {
-  .ffl-tiles button, .ffl-tile-bar u, .ffl-hero, .ffc-bar i, .ffc-sb span, .ffc-rate-bars span, .ffc-coins i, .m-beat, .m-pulse, .m-bob, .m-drop, .m-light, .m-lane, .m-car, .m-ring { animation: none !important; }
+  .ffl-tiles button, .ffl-tile-bar u, .ffl-hero, .ffc-bar i, .ffc-sb span, .ffc-rate-bars span, .ffc-coins i, .m-beat, .m-pulse, .m-bob, .m-light, .m-lane, .m-car, .m-ring { animation: none !important; }
   .m-beat { stroke-dashoffset: 0; } .m-ring { opacity: 0.3; transform: none; }
   .ffl-tiles button { transition: none; }
 }
