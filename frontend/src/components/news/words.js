@@ -10,10 +10,10 @@ export const MARK_FILE = { c4: "channel4" };
 
 // The outlets by kind, as the row of logos is set out. Every outlet read is in exactly one.
 export const GROUPS = [
-  { key: "broadcast", label: "Broadcasters", note: "Bound by law to be impartial", colour: "#2F80ED", keys: ["bbc", "sky", "gbnews", "c4", "stv"] },
-  { key: "papers", label: "Newspapers and news sites", note: "Free to take sides", colour: "#1F7A4D", keys: ["guardian", "independent", "mirror", "express", "sun", "mail", "metro", "inews", "standard", "cityam", "ft", "record", "scotsman", "herald", "national", "newsletter", "beltel", "walesonline", "nationcymru", "statesman", "byline"] },
-  { key: "specialist", label: "Politics specialists and fact-checkers", note: "Westminster news and checking", colour: "#7A5AF0", keys: ["politicshome", "politicscouk", "fullfact", "ifg", "conversation"] },
-  { key: "party", label: "Party and opinion sites", note: "Openly on a side", colour: "#C2611C", keys: ["conhome", "libdemvoice", "guido", "novara", "lff"] },
+  { key: "broadcast", label: "Broadcasters", short: "Broadcasters", say: "TV and radio. By law their news must be duly impartial.", note: "Bound by law to be impartial", colour: "#2F80ED", keys: ["bbc", "sky", "gbnews", "c4", "stv"] },
+  { key: "papers", label: "Newspapers and news sites", short: "Newspapers", say: "Allowed to back a party and argue a side.", note: "Free to take sides", colour: "#1F7A4D", keys: ["guardian", "independent", "mirror", "express", "sun", "mail", "metro", "inews", "standard", "cityam", "ft", "record", "scotsman", "herald", "national", "newsletter", "beltel", "walesonline", "nationcymru", "statesman", "byline"] },
+  { key: "specialist", label: "Politics specialists and fact-checkers", short: "Specialists", say: "Follow Westminster closely, explain it or check claims.", note: "Westminster news and checking", colour: "#7A5AF0", keys: ["politicshome", "politicscouk", "fullfact", "ifg", "conversation"] },
+  { key: "party", label: "Party and opinion sites", short: "Party sites", say: "Say openly whose side they are on.", note: "Openly on a side", colour: "#C2611C", keys: ["conhome", "libdemvoice", "guido", "novara", "lff"] },
 ];
 
 export function ago(at, now = Date.now()) {

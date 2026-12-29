@@ -14,6 +14,7 @@ import Directory from "./Directory";
 import { everyone, placeOf } from "./people";
 import { preloadDossiers } from "../../lib/newsDossiers";
 import CloseX from "../CloseX";
+import { useGrow } from "../../lib/useGrow";
 import "./owners.css";
 
 const colourOf = (owner) => OWNER_KINDS[OWNERS[owner].kind].colour;
@@ -55,6 +56,45 @@ function Ribbons({ map, onOpen }) {
   );
 }
 
+// One wall of faces at a time, two rows of it until the rest are asked for.
+function Crew({ today, onOpen }) {
+  const [tab, setTab] = useState(0);
+  const [all, setAll] = useState(false);
+  const lists = useMemo(() => {
+    const people = everyone(today);
+    const face = (person) => ({ key: person.name, name: person.name, line: `${person.role}, ${placeOf(person)}`, view: { person }, colour: person.owners.length ? colourOf(person.owners[0]) : GROUPS.find((g) => g.keys.includes(person.outlets[0]))?.colour });
+    return [
+      { title: "Running the newsrooms", items: people.filter((p) => p.outlets.length > 0).map(face) },
+      { title: "The owners", items: Object.entries(OWNERS).filter(([id]) => titlesOf(id).length).map(([id, o]) => ({ key: id, id, name: o.name, line: o.line, view: { owner: id }, colour: colourOf(id) })) },
+      { title: "Leading the owning companies", items: people.filter((p) => !p.outlets.length).map(face) },
+    ];
+  }, [today]);
+  const { items } = lists[tab];
+  const shown = all ? items : items.slice(0, 12);
+  const grow = useGrow(`${tab}${all}`);
+  return (
+    <div className="ow-crew">
+      <div className="ow-tabs" role="group" aria-label="Which people">
+        {lists.map((l, i) => <button key={l.title} type="button" aria-pressed={i === tab} onClick={() => { setTab(i); setAll(false); }}>{l.title} <em>{l.items.length}</em></button>)}
+      </div>
+      <div ref={grow} style={{ display: "flow-root" }}>
+        <ul className="ow-people" key={tab}>
+          {shown.map((x, i) => (
+            <li key={x.key} style={{ "--i": i % 12 }}>
+              <button type="button" aria-haspopup="dialog" style={{ "--oc": x.colour }} onClick={(e) => onOpen(x.view, e.currentTarget)}>
+                <span className="ow-ring">{x.id ? <OwnerMark id={x.id} size={68} /> : <Face name={x.name} size={68} />}</span>
+                <b>{x.name}</b>
+                <small>{x.line}</small>
+              </button>
+            </li>
+          ))}
+        </ul>
+        {items.length > shown.length && <button type="button" className="ow-allbtn" onClick={() => setAll(true)}>Show all {items.length}</button>}
+      </div>
+    </div>
+  );
+}
+
 function Box({ view, onOpen, onClose }) {
   const ref = useRef(null);
   useEffect(() => { if (!ref.current) return; if (!ref.current.open) ref.current.showModal(); ref.current.scrollTop = 0; }, [view]);
@@ -83,54 +123,31 @@ export default function Owners() {
   return (
     <div className="ow">
       <section className="ow-card" aria-labelledby="ow-shared">
-        <h2 id="ow-shared">A few owners, many titles</h2>
-        <p>{shared.size} owners have a stake in more than one of the {Object.keys(STAKES).length} outlets read here. With those who share a title with them, they account for {map.keys.length}. Press any name to find out who or what it is.</p>
+        <p className="ow-badge">An example, not the whole picture</p>
+        <h2 id="ow-shared">A few owners have many titles</h2>
+        <p>Read it from left to right: an owner, then the news titles it has a stake in. It shows only the {shared.size} owners with more than one, covering {map.keys.length} of the {Object.keys(STAKES).length} outlets read here. All the others are under “Look up any outlet” below.</p>
         <Ribbons map={map} onOpen={open} />
-        <dl className="ow-split" aria-label="Titles owned in shares">
-          {map.keys.filter((k) => STAKES[k].some(([, share]) => share)).map((k) => (
-            <div key={k}>
-              <dt>{NAMES[k]}</dt>
-              {[...STAKES[k]].sort((a, b) => b[1] - a[1]).map(([owner, share]) => <dd key={owner} style={{ "--oc": colourOf(owner) }}><b>{share}%</b> {OWNERS[owner].short ?? OWNERS[owner].name}</dd>)}
-            </div>
-          ))}
-        </dl>
+        <details className="ow-shares">
+          <summary>Who holds what share of the titles owned jointly</summary>
+          <dl className="ow-split">
+            {map.keys.filter((k) => STAKES[k].some(([, share]) => share)).map((k) => (
+              <div key={k}>
+                <dt>{NAMES[k]}</dt>
+                {[...STAKES[k]].sort((a, b) => b[1] - a[1]).map(([owner, share]) => <dd key={owner} style={{ "--oc": colourOf(owner) }}><b>{share}%</b> {OWNERS[owner].short ?? OWNERS[owner].name}</dd>)}
+              </div>
+            ))}
+          </dl>
+        </details>
       </section>
       <section aria-labelledby="ow-all">
-        <h2 id="ow-all">Every outlet: who owns it and who runs it</h2>
-        <p className="ow-lead">Pick a kind of outlet, then a logo, to see who owns it and who runs it. Press any name for its story.</p>
+        <h2 id="ow-all">Look up any outlet</h2>
+        <p className="ow-lead">Choose a logo to see who owns it and who runs it. There are four sorts of owner:</p>
         <Directory today={today} onOpen={open} />
       </section>
-      <section aria-labelledby="ow-owners">
-        <h2 id="ow-owners">Meet the owners</h2>
-        <ul className="ow-people">
-          {Object.entries(OWNERS).filter(([id]) => titlesOf(id).length).map(([id, o]) => (
-            <li key={id}>
-              <button type="button" aria-haspopup="dialog" style={{ "--oc": colourOf(id) }} onClick={(e) => open({ owner: id }, e.currentTarget)}>
-                <OwnerMark id={id} size={54} />
-                <span><b>{o.name}</b><small>{o.line}</small></span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </section>
       <section aria-labelledby="ow-who">
-        <h2 id="ow-who">Meet the people in charge</h2>
-        <p className="ow-lead">Press anyone to read about their career.</p>
-        {[["Running the newsrooms", (x) => x.outlets.length > 0], ["Behind the owners", (x) => !x.outlets.length]].map(([title, which]) => (
-          <div key={title} className="ow-crew">
-            <h3>{title}</h3>
-            <ul className="ow-people">
-              {everyone(today).filter(which).map((person) => (
-                <li key={person.name}>
-                  <button type="button" aria-haspopup="dialog" style={{ "--oc": person.owners.length ? colourOf(person.owners[0]) : GROUPS.find((g) => g.keys.includes(person.outlets[0]))?.colour }} onClick={(e) => open({ person }, e.currentTarget)}>
-                    <Face name={person.name} size={60} />
-                    <span><b>{person.name}</b><small>{person.role}, {placeOf(person)}</small></span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <h2 id="ow-who">The people behind the news</h2>
+        <p className="ow-lead">Press a face to read who they are and what they did before.</p>
+        <Crew today={today} onOpen={open} />
       </section>
       <p className="ow-note">Shares are shown where a source gave one. Checked {day(PROFILES_CHECKED)}; sources and photo credits are in each box. People and owners change, so check before quoting.</p>
       {view && <Box view={view} onOpen={open} onClose={close} />}

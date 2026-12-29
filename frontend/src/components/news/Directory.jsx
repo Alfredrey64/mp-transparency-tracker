@@ -75,30 +75,31 @@ export default function Directory({ today, onOpen }) {
   const grow = useGrow(group); // five tiles or twenty-one: the page below glides rather than jumps
   return (
     <div className="od">
+      <ul className="od-kinds" aria-label="Kinds of owner">
+        {Object.entries(OWNER_KINDS).map(([kind, meta]) => (
+          <li key={kind} style={{ "--oc": meta.colour }}>
+            <em>{Object.values(STAKES).filter((stakes) => stakes.some(([id]) => OWNERS[id].kind === kind)).length} <span>outlets</span></em>
+            <b>{meta.label}</b>
+            <small>{meta.say}</small>
+          </li>
+        ))}
+      </ul>
       <div className="od-menu" role="group" aria-label="Kinds of outlet">
         {GROUPS.map((x) => (
           <button key={x.key} type="button" aria-pressed={x.key === group} style={{ "--gc": x.colour }} onClick={() => setGroup(x.key)}>
-            <span className="od-menu-top">
-              <i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d={ICONS[x.key]} /></svg></i>
-              <span className="od-fan" aria-hidden="true">{x.keys.slice(0, 4).map((k, i) => <span key={k} style={{ "--i": i }}><OutletMark source={k} size={26} /></span>)}</span>
-            </span>
-            <b>{x.label}</b>
-            <small>{x.note}</small>
-            <em>{x.keys.length} outlets</em>
+            <i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d={ICONS[x.key]} /></svg></i>
+            <b>{x.short}</b>
+            <em>{x.keys.length}</em>
           </button>
         ))}
       </div>
-      <ul className="ow-key" aria-label="Kinds of owner">
-        {Object.entries(OWNER_KINDS).map(([kind, meta]) => <li key={kind} style={{ "--oc": meta.colour }}>{meta.label}</li>)}
-      </ul>
       <div className="od-board" ref={grow}>
-        <ul className="od-tiles" key={group} aria-label={g.label}>
+        <ul className="od-tiles" key={group} aria-label={g.label} data-few={g.keys.length <= 6 ? "1" : undefined}>
           {g.keys.map((k, i) => (
             <li key={k} style={{ "--i": i }}>
               <button type="button" className="ow-outlet" aria-pressed={k === source} style={{ "--oc": colourOf(STAKES[k][0][0]) }} onClick={() => setChosen((c) => ({ ...c, [group]: k }))}>
                 <OutletMark source={k} size={48} />
                 <b>{SHORT[k]}</b>
-                <small>{STAKES[k].map(([id]) => shortOwner(id)).join(", ")}</small>
               </button>
             </li>
           ))}

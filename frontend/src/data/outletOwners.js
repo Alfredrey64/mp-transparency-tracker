@@ -5,10 +5,10 @@
 const wiki = (title) => ({ name: `Wikipedia: ${title.replace(/_/g, " ")}`, url: `https://en.wikipedia.org/wiki/${encodeURI(title)}` });
 
 export const OWNER_KINDS = {
-  company: { label: "Companies", one: "Company", colour: "#2F80ED" },
-  person: { label: "Individuals and groups of people", one: "Individual", colour: "#C2611C" },
-  public: { label: "Publicly owned", one: "Publicly owned", colour: "#1F7A4D" },
-  trust: { label: "Trusts, charities and non-profits", one: "Not run for owners’ profit", colour: "#7A5AF0" },
+  company: { label: "Companies", one: "Company", say: "A business, run to make money", colour: "#2F80ED" },
+  person: { label: "Individuals and groups of people", one: "Individual", say: "A wealthy person, or a small group", colour: "#C2611C" },
+  public: { label: "Publicly owned", one: "Publicly owned", say: "Belongs to the public or the state", colour: "#1F7A4D" },
+  trust: { label: "Trusts, charities and non-profits", one: "Not run for owners’ profit", say: "No owner takes a profit from it", colour: "#7A5AF0" },
 };
 
 export const OWNERS = {

@@ -3,7 +3,7 @@
 import { STANCE } from "./newsStance";
 
 // the small words every sentence has, which say nothing about how a story is told
-const SMALL = new Set("a an and are as at be been but by can could did do does for from had has have he her his how i if in into is it its just may might more most no not of off on one or our out over own say said says she so than that the their them then there these they this to up us was we were what when where which while who why will with would you your after about amid again all also any back before being both down during each few first get gets got last make makes new now only other same some still such too two under until very".split(" "));
+const SMALL = new Set("a an and are as at be been but by can could did do does for from had has have he her his how i if in into is it its just may might more most no not of off on one or our out over own say said says she so than that the their them then there these they this to up us was we were what when where which while who why will with would you your after about amid again all also any back before being both down during each few first get gets got last make makes new now only other same some still such too two under until very against cannot cant can’t wont won’t live latest".split(" "));
 
 // one form for a word however it is written: "Fares", "fare’s" and "fare" count as the same
 export const keyOf = (word) => {
@@ -36,6 +36,35 @@ export function compareWords(items) {
     common: [...used.values()].filter((u) => u.n >= half).sort((a, b) => b.n - a.n || a.word.localeCompare(b.word)).slice(0, 6),
     items: items.map((item) => ({ ...item, parts: item.title.split(/(\s+)/).filter(Boolean).map((text) => ({ text, kind: /^\s+$/.test(text) ? null : kind(keyOf(text)) })) })),
   };
+}
+
+// the runs of words only one headline used, as phrases: "Donald Trump" rather than "Donald" and "Trump"
+export function onlyPhrases(parts) {
+  const phrases = [];
+  let open = [];
+  const close = () => {
+    const phrase = open.join(" ").replace(/^[^\p{L}\p{N}£]+|[^\p{L}\p{N}%]+$/gu, "");
+    if (phrase) phrases.push(phrase);
+    open = [];
+  };
+  for (const part of parts) {
+    if (/^\s+$/.test(part.text)) continue;
+    if (part.kind !== "only") { close(); continue; }
+    open.push(part.text);
+    if (/[,:;.!?]["’'”]?$/.test(part.text)) close(); // a stop ends a phrase
+  }
+  close();
+  return [...new Set(phrases)];
+}
+
+// headlines that are the same word for word, whatever their punctuation, gathered together in the order they first appear
+export function sameHeadlines(items) {
+  const by = new Map();
+  for (const item of items) {
+    const key = item.title.toLowerCase().replace(/[^a-z0-9£%]+/g, " ").trim();
+    by.set(key, [...(by.get(key) ?? []), item]);
+  }
+  return [...by.values()];
 }
 
 export const CAMPS = [

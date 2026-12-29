@@ -1,0 +1,42 @@
+/* The banner over each kind of outlet on the headlines tab, and its scene (GroupArt.jsx). The scene's parts are prefixed ga-. */
+.nw-group p.nw-banner { position: relative; isolation: isolate; overflow: hidden; margin: 0; min-height: 112px; box-sizing: border-box; padding: 16px 18px; display: flex; align-items: center; gap: 16px; text-align: left; color: #fff; background: linear-gradient(115deg, color-mix(in srgb, var(--gc) 62%, #0b1430), var(--gc) 78%, color-mix(in srgb, var(--gc) 74%, #fff)); }
+.nw-banner > span { display: grid; gap: 3px; min-width: 0; flex: 1; }
+.nw-banner b { font: 700 clamp(19px, 2.4vw, 25px)/1.18 "Figures", "Newsreader", Georgia, serif; }
+.nw-banner strong { justify-self: start; padding: 2px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.95); color: color-mix(in srgb, var(--gc) 62%, #0b1430); font: 700 12px/1.6 "Public Sans", system-ui, sans-serif; }
+.nw-banner small { font: 500 13px/1.4 "Public Sans", system-ui, sans-serif; color: rgba(255, 255, 255, 0.95); }
+.nw-group { container-type: inline-size; }
+.nw-banner .ga { flex: none; width: clamp(84px, 27cqw, 200px); height: clamp(56px, 13cqw, 96px); margin: -6px 0; overflow: visible; }
+.nw-banner em { flex: none; display: grid; justify-items: center; min-width: 62px; padding: 8px 10px 7px; border-radius: 16px; background: rgba(6, 14, 36, 0.3); border: 1px solid rgba(255, 255, 255, 0.34); font: normal 800 28px/1 "Figures", "Newsreader", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; }
+.nw-banner em span { margin-top: 3px; font: 600 11px "Public Sans", system-ui, sans-serif; }
+
+.ga .ga-level { transform-origin: 0 26px; animation: ga-level 6s ease-in-out infinite; }
+.ga .ga-blink { animation: ga-blink 1.8s ease-in-out infinite; }
+.ga .ga-wave { animation: ga-wave 2s ease-in-out calc(var(--i) * 0.3s) infinite both; }
+.ga .ga-left { animation: ga-left 6s ease-in-out infinite; }
+.ga .ga-right { animation: ga-right 6s ease-in-out infinite; }
+.ga .ga-lift { animation: ga-lift 4.2s ease-in-out infinite; }
+.ga .ga-search { animation: ga-search 7s ease-in-out infinite; }
+.ga .ga-tick { stroke-dasharray: 1; animation: ga-draw 0.7s ease 0.6s both; }
+.ga .ga-pop { animation: ga-pop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) calc(0.3s + var(--i) * 0.18s) both, ga-sway 5s ease-in-out calc(1s + var(--i) * 0.6s) infinite; }
+@keyframes ga-level { 0%, 100% { transform: rotate(0); } 18% { transform: rotate(7deg); } 40% { transform: rotate(-5deg); } 60% { transform: rotate(2deg); } 76% { transform: rotate(0); } }
+@keyframes ga-blink { 50% { opacity: 0.25; } }
+@keyframes ga-wave { 0%, 100% { opacity: 0.2; } 45% { opacity: 1; } }
+@keyframes ga-left { 50% { transform: translateX(-7px) rotate(-3deg); } }
+@keyframes ga-right { 50% { transform: translateX(7px) rotate(3deg); } }
+@keyframes ga-lift { 50% { transform: translateY(-5px); } }
+@keyframes ga-search { 0%, 100% { transform: translate(-4px, -10px); } 33% { transform: translate(14px, 4px); } 66% { transform: translate(-6px, 14px); } }
+@keyframes ga-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ga-pop { from { opacity: 0; scale: 0.4; } }
+@keyframes ga-sway { 50% { transform: translateY(-4px); } }
+
+@media (max-width: 640px) {
+  .nw-group p.nw-banner { min-height: 0; padding: 12px 12px 12px 14px; gap: 8px; }
+  .nw-banner b { font-size: 17.5px; }
+  .nw-banner small { display: none; }
+  .nw-banner .ga { width: 62px; height: 48px; margin: 0; }
+  .nw-banner strong { padding: 1px 8px; font-size: 11px; }
+  .nw-banner em { min-width: 0; padding: 6px 8px; font-size: 19px; }
+  .nw-banner em span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (prefers-reduced-motion: reduce) { .ga * { animation: none !important; } }
+html[data-calm] .ga * { animation: none !important; }

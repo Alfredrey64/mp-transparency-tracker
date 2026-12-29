@@ -60,7 +60,8 @@ test("sets one story’s headlines side by side and marks the words that differ"
   await expect(page).toHaveURL(/\/news\/compare$/);
   // only the story that more than one outlet is carrying can be compared
   await expect(page.locator(".hc-pick button")).toHaveCount(1);
-  await expect(page.locator(".hc-camps li")).toHaveCount(3);
+  await expect(page.locator(".hc-camps > li")).toHaveCount(3);
+  await expect(page.locator(".hc-only > span").filter({ hasText: "millions" })).toHaveCount(1);
   await expect(page.locator(".hc-shared li b").filter({ hasText: /rail|cap|fare/i }).first()).toBeVisible();
   await expect(page.locator(".hc-camps mark[data-kind='only']").filter({ hasText: "millions" })).toHaveCount(1);
   await expect(page.getByRole("link", { name: /Train fare cap for millions/ })).toHaveAttribute("href", "https://example.org/mirror/9");
@@ -108,6 +109,15 @@ test("shows who owns the outlets, traces an owner's titles and opens a title's b
   await page.route("**/api/news", (r) => r.fulfill({ json: NEWS }));
   await page.goto("/news/owners");
   await expect(page.locator(".ow-col[data-side='outlet'] li")).toHaveCount(13);
+  // the picture says it is only part of the story
+  await expect(page.locator(".ow-badge")).toHaveText("An example, not the whole picture");
+  // one wall of faces at a time, two rows of it until the rest are asked for
+  const faces = page.locator(".ow-people li");
+  await expect(faces).toHaveCount(12);
+  await page.getByRole("button", { name: /^Show all \d+$/ }).click();
+  await expect.poll(() => faces.count()).toBeGreaterThan(12);
+  await page.locator(".ow-tabs").getByRole("button", { name: /^The owners/ }).click();
+  await expect(faces.filter({ hasText: "Reach plc" })).toHaveCount(1);
   // one kind of outlet at a time, with the chosen one's chain of owner, title and editor drawn
   await expect(page.locator(".od-menu button")).toHaveCount(4);
   await expect(page.locator(".ow-outlet")).toHaveCount(5);

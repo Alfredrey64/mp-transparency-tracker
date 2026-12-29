@@ -5,6 +5,11 @@ import Headlines from "./news/Headlines";
 import Proposals from "./news/Proposals";
 import Owners from "./news/Owners";
 import Compare from "./news/Compare";
+import ViewTabs from "./news/ViewTabs";
+import { arrange } from "../lib/newsPick";
+import { comparable } from "../lib/headlineWords";
+import { PROPOSALS } from "../data/proposals";
+import { STAKES } from "../data/outletOwners";
 import { usePeople } from "./news/usePeople";
 import { PAGE_PADDING } from "../theme";
 import "../news.css";
@@ -48,10 +53,10 @@ function useNews() {
 }
 
 const VIEWS = [
-  { key: "headlines", title: "Headlines", sub: "What the outlets are reporting", colour: "#2F80ED" },
-  { key: "compare", title: "Same story, compared", sub: "How each outlet words it", colour: "#1F8A70" },
-  { key: "proposals", title: "What’s being proposed", sub: "Plans, bills and announcements", colour: "#7A5AF0" },
-  { key: "owners", title: "Who owns the news", sub: "The owners behind the outlets", colour: "#C2611C" },
+  { key: "headlines", title: "Today’s headlines", sub: "What the outlets are reporting", colour: "#2F80ED" },
+  { key: "compare", title: "Same story, compared", sub: "See how each outlet words it", colour: "#1F8A70" },
+  { key: "proposals", title: "What’s being proposed", sub: "Plans on their way to law", colour: "#7A5AF0" },
+  { key: "owners", title: "Who owns the news", sub: "Who is behind each outlet", colour: "#C2611C" },
 ];
 const viewOf = (param) => (VIEWS.some((v) => v.key === param) ? param : "headlines");
 
@@ -65,12 +70,13 @@ export default function News({ param = null }) {
     setView(key);
     try { window.history.replaceState(null, "", key === "headlines" ? "/news" : `/news/${key}`); } catch { /* the address stays as it was */ }
   };
+  // each tab says how much is behind it, once that is known
+  const stories = arrange(news.data?.stories ?? []);
+  const counts = { headlines: stories.length && `${stories.length} stories`, compare: stories.length && `${comparable(stories).length} to compare`, proposals: `${PROPOSALS.length} plans`, owners: `${Object.keys(STAKES).length} outlets` };
   return (
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: PAGE_PADDING }}>
       <PageHeader icon={IconNews} title="In the news" subtitle="The day’s political headlines from across the press, side by side, and the proposals now on the way." />
-      <div className="nw-views" role="group" aria-label="Choose what to see">
-        {VIEWS.map((v) => <button key={v.key} type="button" aria-pressed={view === v.key} style={{ "--sc": v.colour }} onClick={() => pick(v.key)}><b>{v.title}</b><span>{v.sub}</span></button>)}
-      </div>
+      <ViewTabs views={VIEWS.map((v) => ({ ...v, count: counts[v.key] || null }))} view={view} onPick={pick} />
       <div className="nw-view" key={view}>
         {view === "headlines" && <Headlines news={news} people={people} />}
         {view === "compare" && <Compare news={news} />}

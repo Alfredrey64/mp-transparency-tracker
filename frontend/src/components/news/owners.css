@@ -24,22 +24,29 @@
 .ow-split div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 14px; background: var(--c-paper-sunk); }
 .ow-split dt { flex: 1 1 100%; font: 700 13.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .ow-split dd { margin: 0; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--oc) 14%, var(--c-paper-card)); font: 500 13px/1.6 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
-.ow-crew h3 { margin: 18px 0 0; font: 700 16px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .ow-lead { margin: 0 0 12px; font: 400 15px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.ow-key { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; margin: 0 0 6px; padding: 0; }
-.ow-key li { display: flex; align-items: center; gap: 7px; font: 600 13px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
-.ow-key li::before { content: ""; width: 12px; height: 12px; border-radius: 4px; background: var(--oc); }
-.ow-people button > :first-child { margin-inline: 0; }
-.ow-people button > .nw-face, .ow-people button > .nw-mark, .ow-people button > .nw-logo:not([data-wide]) { margin-inline: 19px; }
-#ow-owners { margin-top: 30px; }
-.ow-people { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 10px; }
-.ow-people li { display: flex; }
-.ow-people button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 14px; text-align: left; border-radius: 16px; border: 1px solid var(--c-hairline); border-left: 6px solid var(--oc); background: var(--c-paper-card); color: var(--c-ink); font: inherit; cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease; }
-.ow-people button:hover { transform: translateY(-2px); box-shadow: var(--shadow-1); }
-.ow-people button > span:last-child { display: grid; gap: 2px; min-width: 0; }
-.ow-people b { font: 700 14.5px/1.25 "Public Sans", system-ui, sans-serif; }
-.ow-people small { font: 400 12.5px/1.35 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .ow-note { margin: 22px 0 0; font: 400 12.5px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.ow-badge { display: inline-block; margin: 0 0 10px !important; padding: 4px 12px; border-radius: 999px; border: 1.5px dashed color-mix(in srgb, #C2611C 70%, var(--c-hairline)); background: color-mix(in srgb, #C2611C 12%, var(--c-paper-card)); font: 700 12.5px/1.5 "Public Sans", system-ui, sans-serif !important; color: var(--c-ink) !important; }
+.ow-shares { margin-top: 18px; }
+.ow-shares summary { cursor: pointer; min-height: 32px; font: 700 14px/32px "Public Sans", system-ui, sans-serif; color: var(--c-brand); }
+.ow-shares .ow-split { margin-top: 8px; }
+.ow-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.ow-tabs button { min-height: 40px; padding: 7px 15px; border-radius: 999px; border: 1.5px solid var(--c-hairline); background: var(--c-paper-card); color: var(--c-ink); font: 700 13.5px "Public Sans", system-ui, sans-serif; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+.ow-tabs button[aria-pressed="true"] { border-color: var(--c-ink); background: var(--c-ink); color: var(--c-paper-card); }
+.ow-tabs em { margin-left: 5px; font: normal 600 12px "Figures", "Public Sans", system-ui, sans-serif; opacity: 0.75; }
+.ow-people { list-style: none; margin: 0; padding: 18px 10px 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 6px; border-radius: 24px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1); }
+@media (min-width: 640px) { .ow-people { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 24px 16px 14px; } }
+@media (min-width: 920px) { .ow-people { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.ow-people li { display: flex; min-width: 0; animation: owFace 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.25) calc(var(--i) * 35ms) both; }
+@keyframes owFace { from { opacity: 0; transform: translateY(10px) scale(0.9); } }
+.ow-people button { display: grid; grid-template-rows: auto auto 1fr; justify-items: center; align-content: start; gap: 7px; width: 100%; min-width: 0; padding: 4px 2px 8px; border: 0; border-radius: 16px; background: none; color: var(--c-ink); font: inherit; text-align: center; cursor: pointer; }
+.ow-ring { display: grid; place-items: center; width: 82px; height: 82px; border-radius: 50%; border: 3px solid var(--oc); background: var(--c-paper); transition: transform 0.22s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.22s ease; }
+.ow-ring > .nw-face, .ow-ring > .nw-mark, .ow-ring > .nw-logo:not([data-wide]) { border-radius: 50%; }
+.ow-ring > .nw-logo[data-wide] { width: 66px !important; height: 30px !important; }
+.ow-people button:hover .ow-ring { transform: translateY(-4px) scale(1.05); box-shadow: 0 12px 22px color-mix(in srgb, var(--oc) 34%, transparent); }
+.ow-people b { max-width: 100%; font: 700 13.5px/1.25 "Public Sans", system-ui, sans-serif; overflow-wrap: break-word; }
+.ow-people small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; max-width: 100%; font: 400 11.5px/1.35 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.ow-allbtn { display: block; margin: 14px auto 0; min-height: 42px; padding: 9px 22px; border: 0; border-radius: 999px; background: var(--c-brand); color: #fff; font: 700 13.5px "Public Sans", system-ui, sans-serif; cursor: pointer; }
 .ow-box { width: min(780px, calc(100% - 24px)); max-height: min(calc(86vh / var(--ui-zoom, 1)), 900px); padding: 0; border: 0; border-radius: 24px; background: transparent; overscroll-behavior: contain; }
 .ow-box::backdrop { background: rgba(8, 16, 40, 0.6); }
 .ow-box > div { position: relative; }
@@ -53,4 +60,4 @@
   .ow-col button b { font-size: 12px; overflow-wrap: normal; }
   .ow-col .nw-mark, .ow-col .nw-face, .ow-col .nw-logo { width: 24px !important; height: 24px !important; font-size: 10px !important; }
 }
-@media (prefers-reduced-motion: reduce) { .ow-map svg { animation: none; } .ow-map path, .ow-col li, .ow-people button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ow-map svg { animation: none; } .ow-map path, .ow-col li, .ow-people button { transition: none; } .ow-people li { animation: none; } }
