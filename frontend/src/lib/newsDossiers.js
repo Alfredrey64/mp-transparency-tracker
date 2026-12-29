@@ -4,6 +4,7 @@ const LOADERS = {
   person: () => import("../data/newsDossiers/people.js"),
   owner: () => import("../data/newsDossiers/owners.js"),
   outlet: () => import("../data/newsDossiers/outlets.js"),
+  register: () => import("../data/companyRegister.json"),
 };
 const loaded = {};
 const waiting = {};

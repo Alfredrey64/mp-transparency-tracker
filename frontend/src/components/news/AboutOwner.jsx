@@ -5,6 +5,8 @@ import { OutletMark, OwnerMark, Out } from "./bits";
 import { OwnerStory, PersonList } from "./Career";
 import { Credits } from "./GetToKnow";
 import Dossier from "./Dossier";
+import Register from "./Register";
+import { PUBLISHERS } from "../../data/outletCompanies";
 import { NAMES } from "./words";
 import "./getknow.css";
 
@@ -12,6 +14,8 @@ export default function AboutOwner({ id, onOutlet }) {
   const o = OWNERS[id];
   const kind = OWNER_KINDS[o.kind];
   const titles = titlesOf(id);
+  // one ladder for each publishing company the owner has a title in
+  const traced = [...new Map(titles.filter((t) => PUBLISHERS[t.key]).map((t) => [PUBLISHERS[t.key], t.key])).values()];
   return (
     <section className="gk" aria-labelledby="gk-name" style={{ "--gc": kind.colour }}>
       <header className="gk-head">
@@ -36,6 +40,7 @@ export default function AboutOwner({ id, onOutlet }) {
             <p className="gk-hint">Press a name to read about their career.</p>
           </section>
         )}
+        {traced.map((key) => <Register key={`${id}-${key}`} outlet={key} title={`On the company register: ${NAMES[key]}`} />)}
         <section className="gk-sec" aria-label="Outlets it owns">
           <h4>{titles.some((t) => t.share) ? "Has a stake in" : "Owns"}</h4>
           <ul className="gk-titles">

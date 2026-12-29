@@ -158,6 +158,7 @@ export default {
     story: [
       "Media Concierge grew by selling printing, leaflet and advertising services to newspaper publishers, and then began buying newspapers itself.",
       "In 2025 it took full ownership of National World, which had more than 100 newspapers and websites around the United Kingdom.",
+      "The company register records Callum Denmark, rather than Malcolm, as holding 75% or more of its top company.",
     ],
     also: ["The Scotsman", "The Yorkshire Post", "The News Letter in Belfast", "Iconic Newspapers, local papers in Ireland"],
     sources: [wiki("National_World"), wiki("News_Letter_(Belfast)")],

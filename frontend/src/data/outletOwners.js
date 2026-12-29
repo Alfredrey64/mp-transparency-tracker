@@ -46,7 +46,7 @@ export const OWNERS = {
 export const STAKES = {
   mirror: [["reach"]], express: [["reach"]], record: [["reach"]], walesonline: [["reach"]],
   independent: [["abuljadayel", 30], ["byamshaw", 26], ["lebedev", 41]],
-  standard: [["lebedev", 63], ["dmgt", 24.9]],
+  standard: [["lebedev"], ["dmgt"]],
   inews: [["dmgt"]], mail: [["dmgt"]], metro: [["dmgt"]],
   scotsman: [["concierge"]], newsletter: [["concierge"]],
   herald: [["usatoday"]], national: [["usatoday"]],

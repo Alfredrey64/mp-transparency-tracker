@@ -1,20 +1,9 @@
 /** @jsxImportSource react */
 // The fuller profile of a person, an owner or an outlet: quick facts, the story, a timeline, any links to politics and the pages it came from. Every kind is laid
 // out the same way, so no one is set apart by how much room they get to each part.
-import { useEffect, useState } from "react";
-import { loadDossiers, loadedDossiers } from "../../lib/newsDossiers";
+import { useDossier } from "./useDossier";
 import { Out } from "./bits";
 import "./dossier.css";
-
-function useDossier(kind, id) {
-  const [all, setAll] = useState(() => loadedDossiers(kind));
-  useEffect(() => {
-    let live = true;
-    loadDossiers(kind).then((data) => { if (live) setAll(data); }).catch(() => {}); // the short text above still stands
-    return () => { live = false; };
-  }, [kind]);
-  return all?.[id];
-}
 
 const Facts = ({ facts }) => (
   <dl className="ds-facts">{facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
@@ -41,7 +30,7 @@ const Sources = ({ label, sources }) => sources.length > 0 && (
 
 // lead and sources are a person's short career and where it came from: they read as one profile with what is added here
 export default function Dossier({ kind, id, lead, sources = [] }) {
-  const d = useDossier(kind, id);
+  const d = useDossier(kind)?.[id];
   if (!d && !lead) return null;
   if (!d) return <div className="ds" data-kind={kind}>{lead}<Sources label="From" sources={sources} /></div>;
   const all = [...new Map([...sources, ...(d.sources ?? [])].map((s) => [s.url, s])).values()];

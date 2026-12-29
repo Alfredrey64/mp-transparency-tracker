@@ -11,6 +11,7 @@ import { OutletMark, OwnerMark, Out, Stance } from "./bits";
 import { GROUPS, NAMES, day } from "./words";
 import { PersonList } from "./Career";
 import Dossier from "./Dossier";
+import Register from "./Register";
 import { running } from "./people";
 import "./getknow.css";
 
@@ -57,6 +58,7 @@ export default function GetToKnow({ source, onOwner }) {
       <div className="gk-body">
         <p className="gk-history">{p.history}</p>
         <Dossier key={source} kind="outlet" id={source} />
+        <Register key={`register-${source}`} outlet={source} />
         <div className="gk-two">
           <section className="gk-sec" aria-label="Who runs it">
             <h4>Who runs it</h4>

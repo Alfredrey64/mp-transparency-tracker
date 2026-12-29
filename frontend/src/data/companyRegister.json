@@ -1,0 +1,572 @@
+{
+ "checkedOn": "2026-12-29",
+ "companies": {
+  "10153605": {
+   "name": "NEWS CORP INVESTMENTS I LIMITED",
+   "controllers": []
+  },
+  "11423101": {
+   "name": "NATIONCYMRU CYF",
+   "controllers": [
+    {
+     "name": "Mark Bryan Mansfield",
+     "influence": true
+    }
+   ]
+  },
+  "11499982": {
+   "name": "ICONIC MEDIA GROUP LIMITED",
+   "controllers": [
+    {
+     "name": "Iconic Media Holdings Limited",
+     "shares": "75",
+     "votes": "75",
+     "board": true,
+     "number": "12021298"
+    }
+   ]
+  },
+  "11573101": {
+   "name": "ICONIC MEDIA SCOTSMAN PUBLICATIONS LIMITED",
+   "controllers": [
+    {
+     "name": "Iconic Media Group Limited",
+     "shares": "75",
+     "votes": "75",
+     "board": true,
+     "number": "11499982"
+    }
+   ]
+  },
+  "12021298": {
+   "name": "ICONIC MEDIA HOLDINGS LIMITED",
+   "controllers": [
+    {
+     "name": "Neo Media Publishing Limited",
+     "shares": "75",
+     "votes": "75",
+     "board": true,
+     "number": "16080556"
+    }
+   ]
+  },
+  "12227760": {
+   "name": "ALL PERSPECTIVES LTD",
+   "controllers": [
+    {
+     "name": "Sir Paul Roderick Clucas Marshall",
+     "shares": "25",
+     "votes": "25"
+    }
+   ]
+  },
+  "12859339": {
+   "name": "GB NEWS LIMITED",
+   "controllers": [
+    {
+     "name": "All Perspectives Ltd",
+     "shares": "75",
+     "votes": "75",
+     "board": true,
+     "number": "12227760"
+    }
+   ]
+  },
+  "13659619": {
+   "name": "BYLINE MEDIA LTD",
+   "controllers": [
+    {
+     "name": "Peter David Jukes",
+     "shares": "25",
+     "votes": "75",
+     "board": true
+    },
+    {
+     "name": "Stephen Robert Arthur Colegrave",
+     "shares": "25"
+    }
+   ]
+  },
+  "13874055": {
+   "name": "ESTEL MEDIA HOLDCO LIMITED",
+   "controllers": [
+    {
+     "name": "Michael Thomas Danson",
+     "shares": "75",
+     "votes": "75",
+     "board": true
+    }
+   ]
+  },
+  "14412020": {
+   "name": "SOVEREIGNTY MEDIA LIMITED",
+   "controllers": [
+    {
+     "name": "Evgeny Lebedev",
+     "shares": "75",
+     "votes": "75",
+     "board": true
+    }
+   ]
+  },
+  "15016484": {
+   "name": "CITY A.M. LIMITED",
+   "controllers": [
+    {
+     "name": "Fic Shareco Limited",
+     "shares": "75",
+     "votes": "75",
+     "board": true,
+     "number": "05016010"
+    }
+   ]
+  },
+  "16078368": {
+   "name": "NEO MEDIA HOLDINGS GROUP LIMITED",
+   "controllers": [
+    {
+     "name": "Media Concierge (Holdings) Limited",
+     "shares": "75",
+     "votes": "75",
+     "board": true,
+     "number": "02972740"
+    }
+   ]
+  },
+  "16079647": {
+   "name": "NEO MEDIA HOLDINGS LIMITED",
+   "controllers": [
+    {
+     "name": "Neo Media Holdings Group Limited",
+     "shares": "75",
+     "votes": "75",
+     "board": true,
+     "number": "16078368"
+    }
+   ]
+  },
+  "16080556": {
+   "name": "NEO MEDIA PUBLISHING LIMITED",
+   "controllers": [
+    {
+     "name": "Neo Media Holdings Limited",
+     "shares": "75",
+     "votes": "75",
+     "board": true,
+     "number": "16079647"
+    }
+   ]
+  },
+  "16827969": {
+   "name": "MEDIA CONCIERGE HOLDINGS GROUP LIMITED",
+   "controllers": [
+    {
+     "name": "Callum Nicholas Charles Denmark",
+     "shares": "75",
+     "votes": "75",
+     "board": true
+    }
+   ]
+  },
+  "00081701": {
+   "name": "NEWS CORP UK & IRELAND LIMITED",
+   "controllers": [
+    {
+     "name": "News Corp Holdings Uk & Ireland",
+     "shares": "75",
+     "votes": "75",
+     "board": true,
+     "number": "04680292"
+    }
+   ]
+  },
+  "00084121": {
+   "name": "ASSOCIATED NEWSPAPERS LIMITED",
+   "controllers": [
+    {
+     "name": "Dmg Media Limited",
+     "shares": "75",
+     "votes": "75",
+     "board": true,
+     "number": "05765286"
+    }
+   ]
+  },
+  "00094531": {
+   "name": "GUARDIAN MEDIA GROUP PLC",
+   "controllers": [
+    {
+     "name": "The Scott Trust Limited",
+     "shares": "75",
+     "votes": "75",
+     "board": true,
+     "number": "06706464"
+    }
+   ]
+  },
+  "00184594": {
+   "name": "DAILY MAIL AND GENERAL TRUST P L C",
+   "controllers": [
+    {
+     "name": "The Right Honourable Jonathan Harold Eamond Vere 4th Viscount Rothermere",
+     "votes": "75"
+    },
+    {
+     "name": "Aine Deirdre O'Reilly",
+     "votes": "75"
+    },
+    {
+     "name": "Nigel Timothy Bentley",
+     "votes": "75"
+    },
+    {
+     "name": "Thomas Stuart Gillespie",
+     "votes": "75"
+    },
+    {
+     "name": "Francois Leo Morin",
+     "votes": "75"
+    }
+   ]
+  },
+  "00227590": {
+   "name": "FINANCIAL TIMES LIMITED(THE)",
+   "controllers": [
+    {
+     "name": "Financial Times Group Limited",
+     "shares": "75",
+     "votes": "75",
+     "number": "00879531"
+    }
+   ]
+  },
+  "00679215": {
+   "name": "NEWS GROUP NEWSPAPERS LIMITED",
+   "controllers": [
+    {
+     "name": "News Corp Uk & Ireland Limited",
+     "shares": "75",
+     "votes": "75",
+     "board": true
+    }
+   ]
+  },
+  "00879531": {
+   "name": "FINANCIAL TIMES GROUP LIMITED",
+   "controllers": []
+  },
+  "00908396": {
+   "name": "GUARDIAN NEWS & MEDIA LIMITED",
+   "controllers": [
+    {
+     "name": "Guardian News & Media (Holdings) Limited",
+     "shares": "75",
+     "votes": "75",
+     "board": true,
+     "number": "03673142"
+    }
+   ]
+  },
+  "01437199": {
+   "name": "NEWS CORP INVESTMENTS UK & IRELAND",
+   "controllers": [
+    {
+     "name": "News Corporation",
+     "shares": "75",
+     "votes": "75",
+     "board": true
+    }
+   ]
+  },
+  "01676637": {
+   "name": "NEWSQUEST MEDIA GROUP LIMITED",
+   "controllers": [
+    {
+     "name": "Newsquest Capital Limited",
+     "shares": "75",
+     "number": "03085915"
+    }
+   ]
+  },
+  "01693108": {
+   "name": "DAILY MAIL AND GENERAL HOLDINGS LIMITED",
+   "controllers": [
+    {
+     "name": "Daily Mail And General Trust Plc",
+     "shares": "75",
+     "votes": "75",
+     "board": true,
+     "number": "00184594"
+    }
+   ]
+  },
+  "02247735": {
+   "name": "SKY LIMITED",
+   "controllers": [
+    {
+     "name": "Sky New Media Ventures Limited",
+     "shares": "75",
+     "votes": "75",
+     "board": true,
+     "number": "03879726"
+    }
+   ]
+  },
+  "02906991": {
+   "name": "SKY UK LIMITED",
+   "controllers": [
+    {
+     "name": "Sky Limited",
+     "shares": "75",
+     "votes": "75",
+     "board": true,
+     "number": "02247735"
+    }
+   ]
+  },
+  "02972740": {
+   "name": "MEDIA CONCIERGE (HOLDINGS) LIMITED",
+   "controllers": [
+    {
+     "name": "Media Concierge Holdings Group Limited",
+     "shares": "75",
+     "number": "16827969"
+    }
+   ]
+  },
+  "03085915": {
+   "name": "NEWSQUEST CAPITAL LIMITED",
+   "controllers": [
+    {
+     "name": "Newsquest Limited",
+     "shares": "75",
+     "number": "03165420"
+    }
+   ]
+  },
+  "03143654": {
+   "name": "NEW STATESMAN LIMITED",
+   "controllers": [
+    {
+     "name": "Estel Media Holdco Limited",
+     "shares": "75",
+     "votes": "75",
+     "number": "13874055"
+    }
+   ]
+  },
+  "03165420": {
+   "name": "NEWSQUEST LIMITED",
+   "controllers": [
+    {
+     "name": "Gannett Uk Limited",
+     "shares": "75",
+     "votes": "75",
+     "board": true,
+     "number": "03795655"
+    }
+   ]
+  },
+  "03673142": {
+   "name": "GUARDIAN NEWS & MEDIA (HOLDINGS) LIMITED",
+   "controllers": [
+    {
+     "name": "Guardian Media Group Plc",
+     "shares": "75",
+     "votes": "75",
+     "board": true,
+     "number": "00094531"
+    }
+   ]
+  },
+  "03795655": {
+   "name": "GANNETT U.K. LIMITED",
+   "controllers": [
+    {
+     "name": "Gannett International Holdings Llp",
+     "shares": "75",
+     "number": "OC404263"
+    }
+   ]
+  },
+  "03879726": {
+   "name": "SKY NEW MEDIA VENTURES LIMITED",
+   "controllers": [
+    {
+     "name": "Comcast Corporation",
+     "shares": "75",
+     "votes": "75",
+     "board": true
+    }
+   ]
+  },
+  "04680292": {
+   "name": "NEWS CORP HOLDINGS UK & IRELAND",
+   "controllers": [
+    {
+     "name": "News Corp Investments I Limited",
+     "shares": "75",
+     "votes": "75",
+     "board": true,
+     "number": "10153605"
+    },
+    {
+     "name": "News Corp Investments Uk & Ireland",
+     "shares": "50",
+     "votes": "50",
+     "board": true,
+     "number": "01437199"
+    }
+   ]
+  },
+  "05016010": {
+   "name": "FIC SHARECO LIMITED",
+   "controllers": [
+    {
+     "name": "Matthew John Moulding",
+     "shares": "25",
+     "votes": "25"
+    }
+   ]
+  },
+  "05765286": {
+   "name": "DMG MEDIA LIMITED",
+   "controllers": [
+    {
+     "name": "Daily Mail And General Holdings Limited",
+     "shares": "75",
+     "votes": "75",
+     "board": true,
+     "number": "01693108"
+    }
+   ]
+  },
+  "06706464": {
+   "name": "THE SCOTT TRUST LIMITED",
+   "controllers": []
+  },
+  "06764905": {
+   "name": "LEBEDEV HOLDINGS LIMITED",
+   "controllers": [
+    {
+     "name": "Lord Evgeny Lebedev",
+     "shares": "50",
+     "votes": "50",
+     "board": true
+    },
+    {
+     "name": "Sovereignty Media Limited",
+     "shares": "50",
+     "votes": "50",
+     "board": true,
+     "number": "14412020"
+    }
+   ]
+  },
+  "06770098": {
+   "name": "EVENING STANDARD LIMITED",
+   "controllers": [
+    {
+     "name": "Lebedev Holdings Ltd",
+     "shares": "75",
+     "votes": "75",
+     "board": true
+    }
+   ]
+  },
+  "06978729": {
+   "name": "LEFT FOOT FORWARD LTD",
+   "controllers": [
+    {
+     "name": "Elizabeth Catherine Mayhew",
+     "shares": "25"
+    },
+    {
+     "name": "Basit Abidin Mahmood",
+     "shares": "25"
+    },
+    {
+     "name": "Henry Cole Tinsley",
+     "shares": "25"
+    }
+   ]
+  },
+  "07053162": {
+   "name": "CONSERVATIVE HOME LIMITED",
+   "controllers": [
+    {
+     "name": "Political Holdings Limited",
+     "shares": "75"
+    }
+   ]
+  },
+  "07092149": {
+   "name": "SENATE MEDIA LIMITED",
+   "controllers": [
+    {
+     "name": "William Bracken",
+     "influence": true
+    }
+   ]
+  },
+  "07291783": {
+   "name": "POLITICAL HOLDINGS LIMITED",
+   "controllers": [
+    {
+     "name": "Michael Ashcroft",
+     "shares": "75",
+     "votes": "75"
+    }
+   ]
+  },
+  "07320345": {
+   "name": "INDEPENDENT DIGITAL NEWS AND MEDIA LIMITED",
+   "controllers": [
+    {
+     "name": "Sovereignty Media Limited",
+     "shares": "25",
+     "votes": "25",
+     "number": "14412020"
+    },
+    {
+     "name": "Sultan Mohamed Abuljadayel",
+     "shares": "25",
+     "votes": "25"
+    },
+    {
+     "name": "Justin David Elliott Byam Shaw",
+     "shares": "25"
+    }
+   ]
+  },
+  "OC404263": {
+   "name": "GANNETT INTERNATIONAL HOLDINGS LLP",
+   "controllers": [
+    {
+     "name": "Gannett International Communications Inc",
+     "influence": true
+    }
+   ]
+  },
+  "SC011138": {
+   "name": "NEWSQUEST (HERALD & TIMES) LIMITED",
+   "controllers": [
+    {
+     "name": "Newsquest Printing (Glasgow) Limited",
+     "shares": "75",
+     "number": "SC136439"
+    }
+   ]
+  },
+  "SC136439": {
+   "name": "NEWSQUEST PRINTING (GLASGOW) LIMITED",
+   "controllers": [
+    {
+     "name": "Newsquest Media Group Limited",
+     "shares": "75",
+     "number": "01676637"
+    }
+   ]
+  }
+ }
+}
