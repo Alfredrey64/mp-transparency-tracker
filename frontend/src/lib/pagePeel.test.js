@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { place, shapeAt, pageAt, mesh, PAGE_MS, GAP_MS } from "./pagePeel";
+import { place, shapeAt, pageAt, mesh, PAGE_MS, GAP_MS, inSoftware } from "./pagePeel";
 
 const W = 86, H = 98;
 const grid = [0, 0.25, 0.5, 0.75, 1];
@@ -58,5 +58,15 @@ describe("the torn-off calendar page", () => {
       expect(data.every(Number.isFinite)).toBe(true);
       for (let k = 0; k < data.length; k += 8) expect(Math.hypot(data[k + 3], data[k + 4], data[k + 5])).toBeCloseTo(1, 4);
     }
+  });
+});
+
+describe("drawing without a graphics chip", () => {
+  const gl = (renderer) => ({ getExtension: () => ({ UNMASKED_RENDERER_WEBGL: 1 }), getParameter: () => renderer });
+  it("is told apart from a real one", () => {
+    expect(inSoftware(gl("ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0)), SwiftShader driver)"))).toBe(true);
+    expect(inSoftware(gl("llvmpipe (LLVM 15.0.7, 256 bits)"))).toBe(true);
+    expect(inSoftware(gl("ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)"))).toBe(false);
+    expect(inSoftware(gl("Apple GPU"))).toBe(false);
   });
 });

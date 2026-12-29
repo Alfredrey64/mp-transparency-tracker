@@ -193,14 +193,21 @@ export function pageAt(elapsed, index) {
   return { t, fade: 1 - smooth(0.5, 0.78, t), shape: shapeAt(t), spin: -0.42 * away, shift: [30 * away, -4 * away + 22 * away * away] };
 }
 
+// Is the drawing done by the processor, with no graphics chip? Then each frame holds up the whole page.
+export function inSoftware(gl) {
+  const info = gl.getExtension?.("WEBGL_debug_renderer_info");
+  return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)));
+}
+
 // Plays the pages of one calendar inside `host`. Returns a function that stops it. `onDone` runs once the last page has gone.
 export function playPages(host, { pages, colour, start, onDone }) {
   const width = host.offsetWidth - MARGIN.left - MARGIN.right;
   const height = host.offsetHeight - MARGIN.top - MARGIN.bottom;
   if (width <= 0 || height <= 0) return () => {};
   const canvas = document.createElement("canvas");
-  const gl = canvas.getContext?.("webgl", { premultipliedAlpha: true, antialias: true, stencil: true });
-  const made = gl && program(gl);
+  // drawn by the processor the turn would stutter and hold up the whole page, so there the date just shows
+  const gl = canvas.getContext?.("webgl", { premultipliedAlpha: true, antialias: true, stencil: true, failIfMajorPerformanceCaveat: true });
+  const made = gl && !inSoftware(gl) && program(gl);
   if (!made) { const skip = window.setTimeout(() => onDone?.(), 0); return () => window.clearTimeout(skip); }
   const scale = Math.min(4, Math.max(2, (window.devicePixelRatio || 1) * 1.5));
   canvas.width = Math.round(host.offsetWidth * scale);
@@ -277,13 +284,16 @@ export function playPages(host, { pages, colour, start, onDone }) {
     }
   };
 
-  let frame = 0, timer = 0, stopped = false, began = 0;
+  let frame = 0, timer = 0, stopped = false, began = 0, last = 0, slow = 0;
   const total = (pages.length - 1) * GAP_MS + PAGE_MS;
   const tick = (now) => {
     began ||= now;
     const elapsed = now - began;
     draw(elapsed);
-    if (elapsed < total) frame = requestAnimationFrame(tick);
+    // a device that cannot keep up gets the finished date instead of a stutter
+    slow = last && now - last > 100 ? slow + 1 : 0;
+    last = now;
+    if (elapsed < total && slow < 3) frame = requestAnimationFrame(tick);
     else onDone?.();
   };
   build();
