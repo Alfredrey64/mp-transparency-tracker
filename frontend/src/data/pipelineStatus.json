@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-28T12:40:07.083Z",
-  "succeededCount": 74,
-  "totalCount": 74,
+  "generatedAt": "2026-12-29T12:07:42.032Z",
+  "succeededCount": 75,
+  "totalCount": 75,
   "sources": [
     {
       "label": "Financial interests",
@@ -33,6 +33,10 @@
     },
     {
       "label": "Company donors' records",
+      "succeeded": true
+    },
+    {
+      "label": "Who controls the news publishers",
       "succeeded": true
     },
     {
