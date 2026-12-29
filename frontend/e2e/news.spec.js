@@ -69,6 +69,22 @@ test("sets one story’s headlines side by side and marks the words chosen for e
   await expect(page.getByRole("link", { name: /Fury as US bombing/ })).toHaveAttribute("href", "https://example.org/mirror/9");
 });
 
+test("shows only the chosen story’s words after pressing from one story to another", async ({ page }) => {
+  const story = (at, a, b, n) => ({ at, outlets: 2, items: [item("bbc", a, n), item("mirror", b, n + 1)] });
+  const stories = [
+    story(now - 1000, "US strikes on Cuba questioned", "US bombing of Cuba questioned", 1),
+    story(now - 2000, "Minister criticises water companies over sewage spills", "Minister slams water companies over sewage spills", 3),
+  ];
+  await page.route("**/api/news", (r) => r.fulfill({ json: { ...NEWS, stories } }));
+  await page.goto("/news/compare");
+  for (const [name, words] of [[/Cuba/, ["strikes", "bombing"]], [/sewage/, ["criticises", "slams"]], [/Cuba/, ["strikes", "bombing"]], [/sewage/, ["criticises", "slams"]]]) {
+    await page.locator(".sbs-pick button", { hasText: name }).click();
+    await expect(page.locator(".sbs-swaps")).toHaveCount(1);
+    await expect(page.locator(".sbs-swaps q")).toHaveText(words);
+    await expect(page.locator(".sbs-camps")).toHaveCount(1);
+  }
+});
+
 test("says so when no story shows a difference in wording", async ({ page }) => {
   await page.route("**/api/news", (r) => r.fulfill({ json: NEWS }));
   await page.goto("/news/compare");

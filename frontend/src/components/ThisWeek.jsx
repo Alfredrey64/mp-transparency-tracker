@@ -126,10 +126,10 @@ export default function ThisWeek({ param = null }) {
           <ChangeTiles
             total={total} windows={WINDOWS} days={days} onDays={setDays} active={kind} onPick={setKind}
             tiles={[
-              { key: "vote", value: fmt(counts.vote), label: counts.vote === 1 ? "vote held" : "votes held", plain: "Moments when MPs lined up to vote for or against a proposal.", colour: KINDS.vote.colour, icon: IconVote, share: counts.vote / Math.max(1, total) },
-              { key: "bill", value: fmt(counts.bill), label: counts.bill === 1 ? "bill moved" : "bills moved", plain: "Proposed new laws that reached a new stage or were changed.", colour: KINDS.bill.colour, icon: IconBills, share: counts.bill / Math.max(1, total) },
-              { key: "money", value: fmt(counts.money), label: counts.money === 1 ? "new declared interest" : "new declared interests", plain: "Gifts, donations and earnings MPs have added to the public register. The list shows the biggest.", colour: KINDS.money.colour, icon: IconDarkMoney, share: counts.money / Math.max(1, total) },
-              { key: "other", value: fmt(otherCount), label: otherCount === 1 ? "other change" : "other changes", plain: "Petitions answered, conduct reports and by-elections.", colour: KINDS.petition.colour, icon: IconPetition, share: otherCount / Math.max(1, total) },
+              { key: "vote", value: fmt(counts.vote), label: counts.vote === 1 ? "vote held" : "votes held", count: counts.vote, plain: "MPs voting for or against a proposal.", colour: KINDS.vote.colour, icon: IconVote, share: counts.vote / Math.max(1, total) },
+              { key: "bill", value: fmt(counts.bill), label: counts.bill === 1 ? "bill moved" : "bills moved", count: counts.bill, plain: "Proposed new laws that reached a new stage or were changed.", colour: KINDS.bill.colour, icon: IconBills, share: counts.bill / Math.max(1, total) },
+              { key: "money", value: fmt(counts.money), label: counts.money === 1 ? "new declared interest" : "new declared interests", count: counts.money, plain: "Gifts, donations and earnings MPs have declared. The biggest are listed.", colour: KINDS.money.colour, icon: IconDarkMoney, share: counts.money / Math.max(1, total) },
+              { key: "other", value: fmt(otherCount), label: otherCount === 1 ? "other change" : "other changes", count: otherCount, plain: "Petitions answered, conduct reports and by-elections.", colour: KINDS.petition.colour, icon: IconPetition, share: otherCount / Math.max(1, total) },
             ]}
           />
           {kind === "other" && (

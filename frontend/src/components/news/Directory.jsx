@@ -89,8 +89,10 @@ export default function Directory({ today, onOpen }) {
           const keys = GROUPS.flatMap((x) => x.keys).filter((k) => STAKES[k].some(([id]) => OWNERS[id].kind === kind));
           return (
             <li key={kind} style={{ "--oc": meta.colour, "--i": i }}>
-              <span className="od-sort" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={KIND_ICONS[kind]} /></svg></span>
-              <em>{keys.length} <span>outlets</span></em>
+              <span className="od-top">
+                <em>{keys.length} <span>outlets</span></em>
+                <span className="od-sort" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={KIND_ICONS[kind]} /></svg></span>
+              </span>
               <b>{meta.label}</b>
               <small>{meta.say}</small>
               <span className="od-eg" aria-hidden="true">

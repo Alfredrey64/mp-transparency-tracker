@@ -114,10 +114,10 @@ export default function Compare({ news }) {
           <h3 id="sbs-two" className="sbs-step"><i aria-hidden="true">2</i>Compare what they wrote</h3>
           <div ref={grow} style={{ display: "flow-root" }}>
             {got.swaps.length > 0 && (
-              <div className="sbs-swaps" key={story.items[0].link}>
+              <div className="sbs-swaps" key={`words ${story.items[0].link}`}>
                 <b>Same thing, different words</b>
                 {got.swaps.map((swap) => (
-                  <dl key={swap.about}>
+                  <dl key={swap.family}>
                     <dt>{swap.about}</dt>
                     {swap.uses.map((use, i) => (
                       <dd key={use.word} style={{ "--i": i }}>
@@ -134,7 +134,7 @@ export default function Compare({ news }) {
               <mark data-kind="loaded">Loaded words</mark> carry a judgement or a feeling.
               {got.swaps.length > 0 && <> <mark data-kind="swap">Blue words</mark> are different choices for the same thing.</>}
             </p>
-            <ul className="sbs-camps" key={story.items[0].link} data-n={cards.length}>
+            <ul className="sbs-camps" key={`headlines ${story.items[0].link}`} data-n={cards.length}>
               {cards.map((card, n) => <Card key={card[0].link} card={card} n={n} />)}
             </ul>
             {absent.length > 0 && <p className="sbs-absent">No headline on this from: {absent.map((c) => c.label.replace(/^Backed /, "papers that backed ").replace(/^./, (x) => x.toLowerCase())).join("; ")}.</p>}
