@@ -25,6 +25,9 @@ import { CHANGES } from "../src/data/comingChanges.js";
 import { yearlyOnsEditions, pinnedOnsFiles, newestOnsEdition, hbaiEndYear, pinnedHbaiSlug, newestHbaiSlug, pinnedSipriYear, newestSipriYear, editionFinding, citedStatistics, laterEdition } from "./source-editions-lib.mjs";
 import { fetchFeeds, silentFeeds } from "../src/lib/newsFeeds.js";
 import { outletDrift } from "./outlet-drift.mjs";
+import { controlChanges } from "../src/lib/companyChain.js";
+import { PUBLISHERS, REVIEWED } from "../src/data/outletCompanies.js";
+import { parseScreen } from "../src/lib/commonsNow.js";
 import { BUDGET_SHOWN, datedState } from "../src/lib/dated.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -297,6 +300,16 @@ const changesList = process.argv.includes("--no-links") ? [] : await comingChang
 
 const quietFeeds = process.argv.includes("--no-links") ? [] : silentFeeds(await fetchFeeds(fetch, 20000));
 const outletChanges = process.argv.includes("--no-links") ? [] : await outletDrift();
+const newControllers = controlChanges(PUBLISHERS, JSON.parse(read("companyRegister.json")).companies, REVIEWED);
+// The live panel on Watching Parliament depends on the shape of Parliament's screen service, which nothing else would notice changing.
+async function screenFeed() {
+  try {
+    const r = await fetch("https://now-api.parliament.uk/api/Message/message/CommonsMain/current", { signal: AbortSignal.timeout(20000) });
+    if (r.ok && parseScreen(await r.json())) return [];
+  } catch { /* said below */ }
+  return [{ name: "On now in the Commons", problem: "Parliament’s screen service did not answer in the shape the page reads, so check api/commons-now.js and src/lib/commonsNow.js" }];
+}
+const screenProblems = process.argv.includes("--no-links") ? [] : await screenFeed();
 
 const budget = datedState({ shown: BUDGET_SHOWN, latest: JSON.parse(read("latestBudget.json")), today: now.toISOString().slice(0, 10) }).newer;
 const overtaken = budget ? [{ name: "The Budget pictures", problem: `${budget.name} (${budget.date}) is newer than the Budget they were drawn for, so visitors now see them folded away: redraw howBudgetWorks.jsx, BudgetHome and publicSpending.js, then move BUDGET_SHOWN in src/lib/dated.js` }] : [];
@@ -315,6 +328,8 @@ const { text, total } = report([
   ["Pictures overtaken by a newer Budget", overtaken],
   ["Headline feeds on In the news that have gone quiet", quietFeeds],
   ["Editors and bosses on In the news that may have changed", outletChanges],
+  ["Owners of news publishers that may have changed", process.argv.includes("--no-links") ? [] : newControllers],
+  ["The live Commons panel", screenProblems],
   ["Source links that have gone", brokenLinks(links)],
 ]);
 console.log(text);

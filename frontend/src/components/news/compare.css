@@ -1,0 +1,45 @@
+/* "Same story, different headlines" (Compare.jsx). Unique prefix: hc-. */
+.hc { container-type: inline-size; }
+.hc-h { margin: 0 0 10px; font: 700 clamp(22px, 2.8vw, 28px)/1.2 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
+.hc-pick { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 10px; }
+.hc-pick li { display: flex; }
+.hc-pick button { display: grid; grid-template-rows: 1fr auto auto; gap: 8px; width: 100%; padding: 12px 14px; text-align: left; border-radius: 16px; border: 2px solid var(--c-hairline); background: var(--c-paper-card); color: var(--c-ink); font: inherit; cursor: pointer; transition: transform 0.18s ease, border-color 0.18s ease; }
+.hc-pick button:hover { transform: translateY(-2px); }
+.hc-pick button[aria-pressed="true"] { border-color: var(--c-brand); background: color-mix(in srgb, var(--c-brand) 9%, var(--c-paper-card)); }
+.hc-pick b { font: 700 14.5px/1.35 "Public Sans", system-ui, sans-serif; }
+.hc-marks { display: flex; }
+.hc-marks > * { border-radius: 6px; }
+.hc-marks > * + * { margin-left: -6px; }
+.hc-pick small { font: 400 12.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+
+.hc-shared { margin: 0 0 16px; padding: 14px clamp(14px, 2.4cqw, 22px); border-radius: 18px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); }
+.hc-shared h3 { margin: 0 0 10px; font: 700 16px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.hc-shared ul { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 10px 18px; }
+.hc-shared li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 8px; }
+.hc-shared li b { font: 700 18px/1.2 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); overflow-wrap: anywhere; }
+.hc-shared li small { font: 500 12px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hc-shared li i { grid-column: 1 / -1; grid-row: 2; height: 7px; border-radius: 4px; background: var(--c-paper-sunk); overflow: hidden; }
+.hc-shared li i span { display: block; height: 100%; width: calc(var(--f) * 100%); border-radius: 4px; background: var(--c-brand); transform-origin: left; animation: hcGrow 0.7s cubic-bezier(0.3, 0.9, 0.4, 1) calc(var(--i) * 70ms) both; }
+@keyframes hcGrow { from { transform: scaleX(0); } }
+.hc-shared > p { margin: 0 0 8px; font: 400 14px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hc-shared > p.hc-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; font-size: 12.5px; }
+
+.hc mark { background: none; color: inherit; }
+.hc mark[data-kind="shared"] { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--c-brand) 75%, transparent); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.hc mark[data-kind="only"] { padding: 0 2px; border-radius: 4px; background: color-mix(in srgb, #f2b705 36%, transparent); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+.hc-camps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+@container (min-width: 620px) { .hc-camps[data-n="2"], .hc-camps[data-n="3"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 940px) { .hc-camps[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.hc-camps section { border-radius: 18px; overflow: clip; border: 1px solid var(--c-hairline); border-top: 6px solid var(--cc); background: var(--c-paper-card); }
+.hc-camps header { padding: 10px 14px; background: color-mix(in srgb, var(--cc) 9%, var(--c-paper-card)); }
+.hc-camps header h3 { margin: 0; font: 700 16px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.hc-camps header p { margin: 2px 0 0; font: 400 12.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hc-camps ul { list-style: none; margin: 0; padding: 0; }
+.hc-camps li { display: grid; gap: 8px; padding: 12px 14px 14px; border-top: 1px solid var(--c-hairline); animation: hcIn 0.4s ease calc(min(var(--i), 10) * 55ms) both; }
+@keyframes hcIn { from { opacity: 0; transform: translateY(10px); } }
+.hc-camps li > p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; margin: 0; font: 700 13px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.hc-camps li > a { font: 700 18px/1.55 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); text-decoration: none; overflow-wrap: anywhere; }
+.hc-camps li > a:hover { color: var(--c-brand); }
+.hc-absent { margin: 12px 0 0; font: 400 13.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+@media (prefers-reduced-motion: reduce) { .hc-camps li, .hc-shared li i span { animation: none; } .hc-pick button { transition: none; } }

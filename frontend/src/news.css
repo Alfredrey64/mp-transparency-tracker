@@ -1,6 +1,6 @@
 /* "In the news" (components/News.jsx and components/news/). Prefix nw-. Loaded with the page. */
-.nw-views { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 22px; }
-@media (max-width: 700px) { .nw-views { grid-template-columns: 1fr; } .nw-views button { text-align: center; } }
+.nw-views { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 0 22px; }
+@media (max-width: 900px) { .nw-views { grid-template-columns: 1fr 1fr; } .nw-views button { text-align: center; align-content: center; } }
 .nw-views button { text-align: left; padding: 14px 18px; border-radius: 14px; border: 2px solid var(--c-hairline); background: var(--c-paper-card); color: var(--c-ink); cursor: pointer; font: inherit; display: grid; gap: 2px; }
 .nw-views button b { font-size: 17px; }
 .nw-views button span { font-size: 13px; color: var(--c-ink-soft); }
@@ -215,7 +215,6 @@
 .nw-plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); column-gap: 14px; row-gap: 0; }
 .nw-plan { display: grid; grid-row: span 8; grid-template-rows: subgrid; row-gap: 0; min-width: 0; margin-bottom: 14px; padding: 0 0 12px; border-radius: 18px; overflow: hidden; background: var(--c-paper-card); border: 1px solid var(--c-hairline); }
 .nw-plan > :not(.nw-art) { margin-left: 18px; margin-right: 18px; }
-.nw-art { display: block; width: 100%; height: 128px; background: linear-gradient(150deg, var(--sc), color-mix(in srgb, var(--sc) 55%, #0b1530)); }
 .nw-plan .nw-meta { margin-top: 14px; margin-bottom: 8px; }
 .nw-plan h3 { margin-top: 0; margin-bottom: 8px; font-family: 'Figures', 'Newsreader', Georgia, serif; font-size: 20px; line-height: 1.28; }
 .nw-what { margin-top: 0; margin-bottom: 14px; line-height: 1.55; font-size: 14.5px; }
@@ -224,21 +223,6 @@
 .nw-seen { font-size: 13.5px; line-height: 1.45; margin-top: 0; margin-bottom: 4px; }
 .nw-seen a { color: inherit; }
 .nw-plan .nw-go { justify-self: start; }
-.nw-art .pa-wave { animation: nw-wave 5s linear infinite; }
-.nw-art .pa-wave2 { animation-duration: 3.6s; animation-direction: reverse; }
-.nw-art .pa-track { animation: nw-track 1.6s linear infinite; }
-@keyframes nw-track { to { stroke-dashoffset: 64px; } }
-.nw-art .pa-drop { animation: nw-drip 2.2s ease-in infinite; }
-.nw-art .pa-swing { animation: nw-bob 3.6s ease-in-out infinite; }
-.nw-art .pa-ride { animation: nw-ride 4s ease-in-out infinite; }
-.nw-art .pa-beat { transform-box: fill-box; transform-origin: center; animation: nw-beat 2.4s ease-in-out infinite; }
-.nw-art .pa-spin { animation: nw-turn 7s linear infinite; }
-@keyframes nw-wave { to { transform: translateX(-80px); } }
-@keyframes nw-drip { 0% { opacity: 0; transform: translateY(-4px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
-@keyframes nw-bob { 50% { transform: translateY(4px); } }
-@keyframes nw-ride { 50% { transform: translateX(14px); } }
-@keyframes nw-beat { 50% { transform: scale(1.1); } }
-@keyframes nw-turn { to { transform: rotate(360deg); } }
 
 /* one stop per stage; the line runs from the edge of one circle to the edge of the next, never over them */
 .nw-track { display: flex; list-style: none; margin-top: 0; margin-bottom: 10px; padding: 0; }
@@ -336,10 +320,10 @@
   .nw-senate-foot { padding: 18px 12px 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .nw-art *, .nw-senate .nw-band, .nw-senate .nw-paper { animation: none !important; }
+  .nw-senate .nw-band, .nw-senate .nw-paper { animation: none !important; }
   .nw-lords circle, .nw-senate-seats, .nw-ballot, .nw-cards > li, .nw-billcards > li, .nw-news > li, .nw-outlets button { transition: none !important; }
 }
-html[data-calm] .nw-art *, html[data-calm] .nw-senate .nw-band, html[data-calm] .nw-senate .nw-paper { animation: none !important; }
+html[data-calm] html[data-calm] .nw-senate .nw-band, html[data-calm] .nw-senate .nw-paper { animation: none !important; }
 /* Larger text zooms the page, but a media query still sees the whole screen, so the same changes are made at wider widths. */
 @media (max-width: 990px) {
   html[data-text-size="1"] .nw-story[data-lead], html[data-text-size="1"] .nw-pair[data-n="1"] .nw-story { display: flex; }

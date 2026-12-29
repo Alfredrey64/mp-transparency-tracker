@@ -512,14 +512,14 @@ export const PAGE_GUIDES = {
     notShown: "What the Act followed here does in detail, how bills are timetabled, private members' bills, and laws made by ministers, which are on their own page.",
   },
   news: {
-    what: "Today’s political headlines from a spread of outlets, grouped by story, and the government’s proposals with how far each has got.",
+    what: "Today’s political headlines from a spread of outlets, grouped by story and set side by side, who owns each outlet, and the government’s proposals with how far each has got.",
     why: "Seeing how different outlets word the same story, and what is only proposed against what is law, makes the news easier to weigh.",
     notShown: "The articles themselves, broadcast news, social media, or any view on which outlet or proposal is right.",
   },
   watching: {
-    what: "What you see and hear when you watch the House of Commons, from “Order!” to a vote, with each moment acted out in a drawing of the Chamber.",
+    what: "What the Commons is doing now, and what you see and hear when you watch it, from “Order!” to a vote, with each moment acted out in a drawing of the Chamber.",
     why: "Much of what happens in the Chamber is custom that nobody stops to explain, and it is easy to switch off before the part that matters.",
-    notShown: "Live footage, today’s business, or what happens in the House of Lords and in committees.",
+    notShown: "Live footage, or what happens in committees and, beyond one line, in the House of Lords.",
   },
   speakerWhipsClerks: {
     what: "What the Speaker does in the Chamber and in law, how a Speaker is chosen, what party whips do, and what the Clerk of the House does.",

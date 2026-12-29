@@ -43,3 +43,18 @@ export function chainFrom(companies, start) {
   chain.forEach((c, i) => { c.joined = i > 0 && chain[i - 1].controllers.some((x) => x.number === c.number); });
   return chain;
 }
+
+// For the weekly check: the publishers whose chain of controllers is no longer the one the page's owners were checked against. A sale shows up here first.
+export function controlChanges(publishers, companies, reviewed) {
+  return Object.entries(publishers).flatMap(([key, number]) => {
+    const now = [...new Set(chainFrom(companies, number).flatMap((c) => c.controllers.map((x) => x.name)))];
+    const before = reviewed[key] ?? [];
+    const known = new Set(before.map(same));
+    const named = new Set(now.map(same));
+    const came = now.filter((n) => !known.has(same(n)));
+    const went = before.filter((n) => !named.has(same(n)));
+    if (!came.length && !went.length) return [];
+    const said = [came.length ? `now names ${came.join(", ")}` : "", went.length ? `no longer names ${went.join(", ")}` : ""].filter(Boolean).join(" and ");
+    return [{ name: `${key}: who controls the publisher`, problem: `the company register ${said}, so check the owner in src/data/outletOwners.js, then update REVIEWED in src/data/outletCompanies.js` }];
+  });
+}

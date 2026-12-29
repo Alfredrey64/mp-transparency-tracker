@@ -1,0 +1,55 @@
+/* "On now in the Commons" (components/story/CommonsNow.jsx). Unique prefix: onnow-. The screen keeps one height, so nothing below it moves as the words change. */
+.onnow { container-type: inline-size; margin: 0 0 26px; padding: clamp(14px, 2.4cqw, 22px); border: 1px solid var(--c-hairline); border-radius: 20px; background: var(--c-paper-card); box-shadow: var(--shadow-1); }
+.onnow header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin: 0 0 14px; }
+.onnow h2 { margin: 0; font: 700 clamp(21px, 4cqw, 27px)/1.2 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
+.onnow-chip { display: flex; align-items: center; gap: 8px; padding: 5px 13px; border-radius: 999px; background: var(--c-paper-sunk); font: 700 13px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.onnow-chip i { position: relative; width: 10px; height: 10px; border-radius: 50%; background: #8a94a6; }
+.onnow[data-tone="live"] .onnow-chip i { background: #d8352a; }
+.onnow[data-tone="live"] .onnow-chip i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #d8352a; animation: onnowRing 1.8s ease-out infinite; }
+.onnow[data-tone="past"] .onnow-chip i { background: #c58a1b; }
+@keyframes onnowRing { from { opacity: 0.55; transform: scale(1); } to { opacity: 0; transform: scale(2.8); } }
+
+.onnow-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@container (min-width: 640px) { .onnow-body { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; } }
+
+/* the set: a dark bezel round Parliament's green screen */
+.onnow-tv { min-width: 0; padding: 8px; border-radius: 18px; background: #0b1a14; }
+.onnow-screen { position: relative; display: grid; align-content: center; height: 238px; overflow: hidden; border-radius: 12px; background: radial-gradient(120% 100% at 50% 0%, #1d5a42, #0f3527); color: #fff; }
+.onnow-slide { display: grid; justify-items: center; gap: 4px; padding: 14px 18px 22px; text-align: center; animation: onnowIn 0.45s ease both; }
+@keyframes onnowIn { from { opacity: 0; transform: translateY(10px); } }
+.onnow-slide > p { margin: 0; font: 700 clamp(16px, 3cqw, 22px)/1.25 "Public Sans", system-ui, sans-serif; letter-spacing: 0.02em; text-transform: uppercase; overflow-wrap: anywhere; }
+.onnow-slide > p.onnow-soft { text-transform: none; font-weight: 600; font-size: 17px; color: #d3e6dc; }
+.onnow-slide > p.onnow-division { margin-top: 8px; padding: 4px 16px; border-radius: 6px; background: #c2352b; }
+.onnow-who { display: flex; align-items: center; gap: 12px; margin-top: 12px; text-align: left; }
+.onnow-who span { display: grid; }
+.onnow-who b { font: 700 16px/1.25 "Public Sans", system-ui, sans-serif; color: #ffe38a; }
+.onnow-who small { font: 500 12.5px "Public Sans", system-ui, sans-serif; color: #c4dbd0; }
+.onnow-clock { position: absolute; right: 12px; bottom: 8px; font: 700 14px "Figures", "Public Sans", system-ui, sans-serif; color: #d3e6dc; }
+
+.onnow-say { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; min-width: 0; min-height: 150px; }
+.onnow-what { padding-left: 14px; border-left: 5px solid var(--cc); animation: onnowIn 0.45s ease both; }
+.onnow-what h3 { margin: 0 0 6px; font: 700 19px/1.25 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
+.onnow-what p { margin: 0; font: 400 14.5px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.onnow-what p.onnow-note { margin-top: 8px; font-weight: 600; color: var(--c-ink); }
+.onnow-say > a { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 18px; border-radius: 999px; background: #14503a; color: #fff; font: 700 14px "Public Sans", system-ui, sans-serif; text-decoration: none; }
+.onnow-say > a:hover { background: #1c6b4e; }
+
+/* the past day, as a line of moments */
+.onnow-past { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--c-hairline); }
+.onnow-pasthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.onnow-pasthead b { font: 700 14.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.onnow-pasthead button { min-height: 36px; padding: 6px 18px; border-radius: 999px; border: 2px solid #1f6e55; background: transparent; color: var(--c-ink); font: 700 13px "Public Sans", system-ui, sans-serif; cursor: pointer; }
+.onnow-pasthead button[aria-pressed="true"] { background: #14503a; border-color: #14503a; color: #fff; }
+.onnow-past ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+.onnow-past li { display: flex; }
+.onnow-past li button { display: grid; align-content: start; justify-items: start; gap: 3px; width: 100%; padding: 8px 10px 9px; border-radius: 12px; border: 1px solid var(--c-hairline); background: var(--c-paper); color: var(--c-ink); font: inherit; text-align: left; cursor: pointer; transition: transform 0.18s ease; }
+.onnow-past li button:hover { transform: translateY(-2px); }
+.onnow-past li i { width: 100%; height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--cc) 28%, var(--c-paper-sunk)); }
+.onnow-past li button[data-done] i { background: var(--cc); }
+.onnow-past li button[aria-pressed="true"] { border-color: var(--cc); background: color-mix(in srgb, var(--cc) 14%, var(--c-paper-card)); }
+.onnow-past li b { font: 700 14px "Figures", "Public Sans", system-ui, sans-serif; }
+.onnow-past li span { font: 500 12px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.onnow-wait { min-height: 76px; border-radius: 12px; background: var(--c-paper-sunk); }
+.onnow-pasthead { min-height: 36px; }
+.onnow-source { margin: 12px 0 0; font: 400 12.5px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+@media (prefers-reduced-motion: reduce) { .onnow-slide, .onnow-what, .onnow[data-tone="live"] .onnow-chip i::after { animation: none; } .onnow-past li button { transition: none; } }

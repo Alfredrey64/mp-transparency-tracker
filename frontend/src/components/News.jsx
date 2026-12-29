@@ -4,6 +4,7 @@ import { IconNews } from "./icons";
 import Headlines from "./news/Headlines";
 import Proposals from "./news/Proposals";
 import Owners from "./news/Owners";
+import Compare from "./news/Compare";
 import { usePeople } from "./news/usePeople";
 import { PAGE_PADDING } from "../theme";
 import "../news.css";
@@ -48,6 +49,7 @@ function useNews() {
 
 const VIEWS = [
   { key: "headlines", title: "Headlines", sub: "What the outlets are reporting", colour: "#2F80ED" },
+  { key: "compare", title: "Same story, compared", sub: "How each outlet words it", colour: "#1F8A70" },
   { key: "proposals", title: "What’s being proposed", sub: "Plans, bills and announcements", colour: "#7A5AF0" },
   { key: "owners", title: "Who owns the news", sub: "The owners behind the outlets", colour: "#C2611C" },
 ];
@@ -71,6 +73,7 @@ export default function News({ param = null }) {
       </div>
       <div className="nw-view" key={view}>
         {view === "headlines" && <Headlines news={news} people={people} />}
+        {view === "compare" && <Compare news={news} />}
         {view === "proposals" && <Proposals news={news} people={people} />}
         {view === "owners" && <Owners />}
       </div>

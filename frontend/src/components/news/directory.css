@@ -1,0 +1,88 @@
+/* The outlets, a kind at a time (Directory.jsx). Unique prefix: od-; the tiles keep .ow-outlet. */
+.od { container-type: inline-size; }
+.od-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 12px; }
+@container (min-width: 760px) { .od-menu { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.od-menu button { display: grid; align-content: start; gap: 5px; padding: 12px 14px 14px; text-align: left; border-radius: 18px; border: 2px solid var(--c-hairline); background: var(--c-paper-card); color: var(--c-ink); font: inherit; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease; }
+.od-menu button:hover { transform: translateY(-3px); }
+.od-menu button[aria-pressed="true"] { border-color: var(--gc); background: color-mix(in srgb, var(--gc) 12%, var(--c-paper-card)); }
+.od-menu-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.od-menu-top > i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: color-mix(in srgb, var(--gc) 16%, var(--c-paper-card)); color: var(--gc); transition: background-color 0.2s ease, color 0.2s ease; }
+.od-menu button[aria-pressed="true"] .od-menu-top > i { background: var(--gc); color: #fff; }
+.od-fan { display: flex; justify-content: flex-end; min-width: 0; }
+.od-fan > span { display: flex; margin-left: -9px; border-radius: 7px; box-shadow: 0 0 0 2px var(--c-paper-card); transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.od-menu button[aria-pressed="true"] .od-fan > span { transform: translateX(calc((var(--i) - 3) * 3px)) rotate(calc((var(--i) - 1.5) * 7deg)); }
+.od-menu b { font: 700 15px/1.3 "Public Sans", system-ui, sans-serif; }
+.od-menu small { font: 400 12.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.od-menu em { font: normal 600 12px "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+@container (max-width: 759px) { .od-menu small, .od-fan { display: none; } .od-menu button { justify-items: center; text-align: center; padding: 10px 8px 12px; } .od-menu-top { justify-content: center; } }
+
+/* the tiles, with the chosen one's chain beside them, or docked under them on a narrow screen */
+.od-board { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 12px; }
+.od-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 104px), 1fr)); gap: 10px; align-content: start; }
+.od-tiles li { display: flex; animation: odIn 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.2) calc(min(var(--i), 14) * 35ms) both; }
+@keyframes odIn { from { opacity: 0; transform: translateY(12px) scale(0.92); } }
+.od .ow-outlet { display: grid; grid-template-rows: auto auto 1fr; justify-items: center; align-content: start; gap: 6px; width: 100%; padding: 14px 8px 12px; text-align: center; border-radius: 16px; border: 2px solid var(--c-hairline); border-bottom: 5px solid var(--oc); background: var(--c-paper-card); color: var(--c-ink); font: inherit; cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.od .ow-outlet:hover { transform: translateY(-3px); box-shadow: 0 10px 22px color-mix(in srgb, var(--oc) 22%, transparent); }
+.od .ow-outlet[aria-pressed="true"] { border-color: var(--oc); background: color-mix(in srgb, var(--oc) 11%, var(--c-paper-card)); box-shadow: 0 10px 22px color-mix(in srgb, var(--oc) 26%, transparent); transform: translateY(-3px); }
+.od .ow-outlet b { font: 700 13.5px/1.25 "Public Sans", system-ui, sans-serif; overflow-wrap: anywhere; }
+.od .ow-outlet small { font: 400 11.5px/1.35 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+
+.od-spot { position: sticky; bottom: 74px; z-index: 4; padding: 10px; border-radius: 20px; border: 1px solid var(--c-hairline); border-top: 6px solid var(--oc); background: var(--c-paper-card); box-shadow: 0 -6px 26px rgba(8, 16, 40, 0.18); }
+.od-chain { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: 4px; align-items: stretch; }
+.od-node.od-owners { flex-direction: row; flex-wrap: wrap; justify-content: center; align-content: flex-start; }
+.od-owners > em { flex: 1 1 100%; }
+.od-owners[data-many] button { flex: 1 1 0; width: auto; min-width: 0; padding: 4px 1px; }
+.od-owners[data-many] b { font-size: 11px; }
+.od-node { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; min-width: 0; text-align: center; animation: odNode 0.4s ease both; }
+.od-title { animation-delay: 0.12s; }
+.od-boss { animation-delay: 0.24s; }
+@keyframes odNode { from { opacity: 0; transform: translateY(8px); } }
+.od-node > em { font: normal 600 11.5px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.od-node button, .od-node p { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 100%; margin: 0; padding: 4px; border: 0; border-radius: 12px; background: none; color: var(--c-ink); font: inherit; text-align: center; }
+.od-node button { cursor: pointer; }
+.od-node button:hover { background: color-mix(in srgb, var(--oc) 10%, transparent); }
+.od-node span:not(.nw-logo):not(.nw-face):not(.nw-stance):not(.od-nobody) { display: grid; gap: 2px; min-width: 0; }
+.od-node b { font: 700 12.5px/1.25 "Public Sans", system-ui, sans-serif; overflow-wrap: anywhere; }
+.od-node small { font: 400 11.5px/1.35 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.od-node button small, .od-title > small, .od-title .nw-stance, .od-link { display: none; }
+.od-node button small.od-share { margin-left: 5px; padding: 0 6px; border-radius: 999px; background: color-mix(in srgb, var(--oc) 16%, var(--c-paper-card)); font: 700 11px/1.6 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.od-title { order: -1; }
+.od-nobody { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 2px dashed var(--c-hairline); color: var(--c-ink-soft); font: 700 16px "Public Sans", system-ui, sans-serif; }
+.od-more { display: block; width: 100%; min-height: 38px; margin-top: 6px; padding: 8px 14px; border: 0; border-radius: 999px; background: var(--c-brand); color: #fff; font: 700 13.5px "Public Sans", system-ui, sans-serif; cursor: pointer; }
+
+/* on a phone the chosen tile and the button already say which outlet it is, so the dock gives its room to the people */
+@container (max-width: 459px) {
+  .od-chain { grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); }
+  .od-title { display: none; }
+  .od-node.od-owners[data-many] b { font-size: 10px; }
+}
+
+/* room beside the tiles: the chain reads downwards, owner to outlet to editor */
+@container (min-width: 820px) {
+  .od-board { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; gap: 18px; }
+  .od-tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 124px), 1fr)); }
+  .od-spot { bottom: auto; top: calc(var(--header-h, 68px) + 12px); padding: 14px 16px; box-shadow: var(--shadow-1); }
+  .od-chain { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .od-node.od-owners, .od-node.od-owners[data-many] { flex-direction: column; flex-wrap: nowrap; align-items: center; }
+  .od-owners > em { flex: none; }
+  .od-owners[data-many] button { flex: none; width: 100%; padding: 5px 10px; }
+  .od-owners[data-many] b { font-size: 13.5px; }
+  .od-node button small.od-share { display: inline-block; }
+  .od-title { order: 0; gap: 3px; padding: 10px; border-radius: 16px; background: color-mix(in srgb, var(--oc) 9%, var(--c-paper-card)); }
+  .od-title > small { display: block; }
+  .od-title .nw-stance { display: inline-block; }
+  .od-title b { font: 700 20px/1.25 "Figures", "Newsreader", Georgia, serif; }
+  .od-node > em { justify-self: center; }
+  .od-node button, .od-node p { flex-direction: row; gap: 12px; padding: 6px 10px; border: 1px solid var(--c-hairline); background: var(--c-paper); text-align: left; }
+  .od-node button small:not(.od-share) { display: block; }
+  .od-node b { font-size: 14px; }
+  /* the line joining one to the next, drawn downwards, with a dot that travels along it once */
+  .od-link { position: relative; display: flex; align-items: center; justify-content: center; height: 32px; }
+  .od-link::before { content: ""; position: absolute; top: 2px; bottom: 2px; left: 50%; width: 3px; margin-left: -1.5px; border-radius: 2px; background: color-mix(in srgb, var(--oc) 55%, var(--c-hairline)); transform-origin: top; animation: odLine 0.45s ease 0.15s both; }
+  .od-link i { position: absolute; top: 2px; left: 50%; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: var(--oc); animation: odDot 0.9s ease-in-out 0.25s both; }
+  .od-link em { position: absolute; left: calc(50% + 14px); font: normal 600 12px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+  .od-more { margin-top: 10px; }
+}
+@keyframes odLine { from { transform: scaleY(0); } }
+@keyframes odDot { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: 1; } 100% { opacity: 1; transform: translateY(17px); } }
+@media (prefers-reduced-motion: reduce) { .od-tiles li, .od-node, .od-link::before, .od-link i { animation: none; } .od-menu button, .od .ow-outlet, .od-fan > span { transition: none; } }

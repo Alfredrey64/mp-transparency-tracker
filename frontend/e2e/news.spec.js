@@ -53,6 +53,19 @@ test("an MP named in a headline has their picture beside it, and a logo narrows 
   await expect(page.getByText("Nothing from GB News in the last two days")).toBeVisible();
 });
 
+test("sets one story’s headlines side by side and marks the words that differ", async ({ page }) => {
+  await page.route("**/api/news", (r) => r.fulfill({ json: NEWS }));
+  await page.goto("/news");
+  await page.getByRole("button", { name: /Same story, compared/ }).click();
+  await expect(page).toHaveURL(/\/news\/compare$/);
+  // only the story that more than one outlet is carrying can be compared
+  await expect(page.locator(".hc-pick button")).toHaveCount(1);
+  await expect(page.locator(".hc-camps li")).toHaveCount(3);
+  await expect(page.locator(".hc-shared li b").filter({ hasText: /rail|cap|fare/i }).first()).toBeVisible();
+  await expect(page.locator(".hc-camps mark[data-kind='only']").filter({ hasText: "millions" })).toHaveCount(1);
+  await expect(page.getByRole("link", { name: /Train fare cap for millions/ })).toHaveAttribute("href", "https://example.org/mirror/9");
+});
+
 test("keeps the last headlines it read when the service stops answering", async ({ page }) => {
   let down = false;
   await page.route("**/api/news", (r) => (down ? r.fulfill({ status: 502, json: { error: "x" } }) : r.fulfill({ json: NEWS })));
@@ -95,7 +108,18 @@ test("shows who owns the outlets, traces an owner's titles and opens a title's b
   await page.route("**/api/news", (r) => r.fulfill({ json: NEWS }));
   await page.goto("/news/owners");
   await expect(page.locator(".ow-col[data-side='outlet'] li")).toHaveCount(13);
-  await expect(page.locator(".ow-outlet")).toHaveCount(36);
+  // one kind of outlet at a time, with the chosen one's chain of owner, title and editor drawn
+  await expect(page.locator(".od-menu button")).toHaveCount(4);
+  await expect(page.locator(".ow-outlet")).toHaveCount(5);
+  await page.locator(".od-menu").getByRole("button", { name: /Newspapers/ }).click();
+  await expect(page.locator(".ow-outlet")).toHaveCount(21);
+  const spot = page.locator(".od-spot");
+  await page.locator(".ow-outlet").filter({ hasText: "The Sun" }).click();
+  await expect(spot).toContainText("News Corp");
+  await expect(spot).toContainText("Victoria Newton");
+  await spot.getByRole("button", { name: "Get to know The Sun" }).click();
+  await expect(page.getByRole("dialog").getByRole("heading", { name: "Get to know The Sun" })).toBeVisible();
+  await page.getByRole("dialog").getByRole("button", { name: "Close" }).click();
   const reach = page.getByRole("button", { name: /^Reach plc:/ });
   await reach.hover();
   await expect(page.locator(".ow-col[data-side='outlet'] li[data-lit]")).toHaveCount(4);
@@ -113,7 +137,7 @@ test("shows who owns the outlets, traces an owner's titles and opens a title's b
 
 test("opens the career of anyone named, from the list of people and from inside a box", async ({ page }) => {
   await page.goto("/news/owners");
-  await page.getByRole("button", { name: /^Victoria Newton/ }).click();
+  await page.locator(".ow-people").getByRole("button", { name: /^Victoria Newton/ }).click();
   const box = page.getByRole("dialog");
   await expect(box.getByRole("heading", { name: "Victoria Newton" })).toBeVisible();
   await expect(box).toContainText("Born in Liverpool");
@@ -140,7 +164,7 @@ test("says so, and points to the outlets, when the headlines cannot be loaded", 
 test("fits a phone without sideways scrolling", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.route("**/api/news", (r) => r.fulfill({ json: NEWS }));
-  for (const path of ["/news", "/news/proposals", "/news/owners"]) {
+  for (const path of ["/news", "/news/compare", "/news/proposals", "/news/owners"]) {
     await page.goto(path);
     await expect(page.locator(".nw-wait")).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBeLessThanOrEqual(0);

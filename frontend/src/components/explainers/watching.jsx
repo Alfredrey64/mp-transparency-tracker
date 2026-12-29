@@ -1,6 +1,7 @@
 /** @jsxImportSource react */
 import ExplainerPage from "../story/ExplainerPage";
 import CommonsPlayer from "../story/CommonsPlayer";
+import CommonsNow from "../story/CommonsNow";
 import { PmqsTurns, SittingWeek } from "../story/CommonsExtras";
 import { IconWatch } from "../icons";
 
@@ -40,7 +41,12 @@ const PAGE = {
   kicker: "How it works",
   title: "Watching Parliament, decoded",
   subtitle: "Turned on the House of Commons and lost the thread? Pick what you just saw or heard, and watch it acted out with a plain explanation underneath.",
-  lead: <CommonsPlayer />,
+  lead: (
+    <>
+      <CommonsNow />
+      <CommonsPlayer />
+    </>
+  ),
   chapters: [
     {
       title: "Prime Minister’s Questions, turn by turn",

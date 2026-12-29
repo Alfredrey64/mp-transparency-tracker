@@ -58,6 +58,9 @@ Some scripts are run by hand, when their subject changes, and no timetable calls
 | Logic with no screen (dates, matching, sorting) | `lib/` |
 | Saved data and hand-written wording | `data/` |
 | The In the news page | `components/news/`; its long profiles are `data/newsDossiers/`, its ownership `data/outlet*.js`, the register chain `lib/companyChain.js` |
+| Headlines compared, and the outlet directory | `components/news/Compare.jsx` with `lib/headlineWords.js`; `components/news/Directory.jsx` |
+| The banners on the ten-year plan cards | `components/news/PlanArt.jsx` with `planart.css` (one scene per proposal id) |
+| On now in the Commons | `api/commons-now.js` reads Parliament’s screen service, `lib/commonsNow.js` makes sense of it, `components/story/CommonsNow.jsx` draws it |
 | The front page calendar pages that turn | `lib/pagePeel.js` (the sheet), `components/CalendarPad.jsx` (the pad) |
 | Styles | one `.css` file per area, next to these; `index.css` and `chrome.css` are site-wide |
 | Offline copy and first paint | `public/sw.js`, `public/early.js`, `index.html` |

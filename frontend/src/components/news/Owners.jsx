@@ -3,13 +3,14 @@
 // or an outlet opens a box about it.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { OWNERS, OWNER_KINDS, STAKES, titlesOf } from "../../data/outletOwners";
-import { PROFILES, PROFILES_CHECKED } from "../../data/outletProfiles";
+import { PROFILES_CHECKED } from "../../data/outletProfiles";
 import { layout, sharedOwners } from "../../lib/ownerMap";
 import { Face, OutletMark, OwnerMark } from "./bits";
-import { GROUPS, NAMES, day, inPost } from "./words";
+import { GROUPS, NAMES, day } from "./words";
 import GetToKnow from "./GetToKnow";
 import AboutOwner from "./AboutOwner";
 import AboutPerson from "./AboutPerson";
+import Directory from "./Directory";
 import { everyone, placeOf } from "./people";
 import { preloadDossiers } from "../../lib/newsDossiers";
 import CloseX from "../CloseX";
@@ -51,38 +52,6 @@ function Ribbons({ map, onOpen }) {
         ))}
       </ul>
     </div>
-  );
-}
-
-// one outlet's card: its owner or owners, and the first person named as running it
-function Card({ source, today, onOpen }) {
-  const p = PROFILES[source];
-  const stakes = STAKES[source];
-  const [first] = stakes;
-  const several = stakes.length > 1;
-  const boss = inPost(p.people, today)[0];
-  return (
-    <button type="button" className="ow-outlet" aria-haspopup="dialog" style={{ "--oc": colourOf(first[0]) }} onClick={(e) => onOpen({ outlet: source }, e.currentTarget)}>
-      <span className="ow-top">
-        <OutletMark source={source} size={44} />
-        <span><b>{NAMES[source]}</b><small>{p.kind}</small></span>
-      </span>
-      <span className="ow-row">
-        <span className="ow-marks">{stakes.map(([id]) => <OwnerMark key={id} id={id} size={38} />)}</span>
-        <span>
-          <em>Owned by</em>
-          <b>{stakes.map(([id]) => (several ? OWNERS[id].short ?? OWNERS[id].name : OWNERS[id].name)).join(", ")}</b>
-          {!several && <small>{OWNERS[first[0]].line}</small>}
-        </span>
-      </span>
-      <span className="ow-row">
-        <span className="ow-marks">{boss ? <Face name={boss.name} size={38} /> : <span className="ow-nobody" aria-hidden="true">?</span>}</span>
-        <span>
-          <em>{boss ? boss.role : "Editor"}</em>
-          <b>{boss ? boss.name : "Post empty"}</b>
-        </span>
-      </span>
-    </button>
   );
 }
 
@@ -128,18 +97,8 @@ export default function Owners() {
       </section>
       <section aria-labelledby="ow-all">
         <h2 id="ow-all">Every outlet: who owns it and who runs it</h2>
-        <p className="ow-lead">Press a card for its history, its owner in plain words, who regulates it and anything found against it.</p>
-        <ul className="ow-key" aria-label="Kinds of owner">
-          {Object.entries(OWNER_KINDS).map(([kind, meta]) => <li key={kind} style={{ "--oc": meta.colour }}>{meta.label}</li>)}
-        </ul>
-        {GROUPS.map((g) => (
-          <div key={g.key} className="ow-kind">
-            <h3 style={{ "--oc": g.colour }}>{g.label}</h3>
-            <ul>
-              {g.keys.map((k) => <li key={k}><Card source={k} today={today} onOpen={open} /></li>)}
-            </ul>
-          </div>
-        ))}
+        <p className="ow-lead">Pick a kind of outlet, then a logo, to see who owns it and who runs it. Press any name for its story.</p>
+        <Directory today={today} onOpen={open} />
       </section>
       <section aria-labelledby="ow-owners">
         <h2 id="ow-owners">Meet the owners</h2>

@@ -1,0 +1,44 @@
+/* The banners on the proposal cards (PlanArt.jsx). Unique prefix: pa-. Everything that moves changes position or fade only, slowly, and returns to where it began. */
+.nw-art { display: block; width: 100%; height: 156px; background: linear-gradient(180deg, color-mix(in srgb, var(--sc) 52%, #0b1530), var(--sc) 62%, color-mix(in srgb, var(--sc) 72%, #fff)); }
+.nw-art .pa-fare { font: 800 25px 'Public Sans', system-ui, sans-serif; letter-spacing: -0.8px; }
+.nw-art .pa-per { font: 700 10px 'Public Sans', system-ui, sans-serif; letter-spacing: 0.2px; }
+.nw-art .pa-cloud { animation: pa-drift 16s ease-in-out infinite alternate; }
+.nw-art .pa-cloud-slow { animation-duration: 23s; animation-direction: alternate-reverse; }
+/* one whole wavelength, so the loop has no seam */
+.nw-art .pa-wave { animation: pa-wave 6s linear infinite; }
+.nw-art .pa-wave2 { animation-duration: 4.5s; animation-direction: reverse; }
+.nw-art .pa-drop { animation: pa-drip 2.4s cubic-bezier(0.5, 0, 1, 1) infinite; }
+.nw-art .pa-drop.pa-late { animation-delay: -1.2s; }
+.nw-art .pa-ripple { transform-box: fill-box; transform-origin: center; animation: pa-ripple 1.2s ease-out infinite; }
+.nw-art .pa-float { animation: pa-float 4.5s ease-in-out infinite; }
+.nw-art .pa-sway { animation: pa-sway 6s ease-in-out infinite; }
+.nw-art .pa-glide { animation: pa-glide 7s ease-in-out infinite; }
+.nw-art .pa-lines { animation: pa-lines 7s ease-in-out infinite; }
+.nw-art .pa-beat { animation: pa-beat 2.8s ease-in-out infinite; }
+.nw-art .pa-spin { animation: pa-turn 8s linear infinite; }
+.nw-art .pa-spin-fast { animation-duration: 6s; }
+.nw-art .pa-spark { animation: pa-spark 3.6s ease-in-out infinite; }
+.nw-art .pa-spark.pa-late { animation-delay: -1.8s; }
+.nw-art .pa-pulse { animation: pa-pulse 2.4s ease-in-out var(--d) infinite both; }
+.nw-art .pa-coin { animation: pa-coin 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) var(--d) both; }
+.nw-art .pa-tick { stroke-dasharray: 1; animation: pa-draw 0.8s ease 0.5s both; }
+.nw-art .pa-ban { animation: pa-pop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) 0.4s both; }
+.nw-art .pa-hop { animation: pa-hop 2.6s ease-in-out infinite; }
+@keyframes pa-drift { from { transform: translateX(-9px); } to { transform: translateX(9px); } }
+@keyframes pa-wave { to { transform: translateX(-80px); } }
+@keyframes pa-drip { 0% { opacity: 0; transform: translateY(-5px); } 25% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(16px); } }
+@keyframes pa-ripple { from { opacity: 0.8; transform: scale(0.3); } to { opacity: 0; transform: scale(1.6); } }
+@keyframes pa-float { 50% { transform: translateY(-5px); } }
+@keyframes pa-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes pa-glide { 50% { transform: translateX(12px); } }
+@keyframes pa-lines { 0%, 100% { opacity: 0.2; } 30% { opacity: 0.75; } 60% { opacity: 0.2; } }
+@keyframes pa-beat { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.09); } }
+@keyframes pa-turn { to { transform: rotate(360deg); } }
+@keyframes pa-spark { 0%, 100% { opacity: 0; } 50% { opacity: 0.9; } }
+@keyframes pa-pulse { 0%, 100% { opacity: 0.1; } 45% { opacity: 1; } }
+@keyframes pa-coin { from { opacity: 0; transform: translateY(-14px); } }
+@keyframes pa-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pa-pop { from { opacity: 0; transform: scale(1.35); } }
+@keyframes pa-hop { 0%, 40%, 100% { transform: translateY(0); } 20% { transform: translateY(-9px); } }
+@media (prefers-reduced-motion: reduce) { .nw-art * { animation: none !important; } }
+html[data-calm] .nw-art * { animation: none !important; }

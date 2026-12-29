@@ -29,26 +29,8 @@
 .ow-key { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; margin: 0 0 6px; padding: 0; }
 .ow-key li { display: flex; align-items: center; gap: 7px; font: 600 13px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .ow-key li::before { content: ""; width: 12px; height: 12px; border-radius: 4px; background: var(--oc); }
-.ow-kind { margin: 18px 0 0; }
-.ow-kind h3 { margin: 0 0 10px; padding-bottom: 6px; border-bottom: 3px solid color-mix(in srgb, var(--oc) 55%, var(--c-hairline)); font: 700 16px "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
-.ow-kind ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; }
-.ow-kind li { display: flex; }
-.ow-outlet { display: grid; grid-template-rows: auto auto 1fr; gap: 0; width: 100%; padding: 0; overflow: hidden; text-align: left; border-radius: 18px; border: 1px solid var(--c-hairline); border-top: 5px solid var(--oc); background: var(--c-paper-card); color: var(--c-ink); font: inherit; cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease; }
-.ow-outlet:hover { transform: translateY(-3px); box-shadow: 0 12px 26px color-mix(in srgb, var(--oc) 22%, transparent); }
-.ow-top { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: color-mix(in srgb, var(--oc) 7%, var(--c-paper-card)); }
-.ow-top > span, .ow-row > span:last-child { display: grid; gap: 1px; min-width: 0; }
-.ow-top b { font: 700 17px/1.2 "Figures", "Newsreader", Georgia, serif; }
-.ow-outlet small { font: 400 12.5px/1.35 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.ow-row { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-top: 1px solid var(--c-hairline); }
-.ow-row em { font: normal 500 12px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.ow-row b { font: 700 14px/1.3 "Public Sans", system-ui, sans-serif; }
-/* one width for every mark, so the words beside them line up */
-.ow-marks { display: flex; flex: none; justify-content: center; min-width: 66px; }
-/* two or three owners overlap, so the names keep their room */
-.ow-marks > * + * { margin-left: -16px; }
 .ow-people button > :first-child { margin-inline: 0; }
 .ow-people button > .nw-face, .ow-people button > .nw-mark, .ow-people button > .nw-logo:not([data-wide]) { margin-inline: 19px; }
-.ow-nobody { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 2px dashed var(--c-hairline); color: var(--c-ink-soft); font: 700 16px "Public Sans", system-ui, sans-serif; }
 #ow-owners { margin-top: 30px; }
 .ow-people { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 10px; }
 .ow-people li { display: flex; }
@@ -71,4 +53,4 @@
   .ow-col button b { font-size: 12px; overflow-wrap: normal; }
   .ow-col .nw-mark, .ow-col .nw-face, .ow-col .nw-logo { width: 24px !important; height: 24px !important; font-size: 10px !important; }
 }
-@media (prefers-reduced-motion: reduce) { .ow-map svg { animation: none; } .ow-map path, .ow-col li, .ow-outlet, .ow-people button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ow-map svg { animation: none; } .ow-map path, .ow-col li, .ow-people button { transition: none; } }

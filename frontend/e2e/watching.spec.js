@@ -66,3 +66,40 @@ test("on a phone nothing spills sideways, and a moment chosen below the picture 
   const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(over).toBeLessThanOrEqual(0);
 });
+
+// "On now in the Commons": Parliament's own screen, live when it sits and the last sitting day when it does not.
+const screen = (id, published, lines, extra = {}) => ({ id, published, time: published.slice(11, 16), quiet: !lines.length, lines, member: null, division: false, bell: false, notes: [], ...extra });
+
+test.describe("the live panel", () => {
+  test.use({ serviceWorkers: "block" });
+
+  test("shows what is on the screens while the house sits", async ({ page }) => {
+    const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });
+    await page.route("**/api/commons-now", (r) => r.fulfill({ json: { commons: screen(1, `${today}T12:35:00`, ["STATEMENT", "RAIL FARES"], { member: { id: 1, name: "Alex Example" } }), lords: null, replay: null } }));
+    await page.goto("/watching");
+    const panel = page.locator(".onnow");
+    await expect(panel).toContainText("Sitting now");
+    await expect(panel.locator(".onnow-screen")).toContainText("Alex Example");
+    await expect(panel.getByRole("heading", { name: "A ministerial statement" })).toBeVisible();
+    await expect(panel.getByRole("link", { name: /Watch it live/ })).toHaveAttribute("href", "https://parliamentlive.tv/Commons");
+  });
+
+  test("steps through the last sitting day when it is not sitting, and says it is from then", async ({ page }) => {
+    const past = [screen(2, "2026-12-17T10:38:00", ["BUSINESS QUESTION"]), screen(3, "2026-12-17T16:07:00", ["ADJOURNMENT"])];
+    await page.route("**/api/commons-now", (r) => r.fulfill({ json: { commons: screen(4, "2026-12-17T17:17:00", []), lords: null, replay: { day: "2026-12-17", screens: past } } }));
+    await page.goto("/watching");
+    const panel = page.locator(".onnow");
+    await expect(panel.locator(".onnow-screen")).toContainText("The House is not sitting");
+    await expect(panel.locator(".onnow-past li")).toHaveCount(2);
+    await panel.getByRole("button", { name: /^10:38/ }).click();
+    await expect(panel).toContainText("From an earlier day");
+    await expect(panel.locator(".onnow-screen")).toContainText("BUSINESS QUESTION");
+  });
+
+  test("says so, and points to Parliament TV, when the screens cannot be read", async ({ page }) => {
+    await page.route("**/api/commons-now", (r) => r.fulfill({ status: 502, json: { error: "x" } }));
+    await page.goto("/watching");
+    await expect(page.locator(".onnow")).toContainText("The screens can’t be read just now");
+    await expect(page.locator(".onnow").getByRole("link", { name: /Parliament TV/ })).toBeVisible();
+  });
+});
