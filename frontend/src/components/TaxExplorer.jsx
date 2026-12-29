@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { glide } from "../lib/scrollBehavior";
 import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, readable, solid, TEXT_WIDTH } from "../theme";
 import { card, cardTitle, pillStyle } from "../lib/onsStyles";
 import { GROUPS } from "../data/taxCatalogue";
@@ -152,7 +153,7 @@ function TaxDetail({ tax, now, nowT }) {
   const filtered = lineKey === "all" ? past : past.filter((c) => c.line.key === lineKey);
   const accent = tax.group.accent;
   return (
-    <Reveal as="section" aria-labelledby="h-tax-detail" key={tax.id} style={{ ...card, marginTop: 16, boxShadow: `var(--shadow-1), inset 0 5px 0 ${accent}`, background: `color-mix(in srgb, ${accent} 6%, ${COLORS.paperCard})` }}>
+    <Reveal as="section" aria-labelledby="h-tax-detail" key={tax.id} style={{ ...card, marginTop: 16, boxShadow: "var(--shadow-1)", background: `color-mix(in srgb, ${accent} 6%, ${COLORS.paperCard})` }}>
       <div style={{ fontFamily: FONT_BODY, fontSize: 13, fontWeight: 600, color: readable(accent) }}>{tax.group.label}</div>
       <h2 id="h-tax-detail" style={{ ...cardTitle, fontSize: "clamp(24px, 4.4vw, 34px)", marginTop: 2 }}>{tax.name}</h2>
       <p style={para}>{tax.about}</p>
@@ -229,13 +230,33 @@ function TaxDetail({ tax, now, nowT }) {
   );
 }
 
-export default function TaxExplorer({ taxId, onPick }) {
+// arrive: the reader pressed a rate somewhere else to get here, so the page moves on past the picker to that tax's chart.
+export default function TaxExplorer({ taxId, onPick, arrive }) {
   const [now] = useState(() => Date.now());
   const nowT = toT(new Date(now).toISOString().slice(0, 10));
   const tax = getTax(taxId) ?? getTax("income-tax");
   const taxes = useMemo(() => allTaxes(), []);
   const group = tax.group;
   const inGroup = taxes.filter((t) => t.group.key === group.key);
+  const detail = useRef(null);
+  useEffect(() => {
+    if (!arrive) return undefined;
+    // The rows of buttons above are still being evened out as this first draws, so wait until the chart has stopped moving (a few frames) before going to it.
+    let frame = 0;
+    let last = null;
+    let still = 0;
+    let tries = 0;
+    const settle = () => {
+      const top = detail.current?.getBoundingClientRect().top;
+      still = top === last ? still + 1 : 0;
+      last = top;
+      tries += 1;
+      if (still < 6 && tries < 60) frame = window.requestAnimationFrame(settle);
+      else detail.current?.scrollIntoView({ behavior: glide(), block: "start" });
+    };
+    frame = window.requestAnimationFrame(settle);
+    return () => window.cancelAnimationFrame(frame);
+  }, [arrive]);
 
   return (
     <div>
@@ -265,7 +286,7 @@ export default function TaxExplorer({ taxId, onPick }) {
           return (
             <button
               key={t.id} type="button" aria-pressed={on} onClick={() => onPick(t.id)} className="ge-tab ge-fadein"
-              style={{ animationDelay: `${i * 40}ms`, textAlign: "left", cursor: "pointer", padding: "14px 15px 10px", borderRadius: 18, borderStyle: "solid", borderWidth: "4px 1.5px 1.5px", borderColor: `${group.accent} ${on ? group.accent : COLORS.hairline} ${on ? group.accent : COLORS.hairline} ${on ? group.accent : COLORS.hairline}`, background: on ? `color-mix(in srgb, ${group.accent} 13%, ${COLORS.paperCard})` : COLORS.paperCard, boxShadow: on ? `0 12px 26px -16px ${group.accent}` : "none", color: COLORS.ink, display: "block" }}
+              style={{ animationDelay: `${i * 40}ms`, textAlign: "left", cursor: "pointer", padding: "14px 15px 10px", borderRadius: 18, border: `1.5px solid ${on ? group.accent : COLORS.hairline}`, background: on ? `color-mix(in srgb, ${group.accent} 13%, ${COLORS.paperCard})` : COLORS.paperCard, boxShadow: on ? `0 12px 26px -16px ${group.accent}` : "none", color: COLORS.ink, display: "block" }}
             >
               <span style={{ display: "block", fontFamily: FONT_DISPLAY, fontSize: 16.5, fontWeight: 700, lineHeight: 1.2 }}>{t.name}</span>
               <span style={{ display: "block", fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft, marginTop: 3, lineHeight: 1.4 }}>{t.summary}</span>
@@ -278,7 +299,9 @@ export default function TaxExplorer({ taxId, onPick }) {
         })}
       </div>
 
-      <TaxDetail tax={tax} now={now} nowT={nowT} />
+      <div ref={detail} style={{ scrollMarginTop: "calc(var(--header-h, 68px) + 8px)" }}>
+        <TaxDetail tax={tax} now={now} nowT={nowT} />
+      </div>
     </div>
   );
 }

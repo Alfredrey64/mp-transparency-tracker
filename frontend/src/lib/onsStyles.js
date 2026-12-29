@@ -4,11 +4,9 @@
 import { COLORS, FONT_BODY, FONT_DISPLAY } from "../theme";
 
 export const card = {
-  // A wash of the page's own colour at the top of the card, fading to the plain card, so the colour runs all the way down the page and not only in its band.
-  background: "linear-gradient(170deg, color-mix(in srgb, var(--page-accent, var(--c-brand)) 6%, var(--c-paper-card)), var(--c-paper-card) 200px)",
-  border: "1px solid color-mix(in srgb, var(--page-accent, var(--c-brand)) 16%, var(--c-hairline))",
-  // A line in the page's own colour along the top.
-  borderTop: "4px solid color-mix(in srgb, var(--page-accent, var(--c-brand)) 70%, var(--c-hairline))",
+  // A faint wash of the page's own colour at the top of the card, one even hairline all round, and a soft shadow: quiet, so the figures are what is seen.
+  background: "linear-gradient(180deg, color-mix(in srgb, var(--page-accent, var(--c-brand)) 3%, var(--c-paper-card)), var(--c-paper-card) 140px)",
+  border: "1px solid color-mix(in srgb, var(--page-accent, var(--c-brand)) 9%, var(--c-hairline))",
   borderRadius: 18,
   padding: "clamp(18px, 4.5vw, 28px)",
   boxShadow: "var(--shadow-1)",

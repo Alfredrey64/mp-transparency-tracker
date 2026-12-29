@@ -180,7 +180,6 @@ export default function DeprivationNations({ nation, kind: domain = "imd" }) {
   return (
     <>
       <section aria-labelledby={`h-dep-${nation}-what`} style={{ ...card, marginTop: 20, position: "relative", overflow: "hidden" }}>
-        <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 5, background: `${ACCENT}` }} />
         <h2 id={`h-dep-${nation}-what`} style={cardTitle}>What this shows for {note.place}</h2>
         <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.6, color: COLORS.ink, margin: "10px 0 0", maxWidth: TEXT_WIDTH }}>{note.intro}</p>
         <HowToRead place={note.place} counts={note.counts} unit={note.counts === "wards" ? "ward" : "neighbourhood"} />

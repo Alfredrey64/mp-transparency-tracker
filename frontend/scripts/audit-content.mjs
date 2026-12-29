@@ -24,7 +24,7 @@ import { changeFindings, govPath } from "./coming-changes-lib.mjs";
 import { CHANGES } from "../src/data/comingChanges.js";
 import { yearlyOnsEditions, pinnedOnsFiles, newestOnsEdition, hbaiEndYear, pinnedHbaiSlug, newestHbaiSlug, pinnedSipriYear, newestSipriYear, editionFinding, citedStatistics, laterEdition } from "./source-editions-lib.mjs";
 import { fetchFeeds, silentFeeds } from "../src/lib/newsFeeds.js";
-import { outletDrift } from "./outlet-drift.mjs";
+import { outletDrift, sourceLinks } from "./outlet-drift.mjs";
 import { controlChanges } from "../src/lib/companyChain.js";
 import { PUBLISHERS, REVIEWED } from "../src/data/outletCompanies.js";
 import { parseScreen } from "../src/lib/commonsNow.js";
@@ -118,7 +118,7 @@ async function check(url) {
 
 let links = [];
 if (!process.argv.includes("--no-links")) {
-  const urls = [...new Set(pages.flatMap((p) => p.urls))];
+  const urls = [...new Set([...pages.flatMap((p) => p.urls), ...sourceLinks()])];
   let i = 0;
   await Promise.all(Array.from({ length: 4 }, async () => { while (i < urls.length) { const u = urls[i++]; links.push(await check(u)); } }));
 }

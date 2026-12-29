@@ -112,7 +112,6 @@ export default function DeprivationUK({ kind = "imd" }) {
   return (
     <>
       <section aria-labelledby="h-dep-uk-what" style={{ ...card, marginTop: 24, position: "relative", overflow: "hidden" }}>
-        <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 5, background: `${ACCENT}` }} />
         <h2 id="h-dep-uk-what" style={cardTitle}>All four nations on one map</h2>
         <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.6, color: COLORS.ink, margin: "10px 0 0", maxWidth: TEXT_WIDTH }}>
           Each hexagon is one of the 650 Westminster constituencies, all drawn the same size so every seat counts equally. The darker the hexagon, the more of that area is among the most deprived in <strong>its own nation</strong>.

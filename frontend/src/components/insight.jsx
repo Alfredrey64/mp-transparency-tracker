@@ -115,9 +115,8 @@ export function Stats({ items, accent }) {
         return (
           <div
             key={s.label} className="stat-tile"
-            style={{ "--t": c, position: "relative", overflow: "hidden", padding: "18px 18px 16px 20px", borderRadius: 14, background: `color-mix(in srgb, ${c} 9%, ${COLORS.paperCard})`, border: `1px solid color-mix(in srgb, ${c} 30%, ${COLORS.hairline})`, minWidth: 0 }}
+            style={{ "--t": c, position: "relative", overflow: "hidden", padding: "18px 18px 16px", borderRadius: 14, background: `color-mix(in srgb, ${c} 9%, ${COLORS.paperCard})`, border: `1px solid color-mix(in srgb, ${c} 30%, ${COLORS.hairline})`, minWidth: 0 }}
           >
-            <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 5, background: c }} />
             <div style={{ ...numeric, fontSize: "clamp(26px, 5vw, 34px)", fontWeight: 600, lineHeight: 1.05, letterSpacing: "-0.02em", color: readable(c) }}><CountValue>{s.value}</CountValue></div>
             <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, fontWeight: 600, color: COLORS.ink, marginTop: 6, lineHeight: 1.35 }}>{s.label}</div>
             {s.note && <div style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: COLORS.inkSoft, marginTop: 3, lineHeight: 1.4 }}>{s.note}</div>}
@@ -132,8 +131,7 @@ export function Stats({ items, accent }) {
 // "The short version": a few plain sentences that sum up a page, set apart from the cards.
 export function Takeaways({ title = "The short version", items, accent }) {
   return (
-    <aside aria-label={title} style={{ position: "relative", overflow: "hidden", marginTop: 20, padding: "20px 24px 18px 28px", borderRadius: 14, background: `color-mix(in srgb, ${accent} 7%, ${COLORS.paperCard})`, border: `1px solid color-mix(in srgb, ${accent} 26%, ${COLORS.hairline})`, boxShadow: "var(--shadow-1)" }}>
-      <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 5, background: accent }} />
+    <aside aria-label={title} style={{ position: "relative", overflow: "hidden", marginTop: 20, padding: "20px 24px 18px", borderRadius: 14, background: `color-mix(in srgb, ${accent} 7%, ${COLORS.paperCard})`, border: `1px solid color-mix(in srgb, ${accent} 26%, ${COLORS.hairline})`, boxShadow: "var(--shadow-1)" }}>
       <h2 style={{ fontFamily: FONT_DISPLAY, fontSize: 17, fontWeight: 700, color: COLORS.ink, margin: 0 }}>{title}</h2>
       <ul style={{ margin: "8px 0 0", padding: 0, listStyle: "none", display: "grid", gap: 8 }}>
         {items.map((t, i) => (

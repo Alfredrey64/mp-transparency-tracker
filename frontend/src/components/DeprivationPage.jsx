@@ -224,7 +224,6 @@ export default function DeprivationPage() {
       {nation === "uk" ? <DeprivationUK kind={kind} /> : nation !== "england" ? <DeprivationNations key={nation} nation={nation} kind={kind} /> : (
         <>
           <section aria-labelledby="h-dep-what" style={{ ...card, marginTop: 20, position: "relative", overflow: "hidden" }}>
-            <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 5, background: `${ACCENT}` }} />
             <h2 id="h-dep-what" style={cardTitle}>What this shows</h2>
             <p style={para}>
               The government has ranked every small neighbourhood in England (about 33,000 of them, each with around 1,500 people) from the most deprived to the least. &ldquo;Deprived&rdquo; means more than being short of money. It also covers being out of work, poor health, few qualifications, crime, housing problems and a run-down local area.

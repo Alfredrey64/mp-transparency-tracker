@@ -1,10 +1,16 @@
 /* Styles used by one page only (SectorPage), kept out of the download for a first visit. */
 
-/* Britain in numbers: the range and jump bar stays in reach on a wide screen,
-   and the jump chips slide sideways rather than wrapping on a phone. */
-.ons-toolbar { background: color-mix(in srgb, var(--c-paper) 96%, transparent); z-index: 12; }
+/* Britain in numbers: the "Jump to" bar. On a wide screen it stays just under the header as a floating bar of its own, and every card a link jumps to
+   stops below it, so the whole chart is in view. */
+.ons-toolbar { padding: 4px 0; }
+.ons-jumpbar { z-index: 12; margin: 0 -6px 16px; padding: 8px 6px 10px; background: var(--c-paper); }
+.ons-jump { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 8px 10px 8px 8px; border-radius: 16px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-2); }
+.ons-jump-mark { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 10px; color: #fff; background: color-mix(in srgb, var(--page-accent, var(--c-brand)) 78%, #000); }
+.ons-jump label { font: 700 13.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink); white-space: nowrap; }
+.ons-jump select { flex: 1 1 200px; min-width: 0; max-width: 100%; height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--c-hairline); background: var(--c-paper); color: var(--c-ink); font: 600 14px "Public Sans", system-ui, sans-serif; cursor: pointer; }
 @media (min-width: 900px) and (min-height: 680px) {
-  .ons-toolbar { position: sticky; top: 0; }
+  .ons-jumpbar { position: sticky; top: var(--header-h, 68px); }
+  .ons-page [id^="s-"], .ons-page .ons-anchor { scroll-margin-top: calc(var(--header-h, 68px) + 78px); }
 }
 
 /* The fold-out explanation on each Britain in numbers card: no default marker, a turning chevron. */

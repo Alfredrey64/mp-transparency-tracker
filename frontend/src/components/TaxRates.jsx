@@ -68,6 +68,7 @@ export default function TaxRates({ param }) {
   const [nav, setNav] = useState(() => parse(param));
   const [seen, setSeen] = useState(param);
   const tabsRef = useRef(null);
+  const [arrive, setArrive] = useState(false);
   if (param !== seen) {
     setSeen(param);
     setNav(parse(param));
@@ -84,10 +85,13 @@ export default function TaxRates({ param }) {
       next = { tab, item: item ?? (tab === "taxes" ? "income-tax" : tab === "compare" ? "incomeTax.basic/growth" : null) };
     }
     const moved = next.tab !== nav.tab;
+    // A rate pressed on the overview goes all the way to its chart, not just to the top of the tab it is on.
+    const toChart = tab === "taxes" && nav.tab === "overview";
+    setArrive(toChart);
     setNav(next);
     window.history.replaceState(null, "", hashFor(next));
     // Switching view from further down the page (for example from a tile on the overview) puts the toggles back at the top.
-    if (moved && tabsRef.current && tabsRef.current.getBoundingClientRect().top < 0) tabsRef.current.scrollIntoView({ behavior: glide(), block: "start" });
+    if (moved && !toChart && tabsRef.current && tabsRef.current.getBoundingClientRect().top < 0) tabsRef.current.scrollIntoView({ behavior: glide(), block: "start" });
   }
 
   const current = TABS.find((t) => t.key === nav.tab);
@@ -122,7 +126,7 @@ export default function TaxRates({ param }) {
       </div>
       <div key={nav.tab} className="ge-fade" role="tabpanel" id="tx-panel" aria-labelledby={`tx-tab-${nav.tab}`} style={{ fontFamily: FONT_BODY }}>
         {nav.tab === "overview" && <TaxOverview param={nav.item} onPick={(id) => go("taxes", id)} />}
-        {nav.tab === "taxes" && <TaxExplorer taxId={nav.item} onPick={(id) => go("taxes", id)} />}
+        {nav.tab === "taxes" && <TaxExplorer taxId={nav.item} arrive={arrive} onPick={(id) => go("taxes", id)} />}
         {nav.tab === "who" && (
           <>
             <div role="group" aria-label="Group the changes by" className="chipgrid" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>

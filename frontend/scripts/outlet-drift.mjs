@@ -3,6 +3,10 @@ import { PROFILES } from "../src/data/outletProfiles.js";
 import { WRITERS } from "../src/data/outletWriters.js";
 import { OWNERS, STAKES } from "../src/data/outletOwners.js";
 import { PHOTOS } from "../src/data/outletPeople.js";
+import { BIOS } from "../src/data/newsBios.js";
+import OWNER_FILES from "../src/data/newsDossiers/owners.js";
+import PEOPLE_FILES from "../src/data/newsDossiers/people.js";
+import OUTLET_FILES from "../src/data/newsDossiers/outlets.js";
 
 // links and bold marks would sit between the words being looked for
 const plainText = (wikitext) => String(wikitext).replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, "$1").replace(/'''?/g, "");
@@ -22,6 +26,18 @@ export function filledAgain(profile, wikitext) {
   const box = /\|\s*(?:chief_?editor|editor)\s*=([^\n]*)/i.exec(plainText(wikitext));
   if (!box || !box[1].trim() || /vacant/i.test(box[1])) return false;
   return !(profile.former && new RegExp(profile.former, "i").test(box[1]));
+}
+
+// Every page a profile cites as where its words came from, so the weekly link check can say when one has gone.
+export function sourceLinks() {
+  const found = new Set();
+  const walk = (value) => {
+    if (!value || typeof value !== "object") return;
+    if (typeof value.url === "string" && value.url.startsWith("https://")) found.add(value.url);
+    Object.values(value).forEach(walk);
+  };
+  [PROFILES, OWNERS, WRITERS, BIOS, OWNER_FILES, PEOPLE_FILES, OUTLET_FILES].forEach(walk);
+  return [...found];
 }
 
 // Is a photo still what the site says it is? `info` is what Wikimedia Commons now says about the file (its extmetadata), or null if the file is gone.

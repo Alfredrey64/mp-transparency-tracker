@@ -14,6 +14,17 @@ import "./compare.css";
 const BADGE = { broadcast: "Broadcaster: must be impartial", lab: "Backed Labour in 2024", con: "Backed the Conservatives in 2024", sided: "Openly on a side", other: "No party backed or recorded" };
 const order = (source) => CAMPS.findIndex((c) => c.key === campOf(source));
 
+// the step numbers are drawn, not typed: a typed figure sits high or low in its circle depending on the font and browser
+const DIGITS = { 1: "M14 12.200 18 9v14", 2: "M12.200 12.600C12.400 10.400 14 9 16.100 9c2.300 0 3.900 1.500 3.900 3.700 0 3.200-4.400 5.700-7.900 10.300H20" };
+function Step({ n, id, children }) {
+  return (
+    <h3 id={id} className="sbs-step">
+      <i aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d={DIGITS[n]} /></svg></i>
+      <span>{children}</span>
+    </h3>
+  );
+}
+
 // one event on the left, the headlines it turns into on the right
 function Fork() {
   return (
@@ -27,7 +38,7 @@ function Fork() {
           <rect x="122" y={y - 15} width="120" height="30" rx="8" fill="#fff" />
           <rect x="132" y={y - 7} width="98" height="5" rx="2.500" fill="#c9d4e6" />
           <rect x="132" y={y + 3} width="66" height="5" rx="2.500" fill="#c9d4e6" />
-          <rect className="sbs-swipe" x={[180, 132, 206][i]} y={i === 1 ? y + 1 : y - 9} width={[36, 30, 24][i]} height="9" rx="3" fill="#ffc53d" />
+          <rect className="sbs-swipe" x={[180, 132, 206][i]} y={i === 1 ? y + 1 : y - 9} width={[36, 30, 24][i]} height="9" rx="3" fill={["#ffc53d", "#ff8a75", "#63b3ff"][i]} />
         </g>
       ))}
     </svg>
@@ -53,7 +64,7 @@ function Card({ card, n }) {
       <div className="sbs-only">
         {first.loaded.length ? <><b>Loaded words:</b>{first.loaded.map((w) => <span key={w}>{w}</span>)}</> : <span className="sbs-none">No loaded words from our list.</span>}
       </div>
-      <p className="sbs-read">{same ? <>Read it at {card.map((i) => <Out key={i.link} href={i.link}>{NAMES[i.source]}</Out>)}</> : <>Press the headline to read the article</>}</p>
+      <p className="sbs-read">{same ? <>Read it at {card.map((i) => <Out key={i.link} href={i.link}>{NAMES[i.source]}</Out>)}</> : <Out href={first.link}>Read the article</Out>}</p>
     </li>
   );
 }
@@ -96,7 +107,7 @@ export default function Compare({ news }) {
       </header>
       <div className="sbs-board">
         <section className="sbs-side" aria-labelledby="sbs-one">
-          <h3 id="sbs-one" className="sbs-step"><i aria-hidden="true">1</i>Pick a story</h3>
+          <Step n={1} id="sbs-one">Pick a story</Step>
           <ol className="sbs-pick" data-every={every ? "1" : undefined}>
             {stories.map((s) => (
               <li key={s.items[0].link}>
@@ -111,11 +122,11 @@ export default function Compare({ news }) {
           {stories.length > 3 && !every && <button type="button" className="sbs-every" onClick={() => setEvery(true)}>Show all {stories.length} stories</button>}
         </section>
         <section className="sbs-stage" aria-labelledby="sbs-two">
-          <h3 id="sbs-two" className="sbs-step"><i aria-hidden="true">2</i>Compare what they wrote</h3>
+          <Step n={2} id="sbs-two">Compare what they wrote</Step>
           <div ref={grow} style={{ display: "flow-root" }}>
             {got.swaps.length > 0 && (
               <div className="sbs-swaps" key={`words ${story.items[0].link}`}>
-                <b>Same thing, different words</b>
+                <b>Same thing, <em>different words</em></b>
                 {got.swaps.map((swap) => (
                   <dl key={swap.family}>
                     <dt>{swap.about}</dt>
@@ -131,8 +142,8 @@ export default function Compare({ news }) {
               </div>
             )}
             <p className="sbs-key">
-              <mark data-kind="loaded">Loaded words</mark> carry a judgement or a feeling.
-              {got.swaps.length > 0 && <> <mark data-kind="swap">Blue words</mark> are different choices for the same thing.</>}
+              <span><mark data-kind="loaded">Loaded words</mark> carry a judgement or a feeling</span>
+              {got.swaps.length > 0 && <span><mark data-kind="swap">Blue words</mark> are different choices for the same thing</span>}
             </p>
             <ul className="sbs-camps" key={`headlines ${story.items[0].link}`} data-n={cards.length}>
               {cards.map((card, n) => <Card key={card[0].link} card={card} n={n} />)}

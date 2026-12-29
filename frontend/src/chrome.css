@@ -34,6 +34,8 @@
   display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--c-ink); flex-shrink: 0; border-radius: var(--radius-s);
   font-family: "Figures", "Newsreader", Georgia, serif; font-weight: 700; font-size: 23px; letter-spacing: -0.02em; line-height: 1;
 }
+/* This face sits high in its line: without the nudge the capitals are about 2px above the middle of the bar, where the menu words are. */
+.site-brand span:not(.sr-only) { position: relative; top: 0.1em; }
 /* The book mark: drawn open, so a still mark and reduced motion show it as it rests. With data-play it starts as a closed book, grows in, then re-centres as
    the cover swings open and three pages turn. Each turn is two halves that meet at the spine: the leaf narrows to an edge (eased in), then widens on the
    left (eased out), tilting a little so it reads as a turn. --i is the leaf's place in the turn (0 is the cover), which sets when it moves. */
@@ -735,7 +737,7 @@ html[data-leaving] #main-content { opacity: 0; transition-duration: 0.06s; trans
 .page-ghost-inner { position: absolute; }
 .page-ghost-open { top: 0; z-index: 1000; }
 .page-ghost *, .page-ghost *::before, .page-ghost *::after { animation: none !important; transition: none !important; }
-.page-ghost :is(.ons-toolbar, .ma-jump, .tl-nav, .cr-sticky, .billroute-caption, .tier-panel, .hub-map, .mm-side, .lm-cap) { visibility: hidden; }
+.page-ghost :is(.ons-toolbar, .ons-jumpbar, .ma-jump, .tl-nav, .cr-sticky, .billroute-caption, .tier-panel, .hub-map, .mm-side, .lm-cap) { visibility: hidden; }
 /* While a whole page is still loading, what sits under it (the footer, "More in this section", the page's foot) waits and then fades in, so it is never seen sliding
    down the screen as the figures arrive. */
 .site-footer { animation: foot-in 0.3s var(--ease-out) backwards; }

@@ -5,10 +5,11 @@
 
 /* a map of seats, a pin dropping onto the middle one */
 .way-map i { position: absolute; width: 14px; height: 16px; background: rgba(255, 255, 255, 0.34); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
-.way-map i[data-you] { background: #fff; animation: way-you 3.8s ease-in-out infinite; }
+/* your own seat is inked dark, so the yellow marker and its white tail stand out from it */
+.way-map i[data-you] { background: #0b1f57; }
 .way-ring { position: absolute; left: 91px; top: 48px; width: 18px; height: 8px; box-sizing: border-box; border-radius: 50%; border: 2px solid #fff; opacity: 0; animation: way-ripple 3.8s ease-out infinite; }
-.way-pin { position: absolute; left: 89px; top: 25.44px; width: 22px; height: 22px; border-radius: 50% 50% 50% 0; rotate: -45deg; background: #FFD14D; box-shadow: -2px 4px 9px rgba(0, 0, 0, 0.28); animation: way-hop 3.8s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
-.way-pin i { position: absolute; left: 7px; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--f); clip-path: none; }
+.way-pin { position: absolute; left: 89px; top: 25.44px; width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #0b1f57; border-radius: 50% 50% 50% 0; rotate: -45deg; background: #FFD14D; box-shadow: -2px 4px 9px rgba(0, 0, 0, 0.28); animation: way-hop 3.8s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.way-pin i { position: absolute; left: 5px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--f); clip-path: none; }
 
 /* money moving from a company to an MP */
 .way-end { position: absolute; top: 29px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: #fff; color: var(--f); box-shadow: 0 8px 14px rgba(0, 0, 0, 0.22); }
@@ -80,7 +81,6 @@
 @keyframes way-appear { from { opacity: 0; } }
 @keyframes way-hop { 0%, 30%, 100% { translate: 0 0; } 48% { translate: 0 -13px; } 64% { translate: 0 0; } 71% { translate: 0 -3px; } 78% { translate: 0 0; } }
 @keyframes way-ripple { 0%, 62% { scale: 0.5; opacity: 0; } 66% { opacity: 1; } 96% { scale: 3.2; opacity: 0; } 100% { scale: 3.2; opacity: 0; } }
-@keyframes way-you { 0%, 56%, 100% { opacity: 0.6; } 68%, 86% { opacity: 1; } }
 @keyframes way-pay { 0% { translate: 0 0; opacity: 0; scale: 0.6; } 9% { opacity: 1; scale: 1; } 24% { translate: 39px -14px; } 40% { translate: 78px 0; opacity: 1; scale: 1; } 48%, 100% { translate: 92px 0; opacity: 0; scale: 0.6; } }
 @keyframes way-receive { 0%, 55%, 100% { scale: 1; } 76% { scale: 1.1; } }
 @keyframes way-write { 0% { transform: scaleX(0); opacity: 1; } 20%, 90% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }

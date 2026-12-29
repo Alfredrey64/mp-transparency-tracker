@@ -300,7 +300,6 @@ const SeriesCard = memo(function SeriesCard({ def, item, range, accent, showGove
       aria-labelledby={`h-${def.id}`}
       style={{ ...card, position: "relative", overflow: "hidden" }}
     >
-      <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 5, background: `${accent}` }} />
       <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: "10px 20px" }}>
         <h2 id={`h-${def.id}`} style={{ ...cardTitle, flex: "1 1 240px" }}>{def.label}</h2>
         {info && (
@@ -377,7 +376,6 @@ function WeeklyDeaths({ data, accent }) {
       className="ons-anchor"
       aria-labelledby="h-weekly-deaths" style={{ ...card, position: "relative", overflow: "hidden" }} id="s-weekly-deaths"
     >
-      <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 5, background: `${accent}` }} />
       <h2 id="h-weekly-deaths" style={cardTitle}>Deaths registered each week</h2>
       <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.55, color: COLORS.ink, margin: "10px 0 18px" }}>{sentence}</p>
       <LineChart
@@ -452,7 +450,6 @@ function KeyPoints({ sector, series, accent, skip }) {
   if (!points.length) return null;
   return (
     <section aria-labelledby="h-key-points" style={{ ...card, marginTop: 18, position: "relative", overflow: "hidden" }}>
-      <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 5, background: `${accent}` }} />
       <h2 id="h-key-points" style={cardTitle}>The key points</h2>
       <ol style={{ listStyle: "none", margin: "14px 0 0", padding: 0, display: "grid", gap: 12 }}>
         {points.map((p, i) => (
@@ -479,7 +476,6 @@ function InParliament({ sector, accent }) {
   const chip = { fontFamily: FONT_BODY, fontSize: 13.5, fontWeight: 600, color: COLORS.ink, textDecoration: "none", padding: "8px 14px", borderRadius: 999, border: `1px solid ${accent}77`, background: `${accent}12` };
   return (
     <section aria-labelledby="h-in-parliament" style={{ ...card, marginTop: 28, position: "relative", overflow: "hidden" }}>
-      <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 5, background: `${accent}` }} />
       <h2 id="h-in-parliament" style={cardTitle}>Where this reaches Parliament</h2>
       <p style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.55, color: COLORS.inkSoft, margin: "10px 0 18px", maxWidth: TEXT_WIDTH }}>
         Numbers like these are what MPs argue about. See who is asking ministers about them, how MPs have voted, and what the parties promise.
@@ -600,7 +596,7 @@ export default function SectorPage({ sector, param = null, embedded = false }) {
   };
 
   return (
-    <div className="regions-wrap" style={embedded ? { marginTop: 8 } : { maxWidth: 1240, margin: "0 auto", padding: PAGE_PADDING }}>
+    <div className="regions-wrap ons-page" style={embedded ? { marginTop: 8 } : { maxWidth: 1240, margin: "0 auto", padding: PAGE_PADDING }}>
       {!embedded && <PageHeader icon={Icon} accent={def.accent} title={def.title} subtitle={def.subtitle} share={loaded ? shareCard : undefined} scene={Scene ? <Scene /> : undefined} />}
 
       {failed && <div style={{ marginTop: 24 }}><LoadFailedNote item="these figures" /></div>}
@@ -641,7 +637,7 @@ export default function SectorPage({ sector, param = null, embedded = false }) {
 
           {def.key === "crime" && focusId === null && <div style={{ marginTop: 26 }}><CrimeOutcomes /></div>}
 
-          <div className="ons-toolbar" style={{ margin: "32px 0 14px", padding: "12px 0" }}>
+          <div className="ons-toolbar" style={{ margin: "32px 0 14px" }}>
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "10px 24px" }}>
               <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10 }}>
                 <span style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 700, color: COLORS.ink }}>Years of history to show<span style={{ fontWeight: 500, color: COLORS.inkSoft }}> (changes every chart and trend line below)</span></span>
@@ -656,11 +652,15 @@ export default function SectorPage({ sector, param = null, embedded = false }) {
                 <Toggle on={showGovernments} onChange={setShowGovernments}>Show who was in government</Toggle>
               </div>
             </div>
-            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 12px", marginTop: 10 }}>
-              <label htmlFor="ons-jump-select" style={{ fontFamily: FONT_BODY, fontSize: 13, fontWeight: 700, color: COLORS.ink }}>{focusId ? "Showing" : "Jump to"}</label>
+          </div>
+          <div className="ons-jumpbar">
+            <div className="ons-jump">
+              <span className="ons-jump-mark" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19V5M4 19h16M8 15l3.5-4 3 2.5L20 7" /></svg>
+              </span>
+              <label htmlFor="ons-jump-select">{focusId ? "Showing" : "Jump to"}</label>
               <select
                 id="ons-jump-select" className="ons-chip" value={focusId ?? ""} onChange={(e) => { const v = e.target.value; if (focusId !== null) setFocusId(v || null); else if (v) scrollToCard(v); }}
-                style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, padding: "7px 10px", borderRadius: 10, border: `1px solid ${COLORS.hairline}`, background: COLORS.paper, color: COLORS.ink, maxWidth: "100%", minWidth: 0, flex: "1 1 220px" }}
               >
                 {focusId === null && <option value="">A chart or tool on this page…</option>}
                 {contents.flatMap((g) => g.items).map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}

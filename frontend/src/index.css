@@ -160,7 +160,7 @@ select:focus-visible { outline: 3px solid var(--focus-ring) !important; outline-
 /* The header stays at the top and the "On this page" button floats at the bottom left, so something reached with the keyboard is scrolled clear of both rather than left underneath. Zero weight (:where), so a page's own scroll margin still wins. */
 :where(:focus-visible) { scroll-margin-top: calc(var(--header-h, 64px) + 12px); scroll-margin-bottom: 76px; }
 /* Pages with a second bar that sticks under the header (the range and jump bars, the timeline and classroom bars) need room for it as well. */
-main:has(.ons-toolbar, .ma-jump, .tl-nav, .cr-sticky) :where(:focus-visible) { scroll-margin-top: calc(var(--header-h, 64px) + 84px); }
+main:has(.ons-jumpbar, .ma-jump, .tl-nav, .cr-sticky) :where(:focus-visible) { scroll-margin-top: calc(var(--header-h, 64px) + 84px); }
 /* Something focused by the page itself (a dialog, the main region after a page change) does not need a ring. */
 [tabindex="-1"]:focus-visible { outline: none; }
 
@@ -357,7 +357,7 @@ main:has(.ons-toolbar, .ma-jump, .tl-nav, .cr-sticky) :where(:focus-visible) { s
     --c-ink: #111 !important; --c-ink-soft: #444 !important; --c-paper: #fff !important; --c-paper-card: #fff !important; --c-hairline: #ccc !important;
   }
   body { background: #fff !important; }
-  aside, .skip-link, .ons-toolbar, .ons-noprint, button.ons-tap, button.ons-chip, [role="status"], [role="switch"], [role="radiogroup"] { display: none !important; }
+  aside, .skip-link, .ons-toolbar, .ons-jumpbar, .ons-noprint, button.ons-tap, button.ons-chip, [role="status"], [role="switch"], [role="radiogroup"] { display: none !important; }
   .mp-app-shell { display: block !important; }
   .ons-anchor, main { opacity: 1 !important; transform: none !important; }
   .ons-anchor { break-inside: avoid; box-shadow: none !important; margin-bottom: 14px; }

@@ -1,48 +1,110 @@
 /** @jsxImportSource react */
 import "./groupart.css";
 
-// The banner over each kind of outlet carries a row of line icons from that kind's world: a studio's, a news stand's, a researcher's desk, a campaign's.
-// One weight of white line on glass tiles, set across whatever room is left between the words and the count; the last are dropped where there is less. Decoration only.
-const SCENES = {
-  broadcast: [
-    "M12 3a3 3 0 0 0-3 3v5.5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7", // studio microphone
-    "M4 7.5h16a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1ZM8 3l4 4.5L16 3M7 22h10", // television
-    "M12 4v16M7.500 20.500h9M5 7h14M5 7l-2.800 6.500a2.800 2.800 0 0 0 5.600 0ZM19 7l-2.800 6.500a2.800 2.800 0 0 0 5.600 0Z", // level scales: the duty to be fair
-    "M4 10h16a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1ZM6 10l11-6M8.500 17.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5ZM14 13.500h4M14 16.500h4", // radio
-    "M12 11.500V21M8.500 21h7M12 11.500a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3ZM8.500 13.500a5 5 0 0 1 0-7M15.500 6.500a5 5 0 0 1 0 7M5.500 16a8.500 8.500 0 0 1 0-12M18.500 4a8.500 8.500 0 0 1 0 12", // mast
-  ],
-  papers: [
-    "M4 5h13v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2ZM17 9h3v9a2 2 0 0 1-1 1.700M7 8.500h7M7 12h3v3.500H7zM12.500 12H14M12.500 15.500H14", // newspaper
-    "M8 2.500h8a1.500 1.500 0 0 1 1.500 1.500v16a1.500 1.500 0 0 1-1.500 1.500H8A1.500 1.500 0 0 1 6.500 20V4A1.500 1.500 0 0 1 8 2.500ZM9.500 7h5M9.500 10h5M9.500 13h3M11 18.500h2", // news on a phone
-    "M4 20l1.200-4.500L16 4.700a2.100 2.100 0 0 1 3 3L8.500 18.800ZM14 6.700l3 3M13 20h7", // pen
-    "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3.500 12h17M12 3c2.400 2.400 3.600 5.400 3.600 9s-1.200 6.600-3.600 9c-2.400-2.400-3.600-5.400-3.600-9S9.600 5.400 12 3Z", // the web
-    "M6 16.500V10a6 6 0 0 1 12 0v6.500l1.500 1.500h-15ZM10 20.500a2 2 0 0 0 4 0M12 4V2.500", // alert
-    "M6 3h12v18l-6-4-6 4ZM9 7.500h6M9 11h6", // saved story
-  ],
-  specialist: [
-    "M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13ZM15.500 15.500 20.500 20.500M7.800 10.500l2 2 3.500-3.800", // checking
-    "M5 21h14M9 21V9.500h6V21M7.800 9.500 12 3l4.200 6.500ZM12 3V1.800M12 15a1.600 1.600 0 1 0 0-3.200 1.600 1.600 0 0 0 0 3.200Z", // the clock tower
-    "M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM14 3v5h5M9 14.500l2.200 2.200 3.800-4", // a document passed
-    "M4 20h16M7 20v-7M12 20V5M17 20v-10", // figures
-    "M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM10 9.200a2 2 0 1 1 2.800 1.900c-.500.200-.800.600-.800 1.200M12 14.300v.100", // a question
-  ],
-  party: [
-    "M4 10v4a1 1 0 0 0 1 1h2.500L16 19V5L7.500 9H5a1 1 0 0 0-1 1ZM19 9.500a3.500 3.500 0 0 1 0 5M7.500 15l1.200 5.500h2.500L10.500 16", // megaphone
-    "M12 13.500a5.500 5.500 0 1 0 0-11 5.500 5.500 0 0 0 0 11ZM12 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM9 12.500 7 21l3.200-1.400L12 22l1.800-2.400L17 21l-2-8.500", // rosette
-    "M4 12h16v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1ZM8 12V4h8v8M10 7.500l1.500 1.500L14.500 6M8 16.500h8", // ballot box
-    "M5 3h14v11H5ZM12 14v7.500M8.500 7h7M8.500 10h4.500", // placard
-    "M4 4h16v12h-9l-5 4.500V16H4ZM8 8.500h8M8 11.500h5", // having their say
-  ],
-};
+// The banner over each kind of outlet carries one picture of what sets that kind apart:
+//   broadcasters    a balance that settles level with a view in each pan, for the legal duty to be fair
+//   newspapers      one photograph on three front pages, each leaning its own way under its own headline
+//   specialists     a claim on paper with a glass passing over it, then marked checked or still in question, beside the clock tower
+//   party sites     a rosette worn openly and a megaphone, for saying whose side they are on
+// The pictures are plain page elements moved with CSS, not shapes moved inside one drawing, which Safari places wrongly when the page is magnified. Decoration only.
+
+const Pan = ({ side, fill }) => (
+  <span className="ga-pan" data-side={side}>
+    <svg width="64" height="56" viewBox="0 0 64 56" fill="none">
+      <path d="M32 1 7 44M32 1l25 43" stroke="#fff" strokeOpacity="0.7" strokeWidth="1.400" />
+      <path d="M17 23h30a5 5 0 0 1 5 5v7a5 5 0 0 1-5 5H29l-7 5v-5h-5a5 5 0 0 1-5-5v-7a5 5 0 0 1 5-5Z" fill={fill} />
+      <path d="M19 29h26M19 34.500h17" stroke="#0c1730" strokeOpacity="0.55" strokeWidth="2.200" strokeLinecap="round" />
+      <path d="M3 45h58c-3 6-15 9-29 9S6 51 3 45Z" fill="#fff" />
+    </svg>
+  </span>
+);
+
+const Balance = () => (
+  <>
+    <i className="ga-post" />
+    <i className="ga-foot" />
+    <i className="ga-beam" />
+    <i className="ga-pivot" />
+    <Pan side="left" fill="#ffc53d" />
+    <Pan side="right" fill="#7cc4ff" />
+  </>
+);
+
+const PAGES = [["left", "#e5484d"], ["mid", "#2f80ed"], ["right", "#e8940c"]];
+const FrontPages = () => PAGES.map(([at, ink]) => (
+  <span key={at} className="ga-page" data-at={at} style={{ "--ink": ink }}>
+    <i className="ga-mast" />
+    <svg width="48" height="24" viewBox="0 0 48 24">
+      <rect width="48" height="24" rx="2.500" fill="#cfe0f5" />
+      <circle cx="35" cy="8" r="4" fill="#fff" />
+      <path d="M0 24 14 10l9 8 7-5 18 11Z" fill="#6f8fb8" />
+    </svg>
+    <i className="ga-head" />
+    <i className="ga-head" />
+    <i className="ga-text" />
+    <i className="ga-text" />
+  </span>
+));
+
+const Verdict = ({ kind }) => (
+  <span className="ga-verdict" data-kind={kind}>
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#0c1730" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+      {kind === "yes" ? <path d="m8 14.500 4 4 8-9" /> : <><path d="M10.500 10.500a3.500 3.500 0 1 1 5 3.200c-1 .500-1.500 1.200-1.500 2.300" /><path d="M14 20.500v.100" /></>}
+    </svg>
+  </span>
+);
+
+const Checking = () => (
+  <>
+    <span className="ga-tower">
+      <svg width="30" height="82" viewBox="0 0 30 82" fill="#fff">
+        <path d="M15 0 17 12h-4ZM9 26l6-14 6 14ZM7 26h16v22H7ZM9 48h12v30H9ZM5 78h20v4H5Z" />
+        <circle cx="15" cy="37" r="6" fill="#2b2560" />
+        <path d="M15 33.500V37l2.500 1.500M12.500 54v18M17.500 54v18" stroke="#fff" strokeWidth="1.300" fill="none" />
+        <path d="M12.500 54v18M17.500 54v18" stroke="#2b2560" strokeWidth="1.300" fill="none" />
+      </svg>
+    </span>
+    <span className="ga-sheet"><i /><i /><i className="ga-claim" /><i /><i /></span>
+    <span className="ga-glass">
+      <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+        <circle cx="21" cy="21" r="16" fill="#fff" fillOpacity="0.28" stroke="#ffc53d" strokeWidth="4" />
+        <path d="m33 33 13 13" stroke="#ffc53d" strokeWidth="6" strokeLinecap="round" />
+        <path d="M11 17c2-5 6-7 10-7" stroke="#fff" strokeWidth="2.400" strokeLinecap="round" />
+      </svg>
+    </span>
+    <Verdict kind="yes" />
+    <Verdict kind="ask" />
+  </>
+);
+
+const Colours = () => (
+  <>
+    <span className="ga-rosette">
+      <svg width="62" height="86" viewBox="0 0 62 86" fill="none">
+        <path d="M22 44 12 82l11-6 7 9 5-40ZM40 44l10 38-11-6-7 9-5-40Z" fill="#ff8a75" />
+        <path d="m31 2 6 5 8-1 3 7 7 3-1 8 5 6-5 6 1 8-7 3-3 7-8-1-6 5-6-5-8 1-3-7-7-3 1-8-5-6 5-6-1-8 7-3 3-7 8 1Z" fill="#ffc53d" />
+        <circle cx="31" cy="30" r="17" fill="#fff" />
+        <path d="m31 20 3 6.500 7 .700-5.300 4.700 1.600 7L31 35.300l-6.300 3.600 1.600-7-5.300-4.700 7-.700Z" fill="#a5451d" />
+      </svg>
+    </span>
+    <span className="ga-horn">
+      <svg width="70" height="62" viewBox="0 0 70 62" fill="none">
+        <path d="M6 22h14l36-20v52L20 36H6a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4Z" fill="#fff" />
+        <path d="M14 36h11l4 21a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-2.500Z" fill="#fff" fillOpacity="0.8" />
+        <rect x="55" width="7" height="56" rx="3.500" fill="#ffc53d" />
+      </svg>
+    </span>
+    {[0, 1, 2].map((i) => <i key={i} className="ga-wave" style={{ "--n": i }} />)}
+  </>
+);
+
+const PICTURES = { broadcast: Balance, papers: FrontPages, specialist: Checking, party: Colours };
 
 export default function GroupArt({ group }) {
+  const Picture = PICTURES[group];
   return (
     <span className="ga" aria-hidden="true">
-      {SCENES[group].map((d, i) => (
-        <span key={d} className="ga-tile" style={{ "--i": i }}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.400" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
-        </span>
-      ))}
+      <span className="ga-stage" data-of={group}><Picture /></span>
     </span>
   );
 }

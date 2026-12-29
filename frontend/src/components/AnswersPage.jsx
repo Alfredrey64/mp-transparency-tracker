@@ -114,7 +114,6 @@ function AnswerCard({ answer }) {
       style={{ display: "grid", gap: 18 }}
     >
       <section style={{ ...card, position: "relative", overflow: "hidden", background: `linear-gradient(120deg, ${ACCENT}14 0%, ${COLORS.paperCard} 55%)` }}>
-        <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 5, background: `${ACCENT}` }} />
         <div style={{ display: "inline-flex", alignItems: "center", gap: 7, fontFamily: FONT_BODY, fontSize: 12.5, fontWeight: 700, color: readable(ACCENT) }}><span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 24, height: 24, borderRadius: 8, background: `${ACCENT}1f` }}><TopicIcon size={14} /></span>{answer.topic}</div>
         <h2 id="h-answer" style={{ ...cardTitle, fontSize: "clamp(22px, 4vw, 30px)", margin: "4px 0 14px" }}>{answer.question}</h2>
         <div style={{ fontFamily: FONT_BODY, fontSize: 12.5, fontWeight: 700, color: COLORS.inkSoft, marginBottom: 4 }}>In short</div>

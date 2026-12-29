@@ -43,22 +43,18 @@
 @keyframes ec-drop { from { transform: translateY(-46px); opacity: 0; } }
 
 /* ---- Taxes ---- */
-/* The Government coin sits partly above the picture, in the open sky of the heading band, so the picture below is not crowded: this one scene may draw up to 40px above its own box (the sides and foot stay clipped). */
-.hs-scene[data-kind="taxes"] { overflow: visible; clip-path: inset(-40px 0 0 0); }
-.hs-scene[data-kind="taxes"] svg { overflow: visible; }
-.tx-ring { fill: none; stroke: #F3C65A; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; animation: tx-ring 1.4s ease-out var(--d) backwards; }
-@keyframes tx-ring { from { opacity: 0.85; transform: scale(1); } to { opacity: 0; transform: scale(1.3); } }
-/* the signs over the earners and services are too small to read on a phone, so they are left out there */
+/* Gold bands run from each tax to the Treasury and on to each service. A coin (a single round dash) travels each one: the path is measured as 1000 long and
+   the dash repeats every 1000, so one trip ends exactly where the next begins. They run a few times and then rest, out of sight. */
+.tx-band, .tx-thread, .tx-coin { fill: none; stroke-linecap: round; }
+.tx-band { stroke: #F6C453; stroke-width: 13; opacity: 0.5; }
+.tx-thread { stroke: #FFF1C4; stroke-width: 1.6; opacity: 0.9; }
+.tx-coin { stroke: #FFD24A; stroke-width: 9; stroke-dasharray: 0.1 999.9; opacity: 0; animation: tx-run 3.4s linear var(--d) 5; }
+.tx-rim { stroke: #A8740F; stroke-width: 12; }
+@keyframes tx-run { 0% { stroke-dashoffset: 1000; opacity: 0; } 8%, 90% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.tx-mark { animation: tx-pop 0.5s var(--ease-out) var(--d) backwards; transform-box: fill-box; transform-origin: center; }
+@keyframes tx-pop { from { opacity: 0; transform: scale(0.6); } }
+/* the names are too small to read on a phone, so they are left out there */
 @media (max-width: 560px) { .tx-lbls { display: none; } }
-/* The coin taken from an earner's stack vanishes at the moment its twin sets off, and the coin that lands on a public service's stack drops in when the twin arrives: the picture ends with two fewer coins in each earner's stack and two more in each service's. */
-.tx-take { opacity: 0; animation: tx-vanish 0.25s ease-in var(--d) backwards; }
-@keyframes tx-vanish { from { opacity: 1; } }
-.tx-land { animation: tx-land 0.4s var(--ease-out) var(--d) backwards; }
-@keyframes tx-land { from { opacity: 0; transform: translateY(-20px); } }
-.tx-fly-in, .tx-fly-out { fill: #F7D675; stroke: #B88A2C; stroke-width: 1.2; offset-distance: 0%; opacity: 0; }
-.tx-fly-in { animation: tx-fly-in var(--t) cubic-bezier(0.4, 0.05, 0.6, 1) var(--d) 1 backwards; }
-.tx-fly-out { animation: ec-travel var(--t) cubic-bezier(0.4, 0.05, 0.6, 1) var(--d) 1 backwards; }
-@keyframes tx-fly-in { 0% { offset-distance: 0%; opacity: 1; } 88% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
 
 .ec-flow { fill: #F7D675; stroke: #B88A2C; stroke-width: 1; offset-distance: 0%; opacity: 0; animation: ec-travel 2.9s linear var(--d) 1 backwards; }
 /* three coins per stream, each starting a beat after the last, so the streams run for a few seconds and then rest */
@@ -80,10 +76,10 @@
 /* Calmer motion: every picture is simply finished, and what only exists while it moves (coins, smoke) stays away. */
 @media (prefers-reduced-motion: reduce) {
   .hs-scene *, .hs-scene *::before { animation: none !important; transition: none !important; }
-  .ec-flow, .ec-puff, .ec-coin, .tx-fly-in, .tx-fly-out { opacity: 0 !important; }
+  .ec-flow, .ec-puff, .ec-coin, .tx-coin { opacity: 0 !important; }
 }
 html[data-calm] .hs-scene * { animation: none !important; }
-html[data-calm] :is(.ec-flow, .ec-puff, .ec-coin, .tx-fly-in, .tx-fly-out) { opacity: 0 !important; }
+html[data-calm] :is(.ec-flow, .ec-puff, .ec-coin, .tx-coin) { opacity: 0 !important; }
 
 /* ---- the richer scenes ---- */
 .ec-sun { animation: ec-sunrise 6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s backwards; }

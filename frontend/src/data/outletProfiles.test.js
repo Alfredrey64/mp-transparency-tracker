@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { PROFILES } from "./outletProfiles";
 import { OWNERS, OWNER_KINDS, STAKES } from "./outletOwners";
 import { PHOTOS } from "./outletPeople";
@@ -21,6 +21,14 @@ describe("outlet profiles", () => {
       expect(p.history && p.owner && p.answers).toBeTruthy();
       expect(Array.isArray(p.record)).toBe(true);
       expect(p.sources.length).toBeGreaterThan(0);
+    }
+  });
+  it("has a square logo for every outlet, large enough to stay sharp", () => {
+    for (const { key } of SOURCES) {
+      const png = readFileSync(`public/outlets/${MARK_FILE[key] ?? key}.png`);
+      const [width, height] = [png.readUInt32BE(16), png.readUInt32BE(20)];
+      expect(width, key).toBe(height);
+      expect(width, key).toBeGreaterThanOrEqual(96);
     }
   });
   it("notices when a named editor is no longer on the source page", () => {

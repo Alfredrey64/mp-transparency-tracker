@@ -241,8 +241,7 @@ export function JobsScene() {
   );
 }
 
-// ---------- Public finances: the Treasury under a flag, the Budget box taking in coins, scales that settle, and stacks that climb ----------
-// ---------- Public finances: the Treasury at the centre with the books balanced either side: matching rows of coin stacks, the tallest at the edges, joined by a dotted line ----------
+// ---------- Public finances: the Treasury at the centre with the books balanced either side: matching rows of coin stacks, the tallest at the edges ----------
 const FIN_L = [{ x: 170, n: 13 }, { x: 234, n: 11 }, { x: 298, n: 9 }, { x: 362, n: 7 }, { x: 426, n: 5 }];
 const FIN_R = FIN_L.map((s) => ({ x: 1440 - s.x, n: s.n })).reverse();
 const COIN = 7;
@@ -257,14 +256,11 @@ function Stack({ x, n, s }) {
     </g>
   );
 }
-export function FinanceScene() {
-  const tops = [...FIN_L, ...FIN_R].map((s) => `${s.x},${186 - s.n * COIN}`);
+// the Treasury: three steps, ten columns, an entablature and a pediment with a rising sun, a flag on top. Public finances and Taxes share it.
+function Treasury({ id }) {
   return (
-    <Scene kind="finance">
-      <Backdrop id="fn" day sun={null} far={false} clouds={[[400, 40, 1, 16], [1010, 34, 1.2, 25], [1270, 62, 0.7, 33]]} />
-      <g className="hs-1">{BACK.map((b, i) => <rect key={i} x={b.x} y={200 - b.h * 0.6} width={b.w} height={b.h * 0.6} />)}</g>
-      {/* the Treasury: three steps, ten columns, an entablature and a pediment with a rising sun, a flag on top */}
-      <g fill="url(#fn-bld)">
+    <g className="tr-hall">
+      <g fill={`url(#${id}-bld)`}>
         <rect x="476" y="184" width="488" height="8" /><rect x="492" y="176" width="456" height="8" /><rect x="506" y="168" width="428" height="8" />
         <rect x="516" y="104" width="408" height="64" />
         <rect x="504" y="94" width="432" height="12" /><path d="M496 94 720 34 944 94z" />
@@ -275,231 +271,81 @@ export function FinanceScene() {
       <g className="fn-recess">{Array.from({ length: 9 }, (_, i) => <rect key={i} x={547 + i * 40.5} y="112" width="20" height="50" rx="2" />)}</g>
       <g className="hs-pillar">{Array.from({ length: 10 }, (_, i) => <g key={i}><rect x={530 + i * 40.5 - 9} y="106" width="18" height="62" rx="2" /><path d={`M${530 + i * 40.5} 110v54`} stroke="var(--s2)" strokeWidth="1.2" opacity=".7" /></g>)}</g>
       <path d="M720 34V6" stroke="#C9D3E6" strokeWidth="2" /><circle cx="720" cy="4.5" r="2.6" fill="#E8C766" /><g className="ec-flag"><path d="M720 6h28l-6 6 6 6h-28z" fill="var(--a)" /></g>
-      {/* the same stacks on both sides, rising towards the edges, with a dotted line over their tops */}
+    </g>
+  );
+}
+export function FinanceScene() {
+  return (
+    <Scene kind="finance">
+      <Backdrop id="fn" day sun={null} far={false} clouds={[[400, 40, 1, 16], [1010, 34, 1.2, 25], [1270, 62, 0.7, 33]]} />
+      <g className="hs-1">{BACK.map((b, i) => <rect key={i} x={b.x} y={200 - b.h * 0.6} width={b.w} height={b.h * 0.6} />)}</g>
+      <Treasury id="fn" />
+      {/* the same stacks on both sides, rising towards the edges */}
       {FIN_L.map((s, i) => <Stack key={`l${i}`} x={s.x} n={s.n} s={i} />)}
       {FIN_R.map((s, i) => <Stack key={`r${i}`} x={s.x} n={s.n} s={FIN_L.length + i} />)}
-      <polyline className="hs-dash" points={tops.slice(0, 5).join(" ")} /><polyline className="hs-dash" points={tops.slice(5).join(" ")} />
       <g className="hs-3 sv-ground"><rect x="0" y="190" width="1440" height="10" /></g>
     </Scene>
   );
 }
 
-// ---------- Taxes: people and companies stand in a row with their income stacked beside them as coins, a few coins from each are taken to the Treasury's coin in the middle, and are then spent on a hospital, a school, defence and transport on the far side ----------
-// Nothing here is drawn to scale or stands for a figure: it shows the route a tax coin takes. Each earner pays two coins; every public service receives two.
-const TX_E = [130, 290, 450, 590];
-const TX_R = [850, 990, 1150, 1310];
-const TX_HUB = { x: 720, y: 58 };
-const TX_R_HUB = 40; // radius of the Government coin
-const TX_PITCH = 5.5;
-const txY = (k) => 186.5 - k * TX_PITCH;
-const TX_N = [7, 6, 9, 11]; // coins in each earner's stack to begin with
-const TX_BASE = [3, 2, 3, 2]; // coins each public service already has
-const TX_OFF_E = [42, 46, 50, 40];
-const TX_OFF_R = [46, 46, 40, 50];
-const TX_IN = 1.5; const TX_OUT = 1.5;
-const txStart = (i, c) => 2.4 + i * 0.5 + c * 1.7;
-const txTo = (i, c) => (i + c * 2) % 4;
-const txArrive = (i, c) => txStart(i, c) + TX_IN + 0.1 + TX_OUT;
-const txEx = (i) => TX_E[i] + TX_OFF_E[i];
-const txRx = (j) => TX_R[j] - TX_OFF_R[j];
-// every coin's journey: from the top of an earner's stack, up to the Treasury, down to the top of a public service's stack
-const TX_TRIPS = [0, 1, 2, 3].flatMap((i) => [0, 1].map((c) => ({ i, c, j: txTo(i, c), start: txStart(i, c), arrive: txArrive(i, c) })));
-TX_TRIPS.forEach((t) => { t.landK = TX_BASE[t.j] + TX_TRIPS.filter((o) => o.j === t.j && o.arrive < t.arrive).length; });
-const txFrom = (t) => `M${txEx(t.i)} ${txY(TX_N[t.i] - 1 - t.c)}Q${(txEx(t.i) + TX_HUB.x) / 2} -14 ${TX_HUB.x - TX_R_HUB + 4} ${TX_HUB.y + 4}`;
-const txOnward = (t) => `M${TX_HUB.x + TX_R_HUB - 4} ${TX_HUB.y + 4}Q${(TX_HUB.x + txRx(t.j)) / 2} -14 ${txRx(t.j)} ${txY(t.landK)}`;
-// signs above each earner and each public service (the y is just above the top of each picture)
-const TX_E_LBL = [["Workers", 100], ["Shops", 116], ["Factories", 109], ["Big firms", 78]];
-const TX_R_LBL = [["Hospitals", 98], ["Schools", 80], ["Defence", 134], ["Transport", 126]];
-function TxSign({ x, y, text }) {
-  const w = text.length * 7.4 + 16;
+// ---------- Taxes: the three biggest taxes flow into the Treasury, and out again to three of the biggest things it pays for ----------
+// Nothing here is drawn to scale or stands for a figure, which is why every stream is the same width.
+const TX_ROWS = [54, 108, 162]; // where the round marks sit
+const TX_DOOR = [124, 141, 158]; // where their streams meet the Treasury, close together so they read as one flow
+const TX_X = 340; // the left-hand marks; the right-hand ones mirror them
+const txIn = (i) => `M${TX_X} ${TX_ROWS[i]}C${TX_X + 110} ${TX_ROWS[i]} 420 ${TX_DOOR[i]} 540 ${TX_DOOR[i]}`;
+const txOut = (i) => `M900 ${TX_DOOR[i]}C1020 ${TX_DOOR[i]} ${1440 - TX_X - 110} ${TX_ROWS[i]} ${1440 - TX_X} ${TX_ROWS[i]}`;
+const TX_ICONS = {
+  income: <><circle cx="0" cy="-6" r="5.2" /><path d="M-10 11c0-6 4.4-9.4 10-9.4S10 5 10 11" /></>,
+  insurance: <><rect x="-12" y="-8.5" width="24" height="17" rx="3" /><circle cx="-5.5" cy="-1.5" r="2.8" /><path d="M-9.5 4.5c.6-2.4 2-3.4 4-3.4s3.400 1 4 3.400M2 -3h6M2 2.500h6" /></>,
+  vat: <><path d="M-9.5 -4h19l-1.6 14.500a2 2 0 0 1-2 1.800H-5.900a2 2 0 0 1-2-1.800z" /><path d="M-4.500 -4v-2.500a4.500 4.500 0 0 1 9 0V-4" /></>,
+  health: <path d="M-3.800 -11h7.600v7.200H11v7.600H3.800V11h-7.6V3.800H-11v-7.600h7.200z" />,
+  pensions: <><path d="M-12 -1a12 10.500 0 0 1 24 0q-3-2.600-6 0-3-2.600-6 0-3-2.600-6 0-3-2.600-6 0z" /><path d="M0 -1v9a3 3 0 0 1-6 0M0 -11.500v-1.500" /></>,
+  schools: <><path d="M-13 -4 0 -10 13 -4 0 2z" /><path d="M-7 -1v6.500c4 3.600 10 3.600 14 0V-1M13 -4v8" /></>,
+};
+const TX_IN_MARKS = [["income", "Income tax"], ["insurance", "National Insurance"], ["vat", "VAT"]];
+const TX_OUT_MARKS = [["health", "Health"], ["pensions", "Pensions and benefits"], ["schools", "Schools"]];
+function TxMark({ x, y, icon, label, side, i }) {
+  const w = label.length * 7.300 + 22;
+  const at = side === "left" ? -30 - w : 30;
   return (
     <g transform={`translate(${x} ${y})`}>
-      <rect x={-w / 2} y="-10" width={w} height="17" rx="8.5" fill="#FFFFFF" opacity=".9" />
-      <text y="2.600" textAnchor="middle" fontSize="12.200" fontWeight="800" fill="#1D3050" fontFamily="Figures, 'Public Sans', system-ui, sans-serif">{text}</text>
+      <g className="tx-mark" style={{ "--d": `${(side === "left" ? 0.2 : 1.3) + i * 0.16}s` }}>
+        <circle r="27" fill="#FFFFFF" opacity=".28" />
+        <circle r="22" fill="#FFFFFF" stroke="#F2C14E" strokeWidth="2.200" />
+        <g fill="none" stroke="#1E4A86" strokeWidth="1.900" strokeLinecap="round" strokeLinejoin="round">{TX_ICONS[icon]}</g>
+      </g>
+      <g className="tx-lbls">
+        <rect x={at} y="-11.500" width={w} height="23" rx="11.500" fill="#FFFFFF" opacity=".94" />
+        <text x={at + w / 2} y="4.500" textAnchor="middle" fontSize="12.800" fontWeight="800" fill="#10294F" fontFamily="'Public Sans', system-ui, sans-serif">{label}</text>
+      </g>
     </g>
   );
 }
-const TxCoin = ({ k }) => <><ellipse cx="0" cy={txY(k) + 2} rx="15" ry="4.6" fill="#A97A1E" /><ellipse cx="0" cy={txY(k)} rx="15" ry="4.6" fill="url(#tx-gold)" /><ellipse cx="-3" cy={txY(k) - 0.6} rx="7" ry="1.5" fill="#FFF3C2" opacity=".6" /></>;
-function TxStack({ x, n, who, earner }) {
-  const trips = TX_TRIPS.filter((t) => (earner ? t.i : t.j) === who);
-  return (
-    <g transform={`translate(${x} 0)`}>
-      {Array.from({ length: n }, (_, k) => {
-        const trip = earner ? trips.find((t) => TX_N[who] - 1 - t.c === k) : null;
-        return (
-          <g key={k} className="ec-coinstack" style={{ "--d": `${0.5 + k * 0.07}s` }}>
-            {trip ? <g className="tx-take" style={{ "--d": `${trip.start}s` }}><TxCoin k={k} /></g> : <TxCoin k={k} />}
-          </g>
-        );
-      })}
-      {!earner && trips.map((t) => <g key={`${t.i}${t.c}`} className="tx-land" style={{ "--d": `${t.arrive - 0.1}s` }}><TxCoin k={t.landK} /></g>)}
-    </g>
-  );
-}
-// the people and companies that earn
-function TxEmployee() {
-  return (
-    <g transform="scale(1.9)">
-      <rect x="-4.7" y="-10" width="3.8" height="10.4" rx="1.7" fill="#2A3350" /><rect x="0.9" y="-10" width="3.8" height="10.4" rx="1.7" fill="#2A3350" />
-      <rect x="-6.2" y="-25" width="12.4" height="16" rx="4" fill="#3D6BC4" /><path d="M-2.4 -25l2.4 4 2.4-4z" fill="#fff" /><path d="M0 -24l1.5 3.4-1.5 5-1.5-5z" fill="#E0493D" />
-      <rect x="5" y="-12" width="9" height="7" rx="1.4" fill="#8A5A32" />
-      <circle cx="0" cy="-30" r="4.8" fill="#C48B5F" /><path d="M-5 -31.4a5 4.6 0 0 1 10 0c-2-1.6-8-1.6-10 0z" fill="#2B2118" />
-    </g>
-  );
-}
-function TxShop() {
+// a stream: a soft gold band, a bright thread along it, and coins that travel its length
+function TxStream({ d, i, out }) {
   return (
     <g>
-      <rect x="-32" y="-50" width="64" height="50" rx="2" fill="#F2D9A6" />
-      <path d="M-37 -50h74l-6 15h-62z" fill="#D9453A" /><path d="M-25 -50h9l-2 15h-9zM-7 -50h9l-1 15h-9zM11 -50h9l0 15h-9z" fill="#fff" />
-      <rect x="-25" y="-30" width="24" height="20" rx="1.5" fill="#D3E9F9" /><rect x="6" y="-30" width="17" height="30" rx="1.5" fill="#5A4636" />
-      <rect x="-14" y="-62" width="28" height="11" rx="2" fill="#fff" /><path d="M-8 -57h16" stroke="#D9453A" strokeWidth="2.4" strokeLinecap="round" />
+      <path className="tx-band" d={d} />
+      <path className="tx-thread" d={d} />
+      {["tx-coin tx-rim", "tx-coin"].map((cls) => <path key={cls} className={cls} d={d} pathLength="1000" style={{ "--d": `${(out ? 1.9 : 0.5) + i * 0.55}s` }} />)}
     </g>
   );
 }
-function TxFactory() {
-  return (
-    <g>
-      <rect x="20" y="-66" width="10" height="34" fill="#8E4F3C" /><rect x="19" y="-69" width="12" height="4" fill="#E8E1D6" />
-      <path d="M-34 0V-26l17-14v14l17-14v14l17-14v14l17-14V0z" fill="#B5654A" />
-      {Array.from({ length: 4 }, (_, i) => <rect key={i} x={-27 + i * 16} y="-24" width="9" height="9" rx="1" fill="#D3E9F9" />)}
-      <rect x="-12" y="-14" width="26" height="14" rx="1" fill="#7A4030" /><path d="M-12 -9h26M-12 -4h26" stroke="#5E3022" strokeWidth="1.1" />
-    </g>
-  );
-}
-function TxOffice() {
-  return (
-    <g>
-      <rect x="-23" y="-96" width="46" height="96" rx="2" fill="#7F93B5" /><rect x="-23" y="-100" width="46" height="5" rx="1" fill="#5E7396" />
-      {Array.from({ length: 6 }, (_, r) => Array.from({ length: 3 }, (_, c) => <rect key={`${r}${c}`} x={-16 + c * 12.5} y={-88 + r * 13} width="8" height="8" rx="1" fill="#D3E9F9" />))}
-      <rect x="-6" y="-14" width="12" height="14" rx="1" fill="#4A3A2C" />
-    </g>
-  );
-}
-// the public services that are paid for
-function TxHospital() {
-  return (
-    <g>
-      <rect x="-38" y="-58" width="76" height="58" rx="2" fill="#F0E2C2" />
-      <rect x="-13" y="-80" width="26" height="24" rx="2" fill="#fff" /><path d="M-3 -75h6v5h5v6h-5v5h-6v-5h-5v-6h5z" fill="#D9453A" />
-      {Array.from({ length: 4 }, (_, i) => <rect key={i} x={-30 + i * 17} y="-44" width="9" height="11" rx="1" fill="#D3E9F9" />)}
-      <rect x="-8" y="-20" width="16" height="20" rx="1.5" fill="#5A4636" /><rect x="-30" y="-24" width="9" height="11" rx="1" fill="#D3E9F9" /><rect x="21" y="-24" width="9" height="11" rx="1" fill="#D3E9F9" />
-    </g>
-  );
-}
-function TxSchool() {
-  return (
-    <g>
-      <rect x="-40" y="-44" width="80" height="44" rx="2" fill="#C86F52" />
-      <rect x="-10" y="-70" width="20" height="28" fill="#D98B63" /><path d="M-13 -70 0 -84 13 -70z" fill="#8E4F3C" /><circle cx="0" cy="-58" r="6" fill="#fff" /><path d="M0 -62v4h3" stroke="#3A2A20" strokeWidth="1.4" fill="none" strokeLinecap="round" />
-      {Array.from({ length: 2 }, (_, i) => Array.from({ length: 2 }, (_, c) => <rect key={`${i}${c}`} x={i ? 16 + c * 12 : -36 + c * 12} y="-34" width="8" height="10" rx="1" fill="#F6E7B8" />))}
-      <rect x="-7" y="-18" width="14" height="18" rx="1.5" fill="#5A4636" />
-      <path d="M0 -84V-98" stroke="#55627C" strokeWidth="1.6" /><path d="M0 -98h13v7h-13z" fill="#F2B233" />
-    </g>
-  );
-}
-function TxTank() {
-  return (
-    <g>
-      <rect x="-32" y="-14" width="64" height="14" rx="7" fill="#3E4A38" />
-      {[-22, -7, 8, 23].map((x) => <circle key={x} cx={x} cy="-7" r="4.4" fill="#59684F" />)}
-      <path d="M-27 -14 -22 -26H20l8 12z" fill="#5F7A48" /><path d="M-12 -26 -8 -37H12l5 11z" fill="#6E8B55" />
-      <rect x="12" y="-34" width="30" height="4.4" rx="2" fill="#4B5F39" />
-      <path d="M-18 -21h30" stroke="#4B5F39" strokeWidth="1.4" />
-      <path d="M-50 0V-44" stroke="#55627C" strokeWidth="1.8" /><path d="M-50 -44h15v8h-15z" fill="#D9453A" /><path d="M-50 -40h15" stroke="#fff" strokeWidth="1.6" />
-    </g>
-  );
-}
-function TxBus() {
-  return (
-    <g>
-      <rect x="-38" y="-34" width="76" height="30" rx="7" fill="#D9453A" />
-      <rect x="-38" y="-14" width="76" height="4" fill="#fff" opacity=".85" />
-      {Array.from({ length: 5 }, (_, i) => <rect key={i} x={-32 + i * 13} y="-29" width="9" height="11" rx="1.5" fill="#D3E9F9" />)}
-      <rect x="29" y="-29" width="7" height="14" rx="1.5" fill="#D3E9F9" />
-      {[-24, 22].map((x) => <g key={x}><circle cx={x} cy="-4" r="7" fill="#262B38" /><circle cx={x} cy="-4" r="3" fill="#9AA6B8" /></g>)}
-      <path d="M-56 0V-40" stroke="#55627C" strokeWidth="1.8" /><rect x="-64" y="-52" width="16" height="12" rx="2" fill="#2F6DB5" /><path d="M-60 -46h8M-60 -43h8" stroke="#fff" strokeWidth="1.4" />
-    </g>
-  );
-}
-const TX_EARNERS = [TxEmployee, TxShop, TxFactory, TxOffice];
-const TX_SPENDERS = [TxHospital, TxSchool, TxTank, TxBus];
 export function TaxScene() {
-  const inRoutes = TX_TRIPS.filter((t) => t.c === 0);
-  const outRoutes = [0, 1, 2, 3].map((j) => TX_TRIPS.find((t) => t.j === j));
   return (
     <Scene kind="taxes">
-      <Backdrop id="tx" day sun={null} far={false} clouds={[]} />
-      <defs>
-        <linearGradient id="tx-gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#D9A93A" /><stop offset=".5" stopColor="#FBE08A" /><stop offset="1" stopColor="#D9A93A" /></linearGradient>
-        <linearGradient id="tx-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2A5FA8" /><stop offset="1" stopColor="#9CC3EA" /></linearGradient>
-        <clipPath id="tx-disc"><circle r="47" /></clipPath>
-        <filter id="tx-sticker" x="-40%" y="-30%" width="180%" height="150%" colorInterpolationFilters="sRGB">
-          <feMorphology in="SourceAlpha" operator="dilate" radius="1.1" result="grow" /><feFlood floodColor="#FFFFFF" result="white" /><feComposite in="white" in2="grow" operator="in" result="edge" /><feMerge><feMergeNode in="edge" /><feMergeNode in="SourceGraphic" /></feMerge>
-        </filter>
-      </defs>
-      <g className="hs-1">{BACK.map((b, i) => <rect key={i} x={b.x} y={200 - b.h * 0.55} width={b.w} height={b.h * 0.55} />)}</g>
-      <g className="hs-3 sv-ground"><rect x="0" y="188" width="1440" height="12" /></g>
-      {/* the routes the tax coins take, faint, so it is clear where money goes: from the earners, to the Government, and on to the services */}
-      <g fill="none" stroke="#fff" strokeWidth="1.8" strokeDasharray="2 7" strokeLinecap="round" opacity=".65">
-        {inRoutes.map((t) => <path key={`ri${t.i}`} d={txFrom(t)} />)}
-        {outRoutes.map((t) => <path key={`ro${t.j}`} d={txOnward(t)} />)}
+      <Backdrop id="tx" day sun={null} far={false} clouds={[[470, 30, 0.9, 19], [990, 26, 1.1, 27], [1250, 44, 0.7, 35]]} />
+      <g className="hs-1">{BACK.map((b, i) => <rect key={i} x={b.x} y={200 - b.h * 0.6} width={b.w} height={b.h * 0.6} />)}</g>
+      {TX_ROWS.map((_, i) => <TxStream key={`in${i}`} d={txIn(i)} i={i} />)}
+      {TX_ROWS.map((_, i) => <TxStream key={`out${i}`} d={txOut(i)} i={i} out />)}
+      <Treasury id="tx" />
+      {TX_IN_MARKS.map(([icon, label], i) => <TxMark key={icon} x={TX_X} y={TX_ROWS[i]} icon={icon} label={label} side="left" i={i} />)}
+      {TX_OUT_MARKS.map(([icon, label], i) => <TxMark key={icon} x={1440 - TX_X} y={TX_ROWS[i]} icon={icon} label={label} side="right" i={i} />)}
+      <g className="tx-lbls" fontFamily="Figures, 'Public Sans', system-ui, sans-serif" fontSize="17" fontWeight="800" fill="#fff" textAnchor="middle" stroke="#123766" strokeWidth="3.400" paintOrder="stroke" strokeLinejoin="round">
+        <text x={TX_X - 118} y="24">Collected</text><text x={1440 - TX_X + 118} y="24">Spent</text>
       </g>
-      {/* the earners, each with the coins they have made beside them */}
-      {TX_EARNERS.map((Earner, i) => (
-        <g key={`e${i}`}>
-          <g transform={`translate(${TX_E[i]} 190)`}>{i === 0 ? <g filter="url(#tx-sticker)"><Earner /></g> : <Earner />}</g>
-          <TxStack x={txEx(i)} n={TX_N[i]} who={i} earner />
-        </g>
-      ))}
-      {/* the public services, each with the coins it has been given beside it */}
-      {TX_SPENDERS.map((Spender, j) => (
-        <g key={`s${j}`}>
-          <g transform={`translate(${TX_R[j]} 190)`}><Spender /></g>
-          <TxStack x={txRx(j)} n={TX_BASE[j]} who={j} />
-        </g>
-      ))}
-      <g className="tx-lbls">
-        {TX_E_LBL.map(([t, y], i) => <TxSign key={t} x={TX_E[i]} y={y} text={t} />)}
-        {TX_R_LBL.map(([t, y], j) => <TxSign key={t} x={TX_R[j]} y={y} text={t} />)}
-        <g fontFamily="Figures, 'Public Sans', system-ui, sans-serif" fontSize="14" fontWeight="800" fill="#fff" textAnchor="middle" stroke="#123766" strokeWidth="3.200" paintOrder="stroke" strokeLinejoin="round">
-          <text x="370" y="26">Earned by people and firms</text><text x="1070" y="26">Tax pays for public services</text>
-        </g>
-      </g>
-      {/* the Government: a coin showing the Palace of Westminster, with a ribbon across it; it pulses as each tax coin arrives */}
-      <g transform={`translate(${TX_HUB.x} ${TX_HUB.y}) scale(${TX_R_HUB / 54})`}>
-        {TX_TRIPS.map((t) => <circle key={`p${t.i}${t.c}`} className="tx-ring" r="54" style={{ "--d": `${t.start + TX_IN - 0.1}s` }} />)}
-        <circle r="62" fill="#FFE9A6" opacity=".26" />
-        <circle r="54" fill="#1E4A86" stroke="#F2B233" strokeWidth="3" />
-        <circle r="50" fill="none" stroke="#F7D675" strokeWidth="1" opacity=".7" />
-        <g clipPath="url(#tx-disc)">
-          <rect x="-50" y="-50" width="100" height="100" fill="url(#tx-sky)" />
-          {/* the Thames and the embankment */}
-          <rect x="-50" y="22" width="100" height="30" fill="#4C86C8" /><path d="M-44 31q6-3 12 0t12 0 12 0 12 0 12 0 12 0 12 0M-44 39q6-3 12 0t12 0 12 0 12 0 12 0 12 0 12 0" stroke="#A9CDF0" strokeWidth="1.4" fill="none" strokeLinecap="round" />
-          <rect x="-50" y="18" width="100" height="6" fill="#B8A56E" />
-          {/* the Palace: a long low front, with the Elizabeth Tower, a middle roof and the Victoria Tower, kept simple; drawn smaller than the coin so every tower, spire and flag sits inside it */}
-          <g transform="translate(0 4) scale(0.72)">
-          <rect x="-42" y="2" width="84" height="17" fill="#E6D39B" />
-          <rect x="-37" y="-27" width="15" height="31" fill="#EBDAA6" />
-          <path d="M-39 -27 -29.500 -50 -20 -27z" fill="#C9B070" />
-          <circle cx="-29.500" cy="-14" r="5" fill="#fff" stroke="#A88C48" strokeWidth="1" />
-          <rect x="-7" y="-14" width="14" height="17" fill="#EBDAA6" /><path d="M-8 -14 0 -28 8 -14z" fill="#C9B070" />
-          <rect x="21" y="-22" width="19" height="26" fill="#EBDAA6" /><rect x="19" y="-25" width="23" height="4" fill="#D9C27F" />
-          <path d="M30.500 -25v-13" stroke="#6B5A33" strokeWidth="1.200" /><path d="M30.500 -38h9v5.500h-9z" fill="#D9453A" />
-          </g>
-        </g>
-        {/* the ribbon with the name on it */}
-        <path d="M-60 24H60V45H-60l9-10.500z" fill="#F2B233" stroke="#B88A2C" strokeWidth="1.200" strokeLinejoin="round" />
-        <path d="M-60 45l-5 5h14zM60 45l5 5h-14z" fill="#D9A02B" />
-        <text y="39.500" textAnchor="middle" fontSize="15.500" fontWeight="800" fill="#16315E" letterSpacing=".6" fontFamily="Newsreader, 'Figures', Georgia, serif">Government</text>
-      </g>
-      {/* the journey of each tax coin: out of an earner's stack, up to the Government, then down onto a public service's stack */}
-      {TX_TRIPS.map((t) => (
-        <g key={`f${t.i}${t.c}`}>
-          <circle className="tx-fly-in" r="5" style={{ offsetPath: `path("${txFrom(t)}")`, "--d": `${t.start}s`, "--t": `${TX_IN}s` }} />
-          <circle className="tx-fly-out" r="5" style={{ offsetPath: `path("${txOnward(t)}")`, "--d": `${t.start + TX_IN + 0.1}s`, "--t": `${TX_OUT}s` }} />
-        </g>
-      ))}
+      <g className="hs-3 sv-ground"><rect x="0" y="190" width="1440" height="10" /></g>
     </Scene>
   );
 }
