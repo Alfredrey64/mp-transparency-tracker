@@ -56,16 +56,20 @@ function Ribbons({ map, onOpen }) {
   );
 }
 
+// The logos behind a face: the newsroom someone runs, the titles an owner holds, or the company they lead.
+const outletLogos = (keys) => keys.map((k) => ({ key: k, name: NAMES[k], node: <OutletMark source={k} size={28} /> }));
+const logosFor = (person) => (person.outlets.length ? outletLogos(person.outlets) : person.owners.flatMap((id) => (OWNERS[id].kind === "person" ? outletLogos(titlesOf(id).map((t) => t.key)) : [{ key: id, name: OWNERS[id].name, wide: OWNERS[id].wide, node: <OwnerMark id={id} size={28} /> }])));
+
 // One wall of faces at a time, two rows of it until the rest are asked for.
 function Crew({ today, onOpen }) {
   const [tab, setTab] = useState(0);
   const [all, setAll] = useState(false);
   const lists = useMemo(() => {
     const people = everyone(today);
-    const face = (person) => ({ key: person.name, name: person.name, line: `${person.role}, ${placeOf(person)}`, view: { person }, colour: person.owners.length ? colourOf(person.owners[0]) : GROUPS.find((g) => g.keys.includes(person.outlets[0]))?.colour });
+    const face = (person) => ({ key: person.name, name: person.name, line: `${person.role}, ${placeOf(person)}`, view: { person }, logos: logosFor(person), colour: person.owners.length ? colourOf(person.owners[0]) : GROUPS.find((g) => g.keys.includes(person.outlets[0]))?.colour });
     return [
       { title: "Running the newsrooms", items: people.filter((p) => p.outlets.length > 0).map(face) },
-      { title: "The owners", items: Object.entries(OWNERS).filter(([id]) => titlesOf(id).length).map(([id, o]) => ({ key: id, id, name: o.name, line: o.line, view: { owner: id }, colour: colourOf(id) })) },
+      { title: "The owners", items: Object.entries(OWNERS).filter(([id]) => titlesOf(id).length).map(([id, o]) => ({ key: id, id, name: o.name, line: o.line, view: { owner: id }, colour: colourOf(id), logos: o.mark ? [] : outletLogos(titlesOf(id).map((t) => t.key)) })) },
       { title: "Leading the owning companies", items: people.filter((p) => !p.outlets.length).map(face) },
     ];
   }, [today]);
@@ -82,7 +86,13 @@ function Crew({ today, onOpen }) {
           {shown.map((x, i) => (
             <li key={x.key} style={{ "--i": i % 12 }}>
               <button type="button" aria-haspopup="dialog" style={{ "--oc": x.colour }} onClick={(e) => onOpen(x.view, e.currentTarget)}>
-                <span className="ow-ring">{x.id ? <OwnerMark id={x.id} size={68} /> : <Face name={x.name} size={68} />}</span>
+                <span className="ow-face">
+                  <span className="ow-ring">{x.id ? <OwnerMark id={x.id} size={68} /> : <Face name={x.name} size={68} />}</span>
+                  <span className="ow-badges" aria-hidden="true">
+                    {x.logos.slice(0, x.logos.length > 3 ? 2 : 3).map((l) => <span key={l.key} title={l.name} data-wide={l.wide || undefined}>{l.node}</span>)}
+                    {x.logos.length > 3 && <em>+{x.logos.length - 2}</em>}
+                  </span>
+                </span>
                 <b>{x.name}</b>
                 <small>{x.line}</small>
               </button>

@@ -2,6 +2,7 @@
 import { PROFILES } from "../src/data/outletProfiles.js";
 import { WRITERS } from "../src/data/outletWriters.js";
 import { OWNERS, STAKES } from "../src/data/outletOwners.js";
+import { PHOTOS } from "../src/data/outletPeople.js";
 
 // links and bold marks would sit between the words being looked for
 const plainText = (wikitext) => String(wikitext).replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, "$1").replace(/'''?/g, "");
@@ -21,6 +22,40 @@ export function filledAgain(profile, wikitext) {
   const box = /\|\s*(?:chief_?editor|editor)\s*=([^\n]*)/i.exec(plainText(wikitext));
   if (!box || !box[1].trim() || /vacant/i.test(box[1])) return false;
   return !(profile.former && new RegExp(profile.former, "i").test(box[1]));
+}
+
+// Is a photo still what the site says it is? `info` is what Wikimedia Commons now says about the file (its extmetadata), or null if the file is gone.
+// `known` is for pictures whose own page does not name the person, with the word it does carry.
+const PICTURED_AS = { "Gary Gibbon": "Channel 4" };
+export function photoProblem(name, photo, info) {
+  if (!info) return "the photo has gone from Wikimedia Commons";
+  const licence = info.LicenseShortName?.value ?? "";
+  if (licence !== photo.licence) return `Commons now gives its licence as “${licence || "none"}”, not “${photo.licence}”`;
+  const said = ["ObjectName", "ImageDescription", "Categories"].map((k) => info[k]?.value ?? "").join(" ") + " " + decodeURIComponent(photo.page);
+  const word = PICTURED_AS[name] ?? name.split(" ").at(-1);
+  return said.toLowerCase().includes(word.toLowerCase()) ? null : `Commons no longer mentions “${word}” on the photo’s page`;
+}
+
+export async function photoDrift(fetcher = fetch) {
+  const found = [];
+  const entries = Object.entries(PHOTOS);
+  const titleOf = (photo) => decodeURIComponent(photo.page.split("/wiki/")[1]).replace(/_/g, " ");
+  for (let i = 0; i < entries.length; i += 20) {
+    const batch = entries.slice(i, i + 20);
+    const q = new URLSearchParams({ action: "query", format: "json", prop: "imageinfo", iiprop: "extmetadata", titles: batch.map(([, p]) => titleOf(p)).join("|") });
+    let pages;
+    try {
+      const r = await fetcher(`https://commons.wikimedia.org/w/api.php?${q}`, { headers: { "User-Agent": "content-check/1.0" }, signal: AbortSignal.timeout(20000) });
+      pages = r.ok ? Object.values((await r.json()).query?.pages ?? {}) : null;
+    } catch { pages = null; }
+    if (!pages) continue; // unreachable is not evidence of a change
+    for (const [name, photo] of batch) {
+      const page = pages.find((x) => x.title === titleOf(photo));
+      const problem = page && photoProblem(name, photo, page.imageinfo?.[0]?.extmetadata ?? null);
+      if (problem) found.push({ name: `photo: ${name}`, problem: `${problem}, so check src/data/outletPeople.js` });
+    }
+  }
+  return found;
 }
 
 // a company's leader: looked for by surname, as pages write middle names and titles differently
@@ -89,5 +124,6 @@ export async function outletDrift(fetcher = fetch, today = new Date().toISOStrin
     const text = await textOf(page);
     for (const boss of o.who) if (text && leaderGone(boss, text)) found.push({ name: `${o.name}: ${boss.name}`, problem: `${boss.role} no longer found on “${page}”, so check src/data/outletOwners.js` });
   }
+  found.push(...(await photoDrift()));
   return found;
 }

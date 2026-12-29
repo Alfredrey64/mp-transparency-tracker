@@ -6,7 +6,7 @@ import { PHOTOS } from "./outletPeople";
 import { GROUPS, MARK_FILE } from "../components/news/words";
 import { SOURCES } from "../lib/newsFeeds";
 import { STANCE } from "../lib/newsStance";
-import { driftOf, ownerGone, filledAgain, leaderGone } from "../../scripts/outlet-drift.mjs";
+import { driftOf, ownerGone, filledAgain, leaderGone, photoProblem } from "../../scripts/outlet-drift.mjs";
 import { BIOS, OWNER_STORIES } from "./newsBios";
 import { PAID, WRITERS } from "./outletWriters";
 
@@ -77,6 +77,14 @@ describe("outlet profiles", () => {
     expect(filledAgain(PROFILES.metro, "| editor = Vacant\n")).toBe(false);
     expect(leaderGone({ name: "Brian L. Roberts" }, "| key_people = [[Brian L. Roberts]]")).toBe(false);
     expect(leaderGone({ name: "Piers North" }, "| key_people = Someone Else")).toBe(true);
+  });
+  it("notices a photo that has gone, changed licence or no longer names the person", () => {
+    const photo = { licence: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:Studio_portrait.jpg" };
+    const info = (licence, said) => ({ LicenseShortName: { value: licence }, ImageDescription: { value: said } });
+    expect(photoProblem("Ann Example", photo, info("CC BY 2.0", "Ann Example at work"))).toBeNull();
+    expect(photoProblem("Ann Example", photo, null)).toMatch(/gone/);
+    expect(photoProblem("Ann Example", photo, info("CC BY-NC 2.0", "Ann Example"))).toMatch(/licence/);
+    expect(photoProblem("Ann Example", photo, info("CC BY 2.0", "Someone else"))).toMatch(/no longer mentions/);
   });
   it("puts every outlet in one group of logos, with its mark saved", () => {
     expect(GROUPS.flatMap((g) => g.keys).sort()).toEqual(SOURCES.map((s) => s.key).sort());

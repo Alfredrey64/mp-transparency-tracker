@@ -1,5 +1,6 @@
-// "Same story, different headlines": marks, in each outlet's headline about one story, the words most of the others also use and the words only it uses, and groups the
-// outlets by where they stand. It counts words and nothing else: it says which words differ, not what an outlet meant by them. Pure and tested.
+// "Same story, different headlines": picks out the stories where outlets plainly chose different words, and marks those words. Two kinds are marked, both from fixed lists
+// applied to every outlet alike: words that carry a judgement or a feeling ("fury", "gift"), and different words for one thing ("strike", "bombing"). It does not say what
+// an outlet meant. Pure and tested.
 import { STANCE } from "./newsStance";
 
 // the small words every sentence has, which say nothing about how a story is told
@@ -12,49 +13,114 @@ export const keyOf = (word) => {
 };
 const counts = (key) => key.length > 1 && !SMALL.has(key);
 
-// `items` are one story's headlines, one from each outlet. Returns each with its words cut into parts, and the words most of them share.
+// Different words for one thing. A story shows a choice when its headlines use two different ones.
+export const FAMILIES = [
+  ["The action", "strike strikes attack attacks bombing bombings bomb bombs bombed airstrike airstrikes raid raids blitz assault bombardment"],
+  ["The people in prison", "criminal prisoner offender inmate lag lags convict thug"],
+  ["The people arriving", "migrant refugee illegals arrivals asylum"],
+  ["Going up", "rise rises rising surge surged soar soared soaring jump jumped hike spike rocket climb increase"],
+  ["Going down", "fall falls drop plunge plunged slump slumped crash tumble dive sink"],
+  ["Finding fault", "criticise criticises criticised slam slams slammed blast blasts blasted condemn condemns condemned savage savages savaged lambast rebuke rips ripped"],
+  ["How it was said", "claim claims claimed admit admits admitted insist insists warn warns warned reveals revealed confirm confirms suggests declares"],
+  ["What is planned", "plan plans pledge promise proposal scheme vow vows"],
+  ["A change of mind", "u-turn climbdown reversal retreat backdown"],
+  ["A cut", "cut cuts slash slashed axe axed scrap scrapped ditch ditched"],
+  ["The disagreement", "row rows clash feud storm fury outrage backlash uproar"],
+].map(([about, words]) => ({ about, keys: new Set(words.split(" ").map(keyOf)) }));
+
+// Words that carry a judgement or a feeling, whoever uses them.
+const LOADED = new Set(("slam slams slammed blast blasts blasted fury furious outrage outraged chaos chaotic crisis betray betrayal betrayed surrender surrendered humiliation humiliating humiliated bombshell shock shocking shocked storm row backlash snub snubbed meltdown mocked savage savaged axed slashed soar soared soaring surge surged plunge plunged crackdown loophole scandal disaster disastrous fiasco shame shameful madness panic fears threat threatens brutal thugs flood swamped invasion grab blitz gift lets rips ripped vile sick insane ludicrous farce shambles shambolic mayhem turmoil bloodbath nightmare horror sparks erupts explodes reckless disgrace disgraceful sneak sneaky caves caved ditched dumps desperate dire apocalypse fails failing failed rage raging heartless cruel callous bonkers whopping staggering secret secretly u-turn climbdown illegal revolt exodus weak branded nonsense rubbishes lottery").split(" ").map(keyOf));
+
+const familyOf = (key) => FAMILIES.findIndex((f) => f.keys.has(key));
+const clean = (word) => word.replace(/^[^\p{L}\p{N}£]+|[^\p{L}\p{N}%]+$/gu, "").replace(/[’']s$/, "");
+const wordsOf = (title) => title.split(/\s+/).map((word) => ({ word: clean(word), key: keyOf(word) })).filter((w) => w.key);
+const contentKeys = (title) => new Set(wordsOf(title).filter((w) => counts(w.key)).map((w) => (familyOf(w.key) >= 0 ? `~${familyOf(w.key)}` : w.key)));
+
+// Keeps in each story only the headlines that are clearly about one event. A word found all over the day's headlines (the Prime Minister's name) says little, so it is not
+// counted; the two closest headlines start the story and another joins only if it is close to them too.
+export function sameEvent(stories) {
+  const all = stories.flatMap((s) => s.items);
+  const sets = new Map(all.map((i) => [i, contentKeys(i.title)]));
+  const seen = new Map();
+  for (const set of sets.values()) for (const k of set) seen.set(k, (seen.get(k) ?? 0) + 1);
+  const common = Math.max(6, Math.round(all.length * 0.07));
+  const rare = (i) => [...sets.get(i)].filter((k) => k.startsWith("~") || seen.get(k) <= common);
+  const match = (a, b) => {
+    const x = rare(a), y = new Set(rare(b));
+    const shared = x.filter((k) => y.has(k)).length;
+    return { shared, close: shared / (x.length + y.size - shared || 1) };
+  };
+  return stories.map((story) => {
+    let core = [], best = 0;
+    story.items.forEach((a, n) => story.items.slice(n + 1).forEach((b) => {
+      const m = match(a, b);
+      if (m.shared >= 2 && m.close >= 0.15 && m.close > best) { core = [a, b]; best = m.close; }
+    }));
+    if (!core.length) return { ...story, items: [] };
+    for (const item of story.items) {
+      if (core.includes(item)) continue;
+      const each = core.map((c) => match(item, c));
+      const mean = each.reduce((n, m) => n + m.close, 0) / each.length;
+      if (mean >= 0.14 && each.filter((m) => m.shared >= 2).length * 2 >= each.length) core.push(item);
+    }
+    return { ...story, items: story.items.filter((i) => core.includes(i)) };
+  }).filter((s) => s.items.length >= 2);
+}
+
+// `items` are one story's headlines, one from each outlet. Returns the words most of them share, the places where they used different words for one thing, and each
+// headline cut into parts: "loaded" for a word with a judgement in it, "swap" for one side of such a difference.
 export function compareWords(items) {
   const used = new Map(); // key -> { n, word }
+  const families = new Map(); // family -> key -> { word, sources }
   for (const item of items) {
-    const mine = new Map();
-    for (const word of item.title.split(/\s+/)) {
-      const key = keyOf(word);
-      if (counts(key)) mine.set(key, word);
-    }
+    const mine = new Map(wordsOf(item.title).filter((w) => counts(w.key)).map((w) => [w.key, w.word]));
     for (const [key, word] of mine) {
-      const at = used.get(key) ?? { n: 0, word: word.replace(/^[^\p{L}\p{N}£]+|[^\p{L}\p{N}%]+$/gu, "").replace(/[’']s$/, "") };
+      const at = used.get(key) ?? { n: 0, word };
       at.n += 1;
       used.set(key, at);
+      const f = familyOf(key);
+      if (f < 0) continue;
+      const by = families.get(f) ?? new Map();
+      const use = by.get(key) ?? { word: word.toLowerCase(), sources: [] };
+      use.sources.push(item.source);
+      by.set(key, use);
+      families.set(f, by);
     }
   }
+  // "strike" and "strikes" are one choice, so words are told apart by their stem
+  const stem = (word) => word.replace(/(ings?|ed|es|s)$/, "").replace(/e$/, "");
+  const swaps = [...families].map(([f, by]) => {
+    const merged = new Map();
+    for (const use of by.values()) {
+      const at = merged.get(stem(use.word)) ?? { word: use.word, sources: [] };
+      at.sources = [...new Set([...at.sources, ...use.sources])];
+      merged.set(stem(use.word), at);
+    }
+    return { family: f, about: FAMILIES[f].about, uses: [...merged.values()] };
+  }).filter((s) => s.uses.some((a) => s.uses.some((b) => a.sources.some((x) => !b.sources.includes(x)) && b.sources.some((x) => !a.sources.includes(x)))));
+  const swapped = new Set(swaps.map((s) => s.family));
   const half = Math.max(2, Math.ceil(items.length / 2));
   const kind = (key) => {
-    const n = counts(key) ? used.get(key)?.n ?? 0 : 0;
-    return n >= half ? "shared" : n === 1 ? "only" : null;
+    if (LOADED.has(key)) return "loaded";
+    if (swapped.has(familyOf(key))) return "swap";
+    return counts(key) && (used.get(key)?.n ?? 0) >= half ? "shared" : null;
   };
   return {
-    common: [...used.values()].filter((u) => u.n >= half).sort((a, b) => b.n - a.n || a.word.localeCompare(b.word)).slice(0, 6),
-    items: items.map((item) => ({ ...item, parts: item.title.split(/(\s+)/).filter(Boolean).map((text) => ({ text, kind: /^\s+$/.test(text) ? null : kind(keyOf(text)) })) })),
+    common: [...used.entries()].filter(([key, u]) => u.n >= half && !LOADED.has(key)).map(([, u]) => u).sort((a, b) => b.n - a.n || a.word.localeCompare(b.word)).slice(0, 6),
+    swaps,
+    items: items.map((item) => {
+      const parts = item.title.split(/(\s+)/).filter(Boolean).map((text) => ({ text, kind: /^\s+$/.test(text) ? null : kind(keyOf(text)) }));
+      return { ...item, parts, loaded: [...new Set(parts.filter((p) => p.kind === "loaded").map((p) => clean(p.text).toLowerCase()))] };
+    }),
   };
 }
 
-// the runs of words only one headline used, as phrases: "Donald Trump" rather than "Donald" and "Trump"
-export function onlyPhrases(parts) {
-  const phrases = [];
-  let open = [];
-  const close = () => {
-    const phrase = open.join(" ").replace(/^[^\p{L}\p{N}£]+|[^\p{L}\p{N}%]+$/gu, "");
-    if (phrase) phrases.push(phrase);
-    open = [];
-  };
-  for (const part of parts) {
-    if (/^\s+$/.test(part.text)) continue;
-    if (part.kind !== "only") { close(); continue; }
-    open.push(part.text);
-    if (/[,:;.!?]["’'”]?$/.test(part.text)) close(); // a stop ends a phrase
-  }
-  close();
-  return [...new Set(phrases)];
+// How plainly a story shows a choice of words: different words for one thing count most, then loaded words that not every outlet used. Nought means there is nothing to show.
+export function choiceScore(items) {
+  const { swaps, items: read } = compareWords(items);
+  const uses = new Map();
+  for (const i of read) for (const w of i.loaded) uses.set(w, (uses.get(w) ?? 0) + 1);
+  return swaps.length * 2 + read.filter((i) => i.loaded.some((w) => uses.get(w) < read.length)).length;
 }
 
 // headlines that are the same word for word, whatever their punctuation, gathered together in the order they first appear
@@ -85,5 +151,5 @@ export function campOf(source) {
   return s.flag || s.tag === "Backs independence" ? "sided" : "other";
 }
 
-// the stories that can be compared: carried by at least two outlets, the widest first
-export const comparable = (stories, most = 8) => stories.filter((s) => s.items.length >= 2).sort((a, b) => b.items.length - a.items.length || b.at - a.at).slice(0, most);
+// the stories worth comparing: clearly one event, with a visible difference in wording; the plainest difference first
+export const comparable = (stories, most = 8) => sameEvent(stories).filter((s) => choiceScore(s.items) > 0).sort((a, b) => choiceScore(b.items) - choiceScore(a.items) || b.items.length - a.items.length || b.at - a.at).slice(0, most);

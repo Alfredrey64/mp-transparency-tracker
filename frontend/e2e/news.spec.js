@@ -53,18 +53,26 @@ test("an MP named in a headline has their picture beside it, and a logo narrows 
   await expect(page.getByText("Nothing from GB News in the last two days")).toBeVisible();
 });
 
-test("sets one story’s headlines side by side and marks the words that differ", async ({ page }) => {
-  await page.route("**/api/news", (r) => r.fulfill({ json: NEWS }));
+test("sets one story’s headlines side by side and marks the words chosen for effect", async ({ page }) => {
+  const story = { at: now - 60000, outlets: 3, items: [item("bbc", "US strikes on Cuba questioned", 1), item("guardian", "US strikes on Cuba questioned by MPs", 5), item("mirror", "Fury as US bombing of Cuba questioned", 9)] };
+  await page.route("**/api/news", (r) => r.fulfill({ json: { ...NEWS, stories: [story, ...NEWS.stories.slice(1)] } }));
   await page.goto("/news");
   await page.getByRole("button", { name: /Same story, compared/ }).click();
   await expect(page).toHaveURL(/\/news\/compare$/);
-  // only the story that more than one outlet is carrying can be compared
-  await expect(page.locator(".hc-pick button")).toHaveCount(1);
-  await expect(page.locator(".hc-camps > li")).toHaveCount(3);
-  await expect(page.locator(".hc-only > span").filter({ hasText: "millions" })).toHaveCount(1);
-  await expect(page.locator(".hc-shared li b").filter({ hasText: /rail|cap|fare/i }).first()).toBeVisible();
-  await expect(page.locator(".hc-camps mark[data-kind='only']").filter({ hasText: "millions" })).toHaveCount(1);
-  await expect(page.getByRole("link", { name: /Train fare cap for millions/ })).toHaveAttribute("href", "https://example.org/mirror/9");
+  // only a story that more than one outlet is carrying, in noticeably different words, is listed
+  await expect(page.locator(".sbs-pick button")).toHaveCount(1);
+  await expect(page.locator(".sbs-camps > li")).toHaveCount(3);
+  await expect(page.locator(".sbs-only > span").filter({ hasText: "fury" })).toHaveCount(1);
+  await expect(page.locator(".sbs-swaps q")).toHaveText(["strikes", "bombing"]);
+  await expect(page.locator(".sbs-camps mark[data-kind='loaded']")).toHaveText("Fury");
+  await expect(page.locator(".sbs-camps mark[data-kind='swap']").filter({ hasText: "bombing" })).toHaveCount(1);
+  await expect(page.getByRole("link", { name: /Fury as US bombing/ })).toHaveAttribute("href", "https://example.org/mirror/9");
+});
+
+test("says so when no story shows a difference in wording", async ({ page }) => {
+  await page.route("**/api/news", (r) => r.fulfill({ json: NEWS }));
+  await page.goto("/news/compare");
+  await expect(page.getByRole("heading", { name: "No story shows a clear difference in wording just now" })).toBeVisible();
 });
 
 test("keeps the last headlines it read when the service stops answering", async ({ page }) => {

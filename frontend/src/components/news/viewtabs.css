@@ -1,8 +1,10 @@
 /* The four tabs of "In the news" (ViewTabs.jsx). The drawings' parts are prefixed vt-. */
 .nw-views { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 24px; }
-.nw-views button { display: grid; grid-template-rows: auto 1fr; min-width: 0; padding: 0; overflow: hidden; text-align: left; border-radius: 18px; border: 2px solid var(--c-hairline); background: var(--c-paper-card); color: var(--c-ink); font: inherit; cursor: pointer; transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease; }
-.nw-views button:hover { transform: translateY(-3px); box-shadow: 0 12px 26px color-mix(in srgb, var(--sc) 22%, transparent); }
-.nw-views button[aria-pressed="true"] { border-color: var(--sc); box-shadow: 0 12px 28px color-mix(in srgb, var(--sc) 32%, transparent); }
+.nw-views button { display: grid; grid-template-rows: auto 1fr; min-width: 0; padding: 0; overflow: hidden; text-align: left; border-radius: 18px; border: 0; box-shadow: 0 0 0 1px var(--c-hairline); background: var(--c-paper-card); color: var(--c-ink); font: inherit; cursor: pointer; transition: transform 0.22s ease, box-shadow 0.3s ease; }
+/* the outline is a ring outside the picture, never a border round it: a pale border over a darkening picture showed as a white line */
+.nw-views button:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--c-hairline), 0 12px 26px color-mix(in srgb, var(--sc) 22%, transparent); }
+.nw-views button:active { opacity: 1; filter: none; }
+.nw-views button[aria-pressed="true"] { box-shadow: 0 0 0 2px color-mix(in srgb, var(--sc) 72%, #0b1530), 0 12px 28px color-mix(in srgb, var(--sc) 32%, transparent); }
 .vt-art { position: relative; display: block; height: 96px; background: color-mix(in srgb, var(--sc) 14%, var(--c-paper-card)); }
 /* the chosen tab's colour fades in over the pale one, so the change is seen rather than snapped */
 .vt-art::before { content: ""; position: absolute; inset: 0; background: linear-gradient(150deg, var(--sc), color-mix(in srgb, var(--sc) 62%, #0b1530)); opacity: 0; transition: opacity 0.3s ease; }
@@ -11,7 +13,7 @@
 .vt-words { display: grid; align-content: start; justify-items: start; gap: 3px; padding: 11px 15px 14px; }
 .vt-words b { font: 700 17px/1.25 "Public Sans", system-ui, sans-serif; }
 .vt-words > span { font: 400 13px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.vt-words em { margin-top: 5px; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--sc) 13%, var(--c-paper-card)); font: normal 700 12px/1.6 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); white-space: nowrap; }
+.vt-words em { transition: background-color 0.3s ease, color 0.3s ease; margin-top: 5px; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--sc) 13%, var(--c-paper-card)); font: normal 700 12px/1.6 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); white-space: nowrap; }
 .nw-views button[aria-pressed="true"] .vt-words em { background: var(--sc); color: #fff; }
 
 .vt-paper { fill: #fff; filter: drop-shadow(0 2px 3px rgba(11, 21, 48, 0.22)); }
@@ -19,7 +21,7 @@
 .vt-soft { fill: #c3ccdd; }
 .vt-mark { fill: #ffc53d; opacity: 0.75; }
 .vt-rule { fill: none; stroke: #c3ccdd; stroke-width: 2.6; stroke-linecap: round; }
-.vt-wire, .vt-run { fill: none; stroke: var(--sc); stroke-width: 2.4; stroke-linecap: round; opacity: 0.55; }
+.vt-wire, .vt-run { fill: none; stroke: var(--sc); stroke-width: 2.4; stroke-linecap: round; opacity: 0.55; transition: stroke 0.3s ease; }
 .vt-run { opacity: 1; stroke-width: 3.6; stroke-dasharray: 1; animation: vt-run 5s ease-in-out infinite; }
 .nw-views button[aria-pressed="true"] :is(.vt-wire, .vt-run) { stroke: #fff; }
 .vt-tick { fill: none; stroke: #1f8a5a; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -45,5 +47,5 @@
   .vt-words b { font-size: 14.5px; }
   .vt-words > span { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .nw-views button, .vt-art::before { transition: none; } .vt-art * { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .nw-views button, .vt-art::before, .vt-wire, .vt-run { transition: none; } .vt-art * { animation: none !important; } }
 html[data-calm] .vt-art * { animation: none !important; }

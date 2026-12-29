@@ -1,42 +1,58 @@
-/* The banner over each kind of outlet on the headlines tab, and its scene (GroupArt.jsx). The scene's parts are prefixed ga-. */
-.nw-group p.nw-banner { position: relative; isolation: isolate; overflow: hidden; margin: 0; min-height: 112px; box-sizing: border-box; padding: 16px 18px; display: flex; align-items: center; gap: 16px; text-align: left; color: #fff; background: linear-gradient(115deg, color-mix(in srgb, var(--gc) 62%, #0b1430), var(--gc) 78%, color-mix(in srgb, var(--gc) 74%, #fff)); }
-.nw-banner > span { display: grid; gap: 3px; min-width: 0; flex: 1; }
+/* The banner over each kind of outlet on the headlines tab, and its row of drawings (GroupArt.jsx). The drawings are prefixed ga-. */
+p.nw-banner { position: relative; isolation: isolate; overflow: hidden; margin: 0; min-height: 132px; box-sizing: border-box; padding: 16px 18px 0; display: flex; align-items: stretch; gap: 14px; text-align: left; color: #fff; background: radial-gradient(90% 150% at 62% 110%, rgba(255, 255, 255, 0.2), transparent 62%), linear-gradient(112deg, color-mix(in srgb, var(--gc) 55%, #070f26), color-mix(in srgb, var(--gc) 92%, #070f26) 48%, var(--gc)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28); }
+/* the floor the drawings stand on, right across the banner */
+p.nw-banner::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.3) 62%, rgba(255, 255, 255, 0.14)); z-index: -1; }
+.nw-banner > span:not(.ga) { display: grid; align-content: center; justify-items: start; gap: 5px; flex: 0 1 34%; min-width: min(232px, 46%); padding-bottom: 16px; }
 .nw-banner b { font: 700 clamp(19px, 2.4vw, 25px)/1.18 "Figures", "Newsreader", Georgia, serif; }
-.nw-banner strong { justify-self: start; padding: 2px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.95); color: color-mix(in srgb, var(--gc) 62%, #0b1430); font: 700 12px/1.6 "Public Sans", system-ui, sans-serif; }
+.nw-banner strong { padding: 2px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.95); color: color-mix(in srgb, var(--gc) 62%, #0b1430); font: 700 12px/1.6 "Public Sans", system-ui, sans-serif; }
 .nw-banner small { font: 500 13px/1.4 "Public Sans", system-ui, sans-serif; color: rgba(255, 255, 255, 0.95); }
-.nw-group { container-type: inline-size; }
-.nw-banner .ga { flex: none; width: clamp(84px, 27cqw, 200px); height: clamp(56px, 13cqw, 96px); margin: -6px 0; overflow: visible; }
-.nw-banner em { flex: none; display: grid; justify-items: center; min-width: 62px; padding: 8px 10px 7px; border-radius: 16px; background: rgba(6, 14, 36, 0.3); border: 1px solid rgba(255, 255, 255, 0.34); font: normal 800 28px/1 "Figures", "Newsreader", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; }
+.nw-banner em { align-self: center; flex: none; display: grid; justify-items: center; min-width: 62px; margin-bottom: 16px; padding: 8px 10px 7px; border-radius: 16px; background: rgba(6, 14, 36, 0.34); border: 1px solid rgba(255, 255, 255, 0.34); font: normal 800 28px/1 "Figures", "Newsreader", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; }
 .nw-banner em span { margin-top: 3px; font: 600 11px "Public Sans", system-ui, sans-serif; }
 
-.ga .ga-level { transform-origin: 0 26px; animation: ga-level 6s ease-in-out infinite; }
+.nw-banner > .ga { display: flex; flex: 1 1 0; min-width: 0; align-items: flex-end; justify-content: space-evenly; gap: 4px; margin-bottom: 7px; }
+.ga-thing { flex: 0 1 auto; width: clamp(46px, 10.5cqw, 88px); height: clamp(52px, 11.8cqw, 100px); overflow: visible; filter: drop-shadow(0 6px 7px rgba(5, 12, 32, 0.3)); animation: ga-rise 0.55s cubic-bezier(0.25, 1.35, 0.5, 1) calc(0.1s + var(--i) * 0.09s) both; }
+@keyframes ga-rise { from { opacity: 0; translate: 0 16px; } }
+/* fewer things where there is less room, so none is squeezed */
+@container (max-width: 860px) { .ga-thing:nth-child(n + 6) { display: none; } }
+@container (max-width: 720px) { .ga-thing:nth-child(n + 5) { display: none; } }
+@container (max-width: 610px) { .ga-thing:nth-child(n + 4) { display: none; } }
+@container (max-width: 480px) { .ga-thing:nth-child(n + 3) { display: none; } }
+
+.ga .ga-level { transform-origin: 40px 26px; animation: ga-level 6s ease-in-out infinite; }
 .ga .ga-blink { animation: ga-blink 1.8s ease-in-out infinite; }
-.ga .ga-wave { animation: ga-wave 2s ease-in-out calc(var(--i) * 0.3s) infinite both; }
-.ga .ga-left { animation: ga-left 6s ease-in-out infinite; }
-.ga .ga-right { animation: ga-right 6s ease-in-out infinite; }
-.ga .ga-lift { animation: ga-lift 4.2s ease-in-out infinite; }
+.ga .ga-wave { animation: ga-wave 2s ease-in-out calc(var(--w) * 0.3s) infinite both; }
+.ga .ga-spark { animation: ga-blink 2.4s ease-in-out infinite; }
 .ga .ga-search { animation: ga-search 7s ease-in-out infinite; }
-.ga .ga-tick { stroke-dasharray: 1; animation: ga-draw 0.7s ease 0.6s both; }
-.ga .ga-pop { animation: ga-pop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) calc(0.3s + var(--i) * 0.18s) both, ga-sway 5s ease-in-out calc(1s + var(--i) * 0.6s) infinite; }
+.ga .ga-tick { stroke-dasharray: 1; animation: ga-draw 0.7s ease 0.9s both; }
+.ga .ga-hand { transform-origin: 40px 46px; animation: ga-turn 14s linear infinite; }
+.ga .ga-bar { transform-box: fill-box; transform-origin: bottom; animation: ga-bar 4.6s ease-in-out calc(var(--w) * 0.25s) infinite; }
+.ga .ga-reply { animation: ga-bob 3.4s ease-in-out infinite; }
+.ga .ga-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: ga-sway 4.6s ease-in-out infinite; }
+.ga .ga-late { animation-delay: 0.8s; }
+.ga .ga-vote { animation: ga-vote 3.6s cubic-bezier(0.6, 0, 0.4, 1) infinite; }
 @keyframes ga-level { 0%, 100% { transform: rotate(0); } 18% { transform: rotate(7deg); } 40% { transform: rotate(-5deg); } 60% { transform: rotate(2deg); } 76% { transform: rotate(0); } }
 @keyframes ga-blink { 50% { opacity: 0.25; } }
 @keyframes ga-wave { 0%, 100% { opacity: 0.2; } 45% { opacity: 1; } }
-@keyframes ga-left { 50% { transform: translateX(-7px) rotate(-3deg); } }
-@keyframes ga-right { 50% { transform: translateX(7px) rotate(3deg); } }
-@keyframes ga-lift { 50% { transform: translateY(-5px); } }
-@keyframes ga-search { 0%, 100% { transform: translate(-4px, -10px); } 33% { transform: translate(14px, 4px); } 66% { transform: translate(-6px, 14px); } }
+@keyframes ga-search { 0%, 100% { transform: translate(-6px, -8px); } 33% { transform: translate(8px, 4px); } 66% { transform: translate(-10px, 16px); } }
 @keyframes ga-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes ga-pop { from { opacity: 0; scale: 0.4; } }
-@keyframes ga-sway { 50% { transform: translateY(-4px); } }
+@keyframes ga-turn { to { transform: rotate(360deg); } }
+@keyframes ga-bar { 50% { transform: scaleY(0.72); } }
+@keyframes ga-bob { 50% { transform: translateY(-4px); } }
+@keyframes ga-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+/* the paper drops through the slot and is out of sight below the lid before it comes round again */
+@keyframes ga-vote { 0%, 25% { opacity: 1; transform: translateY(0); } 60% { opacity: 1; transform: translateY(30px); } 66%, 82% { opacity: 0; transform: translateY(30px); } 83% { opacity: 0; transform: translateY(0); } 100% { opacity: 1; transform: translateY(0); } }
 
 @media (max-width: 640px) {
-  .nw-group p.nw-banner { min-height: 0; padding: 12px 12px 12px 14px; gap: 8px; }
-  .nw-banner b { font-size: 17.5px; }
+  p.nw-banner { min-height: 96px; padding: 10px 12px 0 14px; gap: 8px; }
+  p.nw-banner::after { height: 6px; }
+  .nw-banner > span:not(.ga) { flex-basis: 62%; min-width: min(188px, 62%); padding-bottom: 10px; gap: 4px; }
+  .nw-banner b { font-size: 17px; }
+  .nw-banner strong { padding: 1px 8px; font-size: 11px; white-space: nowrap; }
   .nw-banner small { display: none; }
-  .nw-banner .ga { width: 62px; height: 48px; margin: 0; }
-  .nw-banner strong { padding: 1px 8px; font-size: 11px; }
-  .nw-banner em { min-width: 0; padding: 6px 8px; font-size: 19px; }
+  .nw-banner em { min-width: 0; margin-bottom: 10px; padding: 6px 8px; font-size: 19px; }
   .nw-banner em span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .nw-banner > .ga { margin-bottom: 5px; }
+  .ga-thing { width: 36px; height: 44px; }
 }
-@media (prefers-reduced-motion: reduce) { .ga * { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .ga-thing, .ga * { animation: none !important; } }
 html[data-calm] .ga * { animation: none !important; }

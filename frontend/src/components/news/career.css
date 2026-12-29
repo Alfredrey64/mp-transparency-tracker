@@ -14,12 +14,12 @@
 .cr-list .cr-bio { padding: 2px 14px 12px; }
 .cr-bio { display: grid; gap: 9px; }
 .gk-sec > .cr-bio { margin-top: 10px; }
-.cr-bio > .ds { margin-top: 0; }
+.cr-bio > .dos { margin-top: 0; }
 .cr-lead { display: grid; gap: 9px; }
-.gk .cr-bio p, .cr-story { margin: 0; font: 500 14.5px/1.6 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
+.gk .cr-bio p, .cr-tale { margin: 0; font: 500 14.5px/1.6 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
 .gk .cr-from { margin: 0; font: 400 12px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .cr-from a { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }
-.cr-story { margin-top: 10px; }
+.cr-tale { margin-top: 10px; }
 .cr-line { list-style: none; margin: 14px 0 12px; padding: 0; display: grid; }
 .cr-line li { position: relative; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 22px; padding-bottom: 14px; }
 .cr-line li:last-child { padding-bottom: 0; }

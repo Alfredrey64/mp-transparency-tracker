@@ -40,6 +40,18 @@
 .ow-people li { display: flex; min-width: 0; animation: owFace 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.25) calc(var(--i) * 35ms) both; }
 @keyframes owFace { from { opacity: 0; transform: translateY(10px) scale(0.9); } }
 .ow-people button { display: grid; grid-template-rows: auto auto 1fr; justify-items: center; align-content: start; gap: 7px; width: 100%; min-width: 0; padding: 4px 2px 8px; border: 0; border-radius: 16px; background: none; color: var(--c-ink); font: inherit; text-align: center; cursor: pointer; }
+/* the logos sit on the lower edge of the face, overlapping it, like a press badge */
+.ow-face { position: relative; display: grid; justify-items: center; padding-bottom: 12px; }
+.ow-badges { position: absolute; left: 50%; bottom: 0; translate: -50% 0; display: flex; justify-content: center; }
+.ow-badges > span, .ow-badges > em { display: grid; place-items: center; width: 30px; height: 30px; margin: 0 -3px; border-radius: 9px; background: #fff; box-shadow: 0 0 0 1px rgba(16, 24, 40, 0.12), 0 4px 9px rgba(16, 24, 40, 0.2); transition: transform 0.22s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.ow-badges > em { font: normal 800 11px/1 "Figures", "Public Sans", system-ui, sans-serif; color: #14213f; }
+.ow-badges > span > .nw-mark { width: 26px !important; height: 26px !important; border-radius: 6px; box-shadow: none; }
+.ow-badges > span > .nw-logo { width: 26px !important; height: 26px !important; border-radius: 6px; }
+.ow-badges > span > .nw-face { width: 26px !important; height: 26px !important; border-radius: 6px; }
+/* a company whose logo is its name needs the room to be read */
+.ow-badges > span[data-wide] { width: 60px; }
+.ow-badges > span[data-wide] > .nw-logo { width: 56px !important; height: 24px !important; }
+.ow-people button:hover .ow-badges > * { transform: translateY(-2px); }
 .ow-ring { display: grid; place-items: center; width: 82px; height: 82px; border-radius: 50%; border: 3px solid var(--oc); background: var(--c-paper); transition: transform 0.22s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.22s ease; }
 .ow-ring > .nw-face, .ow-ring > .nw-mark, .ow-ring > .nw-logo:not([data-wide]) { border-radius: 50%; }
 .ow-ring > .nw-logo[data-wide] { width: 66px !important; height: 30px !important; }

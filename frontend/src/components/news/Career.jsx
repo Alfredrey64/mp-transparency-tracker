@@ -48,7 +48,7 @@ export function OwnerStory({ id, title = "How it got here", datesOnly }) {
   return (
     <section className="gk-sec" aria-label={title}>
       <h4>{title}</h4>
-      {!datesOnly && <p className="cr-story">{story.about}</p>}
+      {!datesOnly && <p className="cr-tale">{story.about}</p>}
       <ol className="cr-line">
         {story.dates.map(([year, what]) => <li key={year + what}><b>{year}</b><span>{what}</span></li>)}
       </ol>

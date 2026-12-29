@@ -22,6 +22,14 @@ const ICONS = {
   party: "M3 10v4h3l8 5V5l-8 5H3ZM18 9a4.5 4.5 0 0 1 0 6M7 14l1.5 6h3",
 };
 
+// and for each sort of owner: an office block, a person, the public's building, a heart
+const KIND_ICONS = {
+  company: "M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 10h4a1 1 0 0 1 1 1v10M2 21h20M8 8h3M8 12h3M8 16h3",
+  person: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c0-4.4 3.6-7 8-7s8 2.6 8 7",
+  public: "M3 9l9-5 9 5M4 9h16M6 12v6M10 12v6M14 12v6M18 12v6M3 21h18",
+  trust: "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z",
+};
+
 function Link({ label }) {
   return <span className="od-link" aria-hidden="true"><i /><em>{label}</em></span>;
 }
@@ -32,8 +40,9 @@ function Spotlight({ source, today, onOpen }) {
   const boss = inPost(p.people, today)[0];
   const person = useMemo(() => (boss ? everyone(today).find((x) => x.name === boss.name) : null), [boss, today]);
   const stance = STANCE[source];
+  const grow = useGrow(source); // one owner or three: the box changes size smoothly
   return (
-    <section className="od-spot" aria-label={`Who is behind ${NAMES[source]}`} aria-live="polite" style={{ "--oc": colourOf(stakes[0][0]) }}>
+    <section ref={grow} className="od-spot" aria-label={`Who is behind ${NAMES[source]}`} aria-live="polite" style={{ "--oc": colourOf(stakes[0][0]) }}>
       <div className="od-chain" key={source}>
         <div className="od-node od-owners" data-many={stakes.length > 1 ? "1" : undefined}>
           <em>Owned by</em>
@@ -76,13 +85,21 @@ export default function Directory({ today, onOpen }) {
   return (
     <div className="od">
       <ul className="od-kinds" aria-label="Kinds of owner">
-        {Object.entries(OWNER_KINDS).map(([kind, meta]) => (
-          <li key={kind} style={{ "--oc": meta.colour }}>
-            <em>{Object.values(STAKES).filter((stakes) => stakes.some(([id]) => OWNERS[id].kind === kind)).length} <span>outlets</span></em>
-            <b>{meta.label}</b>
-            <small>{meta.say}</small>
-          </li>
-        ))}
+        {Object.entries(OWNER_KINDS).map(([kind, meta], i) => {
+          const keys = GROUPS.flatMap((x) => x.keys).filter((k) => STAKES[k].some(([id]) => OWNERS[id].kind === kind));
+          return (
+            <li key={kind} style={{ "--oc": meta.colour, "--i": i }}>
+              <span className="od-sort" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={KIND_ICONS[kind]} /></svg></span>
+              <em>{keys.length} <span>outlets</span></em>
+              <b>{meta.label}</b>
+              <small>{meta.say}</small>
+              <span className="od-eg" aria-hidden="true">
+                {keys.slice(0, 5).map((k) => <OutletMark key={k} source={k} size={28} />)}
+                {keys.length > 5 && <i>+{keys.length - 5}</i>}
+              </span>
+            </li>
+          );
+        })}
       </ul>
       <div className="od-menu" role="group" aria-label="Kinds of outlet">
         {GROUPS.map((x) => (

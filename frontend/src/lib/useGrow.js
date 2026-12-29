@@ -31,7 +31,10 @@ export function useGrow(key, { fade = false } = {}) {
     if (from === null || !el.animate || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     if (fade) for (const child of el.children) child.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, easing: "ease-out" });
     if (Math.abs(to - from) < 2) return;
-    moving.current = el.animate([{ height: `${from}px`, overflow: "hidden" }, { height: `${to}px`, overflow: "hidden" }], { duration: growTime(to - from), easing: EASE });
+    // Only the bottom edge is cut. `overflow: hidden` would also shave anything raised above the top or casting a shadow to the sides, and would make this element the one
+    // that anything sticky inside it holds to, which drops such a box down the screen for as long as the glide lasts.
+    const clipPath = "inset(-40px -40px 0px -40px)";
+    moving.current = el.animate([{ height: `${from}px`, clipPath }, { height: `${to}px`, clipPath }], { duration: growTime(to - from), easing: EASE });
   }, [key, fade]);
   return ref;
 }
