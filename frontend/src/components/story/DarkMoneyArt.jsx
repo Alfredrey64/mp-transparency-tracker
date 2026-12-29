@@ -1,10 +1,12 @@
 /** @jsxImportSource react */
+import { ASSOCIATION_RULES } from "../../data/associationRules";
 import { useReducedMotion } from "motion/react";
 import { useGo, useGoMotion } from "./useGo";
 
 // The pictures for the dark money page. Each is drawn in SVG and moves by animation written into the picture, so it needs no script and stands
 // still for anyone who has asked for less motion.
 
+const pounds = (n) => `£${n.toLocaleString("en-GB")}`;
 const INK = "#1B2438";
 const SOFT = "#5B6784";
 
@@ -22,16 +24,15 @@ const Defs = ({ s }) => (
   <defs>
     <marker id={`dm-arrow${s}`} markerWidth="14" markerHeight="14" refX="5" refY="3" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 6 6"><path d="M0 0 6 3 0 6z" fill={SOFT} /></marker>
     <pattern id={`dm-hatch${s}`} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#FBEAEA" /><rect width="3" height="8" fill="#EBC0C0" /></pattern>
-    <filter id={`dm-sh${s}`} x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="4" floodColor={INK} floodOpacity="0.16" /></filter>
     {COLS.map((k) => <linearGradient key={k.n} id={`dm-p${k.n}${s}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={k.edge} /><stop offset="0.55" stopColor={k.fill} /></linearGradient>)}
   </defs>
 );
 
 // A donor: a named person, with the tick that says the public can see who they are.
-const Person = ({ x, y, colour, letter, s, d }) => (
+const Person = ({ x, y, colour, letter, d }) => (
   <g transform={`translate(${x} ${y})`}>
     <g className="dmx-in" style={{ "--d": d }}>
-      <rect x="-86" y="-28" width="172" height="56" rx="28" fill="#fff" stroke={colour} strokeWidth="2.500" filter={`url(#dm-sh${s})`} />
+      <rect x="-86" y="-28" width="172" height="56" rx="28" fill="#fff" stroke={colour} strokeWidth="2.500" />
       <circle cx="-58" cy="0" r="23" fill="none" stroke={colour} strokeOpacity="0.25" strokeWidth="3" />
       <circle cx="-58" cy="0" r="18" fill={colour} />
       <text x="-58" y="6" textAnchor="middle" fontSize="17" fontWeight="800" fill="#fff" fontFamily={FONT}>{letter}</text>
@@ -57,7 +58,7 @@ function Association({ x, y, w, h, s, r = 26, d = 0.4 }) {
   return (
     <g transform={`translate(${x} ${y})`}>
       <g className="dmx-in" style={{ "--d": d }}>
-        <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={r} fill={`url(#dm-hatch${s})`} stroke="#9C3B3B" strokeWidth="3.500" strokeDasharray="10 6" filter={`url(#dm-sh${s})`} />
+        <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={r} fill={`url(#dm-hatch${s})`} stroke="#9C3B3B" strokeWidth="3.500" strokeDasharray="10 6" />
         <clipPath id={id}><rect x={-w / 2} y={-h / 2} width={w} height={h} rx={r} /></clipPath>
         <g clipPath={`url(#${id})`}><g className="dmx-veil"><rect x={-w / 2 - 90} y={-h / 2 - 20} width="46" height={h + 40} fill="#fff" fillOpacity="0.55" transform="skewX(-18)" /></g></g>
         <circle cy={cy} r={cr} fill="#fff" stroke="#9C3B3B" strokeWidth="3" strokeDasharray="6 5" />
@@ -76,7 +77,7 @@ function Register({ x, y, w, h, s, start, pulseDur = "7s", d = 0.6 }) {
   return (
     <g transform={`translate(${x} ${y})`}>
       <g className="dmx-in" style={{ "--d": d }}>
-        <rect x={-w / 2} y={top} width={w} height={h} rx="22" fill="#fff" stroke="#3F7D5C" strokeWidth="3.500" filter={`url(#dm-sh${s})`} />
+        <rect x={-w / 2} y={top} width={w} height={h} rx="22" fill="#fff" stroke="#3F7D5C" strokeWidth="3.500" />
         <clipPath id={id}><rect x={-w / 2} y={top} width={w} height={h} rx="22" /></clipPath>
         <g clipPath={`url(#${id})`}><rect x={-w / 2} y={top} width={w} height="40" fill="#3F7D5C" /></g>
         <text y={top + 27} textAnchor="middle" fontSize="17" fontWeight="800" fill="#fff" fontFamily={FONT}>The party</text>
@@ -135,7 +136,7 @@ function MoneyTrailWide() {
       ))}
       {ys.map((y, n) => <Flow key={y} d={into(y)} colour={DONORS[n].c} s="" delay={0.5 + n * 0.1} />)}
       <Flow d={out} colour="#8A94A6" s="" delay={0.9} />
-      {ys.map((y, n) => <Person key={y} x={135} y={y} colour={DONORS[n].c} letter={DONORS[n].l} s="" d={0.2 + n * 0.12} />)}
+      {ys.map((y, n) => <Person key={y} x={135} y={y} colour={DONORS[n].c} letter={DONORS[n].l} d={0.2 + n * 0.12} />)}
       <Association x={450} y={mid} w={172} h={152} s="" />
       <Register x={765} y={mid} w={180} h={152} s="" start={t0} pulseDur={dur} />
       {t0 !== null && ys.map((y, n) => <Coin key={`c${y}`} start={t0} colour={DONORS[n].c} path={into(y)} begin={`${n * 0.35}s`} dur={dur} times={IN_TIMES} opacity={IN_FADE} />)}
@@ -174,7 +175,7 @@ function MoneyTrailTall() {
       ))}
       <Flow d={down1} colour="#2A6FDB" s="-t" delay={0.5} />
       <Flow d={down2} colour="#8A94A6" s="-t" delay={0.8} />
-      {ys.map((y, n) => <Person key={y} x={180} y={y} colour={DONORS[n].c} letter={DONORS[n].l} s="-t" d={0.2 + n * 0.12} />)}
+      {ys.map((y, n) => <Person key={y} x={180} y={y} colour={DONORS[n].c} letter={DONORS[n].l} d={0.2 + n * 0.12} />)}
       <Association x={180} y={480} w={172} h={120} s="-t" />
       <text x="180" y="574" textAnchor="middle" fontSize="14.500" fill="#2A6FDB" fontWeight="700">The association may know who they are</text>
       <Register x={180} y={792} w={180} h={146} s="-t" start={t0} pulseDur={dur} />
@@ -190,13 +191,14 @@ function MoneyTrailTall() {
 // the registration threshold underneath. It plays once, when it scrolls into view.
 export function Thresholds() {
   const [ref, go] = useGo(0.25);
+  const ignore = pounds(ASSOCIATION_RULES.ignore), report = pounds(ASSOCIATION_RULES.reportOver), notify = pounds(ASSOCIATION_RULES.notifyOver);
   const steps = [
-    { c: "#7B8BA5", state: "Not counted", t: "Under £500", s: "Not even counted by the association" },
-    { c: "#E8801F", state: "Counted", t: "£500 and over", s: "Counted, but not yet reported" },
-    { c: "#C93A55", state: "Reported", t: "Over £7,500 from one source", s: "Must be reported, but only once total gifts pass £37,270 a year" },
+    { c: "#7B8BA5", state: "Not counted", t: `${ignore} or less`, s: "Left out of the sums altogether" },
+    { c: "#E8801F", state: "Counted", t: `Over ${ignore}`, s: "Added up for each source, but not yet reported" },
+    { c: "#C93A55", state: "Reported", t: `Over ${report} from one source`, s: `Must be reported, but only once the association has given more than ${notify} in a year` },
   ];
   return (
-    <div ref={ref} className="dm-th" data-go={go} role="img" aria-label="Three steps: under 500 pounds is not counted, 500 pounds and over is counted, over 7,500 pounds from one source must be reported once yearly donations pass 37,270 pounds">
+    <div ref={ref} className="dm-th" data-go={go} role="img" aria-label={`Three steps: ${ignore} or less is not counted, more than ${ignore} is counted, more than ${report} from one source must be reported once the association has given more than ${notify} in a year`}>
       <ol className="dm-th-row" aria-hidden="true">
         {steps.map((st, i) => (
           <li key={st.t} style={{ "--tc": st.c, "--i": i }}>
@@ -209,7 +211,7 @@ export function Thresholds() {
           </li>
         ))}
       </ol>
-      <p className="dm-th-note" aria-hidden="true">Below £37,270 a year: no registration at all</p>
+      <p className="dm-th-note" aria-hidden="true">Until an association has given {notify} in a year: no report at all</p>
     </div>
   );
 }
@@ -309,11 +311,10 @@ function SecrecyWide() {
     <svg ref={ref} data-go={go} className="st-trail-wide dmx" viewBox="0 0 900 250" fontFamily={FONT} role="img" aria-label="A timeline: January 2014 when backdating was considered and rejected, early 2016 when the DUP donation was made, and 1 July 2017 when secrecy ended">
       <defs>
         <pattern id="sec-h" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#F6E9E9" /><rect width="3.500" height="10" fill="#E3B5B5" /></pattern>
-        <filter id="sec-sh" x="-10%" y="-40%" width="120%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="3" floodColor={INK} floodOpacity="0.14" /></filter>
         <clipPath id="sec-clip"><rect x="20" y={rail - 22} width="860" height="44" rx="22" /></clipPath>
       </defs>
       <g style={{ animation: "stGrow 1.1s var(--ease-out) 0.1s backwards", transformOrigin: `20px ${rail}px`, transformBox: "view-box" }}>
-        <rect x="20" y={rail - 22} width="860" height="44" rx="22" fill="#fff" filter="url(#sec-sh)" />
+        <rect x="20" y={rail - 22} width="860" height="44" rx="22" fill="#fff" />
         <g clipPath="url(#sec-clip)">
           <rect x="20" y={rail - 22} width="620" height="44" fill="url(#sec-h)" />
           <rect x="640" y={rail - 22} width="240" height="44" fill="#E1F1E8" />
@@ -333,7 +334,7 @@ function SecrecyWide() {
       </g>
       {marks.map((m, i) => (
         <g key={m.t} className="dmx-in" style={{ "--d": 0.5 + i * 0.3 }}>
-          <rect x={m.x - 84} y="18" width="168" height="40" rx="20" fill="#fff" stroke={m.c} strokeWidth="2.500" filter="url(#sec-sh)" />
+          <rect x={m.x - 84} y="18" width="168" height="40" rx="20" fill="#fff" stroke={m.c} strokeWidth="2.500" />
           <text x={m.x} y="44" textAnchor="middle" fontSize="17" fontWeight="800" fill={m.c}>{m.t}</text>
           <path d={`M ${m.x} 58 V ${rail - 12}`} stroke={m.c} strokeWidth="2.500" strokeDasharray="2 5" strokeLinecap="round" />
           {i === 1 && <circle className="dmx-ping" cx={m.x} cy={rail} r="13" fill="none" stroke={m.c} strokeWidth="3" />}

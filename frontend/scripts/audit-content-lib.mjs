@@ -156,3 +156,9 @@ export function teacherLeaderDrift(parties, leaders) {
     return now === p.leader ? [] : [{ name: `Teacher mode: ${p.name}`, problem: `names ${p.leader} as leader, but the daily leader check now reads ${now}. Update PARTIES and CHECKED in src/data/teacherMode.js` }];
   });
 }
+
+// Which of the figures the dark money page quotes are no longer written in the Schedule of the Act that sets them.
+export function goneFromLaw(text, rules) {
+  const words = text.replace(/<[^>]+>/g, " ");
+  return ["ignore", "reportOver", "notifyOver"].filter((k) => !new RegExp(`£\\s?${rules[k].toLocaleString("en-GB")}(?!,?\\d)`).test(words));
+}

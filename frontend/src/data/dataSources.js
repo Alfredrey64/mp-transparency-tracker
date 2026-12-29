@@ -151,6 +151,8 @@ export const BY_HAND = [
   { hand: "committee-plain", ...row("One line on what each timeline committee looks at", ["Parliament’s own description of each committee", "https://committees.parliament.uk/"]) },
   { hand: "donor-profiles", ...row("Short profiles of the biggest donors", ["The page linked beside each profile", ""]) },
   { hand: "think-tank-ratings", ...row("How open each think tank is about funding", ["Who Funds You?", "https://whofundsyou.org/the-ratings/"]) },
+  { hand: "think-tank-profiles", ...row("Who runs each of the best known think tanks, and what it does", ["Each organisation’s own pages and the Charity Commission register", ""]) },
+  { hand: "association-rules", ...row("When a club or group has to name who gives it money", ["The law on legislation.gov.uk", "https://www.legislation.gov.uk/ukpga/2000/41/schedule/19A"]) },
   { hand: "foreign-influence-register", ...row("Foreign Influence Registration Scheme", ["GOV.UK public register", "https://foreign-influence-registration-scheme.service.gov.uk/public-register"]) },
   { hand: "organisation-notes", ...row("What the organisations named by ministers are", ["Wikipedia, each article matched by hand", "https://en.wikipedia.org"]) },
   { hand: "public-inquiries", ...row("Public inquiries", GOVUK) },

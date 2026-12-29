@@ -9,6 +9,7 @@ import { useGo } from "./story/useGo";
 import { formatDate } from "../lib/format";
 import { IconRegister, IconShield, IconGavel, IconSearch } from "./icons";
 import LOBBYISTS from "../data/consultantLobbyists.json";
+import { LOBBYIST_FOCUS, KINDS, UNSTATED, kindOf, logoOf, initialsOf, bySort } from "../lib/lobbyists";
 
 // Each investigation is drawn on a short timeline of its own: `months` are the labels along it, `from` is the index of the first month of the case, `to` the month after its last.
 const MONTHS_2025 = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb"]; // July 2025 to February 2026
@@ -89,73 +90,35 @@ function CaseFile({ c, i }) {
 }
 
 
-// This register itself doesn't say what a firm lobbies about or for whom
-// — only that they're registered at all (see the intro paragraph below).
-// Rather than guess at a specific focus for all 257 firms, many of which
-// are small or boutique consultancies with no public track record this
-// site can verify, this only tags the subset whose general practice area
-// is genuinely, confidently public knowledge — a broad category (the kind
-// of thing the firm's own website states), never a specific client or
-// issue. The great majority of firms are deliberately left untagged
-// rather than assigned a guessed specialism.
-const LOBBYIST_FOCUS = {
-  "APCO Worldwide Ltd": "Global public affairs & corporate communications",
-  "Brunswick Group Advisory Ltd": "Financial & corporate communications",
-  "Cavendish Consulting Limited": "General public affairs",
-  "Charlotte Street Partners Limited": "Scotland-focused public affairs",
-  "Chelgate Limited": "Corporate & public affairs",
-  "Cicero Consulting Limited": "Financial & corporate public affairs",
-  "CMS Cameron McKenna Nabarro Olswang LLP": "Law firm, regulatory & public policy",
-  "Cooley (UK) LLP": "Law firm, technology & life sciences",
-  "Covington & Burling LLP": "Law firm, regulatory & international trade",
-  "Daniel J Edelman Limited": "Global PR & communications",
-  "Deloitte LLP": "Big Four, tax, audit & policy advisory",
-  "DLA Piper UK LLP": "Law firm, regulatory & public policy",
-  "Ernst & Young LLP (EY)": "Big Four, tax, audit & policy advisory",
-  "FGS Global (UK) Limited": "Financial & corporate communications",
-  "Fleishman-Hillard Group Limited": "Global PR & public affairs",
-  "Fragomen LLP": "Immigration law & policy",
-  "FTI Consulting LLP": "Business advisory & strategic communications",
-  "Grayling Communications Limited": "Global PR & public affairs",
-  "Hanbury Strategy and Communications Limited": "General public affairs & polling",
-  "Hanover Communications International Limited": "Corporate & public affairs",
-  "Headland Consultancy Limited": "Financial & corporate communications",
-  "Hume Brophy Communications (UK) Ltd": "EU & UK public affairs",
-  "Incisive Health Ltd": "Health & life sciences policy",
-  "Independent Automotive Aftermarket Federation": "Automotive aftermarket trade body",
-  "iNHouse Communications Limited": "Health & life sciences PR",
-  "KPMG LLP": "Big Four, tax, audit & policy advisory",
-  "Kreab Limited": "Financial & corporate communications",
-  "Lexington Communications Limited": "Financial & corporate communications",
-  "MAP Patient Access Limited": "Pharmaceutical patient-access policy",
-  "MHP Communications": "Corporate & public affairs",
-  "Milltown Partners GBR Limited": "Technology & reputation advisory",
-  "Mishcon de Reya LLP": "Law firm, regulatory & public policy",
-  "Norton Rose Fulbright LLP": "Law firm, regulatory & public policy",
-  "Pinsent Masons LLP": "Law firm, regulatory & public policy",
-  "Policy Connect Limited": "Cross-party policy & research forum",
-  "Portland PR Limited": "Corporate & public affairs",
-  "Powerscourt Limited": "Financial & corporate communications",
-  "PricewaterhouseCoopers LLP (PWC)": "Big Four, tax, audit & policy advisory",
-  "Public First Limited": "Polling & public affairs",
-  "Red Flag Consulting Limited": "Corporate & reputation advisory",
-  "SEC Newgate UK Limited": "Corporate & public affairs",
-  "Shoosmiths LLP": "Law firm, regulatory & public policy",
-  "SME4Labour Limited": "Small-business advocacy (Labour-affiliated)",
-  "Tavistock Communications Limited": "Financial & corporate communications",
-  "Teneo Strategy Limited": "Corporate advisory & communications",
-  "The Green Alliance Trust": "Environmental policy",
-  "WPP Brands (UK) Limited": "Marketing, advertising & communications group",
-};
+const SORTS = [...KINDS, UNSTATED];
+
+// The firm's own icon where this site holds one, its initials otherwise (and if the picture fails to load).
+function FirmMark({ name }) {
+  const src = logoOf(name);
+  const [gone, setGone] = useState(false);
+  const shows = src && !gone;
+  return (
+    <span className="st-firm-mono" data-logo={shows ? "1" : undefined} aria-hidden="true">
+      {shows ? <img src={src} alt="" width="48" height="48" loading="lazy" decoding="async" onError={() => setGone(true)} /> : initialsOf(name)}
+    </span>
+  );
+}
 
 function RegisterSearch() {
   const [query, setQuery] = useState("");
+  const [sort, setSort] = useState(null);
   const [shown, setShown] = useState(24);
+  const counts = useMemo(() => {
+    const n = {};
+    for (const f of LOBBYISTS) n[kindOf(f.name).id] = (n[kindOf(f.name).id] ?? 0) + 1;
+    return n;
+  }, []);
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return LOBBYISTS;
-    return LOBBYISTS.filter((f) => f.name.toLowerCase().includes(q));
-  }, [query]);
+    const found = LOBBYISTS.filter((f) => (!sort || kindOf(f.name).id === sort) && (!q || f.name.toLowerCase().includes(q)));
+    return bySort(found, (f) => Boolean(LOBBYIST_FOCUS[f.name]));
+  }, [query, sort]);
+  const pick = (id) => { setSort(id); setShown(24); };
   return (
     <div>
       <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft, lineHeight: 1.65, margin: "0 0 16px", maxWidth: TEXT_WIDTH }}>
@@ -170,17 +133,25 @@ function RegisterSearch() {
           style={{ width: "100%", boxSizing: "border-box", padding: "0 14px 0 40px", minHeight: 50, fontFamily: FONT_BODY, fontSize: 16, border: `1.5px solid ${COLORS.hairline}`, borderRadius: 14, background: COLORS.paperCard, color: COLORS.ink }}
         />
       </div>
+      <div className="st-sorts" role="group" aria-label="Show one sort of firm">
+        <button type="button" aria-pressed={!sort} onClick={() => pick(null)} style={{ "--fc": "#33415C" }}>All<span>{LOBBYISTS.length}</span></button>
+        {SORTS.filter((k) => counts[k.id]).map((k) => (
+          <button key={k.id} type="button" aria-pressed={sort === k.id} onClick={() => pick(sort === k.id ? null : k.id)} style={{ "--fc": k.colour }}>{k.label}<span>{counts[k.id]}</span></button>
+        ))}
+      </div>
       <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, fontWeight: 600, color: COLORS.inkSoft, marginBottom: 12 }} aria-live="polite">
-        {filtered.length === 0 ? "No matches." : filtered.length === LOBBYISTS.length ? `All ${LOBBYISTS.length} registered firms` : `${filtered.length} of ${LOBBYISTS.length} firms match`}
+        {filtered.length === 0 ? "No matches." : filtered.length === LOBBYISTS.length ? `All ${LOBBYISTS.length} registered firms, those with a known area first` : `${filtered.length} of ${LOBBYISTS.length} firms match`}
       </div>
       <ul className="st-firms">
         {filtered.slice(0, shown).map((firm, i) => {
           const focus = LOBBYIST_FOCUS[firm.name];
+          const kind = kindOf(firm.name);
           return (
-            <li key={firm.name} className="st-firm" data-known={focus ? "1" : "0"} style={{ "--k": i % 12 }}>
-              <span className="st-firm-mono" aria-hidden="true">{firm.name.replace(/[^A-Za-z ]/g, "").split(" ").filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase()}</span>
+            <li key={firm.name} className="st-firm" data-known={focus ? "1" : "0"} style={{ "--k": i % 12, "--fc": kind.colour }}>
+              <FirmMark name={firm.name} />
               <div>
                 <b>{firm.name}</b>
+                {focus && <em>{kind.label}</em>}
                 <span>{focus ?? "Practice area not stated here"}</span>
                 <small>On the register since {formatDate(firm.registeredSince)}</small>
               </div>

@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseLongDate, staleExplainers, staleData, staleCheckedConstants, handKeptDue, dueDates, capBehind, tradeHeadlineBehind, brokenLinks, donorsWithoutProfile, teacherLeaderDrift, report } from "./audit-content-lib.mjs";
+import { parseLongDate, staleExplainers, staleData, staleCheckedConstants, handKeptDue, dueDates, capBehind, tradeHeadlineBehind, brokenLinks, donorsWithoutProfile, teacherLeaderDrift, goneFromLaw, report } from "./audit-content-lib.mjs";
 import { DUE } from "./content-ledger.mjs";
 import { PARTIES as TEACHER_PARTIES } from "../src/data/teacherMode.js";
 import { readName } from "../src/lib/donorNameRules.js";
@@ -28,6 +28,7 @@ import { outletDrift, sourceLinks } from "./outlet-drift.mjs";
 import { controlChanges } from "../src/lib/companyChain.js";
 import { PUBLISHERS, REVIEWED } from "../src/data/outletCompanies.js";
 import { parseScreen } from "../src/lib/commonsNow.js";
+import { ASSOCIATION_RULES } from "../src/data/associationRules.js";
 import { BUDGET_SHOWN, datedState } from "../src/lib/dated.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -310,6 +311,15 @@ async function screenFeed() {
   return [{ name: "On now in the Commons", problem: "Parliament’s screen service did not answer in the shape the page reads, so check api/commons-now.js and src/lib/commonsNow.js" }];
 }
 const screenProblems = process.argv.includes("--no-links") ? [] : await screenFeed();
+// The dark money page's figures are set by law, so the law is read again for them.
+async function associationLaw() {
+  try {
+    const r = await fetch(`${ASSOCIATION_RULES.source}/data.xml`, { signal: AbortSignal.timeout(30000) });
+    if (r.ok) return goneFromLaw(await r.text(), ASSOCIATION_RULES).map((k) => ({ name: "Unincorporated associations", problem: `£${ASSOCIATION_RULES[k].toLocaleString("en-GB")} (${k}) is no longer in Schedule 19A, so re-read it and change src/data/associationRules.js` }));
+  } catch { /* said below */ }
+  return [{ name: "Unincorporated associations", problem: "Schedule 19A could not be read from legislation.gov.uk, so the dark money figures were not checked" }];
+}
+const lawProblems = process.argv.includes("--no-links") ? [] : await associationLaw();
 
 const budget = datedState({ shown: BUDGET_SHOWN, latest: JSON.parse(read("latestBudget.json")), today: now.toISOString().slice(0, 10) }).newer;
 const overtaken = budget ? [{ name: "The Budget pictures", problem: `${budget.name} (${budget.date}) is newer than the Budget they were drawn for, so visitors now see them folded away: redraw howBudgetWorks.jsx, BudgetHome and publicSpending.js, then move BUDGET_SHOWN in src/lib/dated.js` }] : [];
@@ -330,6 +340,7 @@ const { text, total } = report([
   ["Editors and bosses on In the news that may have changed", outletChanges],
   ["Owners of news publishers that may have changed", process.argv.includes("--no-links") ? [] : newControllers],
   ["The live Commons panel", screenProblems],
+  ["Figures set by law", lawProblems],
   ["Source links that have gone", brokenLinks(links)],
 ]);
 console.log(text);

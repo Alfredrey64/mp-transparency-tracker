@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { parseLongDate, staleExplainers, staleData, staleCheckedConstants, dueDates, capBehind, tradeHeadlineBehind, brokenLinks, donorsWithoutProfile, report, teacherLeaderDrift } from "./audit-content-lib.mjs";
+import { parseLongDate, staleExplainers, staleData, staleCheckedConstants, dueDates, capBehind, tradeHeadlineBehind, brokenLinks, donorsWithoutProfile, report, teacherLeaderDrift, goneFromLaw } from "./audit-content-lib.mjs";
 
 const now = new Date("2026-10-30T12:00:00Z");
 
@@ -124,5 +124,15 @@ describe("teacher mode leaders", () => {
   });
   it("says so when a party cannot be compared", () => {
     expect(teacherLeaderDrift(parties.slice(0, 1), {})).toHaveLength(1);
+  });
+});
+
+describe("figures set by law", () => {
+  const rules = { ignore: 500, reportOver: 11180, notifyOver: 37270 };
+  it("is quiet while the Act still says each figure", () => {
+    expect(goneFromLaw("more than <Addition>£500</Addition>, over £11,180 and above £37,270, the", rules)).toEqual([]);
+  });
+  it("names a figure the Act no longer says, and is not fooled by a longer one", () => {
+    expect(goneFromLaw("£5,000, £11,180 and £37,270", rules)).toEqual(["ignore"]);
   });
 });

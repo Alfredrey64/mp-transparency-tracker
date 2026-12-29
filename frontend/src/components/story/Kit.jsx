@@ -9,11 +9,14 @@ import "../../story.css";
 
 // `variant` changes how the figures are laid out, so the four pages do not all open with the same row of tiles: "lead" gives the first figure the space and
 // stacks the rest as a ladder (each tile's `w` is how far along its rung is), "rail" strings them on one line like stops on a route.
+// Half the width of each digit in the figures face, in ems: where the rail puts its dot so that it sits over the middle of the first digit.
+const HALF_DIGIT = [0.32, 0.2, 0.29, 0.27, 0.3, 0.28, 0.3, 0.25, 0.28, 0.3];
+
 export function Board({ tiles, variant }) {
   return (
     <section className="st-board" data-n={tiles.length} data-variant={variant} aria-label="At a glance">
       {tiles.map((t, i) => (
-        <article key={t.label} className="st-tile" style={{ "--tc": t.colour, "--i": i, "--w": t.w }}>
+        <article key={t.label} className="st-tile" style={{ "--tc": t.colour, "--i": i, "--w": t.w, "--lead": HALF_DIGIT[String(t.value).match(/\d/)?.[0]] }}>
           <span className="st-tile-label">{t.label}</span>
           <b>{typeof t.value === "number" ? <CountUp value={t.value} format={t.format} /> : <AnimatedValue text={t.value} />}</b>
           {t.visual && <div className="st-tile-visual" aria-hidden="true">{t.visual}</div>}

@@ -1,10 +1,13 @@
 import { PageHeader } from "./shared";
 import { GlossaryTerm } from "./GlossaryTerm";
 import { IconDarkMoney, IconShield, IconSearch, IconGroup, IconPartyFinance } from "./icons";
-import { Board, Why, Chapter, Split, Pull, Steps, Cards, Visual } from "./story/Kit";
+import { Why, Chapter, Split, Pull, Steps, Cards, Visual } from "./story/Kit";
 import { MoneyTrail, Thresholds, SpendBar, Secrecy } from "./story/DarkMoneyArt";
+import DarkTrail from "./story/DarkTrail";
+import { ASSOCIATION_RULES } from "../data/associationRules";
+import "../darktrail.css";
 
-// Dark money: how money can reach a party with no donor's name on it. Laid out as a story: the headline figures, the idea of a public register, the one
+// Dark money: how money can reach a party with no donor's name on it. Laid out as a story: one real donation traced back, the idea of a public register, the one
 // mechanism (the unincorporated association), the three thresholds, a real case, why that case can never be settled, and what none of it means.
 const pounds = (n) => `£${Math.round(n).toLocaleString("en-GB")}`;
 
@@ -19,12 +22,7 @@ export default function DarkMoney() {
         maxWidth={900}
       />
 
-      <Board variant="lead" tiles={[
-        { label: "The DUP's referendum donation", value: 435000, format: pounds, colour: "#FF7A8A", visual: <Redacted />, sub: "its original source has never been named" },
-        { label: "Gifts below this are not counted", value: 500, format: pounds, colour: "#FFB45E", w: "30%", sub: "by an association" },
-        { label: "From one source in a year", value: 7500, format: pounds, colour: "#B79CFF", w: "62%", sub: "above this an association must tell the Electoral Commission" },
-        { label: "Total donations before any duty", value: 37270, format: pounds, colour: "#6FB1FF", w: "100%", sub: "below it, there is no registration at all" },
-      ]} />
+      <DarkTrail />
 
       <Why icon={IconDarkMoney} colour="#9C3B3B">
         If you can't see who really paid for a party's campaign, you can't judge whether their policies end up serving that donor or serving you. Dark
@@ -65,7 +63,7 @@ export default function DarkMoney() {
         <Steps steps={[
           { title: "Individuals give to the association, with no public trace", colour: "#9C3B3B", text: "Anyone can give money to an unincorporated association. Unlike giving directly to a party, the association itself isn't required to check that its own backers are \"permissible\" UK donors. They could, in principle, be based anywhere in the world." },
           { title: "The association becomes the donor of record", colour: "#9C6B30", text: "When the association then donates to a party, it is the association's name, not any individual behind it. That appears in the Electoral Commission's public register. The money's actual origin is never part of the public record." },
-          { title: "Three thresholds decide what gets reported at all", colour: "#8A6D1F", text: "Gifts under £500 don't even have to be counted internally. Once an association receives more than £7,500 from a single source in a year, it must tell the Electoral Commission, but that requirement only applies once the association's total accepted donations pass £37,270 in a year in the first place. Stay under that, and there's no registration duty at all." },
+          { title: "Three thresholds decide what gets reported at all", colour: "#8A6D1F", text: `Gifts of ${pounds(ASSOCIATION_RULES.ignore)} or less are not added up at all. Once one source's gifts to an association come to more than ${pounds(ASSOCIATION_RULES.reportOver)} in a year, they must be reported to the Electoral Commission, but only if the association has itself given more than ${pounds(ASSOCIATION_RULES.notifyOver)} to parties and campaigns in a year. Stay under that, and there is no duty to report at all.` },
         ]} />
         <Visual><Thresholds /></Visual>
         <p className="st-note">The independent Committee on Standards in Public Life has separately flagged unincorporated associations as a plausible route for foreign money to reach UK parties, precisely because of step 1.</p>
@@ -112,16 +110,6 @@ export default function DarkMoney() {
           { icon: IconSearch, colour: "#3F7D5C", title: "Most donations are traceable", text: "It doesn't mean donations are untraceable everywhere on this site: every donation shown on the Party Finances and Financial Interests pages comes from the official register precisely because it was disclosed under these same rules working as intended." },
         ]} />
       </Chapter>
-    </div>
-  );
-}
-
-// A scrap of the register for the lead figure: the donor of record is named, and where its money came from is blacked out.
-function Redacted() {
-  return (
-    <div className="st-redact">
-      <div><span>Donor of record</span><strong>Constitutional Research Council</strong></div>
-      <div><span>Where its money came from</span><i /></div>
     </div>
   );
 }

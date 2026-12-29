@@ -1,0 +1,53 @@
+/* The £435,000 followed back into the dark (story/DarkTrail.jsx). Read left to right on a wide screen, top to bottom on a narrow one: either way, daylight to black. */
+.dkt { container-type: inline-size; overflow: hidden; border-radius: 28px; background: #05070D; box-shadow: var(--shadow-2); font-family: "Public Sans", system-ui, sans-serif; }
+.dkt-fade { background: linear-gradient(90deg, #FFF9EC, #EFE4CB 30%, #4A4F66 58%, #0B0F1D 72%, #05070D); }
+.dkt header { padding: clamp(20px, 3.4vw, 34px) clamp(18px, 3vw, 32px) clamp(22px, 3vw, 30px); }
+.dkt h2 { margin: 0; max-width: 62%; color: #1B2438; font: 700 clamp(25px, 3.9vw, 40px)/1.12 "Figures", "Newsreader", Georgia, serif; text-wrap: balance; }
+.dkt h2 b { color: #8E2339; white-space: nowrap; }
+.dkt header p { margin: 8px 52% 0 0; font-size: 14.5px; line-height: 1.5; color: #454F68; }
+.dkt-trail { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.dkt-stop { position: relative; display: grid; grid-template-rows: auto 1fr; justify-items: center; gap: 14px; min-width: 0; padding: 6px 12px 26px; }
+/* The line the money came along: solid in the light, broken as it reaches the dark, then gone. */
+.dkt-stop::before { content: ""; position: absolute; top: 33px; height: 4px; left: 0; right: 0; background: #C9962E; transform-origin: left; }
+.dkt-stop:first-child::before { left: 50%; }
+.dkt-stop:nth-child(2)::before { background: linear-gradient(90deg, #C9962E 55%, #E8B84B); }
+.dkt-dark::before { right: 50%; background: repeating-linear-gradient(90deg, #E8B84B 0 9px, transparent 9px 16px); -webkit-mask-image: linear-gradient(90deg, #000 35%, transparent 96%); mask-image: linear-gradient(90deg, #000 35%, transparent 96%); }
+.dkt-node { position: relative; z-index: 1; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #fff; color: #7A5410; border: 3px solid #C9962E; box-shadow: 0 6px 18px rgba(10, 14, 30, 0.25); }
+.dkt-dark .dkt-node { background: #05070D; color: #FF8FA0; border: 3px dashed #FF7A8A; font: 800 28px/1 "Figures", "Newsreader", Georgia, serif; box-shadow: 0 0 28px rgba(255, 122, 138, 0.45); }
+.dkt-card { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; width: 100%; box-sizing: border-box; padding: 16px 14px; border-radius: 18px; text-align: center; background: #fff; color: #1B2438; box-shadow: 0 14px 30px rgba(10, 14, 30, 0.22); }
+.dkt-card h3 { margin: 0; font-size: 13px; font-weight: 700; color: #5B6784; }
+.dkt-card strong { font: 700 clamp(17px, 2.1vw, 21px)/1.2 "Figures", "Newsreader", Georgia, serif; text-wrap: balance; }
+.dkt-card p { margin: 0; font-size: 13.5px; line-height: 1.5; color: #454F68; }
+.dkt-tag { margin-top: auto; padding: 5px 12px; border-radius: 999px; background: #E2F1E8; color: #25613F; font-size: 12.5px; font-weight: 800; }
+.dkt-dark .dkt-card { background: rgba(15, 19, 34, 0.92); color: #fff; border: 1.5px solid rgba(255, 122, 138, 0.55); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6); }
+.dkt-dark .dkt-card h3 { color: #AAB4CE; }
+.dkt-dark .dkt-card strong { color: #FF9AA8; }
+.dkt-dark .dkt-card p { color: #D5DCEC; }
+.dkt-dark .dkt-tag { background: #FF7A8A; color: #2A0710; }
+/* The torch: rows of "no record" that only show in a circle round the pointer. */
+.dkt-blank { position: absolute; inset: 0; overflow: hidden; padding: 4px; font-size: 13px; font-weight: 700; line-height: 2; word-spacing: 4px; color: rgba(255, 214, 120, 0.75); background: radial-gradient(circle 110px at var(--mx, 50%) var(--my, 50%), rgba(255, 214, 120, 0.22), transparent 100%); -webkit-mask-image: radial-gradient(circle 110px at var(--mx, 50%) var(--my, 50%), #000 30%, transparent 100%); mask-image: radial-gradient(circle 110px at var(--mx, 50%) var(--my, 50%), #000 30%, transparent 100%); opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+.dkt-dark[data-lit] .dkt-blank { opacity: 1; }
+.dkt[data-go="0"] .dkt-card, .dkt[data-go="0"] .dkt-node { opacity: 0; }
+.dkt[data-go="0"] .dkt-stop::before { transform: scaleX(0); }
+.dkt[data-go="1"] .dkt-node { animation: dktPop 0.45s var(--ease-out) calc(var(--i) * 0.75s) backwards; }
+.dkt[data-go="1"] .dkt-card { animation: dktRise 0.55s var(--ease-out) calc(0.12s + var(--i) * 0.75s) backwards; }
+.dkt[data-go="1"] .dkt-stop::before { animation: dktLine 0.75s linear calc(var(--i) * 0.75s - 0.2s) backwards; }
+.dkt[data-go="1"] .dkt-dark .dkt-node { animation: dktPop 0.45s var(--ease-out) 1.5s backwards, dktWonder 3.2s ease-in-out 2.4s infinite; }
+@keyframes dktPop { from { opacity: 0; transform: scale(0.4); } }
+@keyframes dktRise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes dktLine { from { transform: scaleX(0); } }
+@keyframes dktWonder { 50% { box-shadow: 0 0 46px rgba(255, 122, 138, 0.75); } }
+@container (max-width: 640px) {
+  .dkt-fade { background: linear-gradient(180deg, #FFF9EC, #EFE4CB 46%, #4A4F66 68%, #0B0F1D 80%, #05070D); }
+  .dkt h2 { max-width: none; }
+  .dkt header p { margin-right: 0; }
+  .dkt-trail { grid-template-columns: minmax(0, 1fr); }
+  .dkt-stop { grid-template-columns: 58px minmax(0, 1fr); grid-template-rows: auto; justify-items: stretch; align-items: start; gap: 12px; padding: 0 14px 18px; }
+  .dkt-stop::before, .dkt-stop:first-child::before { top: 0; bottom: 0; left: 41px; right: auto; width: 4px; height: auto; transform-origin: top; }
+  .dkt-stop:first-child::before { top: 29px; }
+  .dkt-dark::before { background: repeating-linear-gradient(180deg, #E8B84B 0 9px, transparent 9px 16px); -webkit-mask-image: none; mask-image: none; bottom: auto; height: 30px; }
+  .dkt-card { align-items: flex-start; text-align: left; }
+  .dkt[data-go="0"] .dkt-stop::before { transform: scaleY(0); }
+  @keyframes dktLine { from { transform: scaleY(0); } }
+}
+@media (prefers-reduced-motion: reduce) { .dkt * , .dkt *::before { animation: none !important; transition: none !important; } .dkt[data-go="0"] .dkt-card, .dkt[data-go="0"] .dkt-node { opacity: 1; } .dkt[data-go="0"] .dkt-stop::before { transform: none; } }

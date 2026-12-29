@@ -18,9 +18,9 @@ export function Masked() {
 
 const COIN = (
   <>
-    <circle r="11" fill="#B5533C" stroke="#fff" strokeWidth="2.5" />
-    <circle r="6.5" fill="none" stroke="#F3C9BF" strokeWidth="1.2" />
-    <text y="4" textAnchor="middle" fontSize="11" fontWeight="800" fill="#fff" fontFamily={F}>£</text>
+    <circle r="12" fill="#E0A62E" stroke="#fff" strokeWidth="2.5" />
+    <circle r="8" fill="#F6CE6B" stroke="#B57F14" strokeWidth="1.2" />
+    <text y="4.2" textAnchor="middle" fontSize="12" fontWeight="800" fill="#6E4A06" fontFamily={F}>£</text>
   </>
 );
 
@@ -83,6 +83,7 @@ function Influence({ x, y, len, rot = 0, d, label, sub, start, still }) {
   return (
     <g className="ttm-infl" style={{ "--d": d }}>
       <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+        <path className="ttm-shaft" d={`M 0 0 H ${len - 12}`} stroke="#9C6B30" strokeOpacity="0.16" strokeWidth="20" strokeLinecap="round" fill="none" />
         <path className="ttm-shaft" d={`M 0 0 H ${len - 12}`} stroke="#9C6B30" strokeWidth="5" strokeDasharray="3 8" strokeLinecap="round" fill="none" />
         <g transform={`translate(${len - 2} 0)`}>
           <path className="ttm-head" d="M -15 -13 L 0 0 L -15 13" fill="none" stroke="#9C6B30" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
@@ -102,6 +103,7 @@ function Funder({ x, y, d, id }) {
   return (
     <g transform={`translate(${x} ${y})`}>
       <g className="ttm-card" style={{ "--d": d }}>
+        <rect y="6" width="200" height="130" rx="24" fill="#7A2E2E" opacity="0.12" />
         <rect width="200" height="130" rx="24" fill={`url(#tt-h${id})`} stroke="#9C3B3B" strokeWidth="3.5" strokeDasharray="10 6" />
         <circle cx="48" cy="46" r="24" fill="#fff" stroke="#9C3B3B" strokeWidth="3" />
         <text x="48" y="58" textAnchor="middle" fontSize="34" fontWeight="800" fill="#9C3B3B" fontFamily={S}>?</text>
@@ -115,11 +117,12 @@ function Funder({ x, y, d, id }) {
   );
 }
 
-function Tank({ x, y, d }) {
+function Tank({ x, y, d, id }) {
   return (
     <g transform={`translate(${x} ${y})`}>
       <g className="ttm-card" style={{ "--d": d }}>
-        <rect width="200" height="130" rx="24" fill="#fff" stroke="#9C6B30" strokeWidth="3.5" />
+        <rect y="6" width="200" height="130" rx="24" fill="#6E4A06" opacity="0.12" />
+        <rect width="200" height="130" rx="24" fill={`url(#tt-tank${id})`} stroke="#9C6B30" strokeWidth="3.5" />
         <rect className="ttm-tank-glow" width="200" height="130" rx="24" fill="#F3D9AE" />
         <path d="M 62 46 L 100 22 L 138 46 Z" fill="#9C6B30" />
         {[72, 94, 116].map((cx) => <rect key={cx} x={cx} y="50" width="11" height="26" fill="#9C6B30" />)}
@@ -130,18 +133,36 @@ function Tank({ x, y, d }) {
   );
 }
 
+// What the audience gets: a television, a presentable person, a "LIVE" flag and a caption that says "independent". The only clue is the small think tank badge in the corner.
+// LIVE is drawn as strokes, not type, so it sits in the middle of its red flag whichever font and browser draws the page.
 function Expert({ x, y, d, id }) {
   return (
     <g transform={`translate(${x} ${y})`}>
       <g className="ttm-card" style={{ "--d": d }}>
-        <rect className="ttm-spot" x="-12" y="-12" width="224" height="154" rx="34" fill={`url(#tt-glow${id})`} />
-        <rect width="200" height="130" rx="24" fill="#fff" stroke="#5A7FA6" strokeWidth="3.5" />
-        <g transform="translate(14 13)"><rect width="62" height="21" rx="10.5" fill="#C23B3B" /><circle className="ttm-live" cx="11.5" cy="10.5" r="3.5" fill="#fff" /><text x="20" y="15" textAnchor="start" textLength="33" lengthAdjust="spacingAndGlyphs" fontSize="13" fontWeight="800" fill="#fff" fontFamily={F}>LIVE</text></g>
-        <circle cx="100" cy="38" r="17" fill="#5A7FA6" />
-        <path d="M 70 84 q 30 -40 60 0z" fill="#5A7FA6" />
-        <rect x="18" y="92" width="164" height="26" rx="8" fill="#1B2438" />
-        <text x="100" y="110" textAnchor="middle" textLength="136" lengthAdjust="spacingAndGlyphs" fontSize="14" fontWeight="800" fill="#fff" fontFamily={F}>&ldquo;Independent&rdquo; expert</text>
-        <g transform="translate(172 29)">
+        <rect className="ttm-spot" x="-12" y="-12" width="224" height="154" rx="30" fill={`url(#tt-glow${id})`} />
+        <rect y="6" width="200" height="130" rx="18" fill="#101A30" opacity="0.14" />
+        <path d="M 86 128 h 28 l 7 14 h -42 z" fill="#1B2438" />
+        <rect x="62" y="140" width="76" height="7" rx="3.5" fill="#1B2438" />
+        <rect width="200" height="130" rx="18" fill="#141C2E" />
+        <rect x="7" y="7" width="186" height="116" rx="12" fill={`url(#tt-screen${id})`} />
+        <path d="M 92 7 h 16 l 46 92 h -108 z" fill="#fff" opacity="0.1" />
+        <path d="M 52 99 q 5 -32 48 -32 q 43 0 48 32 z" fill="#2B3A5C" />
+        <path d="M 89 68 L 100 89 L 111 68 Z" fill="#fff" />
+        <path d="M 96.5 72 h 7 l -1.5 5 l 3 13 l -5 7 l -5 -7 l 3 -13 z" fill="#C23B3B" />
+        <rect x="93" y="58" width="14" height="13" rx="6" fill="#D9A57C" />
+        <circle cx="100" cy="46" r="19" fill="#EABB93" />
+        <path d="M 81 47 q 0 -24 20 -23 q 20 0 18 23 q -4 -12 -10 -13 q -10 6 -24 3 q -3 3 -4 10 z" fill="#4A3526" />
+        <circle cx="93" cy="47" r="2" fill="#2B2118" /><circle cx="107" cy="47" r="2" fill="#2B2118" />
+        <ellipse className="ttm-mouth" cx="100" cy="56" rx="4.6" ry="2.6" fill="#8A4A38" />
+        <rect x="7" y="99" width="186" height="24" rx="9" fill="#fff" />
+        <text x="103" y="116" textAnchor="middle" textLength="140" lengthAdjust="spacingAndGlyphs" fontSize="13.5" fontWeight="800" fill={INK} fontFamily={F}>&ldquo;Independent&rdquo; expert</text>
+        <rect x="13" y="104" width="5" height="14" rx="2.5" fill="#C23B3B" />
+        <g transform="translate(14 14)">
+          <rect width="62" height="21" rx="10.5" fill="#D0342C" />
+          <circle className="ttm-live" cx="13" cy="10.5" r="3.6" fill="#fff" />
+          <path d="M 22 6 V 15 H 27 M 30.5 6 V 15 M 34 6 L 38 15 L 42 6 M 51 6 H 45.5 V 15 H 51 M 45.5 10.5 H 50" fill="none" stroke="#fff" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+        <g transform="translate(174 28)">
           <g className="ttm-badge" style={{ "--d": 4 }}>
             <circle r="17" fill="#fff" stroke="#9C6B30" strokeWidth="3" />
             <path d="M -9 -2 L 0 -9 L 9 -2 Z" fill="#9C6B30" />
@@ -149,6 +170,14 @@ function Expert({ x, y, d, id }) {
             <rect x="-9" y="7" width="18" height="2.6" rx="1.2" fill="#9C6B30" />
           </g>
         </g>
+        {[[52, 0], [100, 1], [148, 2]].map(([cx, k]) => (
+          <g key={cx} transform={`translate(${cx} 160)`}>
+            <g className="ttm-head-seen" style={{ "--k": k }}>
+              <path d="M -17 24 q 2 -15 17 -15 q 15 0 17 15 z" fill="#4C5F86" />
+              <circle r="9.5" fill="#4C5F86" />
+            </g>
+          </g>
+        ))}
       </g>
     </g>
   );
@@ -157,6 +186,8 @@ function Expert({ x, y, d, id }) {
 function Defs({ id }) {
   return (
     <defs>
+      <linearGradient id={`tt-screen${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2F6FB0" /><stop offset="1" stopColor="#8DB4E2" /></linearGradient>
+      <linearGradient id={`tt-tank${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFFFFF" /><stop offset="1" stopColor="#FBF0DC" /></linearGradient>
       <pattern id={`tt-h${id}`} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#F7E7E7" /><rect width="3" height="9" fill="#E6BDBD" /></pattern>
       <radialGradient id={`tt-glow${id}`} cx="50%" cy="50%" r="60%"><stop offset="0" stopColor="#8DB4E2" stopOpacity="0.55" /><stop offset="1" stopColor="#8DB4E2" stopOpacity="0" /></radialGradient>
     </defs>
@@ -180,10 +211,11 @@ function MaskedWide() {
           <text x="870" y="48" textAnchor="middle" fontSize="16" fontWeight="800" fill="#3F5F85" fontFamily={F}>What you see</text>
         </g>
       </g>
+      <path className="ttm-zone" d="M 244 168 H 374" stroke="#9C3B3B" strokeOpacity="0.14" strokeWidth="24" strokeLinecap="round" fill="none" />
       <path className="ttm-pipe" d="M 236 168 H 372" stroke="#9C3B3B" strokeWidth="4" strokeDasharray="2 9" strokeLinecap="round" fill="none" />
       <Funder id="" x={36} y={103} d={1} />
-      <Tank x={382} y={103} d={2} />
-      <Expert id="" x={770} y={103} d={3} />
+      <Tank id="" x={382} y={103} d={2} />
+      <Expert id="" x={770} y={86} d={3} />
       {t0 !== null && <Coins path="M 236 168 H 398" start={t0} />}
       <Influence start={t0} still={still} x={592} y={168} len={172} d={3.4} label={{ x: 676, y: 128, w: 164, text: "Its staff, its views" }} sub={{ x: 676, y: 205, text: "sounds \u201Cindependent\u201D" }} />
       <text className="ttm-note" x="500" y="316" textAnchor="middle" fontSize="15" fontWeight="700" fill={SOFT} fontFamily={F}>The audience only ever sees the “expert” on the right, not who is behind them.</text>
@@ -196,7 +228,7 @@ function MaskedTall() {
   const [ref, go, t0] = useGoMotion(0.2, 2.6);
   const still = useReducedMotion();
   return (
-    <svg ref={ref} data-go={go} className="st-trail-tall ttm" viewBox="0 0 360 700" aria-hidden="true">
+    <svg ref={ref} data-go={go} className="st-trail-tall ttm" viewBox="0 0 360 736" aria-hidden="true">
       <Defs id="t" />
       <g className="ttm-zone" style={{ "--d": 0 }}>
         <g>
@@ -205,17 +237,17 @@ function MaskedTall() {
           <MiniLock x={123} y={22} />
         </g>
         <g>
-          <rect x="8" y="462" width="344" height="196" rx="24" fill="#EEF4FB" stroke="#C9DAEE" strokeWidth="2" />
+          <rect x="8" y="462" width="344" height="236" rx="24" fill="#EEF4FB" stroke="#C9DAEE" strokeWidth="2" />
           <text x="30" y="494" textAnchor="start" fontSize="16" fontWeight="800" fill="#3F5F85" fontFamily={F}>What you see</text>
         </g>
       </g>
       <path className="ttm-pipe" d="M 180 196 V 232" stroke="#9C3B3B" strokeWidth="4" strokeDasharray="2 9" strokeLinecap="round" fill="none" />
       <Funder id="t" x={80} y={56} d={1} />
-      <Tank x={80} y={236} d={2} />
-      <Expert id="t" x={80} y={516} d={3} />
+      <Tank id="t" x={80} y={236} d={2} />
+      <Expert id="t" x={80} y={506} d={3} />
       {t0 !== null && <Coins path="M 180 196 V 262" count={2} start={t0} />}
-      <Influence start={t0} still={still} x={180} y={376} len={132} rot={90} d={3.4} label={{ x: 272, y: 430, w: 156, text: "Its staff, its views" }} sub={{ x: 272, y: 462, text: "sounds \u201Cindependent\u201D" }} />
-      <text className="ttm-note" x="180" y="684" textAnchor="middle" fontSize="14.500" fontWeight="700" fill={SOFT} fontFamily={F}>The audience only ever sees the “expert”.</text>
+      <Influence start={t0} still={still} x={180} y={376} len={132} rot={90} d={3.4} label={{ x: 272, y: 420, w: 156, text: "Its staff, its views" }} sub={{ x: 272, y: 450, text: "sounds \u201Cindependent\u201D" }} />
+      <text className="ttm-note" x="180" y="722" textAnchor="middle" fontSize="14.500" fontWeight="700" fill={SOFT} fontFamily={F}>The audience only ever sees the “expert”.</text>
     </svg>
   );
 }
@@ -246,7 +278,7 @@ export function Ladder({ tanks }) {
           const here = tanks.filter((t) => t.grade === g);
           return (
             <li key={g} className="tt-col" style={{ "--tc": c, "--i": i, "--n": here.length }}>
-              <span className="tt-grade" aria-hidden="true">{g}</span>
+              <span className="tt-grade" aria-hidden="true"><b>{g}</b></span>
               <div className="tt-rung-body">
                 <i className="tt-fill" aria-hidden="true" />
                 <span className="sr-only">Grade {g}{label ? `, ${label}` : ""}</span>

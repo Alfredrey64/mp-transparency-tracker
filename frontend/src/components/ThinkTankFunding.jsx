@@ -1,15 +1,22 @@
+import { lazy, Suspense, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { PageHeader } from "./shared";
 import { GlossaryTerm } from "./GlossaryTerm";
 import { IconThinkTank, IconSearch, IconBroadcast, IconQuestion, IconRegister } from "./icons";
-import { Board, Why, Chapter, Pull, Cards, Visual } from "./story/Kit";
+import { Why, Chapter, Pull, Cards, Visual } from "./story/Kit";
+import TankSight from "./story/TankSight";
 import { Masked, Ladder } from "./story/ThinkArt";
 import { caseId } from "../lib/caseId";
 import { useGo } from "./story/useGo";
 import "../thinktankcards.css";
+import { TankLogo } from "./TankLogo";
+import { TANK_PROFILES } from "../data/thinkTankProfiles";
 import { useDataFile } from "../lib/useDataFile";
 import { thinkTankCharities } from "../lib/dataFiles";
 import { charityLine } from "../lib/charityView";
 import { RATINGS, RATINGS_DATED, RATINGS_URL, GRADE_MEANS, RATED, gradeOf } from "../data/thinkTankRatings";
+
+const TankDialog = lazy(() => import("./TankDialog"));
 
 const GRADE_COLOR = {
   A: "#3F7D5C",
@@ -75,14 +82,15 @@ const GRADE_WORD = { A: "open about its funders", B: "mostly open", C: "partly o
 
 // One think tank's evaluation. It arrives when it scrolls into view: the grade badge turns in, a gauge on the same open-to-undisclosed scale as the picture above slides its
 // marker to the grade, and the finding follows. The words are exactly as they were; this only changes how they arrive.
-function TankCard({ t, i, charity }) {
+function TankCard({ t, i, charity, onOpen }) {
   const [ref, go] = useGo(0.2);
   return (
     <li ref={ref} id={caseId(t.name)} className="st-case tt-card" data-go={go} data-grade={t.grade} style={{ "--tc": GRADE_COLOR[t.grade], "--i": i % 3, "--pos": `${GRADE_AT[t.grade]}%` }}>
       <div className="tt-card-in">
         <header>
-          <span className="tt-badge" aria-hidden="true"><b>{t.grade}</b></span>
+          <TankLogo name={t.listed} size={52} />
           <div><h3>{t.name}</h3><p>{t.lean}</p></div>
+          <span className="tt-badge" aria-hidden="true"><b>{t.grade}</b></span>
         </header>
         <div className="tt-gauge" role="img" aria-label={`Transparency grade ${t.grade}, ${GRADE_WORD[t.grade]}, on a scale from A, open, to E, undisclosed`}>
           <div className="tt-gauge-track"><i className="tt-gauge-fill" /><i className="tt-gauge-mark" /></div>
@@ -97,6 +105,7 @@ function TankCard({ t, i, charity }) {
             </p>
           </section>
         )}
+        <button type="button" className="tt-open" aria-haspopup="dialog" onClick={(e) => onOpen(t.listed, e.currentTarget)}>What it does and who runs it<span className="sr-only">: {t.name}</span></button>
       </div>
     </li>
   );
@@ -104,6 +113,10 @@ function TankCard({ t, i, charity }) {
 
 export default function ThinkTankFunding() {
   const charities = useDataFile(thinkTankCharities).data?.charities;
+  const [open, setOpen] = useState(null);
+  const openerRef = useRef(null);
+  const show = (name, el) => { openerRef.current = el; setOpen(name); };
+  const opened = THINK_TANKS.find((t) => t.listed === open);
   const ladder = THINK_TANKS.map((t) => ({ ...t, short: SHORT[t.name] ?? t.name }));
   return (
     <div className="st" style={{ paddingTop: "clamp(20px, 5vw, 40px)" }}>
@@ -121,11 +134,7 @@ export default function ThinkTankFunding() {
         maxWidth={900}
       />
 
-      <Board tiles={[
-        { label: "UK think tanks rated", value: RATED, colour: "#FFB45E", sub: `by Who Funds You?, ${RATINGS_DATED}` },
-        { label: "Name every larger funder", value: RATINGS.A.length, colour: "#6FD6A8", sub: "graded A" },
-        { label: "Name none, or next to none", value: RATINGS.E.length, colour: "#FF7A8A", sub: "graded E" },
-      ]} />
+      <TankSight dated={RATINGS_DATED} onOpen={show} profiled={(name) => Boolean(TANK_PROFILES[name])} />
 
       <Why icon={IconThinkTank} colour="#9C6B30">
         The "expert" quoted on the news tonight could be paid, indirectly, by exactly the industry their comments defend, and under UK law, neither they nor the
@@ -175,7 +184,7 @@ export default function ThinkTankFunding() {
       <Chapter n={4} title="Seven you may have heard from" colour="#E8741A" lede="Seven prominent think tanks, looked at more closely. This site picked them, so they are not a picture of the whole field: how well they score says nothing about their side of politics. Every rated think tank is listed next.">
         <Visual><Ladder tanks={ladder} /></Visual>
         <ul className="st-case-grid">
-          {THINK_TANKS.map((t, i) => <TankCard key={t.name} t={t} i={i} charity={charities?.[t.name]} />)}
+          {THINK_TANKS.map((t, i) => <TankCard key={t.name} t={t} i={i} charity={charities?.[t.name]} onOpen={show} />)}
         </ul>
       </Chapter>
 
@@ -183,9 +192,19 @@ export default function ThinkTankFunding() {
         <ul className="tt-all">
           {Object.entries(RATINGS).map(([grade, names]) => (
             <li key={grade} style={{ "--tc": GRADE_COLOR[grade] }}>
-              <h3><span>{grade}</span><small>{names.length} {names.length === 1 ? "think tank" : "think tanks"}</small></h3>
-              <p>{GRADE_MEANS[grade]}.</p>
-              <ul>{names.map((name) => <li key={name}>{name}</li>)}</ul>
+              <div className="tt-all-grade"><h3><b>{grade}</b><span className="sr-only">: {GRADE_WORD[grade]}</span></h3><small>{names.length} {names.length === 1 ? "think tank" : "think tanks"}</small></div>
+              <div className="tt-all-body">
+                <p>{GRADE_MEANS[grade]}.</p>
+                <ul>
+                  {names.map((name) => (
+                    <li key={name}>
+                      {TANK_PROFILES[name]
+                        ? <button type="button" aria-haspopup="dialog" onClick={(e) => show(name, e.currentTarget)}><TankLogo name={name} size={28} />{name}<i aria-hidden="true">›</i></button>
+                        : <span><TankLogo name={name} size={28} />{name}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </li>
           ))}
         </ul>
@@ -201,6 +220,12 @@ export default function ThinkTankFunding() {
           { icon: IconSearch, colour: "#3F7D5C", title: "Ask who benefits", text: "It is a reasonable prompt to ask who benefits before taking \"independent\" at face value." },
         ]} />
       </Chapter>
+      {opened && createPortal(
+        <Suspense fallback={null}>
+          <TankDialog tank={opened.listed} grade={opened.grade} gradeMeans={GRADE_MEANS[opened.grade]} colour={GRADE_COLOR[opened.grade]} finding={opened.detail} charity={charities?.[opened.name]} returnFocusRef={openerRef} onClose={() => setOpen(null)} />
+        </Suspense>,
+        document.body,
+      )}
     </div>
   );
 }

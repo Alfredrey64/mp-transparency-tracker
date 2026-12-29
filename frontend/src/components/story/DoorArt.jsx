@@ -1,6 +1,6 @@
 /** @jsxImportSource react */
 import { useGoMotion } from "./useGo";
-import { Shadow, ArrowDef, Ribbon, Badge, Letter } from "./dmx";
+import { ArrowDef, Ribbon, Badge, Letter } from "./dmx";
 
 const INK = "#1B2438";
 const SOFT = "#5B6784";
@@ -215,8 +215,8 @@ const Hall = ({ x, y, c }) => (
   </g>
 );
 // The abolished body: faded, hatched, dashed, with a cross on its corner.
-const Gone = ({ w, h, sh, children }) => (
-  <g className="dmx-in" style={{ "--d": 0.1 }} filter={`url(#${sh})`}>
+const Gone = ({ w, h, children }) => (
+  <g className="dmx-in" style={{ "--d": 0.1 }}>
     <rect width={w} height={h} rx="20" fill="#F7EAEA" stroke="#9C3B3B" strokeWidth="3" strokeDasharray="10 6" />
     {children}
     <g transform={`translate(${w - 6} 6)`}><circle r="13" fill="#9C3B3B" stroke="#fff" strokeWidth="3" /><path d="M -4.500 -4.500 L 4.500 4.500 M 4.500 -4.500 L -4.500 4.500" stroke="#fff" strokeWidth="2.500" strokeLinecap="round" /></g>
@@ -229,18 +229,18 @@ function ReplacedTall() {
   const right = "M 180 90 V 118 C 180 148, 268 140, 268 182";
   return (
     <svg ref={ref} data-go={go} className="st-trail-tall dmx" viewBox="0 0 360 474" aria-hidden="true">
-      <defs><Shadow id="rp-sh-t" /><ArrowDef id="rp-ar-t" /></defs>
+      <defs><ArrowDef id="rp-ar-t" /></defs>
       <Ribbon d={left} c="#6E4B6E" delay={0.5} arrow="url(#rp-ar-t)" /><Ribbon d={right} c="#9C6B30" delay={0.6} arrow="url(#rp-ar-t)" />
-      <g transform="translate(40 8)"><Gone w={280} h={80} sh="rp-sh-t">
+      <g transform="translate(40 8)"><Gone w={280} h={80}>
         <Hall x={20} y={14} c="#9C3B3B" />
         <text x="178" y="38" textAnchor="middle" fontSize="20" fontWeight="800" fill="#9C3B3B" fontFamily={S}>ACOBA</text><text x="178" y="60" textAnchor="middle" fontSize="13" fontWeight="700" fill="#7A2E2E" fontFamily={F}>Abolished 13 October 2025</text>
       </Gone></g>
-      <g transform="translate(8 184)"><g className="dmx-in" style={{ "--d": 0.4 }} filter="url(#rp-sh-t)"><rect width="168" height="280" rx="22" fill="#fff" stroke="#6E4B6E" strokeWidth="3.500" />
+      <g transform="translate(8 184)"><g className="dmx-in" style={{ "--d": 0.4 }}><rect width="168" height="280" rx="22" fill="#fff" stroke="#6E4B6E" strokeWidth="3.500" />
         <text x="84" y="58" textAnchor="middle" fontSize="15" fontWeight="800" fill="#6E4B6E" fontFamily={F}>Former ministers</text>
         {["Independent", "Adviser on", "Ministerial", "Standards"].map((l, n) => <text key={l} x="84" y={92 + n * 24} textAnchor="middle" fontSize="17" fontWeight="800" fill={INK} fontFamily={S}>{l}</text>)}
         {["61 applications", "in its first", "reporting year,", "2025 to 26"].map((l, n) => <text key={l} x="84" y={198 + n * 20} textAnchor="middle" fontSize="13" fontWeight="600" fill={SOFT} fontFamily={F}>{l}</text>)}
         <Badge x={84} y={0} c="#6E4B6E" /></g></g>
-      <g transform="translate(184 184)"><g className="dmx-in" style={{ "--d": 0.5 }} filter="url(#rp-sh-t)"><rect width="168" height="280" rx="22" fill="#fff" stroke="#9C6B30" strokeWidth="3.500" />
+      <g transform="translate(184 184)"><g className="dmx-in" style={{ "--d": 0.5 }}><rect width="168" height="280" rx="22" fill="#fff" stroke="#9C6B30" strokeWidth="3.500" />
         {["Former civil", "servants and", "special advisers"].map((l, n) => <text key={l} x="84" y={58 + n * 20} textAnchor="middle" fontSize="15" fontWeight="800" fill="#9C6B30" fontFamily={F}>{l}</text>)}
         {["The Civil", "Service", "Commission"].map((l, n) => <text key={l} x="84" y={146 + n * 24} textAnchor="middle" fontSize="17" fontWeight="800" fill={INK} fontFamily={S}>{l}</text>)}
         <Badge x={84} y={0} c="#9C6B30" glyph="people" /></g></g>
@@ -255,15 +255,15 @@ function ReplacedWide() {
   const down = "M 290 150 C 380 150, 388 230, 446 230";
   return (
     <svg ref={ref} data-go={go} className="st-trail-wide dmx" viewBox="0 0 900 300" role="img" aria-label="ACOBA was abolished on 13 October 2025; ministers' applications go to the Independent Adviser on Ministerial Standards, civil servants and special advisers to the Civil Service Commission">
-      <defs><Shadow id="rp-sh" /><ArrowDef id="rp-ar" /></defs>
+      <defs><ArrowDef id="rp-ar" /></defs>
       <Ribbon d={up} c="#6E4B6E" delay={0.5} arrow="url(#rp-ar)" /><Ribbon d={down} c="#9C6B30" delay={0.6} arrow="url(#rp-ar)" />
-      <g transform="translate(30 100)"><Gone w={260} h={100} sh="rp-sh">
+      <g transform="translate(30 100)"><Gone w={260} h={100}>
         <Hall x={18} y={24} c="#9C3B3B" />
         <text x="164" y="46" textAnchor="middle" fontSize="22" fontWeight="800" fill="#9C3B3B" fontFamily={S}>ACOBA</text><text x="164" y="70" textAnchor="middle" fontSize="13" fontWeight="700" fill="#7A2E2E" fontFamily={F}>Abolished 13 October 2025</text>
       </Gone></g>
-      <g transform="translate(470 24)"><g className="dmx-in" style={{ "--d": 0.4 }} filter="url(#rp-sh)"><rect width="410" height="100" rx="22" fill="#fff" stroke="#6E4B6E" strokeWidth="3.500" /><text x="214" y="32" textAnchor="middle" fontSize="15" fontWeight="800" fill="#6E4B6E" fontFamily={F}>Former ministers</text><text x="214" y="58" textAnchor="middle" fontSize="17" fontWeight="800" fill={INK} fontFamily={S}>Independent Adviser on Ministerial Standards</text><text x="214" y="80" textAnchor="middle" fontSize="12.500" fontWeight="600" fill={SOFT} fontFamily={F}>61 applications in its first reporting year, 2025 to 26</text>
+      <g transform="translate(470 24)"><g className="dmx-in" style={{ "--d": 0.4 }}><rect width="410" height="100" rx="22" fill="#fff" stroke="#6E4B6E" strokeWidth="3.500" /><text x="214" y="32" textAnchor="middle" fontSize="15" fontWeight="800" fill="#6E4B6E" fontFamily={F}>Former ministers</text><text x="214" y="58" textAnchor="middle" fontSize="17" fontWeight="800" fill={INK} fontFamily={S}>Independent Adviser on Ministerial Standards</text><text x="214" y="80" textAnchor="middle" fontSize="12.500" fontWeight="600" fill={SOFT} fontFamily={F}>61 applications in its first reporting year, 2025 to 26</text>
         <Badge x={0} y={50} c="#6E4B6E" k={0.84} /></g></g>
-      <g transform="translate(470 180)"><g className="dmx-in" style={{ "--d": 0.5 }} filter="url(#rp-sh)"><rect width="410" height="100" rx="22" fill="#fff" stroke="#9C6B30" strokeWidth="3.500" /><text x="214" y="42" textAnchor="middle" fontSize="15" fontWeight="800" fill="#9C6B30" fontFamily={F}>Former civil servants and special advisers</text><text x="214" y="70" textAnchor="middle" fontSize="17" fontWeight="800" fill={INK} fontFamily={S}>The Civil Service Commission</text>
+      <g transform="translate(470 180)"><g className="dmx-in" style={{ "--d": 0.5 }}><rect width="410" height="100" rx="22" fill="#fff" stroke="#9C6B30" strokeWidth="3.500" /><text x="214" y="42" textAnchor="middle" fontSize="15" fontWeight="800" fill="#9C6B30" fontFamily={F}>Former civil servants and special advisers</text><text x="214" y="70" textAnchor="middle" fontSize="17" fontWeight="800" fill={INK} fontFamily={S}>The Civil Service Commission</text>
         <Badge x={0} y={50} c="#9C6B30" glyph="people" k={0.84} /></g></g>
       {t0 !== null && <><Letter path={up} start={t0} begin="0s" colour="#6E4B6E" /><Letter path={up} start={t0} begin="1.6s" colour="#6E4B6E" /><Letter path={down} start={t0} begin="0.8s" colour="#9C6B30" /><Letter path={down} start={t0} begin="2.4s" colour="#9C6B30" /></>}
     </svg>

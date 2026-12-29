@@ -1,6 +1,6 @@
 /** @jsxImportSource react */
 import { useGoMotion } from "./useGo";
-import { Shadow, ArrowDef, Ribbon, Badge, Letter } from "./dmx";
+import { ArrowDef, Ribbon, Badge, Letter } from "./dmx";
 
 const INK = "#1B2438";
 const SOFT = "#5B6784";
@@ -30,7 +30,7 @@ function TwoRoutesTall({ firms }) {
   const right = "M 265 100 L 265 278 C 265 308, 210 304, 210 332";
   return (
     <svg ref={ref} data-go={go} className="st-trail-tall dmx" viewBox="0 -14 360 534" aria-hidden="true">
-      <defs><Shadow id="lr-sh-t" /><ArrowDef id="lr-ar-t" /></defs>
+      <defs><ArrowDef id="lr-ar-t" /></defs>
       <Ribbon d={left} c="#5A7FA6" delay={0.5} arrow="url(#lr-ar-t)" />
       <Ribbon d={right} c="#9C3B3B" delay={0.6} opacity={0.75} arrow="url(#lr-ar-t)" />
       {t0 !== null && (
@@ -39,19 +39,19 @@ function TwoRoutesTall({ firms }) {
           <Letter path={right} begin="1.200s" start={t0} colour="#9C3B3B" dur="5s" fade={0.25} /><Letter path={right} begin="3.700s" start={t0} colour="#9C3B3B" dur="5s" fade={0.25} />
         </>
       )}
-      <g transform="translate(12 10)"><g className="dmx-in" style={{ "--d": 0.1 }} filter="url(#lr-sh-t)">
+      <g transform="translate(12 10)"><g className="dmx-in" style={{ "--d": 0.1 }}>
         <rect width="166" height="90" rx="22" fill="#fff" stroke="#5A7FA6" strokeWidth="3.500" />
         <text x="83" y="42" textAnchor="middle" fontSize="17" fontWeight="800" fill={INK} fontFamily={S}>A company</text>
         <text x="83" y="64" textAnchor="middle" fontSize="12" fontWeight="600" fill={SOFT} fontFamily={F}>wants a decision changed</text>
         <Badge x={83} y={0} c="#5A7FA6" glyph="building" k={0.8} />
       </g></g>
-      <g transform="translate(182 10)"><g className="dmx-in" style={{ "--d": 0.2 }} filter="url(#lr-sh-t)">
+      <g transform="translate(182 10)"><g className="dmx-in" style={{ "--d": 0.2 }}>
         <rect width="166" height="90" rx="22" fill="#fff" stroke="#9C3B3B" strokeWidth="3.500" />
         <text x="83" y="42" textAnchor="middle" fontSize="17" fontWeight="800" fill={INK} fontFamily={S}>The same company</text>
         <text x="83" y="64" textAnchor="middle" fontSize="13" fontWeight="600" fill={SOFT} fontFamily={F}>its own staff</text>
         <Badge x={83} y={0} c="#9C3B3B" glyph="people" k={0.8} />
       </g></g>
-      <g transform="translate(12 140)"><g className="dmx-in" style={{ "--d": 0.4 }} filter="url(#lr-sh-t)">
+      <g transform="translate(12 140)"><g className="dmx-in" style={{ "--d": 0.4 }}>
         <rect width="166" height="92" rx="22" fill="#E8F0FA" stroke="#5A7FA6" strokeWidth="3.500" />
         <text x="83" y="46" textAnchor="middle" fontSize="17" fontWeight="800" fill={INK} fontFamily={S}>A consultancy</text>
         <text x="83" y="68" textAnchor="middle" fontSize="12.500" fontWeight="700" fill="#3F5F85" fontFamily={F}>paid to lobby for them</text>
@@ -61,7 +61,7 @@ function TwoRoutesTall({ firms }) {
         <Tag tf="translate(12 240)" w={164} h={48} badge={17} lines={["On the public", "register"]} fill="#E1F1E8" stroke="#3F7D5C" c="#3F7D5C" glyph="tick" size={13.500}>On the public register</Tag>
         <Tag tf="translate(184 240)" w={164} h={48} badge={17} lines={["Not on any", "register"]} fill="#F7E7E7" stroke="#9C3B3B" dash="6 4" c="#9C3B3B" glyph="hidden" size={13.500}>Not on any register</Tag>
       </g>
-      <g transform="translate(90 336)"><g className="dmx-in" style={{ "--d": 0.9 }} filter="url(#lr-sh-t)">
+      <g transform="translate(90 336)"><g className="dmx-in" style={{ "--d": 0.9 }}>
         <rect width="180" height="120" rx="22" fill="#fff" stroke="#1B2438" strokeWidth="3.500" />
         <circle cx="90" cy="38" r="16" fill="#1B2438" /><path d="M 62 82 q 28 -36 56 0z" fill="#1B2438" />
         <text x="90" y="104" textAnchor="middle" fontSize="14" fontWeight="800" fill={INK} fontFamily={F}>A minister</text>
@@ -79,7 +79,7 @@ function TwoRoutesWide({ firms }) {
   const bottom = "M 232 265 H 560 C 625 265, 640 210, 684 210";
   return (
     <svg ref={ref} data-go={go} className="st-trail-wide dmx" viewBox="0 16 900 376" role="img" aria-label="Two routes to a minister: through a paid consultancy, which is registered and visible, and through the company's own staff, which is not registered at all">
-      <defs><Shadow id="lr-sh" /><ArrowDef id="lr-ar" /></defs>
+      <defs><ArrowDef id="lr-ar" /></defs>
       <Ribbon d={topA} c="#5A7FA6" delay={0.5} arrow="url(#lr-ar)" />
       <Ribbon d="M 552 95 C 620 95, 650 150, 680 150" c="#5A7FA6" delay={0.7} arrow="url(#lr-ar)" />
       <Ribbon d={bottom} c="#9C3B3B" delay={0.7} opacity={0.75} arrow="url(#lr-ar)" />
@@ -89,19 +89,19 @@ function TwoRoutesWide({ firms }) {
           <Letter path={bottom} begin="1.200s" start={t0} colour="#9C3B3B" dur="5s" fade={0.25} /><Letter path={bottom} begin="3.700s" start={t0} colour="#9C3B3B" dur="5s" fade={0.25} />
         </>
       )}
-      <g transform="translate(30 45)"><g className="dmx-in" style={{ "--d": 0.1 }} filter="url(#lr-sh)">
+      <g transform="translate(30 45)"><g className="dmx-in" style={{ "--d": 0.1 }}>
         <rect width="200" height="100" rx="24" fill="#fff" stroke="#5A7FA6" strokeWidth="3.500" />
         <text x="100" y="48" textAnchor="middle" fontSize="21" fontWeight="800" fill={INK} fontFamily={S}>A company</text>
         <text x="100" y="76" textAnchor="middle" fontSize="15" fontWeight="600" fill={SOFT} fontFamily={F}>wants a decision changed</text>
         <Badge x={100} y={0} c="#5A7FA6" glyph="building" k={0.84} />
       </g></g>
-      <g transform="translate(30 215)"><g className="dmx-in" style={{ "--d": 0.2 }} filter="url(#lr-sh)">
+      <g transform="translate(30 215)"><g className="dmx-in" style={{ "--d": 0.2 }}>
         <rect width="200" height="100" rx="24" fill="#fff" stroke="#9C3B3B" strokeWidth="3.500" />
         <text x="100" y="48" textAnchor="middle" fontSize="21" fontWeight="800" fill={INK} fontFamily={S}>The same company</text>
         <text x="100" y="76" textAnchor="middle" fontSize="15" fontWeight="600" fill={SOFT} fontFamily={F}>its own staff</text>
         <Badge x={100} y={0} c="#9C3B3B" glyph="people" k={0.84} />
       </g></g>
-      <g transform="translate(340 45)"><g className="dmx-in" style={{ "--d": 0.4 }} filter="url(#lr-sh)">
+      <g transform="translate(340 45)"><g className="dmx-in" style={{ "--d": 0.4 }}>
         <rect width="210" height="100" rx="24" fill="#E8F0FA" stroke="#5A7FA6" strokeWidth="3.500" />
         <text x="105" y="48" textAnchor="middle" fontSize="21" fontWeight="800" fill={INK} fontFamily={S}>A consultancy</text>
         <text x="105" y="76" textAnchor="middle" fontSize="15" fontWeight="700" fill="#3F5F85" fontFamily={F}>paid to lobby for them</text>
@@ -111,7 +111,7 @@ function TwoRoutesWide({ firms }) {
         <Tag tf="translate(335 156)" w={220} h={36} fill="#E1F1E8" stroke="#3F7D5C" c="#3F7D5C" glyph="tick" size={15}>On the public register</Tag>
         <Tag tf="translate(300 247)" w={220} h={36} fill="#F7E7E7" stroke="#9C3B3B" dash="6 4" c="#9C3B3B" glyph="hidden" size={15}>Not on any register</Tag>
       </g>
-      <g transform="translate(690 125)"><g className="dmx-in" style={{ "--d": 1 }} filter="url(#lr-sh)">
+      <g transform="translate(690 125)"><g className="dmx-in" style={{ "--d": 1 }}>
         <rect width="180" height="120" rx="24" fill="#fff" stroke="#1B2438" strokeWidth="3.500" />
         <circle cx="90" cy="38" r="16" fill="#1B2438" /><path d="M 62 82 q 28 -36 56 0z" fill="#1B2438" />
         <text x="90" y="104" textAnchor="middle" fontSize="15" fontWeight="800" fill={INK} fontFamily={F}>A minister</text>
@@ -138,6 +138,33 @@ const Waves = ({ y, w }) => {
 };
 const Question = ({ x, y, d }) => <text className="ice-q" x={x} y={y} textAnchor="middle" fontSize="30" fontWeight="800" fill="#9C3B3B" fontFamily={S} style={{ animationDelay: `${d}s` }}>?</text>;
 
+// A label on the waterline: an eye for what can be seen, the same eye struck through for what cannot.
+function Sight({ x, y, w, colour, off, children }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect width={w} height="30" rx="15" fill={colour} />
+      <path d="M 12 15 q 9 -10 18 0 q -9 10 -18 0 z" fill="none" stroke="#fff" strokeWidth="2" strokeLinejoin="round" />
+      <circle cx="21" cy="15" r="2.8" fill="#fff" />
+      {off && <path d="M 13 23 L 29 7" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />}
+      <text x={(w + 30) / 2} y="20" textAnchor="middle" fontSize="13" fontWeight="800" fill="#fff" fontFamily={F}>{children}</text>
+    </g>
+  );
+}
+
+// The hidden mass's own words, on a card so they read cleanly over the hatching.
+function Hidden({ x, y, w, big, small }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect y="5" width={w} height="92" rx="18" fill="#7A2E2E" opacity="0.14" />
+      <rect width={w} height="92" rx="18" fill="#fff" stroke="#9C3B3B" strokeWidth="2" />
+      <text x={w / 2} y="30" textAnchor="middle" fontSize={big} fontWeight="800" fill="#7A2E2E" fontFamily={F}>In-house lobbying</text>
+      <path d={`M ${w / 2 - 26} 42 h 52`} stroke="#E0B4B4" strokeWidth="3" strokeLinecap="round" />
+      <text x={w / 2} y="63" textAnchor="middle" fontSize={small} fontWeight="700" fill="#3A2430" fontFamily={F}>Bigger, and unmeasured:</text>
+      <text x={w / 2} y="81" textAnchor="middle" fontSize={small} fontWeight="600" fill="#3A2430" fontFamily={F}>no register covers it</text>
+    </g>
+  );
+}
+
 function IcebergTall({ firms }) {
   return (
     <svg className="st-trail-tall" viewBox="0 0 360 356" aria-hidden="true">
@@ -148,17 +175,15 @@ function IcebergTall({ firms }) {
       </defs>
       <rect x="0" y="120" width="360" height="236" fill="url(#ice-wt)" />
       <Waves y={120} w={360} />
-      <text x="10" y="106" fontSize="14" fontWeight="800" fill="#3F5F85" fontFamily={F}>What the public can see</text>
-      <text x="10" y="146" fontSize="14" fontWeight="800" fill="#7A2E2E" fontFamily={F}>What it cannot</text>
+      <Sight x={8} y={80} w={208} colour="#3F5F85">What the public can see</Sight>
+      <Sight x={8} y={132} w={146} colour="#7A2E2E" off>What it cannot</Sight>
       <path d="M 240 120 L 330 120 L 350 200 L 300 322 L 100 334 L 22 224 Z" fill="url(#ice-ht)" stroke="#9C3B3B" strokeWidth="3" strokeDasharray="10 6" style={{ animation: "stGrow 1.1s var(--ease-out) 0.3s backwards", transformOrigin: "285px 120px", transformBox: "view-box" }} />
       <path d="M 240 120 L 330 120 L 350 200 L 300 322 L 100 334 L 22 224 Z" fill="url(#ice-ft)" />
       <Question x={64} y={262} d={0} /><Question x={298} y={282} d={1.3} /><Question x={250} y={168} d={2.4} />
       <g className="ice-bob"><path d="M 240 120 L 285 52 L 330 120 Z" fill="#5A7FA6" style={{ animation: "stRise 0.9s var(--ease-out) 0.2s backwards", transformOrigin: "285px 120px", transformBox: "view-box" }} /><path d="M 285 52 L 300 120 L 330 120 Z" fill="#3F5F85" fillOpacity="0.4" /><path d="M 272 72 L 285 52 L 298 72 L 291 77 L 285 72 L 278 77 Z" fill="#fff" /></g>
       <g transform="translate(10 12)"><rect width="230" height="44" rx="22" fill="#fff" stroke="#5A7FA6" strokeWidth="3" /><text x="115" y="28" textAnchor="middle" fontSize="13.500" fontWeight="800" fill="#3F5F85" fontFamily={F}>{firms} registered consultancies</text></g>
       <path d="M 240 34 L 270 66" stroke="#5A7FA6" strokeWidth="3" strokeLinecap="round" />
-      <text x="180" y="214" textAnchor="middle" fontSize="18" fontWeight="800" fill="#7A2E2E" fontFamily={F}>In-house lobbying</text>
-      <text x="180" y="240" textAnchor="middle" fontSize="14.500" fontWeight="600" fill="#7A2E2E" fontFamily={F}>Bigger, and unmeasured:</text>
-      <text x="180" y="260" textAnchor="middle" fontSize="14.500" fontWeight="600" fill="#7A2E2E" fontFamily={F}>no register covers it</text>
+      <Hidden x={74} y={192} w={212} big="18" small="14.500" />
     </svg>
   );
 }
@@ -173,15 +198,13 @@ function IcebergWide({ firms }) {
       </defs>
       <rect x="0" y="108" width="900" height="232" fill="url(#ice-w)" />
       <Waves y={108} w={900} />
-      <text x="880" y="98" textAnchor="end" fontSize="13" fontWeight="800" fill="#3F5F85" fontFamily={F}>What the public can see</text>
-      <text x="880" y="136" textAnchor="end" fontSize="13" fontWeight="800" fill="#7A2E2E" fontFamily={F}>What it cannot</text>
+      <Sight x={684} y={66} w={206} colour="#3F5F85">What the public can see</Sight>
+      <Sight x={746} y={126} w={144} colour="#7A2E2E" off>What it cannot</Sight>
       <path d="M 330 108 L 470 108 L 640 196 L 560 300 L 250 310 L 170 200 Z" fill="url(#ice-h)" stroke="#9C3B3B" strokeWidth="3" strokeDasharray="10 6" style={{ animation: "stGrow 1.1s var(--ease-out) 0.5s backwards", transformOrigin: "400px 108px", transformBox: "view-box" }} />
       <path d="M 330 108 L 470 108 L 640 196 L 560 300 L 250 310 L 170 200 Z" fill="url(#ice-f)" />
-      <Question x={236} y={262} d={0} /><Question x={566} y={262} d={1.3} /><Question x={520} y={170} d={2.4} />
+      <Question x={240} y={248} d={0} /><Question x={562} y={248} d={1.3} /><Question x={400} y={294} d={2.4} />
       <g className="ice-bob"><path d="M 330 108 L 400 34 L 470 108 Z" fill="#5A7FA6" style={{ animation: "stRise 0.9s var(--ease-out) 0.2s backwards", transformOrigin: "400px 108px", transformBox: "view-box" }} /><path d="M 400 34 L 420 108 L 470 108 Z" fill="#3F5F85" fillOpacity="0.4" /><path d="M 384 54 L 400 34 L 416 54 L 407 60 L 400 54 L 392 60 Z" fill="#fff" /></g>
-      <text x="400" y="168" textAnchor="middle" fontSize="15" fontWeight="800" fill="#7A2E2E" fontFamily={F}>In-house lobbying</text>
-      <text x="400" y="190" textAnchor="middle" fontSize="13" fontWeight="600" fill="#7A2E2E" fontFamily={F}>Bigger, and unmeasured:</text>
-      <text x="400" y="208" textAnchor="middle" fontSize="13" fontWeight="600" fill="#7A2E2E" fontFamily={F}>no register covers it</text>
+      <Hidden x={286} y={156} w={228} big="17" small="13.500" />
       <g transform="translate(40 40)"><rect width="240" height="48" rx="24" fill="#fff" stroke="#5A7FA6" strokeWidth="3" /><text x="120" y="30" textAnchor="middle" fontSize="13.500" fontWeight="800" fill="#3F5F85" fontFamily={F}>{firms} registered consultancies</text></g>
       <path d="M 280 64 L 372 70" stroke="#5A7FA6" strokeWidth="3" strokeLinecap="round" />
     </svg>

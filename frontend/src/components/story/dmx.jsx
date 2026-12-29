@@ -2,9 +2,6 @@
 
 // Pieces shared by the pictures that show something moving from one place to another (dark money trail, who handles ACOBA's work now, the two routes to a minister).
 // Their entrance and flow animations are in story.css (dmx-*) and are switched off for anyone who has asked for calmer motion.
-const INK = "#1B2438";
-
-export const Shadow = ({ id }) => <filter id={id} x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="4" floodColor={INK} floodOpacity="0.15" /></filter>;
 
 export const ArrowDef = ({ id }) => <marker id={id} markerWidth="14" markerHeight="14" refX="5" refY="3" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 6 6"><path d="M0 0 6 3 0 6z" fill="#5B6784" /></marker>;
 

@@ -1,6 +1,6 @@
 /** @jsxImportSource react */
 import { Visual } from "./Kit";
-import { Shadow, ArrowDef, Ribbon, Badge } from "./dmx";
+import { ArrowDef, Ribbon, Badge } from "./dmx";
 import { useGoMotion } from "./useGo";
 
 const INK = "#1B2438";
@@ -74,12 +74,12 @@ function ContractWide() {
   const DUR = 10;
   return (
     <svg ref={ref} data-go={go} className="st-trail-wide dmx" viewBox="0 0 1000 540" role="img" aria-label="How a government contract is meant to be won, in five stages: a public body needs something, a notice goes out so any company can bid, bids are judged fairly with conflicts of interest managed, the contract is awarded and announced within 30 days, and contracts over 5 million pounds get further checks. Below it, an emergency shortcut skips the notice and the bidding: a direct award with no competition, which is how 10.5 billion pounds of the 18.0 billion pounds of pandemic contracts were awarded.">
-      <defs><Shadow id="cr-sh" /><ArrowDef id="cr-ar" /></defs>
+      <defs><ArrowDef id="cr-ar" /></defs>
       <Ribbon d={railPath} c={BLUE} delay={0.9} />
       <Ribbon d={lane} c={RED} delay={1.5} arrow="url(#cr-ar)" />
       {STEPS.map((s, i) => (
         <g key={s.title[0]} transform={`translate(${x(i)} 62)`}>
-          <g className="dmx-in" style={{ "--d": 0.1 + i * 0.16 }} filter="url(#cr-sh)">
+          <g className="dmx-in" style={{ "--d": 0.1 + i * 0.16 }}>
             <rect width="168" height="178" rx="22" fill="#fff" stroke={s.c} strokeWidth="3.500" />
             <text x="84" y="52" textAnchor="middle" fontSize="19" fontWeight="800" fill={INK} fontFamily={S}>{s.title[0]}</text>
             <text x="84" y="75" textAnchor="middle" fontSize="19" fontWeight="800" fill={INK} fontFamily={S}>{s.title[1]}</text>
@@ -92,7 +92,7 @@ function ContractWide() {
         {STEPS.map((s, i) => <g key={s.glyph}><path d={`M ${cx(i)} 240 V ${rail - 9}`} stroke={s.c} strokeWidth="3" strokeLinecap="round" opacity="0.5" /><circle cx={cx(i)} cy={rail} r="9" fill={s.c} stroke="#fff" strokeWidth="3.500" /></g>)}
       </g>
       <g className="dmx-in" style={{ "--d": 1.7 }}>
-        <g transform="translate(192 414)" filter="url(#cr-sh)"><rect width="420" height="36" rx="18" fill="#fff" stroke={RED} strokeWidth="3" strokeDasharray="6 4" /><text x="210" y="24" textAnchor="middle" fontSize="15" fontWeight="800" fill="#7A2E2E" fontFamily={F}>Emergency shortcut: a direct award, no competition</text></g>
+        <g transform="translate(192 414)"><rect width="420" height="36" rx="18" fill="#fff" stroke={RED} strokeWidth="3" strokeDasharray="6 4" /><text x="210" y="24" textAnchor="middle" fontSize="15" fontWeight="800" fill="#7A2E2E" fontFamily={F}>Emergency shortcut: a direct award, no competition</text></g>
         <text x="402" y="490" textAnchor="middle" fontSize="18" fontWeight="800" fill={INK} fontFamily={S}>It skips the notice and the bidding.</text>
         <text x="402" y="524" textAnchor="middle" fontSize="16" fontWeight="600" fill={SOFT} fontFamily={F}>In 2020, <tspan fontSize="26" fontWeight="800" fill={RED} fontFamily={S}>£10.5bn</tspan> of the <tspan fontWeight="800" fill={INK}>£18.0bn</tspan> of pandemic contracts was awarded this way.</text>
       </g>
@@ -122,12 +122,12 @@ function ContractTall() {
   const DUR = 10;
   return (
     <svg ref={ref} data-go={go} className="st-trail-tall dmx" viewBox="-34 0 394 952" aria-hidden="true">
-      <defs><Shadow id="cr-sh-t" /><ArrowDef id="cr-ar-t" /></defs>
+      <defs><ArrowDef id="cr-ar-t" /></defs>
       <Ribbon d={railPath} c={BLUE} delay={0.9} />
       <Ribbon d={lane} c={RED} delay={1.5} arrow="url(#cr-ar-t)" />
       {STEPS.map((s, i) => (
         <g key={s.title[0]} transform={`translate(62 ${y(i)})`}>
-          <g className="dmx-in" style={{ "--d": 0.1 + i * 0.16 }} filter="url(#cr-sh-t)">
+          <g className="dmx-in" style={{ "--d": 0.1 + i * 0.16 }}>
             <rect width="294" height="132" rx="22" fill="#fff" stroke={s.c} strokeWidth="3.500" />
             <text x="38" y="38" fontSize="18.500" fontWeight="800" fill={INK} fontFamily={S}>{s.title[0]}</text>
             <text x="38" y="60" fontSize="18.500" fontWeight="800" fill={INK} fontFamily={S}>{s.title[1]}</text>
@@ -149,7 +149,7 @@ function ContractTall() {
         </>
       )}
       <g className="dmx-in" style={{ "--d": 1.7 }}>
-        <g transform={`translate(62 ${pc - 25})`} filter="url(#cr-sh-t)"><rect width="294" height="50" rx="25" fill="#fff" stroke={RED} strokeWidth="3" strokeDasharray="6 4" /><text x="147" y="21" textAnchor="middle" fontSize="13.500" fontWeight="800" fill="#7A2E2E" fontFamily={F}>Emergency shortcut:</text><text x="147" y="39" textAnchor="middle" fontSize="13.500" fontWeight="800" fill="#7A2E2E" fontFamily={F}>a direct award, no competition</text></g>
+        <g transform={`translate(62 ${pc - 25})`}><rect width="294" height="50" rx="25" fill="#fff" stroke={RED} strokeWidth="3" strokeDasharray="6 4" /><text x="147" y="21" textAnchor="middle" fontSize="13.500" fontWeight="800" fill="#7A2E2E" fontFamily={F}>Emergency shortcut:</text><text x="147" y="39" textAnchor="middle" fontSize="13.500" fontWeight="800" fill="#7A2E2E" fontFamily={F}>a direct award, no competition</text></g>
         <text x="180" y="898" textAnchor="middle" fontSize="16" fontWeight="800" fill={INK} fontFamily={S}>The shortcut skips the notice and the bidding.</text>
         <text x="180" y="930" textAnchor="middle" fontSize="14" fontWeight="600" fill={SOFT} fontFamily={F}>In 2020, <tspan fontSize="22" fontWeight="800" fill={RED} fontFamily={S}>£10.5bn</tspan> of <tspan fontWeight="800" fill={INK}>£18.0bn</tspan> went this way.</text>
       </g>

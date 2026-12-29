@@ -88,6 +88,10 @@
 @keyframes stDot { from { opacity: 0; transform: scale(0.2); } }
 .st-avatar { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--tc); color: #fff; font: 800 18px "Figures", "Newsreader", Georgia, serif; box-shadow: 0 0 0 5px color-mix(in srgb, var(--tc) 22%, transparent); }
 .st-case-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; }
+.st-face { width: 64px; height: 64px; overflow: hidden; border: 3px solid var(--tc); box-sizing: border-box; }
+.st-face img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.st-credit { margin: 10px 0 0; font: 500 12.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.st-credit a { color: inherit; }
 .st-case { display: grid; gap: 14px; align-content: start; padding: 20px; border-radius: 24px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1), inset 4px 0 0 var(--tc); }
 .st-case > header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .st-case > header > div { flex: 1 1 130px; min-width: 0; }
@@ -110,12 +114,6 @@
 .st-board[data-variant="lead"] .st-tile:first-child .st-tile-visual { order: 2; margin-block: auto; padding-block: 18px; }
 .st-board[data-variant="lead"] .st-tile:first-child b { order: 3; }
 .st-board[data-variant="lead"] .st-tile:first-child .st-tile-sub { order: 4; }
-.st-redact { display: grid; gap: 10px; max-width: 420px; padding: 14px 16px; border-radius: 12px; background: #F4EFE4; color: #1B2438; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.3); transform: rotate(-1.2deg); }
-.st-redact > div { display: grid; gap: 3px; }
-.st-redact span { font: 700 11.5px/1.2 "Public Sans", system-ui, sans-serif; color: #5B6784; }
-.st-redact strong { font: 700 16px/1.25 "Figures", "Newsreader", Georgia, serif; color: #1B2438; }
-.st-redact i { display: block; height: 18px; width: 72%; border-radius: 3px; background: #0B1226; transform-origin: left; animation: stGrow 0.9s var(--ease-out) 0.7s backwards; }
-@media (prefers-reduced-motion: reduce) { .st-redact i { animation: none; } }
 .st-board[data-variant="lead"] .st-tile:first-child b { font-size: clamp(44px, 7.4vw, 84px); }
 .st-board[data-variant="lead"] .st-tile:first-child .st-tile-sub { margin-top: 0; font-size: 14.5px; }
 .st-board[data-variant="lead"] .st-tile:not(:first-child) { grid-template-columns: minmax(104px, 34%) minmax(0, 1fr); grid-template-areas: "v l" "v s" "bar bar"; column-gap: 18px; row-gap: 2px; align-content: center; padding: 14px 18px 18px; }
@@ -127,8 +125,9 @@
 /* Board, "rail": the figures sit on one line, each a stop on the route, with no boxes around them. */
 .st-board[data-variant="rail"] { gap: 0; padding: clamp(18px, 3vw, 30px) clamp(8px, 2vw, 18px) clamp(14px, 2.4vw, 24px); }
 .st-board[data-variant="rail"] .st-tile { background: none; border: 0; border-radius: 0; overflow: visible; padding: 34px clamp(10px, 1.6vw, 20px) 0; }
-.st-board[data-variant="rail"] .st-tile::before { inset: 8px auto auto clamp(10px, 1.6vw, 20px); width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 5px color-mix(in srgb, var(--tc) 28%, transparent); }
-.st-board[data-variant="rail"] .st-tile::after { content: ""; position: absolute; top: 14px; left: calc(clamp(10px, 1.6vw, 20px) + 22px); right: 0; height: 2px; background: linear-gradient(90deg, color-mix(in srgb, var(--tc) 70%, transparent), rgba(255, 255, 255, 0.14)); transform-origin: left; animation: stGrow 0.8s var(--ease-out) calc(var(--i) * 140ms) backwards; }
+.st-board[data-variant="rail"] .st-tile { --pad: clamp(10px, 1.6vw, 20px); --dot: calc(var(--pad) + clamp(34px, 4.6vw, 52px) * var(--lead, 0.28) - 7px); }
+.st-board[data-variant="rail"] .st-tile::before { inset: 8px auto auto var(--dot); width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 5px color-mix(in srgb, var(--tc) 28%, transparent); }
+.st-board[data-variant="rail"] .st-tile::after { content: ""; position: absolute; top: 14px; left: calc(var(--dot) + 22px); right: 0; height: 2px; background: linear-gradient(90deg, color-mix(in srgb, var(--tc) 70%, transparent), rgba(255, 255, 255, 0.14)); transform-origin: left; animation: stGrow 0.8s var(--ease-out) calc(var(--i) * 140ms) backwards; }
 .st-board[data-variant="rail"] .st-tile:last-child::after { display: none; }
 .st-board[data-variant="rail"] .st-tile-label { order: 2; }
 .st-board[data-variant="rail"] .st-tile b { order: 1; font-size: clamp(34px, 4.6vw, 52px); }
@@ -1218,7 +1217,6 @@
 .st-board[data-variant] .st-tile-sub { color: var(--c-ink-soft); }
 .st-board[data-variant="rail"] .st-tile { background: none; border: 0; }
 .st-board[data-variant="rail"] .st-tile::after { background: linear-gradient(90deg, color-mix(in srgb, var(--tc) 70%, transparent), var(--c-hairline)); }
-.st-redact { box-shadow: var(--shadow-1); border: 1px solid var(--c-hairline); }
 .st[data-look="poster"] .st-pull { color: var(--c-ink); background: color-mix(in srgb, var(--tc) 9%, var(--c-paper-card)); border-left: 8px solid var(--tc); border-radius: 20px; }
 
 /* The basic details under each lane of the news regulation picture. */
@@ -1307,7 +1305,7 @@
 .ib-card[data-topic] { background: linear-gradient(125deg, color-mix(in srgb, var(--tc) 11%, var(--c-paper-card)), var(--c-paper-card) 58%); border-color: color-mix(in srgb, var(--tc) 26%, var(--c-hairline)); }
 .ib-card[data-topic]::before { background: linear-gradient(180deg, var(--tc), color-mix(in srgb, var(--tc) 50%, transparent)); }
 .ib-card[data-topic][data-open="true"], .ib-card[data-topic][data-open="false"]:hover { border-color: color-mix(in srgb, var(--tc) 50%, var(--c-hairline)); }
-.rb-head { display: flex; gap: 14px; align-items: flex-start; }
+.rb-head { display: flex; gap: 14px; align-items: center; }
 .rb-headtext { display: grid; gap: 6px; min-width: 0; flex: 1; }
 .rb-tile { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; color: #fff; background: linear-gradient(145deg, color-mix(in srgb, var(--tc) 82%, #fff), var(--tc)); box-shadow: 0 8px 16px -9px var(--tc); }
 .ib-card[data-topic] .ib-body h4 { color: color-mix(in srgb, var(--tc) 72%, var(--c-ink)); }
@@ -1371,6 +1369,7 @@
 .tt-scale { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .tt-col { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: stretch; border-radius: 20px; overflow: hidden; background: linear-gradient(90deg, color-mix(in srgb, var(--tc) 16%, var(--c-paper-card)), color-mix(in srgb, var(--tc) 5%, var(--c-paper-card))); border: 1px solid color-mix(in srgb, var(--tc) 32%, var(--c-hairline)); }
 .tt-grade { display: grid; place-items: center; min-width: clamp(54px, 11vw, 76px); background: var(--tc); color: #fff; font: 800 clamp(28px, 5vw, 38px)/1 "Figures", "Newsreader", Georgia, serif; }
+.tt-grade b { display: block; font-weight: 800; text-box: trim-both cap alphabetic; }
 .tt-rung-body { position: relative; display: grid; gap: 8px; align-content: center; justify-items: center; text-align: center; padding: 12px 14px; min-height: 64px; }
 .tt-fill { display: none; }
 .tt-rung-label { font: 800 12px/1.2 "Public Sans", system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--tc) 80%, var(--c-ink)); }
@@ -1426,6 +1425,11 @@
 .ttm-tank-glow { opacity: 0; animation: ttmGlow 1.73s ease-in-out infinite 2.2s; }
 .ttm-spot { transform-box: fill-box; transform-origin: center; animation: ttmSpot 4s ease-in-out infinite alternate; }
 .ttm-live { animation: ttmLive 1.2s ease-in-out infinite; }
+.ttm-mouth { transform-box: fill-box; transform-origin: center; animation: ttmTalk 0.9s ease-in-out infinite; }
+.ttm-head-seen { animation: ttmNod 3.6s ease-in-out calc(var(--k, 0) * 0.5s) infinite; }
+.ttm[data-go="0"] .ttm-mouth, .ttm[data-go="0"] .ttm-head-seen { animation: none; }
+@keyframes ttmTalk { 0%, 100% { transform: scaleY(0.45); } 40% { transform: scaleY(1); } 70% { transform: scaleY(0.6); } }
+@keyframes ttmNod { 50% { translate: 0 -2.5px; } }
 @keyframes ttmFade { from { opacity: 0; } }
 @keyframes ttmPop { from { opacity: 0; transform: translateY(16px) scale(0.86); } }
 @keyframes ttmMarch { to { stroke-dashoffset: -22; } }
@@ -1475,13 +1479,22 @@
 .lr-ticker-row[data-dir="1"] .lr-ticker-track { animation-direction: reverse; animation-duration: 110s; }
 .lr-ticker-track span { flex: none; padding: 7px 14px; border-radius: 999px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); font: 600 13px/1.2 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); white-space: nowrap; }
 @keyframes lrDrift { to { transform: translateX(-50%); } }
-.st-firm { grid-template-columns: 44px minmax(0, 1fr); align-items: start; gap: 12px; border-top-width: 1px; border-left: 4px solid #5A7FA6; transition: transform 0.2s var(--ease-out), box-shadow 0.2s; animation: stIn 0.5s var(--ease-out) calc(var(--k, 0) * 40ms) backwards; }
+.st-sorts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.st-sorts button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 6px 4px 14px; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--fc) 40%, var(--c-hairline)); background: var(--c-paper-card); color: color-mix(in srgb, var(--fc) 62%, var(--c-ink)); font: 700 13.5px "Public Sans", system-ui, sans-serif; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+.st-sorts button span { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: color-mix(in srgb, var(--fc) 14%, var(--c-paper-card)); font-size: 12.5px; line-height: 1; }
+.st-sorts button:hover { border-color: var(--fc); }
+.st-sorts button[aria-pressed="true"] { background: var(--fc); border-color: var(--fc); color: #fff; }
+.st-sorts button[aria-pressed="true"] span { background: rgba(255, 255, 255, 0.22); color: #fff; }
+.st-firm { grid-template-columns: 48px minmax(0, 1fr); align-items: start; gap: 12px; border-top-width: 1px; border-left: 4px solid var(--fc); transition: box-shadow 0.25s ease, border-color 0.25s ease; animation: lrFirmIn 0.45s var(--ease-out) calc(var(--k) * 35ms) backwards; }
 .st-firm[data-known="0"] { border-left-color: #B8C0CE; }
-.st-firm:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
-.st-firm > div { display: grid; gap: 4px; min-width: 0; }
-.st-firm-mono { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: color-mix(in srgb, #5A7FA6 16%, var(--c-paper-card)); color: #3F5F85; font: 800 15px "Figures", "Newsreader", Georgia, serif; letter-spacing: 0.02em; }
-.st-firm[data-known="0"] .st-firm-mono { background: color-mix(in srgb, #8A94A6 16%, var(--c-paper-card)); color: #5B6784; }
-@media (prefers-reduced-motion: reduce) { .lr-ticker-track, .lr-hl::after, .st-firm { animation: none !important; } .st-firm:hover { transform: none; } }
+.st-firm:hover { box-shadow: var(--shadow-2); }
+.st-firm[data-known="0"] > div > span { font-weight: 500; color: var(--c-ink-soft); }
+.st-firm > div { display: grid; gap: 4px; justify-items: start; min-width: 0; }
+.st-firm em { padding: 3px 9px; border-radius: 999px; background: var(--fc); color: #fff; font: 700 12px/1.3 "Public Sans", system-ui, sans-serif; font-style: normal; }
+.st-firm .st-firm-mono { display: grid; place-items: center; width: 48px; height: 48px; box-sizing: border-box; border-radius: 14px; background: color-mix(in srgb, var(--fc) 16%, var(--c-paper-card)); color: color-mix(in srgb, var(--fc) 70%, var(--c-ink)); font: 800 15px "Public Sans", system-ui, sans-serif; }
+.st-firm .st-firm-mono[data-logo] { overflow: hidden; background: #fff; border: 1px solid var(--c-hairline); }
+.st-firm-mono img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (prefers-reduced-motion: reduce) { .lr-ticker-track, .lr-hl::after, .st-firm { animation: none !important; }  }
 
 /* Votes against seats, one line per party (components/story/VoteSeatGap.jsx). */
 .vg { margin: 0; display: grid; gap: 4px; padding: clamp(16px, 2.6vw, 26px); border-radius: 24px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: 0 18px 30px -26px rgba(20, 20, 40, 0.5); }

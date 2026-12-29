@@ -2,10 +2,11 @@
 import ExplainerPage from "../story/ExplainerPage";
 import Loading from "../Loading";
 import { LoadFailedNote } from "../LoadFailedNote";
-import { IconCommittee, IconBook, IconQuestion, IconRegister } from "../icons";
+import { IconCommittee } from "../icons";
 import { Flow } from "../story/StateArt";
 import { Hero, Dots } from "../story/Vivid";
 import ReportBrowser from "../story/ReportBrowser";
+import ReportRoute from "../story/ReportRoute";
 import { useDataFile } from "../../lib/useDataFile";
 import { committeeReports } from "../../lib/dataFiles";
 import { summary, byCommittee } from "../../lib/reportsView";
@@ -111,12 +112,7 @@ function build(data) {
     lead: <Hero
       colours={["#10324A", "#2C7DA0", "#6B4FBF"]}
       why="Committees can only recommend. Whether anything changes depends on the government, and its reply is the public record of what it will do."
-      stops={[
-        { icon: IconCommittee, title: "A committee investigates", text: "Evidence from ministers, experts and the public", colour: "#8DB7E8" },
-        { icon: IconBook, title: "It publishes a report", text: "What it found, and what to change", colour: "#B9A5F0" },
-        { icon: IconQuestion, title: "The government replies", text: "Usually within two months", colour: "#F0C77A" },
-        { icon: IconRegister, title: "The reply is published", text: "Which recommendations are accepted", colour: "#8FD1A8" },
-      ]}
+      extra={<div className="rr-wrap"><ReportRoute /></div>}
       figures={[
         { value: `${Math.round(s.share * 100)}%`, label: "Reports answered so far", sub: `${s.answered} of ${s.due} with a deadline that has passed` },
         { value: `${s.medianWait} days`, label: "Typical wait for a reply", sub: "from the report to the first reply" },

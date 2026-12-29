@@ -1,15 +1,18 @@
 /* The think tank evaluation cards (components/ThinkTankFunding.jsx, TankCard). Each is tinted by its grade, with the grade as a big watermark behind it, a badge that turns in, and a
    gauge whose marker slides to the grade on the same open-to-undisclosed scale as the picture above. They start when each card scrolls into view (data-go becomes 1). The outer
    card carries the hover and the "take me here" flash; the entrance is on the inner box, so neither replays the other. */
-.tt-card { position: relative; isolation: isolate; overflow: hidden; padding: 0; gap: 0; border-radius: 26px; background: linear-gradient(165deg, color-mix(in srgb, var(--tc) 11%, var(--c-paper-card)), var(--c-paper-card) 58%); border: 1px solid color-mix(in srgb, var(--tc) 30%, var(--c-hairline)); box-shadow: var(--shadow-1); transition: transform 0.28s var(--ease-out), box-shadow 0.28s, opacity 0.5s var(--ease-out) calc(var(--i, 0) * 110ms); }
+.tt-card { position: relative; isolation: isolate; overflow: hidden; padding: 0; gap: 0; border-radius: 26px; background: linear-gradient(165deg, color-mix(in srgb, var(--tc) 11%, var(--c-paper-card)), var(--c-paper-card) 58%); border: 1px solid color-mix(in srgb, var(--tc) 30%, var(--c-hairline)); box-shadow: var(--shadow-1); transition: box-shadow 0.28s, border-color 0.28s, opacity 0.5s var(--ease-out) calc(var(--i, 0) * 110ms); }
 .tt-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 7px; background: linear-gradient(90deg, var(--tc), color-mix(in srgb, var(--tc) 45%, #fff)); transform-origin: left; z-index: 1; }
 /* The grade, huge and faint, behind the words. */
 .tt-card::after { content: attr(data-grade); position: absolute; right: -6px; bottom: -48px; z-index: -1; font: 800 230px/1 "Figures", "Newsreader", Georgia, serif; color: color-mix(in srgb, var(--tc) 9%, transparent); pointer-events: none; transition: transform 0.6s var(--ease-out); }
-.tt-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-2), 0 0 0 2px color-mix(in srgb, var(--tc) 35%, transparent); }
+/* The card itself never moves under the pointer: lifting it pulled its lower edge out from under the cursor, so it flickered up and down. */
+.tt-card:hover { border-color: var(--tc); box-shadow: var(--shadow-2), 0 0 0 2px color-mix(in srgb, var(--tc) 40%, transparent); }
 .tt-card:hover::after { transform: translate(-8px, -8px) scale(1.04); }
-.tt-card-in { display: grid; gap: 14px; align-content: start; padding: 24px 20px 20px; }
-.tt-card-in > header { display: flex; align-items: center; gap: 14px; }
-.tt-card-in > header > div { min-width: 0; }
+.tt-card.st-case { display: flex; flex-direction: column; }
+.tt-card-in { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 24px 20px 20px; }
+/* The mark and the grade share the top line, so the name has the whole width of the card. */
+.tt-card-in > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+.tt-card-in > header > div { order: 1; flex: 0 0 100%; min-width: 0; }
 .tt-badge { position: relative; flex: none; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--tc); color: #fff; box-shadow: 0 0 0 5px color-mix(in srgb, var(--tc) 20%, transparent), 0 8px 18px color-mix(in srgb, var(--tc) 35%, transparent); }
 .tt-badge b { font: 800 30px/1 "Figures", "Newsreader", Georgia, serif; }
 .tt-badge::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--tc); opacity: 0; }
@@ -24,6 +27,31 @@
 .tt-card section { background: color-mix(in srgb, var(--tc) 4%, var(--c-paper-card)); }
 .tt-card h4 { display: flex; align-items: center; gap: 6px; color: color-mix(in srgb, var(--tc) 78%, var(--c-ink)); }
 .tt-card h4 svg { flex: none; }
+/* One real button, stretched over the whole card, so pressing anywhere opens the profile; the register link sits above it. */
+.tt-open { align-self: flex-start; margin-top: auto; min-height: 44px; padding: 9px 18px; border-radius: 999px; border: 0; background: color-mix(in srgb, var(--tc) 82%, #1a1a1a); color: #fff; cursor: pointer; font: 700 14.5px/1.2 "Public Sans", system-ui, sans-serif; }
+.tt-open::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.tt-open:focus-visible { outline: 3px solid var(--c-ink); outline-offset: 2px; }
+.tt-card section a { position: relative; z-index: 2; }
+
+/* A think tank's own mark on a white tile, or its initials on its grade's colour. */
+.tt-logo { flex: none; display: grid; place-items: center; width: var(--ls); height: var(--ls); border-radius: 26%; overflow: hidden; background: var(--tc, var(--ec)); color: #fff; font: 800 calc(var(--ls) * 0.32)/1 "Public Sans", system-ui, sans-serif; letter-spacing: 0; }
+.tt-logo[data-logo] { background: #fff; box-shadow: inset 0 0 0 1px rgba(16, 24, 40, 0.14); }
+.tt-logo img { width: 100%; height: 100%; object-fit: contain; }
+.tt-logo b { font-weight: 800; }
+
+/* The profile box. */
+.tt-box-head { display: flex; align-items: center; gap: 16px; }
+.tt-box-head .tt-logo { --tc: var(--ec); }
+.tt-box-head .en-sub { margin-top: 4px; }
+.tt-people { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 10px; }
+.tt-people li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; background: color-mix(in srgb, var(--ec) 8%, var(--c-paper)); }
+.tt-people li > span:last-child { display: grid; gap: 1px; min-width: 0; font-family: "Public Sans", system-ui, sans-serif; }
+.tt-people b { font-size: 15px; color: var(--c-ink); }
+.tt-people i { font-style: normal; font-size: 12.5px; color: var(--c-ink-soft); }
+.tt-people small { font-size: 13px; line-height: 1.4; color: var(--c-ink-soft); }
+.tt-person-face { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: var(--ec); color: #fff; font: 800 17px/1 "Public Sans", system-ui, sans-serif; }
+.tt-person-face img { width: 100%; height: 100%; object-fit: cover; }
+.tt-box .tt-box-money { margin-top: 8px; }
 
 /* Arrival. Hidden until the card is in view; then the shell fades in, its top bar draws out, the badge turns in, the marker slides to the grade, and the finding follows. */
 .tt-card[data-go="0"] { opacity: 0; }
@@ -46,17 +74,51 @@
   .tt-card[data-go="0"] { opacity: 1; }
 }
 
-/* Every rating: one band per grade, its meaning, then the names. */
-.tt-all { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.tt-all > li { display: grid; gap: 10px; padding: 16px 18px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--tc) 30%, var(--c-hairline)); border-left: 7px solid var(--tc); background: var(--c-paper-card); }
-.tt-all h3 { display: flex; align-items: baseline; gap: 10px; margin: 0; color: var(--c-ink); }
-.tt-all h3 span { font: 800 28px/1 "Figures", "Newsreader", Georgia, serif; color: color-mix(in srgb, var(--tc) 72%, var(--c-ink)); }
-.tt-all h3 small { font: 700 13px/1.2 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.tt-all p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--c-ink-soft); }
-.tt-all ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.tt-all ul li { padding: 5px 11px; border-radius: 999px; background: color-mix(in srgb, var(--tc) 10%, var(--c-paper-card)); font-size: 13.5px; line-height: 1.35; color: var(--c-ink); }
+/* Every rating: one band per grade, a solid block of the grade's colour carrying the letter, then what it takes and who has it. */
+.tt-all { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.tt-all > li { display: grid; grid-template-columns: clamp(72px, 12vw, 108px) minmax(0, 1fr); border-radius: 22px; overflow: hidden; border: 2px solid color-mix(in srgb, var(--tc) 75%, var(--c-paper-card)); background: color-mix(in srgb, var(--tc) 17%, var(--c-paper-card)); }
+.tt-all-grade { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 16px 6px; background: color-mix(in srgb, var(--tc) 90%, #111); color: #fff; text-align: center; }
+.tt-all-grade h3 { margin: 0; font: 800 clamp(40px, 6vw, 56px)/1 "Figures", "Newsreader", Georgia, serif; color: #fff; }
+.tt-all-grade h3 b { display: block; font-weight: 800; text-box: trim-both cap alphabetic; }
+.tt-all-grade small { font: 700 12.5px/1.25 "Public Sans", system-ui, sans-serif; }
+.tt-all-body { display: grid; gap: 12px; align-content: center; padding: 16px; }
+.tt-all p { margin: 0; font: 700 14.5px/1.45 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.tt-all ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 8px; }
+.tt-all ul li { display: grid; }
+.tt-all ul li > :is(span, button) { display: flex; align-items: center; gap: 10px; min-height: 44px; box-sizing: border-box; padding: 7px 10px; border-radius: 14px; background: var(--c-paper-card); border: 1px solid color-mix(in srgb, var(--tc) 35%, var(--c-hairline)); box-shadow: 0 2px 0 color-mix(in srgb, var(--tc) 28%, transparent); font: 600 13.5px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); text-align: left; }
+.tt-all ul li > button { cursor: pointer; border: 2px solid var(--tc); transition: background-color 0.18s, box-shadow 0.18s; }
+.tt-all ul li > button:hover { background: color-mix(in srgb, var(--tc) 12%, var(--c-paper-card)); box-shadow: 0 4px 12px color-mix(in srgb, var(--tc) 34%, transparent); }
+.tt-all ul li > button:focus-visible { outline: 3px solid var(--c-ink); outline-offset: 2px; }
+.tt-all button i { margin-left: auto; font-style: normal; font-weight: 800; font-size: 18px; color: var(--tc); }
 .tt-all-source { margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: var(--c-ink-soft); }
 
 /* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
 :where([data-theme="dark"]) .tt-card h4 { color: color-mix(in srgb, var(--tc) 35%, var(--c-ink)); }
-:where([data-theme="dark"]) .tt-all h3 span { color: color-mix(in srgb, var(--tc) 32%, var(--c-ink)); }
+
+/* The wall at the top (story/TankSight.jsx): readable on the left, blacked out on the right. */
+.tsw { display: grid; gap: 18px; padding: clamp(18px, 3vw, 30px); border-radius: 28px; color: #fff; background: radial-gradient(120% 140% at 0% 0%, #2B4A7A 0%, #16233F 45%, #0B1122 100%); box-shadow: var(--shadow-2); font-family: "Public Sans", system-ui, sans-serif; }
+.tsw h2 { margin: 0; color: #fff; font: 700 clamp(24px, 3.6vw, 36px)/1.15 "Figures", "Newsreader", Georgia, serif; text-wrap: balance; }
+.tsw header p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.5; color: #C9D4EC; }
+.tsw-zones { display: flex; flex-wrap: wrap; gap: 12px; }
+.tsw-zone { flex: var(--n) 1 230px; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: 20px; background: rgba(255, 255, 255, 0.07); border-top: 5px solid var(--zc); }
+.tsw-zone[data-zone="none"] { background: repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.34) 0 10px, rgba(0, 0, 0, 0.2) 10px 20px); }
+.tsw-zone > p { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: center; margin: 0; }
+.tsw-zone > p b { grid-row: 1 / span 2; font: 800 clamp(40px, 5.4vw, 60px)/1 "Figures", "Newsreader", Georgia, serif; color: var(--zc); font-variant-numeric: lining-nums; }
+.tsw-zone > p span { font-weight: 800; font-size: 15px; line-height: 1.25; align-self: end; }
+.tsw-zone > p small { font-size: 12.5px; color: #C9D4EC; align-self: start; }
+.tsw-zone ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 7px; align-content: start; }
+.tsw-zone li { display: grid; }
+.tsw-zone li button { display: grid; justify-items: center; gap: 6px; min-height: 58px; padding: 5px 4px 7px; border: 0; border-radius: 11px; background: #F4F6FA; cursor: pointer; transition: box-shadow 0.15s; }
+.tsw-zone li button[data-on] { box-shadow: 0 0 0 3px var(--zc), 0 8px 18px rgba(0, 0, 0, 0.45); }
+.tsw .tt-logo { --tc: #3A4A6B; border-radius: 8px; }
+/* The funders line: what can be read is drawn as words would be, the rest is a solid black bar that sweeps in. */
+.tsw-line { position: relative; display: block; width: 100%; height: 8px; border-radius: 2px; overflow: hidden; background: repeating-linear-gradient(90deg, #5B6B90 0 7px, transparent 7px 10px); }
+.tsw-line i { position: absolute; top: 0; bottom: 0; right: 0; left: var(--seen); background: #05070D; transform-origin: right; }
+.tsw-read { display: grid; gap: 2px; min-height: 44px; margin: 0; align-content: center; font-size: 13.5px; line-height: 1.45; color: #C9D4EC; }
+.tsw-read b { font-size: 16px; color: #fff; }
+.tsw[data-go="0"] .tsw-zone li { opacity: 0; }
+.tsw[data-go="1"] .tsw-zone li { animation: tswIn 0.45s var(--ease-out) calc(var(--k, 0) * 26ms) backwards; }
+.tsw[data-go="1"] .tsw-line i { animation: tswBlack 0.7s var(--ease-out) calc(0.7s + var(--k, 0) * 26ms) backwards; }
+@keyframes tswIn { from { opacity: 0; transform: translateY(8px) scale(0.8); } }
+@keyframes tswBlack { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .tsw * { animation: none !important; } .tsw[data-go="0"] .tsw-zone li { opacity: 1; } }
