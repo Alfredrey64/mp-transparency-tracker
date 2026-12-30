@@ -80,8 +80,9 @@ export default function CommonsPlayer() {
     const el = tv.current;
     if (!el || el.getBoundingClientRect().top >= 0) return;
     el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
-    // A browser can drop a smooth scroll when the page's height changes while it runs, as the words below do here. If the picture is still out of sight, go straight to it.
-    setTimeout(() => { if (el.getBoundingClientRect().bottom <= 0) el.scrollIntoView({ block: "start" }); }, 900);
+    // A smooth scroll aims at where the picture was when it began. Parts of the page above can be laid out, and the words below can change height, while it runs, so it can stop
+    // short or be dropped. If the top of the picture is still above the screen once it should have arrived, go straight to it.
+    setTimeout(() => { if (el.getBoundingClientRect().top < -8) el.scrollIntoView({ block: "start" }); }, 900);
   };
   const play = () => {
     if (playing) { setPlaying(false); return; }
