@@ -74,13 +74,15 @@ function look() {
       if (r.left < W && r.right > 0) out.push(`words past the edge of the screen: ${name(el)} "${words(el)}"`);
     }
   }
+  // a panel pinned over the page as it scrolls covers words on purpose
+  const pinned = (e) => { for (let n = e; n && n !== main; n = n.parentElement) if (/sticky|fixed/.test(getComputedStyle(n).position)) return true; return false; };
   // words printed over other words: two separate pieces of text sharing a good part of the smaller one's area
   const sorted = [...texts].sort((a, b) => a.r.top - b.r.top);
   for (let i = 0; i < sorted.length; i++) {
     const a = sorted[i];
     for (let j = i + 1; j < sorted.length && sorted[j].r.top < a.r.bottom - 2; j++) {
       const b = sorted[j];
-      if (a.el === b.el || a.el.contains(b.el) || b.el.contains(a.el)) continue;
+      if (a.el === b.el || a.el.contains(b.el) || b.el.contains(a.el) || pinned(a.el) !== pinned(b.el)) continue;
       // lines inside the same tilted box (a rubber stamp) have slanted outlines that only look as if they cross
       if (a.el.parentElement === b.el.parentElement && getComputedStyle(a.el.parentElement).transform !== "none") continue;
       const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
@@ -148,7 +150,7 @@ async function pressAll(page, report) {
       const e = document.querySelector(`[data-audit="${m}"]`);
       if (!e) return null;
       const words = (e.innerText || e.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().slice(0, 30);
-      e.click();
+      e.dispatchEvent(new MouseEvent("click", { bubbles: true })); // parts of a drawing have no click() of their own
       await new Promise((r) => setTimeout(r, 700));
       return words;
     }, mark);
