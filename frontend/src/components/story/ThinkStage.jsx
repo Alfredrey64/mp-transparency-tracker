@@ -120,25 +120,29 @@ function Part({ part, hidden, title, text, children }) {
 }
 
 const SAY = [
-  "On screen: someone introduced as an independent expert. Nothing tells you who is behind them.",
-  "Behind it: a funder nobody has to name pays a think tank, whose own people then appear as the expert.",
+  "This is all a viewer gets: someone called an independent expert. Switch to see what can sit behind that word.",
+  "The viewer hears advice, without being told who paid for it or what that person stands to gain.",
 ];
 
 export default function ThinkStage() {
   const { ref, seen, at, pick } = useActs(2, { every: 3, once: true });
   const behind = at === 1;
   return (
-    <figure ref={ref} className="dg dg-frame tk" data-at={at} data-go={seen ? "1" : "0"} aria-label="A funder nobody has to name pays a think tank, whose own people appear on television as an expert presented as independent">
+    <figure ref={ref} className="dg dg-frame tk" data-at={at} data-go={seen ? "1" : "0"} aria-label="The possible conflict of interest: a funder who may gain from a policy can pay a think tank without being named, and the think tank's own people can then appear on television as an independent expert arguing for it">
       <div className="dg-tabs" role="group" aria-label="What the audience sees, or what is behind it">
         <button type="button" aria-pressed={!behind} onClick={() => pick(0)}>What you see</button>
         <button type="button" aria-pressed={behind} onClick={() => pick(1)}>What is behind it</button>
       </div>
       <div className="tk-row">
-        <Part part="funder" hidden={!behind} title="A funder" text="No law says it has to be named"><FunderArt /></Part>
+        <Part part="funder" hidden={!behind} title="A funder" text="may gain from a policy, and need not be named"><FunderArt /></Part>
         <Link mark={COIN} label="money" />
-        <Part part="tank" hidden={!behind} title="A think tank" text="publishes reports and puts its people forward"><TankArt /></Part>
+        <Part part="tank" hidden={!behind} title="A think tank" text="is paid, writes reports and puts its people forward"><TankArt /></Part>
         <Link mark={WORD} label="its views" />
-        <Part part="tv" title="The &ldquo;independent&rdquo; expert" text="is all the audience is given"><TvArt /></Part>
+        <Part part="tv" title="The &ldquo;independent&rdquo; expert" text="argues for that policy on air"><TvArt /></Part>
+      </div>
+      <div className="tk-conflict" aria-hidden={!behind}>
+        <b>The conflict of interest</b>
+        <p>Whoever pays for the &ldquo;independent&rdquo; view may be the one who gains if it wins.</p>
       </div>
       <p className="dg-say" aria-live="polite">{SAY[at]}</p>
     </figure>
