@@ -253,7 +253,6 @@ export default function StandardsReports({ onSelectPolitician }) {
   const [query, setQuery] = useState("");
   const [currentOnly, setCurrentOnly] = useState(false);
   const [tag, setTag] = useState(null);
-  const [pickedYear, setPickedYear] = useState(null);
 
   useEffect(() => {
     supabase
@@ -306,7 +305,6 @@ export default function StandardsReports({ onSelectPolitician }) {
     setQuery("");
     setCurrentOnly(false);
     setTag(null);
-    setPickedYear(year);
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.hasAttribute("data-calm");
     setTimeout(() => document.getElementById(`sr-y-${year}`)?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }), 120);
   };
@@ -346,7 +344,7 @@ export default function StandardsReports({ onSelectPolitician }) {
       {(byYear.length > 1 || pending) && (
         <GlanceCard id="h-sr-glance" title="Reports by year" lead="How many reports the committee published about a named MP in each year." style={{ marginTop: 0, marginBottom: 20, visibility: pending ? "hidden" : undefined }}>
           {pending ? <YearColumns years={PLACEHOLDER_YEARS} label="Number of standards reports published each year" />
-            : <ReportYears reports={reports} outcomeOf={tagOf} onPick={pickYear} picked={pickedYear} />}
+            : <ReportYears reports={reports} outcomeOf={tagOf} onPick={pickYear} />}
         </GlanceCard>
       )}
 
