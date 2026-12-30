@@ -246,5 +246,7 @@
   "Scottish Unionist Association Trust": {
     "description": "A trust set up in 1968, mainly from the sale of property owned by the old Scottish Unionist Association. It gives money to the Conservatives. The Electoral Commission has fined it for reporting late.",
     "sourceUrl": "https://www.holyrood.com/news/view,scottish-unionist-association-trust-fined-for-failing-to-properly-declare-donations_10821.htm"
-  }
+  },
+  "Professor Christopher Barry Wood": {"description": "A biotechnology entrepreneur who founded Medannex, a company developing treatments for cancer and autoimmune disease. The Guardian also reported a £1.24m gift to the Conservatives in 2023.", "sourceUrl": "https://uk.news.yahoo.com/tories-recent-biggest-donors-frank-195014477.html"},
+  "Hilary Salt": {"description": "An actuary who was one of the founders of the pensions consultancy First Actuarial, and who organises for the Social Democratic Party in Greater Manchester.", "sourceUrl": "https://debatingmatters.com/?p=1161"}
 }
