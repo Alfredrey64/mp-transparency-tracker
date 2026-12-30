@@ -1,18 +1,18 @@
 /* The top of a data page (components/PageLead.jsx): one headline figure with its facts beside it, then a line of three steps. */
 .pl { margin: 22px 0 8px; }
 .pl-card { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); border-radius: 28px; overflow: hidden; background: var(--c-paper-card); border: 1px solid color-mix(in srgb, var(--pc) 26%, var(--c-hairline)); box-shadow: 0 22px 40px -30px color-mix(in srgb, var(--pc) 75%, transparent); animation: plIn 0.6s var(--ease-out) backwards; }
-.pl-main { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: center; gap: 6px; padding: clamp(24px, 4vw, 40px); background: linear-gradient(140deg, color-mix(in srgb, var(--pc) 22%, var(--c-paper-card)) 0%, color-mix(in srgb, var(--pc) 7%, var(--c-paper-card)) 80%); }
-.pl-rings { position: absolute; right: -70px; bottom: -80px; width: 260px; height: 260px; z-index: -1; pointer-events: none; }
-.pl-rings i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--pc) 30%, transparent); transform: scale(var(--s, 1)); animation: plRing 5.5s ease-out infinite; }
-.pl-rings i:nth-child(1) { --s: 1; } .pl-rings i:nth-child(2) { --s: 0.72; animation-delay: -1.8s; } .pl-rings i:nth-child(3) { --s: 0.46; animation-delay: -3.6s; }
-.pl-fig { font: 700 clamp(56px, 8vw, 92px)/0.98 "Figures", "Newsreader", Georgia, serif; letter-spacing: -0.03em; font-variant-numeric: lining-nums tabular-nums; color: color-mix(in srgb, var(--pc) 78%, var(--c-ink)); overflow-wrap: anywhere; }
-.pl-label { font: 800 clamp(18px, 2vw, 22px)/1.25 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
-.pl-sub { font: 500 14.5px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.pl-main { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: center; gap: 8px; padding: clamp(24px, 4vw, 40px); color: #fff; background: linear-gradient(145deg, color-mix(in srgb, var(--pc) 58%, #10182b), color-mix(in srgb, var(--pc) 26%, #10182b)); }
+.pl-coins { position: absolute; right: 18px; bottom: 0; width: 126px; height: auto; z-index: -1; pointer-events: none; }
+.pl-coins g { animation: plCoin 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--i) * 90ms + 0.35s) backwards; }
+@keyframes plCoin { from { opacity: 0; transform: translateY(-26px); } }
+.pl-fig { font: 800 clamp(54px, 7.6vw, 86px)/1 "Public Sans", system-ui, sans-serif; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; color: #fff; overflow-wrap: anywhere; }
+.pl-label { font: 800 clamp(18px, 2vw, 22px)/1.25 "Public Sans", system-ui, sans-serif; letter-spacing: -0.01em; }
+.pl-sub { max-width: calc(100% - 96px); font: 500 14px/1.5 "Public Sans", system-ui, sans-serif; color: rgba(255, 255, 255, 0.86); }
 .pl-facts { list-style: none; margin: 0; padding: 4px clamp(20px, 3vw, 34px); display: grid; grid-auto-rows: 1fr; align-content: stretch; }
 /* One shared value column, so every label starts at the same left edge and the rows are the same height whatever they hold. */
 .pl-facts li { display: grid; grid-template-columns: clamp(92px, 9.5vw, 120px) minmax(0, 1fr); align-items: center; gap: 4px 14px; padding: 14px 0; border-top: 1px solid var(--c-hairline); animation: plIn 0.55s var(--ease-out) calc(var(--i) * 110ms + 250ms) backwards; }
 .pl-facts li:first-child { border-top: 0; }
-.pl-facts li > b { white-space: nowrap; text-align: right; font: 700 clamp(26px, 3.2vw, 34px)/1.05 "Figures", "Newsreader", Georgia, serif; color: color-mix(in srgb, var(--pc) 72%, var(--c-ink)); font-variant-numeric: lining-nums tabular-nums; }
+.pl-facts li > b { white-space: nowrap; text-align: right; letter-spacing: -0.035em; font: 800 clamp(24px, 3vw, 32px)/1.05 "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--pc) 72%, var(--c-ink)); font-variant-numeric: lining-nums tabular-nums; }
 .pl-facts li > div { display: grid; gap: 2px; min-width: 0; align-content: center; }
 .pl-facts li > div > span { font: 700 15px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .pl-facts small { font: 500 13px/1.45 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); overflow-wrap: anywhere; }
@@ -30,7 +30,6 @@
 .pl-read p { margin: 2px 0 0; font: 400 13.5px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 @keyframes plIn { from { opacity: 0; transform: translateY(14px); } }
 @keyframes plBar { from { transform: scaleX(0); } }
-@keyframes plRing { 0% { opacity: 0.9; } 100% { opacity: 0; transform: scale(calc(var(--s, 1) * 1.45)); } }
 @media (max-width: 760px) {
   .pl-card { grid-template-columns: minmax(0, 1fr); }
   .pl-read li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px 12px; align-items: start; }
@@ -38,7 +37,8 @@
   .pl-read li::after { display: none; }
   .pl-read ol { gap: 14px; }
 }
-@media (prefers-reduced-motion: reduce) { .pl-card, .pl-facts li, .pl-read li, .pl-read li::after, .pl-bar u, .pl-rings i { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .pl-card, .pl-facts li, .pl-read li, .pl-read li::after, .pl-bar u, .pl-coins g { animation: none !important; } }
+html[data-calm] .pl-coins g { animation: none !important; }
 .mm-item { position: relative; isolation: isolate; animation: plIn 0.5s var(--ease-out) backwards; }
 /* The hover tint sits behind the entry and reaches past the date on the left, so the date never touches its edge. */
 .mm-item::before { content: ""; position: absolute; inset: 2px -14px 0 -16px; z-index: -1; border-radius: 12px; pointer-events: none; transition: background-color 0.2s; }
@@ -47,5 +47,4 @@
 @media (prefers-reduced-motion: reduce) { .mm-item { animation: none; } }
 
 /* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
-:where([data-theme="dark"]) .pl-fig { color: color-mix(in srgb, var(--pc) 35%, var(--c-ink)); }
 :where([data-theme="dark"]) .pl-facts li > b { color: color-mix(in srgb, var(--pc) 32%, var(--c-ink)); }

@@ -31,6 +31,8 @@ import "../partyfinances.css";
 import "../boards.css";
 import { byDonorType, typeOfStatus } from "../lib/donorTypes";
 import PartyFlow from "./PartyFlow";
+import DonorFace from "./DonorFace";
+import { useAbout } from "./useAbout";
 
 // The Electoral Commission's own party names don't always match the short
 // forms used elsewhere on this site (party_colour on politicians comes from
@@ -61,14 +63,6 @@ const NEUTRAL_TAG_COLOR = "#8A94A3";
 
 // What the register itself records for one donor in one party's box: the gifts, their dates, the largest, how they were made, who else the donor gave to, and links to check the
 // record. All of it is worked out from the donation rows, so it is there for every donor and follows the data.
-// Two letters for the round badge beside a donor: first and last name for a person, the first two words for anything else (a company, a state fund).
-function initials(name, status) {
-  const words = name.replace(/[^\p{L}\s'-]/gu, " ").split(/\s+/).filter((w) => w && !/^(the|of|and|ltd|limited|plc|llp)$/i.test(w));
-  if (!words.length) return "?";
-  const pick = status === "Individual" && words.length > 1 ? [words[0], words[words.length - 1]] : words.slice(0, 2);
-  return pick.map((w) => w[0].toUpperCase()).join("");
-}
-
 function DonorFacts({ d }) {
   const f = d.facts;
   if (!f) return null;
@@ -102,7 +96,36 @@ function DonorFacts({ d }) {
 
 // One box for each party: a banner in the party's colour with its flag behind and its leader's portrait on the right (the same look as the Party History cards), the money it
 // received, and, when opened, its largest donors as a plain list. The banner is the button; the portrait and flag are decoration.
+// What the pop-up says for one donor to one party: the register's own facts, and the links to check them.
+function aboutDonor(d, party) {
+  const f = d.facts;
+  const span = f && dateSpan(f);
+  const record = f && ecRecordUrl(f.ref);
+  const company = d.status === "Individual" ? null : companiesHouseUrl(f?.company);
+  return {
+    name: d.name,
+    kind: "donor",
+    status: d.status,
+    number: f?.company,
+    face: true,
+    register: [
+      [`Given to ${party}`, `£${Math.round(d.total).toLocaleString()} in the latest 12 months`],
+      ...(f ? [["Donations", String(f.count)]] : []),
+      ...(span ? [["Accepted", span]] : []),
+      ...(f ? [["Made as", typeSummary(f.types)]] : []),
+      ["Registered as", d.status],
+      ...(d.others.length ? [["Also gave to", d.others.map(([other, total]) => `${other} (£${Math.round(total).toLocaleString()})`).join(", ")]] : []),
+    ],
+    more: [
+      ...(record ? [{ text: "The donation in the Electoral Commission register", href: record }] : []),
+      ...(company ? [{ text: "Its record at Companies House", href: company }] : []),
+      { text: "Trace everything this donor has declared", href: `#/followTheMoney/${encodeURIComponent(d.name)}` },
+    ],
+  };
+}
+
 function PartyCard({ p, i, isOpen, onToggle }) {
+  const [openAbout, aboutDialog] = useAbout();
   const canon = canonicalParty(p.name);
   const leader = canon ? LEADERS.leaders[canon] : null;
   const flag = canon ? FLAG_OF[canon] : null;
@@ -151,10 +174,10 @@ function PartyCard({ p, i, isOpen, onToggle }) {
                 return (
                   <li key={d.name} className="pf-donor">
                     <div className="pf-d-head">
-                      <span className="pf-d-av" aria-hidden="true">{initials(d.name, d.status)}<i>{idx + 1}</i></span>
+                      <DonorFace name={d.name} status={d.status} size={52} rank={idx + 1} />
                       <div className="pf-d-top">
                         <span className="pf-d-who">
-                          <span className="pf-d-name">{d.name}</span>
+                          <button type="button" className="pf-d-name" aria-haspopup="dialog" onClick={(e) => openAbout(aboutDonor(d, p.name), e.currentTarget)}>{d.name}</button>
                           <span className="pf-d-tag" style={{ color: readable(badgeColor), background: `${badgeColor}1a` }}>{d.status}</span>
                         </span>
                         <span className="pf-d-amt"><b>£{Math.round(d.total).toLocaleString()}</b><small>{share < 1 ? "under 1%" : `${Math.round(share)}%`} of the party's total</small></span>
@@ -169,6 +192,7 @@ function PartyCard({ p, i, isOpen, onToggle }) {
                         </p>
                       )}
                       <DonorFacts d={d} />
+                      <button type="button" className="pf-d-who-btn" aria-haspopup="dialog" onClick={(e) => openAbout(aboutDonor(d, p.name), e.currentTarget)}>{d.status === "Individual" ? "About this donor" : "Who they are and what they do"}</button>
                     </div>
                   </li>
                 );
@@ -182,6 +206,7 @@ function PartyCard({ p, i, isOpen, onToggle }) {
           </motion.div>
         )}
       </AnimatePresence>
+      {aboutDialog}
     </motion.article>
   );
 }

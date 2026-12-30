@@ -1099,8 +1099,9 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: |
           sudo apt-get install -y --no-install-recommends webp
+          node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/people/fetch-member-faces.js
           node --import "$GITHUB_WORKSPACE/pipeline/shared/ci-notes.js" pipeline/people/fetch-portraits.js
-          git add frontend/public/portraits frontend/src/data/blankPortraits.json
+          git add frontend/public/portraits frontend/src/data/blankPortraits.json frontend/src/data/memberFaces.json
 
       # Small photos of the regional office-holders on Your area (commissioners, mayors, Senedd members, MSPs, MLAs), see fetch-rep-portraits.js: official photos where the
       # Scottish Parliament and the Assembly publish them, otherwise only photos Wikimedia Commons says are freely licensed, with the credit saved. Only newcomers are fetched.

@@ -14,10 +14,12 @@ import codes from "../data/sicCodes.json";
 import { INDUSTRY_COLOURS } from "../lib/companyIndustry";
 import { CompanyMark, FaceStack } from "./story/HoldingsBits";
 import CloseX from "./CloseX";
+import DonorFace from "./DonorFace";
+import { donorFace } from "../lib/donorFaces";
 import "../entries.css";
 
 // The floating box that opens when a name is pressed in "Where the money came from" or "Shares and investments": what the name is, how the site decided its industry, who else declares it,
-// and where to read more. Every line comes from a saved official record or a hand-written profile (lib/aboutEntity.js); nothing is written by a model, and the box says where each part
+// and where to read more. Every line comes from a saved official record or a hand-written profile (lib/aboutEntity.js); nothing is written while the page is open (the hand-written profiles were drafted with AI help), and the box says where each part
 // comes from. A name the site knows nothing about says so, and still shows what the register itself says and a link to trace it.
 //   about: { name, kind: "donor" | "company", description, status, number, register: [[label, text]], more: [{ text, href }] }
 
@@ -84,20 +86,22 @@ export default function AboutDialog({ about, onClose, returnFocusRef }) {
         </div>
         <h2 id="ab-h" style={{ display: "flex", alignItems: "center", gap: 12 }}>
           {about.kind === "company" && <CompanyMark k={info.key} name={about.name} size={40} />}
+          {about.face && <DonorFace name={about.name} status={about.status} size={60} />}
           <span style={{ minWidth: 0, overflowWrap: "anywhere" }}>{about.name}</span>
         </h2>
+        {about.face && donorFace(about.name)?.credit && <p className="en-sub">{donorFace(about.name).credit}</p>}
         {info.industry && <p><span className="en-chip" style={{ background: `${colour}1f`, color: "var(--c-ink)", border: `1px solid ${colour}66`, borderRadius: 999, padding: "3px 12px", fontWeight: 700, fontSize: 13 }}>{info.industry}</span></p>}
         {about.kind === "company" && <CompanyDoes about={about} info={info} />}
         {plain && (
           <section>
-            <h3>What it is</h3>
+            <h3>{about.status === "Individual" ? "Who they are" : "What it is"}</h3>
             <p>{plain.text}</p>
             <p className="en-sub">{plain.from}</p>
           </section>
         )}
         {known && about.kind !== "company" && (
           <section>
-            <h3>What it is</h3>
+            <h3>{about.status === "Individual" ? "Who they are" : "What it is"}</h3>
             <p>{info.blurb ?? `${info.describedAs[0].toUpperCase()}${info.describedAs.slice(1)}.`}</p>
             {!info.blurb && <p className="en-sub">Description from Wikidata, the open knowledge base behind Wikipedia.</p>}
           </section>
@@ -126,7 +130,7 @@ export default function AboutDialog({ about, onClose, returnFocusRef }) {
             <a key={l.href} href={l.href} {...(/^https?:/.test(l.href) ? { target: "_blank", rel: "noreferrer" } : { onClick: onClose })}>{l.text}{/^https?:/.test(l.href) && <span className="sr-only"> (opens in a new tab)</span>}</a>
           ))}
         </div>
-        <p className="en-sub">Written from official registers and linked sources, not by an AI. A declared interest is not evidence of influence.</p>
+        <p className="en-sub">{info.blurb || about.kind === "company" ? "Descriptions here were written with AI help from published sources, so check them. " : "Put together from official registers and linked sources. "}A declared interest is not evidence of influence.</p>
       </div>
     </div>
   );

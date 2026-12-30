@@ -255,10 +255,10 @@ function chaptersFor(key) {
           blocks: [
             { node: (
               <Cascade key={key} colour={BLUE} label="The NHS pound passes from the Treasury to NHS England, to integrated care boards, to the providers of care" tiers={[
-                { label: "Sets the total", nodes: [{ name: "The Treasury", figure: bn(year1(health)), text: "Sets the health budget for 2025-26 in the Spending Review" }] },
-                { label: "Shares it out", nodes: [{ name: "NHS England", text: "Decides how much each integrated care board gets, using a formula" }] },
-                { label: "Buys care locally", nodes: [{ name: "Core services" }, { name: "Specialised services" }, { name: "Primary medical care (GP services)" }] },
-                { label: "Provides care", nodes: [{ name: "NHS trusts and foundation trusts" }, { name: "GP practices and other primary care providers" }, { name: "Independent and other non-NHS providers" }] },
+                { label: "Sets the total", about: "The Treasury is the government's finance ministry. In a Spending Review it sets how much each department may spend for the years ahead.", nodes: [{ name: "The Treasury", figure: bn(year1(health)), text: "Sets the health budget for 2025-26 in the Spending Review" }] },
+                { label: "Shares it out", about: "NHS England is the national body that shares the health service's money between local areas. Areas whose people are likely to need more care get more.", nodes: [{ name: "NHS England", text: "Decides how much each integrated care board gets, using a formula" }] },
+                { label: "Buys care locally", about: "Integrated care boards are local NHS organisations. Each plans and pays for health services for the people in its area.", nodes: [{ name: "Core services", text: "The care most people use: general hospital care, mental health, community services and medicines." }, { name: "Specialised services", text: "Treatment for rarer and more complex conditions, which only some hospitals provide." }, { name: "Primary medical care (GP services)", text: "Your GP surgery, usually the first place you go." }] },
+                { label: "Provides care", about: "These are the organisations that actually look after patients.", nodes: [{ name: "NHS trusts and foundation trusts", text: "NHS organisations that run hospitals and ambulance, mental health and community services." }, { name: "GP practices and other primary care providers", text: "Surgeries and other local services you can usually go to first." }, { name: "Independent and other non-NHS providers", text: "Companies, charities and other bodies that are paid to treat NHS patients." }] },
               ]} note="Integrated care boards receive their money in three streams. The providers are those the NHS payment scheme names: NHS trusts and foundation trusts, and non-NHS providers such as independent-sector and primary care providers." />
             ) },
           ],
@@ -303,10 +303,10 @@ function chaptersFor(key) {
           blocks: [
             { node: (
               <Cascade key={key} colour="#7B5BD6" label="The schools pound passes from the Treasury to the Department for Education, to councils, to schools" tiers={[
-                { label: "Sets the total", nodes: [{ name: "The Treasury", figure: bn(year1(education)), text: "Sets the education budget for 2025-26" }] },
-                { label: "Pays a grant to every council", nodes: [{ name: "Schools block" }, { name: "Central school services" }, { name: "High needs", figure: "£12.2bn" }, { name: "Early years" }] },
-                { label: "Splits it locally", nodes: [{ name: "The council and its schools forum", text: "Decide the split between central spending and the individual schools budget" }] },
-                { label: "Pays for classrooms", nodes: [{ name: "Council-run schools", text: "Funded by the council's local formula" }, { name: "Academies", text: "Their share is taken out of the council's grant, and they are funded separately" }] },
+                { label: "Sets the total", about: "The Treasury is the government's finance ministry. In a Spending Review it sets how much each department may spend for the years ahead.", nodes: [{ name: "The Treasury", figure: bn(year1(education)), text: "Sets the education budget for 2025-26" }] },
+                { label: "Pays a grant to every council", about: "The Department for Education pays each council a Dedicated Schools Grant, in four blocks that each have their own purpose.", nodes: [{ name: "Schools block", text: "The main money for teaching pupils from reception to Year 11." }, { name: "Central school services", text: "For things a council still does for all the schools in its area." }, { name: "High needs", figure: "£12.2bn", text: "Extra support for children and young people with special educational needs and disabilities." }, { name: "Early years", text: "Funded nursery and childcare hours for young children." }] },
+                { label: "Splits it locally", about: "Each council has a schools forum, a local group made up mostly of people from schools, and agrees the split with it.", nodes: [{ name: "The council and its schools forum", text: "Decide the split between central spending and the individual schools budget" }] },
+                { label: "Pays for classrooms", about: "Money then reaches individual schools, mostly according to how many pupils they have and what those pupils need.", nodes: [{ name: "Council-run schools", text: "Funded by the council's local formula" }, { name: "Academies", text: "Their share is taken out of the council's grant, and they are funded separately" }] },
               ]} note="The Dedicated Schools Grant has four blocks. In some cases councils pay academies directly, for example top-up funding for pupils with high needs." />
             ) },
           ],
@@ -346,10 +346,10 @@ function chaptersFor(key) {
           blocks: [
             { node: (
               <Cascade key={key} colour="#0E7C86" label="Local government's money passes from the government's settlement, through three sources, to councils and to services" tiers={[
-                { label: "The government sets the total", nodes: [{ name: "The local government finance settlement", figure: "£77.7bn", text: "Local government's Core Spending Power in 2026-27, up to this much and £9.2 billion more than in 2024-25" }] },
-                { label: "It adds up three sources", nodes: [{ name: "Council tax", text: "Set by each council, within limits" }, { name: "Business rates", text: "Collected locally, with a safety net" }, { name: "Government grants", text: "Including Revenue Support Grant and social care grants" }] },
-                { label: "Who spends it", nodes: [{ name: "Counties and unitary councils" }, { name: "London boroughs and metropolitan districts" }, { name: "District councils" }, { name: "Fire and rescue authorities" }] },
-                { label: "What it pays for", nodes: [{ name: "Adult social care" }, { name: "Children's social care" }, { name: "Neighbourhood services" }, { name: "Homelessness" }] },
+                { label: "The government sets the total", about: "Each year the government publishes a settlement setting out what councils can expect to have.", nodes: [{ name: "The local government finance settlement", figure: "£77.7bn", text: "Local government's Core Spending Power in 2026-27, up to this much and £9.2 billion more than in 2024-25" }] },
+                { label: "It adds up three sources", about: "A council's money comes mainly from tax on homes, tax on business premises and grants from central government.", nodes: [{ name: "Council tax", text: "Set by each council, within limits" }, { name: "Business rates", text: "Collected locally, with a safety net" }, { name: "Government grants", text: "Including Revenue Support Grant and social care grants" }] },
+                { label: "Who spends it", about: "Which council does what depends on where you live. Some places have one council for everything, others have two layers.", nodes: [{ name: "Counties and unitary councils", text: "Counties run the big services where there are two layers. A unitary council runs everything in its area." }, { name: "London boroughs and metropolitan districts", text: "Single councils for each part of London and the large city areas." }, { name: "District councils", text: "The more local layer under a county: bin collection, planning and housing." }, { name: "Fire and rescue authorities", text: "Run the local fire and rescue service." }] },
+                { label: "What it pays for", about: "Care for adults and children takes a large share, and councils have legal duties to provide it.", nodes: [{ name: "Adult social care", text: "Help for older and disabled adults with washing, dressing, meals and somewhere safe to live." }, { name: "Children's social care", text: "Protecting children at risk and looking after children in care." }, { name: "Neighbourhood services", text: "The things you see on your street, such as waste, roads, parks and libraries." }, { name: "Homelessness", text: "Help for people who have lost their home or are about to." }] },
               ]} note="Core Spending Power is the government's main measure of the resources local government has to fund local services. It is an indicative number, not a grant." />
             ) },
           ],
@@ -394,10 +394,10 @@ function chaptersFor(key) {
           blocks: [
             { node: (
               <Cascade key={key} colour="#2347A8" label="Police money comes from the Home Office and from council tax, and goes through police and crime commissioners to police forces" tiers={[
-                { label: "Sets the total", nodes: [{ name: "The Home Office", figure: "£18.4bn", text: "Up to this much for police forces in England and Wales in 2026-27, £796 million more than the year before" }] },
-                { label: "Two sources of the extra money", nodes: [{ name: "Central government grant", figure: "+£432m" }, { name: "Police part of council tax", figure: "+£364m", text: "Up to this much, if every commissioner raises it by the full £15" }] },
-                { label: "Oversees the force", nodes: [{ name: "Police and crime commissioners", text: "In England they set the police part of the council tax, up to £15 a year for a Band D home without a referendum" }] },
-                { label: "Spends it", nodes: [{ name: "Police forces", text: "Including counter-terrorism policing, which takes the total to up to £19.6bn" }] },
+                { label: "Sets the total", about: "The Home Office is the government department responsible for policing in England and Wales.", nodes: [{ name: "The Home Office", figure: "£18.4bn", text: "Up to this much for police forces in England and Wales in 2026-27, £796 million more than the year before" }] },
+                { label: "Two sources of the extra money", about: "The extra money for 2026-27 comes partly from central government and partly from the police share of council tax.", nodes: [{ name: "Central government grant", figure: "+£432m", text: "More money paid by the Home Office out of national taxes." }, { name: "Police part of council tax", figure: "+£364m", text: "Up to this much, if every commissioner raises it by the full £15" }] },
+                { label: "Oversees the force", about: "In most areas someone elected holds the chief constable to account. In some places a mayor does this job.", nodes: [{ name: "Police and crime commissioners", text: "In England they set the police part of the council tax, up to £15 a year for a Band D home without a referendum" }] },
+                { label: "Spends it", about: "The chief constable runs the force from day to day.", nodes: [{ name: "Police forces", text: "Including counter-terrorism policing, which takes the total to up to £19.6bn" }] },
               ]} note="The government has announced that the commissioner model will be abolished, with the change coming when commissioners' terms end in May 2028." />
             ) },
           ],
@@ -434,10 +434,10 @@ function chaptersFor(key) {
           blocks: [
             { node: (
               <Cascade key={key} colour="#B45309" label="Road money passes from the Treasury to the Department for Transport, the Road Investment Strategy, National Highways and the roads" tiers={[
-                { label: "Sets the total", nodes: [{ name: "The Treasury", figure: bn(year1(transport)), text: "Sets the transport budget for 2025-26, which also pays for rail" }] },
-                { label: "Sets the five-year plan", nodes: [{ name: "The Road Investment Strategy", figure: "£27bn", text: "For motorways and major A roads in England, April 2026 to March 2031" }] },
-                { label: "Is held to targets", nodes: [{ name: "National Highways", text: "Must meet the strategy's performance targets" }] },
-                { label: "Delivers on the road", nodes: [{ name: "Growth and housing" }, { name: "A more resilient network" }, { name: "Congestion pinch points" }, { name: "Renewing worn-out parts" }] },
+                { label: "Sets the total", about: "The Treasury is the government's finance ministry. In a Spending Review it sets how much each department may spend for the years ahead.", nodes: [{ name: "The Treasury", figure: bn(year1(transport)), text: "Sets the transport budget for 2025-26, which also pays for rail" }] },
+                { label: "Sets the five-year plan", about: "A five-year plan says what is to be built, mended and achieved on England's motorways and major A roads.", nodes: [{ name: "The Road Investment Strategy", figure: "£27bn", text: "For motorways and major A roads in England, April 2026 to March 2031" }] },
+                { label: "Is held to targets", about: "National Highways is the government-owned company that runs these roads.", nodes: [{ name: "National Highways", text: "Must meet the strategy's performance targets" }] },
+                { label: "Delivers on the road", about: "These are the kinds of work the money is for.", nodes: [{ name: "Growth and housing", text: "Road schemes that help new homes and jobs to be built." }, { name: "A more resilient network", text: "Making roads cope better with flooding, bad weather and breakdowns." }, { name: "Congestion pinch points", text: "Fixing the junctions and stretches where traffic regularly jams." }, { name: "Renewing worn-out parts", text: "Replacing tired road surfaces, bridges and other structures." }] },
               ]} note="Councils' local roads are not in the £27 billion, which covers the strategic road network only." />
             ) },
           ],
@@ -479,10 +479,10 @@ function chaptersFor(key) {
           blocks: [
             { node: (
               <Cascade key={key} colour="#3B4A63" label="Defence money passes from the Treasury to the Ministry of Defence, to the Defence Investment Plan, to named programmes" tiers={[
-                { label: "Sets the total", nodes: [{ name: "The Treasury", figure: bn(year1(defence)), text: "Gave the Ministry of Defence this for 2025-26 in the Spending Review" }] },
-                { label: "Sets the budget for each year", nodes: [{ name: "The Ministry of Defence", figure: "£68.3bn", text: "In 2026-27, rising to £79.1 billion in 2029-30" }] },
-                { label: "Adds to it, and names the programmes", nodes: [{ name: "The Defence Investment Plan", figure: "+£15.0bn", text: "Extra between 2026-27 and 2029-30" }] },
-                { label: "What it buys", nodes: [{ name: "Nuclear deterrent", figure: "£64bn" }, { name: "Munitions and weapons", figure: "£11bn" }, { name: "Combat air", figure: "£8.6bn" }, { name: "Drones", figure: "£5bn" }] },
+                { label: "Sets the total", about: "The Treasury is the government's finance ministry. In a Spending Review it sets how much each department may spend for the years ahead.", nodes: [{ name: "The Treasury", figure: bn(year1(defence)), text: "Gave the Ministry of Defence this for 2025-26 in the Spending Review" }] },
+                { label: "Sets the budget for each year", about: "The Ministry of Defence pays the armed forces and buys and looks after their equipment.", nodes: [{ name: "The Ministry of Defence", figure: "£68.3bn", text: "In 2026-27, rising to £79.1 billion in 2029-30" }] },
+                { label: "Adds to it, and names the programmes", about: "A published plan adds money and says which equipment it will pay for.", nodes: [{ name: "The Defence Investment Plan", figure: "+£15.0bn", text: "Extra between 2026-27 and 2029-30" }] },
+                { label: "What it buys", about: "Some of the largest programmes the plan names.", nodes: [{ name: "Nuclear deterrent", figure: "£64bn", text: "The submarines and warheads that carry the UK's nuclear weapons." }, { name: "Munitions and weapons", figure: "£11bn", text: "Ammunition, missiles and other weapons." }, { name: "Combat air", figure: "£8.6bn", text: "Fighter aircraft, including those still being developed." }, { name: "Drones", figure: "£5bn", text: "Aircraft and vehicles flown or driven without anyone on board." }] },
               ]} note="On NATO's measure the UK spends 2.6% of GDP on defence in 2026-27 and 2.7% from 2027-28. The government has committed to 3% in the next Parliament." />
             ) },
           ],
@@ -521,10 +521,10 @@ function chaptersFor(key) {
           blocks: [
             { node: (
               <Cascade key={key} colour="#C2410C" label="Devolved funding passes from the Treasury, through the Barnett formula, into three block grants and then to devolved services" tiers={[
-                { label: "Spending in England changes", nodes: [{ name: "The UK government", text: "Changes spending on services that are devolved elsewhere, such as health or schools" }] },
-                { label: "The formula adjusts the grant", nodes: [{ name: "The Barnett formula", text: "The change × how far the service is devolved × each nation's population share" }] },
-                { label: "Three block grants", nodes: [{ name: "Scottish Government", figure: bn(year1(scot)) }, { name: "Welsh Government", figure: bn(year1(wales)) }, { name: "Northern Ireland Executive", figure: bn(year1(ni)) }] },
-                { label: "Decided locally", nodes: [{ name: "Health, schools and other devolved services", text: "The devolved governments choose how to spend it in the areas they are responsible for" }] },
+                { label: "Spending in England changes", about: "It starts with England. When the UK government spends more or less on something Scotland, Wales or Northern Ireland run themselves, their money changes too.", nodes: [{ name: "The UK government", text: "Changes spending on services that are devolved elsewhere, such as health or schools" }] },
+                { label: "The formula adjusts the grant", about: "The Barnett formula works out each nation's share of that change from the size of its population.", nodes: [{ name: "The Barnett formula", text: "The change × how far the service is devolved × each nation's population share" }] },
+                { label: "Three block grants", about: "Each government receives one large grant, called a block grant.", nodes: [{ name: "Scottish Government", figure: bn(year1(scot)), text: "Planned spending for 2025-26." }, { name: "Welsh Government", figure: bn(year1(wales)), text: "Planned spending for 2025-26." }, { name: "Northern Ireland Executive", figure: bn(year1(ni)), text: "Planned spending for 2025-26." }] },
+                { label: "Decided locally", about: "They do not have to spend it the way England does.", nodes: [{ name: "Health, schools and other devolved services", text: "The devolved governments choose how to spend it in the areas they are responsible for" }] },
               ]} note="Figures are the planned spending for 2025-26 in the Spending Review. The block grant is not the only funding the devolved governments have." />
             ) },
           ],
@@ -555,9 +555,9 @@ function chaptersFor(key) {
           blocks: [
             { node: (
               <Cascade key={key} colour="#7A2E4D" label="Justice money passes from the Treasury to the Ministry of Justice, and from there to the courts, prisons and probation, and legal aid agencies" tiers={[
-                { label: "Sets the total", nodes: [{ name: "The Treasury", figure: "£15.6bn", text: "Total funding for the Ministry of Justice in 2028-29, up from £13.9 billion in 2025-26" }] },
-                { label: "Shares it out", nodes: [{ name: "The Ministry of Justice", text: "Led by the Lord Chancellor, who is also the Secretary of State for Justice. Its Executive Committee allocates money between its 35 agencies and public bodies" }] },
-                { label: "Runs the services", nodes: [{ name: "HM Courts and Tribunals Service", figure: "18,500 staff", text: "Runs the criminal, civil and family courts in England and Wales" }, { name: "HM Prison and Probation Service", text: "Carries out sentences in prison and in the community" }, { name: "Legal Aid Agency", figure: "1,250 staff", text: "Administers legal aid in England and Wales" }] },
+                { label: "Sets the total", about: "The Treasury is the government's finance ministry. In a Spending Review it sets how much each department may spend for the years ahead.", nodes: [{ name: "The Treasury", figure: "£15.6bn", text: "Total funding for the Ministry of Justice in 2028-29, up from £13.9 billion in 2025-26" }] },
+                { label: "Shares it out", about: "The Ministry of Justice is responsible for courts, prisons, probation and legal aid in England and Wales.", nodes: [{ name: "The Ministry of Justice", text: "Led by the Lord Chancellor, who is also the Secretary of State for Justice. Its Executive Committee allocates money between its 35 agencies and public bodies" }] },
+                { label: "Runs the services", about: "Separate agencies run each of these services day to day.", nodes: [{ name: "HM Courts and Tribunals Service", figure: "18,500 staff", text: "Runs the criminal, civil and family courts in England and Wales" }, { name: "HM Prison and Probation Service", text: "Carries out sentences in prison and in the community" }, { name: "Legal Aid Agency", figure: "1,250 staff", text: "Administers legal aid in England and Wales" }] },
               ]} note="The Crown Prosecution Service is not part of the Ministry of Justice. It has its own funding, £1 billion in 2028-29." />
             ) },
           ],
@@ -586,10 +586,10 @@ function chaptersFor(key) {
           blocks: [
             { node: (
               <Cascade key={key} colour="#2F7D4F" label="Housing money passes from the Treasury to a ten-year homes programme, to Homes England and the Greater London Authority, and to landlords, whose rents pay for the rest" tiers={[
-                { label: "Sets the total", nodes: [{ name: "The Treasury", figure: "£13.5bn", text: "A year for housing and local government together in 2027-28 and 2028-29 (£14.0 billion in 2026-27)" }] },
-                { label: "Sets the homes plan", nodes: [{ name: "The housing department", figure: "1.5 million", text: "Homes it is committed to building in England" }, { name: "A ten-year programme", figure: "£39bn", text: "Successor to the Affordable Homes Programme, from 2026-27" }] },
-                { label: "Pays it out", nodes: [{ name: "Homes England", figure: "£4.8bn", text: "Financial transactions (loans and investments) it manages to 2029-30" }, { name: "Greater London Authority", text: "Gets an integrated settlement from 2026-27" }, { name: "Social housing providers", figure: "£2.5bn", text: "Of low-interest loans over the Spending Review" }] },
-                { label: "Rents pay for the rest", nodes: [{ name: "Council landlords", text: "Rents and service charges go into a ring-fenced Housing Revenue Account" }, { name: "Housing associations", text: "Follow the same rent policy" }] },
+                { label: "Sets the total", about: "The Treasury sets one budget for housing and local government together.", nodes: [{ name: "The Treasury", figure: "£13.5bn", text: "A year for housing and local government together in 2027-28 and 2028-29 (£14.0 billion in 2026-27)" }] },
+                { label: "Sets the homes plan", about: "The government sets how many homes it wants built and a long programme to help pay for affordable ones.", nodes: [{ name: "The housing department", figure: "1.5 million", text: "Homes it is committed to building in England" }, { name: "A ten-year programme", figure: "£39bn", text: "Successor to the Affordable Homes Programme, from 2026-27" }] },
+                { label: "Pays it out", about: "The money passes to bodies that lend for, fund or build homes.", nodes: [{ name: "Homes England", figure: "£4.8bn", text: "Financial transactions (loans and investments) it manages to 2029-30" }, { name: "Greater London Authority", text: "Gets an integrated settlement from 2026-27" }, { name: "Social housing providers", figure: "£2.5bn", text: "Of low-interest loans over the Spending Review" }] },
+                { label: "Rents pay for the rest", about: "Running and repairing social homes is paid for largely from tenants' rents.", nodes: [{ name: "Council landlords", text: "Rents and service charges go into a ring-fenced Housing Revenue Account" }, { name: "Housing associations", text: "Follow the same rent policy" }] },
               ]} note="The £39 billion is a ten-year total, announced in the Spending Review." />
             ) },
           ],
@@ -631,10 +631,10 @@ function chaptersFor(key) {
           blocks: [
             { node: (
               <Cascade key={key} colour="#8A5A00" label="University money comes from tuition loans paid for students, from teaching grants from the Office for Students, and from research funding, and loans are repaid by graduates" tiers={[
-                { label: "Sets the rules", nodes: [{ name: "The Department for Education", text: "Sends the Office for Students a guidance letter each year, setting the teaching funding budget and its strategic priorities" }] },
-                { label: "Pays for teaching", nodes: [{ name: "Tuition Fee Loans", figure: "£9,790", text: "The most a student can borrow for 2026 to 2027, paid straight to the university or college" }, { name: "Office for Students grants", figure: "340+", text: "Providers share the money, mostly by formula. It supports high-cost subjects such as medicine" }] },
-                { label: "Pays for research", nodes: [{ name: "Research England", text: "Responsible for research funding that the Office for Students does not provide" }, { name: "UK Research and Innovation", figure: "7 councils", text: "Runs the research councils, Research England and Innovate UK" }] },
-                { label: "Is paid back", nodes: [{ name: "Graduates", figure: "9%", text: "Of pay above a threshold, by plan: £29,385 on Plan 2 and £25,000 on Plan 5" }] },
+                { label: "Sets the rules", about: "The Department for Education is the government department responsible for universities in England.", nodes: [{ name: "The Department for Education", text: "Sends the Office for Students a guidance letter each year, setting the teaching funding budget and its strategic priorities" }] },
+                { label: "Pays for teaching", about: "Most teaching money follows the student, as a loan that pays the fee. Grants add to it for courses that cost more to teach.", nodes: [{ name: "Tuition Fee Loans", figure: "£9,790", text: "The most a student can borrow for 2026 to 2027, paid straight to the university or college" }, { name: "Office for Students grants", figure: "340+", text: "Providers share the money, mostly by formula. It supports high-cost subjects such as medicine" }] },
+                { label: "Pays for research", about: "Research is paid for separately from teaching.", nodes: [{ name: "Research England", text: "Responsible for research funding that the Office for Students does not provide" }, { name: "UK Research and Innovation", figure: "7 councils", text: "Runs the research councils, Research England and Innovate UK" }] },
+                { label: "Is paid back", about: "Graduates repay from their pay, and only once they earn above a set amount.", nodes: [{ name: "Graduates", figure: "9%", text: "Of pay above a threshold, by plan: £29,385 on Plan 2 and £25,000 on Plan 5" }] },
               ]} note="The Office for Students' grants do not meet the entire teaching costs of a course." />
             ) },
           ],
@@ -663,10 +663,10 @@ function chaptersFor(key) {
           blocks: [
             { node: (
               <Cascade key={key} colour="#0B6A8D" label="Overseas aid is set by law and by the government as a share of national income, spent by the Foreign Office and other departments, and delivered directly or through international organisations" tiers={[
-                { label: "Sets the target", nodes: [{ name: "Parliament", figure: "0.7%", text: "The 2015 Act's target, with a statement to Parliament if it is not met" }, { name: "The government", figure: "0.3%", text: "By 2027, to pay for more defence, with a promise to return to 0.7% when it can afford to" }] },
-                { label: "Spends it", nodes: [{ name: "The Foreign Office", figure: "£9.05bn", text: "69.1% of UK aid in 2025" }, { name: "Other departments", figure: "£4.0bn", text: "30.9%, including refugee costs in the UK" }] },
-                { label: "Delivers it", nodes: [{ name: "Bilateral aid", figure: "£10.5bn", text: "80.2%: country-to-country and projects the UK chooses" }, { name: "Multilateral aid", figure: "£2.6bn", text: "19.8%: core funding to organisations run by many countries" }] },
-                { label: "Checks it", nodes: [{ name: "The aid watchdog", text: "The Independent Commission for Aid Impact reports to Parliament through the Commons International Development Committee" }] },
+                { label: "Sets the target", about: "A law sets a target for aid as a share of national income. The government has decided to spend less than that for now.", nodes: [{ name: "Parliament", figure: "0.7%", text: "The 2015 Act's target, with a statement to Parliament if it is not met" }, { name: "The government", figure: "0.3%", text: "By 2027, to pay for more defence, with a promise to return to 0.7% when it can afford to" }] },
+                { label: "Spends it", about: "The Foreign Office spends most of the aid budget, and other departments spend the rest.", nodes: [{ name: "The Foreign Office", figure: "£9.05bn", text: "69.1% of UK aid in 2025" }, { name: "Other departments", figure: "£4.0bn", text: "30.9%, including refugee costs in the UK" }] },
+                { label: "Delivers it", about: "Aid is either directed by the UK to countries and projects, or paid into international organisations.", nodes: [{ name: "Bilateral aid", figure: "£10.5bn", text: "80.2%: country-to-country and projects the UK chooses" }, { name: "Multilateral aid", figure: "£2.6bn", text: "19.8%: core funding to organisations run by many countries" }] },
+                { label: "Checks it", about: "A body independent of the government looks at whether the money is doing what it should.", nodes: [{ name: "The aid watchdog", text: "The Independent Commission for Aid Impact reports to Parliament through the Commons International Development Committee" }] },
               ]} note="The figures are for the calendar year 2025." />
             ) },
           ],
@@ -695,9 +695,9 @@ function chaptersFor(key) {
           blocks: [
             { node: (
               <Cascade key={key} colour="#B0473E" label="National Insurance paid by workers and employers goes into the National Insurance Fund, which pays the State Pension" tiers={[
-                { label: "Pay in", nodes: [{ name: "Workers", text: "Pay National Insurance contributions" }, { name: "Employers", text: "Pay National Insurance contributions too" }] },
-                { label: "Collected in", nodes: [{ name: "The National Insurance Fund", text: "Pays out the State Pension, alongside other benefits" }] },
-                { label: "Paid out", nodes: [{ name: "State Pension", figure: "£146bn", text: "Forecast spending in 2025-26, paid to people over State Pension age" }] },
+                { label: "Pay in", about: "National Insurance is taken from pay. Both the worker and the employer pay it.", nodes: [{ name: "Workers", text: "Pay National Insurance contributions" }, { name: "Employers", text: "Pay National Insurance contributions too" }] },
+                { label: "Collected in", about: "The money goes into a fund. It is not saved up for each person: it is paid out again.", nodes: [{ name: "The National Insurance Fund", text: "Pays out the State Pension, alongside other benefits" }] },
+                { label: "Paid out", about: "The State Pension goes to people who have reached pension age and have paid in for enough years.", nodes: [{ name: "State Pension", figure: "£146bn", text: "Forecast spending in 2025-26, paid to people over State Pension age" }] },
               ]} note="This is called pay as you go: State Pension payments to current pensioners are financed from National Insurance contributions paid by current workers. The amount a person gets depends on their National Insurance record." />
             ) },
           ],

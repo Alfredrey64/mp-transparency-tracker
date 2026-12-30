@@ -3,7 +3,7 @@ import { m as motion, AnimatePresence } from "motion/react";
 import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, numeric, readable, TEXT_WIDTH } from "../theme";
 import { PageHeader } from "./shared";
 import { LoadFailedNote } from "./LoadFailedNote";
-import { partyColour, initials, formatDate } from "../lib/format";
+import { partyColour, formatDate } from "../lib/format";
 import { mpGiftKind, partyGiftKind, declaredAs } from "../lib/giftPurpose";
 import { partyColourByName } from "../lib/careerTimeline";
 import { findDonorResults } from "../lib/donorSearch";
@@ -11,6 +11,9 @@ import { inTotals, isRegularPay } from "../lib/moneyKinds";
 import { rate } from "../lib/registerRows";
 import { IconSearch } from "./icons";
 import DonorVotes from "./DonorVotes";
+import DonorFace from "./DonorFace";
+import { useAbout } from "./useAbout";
+import "../followmoney.css";
 import Unfold from "./Unfold";
 import { FOLD } from "../lib/foldMotion";
 
@@ -75,14 +78,14 @@ function Recipients({ title, total, accent, rows, words }) {
         <h4 style={{ margin: 0, fontFamily: FONT_BODY, fontSize: 14, fontWeight: 700, color: COLORS.ink }}>{title}</h4>
         <span style={{ ...numeric, fontSize: 14, fontWeight: 700, color: readable(accent) }}>{money(total)}</span>
       </div>
-      <ul style={{ listStyle: "none", margin: "6px 0 0", padding: 0, display: "grid", gap: 2 }}>
+      <ul style={{ listStyle: "none", margin: "8px 0 0", padding: 0, display: "grid", gap: 8 }}>
         {rows.map((r) => {
           const open = openKey === r.key;
           return (
-            <li key={r.key}>
-              <button type="button" onClick={() => setOpenKey(open ? null : r.key)} aria-expanded={open} className="nclick" style={{ ...rowStyle, cursor: "pointer" }}>{rowBody(r, max, open, words)}</button>
+            <li key={r.key} className="ftm-row" style={{ "--rc": r.colour }}>
+              <button type="button" onClick={() => setOpenKey(open ? null : r.key)} aria-expanded={open} className="nclick ftm-hit">{rowBody(r, max, open, words)}</button>
               <Unfold open={open}>
-                <div style={{ margin: "2px 0 8px 3px", padding: "8px 12px", borderLeft: `3px solid ${r.colour}`, background: `${r.colour}0f`, borderRadius: "0 10px 10px 0" }}>
+                <div className="ftm-gifts">
                   <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 6 }}>
                     {[...r.gifts].sort((x, y) => String(y.date ?? "").localeCompare(String(x.date ?? ""))).map((g, i) => (
                       <li key={i} style={{ display: "flex", justifyContent: "space-between", gap: 10, fontFamily: FONT_BODY, fontSize: 13, color: COLORS.ink }}>
@@ -106,24 +109,21 @@ function Recipients({ title, total, accent, rows, words }) {
     </div>
   );
 }
-const rowStyle = { position: "relative", display: "block", width: "100%", textAlign: "left", background: "none", border: "none", padding: "9px 8px", borderRadius: 10, overflow: "hidden", font: "inherit", color: "inherit" };
 function rowBody(r, max, open, words) {
   return (
     <>
-      <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${Math.max(4, (r.total / max) * 100)}%`, background: `${r.colour}1f`, borderLeft: `3px solid ${r.colour}` }} />
-      <span style={{ position: "relative", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
-        <span style={{ minWidth: 0 }}>
-          <span style={{ display: "block", fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: COLORS.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.label}</span>
-          {r.sub && <span style={{ display: "block", fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft }}>{r.sub}</span>}
-        </span>
-        <span style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
-          <span style={{ ...numeric, fontSize: 14, fontWeight: 600, color: COLORS.ink, textAlign: "right" }}>
-            {money(r.total)}
-            <span style={{ display: "block", fontFamily: FONT_BODY, fontWeight: 400, fontSize: 11.5, color: COLORS.inkSoft }}>{r.count} {words[r.count === 1 ? 0 : 1]}</span>
-          </span>
-          <span aria-hidden="true" style={{ fontSize: 16, color: COLORS.inkSoft, transform: open ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}>⌄</span>
-        </span>
+      <DonorFace name={r.label} photo={r.photo} size={44} />
+      <span className="ftm-who">
+        <b>{r.label}</b>
+        {r.sub && <small>{r.sub}</small>}
       </span>
+      <span className="ftm-amt">
+        <b>{money(r.total)}</b>
+        <small>{r.count} {words[r.count === 1 ? 0 : 1]}</small>
+      </span>
+      <span className="ftm-chev" aria-hidden="true" data-open={open ? "1" : undefined} />
+      {/* how this one compares with the biggest in the list */}
+      <span className="ftm-bar" aria-hidden="true"><i style={{ width: `${Math.max(3, (r.total / max) * 100)}%` }} /></span>
     </>
   );
 }
@@ -136,6 +136,7 @@ function DonorResultCard({ result, index, onSelectPolitician }) {
     [result]
   );
   const records = result.mpRows.length + result.partyRows.length - result.twice.size;
+  const [openAbout, aboutDialog] = useAbout();
   const [open, setOpen] = useState(true);
   const declared = useMemo(() => declaredAs(result.mpRows.filter((r) => inTotals(r) && !result.twice.has(r)), result.partyRows), [result]);
   // A donor whose only payments are a regular wage has no total to show.
@@ -153,7 +154,7 @@ function DonorResultCard({ result, index, onSelectPolitician }) {
         onClick={() => setOpen(!open)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(!open); } }}
         style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", cursor: "pointer" }}
       >
-        <span aria-hidden="true" style={{ flexShrink: 0, width: 52, height: 52, borderRadius: 16, display: "grid", placeItems: "center", background: `linear-gradient(145deg, ${COLORS.accent}, ${COLORS.accent}99)`, color: "#fff", fontFamily: FONT_DISPLAY, fontSize: 19, fontWeight: 700 }}>{initials(result.displayName)}</span>
+        <DonorFace name={result.displayName} status={result.partyRows[0]?.donor_status} size={56} />
         <div style={{ flex: "1 1 220px", minWidth: 0 }}>
           <h3 style={{ margin: 0, fontFamily: FONT_DISPLAY, fontSize: "clamp(19px, 2.6vw, 24px)", fontWeight: 700, color: COLORS.ink, lineHeight: 1.2, overflowWrap: "anywhere" }}>{result.displayName}</h3>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 8px", marginTop: 6 }}>
@@ -167,6 +168,20 @@ function DonorResultCard({ result, index, onSelectPolitician }) {
         </div>
         <span aria-hidden="true" style={{ fontSize: 20, color: COLORS.inkSoft, transform: open ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}>⌄</span>
       </div>
+
+      <button
+        type="button" className="ftm-about" aria-haspopup="dialog"
+        onClick={(e) => openAbout({
+          name: result.displayName,
+          kind: "donor",
+          status: result.partyRows[0]?.donor_status,
+          number: companyNumbers[0],
+          face: true,
+          register: [["In total", money(result.grandTotal)], ["Records", String(records)], ...(result.partyRows[0]?.donor_status ? [["Registered as", result.partyRows[0].donor_status]] : [])],
+        }, e.currentTarget)}
+      >
+        Who they are and what they do
+      </button>
 
       <div style={{ marginTop: 18 }}><SplitBar mp={result.mpTotal} party={result.partyTotal} both={result.bothTotal} /></div>
 
@@ -193,7 +208,7 @@ function DonorResultCard({ result, index, onSelectPolitician }) {
         {mpAgg.length > 0 && (
           <Recipients
             title="Declared by MPs" total={result.mpTotal} accent="#1E4FB8" words={["entry", "entries"]}
-            rows={mpAgg.map((m) => ({ key: m.politician.id, label: m.politician.name, sub: m.politician.party, colour: partyColour(m.politician.party_colour, COLORS.inkSoft), total: m.total, count: m.count, gifts: m.gifts, onClick: () => onSelectPolitician?.(m.politician) }))}
+            rows={mpAgg.map((m) => ({ key: m.politician.id, label: m.politician.name, photo: m.politician.thumbnail_url, sub: m.politician.party, colour: partyColour(m.politician.party_colour, COLORS.inkSoft), total: m.total, count: m.count, gifts: m.gifts, onClick: () => onSelectPolitician?.(m.politician) }))}
           />
         )}
         {partyAgg.length > 0 && (
@@ -208,6 +223,7 @@ function DonorResultCard({ result, index, onSelectPolitician }) {
       </motion.div>
       )}
       </AnimatePresence>
+      {aboutDialog}
     </motion.article>
   );
 }

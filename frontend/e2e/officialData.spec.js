@@ -148,7 +148,7 @@ test("a holding on a peer's profile opens a box about the company", async ({ pag
   const dialog = page.getByRole("dialog");
   await expect(dialog).toContainText("Unilever plc");
   await expect(dialog).toContainText("Its industry");
-  await expect(dialog).toContainText("not by an AI");
+  await expect(dialog).toContainText("written with AI help");
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await expect(name).toBeFocused();

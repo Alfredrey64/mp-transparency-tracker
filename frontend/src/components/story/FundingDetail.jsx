@@ -1,4 +1,6 @@
 /** @jsxImportSource react */
+import FlowIcon from "./FlowIcons";
+import "../../fundingroute.css";
 import { useId, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { useGo } from "./useGo";
@@ -13,24 +15,33 @@ import "../../fundingart.css";
 //   BarnettChain   the Barnett formula for one nation as a chain of multiplications
 //   DecisionLadder the bodies that decide, one after another: who runs each, what it decides, the money it controls, how it decides and who checks it
 
+// The route a pound takes, top to bottom: a numbered step for each pair of hands it passes through, a sentence saying what happens at that step, and a box for each body with what
+// it is. Coins run down the pipe from one step to the next.
 export function Cascade({ tiers, colour, label, note }) {
-  const [ref, go] = useGo(0.15);
+  const [ref, go] = useGo(0.05);
   return (
     <figure ref={ref} className="ffd ffd-cascade" data-go={go} style={{ "--cc": colour }} aria-label={label}>
-      <ol className="ffd-tiers">
+      <ol className="frt">
         {tiers.map((t, i) => (
-          <li key={t.label} style={{ "--i": i }}>
-            <span className="ffd-tier">{t.label}</span>
-            <div className="ffd-nodes">
-              {t.nodes.map((n) => (
-                <div key={n.name} className="ffd-node" style={{ flexGrow: n.w ?? 1 }}>
-                  <b>{n.name}</b>
-                  {n.figure && <strong>{n.figure}</strong>}
-                  {n.text && <span>{n.text}</span>}
-                </div>
-              ))}
+          <li key={t.label} className="frt-step" data-first={i === 0 ? "1" : undefined} data-last={i === tiers.length - 1 ? "1" : undefined}>
+            <span className="frt-rail" aria-hidden="true">
+              <b>{i + 1}</b>
+              {i < tiers.length - 1 && <span className="frt-pipe"><span><i /></span><span><i /></span><span><i /></span></span>}
+            </span>
+            <div className="frt-body">
+              <h3 className="frt-label">{t.label}</h3>
+              {t.about && <p className="frt-about">{t.about}</p>}
+              <div className="ffd-nodes" data-n={t.nodes.length}>
+                {t.nodes.map((n) => (
+                  <div key={n.name} className="ffd-node">
+                    <span className="frt-ico"><FlowIcon name={n.name} /></span>
+                    <b>{n.name}</b>
+                    {n.figure && <strong>{n.figure}</strong>}
+                    {n.text && <span>{n.text}</span>}
+                  </div>
+                ))}
+              </div>
             </div>
-            {i < tiers.length - 1 && <span className="ffd-fall" aria-hidden="true"><i /><i /><i /><i /><i /><i /></span>}
           </li>
         ))}
       </ol>

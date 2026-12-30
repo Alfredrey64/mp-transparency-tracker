@@ -1,0 +1,36 @@
+/* The route a pound takes (components/story/FundingDetail.jsx, Cascade): numbered steps joined by a pipe that coins run down, and a box for each body the money reaches. */
+.frt { list-style: none; margin: 0; padding: 0; }
+.frt-step { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 16px; }
+.frt-rail { display: flex; flex-direction: column; align-items: center; }
+.frt-rail > b { flex: none; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: var(--cc); color: #fff; font: 800 19px/19px "Public Sans", system-ui, sans-serif; font-variant-numeric: lining-nums; box-shadow: 0 0 0 5px color-mix(in srgb, var(--cc) 18%, transparent); }
+.frt-pipe { flex: 1; position: relative; width: 20px; margin: 9px 0 4px; border-radius: 99px; overflow: hidden; background: color-mix(in srgb, var(--cc) 13%, var(--c-paper-card)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--cc) 35%, transparent); }
+.frt-pipe > span { position: absolute; inset: 0; transform: translateY(-20px); opacity: 0; }
+.frt-pipe i { position: absolute; top: 0; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #FBE7A1 0 18%, #E7B94E 45%, #C48A1C 100%); box-shadow: inset 0 0 0 1.5px #8A5A12; }
+[data-go="1"] .frt .frt-pipe > span { opacity: 1; animation: frtFall 3s linear infinite; }
+[data-go="1"] .frt .frt-pipe > span:nth-child(2) { animation-delay: -1s; }
+[data-go="1"] .frt .frt-pipe > span:nth-child(3) { animation-delay: -2s; }
+@keyframes frtFall { from { transform: translateY(-20px); } to { transform: translateY(100%); } }
+.frt-body { min-width: 0; padding: 0 0 30px; }
+.frt-step[data-last] .frt-body { padding-bottom: 4px; }
+.frt-label { margin: 0; min-height: 46px; display: flex; align-items: center; font: 700 21px/1.2 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
+.frt-about { margin: 2px 0 14px; font: 400 14.5px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.ffd-nodes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 12px; }
+.ffd-node { min-width: 0; display: grid; grid-template-columns: 46px minmax(0, 1fr); column-gap: 13px; align-content: start; align-items: center; padding: 15px 16px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--cc) 24%, var(--c-hairline)); background: color-mix(in srgb, var(--cc) 6%, var(--c-paper-card)); }
+.frt-ico { grid-row: span 2; align-self: start; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: color-mix(in srgb, var(--cc) 86%, #0b1424); color: #fff; }
+.ffd-node b { grid-column: 2; min-height: 46px; display: flex; align-items: center; font: 700 15.5px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); overflow-wrap: anywhere; }
+.ffd-node strong { grid-column: 2; margin-top: 2px; font: 800 28px/1.1 "Figures", "Newsreader", Georgia, serif; color: color-mix(in srgb, var(--cc) 80%, var(--c-ink)); font-variant-numeric: lining-nums tabular-nums; }
+.ffd-node > span:not(.frt-ico) { grid-column: 1 / -1; margin-top: 10px; font: 400 13.5px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+/* where the money starts */
+.frt-step[data-first] .ffd-node { background: linear-gradient(150deg, color-mix(in srgb, var(--cc) 88%, #0b1424), color-mix(in srgb, var(--cc) 60%, #0b1424)); border-color: transparent; }
+.frt-step[data-first] .ffd-node :is(b, strong), .frt-step[data-first] .ffd-node > span:not(.frt-ico) { color: #fff; }
+.frt-step[data-first] .frt-ico { background: rgba(255, 255, 255, 0.18); }
+.ffd-nodes[data-n="1"] .ffd-node strong { font-size: 34px; }
+[data-theme="dark"] .ffd-node strong { color: color-mix(in srgb, var(--cc) 45%, var(--c-ink)); }
+[data-calm] .frt .frt-pipe > span { animation: none; opacity: 0; }
+@media (max-width: 560px) {
+  .frt-step { grid-template-columns: 34px minmax(0, 1fr); column-gap: 10px; }
+  .frt-rail > b { width: 32px; height: 32px; font: 800 14px/14px "Public Sans", system-ui, sans-serif; box-shadow: 0 0 0 3px color-mix(in srgb, var(--cc) 18%, transparent); }
+  .frt-label { min-height: 32px; font-size: 18px; }
+  .frt-about { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .frt .frt-pipe > span { animation: none !important; opacity: 0; } }

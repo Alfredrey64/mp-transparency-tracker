@@ -10,7 +10,7 @@ import REG from "../../data/firsRegister.json";
 
 // Every rule on this page is from the Home Office's own GOV.UK pages, read in full on 12 November 2026: the launch and "fully into effect" announcements, the collection page and the
 // "registration and public register" guidance (chapters 2 to 8). The count of entries on the public register is from the register's own search page on the same day
-// (frontend/src/data/firsRegister.json, copied by hand because the register cannot be read by a script). No office-holder or registrant is named.
+// (frontend/src/data/firsRegister.json, copied by hand because the register refuses scripts). The only registrants named are the examples in that file, each linked to its own entry. No office-holder is named.
 
 const asOf = new Date(`${REG.checked}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 

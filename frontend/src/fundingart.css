@@ -310,22 +310,9 @@
 .ffd-switch button[aria-pressed="true"] { background: var(--tc, var(--cc)); border-color: var(--tc, var(--cc)); color: #fff; }
 .ffd-switch button:focus-visible, .ffd input:focus-visible { outline: 3px solid var(--c-brand); outline-offset: 2px; }
 
-.ffd-tiers { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-.ffd-tiers > li { display: grid; justify-items: center; gap: 8px; animation: mfIn 0.5s var(--ease-out) both; animation-delay: calc(var(--i) * 120ms); }
-.ffd-tier { padding: 2px 12px; border-radius: 999px; background: color-mix(in srgb, var(--cc) 14%, transparent); color: color-mix(in srgb, var(--cc) 75%, var(--c-ink)); font: 800 12px/1.6 "Public Sans", system-ui, sans-serif; }
-.ffd-nodes { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; }
-.ffd-node { flex: 1 1 150px; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 12px 14px; text-align: center; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--cc) 30%, var(--c-hairline)); border-top: 4px solid var(--cc); background: color-mix(in srgb, var(--cc) 5%, var(--c-paper-card)); }
-.ffd-node b { font: 700 15.5px/1.25 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); }
-.ffd-node strong { font: 800 24px/1 "Figures", "Newsreader", Georgia, serif; color: var(--cc); font-variant-numeric: lining-nums tabular-nums; }
-.ffd-node span { font: 400 13px/1.45 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 /* Coins that look like money: a gold disc with a rim, a shine and a pound sign. They fall in a scatter, each at its own place, speed and turn. */
-.ffd-fall { position: relative; display: block; width: 100%; height: 58px; overflow: hidden; }
-.ffd-fall i, .ffd-lad-pipe i, .ffd-lad-coins i { position: absolute; top: 0; width: 15px; height: 15px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #FBE7A1 0 18%, #E7B94E 45%, #C48A1C 100%); box-shadow: inset 0 0 0 1.5px #8A5A12, 0 1px 2px rgba(60, 40, 5, 0.3); opacity: 0; }
-.ffd-fall i::after, .ffd-lad-pipe i::after, .ffd-lad-coins i::after { content: "£"; position: absolute; inset: 0; display: grid; place-items: center; font: 800 9px/1 "Public Sans", system-ui, sans-serif; color: #6B430A; }
-.ffd-fall i { left: calc(50% + var(--x) * 1px - 7.5px); }
-.ffd-fall i:nth-child(1) { --x: -78; --d: 0s; --t: 1.9s; --r: -14deg; } .ffd-fall i:nth-child(2) { --x: -44; --d: 0.8s; --t: 1.6s; --r: 18deg; } .ffd-fall i:nth-child(3) { --x: -12; --d: 0.3s; --t: 2.1s; --r: -20deg; }
-.ffd-fall i:nth-child(4) { --x: 20; --d: 1.2s; --t: 1.7s; --r: 12deg; } .ffd-fall i:nth-child(5) { --x: 52; --d: 0.5s; --t: 2s; --r: -16deg; } .ffd-fall i:nth-child(6) { --x: 84; --d: 1s; --t: 1.8s; --r: 20deg; }
-.ffd[data-go="1"] .ffd-fall i { animation: ffdDrop var(--t, 1.8s) linear var(--d, 0s) infinite; }
+.ffd-lad-pipe i, .ffd-lad-coins i { position: absolute; top: 0; width: 15px; height: 15px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #FBE7A1 0 18%, #E7B94E 45%, #C48A1C 100%); box-shadow: inset 0 0 0 1.5px #8A5A12, 0 1px 2px rgba(60, 40, 5, 0.3); opacity: 0; }
+.ffd-lad-pipe i::after, .ffd-lad-coins i::after { content: "£"; position: absolute; inset: 0; display: grid; place-items: center; font: 800 9px/1 "Public Sans", system-ui, sans-serif; color: #6B430A; }
 @keyframes ffdDrop { 0% { transform: translateY(2px) rotate(0); opacity: 0; } 28% { opacity: 1; } 68% { opacity: 1; } 100% { transform: translateY(40px) rotate(var(--r, 40deg)); opacity: 0; } }
 
 .ffd-town-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
@@ -367,7 +354,7 @@
 .ffd-chip-out { background: var(--cc); border-color: var(--cc); } .ffd-chip-out b, .ffd-chip-out span { color: #fff; }
 .ffd[data-go="1"] .ffd-chip-out { animation: ffdGlow 2.4s ease-in-out infinite; } @keyframes ffdGlow { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--cc) 22%, transparent); } }
 .ffc[data-dense] .ffc-cols { gap: 3px; } .ffc[data-dense] .ffc-col b { font-size: clamp(9px, 2.3vw, 15px); } .ffc[data-dense] .ffc-col small { font-size: clamp(9px, 2.2vw, 12.5px); }
-@media (prefers-reduced-motion: reduce) { .ffd-tiers > li, .ffd-chain-row li, .ffd-fall i, .ffd-chip-out { animation: none !important; } .ffd-fall i { opacity: 1; position: static; } .ffd-people i, .ffd-town-bar i, .ffd-school-bar i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ffd-chain-row li, .ffd-chip-out { animation: none !important; } .ffd-people i, .ffd-town-bar i, .ffd-school-bar i { transition: none; } }
 .ffc-limit[data-fixed] .ffc-meter-core { background: color-mix(in srgb, var(--cc) 18%, var(--c-paper-card)); border-bottom-color: var(--cc); }
 .ffc-limit[data-fixed] .ffc-meter-soc { background: color-mix(in srgb, #D6362F 16%, var(--c-paper-card)); border-bottom-color: #D6362F; }
 
@@ -504,8 +491,7 @@
 [data-theme="dark"] .ffl-fig { color: color-mix(in srgb, var(--rc) 55%, var(--c-ink)); }
 [data-theme="dark"] .ffl-who { color: color-mix(in srgb, var(--rc) 50%, var(--c-ink)); }
 [data-theme="dark"] .ffl-bar-name { color: color-mix(in srgb, var(--tc) 50%, var(--c-ink)); }
-[data-theme="dark"] .ffd-tier { color: color-mix(in srgb, var(--cc) 50%, var(--c-ink)); }
-[data-theme="dark"] .ffd-node strong, [data-theme="dark"] .ffd-town-fig, [data-theme="dark"] .ffd-chip:not(.ffd-chip-out) b { color: color-mix(in srgb, var(--cc) 55%, var(--c-ink)); }
+[data-theme="dark"] .ffd-town-fig, [data-theme="dark"] .ffd-chip:not(.ffd-chip-out) b { color: color-mix(in srgb, var(--cc) 55%, var(--c-ink)); }
 
 /* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
 :where([data-theme="dark"]) .ffl-need b { color: color-mix(in srgb, var(--tc) 34%, var(--c-ink)); }

@@ -53,7 +53,13 @@ async function idsFromDatabase() {
   for (const id of ministerIds()) { ids.add(id); mps.add(id); }
   // So are the members who declare shares or investments, peers among them: their faces are the dots of the picture on that page.
   for (const id of shareholderIds()) { ids.add(id); mps.add(id); }
+  // Former members and peers named on the ministers' pages (fetch-member-faces.js).
+  for (const id of namedIds()) { ids.add(id); mps.add(id); }
   return { ids: [...ids], mps };
+}
+
+function namedIds() {
+  try { return Object.values(JSON.parse(fs.readFileSync("frontend/src/data/memberFaces.json", "utf8"))).map((f) => String(f.id)); } catch { return []; }
 }
 
 const HOLDINGS = "frontend/src/data/shareholdings.json";

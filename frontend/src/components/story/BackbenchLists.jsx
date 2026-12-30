@@ -73,7 +73,7 @@ function WhoFact({ label, name, sub, colour, found }) {
     <div className="bbx-person">
       <dt>{label}</dt>
       <dd className="bbx-who">
-        {f ? <button type="button" className="bbx-who-btn" onClick={() => navigate(`#/mp/${f.id}`)} aria-label={`${name}${sub ? `, ${sub}` : ""}. Open their profile.`}>{inner}</button> : inner}
+        {f?.id ? <button type="button" className="bbx-who-btn" onClick={() => navigate(`#/mp/${f.id}`)} aria-label={`${name}${sub ? `, ${sub}` : ""}. Open their profile.`}>{inner}</button> : inner}
       </dd>
     </div>
   );

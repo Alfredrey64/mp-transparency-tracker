@@ -17,7 +17,7 @@
 .gr-marks { display: flex; justify-content: space-between; font: 600 12px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .gr-marks i { font-style: normal; }
 /* the track: three checks in a row, the parcel travelling along the top of them */
-.gr-trip, .gr-wait { min-height: 278px; }
+.gr-trip, .gr-wait { min-height: 290px; }
 .gr-trip { margin-top: 18px; }
 .gr-wait { margin-top: 18px; }
 .gr-track { position: relative; padding: 76px 0 12px; border-radius: 18px; background: #16243a; color: #fff; overflow: hidden; }
@@ -33,14 +33,14 @@
 .gr-gate em { font: 800 17px "Public Sans", system-ui, sans-serif; font-style: normal; }
 .gr-track li[data-said="yes"] .gr-gate { background: #1F7A6E; border-color: #7fd8c6; transform: scale(1.12); }
 .gr-track li[data-said="no"] .gr-gate { background: #9A3F55; border-color: #ffb3c4; transform: scale(1.12); }
-.gr-track b { font: 700 16px/1.3 "Figures", "Newsreader", Georgia, serif; }
+.gr-track li > b { margin-top: 11px; font: 700 16px/1.3 "Figures", "Newsreader", Georgia, serif; }
 .gr-track small { font: 500 12px/1.4 "Public Sans", system-ui, sans-serif; color: #c2cde4; }
 .gr-ends { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
 .gr-ends li { --e: #5b6577; display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 66px; padding: 8px; text-align: center; border-radius: 14px; background: var(--c-paper); border: 2px dashed var(--c-hairline); transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1), background-color 0.3s ease, color 0.3s ease; }
 .gr-ends li[data-end="back"] { --e: #9A3F55; }
 .gr-ends li[data-end="kept"] { --e: #2C5F9E; }
 .gr-ends li[data-end="published"] { --e: #1F7A6E; }
-.gr-ends li[data-on] { color: #fff; background: var(--e); border: 2px solid var(--e); transform: translateY(-4px); box-shadow: 0 12px 22px -14px var(--e); }
+.gr-ends li[data-on] { color: #fff; background: var(--e); border: 2px solid var(--e); transform: translateY(-4px); box-shadow: 0 0 0 4px color-mix(in srgb, var(--e) 24%, transparent); }
 .gr-ends b { font: 700 15px/1.25 "Figures", "Newsreader", Georgia, serif; }
 .gr-ends small { font: 500 11.5px/1.35 "Public Sans", system-ui, sans-serif; opacity: 0.9; }
 .gr-say { margin: 14px 0 0; min-height: 3.2em; text-align: center; font: 500 15.5px/1.6 "Public Sans", system-ui, sans-serif; }
@@ -118,14 +118,15 @@
 /* the three ways back */
 .gr-back { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; color: var(--c-ink); }
 .gr-back li { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 14px 14px 16px; text-align: center; border-radius: 18px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-top: 5px solid #9a3f55; box-shadow: var(--shadow-1); }
-.gr-back svg { width: 100%; max-width: 280px; height: auto; border-radius: 12px; background: color-mix(in srgb, #9a3f55 7%, var(--c-paper)); }
+.gr-back svg { width: 100%; max-width: 320px; height: auto; border-radius: 14px; }
 .gr-back em { padding: 2px 11px; border-radius: 999px; font: 700 12px "Public Sans", system-ui, sans-serif; font-style: normal; background: color-mix(in srgb, #9a3f55 14%, var(--c-paper-card)); }
 .gr-back b { font: 700 17px/1.3 "Figures", "Newsreader", Georgia, serif; }
 .gr-back p { margin: 0; font: 400 14px/1.6 "Public Sans", system-ui, sans-serif; }
-.gr-way { fill: none; stroke: #9a3f55; stroke-width: 2.5; stroke-dasharray: 6 7; stroke-linecap: round; }
-.gr-gift { transform: translate(122px, 50px); }
-.gr-back[data-go="1"] .gr-gift { animation: grBack 3.4s cubic-bezier(0.45, 0, 0.3, 1) calc(var(--i) * 0.4s) infinite both; }
-@keyframes grBack { 0% { opacity: 0; transform: translate(182px, 50px); } 12% { opacity: 1; } 70% { opacity: 1; transform: translate(76px, 50px); } 85%, 100% { opacity: 0; transform: translate(60px, 50px); } }
+.gr-way { fill: none; stroke: #9a3f55; stroke-width: 2.6; stroke-dasharray: 2 8; stroke-linecap: round; }
+.gr-gift { transform: translate(150px, 40px); }
+.gr-back[data-go="1"] .gr-gift { animation: grBack 3.6s cubic-bezier(0.45, 0, 0.35, 1) calc(var(--i) * 0.45s) infinite both; }
+/* the parcel follows the arc from the party's door to whoever gets it */
+@keyframes grBack { 0% { opacity: 0; transform: translate(212px, 70px); } 9% { opacity: 1; transform: translate(203px, 60px); } 24% { transform: translate(182px, 46px); } 40% { transform: translate(150px, 39px); } 56% { transform: translate(128px, 45px); } 70% { opacity: 1; transform: translate(108px, 58px); } 80%, 100% { opacity: 0; transform: translate(96px, 72px); } }
 @media (max-width: 760px) {
   .gr-back { grid-template-columns: minmax(0, 1fr); }
   .gr-clock ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px; }
@@ -138,10 +139,10 @@
 @media (max-width: 620px) {
   .gr-clock ol { grid-template-columns: minmax(0, 1fr); }
   .gr-pick fieldset > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gr-track b { font-size: 13px; }
+  .gr-track li > b { font-size: 13px; }
   .gr-track small { display: none; }
   .gr-track li { padding-inline: 4px; }
-  .gr-trip, .gr-wait { min-height: 358px; }
+  .gr-trip, .gr-wait { min-height: 368px; }
   .gr-say { min-height: 8em; }
   .gr-ends { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gr-figs, .gr-report { grid-template-columns: minmax(0, 1fr); }

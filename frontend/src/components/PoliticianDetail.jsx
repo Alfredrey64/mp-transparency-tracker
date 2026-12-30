@@ -42,6 +42,7 @@ import { navigate } from "../lib/route";
 import MpWaiting from "./MpWaiting";
 import { useReadyOnce } from "../lib/useReadyOnce";
 import { useBenchmarks } from "../lib/useBenchmarks";
+import SeatMap from "./SeatMap";
 import "../mppage.css";
 
 const DETAIL_TABS = [
@@ -233,6 +234,7 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
               )}
             </div>
           </div>
+          <SeatMap constituency={politician.constituency} colour={color} />
         </div>
       </HeroBand>
 

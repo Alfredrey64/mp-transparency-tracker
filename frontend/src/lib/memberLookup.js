@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../supabaseClient";
+import former from "../data/memberFaces.json";
+import { plainName, TITLE } from "./plainName";
 
 // Several pages name an MP the way a Parliament list does ("Rosena Allin-Khan MP", "Neil Shastri-Hurst") while the MPs table keeps the title with the name ("Dr Rosena Allin-Khan"). Looking a
 // name up exactly misses those, so the two are compared with titles and a trailing "MP" taken off. A name that matches nobody, or more than one person, is left unmatched: a wrong
-// guess would send a reader to the wrong profile, and an unmatched name simply keeps its initials and no link.
-const TITLE = /^((rt\.? hon\.?|right hon\.?|dr\.?|sir|dame|mr\.?|mrs\.?|ms\.?|miss|prof\.?|professor|rev\.?|reverend)\s+)+/i;
-export const plainName = (n) => String(n ?? "").replace(/\s+MP$/i, "").replace(TITLE, "").replace(/\s+/g, " ").trim().toLowerCase();
+// guess would send a reader to the wrong profile, and an unmatched name simply keeps its initials and no link. Someone no longer in the Commons, or in the Lords, has no profile page here
+// but still has a face: data/memberFaces.json (fetch-member-faces.js) gives their member id, and they come back with a photo and no id.
+export { plainName };
 const orSafe = (t) => String(t).replace(/[,()"\\*%_]/g, " ").replace(/\s+/g, " ").trim();
 
 const seen = new Map(); // plain name -> { id, name, colour, photo } or null once looked up
@@ -24,7 +26,9 @@ export async function findMps(names) {
     }
     for (const n of todo) {
       const rows = byPlain.get(n) ?? [];
-      seen.set(n, rows.length === 1 ? { id: rows[0].id, name: rows[0].name, colour: rows[0].party_colour, photo: rows[0].thumbnail_url } : null);
+      const face = former[n];
+      seen.set(n, rows.length === 1 ? { id: rows[0].id, name: rows[0].name, colour: rows[0].party_colour, photo: rows[0].thumbnail_url }
+        : rows.length === 0 && face ? { id: null, colour: face.colour, photo: `https://members-api.parliament.uk/api/Members/${face.id}/Thumbnail` } : null);
     }
   }
   const out = {};

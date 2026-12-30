@@ -13,7 +13,14 @@ export default function PageLead({ colour = "#E8741A", figure, facts = [], steps
     <div className="pl" style={{ "--pc": colour }}>
       <section className="pl-card" aria-label={label}>
         <div className="pl-main">
-          <span className="pl-rings" aria-hidden="true"><i /><i /><i /></span>
+          <svg className="pl-coins" viewBox="0 0 126 104" aria-hidden="true">
+            {[[8, 4], [46, 7], [84, 10]].map(([x, n], s) => Array.from({ length: n }, (_, k) => (
+              <g key={`${s}-${k}`} style={{ "--i": s * 3 + k }}>
+                <path d={`M${x} ${104 - 9 * (k + 1)}v7a17 5 0 0 0 34 0v-7z`} fill="#b9831f" />
+                <ellipse cx={x + 17} cy={104 - 9 * (k + 1)} rx="17" ry="5" fill="#f2cd6b" stroke="#c9972f" strokeWidth="1" />
+              </g>
+            )))}
+          </svg>
           <b className="pl-fig"><CountValue>{String(figure.value)}</CountValue></b>
           <span className="pl-label">{figure.label}</span>
           {figure.sub && <small className="pl-sub">{figure.sub}</small>}

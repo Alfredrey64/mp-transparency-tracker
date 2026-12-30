@@ -1,0 +1,11 @@
+/* The picture beside a donor or recipient (components/DonorFace.jsx). Marks and flags sit whole on white; photos fill a circle. */
+.df { position: relative; flex: none; display: grid; place-items: center; width: var(--df); height: var(--df); border-radius: 30%; background: #fff; box-shadow: 0 0 0 1px rgba(16, 24, 43, 0.14), 0 2px 6px rgba(16, 24, 43, 0.1); }
+.df[data-round] { border-radius: 50%; }
+.df > img { display: block; width: 100%; height: 100%; border-radius: inherit; }
+.df[data-kind="logo"] > img { object-fit: contain; box-sizing: border-box; padding: 9%; }
+.df[data-kind="flag"] > img { object-fit: contain; box-sizing: border-box; padding: 12% 8%; }
+.df[data-kind="photo"] > img { object-fit: cover; object-position: 50% 18%; }
+.df[data-kind="none"] { background: color-mix(in srgb, var(--c-ink, #1B2438) 7%, var(--c-paper-card, #fff)); }
+.df > em { font: 800 calc(var(--df) * 0.32) / 1 "Public Sans", system-ui, sans-serif; font-style: normal; letter-spacing: 0.01em; color: var(--c-ink, #1B2438); }
+/* the place in the list: a round badge with the figure in its middle */
+.df > i { position: absolute; right: -6px; bottom: -5px; display: flex; align-items: center; justify-content: center; min-width: 21px; height: 21px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #0F1A33; border: 2px solid var(--c-paper-card, #fff); font: 800 11px/11px "Public Sans", system-ui, sans-serif; font-style: normal; font-variant-numeric: lining-nums tabular-nums; color: #fff; }

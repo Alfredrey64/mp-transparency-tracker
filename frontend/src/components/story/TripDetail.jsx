@@ -21,7 +21,7 @@ function Person({ name, department, found }) {
         {hit?.photo && !bad ? <FaceImg src={portraitUrl(hit.photo)} size={56} loading="lazy" onError={() => setBad(true)} /> : initialsOf(name)}
       </span>
       <span>
-        <b>{hit ? <a href={`#/mp/${hit.id}`}>{name}</a> : name}</b>
+        <b>{hit?.id ? <a href={`#/mp/${hit.id}`}>{name}</a> : name}</b>
         <small>{shortDepartment(department)}</small>
       </span>
     </li>

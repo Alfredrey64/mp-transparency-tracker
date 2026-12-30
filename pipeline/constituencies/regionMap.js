@@ -116,6 +116,8 @@ export function buildRegionMap({ regions, countries, year }) {
     width: Math.ceil((maxX - minX) * SCALE + PAD * 2),
     height: Math.ceil((maxY - minY) * SCALE + PAD * 2),
     kmPerUnit: Number((KM_PER_DEGREE_LAT / SCALE).toFixed(3)),
+    // Where the flat map starts, so that other points can be placed on it.
+    frame: { minX: Number(minX.toFixed(5)), minY: Number(minY.toFixed(5)) },
     regions: shapes.map((r) => {
       const rings = r.rings.map((ring) => ring.map(to));
       const d = rings.map((ring) => `M${ring.map((p) => p.join(" ")).join("L")}Z`).join("");
@@ -133,4 +135,20 @@ export function buildRegionMap({ regions, countries, year }) {
       return { key: r.key, code: r.code, name: r.name, d, cx: Number((cx / (6 * area)).toFixed(1)), cy: Number((cy / (6 * area)).toFixed(1)) };
     }),
   };
+}
+
+// A constituency's name as both the site and ONS would write it: small letters, no accents, "and" for "&", letters only.
+export { placeKey } from "../../frontend/src/lib/placeKey.js";
+
+/** The centre of each constituency, placed on the same flat map as the outlines: { placeKey(name): [x, y] }. */
+export function buildPlaces(map, rows, keyOf) {
+  if (rows.length !== 650) throw new Error(`Expected 650 constituencies, got ${rows.length}`);
+  const { minX, minY } = map.frame;
+  const places = {};
+  for (const { name, lat, lon } of rows) {
+    if (!name || !Number.isFinite(lat) || !Number.isFinite(lon)) throw new Error(`No centre for ${name}`);
+    const [x, y] = project([lon, lat]);
+    places[keyOf(name)] = [Number(((x - minX) * SCALE + PAD).toFixed(1)), Number(((y - minY) * SCALE + PAD).toFixed(1))];
+  }
+  return places;
 }

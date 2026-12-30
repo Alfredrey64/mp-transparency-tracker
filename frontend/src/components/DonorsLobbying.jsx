@@ -26,12 +26,15 @@ import { fetchAllRows } from "../lib/supabasePagination";
 import { LoadFailedNote } from "./LoadFailedNote";
 import Loading from "./Loading";
 import { usePhone } from "../lib/usePhone";
+import DonorFace from "./DonorFace";
+import { useAbout } from "./useAbout";
 
 const UNTAGGED_COLOR = COLORS.inkSoft;
 const UNTAGGED_LABEL = "Individuals and unclassified donors";
 
 export default function DonorsLobbying() {
   const phone = usePhone();
+  const [openAbout, aboutDialog] = useAbout();
   const [rows, setRows] = useState(null);
   const [failed, setFailed] = useState(false);
   const [expandedDonor, setExpandedDonor] = useState(null);
@@ -280,6 +283,7 @@ export default function DonorsLobbying() {
               return (
                 <li key={d.key} style={{ "--sc": industryOf(d.tag) ? sectorColor(d.tag.sector) : UNTAGGED_COLOR }}>
                   <button type="button" className="pf-gift" aria-expanded={isOpen} title={labelSource(d.tag)} onClick={() => withScrollPreserved(() => setExpandedDonor(isOpen ? null : d.key))}>
+                    <DonorFace name={d.name} size={42} />
                     <span>
                       <b>{d.name}</b>
                       <small>
@@ -294,6 +298,13 @@ export default function DonorsLobbying() {
                     {isOpen && (
                       <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.2 }} style={{ overflow: "hidden" }}>
                         {phone && <p className="pf-gift-src">{labelSource(d.tag)}</p>}
+                        <button type="button" className="pf-gift-who" aria-haspopup="dialog" onClick={(e) => openAbout({
+                          name: d.name,
+                          kind: "donor",
+                          face: true,
+                          register: [["Declared by MPs", `£${Math.round(d.total).toLocaleString()} in total`], ["Went to", `${d.mpCount} MP${d.mpCount === 1 ? "" : "s"}`]],
+                          more: [{ text: "Trace everything this donor has declared", href: `#/followTheMoney/${encodeURIComponent(d.name)}` }],
+                        }, e.currentTarget)}>Who they are and what they do</button>
                         <ul className="pf-gift-to">
                           {d.recipients.map((r, ri) => (
                             <li key={ri} style={{ "--pc": r.partyColor }}>
@@ -435,6 +446,7 @@ export default function DonorsLobbying() {
         often it's brought up to date.
       </div>
       </div>
+      {aboutDialog}
     </div>
   );
 }

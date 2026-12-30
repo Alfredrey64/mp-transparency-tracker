@@ -41,8 +41,8 @@ export function groupDonors(interestRows, donationRows) {
 // Both registers, for rows whose donor name matches.
 async function searchRegisters(filter) {
   const [interests, donations] = await Promise.all([
-    filter(supabase.from("financial_interests").select("donor_name, value_amount, date_registered, category, source_url, politicians(id, name, party, party_colour, constituency)").not("value_amount", "is", null)).limit(1000),
-    filter(supabase.from("party_donations").select("id, donor_name, value, party_name, company_registration_number, accepted_date, donation_type").not("value", "is", null)).limit(1000),
+    filter(supabase.from("financial_interests").select("donor_name, value_amount, date_registered, category, source_url, politicians(id, name, party, party_colour, constituency, thumbnail_url)").not("value_amount", "is", null)).limit(1000),
+    filter(supabase.from("party_donations").select("id, donor_name, donor_status, value, party_name, company_registration_number, accepted_date, donation_type").not("value", "is", null)).limit(1000),
   ]);
   if (interests.error || donations.error) throw new Error("search failed");
   return { interests: interests.data ?? [], donations: listedDonations(donations.data) };

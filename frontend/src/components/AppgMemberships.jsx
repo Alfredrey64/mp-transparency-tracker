@@ -90,7 +90,7 @@ function MemberList({ members, found }) {
         );
         return (
           <li key={m.name} style={{ "--pc": colour }}>
-            {f ? (
+            {f?.id ? (
               <button type="button" className="ap-person" onClick={() => navigate(f.peer ? `#/lords/${f.id}` : `#/mp/${f.id}`)} aria-label={`${m.name}, ${m.role}, ${m.party}. Open their profile.`}>{body}</button>
             ) : <div className="ap-person">{body}</div>}
           </li>

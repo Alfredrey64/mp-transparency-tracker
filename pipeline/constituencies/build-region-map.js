@@ -10,7 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchRetry } from "../shared/httpFetch.js";
-import { buildRegionMap } from "./regionMap.js";
+import { buildRegionMap, buildPlaces, placeKey } from "./regionMap.js";
 
 const SERVICES = "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services";
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "frontend", "src", "data", "regionMap.json");
@@ -49,4 +49,11 @@ async function newestOutlines() {
 
 const out = buildRegionMap(await newestOutlines());
 fs.writeFileSync(OUT, `${JSON.stringify(out)}\n`);
+// The centre of every constituency, for the small map on each MP's page.
+const answer = await fetchRetry(`${SERVICES}/Westminster_Parliamentary_Constituencies_July_2024_Boundaries_UK_BUC/FeatureServer/0/query?where=1%3D1&outFields=PCON24NM,LAT,LONG&returnGeometry=false&f=json`);
+const centres = await answer.json();
+if (centres.error) throw new Error(centres.error.message);
+const places = buildPlaces(out, centres.features.map((f) => ({ name: f.attributes.PCON24NM, lat: f.attributes.LAT, lon: f.attributes.LONG })), placeKey);
+fs.writeFileSync(path.join(path.dirname(OUT), "constituencyPlaces.json"), `${JSON.stringify(places)}\n`);
+console.log(`Saved ${Object.keys(places).length} constituency centres.`);
 console.log(`Saved ${out.regions.length} regions, ${out.width}x${out.height}, ${(JSON.stringify(out).length / 1024).toFixed(1)} KB. ${out.attribution}`);

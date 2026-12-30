@@ -179,10 +179,70 @@ export function ThirtyDays() {
 
 /* ---- Where a gift that cannot be kept goes --------------------------------------------------------------------------------------------------- */
 
-const Person = () => <g><circle cx="34" cy="38" r="11" fill="#f1c7a2" /><path d="M14 78c0-30 40-30 40 0z" fill="#2C5F9E" /></g>;
-const Bank = () => <g><path d="M10 40L34 24l24 16z" fill="#d9d3c2" /><path d="M16 42h6v30h-6zM31 42h6v30h-6zM46 42h6v30h-6z" fill="#8a94a6" /><rect x="10" y="72" width="48" height="6" rx="2" fill="#8a94a6" /></g>;
-const Treasury = () => <g><rect x="10" y="30" width="48" height="48" rx="5" fill="#5E4B8B" /><circle cx="34" cy="54" r="13" fill="#e9bd52" /><text x="34" y="60" style={{ font: '800 17px "Figures", sans-serif', textAnchor: "middle" }} fill="#4a3305">£</text><rect x="6" y="78" width="56" height="5" rx="2" fill="#3f3360" /></g>;
-const Office = () => <g><rect x="182" y="34" width="44" height="44" rx="4" fill="#9a3f55" />{[190, 208].map((x) => [42, 56].map((y) => <rect key={`${x}-${y}`} x={x} y={y} width="10" height="9" rx="1.5" fill="#ffe2a0" />))}<rect x="178" y="78" width="52" height="5" rx="2" fill="#6d2b3c" /></g>;
+// One small street scene for each way back. Flat shapes only: Safari draws SVG filters at low resolution.
+const Ground = () => (
+  <g>
+    <rect width="280" height="128" fill="#f6eef0" />
+    <circle cx="46" cy="66" r="50" fill="#efe2e5" />
+    <circle cx="234" cy="66" r="50" fill="#efe2e5" />
+    <rect y="108" width="280" height="20" fill="#e6d6da" />
+    <path d="M0 108h280" stroke="#cfb7bd" strokeWidth="1.4" />
+  </g>
+);
+// The party's office: rosette over the door, flag on the roof.
+const Office = () => (
+  <g>
+    <path d="M236 40V18" stroke="#5a2432" strokeWidth="2" strokeLinecap="round" />
+    <path d="M237 19c8-4 11 4 20 0v13c-9 4-12-4-20 0z" fill="#c9566f" />
+    <rect x="208" y="40" width="56" height="68" rx="3" fill="#9a3f55" />
+    <rect x="204" y="38" width="64" height="7" rx="2" fill="#6d2b3c" />
+    {[217, 247].map((x) => [52, 70].map((y) => (
+      <g key={`${x}-${y}`}><rect x={x - 3} y={y} width="13" height="12" rx="2" fill="#ffe2a0" /><path d={`M${x + 3.5} ${y}v12M${x - 3} ${y + 6}h13`} stroke="#c99a4a" strokeWidth="1" /></g>
+    )))}
+    <path d="M227 108V93a9 9 0 0 1 18 0v15z" fill="#4c1d2a" />
+    <circle cx="241" cy="99" r="1.5" fill="#e9bd52" />
+    <circle cx="236" cy="63" r="6.5" fill="#fff" /><circle cx="236" cy="63" r="3" fill="#9a3f55" />
+    <path d="M233 68l-3 9 5-3 3 4 1-9z" fill="#fff" />
+  </g>
+);
+const Person = () => (
+  <g>
+    <ellipse cx="46" cy="109" rx="30" ry="4" fill="#cfb7bd" />
+    <path d="M22 108V92c0-15 11-22 24-22s24 7 24 22v16z" fill="#2C5F9E" />
+    <path d="M38 71l8 13 8-13z" fill="#fff" />
+    <path d="M46 80l-3 4 3 18 3-18z" fill="#1d416f" />
+    <rect x="40" y="62" width="12" height="11" rx="5" fill="#e3ac84" />
+    <circle cx="46" cy="50" r="16" fill="#f1c7a2" />
+    <path d="M29 50c-2-24 36-24 34-1-3-9-10-7-18-10-5 5-13 4-16 11z" fill="#4a3325" />
+    <circle cx="40.5" cy="52" r="1.7" fill="#3a2a20" /><circle cx="51.5" cy="52" r="1.7" fill="#3a2a20" />
+    <path d="M41 59q5 3.500 10 0" fill="none" stroke="#a0603f" strokeWidth="1.6" strokeLinecap="round" />
+    <path d="M28 106V93M64 106V93" stroke="#1d416f" strokeWidth="1.6" />
+  </g>
+);
+const Bank = () => (
+  <g>
+    <ellipse cx="46" cy="109" rx="40" ry="4" fill="#cfb7bd" />
+    <path d="M8 56L46 34l38 22z" fill="#f3eee2" stroke="#8a94a6" strokeWidth="2" strokeLinejoin="round" />
+    <circle cx="46" cy="48" r="6" fill="#e9bd52" /><circle cx="46" cy="48" r="3" fill="none" stroke="#a9701f" strokeWidth="1.2" />
+    <rect x="10" y="56" width="72" height="7" fill="#8a94a6" />
+    {[17, 32, 54, 69].map((x) => <g key={x}><rect x={x} y="63" width="7" height="36" fill="#d9d3c2" /><path d={`M${x + 2.5} 65v32M${x + 4.6} 65v32`} stroke="#b9b09a" strokeWidth="0.9" /></g>)}
+    <path d="M40 99V82a6 6 0 0 1 12 0v17z" fill="#47556b" />
+    <rect x="8" y="99" width="76" height="5" fill="#8a94a6" /><rect x="4" y="104" width="84" height="5" rx="1.5" fill="#6f7a8d" />
+  </g>
+);
+const Treasury = () => (
+  <g>
+    <ellipse cx="46" cy="109" rx="38" ry="4" fill="#cfb7bd" />
+    <path d="M14 108V46a32 20 0 0 1 64 0v62z" fill="#5E4B8B" />
+    <path d="M14 46a32 20 0 0 1 64 0z" fill="#4a3a70" />
+    <path d="M46 26V16" stroke="#3f3360" strokeWidth="2" /><circle cx="46" cy="14" r="3" fill="#e9bd52" />
+    <circle cx="46" cy="66" r="19" fill="#e9bd52" stroke="#a9701f" strokeWidth="2.400" />
+    <circle cx="46" cy="66" r="13.500" fill="none" stroke="#fbe3a0" strokeWidth="1.400" />
+    <text x="46" y="74" style={{ font: '800 22px "Public Sans", system-ui, sans-serif', textAnchor: "middle" }} fill="#5a3d06">£</text>
+    {[22, 34, 52, 64].map((x) => <rect key={x} x={x} y="90" width="6" height="18" fill="#7a67a8" />)}
+    <rect x="8" y="107" width="76" height="4" rx="1.5" fill="#3f3360" />
+  </g>
+);
 
 const ROUTES = [
   { title: "If the donor is known", text: "Return it to them within 30 days of receiving it.", to: Person, label: "Back to the donor" },
@@ -198,11 +258,17 @@ export function SentBack() {
         const To = r.to;
         return (
           <li key={r.title} style={{ "--i": i }}>
-            <svg viewBox="0 0 240 92" aria-hidden="true">
+            <svg viewBox="0 0 280 128" aria-hidden="true">
+              <Ground />
               <To /><Office />
-              <path className="gr-way" d="M172 62C140 62 104 62 72 62" />
-              <path d="M80 55l-10 7 10 7" fill="none" stroke="#9a3f55" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-              <g className="gr-gift"><rect x="-11" y="-9" width="22" height="18" rx="3" fill="#e9bd52" /><rect x="-13" y="-13" width="26" height="7" rx="2" fill="#f4d37d" /><rect x="-3" y="-13" width="6" height="22" fill="#9a3f55" /></g>
+              <path className="gr-way" d="M212 70C190 28 130 26 104 66" />
+              <path d="M96 58l7 11 9-8" fill="none" stroke="#9a3f55" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+              <g className="gr-gift">
+                <rect x="-13" y="-8" width="26" height="20" rx="3" fill="#e9bd52" />
+                <rect x="-15" y="-13" width="30" height="8" rx="2.5" fill="#f4d37d" />
+                <rect x="-3.5" y="-13" width="7" height="25" fill="#9a3f55" />
+                <path d="M0-13c-6 0-9-7-4-7 3 0 4 3 4 7 0-4 1-7 4-7 5 0 2 7-4 7z" fill="none" stroke="#9a3f55" strokeWidth="2.6" strokeLinejoin="round" />
+              </g>
             </svg>
             <em>{r.label}</em>
             <b>{r.title}</b>
