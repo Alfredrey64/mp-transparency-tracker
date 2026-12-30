@@ -9,7 +9,7 @@
 .pf-art svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 .pf-pattern { position: absolute; inset: 0; background: radial-gradient(70% 140% at 90% 100%, rgba(255, 255, 255, 0.26), transparent 62%), linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 45%); }
 .pf-card[data-dark="1"] .pf-pattern { background: radial-gradient(70% 140% at 90% 100%, rgba(255, 255, 255, 0.34), transparent 62%); }
-.pf-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(98deg, color-mix(in srgb, var(--b1) 97%, transparent) 0%, color-mix(in srgb, var(--b1) 95%, transparent) 64%, color-mix(in srgb, var(--b1) 62%, transparent) 86%, color-mix(in srgb, var(--b2) 8%, transparent) 100%); }
+.pf-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(98deg, var(--b1) 0%, var(--b1) 58%, color-mix(in srgb, var(--b1) 88%, transparent) 70%, color-mix(in srgb, var(--b1) 58%, transparent) 85%, color-mix(in srgb, var(--b2) 8%, transparent) 100%); }
 
 /* the heading holds the one button; its ::after stretches over the whole banner so the banner is the click target */
 .pfin-head { margin: 0; min-width: 0; align-self: stretch; display: grid; }
@@ -20,12 +20,15 @@
 .pf-solo .pf-total { right: 8px; }
 .pf-hit:focus-visible { outline: none; }
 .pf-hit:focus-visible::after { outline: 3px solid var(--on); outline-offset: -8px; border-radius: 18px; }
-/* Three rows: the name above the middle of the banner, the donor count exactly on the middle (where the red bar of the St George's cross runs, and at the same height on every banner so they all line up), the leader below. */
-.pf-title { align-self: stretch; display: grid; grid-template-rows: 1fr 22px 1fr; min-width: 0; }
-.pf-name { align-self: end; padding: 14px 0 7px; font: 700 clamp(24px, 3vw, 31px)/1.1 "Figures", "Newsreader", Georgia, serif; letter-spacing: -0.01em; text-wrap: balance; position: relative; z-index: 2; }
-.pf-meta { position: absolute; z-index: 2; left: 24px; top: 50%; transform: translateY(-50%); font: 600 14.5px/22px "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--on) 92%, transparent); }
-.pf-led { grid-row: 3; align-self: start; padding: 7px 0 14px; position: relative; z-index: 2; font: 600 13.5px/1.3 "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--on) 84%, transparent); }
-.pf-led b { font: 700 16px/1.3 "Figures", "Newsreader", Georgia, serif; color: var(--on); margin-left: 2px; }
+/* The name, a short rule, then who leads the party and how many gave to it, each under its own small heading. The block sits on the banner's middle line. */
+.pf-title { display: grid; align-content: center; justify-items: start; min-width: 0; padding: 20px 0 22px; position: relative; z-index: 2; }
+.pf-name { font: 700 clamp(25px, 3vw, 33px)/1.08 "Figures", "Newsreader", Georgia, serif; letter-spacing: -0.012em; text-wrap: balance; }
+.pf-name::after { content: ""; display: block; width: 44px; height: 3px; margin: 13px 0 12px; border-radius: 3px; background: color-mix(in srgb, var(--on) 78%, transparent); }
+.pf-facts { display: flex; flex-wrap: wrap; align-items: stretch; row-gap: 10px; }
+.pf-fact { display: grid; align-content: start; gap: 3px; padding: 0 22px; border-left: 1px solid color-mix(in srgb, var(--on) 30%, transparent); }
+.pf-fact:first-child { padding-left: 0; border-left: 0; }
+.pf-fact small { font: 600 12px/1.3 "Public Sans", system-ui, sans-serif; letter-spacing: 0.01em; color: color-mix(in srgb, var(--on) 80%, transparent); }
+.pf-fact b { font: 700 17px/1.3 "Public Sans", system-ui, sans-serif; letter-spacing: -0.005em; font-variant-numeric: lining-nums tabular-nums; color: var(--on); }
 /* the total sits on a solid plate in a darker (or, on a bright banner, lighter) shade of the party colour, so it reads cleanly whatever the flag is doing behind it */
 .pf-sum { position: relative; z-index: 2; display: grid; justify-items: center; text-align: center; gap: 8px; min-width: 150px; padding: 12px 16px; border-radius: 16px; background: color-mix(in srgb, var(--b1) 72%, #000); border: 1px solid color-mix(in srgb, var(--on) 28%, transparent); box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.55); }
 .pf-card[data-dark="1"] .pf-sum { background: color-mix(in srgb, var(--b1) 38%, #fff); }
@@ -45,12 +48,11 @@
   .pf-banner { padding-left: 16px; min-height: 124px; }
   .pf-banner .ph-arch { width: 64px; height: 84px; margin-right: 14px; border-radius: 32px 32px 0 0; }
   .pf-banner .ph-mono { font-size: 22px; }
-  .pf-hit { gap: 10px; padding: 18px 4px 20px 0; }
-  /* on a phone the banner is stacked and tall, so the three lines simply follow each other (the donor count is not pinned to the middle) */
-  .pf-title { display: flex; flex-direction: column; gap: 4px; }
-  .pf-name { padding: 0; align-self: stretch; }
-  .pf-meta { position: static; transform: none; font-size: 14.5px; line-height: 1.35; }
-  .pf-led { padding: 0; margin-top: 2px; align-self: stretch; }
+  .pf-hit { gap: 12px; padding: 16px 4px 18px 0; }
+  .pf-title { padding: 0; }
+  .pf-name::after { margin: 10px 0; }
+  .pf-fact { padding: 0 14px; }
+  .pf-fact b { font-size: 15.5px; }
   .pf-total, .pf-solo .pf-total { position: static; justify-content: space-between; gap: 12px; }
   .pf-sum { flex: 1; }
 }

@@ -177,8 +177,10 @@ function PartyCard({ p, i, to, isOpen, onToggle }) {
           <button type="button" className="pf-hit" aria-expanded={isOpen} aria-controls={panelId} onClick={onToggle}>
             <span className="pf-title">
               <span className="pf-name">{p.name}</span>
-              <span className="pf-meta">{p.donors.length} donor{p.donors.length === 1 ? "" : "s"}</span>
-              {leader && <span className="pf-led">{leader.role} <b>{leader.name}</b></span>}
+              <span className="pf-facts">
+                {leader && <span className="pf-fact pf-led"><small>{leader.role}</small> <b>{leader.name}</b></span>}
+                <span className="pf-fact pf-meta"><small>{p.donors.length === 1 ? "Donor" : "Donors"}</small> <b>{p.donors.length}</b></span>
+              </span>
             </span>
             <span className="pf-total"><span className="pf-sum"><small>From donors</small><b>{shortMoney(p.total)}</b><em>£{Math.round(p.total).toLocaleString()}</em></span><i className="pf-chev" aria-hidden="true" /></span>
           </button>
