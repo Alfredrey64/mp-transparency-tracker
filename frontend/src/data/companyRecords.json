@@ -1,34 +1,84 @@
 {
  "10073185": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-06-30"
+  ],
   "made": "2016-03-18",
   "codes": [
    "68209"
   ]
  },
  "10080864": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "NATIONAL GRID GAS DISTRIBUTION LIMITED",
+    "2017-05-02"
+   ],
+   [
+    "NATIONAL GRID THIRTY SEVEN LIMITED",
+    "2016-05-05"
+   ]
+  ],
   "made": "2016-03-23",
   "codes": [
    "35220"
   ]
  },
  "10143080": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "2016-04-22",
   "codes": [
    "63990"
   ]
  },
  "10153269": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "unaudited-abridged",
+   "2026-04-30"
+  ],
   "made": "2016-04-28",
   "codes": [
    "43220"
   ]
  },
  "10165711": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "BYTEDANCE UK LIMITED",
+    "2019-11-01"
+   ],
+   [
+    "CHEETAH TECHNOLOGY UK LIMITED",
+    "2018-01-25"
+   ]
+  ],
   "made": "2016-05-06",
   "codes": [
    "62090",
@@ -36,21 +86,57 @@
   ]
  },
  "10250295": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "NEWTA LIMITED",
+    "2019-01-28"
+   ]
+  ],
   "made": "2016-06-24",
   "codes": [
    "94110"
   ]
  },
  "10300856": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "unaudited-abridged",
+   "2025-07-31"
+  ],
+  "was": [
+   [
+    "SUPPORT ELITE AT HOME LIMITED",
+    "2024-01-09"
+   ]
+  ],
   "made": "2016-07-28",
   "codes": [
    "82990"
   ]
  },
  "10347510": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "RED GATE INVESTMENTS LIMITED",
+    "2021-05-19"
+   ]
+  ],
   "made": "2016-08-26",
   "codes": [
    "62020",
@@ -58,35 +144,85 @@
   ]
  },
  "10361418": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
   "made": "2016-09-06",
   "codes": [
    "70210"
   ]
  },
  "10380269": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "unaudited-abridged",
+   "2025-12-31"
+  ],
   "made": "2016-09-16",
   "codes": [
    "68320"
   ]
  },
  "10436078": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "total-exemption-full",
+   "2025-10-31"
+  ],
+  "was": [
+   [
+    "UK-EU OPEN POLICY LIMITED",
+    "2020-09-22"
+   ],
+   [
+    "UK-EU OPEN POLICY RESOLUTION LIMITED",
+    "2016-12-20"
+   ]
+  ],
   "made": "2016-10-19",
   "codes": [
    "63990"
   ]
  },
  "10440081": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "2016-10-21",
   "codes": [
    "74909"
   ]
  },
  "10441014": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-03-31"
+  ],
+  "was": [
+   [
+    "PUB CULTURE LTD",
+    "2025-05-15"
+   ],
+   [
+    "1973CO LIMITED",
+    "2016-11-15"
+   ]
+  ],
   "made": "2016-10-24",
   "codes": [
    "56302",
@@ -94,35 +230,77 @@
   ]
  },
  "10475862": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "2016-11-14",
   "codes": [
    "64205"
   ]
  },
  "10540589": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2024-12-31"
+  ],
   "made": "2016-12-28",
   "codes": [
    "10850"
   ]
  },
  "10556197": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "total-exemption-full",
+   "2026-01-31"
+  ],
   "made": "2017-01-10",
   "codes": [
    "69109"
   ]
  },
  "10600848": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-03-31"
+  ],
+  "was": [
+   [
+    "H2A LEGAL LIMITED",
+    "2017-06-30"
+   ]
+  ],
   "made": "2017-02-03",
   "codes": [
    "69102"
   ]
  },
  "10623187": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-02-28"
+  ],
+  "was": [
+   [
+    "EASYCASH CARD LIMITED",
+    "2020-04-27"
+   ]
+  ],
   "made": "2017-02-16",
   "codes": [
    "64999",
@@ -131,42 +309,94 @@
   ]
  },
  "10660746": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2017-03-09",
   "codes": [
    "70100"
   ]
  },
  "10685562": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "total-exemption-full",
+   "2025-03-31"
+  ],
+  "was": [
+   [
+    "LAMBETH LIFE NEWSPAPER LTD",
+    "2023-08-03"
+   ],
+   [
+    "KURDISH ANIMATIONS LTD",
+    "2017-10-11"
+   ]
+  ],
   "made": "2017-03-22",
   "codes": [
    "94920"
   ]
  },
  "10743837": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2026-03-31"
+  ],
   "made": "2017-04-27",
   "codes": [
    "82990"
   ]
  },
  "10755489": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "dormant",
+   "2025-03-31"
+  ],
   "made": "2017-05-05",
   "codes": [
    "63990"
   ]
  },
  "10755921": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc-limited-exemption",
+  "accounts": [
+   "small",
+   "2025-09-30"
+  ],
+  "was": [
+   [
+    "TYROLESE (805) LIMITED",
+    "2017-10-17"
+   ]
+  ],
   "made": "2017-05-05",
   "codes": [
    "93199"
   ]
  },
  "10806311": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-06-30"
+  ],
   "made": "2017-06-07",
   "codes": [
    "68310",
@@ -174,56 +404,122 @@
   ]
  },
  "10822028": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-06-30"
+  ],
   "made": "2017-06-16",
   "codes": [
    "70229"
   ]
  },
  "10854944": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2026-03-31"
+  ],
   "made": "2017-07-07",
   "codes": [
    "68209"
   ]
  },
  "10873568": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2026-03-31"
+  ],
   "made": "2017-07-19",
   "codes": [
    "62030"
   ]
  },
  "10892613": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "FIRST PANATTONI UK DEVELOPMENT LIMITED",
+    "2019-04-15"
+   ]
+  ],
   "made": "2017-08-01",
   "codes": [
    "68209"
   ]
  },
  "10894509": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc-limited-exemption",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2017-08-01",
   "codes": [
    "88990"
   ]
  },
  "10903955": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-05-31"
+  ],
   "made": "2017-08-08",
   "codes": [
    "68209"
   ]
  },
  "10922505": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "CHARCO 123 LIMITED",
+    "2017-09-11"
+   ]
+  ],
   "made": "2017-08-18",
   "codes": [
    "64303"
   ]
  },
  "10932289": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "ENSCO 1250 LIMITED",
+    "2017-10-19"
+   ]
+  ],
   "made": "2017-08-24",
   "codes": [
    "68209",
@@ -231,42 +527,96 @@
   ]
  },
  "10942438": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "total-exemption-full",
+   "2025-09-30"
+  ],
+  "was": [
+   [
+    "DAWLEY TOWN HALL LIMITED",
+    "2021-06-23"
+   ]
+  ],
   "made": "2017-09-01",
   "codes": [
    "84110"
   ]
  },
  "10956312": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2026-03-31"
+  ],
   "made": "2017-09-11",
   "codes": [
    "70229"
   ]
  },
  "11079464": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "ROBERT LINGARD CONSULTANCY LIMITED",
+    "2019-05-24"
+   ]
+  ],
   "made": "2017-11-23",
   "codes": [
    "70210"
   ]
  },
  "11081211": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-03-31"
+  ],
   "made": "2017-11-24",
   "codes": [
    "70229"
   ]
  },
  "11134849": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "micro-entity",
+   "2026-01-31"
+  ],
+  "was": [
+   [
+    "FAITH AND FREEDOM",
+    "2018-03-22"
+   ]
+  ],
   "made": "2018-01-05",
   "codes": [
    "94910"
   ]
  },
  "11177145": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-unlimited-nsc",
+  "accounts": [
+   "group",
+   "2025-03-31"
+  ],
   "made": "2018-01-30",
   "codes": [
    "84110",
@@ -275,84 +625,174 @@
   ]
  },
  "11235987": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2018-03-06",
   "codes": [
    "41100"
   ]
  },
  "11311218": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2026-03-31"
+  ],
   "made": "2018-04-16",
   "codes": [
    "64209"
   ]
  },
  "11326052": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "total-exemption-full",
+   "2026-04-30"
+  ],
   "made": "2018-04-24",
   "codes": [
    "94990"
   ]
  },
  "11378572": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc-limited-exemption",
+  "accounts": [
+   "micro-entity",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "THE MIDDLE EAST ASSOCIATION NO. 2",
+    "2018-06-06"
+   ]
+  ],
   "made": "2018-05-23",
   "codes": [
    "94990"
   ]
  },
  "11478527": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-03-31"
+  ],
+  "was": [
+   [
+    "TARBOOSH WATFORD LTD",
+    "2018-08-17"
+   ]
+  ],
   "made": "2018-07-23",
   "codes": [
    "56102"
   ]
  },
  "11518001": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-06-30"
+  ],
   "made": "2018-08-15",
   "codes": [
    "82990"
   ]
  },
  "11541077": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-09-27"
+  ],
   "made": "2018-08-29",
   "codes": [
    "10512"
   ]
  },
  "11552538": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-06-30"
+  ],
   "made": "2018-09-04",
   "codes": [
    "68209"
   ]
  },
  "11557919": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2018-09-07",
   "codes": [
    "64999"
   ]
  },
  "11735323": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-03-31"
+  ],
   "made": "2018-12-19",
   "codes": [
    "70229"
   ]
  },
  "11748654": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2026-03-31"
+  ],
   "made": "2019-01-03",
   "codes": [
    "52230"
   ]
  },
  "11797918": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "PRIMARY ACCESS RESEARCH LTD",
+    "2019-02-26"
+   ]
+  ],
   "made": "2019-01-30",
   "codes": [
    "70229",
@@ -360,28 +800,52 @@
   ]
  },
  "11820047": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2026-03-31"
+  ],
   "made": "2019-02-11",
   "codes": [
    "70229"
   ]
  },
  "11864594": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "small",
+   "2025-12-31"
+  ],
   "made": "2019-03-06",
   "codes": [
    "82990"
   ]
  },
  "11868862": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-12-31"
+  ],
   "made": "2019-03-08",
   "codes": [
    "70229"
   ]
  },
  "11874161": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "dormant",
+   "2020-03-31"
+  ],
   "made": "2019-03-11",
   "codes": [
    "93199"
@@ -389,42 +853,90 @@
   "status": "dissolved"
  },
  "12002350": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "audit-exemption-subsidiary",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "GLOBAL NEWCO ONE LIMITED",
+    "2023-02-16"
+   ]
+  ],
   "made": "2019-05-17",
   "codes": [
    "82990"
   ]
  },
  "12022747": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "dormant",
+   "2025-04-30"
+  ],
+  "was": [
+   [
+    "DATIX (EBT) LIMITED",
+    "2019-05-30"
+   ]
+  ],
   "made": "2019-05-29",
   "codes": [
    "58290"
   ]
  },
  "12080120": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "2019-07-02",
   "codes": [
    "66300"
   ]
  },
  "12087454": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "2019-07-05",
   "codes": [
    "70229"
   ]
  },
  "12106216": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "audit-exemption-subsidiary",
+   "2025-12-31"
+  ],
   "made": "2019-07-16",
   "codes": [
    "60200"
   ]
  },
  "12167840": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-08-31"
+  ],
   "made": "2019-08-21",
   "codes": [
    "68100",
@@ -432,7 +944,13 @@
   ]
  },
  "12181006": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-04-30"
+  ],
   "made": "2019-08-30",
   "codes": [
    "62012",
@@ -440,56 +958,118 @@
   ]
  },
  "12213577": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc-limited-exemption",
+  "accounts": [
+   "small",
+   "2025-10-31"
+  ],
   "made": "2019-09-18",
   "codes": [
    "94110"
   ]
  },
  "12295397": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-11-29"
+  ],
   "made": "2019-11-04",
   "codes": [
    "82990"
   ]
  },
  "12356990": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "2019-12-10",
   "codes": [
    "70229"
   ]
  },
  "12373468": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc-limited-exemption",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2019-12-20",
   "codes": [
    "96090"
   ]
  },
  "12405496": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2020-01-15",
   "codes": [
    "68209"
   ]
  },
  "12430602": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-11-30"
+  ],
   "made": "2020-01-28",
   "codes": [
    "64209"
   ]
  },
  "12456925": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-04-30"
+  ],
   "made": "2020-02-11",
   "codes": [
    "70100"
   ]
  },
  "12486710": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-05-31"
+  ],
+  "was": [
+   [
+    "JEA O'BRIEN FAMILY OFFICE LTD",
+    "2022-05-13"
+   ],
+   [
+    "ANTHROPY LIMITED",
+    "2021-01-08"
+   ],
+   [
+    "FREEBEE LTD",
+    "2021-01-06"
+   ]
+  ],
   "made": "2020-02-27",
   "codes": [
    "58190",
@@ -499,21 +1079,45 @@
   ]
  },
  "12507899": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "dormant",
+   "2025-03-31"
+  ],
   "made": "2020-03-10",
   "codes": [
    "96090"
   ]
  },
  "12533992": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "micro-entity",
+   "2026-03-31"
+  ],
   "made": "2020-03-25",
   "codes": [
    "94920"
   ]
  },
  "12545195": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "medium",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "PROJECT 303 BIDCO LIMITED",
+    "2020-07-02"
+   ]
+  ],
   "made": "2020-04-02",
   "codes": [
    "30910",
@@ -521,14 +1125,32 @@
   ]
  },
  "12545681": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2024-09-30"
+  ],
   "made": "2020-04-03",
   "codes": [
    "41100"
   ]
  },
  "12548732": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-10-31"
+  ],
+  "was": [
+   [
+    "KELTBRAY DEMOLITION AND CIVIL ENGINEERING LIMITED",
+    "2020-11-12"
+   ]
+  ],
   "made": "2020-04-06",
   "codes": [
    "42990",
@@ -537,91 +1159,187 @@
   ]
  },
  "12565706": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "unaudited-abridged",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "GLOBAL MCMULLEN ADVISORY LIMITED",
+    "2021-12-20"
+   ]
+  ],
   "made": "2020-04-21",
   "codes": [
    "68100"
   ]
  },
  "12574876": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-04-30"
+  ],
   "made": "2020-04-28",
   "codes": [
    "86900"
   ]
  },
  "12582946": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "2020-05-01",
   "codes": [
    "70100"
   ]
  },
  "12611737": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "total-exemption-full",
+   "2025-03-31"
+  ],
   "made": "2020-05-19",
   "codes": [
    "70229"
   ]
  },
  "12719218": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "2020-07-04",
   "codes": [
    "56210"
   ]
  },
  "12801386": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "2020-08-10",
   "codes": [
    "64209"
   ]
  },
  "12846343": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "CEE BILL ALLIANCE LTD",
+    "2025-07-02"
+   ]
+  ],
   "made": "2020-08-31",
   "codes": [
    "85520"
   ]
  },
  "12906443": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "unaudited-abridged",
+   "2025-12-31"
+  ],
   "made": "2020-09-25",
   "codes": [
    "70100"
   ]
  },
  "12945855": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "micro-entity",
+   "2025-10-31"
+  ],
+  "was": [
+   [
+    "PEACE AND JUSTICE INITIATIVE LTD",
+    "2020-11-05"
+   ]
+  ],
   "made": "2020-10-13",
   "codes": [
    "94920"
   ]
  },
  "12951441": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2026-03-31"
+  ],
   "made": "2020-10-14",
   "codes": [
    "47770"
   ]
  },
  "12976435": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "2020-10-27",
   "codes": [
    "94990"
   ]
  },
  "13054048": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc-limited-exemption",
+  "accounts": [
+   "total-exemption-full",
+   "2024-12-31"
+  ],
   "made": "2020-12-01",
   "codes": [
    "94920"
   ]
  },
  "13106746": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "unaudited-abridged",
+   "2025-12-31"
+  ],
   "made": "2020-12-31",
   "codes": [
    "64991",
@@ -630,56 +1348,110 @@
   ]
  },
  "13132952": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "small",
+   "2026-03-31"
+  ],
   "made": "2021-01-14",
   "codes": [
    "66300"
   ]
  },
  "13138411": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "RCL ASSOCIATES LIMITED",
+    "2023-12-08"
+   ]
+  ],
   "made": "2021-01-18",
   "codes": [
    "70229"
   ]
  },
  "13368617": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "small",
+   "2025-12-31"
+  ],
   "made": "2021-04-30",
   "codes": [
    "64205"
   ]
  },
  "13395655": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "small",
+   "2025-12-31"
+  ],
   "made": "2021-05-14",
   "codes": [
    "64205"
   ]
  },
  "13453522": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-06-30"
+  ],
   "made": "2021-06-14",
   "codes": [
    "70229"
   ]
  },
  "13497727": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-04-30"
+  ],
   "made": "2021-07-07",
   "codes": [
    "56101"
   ]
  },
  "13534335": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "2021-07-28",
   "codes": [
    "96090"
   ]
  },
  "13559041": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-04-30"
+  ],
   "made": "2021-08-10",
   "codes": [
    "38220",
@@ -687,7 +1459,13 @@
   ]
  },
  "13598010": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-09-30"
+  ],
   "made": "2021-09-01",
   "codes": [
    "70210",
@@ -696,7 +1474,13 @@
   ]
  },
  "13653688": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-09-30"
+  ],
   "made": "2021-09-30",
   "codes": [
    "58142",
@@ -705,63 +1489,123 @@
   ]
  },
  "13697724": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "dormant",
+   "2025-11-30"
+  ],
   "made": "2021-10-22",
   "codes": [
    "82990"
   ]
  },
  "13740182": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-11-30"
+  ],
   "made": "2021-11-12",
   "codes": [
    "94920"
   ]
  },
  "13763473": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "2021-11-24",
   "codes": [
    "94990"
   ]
  },
  "13835771": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2026-03-31"
+  ],
   "made": "2022-01-08",
   "codes": [
    "72200"
   ]
  },
  "13930261": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "unaudited-abridged",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "BRADFORD ESTATES GROUP LIMITED",
+    "2026-09-22"
+   ]
+  ],
   "made": "2022-02-21",
   "codes": [
    "64209"
   ]
  },
  "13938431": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "2022-02-24",
   "codes": [
    "93199"
   ]
  },
  "13950973": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2022-03-03",
   "codes": [
    "86900"
   ]
  },
  "13969051": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2022-03-10",
   "codes": [
    "82990"
   ]
  },
  "13986063": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2026-03-31"
+  ],
   "made": "2022-03-18",
   "codes": [
    "46520",
@@ -770,14 +1614,26 @@
   ]
  },
  "14130977": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "2022-05-25",
   "codes": [
    "55900"
   ]
  },
  "14134966": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "small",
+   "2025-12-31"
+  ],
   "made": "2022-05-26",
   "codes": [
    "84210",
@@ -785,7 +1641,13 @@
   ]
  },
  "14213948": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-07-31"
+  ],
   "made": "2022-07-04",
   "codes": [
    "64991",
@@ -793,42 +1655,78 @@
   ]
  },
  "14216691": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "audit-exemption-subsidiary",
+   "2025-03-31"
+  ],
   "made": "2022-07-05",
   "codes": [
    "63990"
   ]
  },
  "14233179": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "2022-07-13",
   "codes": [
    "82302"
   ]
  },
  "14239649": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "2022-07-18",
   "codes": [
    "70210"
   ]
  },
  "14245166": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "unaudited-abridged",
+   "2025-08-31"
+  ],
   "made": "2022-07-20",
   "codes": [
    "78109"
   ]
  },
  "14294995": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-08-31"
+  ],
   "made": "2022-08-15",
   "codes": [
    "82990"
   ]
  },
  "14306783": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-08-31"
+  ],
   "made": "2022-08-19",
   "codes": [
    "85590",
@@ -836,35 +1734,71 @@
   ]
  },
  "14311135": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-12-31"
+  ],
   "made": "2022-08-22",
   "codes": [
    "71122"
   ]
  },
  "14425725": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-10-31"
+  ],
+  "was": [
+   [
+    "LONDON BUSINESS BOARD LTD",
+    "2026-09-09"
+   ],
+   [
+    "ARAB ENTREPRENEURS BOARD LTD",
+    "2026-09-09"
+   ]
+  ],
   "made": "2022-10-18",
   "codes": [
    "82990"
   ]
  },
  "14445025": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
   "made": "2022-10-26",
   "codes": [
    "49100"
   ]
  },
  "14490581": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-11-30"
+  ],
   "made": "2022-11-17",
   "codes": [
    "86900"
   ]
  },
  "14537339": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-12-31"
+  ],
   "made": "2022-12-12",
   "codes": [
    "70229",
@@ -874,14 +1808,32 @@
   ]
  },
  "14551860": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-12-28"
+  ],
+  "was": [
+   [
+    "HACKREMCO (NO. 2679) LIMITED",
+    "2023-11-07"
+   ]
+  ],
   "made": "2022-12-20",
   "codes": [
    "58130"
   ]
  },
  "14661522": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-01-31"
+  ],
   "made": "2023-02-14",
   "codes": [
    "90010",
@@ -889,49 +1841,99 @@
   ]
  },
  "14724694": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-03-31"
+  ],
   "made": "2023-03-13",
   "codes": [
    "70210"
   ]
  },
  "14752095": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "small",
+   "2026-03-31"
+  ],
   "made": "2023-03-23",
   "codes": [
    "82990"
   ]
  },
  "14754492": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "PROJECT BAMBOO PROPCO LIMITED",
+    "2023-08-22"
+   ]
+  ],
   "made": "2023-03-24",
   "codes": [
    "70100"
   ]
  },
  "14982650": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "RESET TECH UK LIMITED",
+    "2026-09-14"
+   ]
+  ],
   "made": "2023-07-05",
   "codes": [
    "96090"
   ]
  },
  "15063866": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-08-31"
+  ],
   "made": "2023-08-10",
   "codes": [
    "58190"
   ]
  },
  "15069959": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2026-03-31"
+  ],
   "made": "2023-08-14",
   "codes": [
    "27200"
   ]
  },
  "15086201": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
   "made": "2023-08-21",
   "codes": [
    "82302"
@@ -939,21 +1941,39 @@
   "status": "dissolved"
  },
  "15146086": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "2023-09-18",
   "codes": [
    "64209"
   ]
  },
  "15177418": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "total-exemption-full",
+   "2025-11-30"
+  ],
   "made": "2023-09-30",
   "codes": [
    "82302"
   ]
  },
  "15235147": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-04-30"
+  ],
   "made": "2023-10-25",
   "codes": [
    "68100",
@@ -961,35 +1981,65 @@
   ]
  },
  "15299871": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
   "made": "2023-11-21",
   "codes": [
    "64209"
   ]
  },
  "15354367": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-08-31"
+  ],
   "made": "2023-12-15",
   "codes": [
    "64209"
   ]
  },
  "15372810": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "dormant",
+   "2025-08-31"
+  ],
   "made": "2023-12-28",
   "codes": [
    "99999"
   ]
  },
  "15376268": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-12-31"
+  ],
   "made": "2023-12-29",
   "codes": [
    "62020"
   ]
  },
  "15470511": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2026-03-31"
+  ],
   "made": "2024-02-07",
   "codes": [
    "45111",
@@ -999,35 +2049,65 @@
   ]
  },
  "15477883": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2026-02-28"
+  ],
   "made": "2024-02-10",
   "codes": [
    "96090"
   ]
  },
  "15504430": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2026-02-28"
+  ],
   "made": "2024-02-19",
   "codes": [
    "64209"
   ]
  },
  "15582638": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
   "made": "2024-03-21",
   "codes": [
    "64209"
   ]
  },
  "15600212": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2024-03-28",
   "codes": [
    "70229"
   ]
  },
  "15727785": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "micro-entity",
+   "2026-05-31"
+  ],
   "made": "2024-05-18",
   "codes": [
    "68209",
@@ -1035,49 +2115,105 @@
   ]
  },
  "15754779": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-06-30"
+  ],
   "made": "2024-06-01",
   "codes": [
    "70229"
   ]
  },
  "15767214": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-06-30"
+  ],
   "made": "2024-06-07",
   "codes": [
    "70210"
   ]
  },
  "15777119": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "2024-06-13",
   "codes": [
    "64209"
   ]
  },
  "15804124": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2024-06-26",
   "codes": [
    "68320"
   ]
  },
  "15835908": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "micro-entity",
+   "2025-07-31"
+  ],
   "made": "2024-07-12",
   "codes": [
    "88990"
   ]
  },
  "15838813": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-07-31"
+  ],
   "made": "2024-07-15",
   "codes": [
    "66300"
   ]
  },
  "15872051": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "THE YIMBY INITIATIVE LTD",
+    "2025-11-07"
+   ],
+   [
+    "FOR PURPOSE CAPITAL LTD",
+    "2025-01-13"
+   ],
+   [
+    "FOR PURPOSE CONSULTING LTD",
+    "2024-08-27"
+   ]
+  ],
   "made": "2024-08-02",
   "codes": [
    "70210",
@@ -1085,14 +2221,26 @@
   ]
  },
  "15873090": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-05-31"
+  ],
   "made": "2024-08-02",
   "codes": [
    "46730"
   ]
  },
  "15877623": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-08-30"
+  ],
   "made": "2024-08-05",
   "codes": [
    "68100",
@@ -1100,35 +2248,65 @@
   ]
  },
  "15911330": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "dormant",
+   "2025-12-31"
+  ],
   "made": "2024-08-22",
   "codes": [
    "99999"
   ]
  },
  "15958977": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "2024-09-16",
   "codes": [
    "64209"
   ]
  },
  "15999252": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-12-31"
+  ],
   "made": "2024-10-04",
   "codes": [
    "64305"
   ]
  },
  "16034054": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "small",
+   "2025-12-31"
+  ],
   "made": "2024-10-22",
   "codes": [
    "82302"
   ]
  },
  "16075110": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "2024-11-12",
   "codes": [
    "70221",
@@ -1136,7 +2314,9 @@
   ]
  },
  "16119932": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
   "made": "2024-12-05",
   "codes": [
    "94990"
@@ -1144,14 +2324,32 @@
   "status": "dissolved"
  },
  "16126678": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "2024-12-09",
   "codes": [
    "82990"
   ]
  },
  "16183723": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc-limited-exemption",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "THE LEADSOM FOUNDATION LIMITED",
+    "2025-03-25"
+   ]
+  ],
   "made": "2025-01-14",
   "codes": [
    "72200",
@@ -1161,21 +2359,35 @@
   ]
  },
  "16185837": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "dormant",
+   "2025-12-31"
+  ],
   "made": "2025-01-15",
   "codes": [
    "72190"
   ]
  },
  "16308653": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
   "made": "2025-03-11",
   "codes": [
    "78109"
   ]
  },
  "16359847": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "total-exemption-full",
+   "2026-09-30"
+  ],
   "made": "2025-04-02",
   "codes": [
    "94920"
@@ -1183,84 +2395,122 @@
   "status": "strike-off proposed"
  },
  "16496898": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-06-30"
+  ],
   "made": "2025-06-04",
   "codes": [
    "72190"
   ]
  },
  "16507092": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc-limited-exemption",
   "made": "2025-06-10",
   "codes": [
    "96090"
   ]
  },
  "16521255": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
   "made": "2025-06-16",
   "codes": [
    "70210"
   ]
  },
  "16539640": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
   "made": "2025-06-24",
   "codes": [
    "46342"
   ]
  },
  "16727684": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
   "made": "2025-09-18",
   "codes": [
    "70229"
   ]
  },
  "16739548": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
   "made": "2025-09-24",
   "codes": [
    "62012"
   ]
  },
  "16740857": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc-limited-exemption",
   "made": "2025-09-24",
   "codes": [
    "94990"
   ]
  },
  "16799748": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
   "made": "2025-10-21",
   "codes": [
    "64209"
   ]
  },
  "16838912": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
   "made": "2025-11-07",
   "codes": [
    "94920"
   ]
  },
  "16868749": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc-limited-exemption",
+  "was": [
+   [
+    "PI CLG",
+    "2026-02-02"
+   ],
+   [
+    "PI CLG LIMITED",
+    "2025-11-27"
+   ]
+  ],
   "made": "2025-11-21",
   "codes": [
    "96090"
   ]
  },
  "17022347": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
   "made": "2026-02-09",
   "codes": [
    "70229"
   ]
  },
  "17033116": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
   "made": "2026-02-13",
   "codes": [
    "41100",
@@ -1268,70 +2518,172 @@
   ]
  },
  "17153705": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc-limited-exemption",
   "made": "2026-04-13",
   "codes": [
    "93120"
   ]
  },
  "17176556": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
   "made": "2026-04-23",
   "codes": [
    "58110"
   ]
  },
  "17358961": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
   "made": "2026-07-24",
   "codes": [
    "82302"
   ]
  },
  "00002065": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "plc",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "LLOYDS TSB BANK PLC",
+    "2013-09-23"
+   ],
+   [
+    "LLOYDS BANK PLC",
+    "1999-06-28"
+   ],
+   [
+    "LLOYDS BANK LIMITED",
+    "1982-02-01"
+   ]
+  ],
   "made": "1865-04-20",
   "codes": [
    "64191"
   ]
  },
  "00023307": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "plc",
+  "accounts": [
+   "group",
+   "2026-06-30"
+  ],
+  "was": [
+   [
+    "GUINNESS PLC",
+    "1997-12-17"
+   ],
+   [
+    "GUINNESS PLC.",
+    "1997-12-16"
+   ],
+   [
+    "ARTHUR GUINNESS AND SONS PLC",
+    "1985-05-01"
+   ]
+  ],
   "made": "1886-10-21",
   "codes": [
    "70100"
   ]
  },
  "00027318": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "BIRMINGHAM CITY FOOTBALL CLUB PLC",
+    "2023-07-04"
+   ]
+  ],
   "made": "1888-08-22",
   "codes": [
    "93120"
   ]
  },
  "00031799": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-12-31"
+  ],
   "made": "1890-06-26",
   "codes": [
    "74990"
   ]
  },
  "00036624": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "EVERTON FOOTBALL CLUB COMPANY,LIMITED(THE)",
+    "2018-01-19"
+   ]
+  ],
   "made": "1892-06-14",
   "codes": [
    "93110"
   ]
  },
  "00049116": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2026-07-31"
+  ],
   "made": "1896-08-12",
   "codes": [
    "93110"
   ]
  },
  "00066558": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "TARMAC CEMENT AND LIME LIMITED",
+    "2024-05-23"
+   ],
+   [
+    "LAFARGE TARMAC CEMENT AND LIME LIMITED",
+    "2015-08-03"
+   ],
+   [
+    "LAFARGE CEMENT UK LIMITED",
+    "2013-09-02"
+   ]
+  ],
   "made": "1900-07-10",
   "codes": [
    "23320",
@@ -1341,7 +2693,23 @@
   ]
  },
  "00072290": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "small",
+   "2025-03-31"
+  ],
+  "was": [
+   [
+    "SLEAFORD PROPERTY (HOLDINGS) LIMITED",
+    "1990-11-01"
+   ],
+   [
+    "SLEAFORD LAUNDRY (HOLDINGS) LIMITED",
+    "1976-12-31"
+   ]
+  ],
   "made": "1901-12-27",
   "codes": [
    "68100",
@@ -1349,56 +2717,138 @@
   ]
  },
  "00073874": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "small",
+   "2025-12-28"
+  ],
+  "was": [
+   [
+    "J. MARR AND SON LIMITED",
+    "1987-04-01"
+   ]
+  ],
   "made": "1902-05-29",
   "codes": [
    "70100"
   ]
  },
  "00077797": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2026-07-31"
+  ],
   "made": "1903-06-23",
   "codes": [
    "93199"
   ]
  },
  "00081701": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-06-29"
+  ],
+  "was": [
+   [
+    "NI GROUP LIMITED",
+    "2013-06-25"
+   ],
+   [
+    "NEWS INTERNATIONAL LIMITED",
+    "2011-05-31"
+   ],
+   [
+    "NEWS INTERNATIONAL PUBLIC LIMITED COMPANY",
+    "2003-06-24"
+   ]
+  ],
   "made": "1904-07-28",
   "codes": [
    "58130"
   ]
  },
  "00095489": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-06-30"
+  ],
   "made": "1907-10-31",
   "codes": [
    "93120"
   ]
  },
  "00106623": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "1909-12-22",
   "codes": [
    "64999"
   ]
  },
  "00109244": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-05-31"
+  ],
+  "was": [
+   [
+    "THE ARSENAL FOOTBALL CLUB PUBLIC LIMITED COMPANY",
+    "2023-04-18"
+   ],
+   [
+    "THE ARSENAL FOOTBALL CLUB LIMITED",
+    "1991-05-09"
+   ],
+   [
+    "THE WOOLWICH ARSENAL FOOTBALL AND ATHLETIC COMPANY LIMITED",
+    "1915-05-10"
+   ]
+  ],
   "made": "1910-04-26",
   "codes": [
    "93120"
   ]
  },
  "00111019": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-06-30"
+  ],
   "made": "1910-07-26",
   "codes": [
    "93120"
   ]
  },
  "00120011": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "unaudited-abridged",
+   "2026-03-31"
+  ],
   "made": "1912-02-01",
   "codes": [
    "41100"
@@ -1406,21 +2856,65 @@
   "status": "dissolved"
  },
  "00133461": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "PIRELLI UK PLC",
+    "2005-03-29"
+   ],
+   [
+    "PIRELLI GENERAL PUBLIC LIMITED COMPANY",
+    "1983-02-01"
+   ],
+   [
+    "PIRELLI GENERAL CABLE WORKS LIMITED",
+    "1981-12-31"
+   ]
+  ],
   "made": "1914-01-20",
   "codes": [
    "70100"
   ]
  },
  "00140248": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "MUSIC PUBLISHERS ASSOCIATION LIMITED(THE)",
+    "1998-09-22"
+   ]
+  ],
   "made": "1915-05-07",
   "codes": [
    "94110"
   ]
  },
  "00156663": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "plc",
+  "accounts": [
+   "group",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "HELICAL BAR PLC",
+    "2016-07-25"
+   ]
+  ],
   "made": "1919-07-03",
   "codes": [
    "41100",
@@ -1430,21 +2924,39 @@
   ]
  },
  "00210572": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc-limited-exemption",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
   "made": "1925-12-22",
   "codes": [
    "94120"
   ]
  },
  "00223044": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "unaudited-abridged",
+   "2025-06-30"
+  ],
   "made": "1927-07-06",
   "codes": [
    "68320"
   ]
  },
  "00224705": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "1927-09-28",
   "codes": [
    "41100",
@@ -1452,35 +2964,85 @@
   ]
  },
  "00257980": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
   "made": "1931-07-23",
   "codes": [
    "93110"
   ]
  },
  "00258706": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "1931-08-29",
   "codes": [
    "68209"
   ]
  },
  "00259388": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "DHP FAMILY LTD.",
+    "2023-10-06"
+   ],
+   [
+    "DAYBROOK HOUSE PROMOTIONS LTD",
+    "2013-06-11"
+   ],
+   [
+    "DAYBROOK HOUSE LIMITED",
+    "1993-07-22"
+   ]
+  ],
   "made": "1931-10-03",
   "codes": [
    "56302"
   ]
  },
  "00259661": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "WARNER BROS. DISTRIBUTORS LIMITED",
+    "2004-06-25"
+   ]
+  ],
   "made": "1931-10-15",
   "codes": [
    "59131"
   ]
  },
  "00273400": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2026-03-31"
+  ],
   "made": "1933-02-25",
   "codes": [
    "08110",
@@ -1488,21 +3050,65 @@
   ]
  },
  "00275552": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "COW & GATE NUTRICIA LIMITED",
+    "1997-01-01"
+   ],
+   [
+    "COW & GATE LIMITED",
+    "1993-02-01"
+   ],
+   [
+    "UNITED DAIRIES LIMITED",
+    "1978-12-31"
+   ]
+  ],
   "made": "1933-05-03",
   "codes": [
    "56290"
   ]
  },
  "00280349": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-01-31"
+  ],
+  "was": [
+   [
+    "LOWE & OLIVER LIMITED",
+    "1990-02-21"
+   ]
+  ],
   "made": "1933-10-07",
   "codes": [
    "70100"
   ]
  },
  "00293147": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "plc",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "LEVERS OPTICAL COMPANY LIMITED",
+    "1980-12-31"
+   ]
+  ],
   "made": "1934-10-17",
   "codes": [
    "68100",
@@ -1510,14 +3116,26 @@
   ]
  },
  "00315421": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-06-30"
+  ],
   "made": "1936-06-19",
   "codes": [
    "93110"
   ]
  },
  "00327397": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-08-31"
+  ],
   "made": "1937-04-30",
   "codes": [
    "68100",
@@ -1525,14 +3143,38 @@
   ]
  },
  "00332765": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "micro-entity",
+   "2026-01-31"
+  ],
+  "was": [
+   [
+    "HALFWAY CONSERVATIVE HALL,LIMITED",
+    "2019-05-21"
+   ]
+  ],
   "made": "1937-10-20",
   "codes": [
    "93290"
   ]
  },
  "00357963": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "small",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "JOSEPH ROWNTREE SOCIAL SERVICE TRUST LIMITED(THE)",
+    "1990-04-05"
+   ]
+  ],
   "made": "1939-11-30",
   "codes": [
    "94920"
@@ -1542,35 +3184,65 @@
   "seen": "2026-12-23"
  },
  "00416203": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-06-30"
+  ],
   "made": "1946-07-31",
   "codes": [
    "64304"
   ]
  },
  "00426792": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "group",
+   "2026-03-31"
+  ],
   "made": "1947-01-02",
   "codes": [
    "90010"
   ]
  },
  "00457188": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "small",
+   "2025-12-31"
+  ],
   "made": "1948-06-30",
   "codes": [
    "94920"
   ]
  },
  "00470115": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-12-31"
+  ],
   "made": "1949-06-25",
   "codes": [
    "68209"
   ]
  },
  "00483844": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
   "made": "1950-06-28",
   "codes": [
    "01500",
@@ -1579,7 +3251,19 @@
   ]
  },
  "00500979": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "small",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "NATIONAL ASSOCIATION OF SOFT DRINKSMANUFACTURERS LIMITED(THE)",
+    "1987-05-06"
+   ]
+  ],
   "made": "1951-11-03",
   "codes": [
    "56290",
@@ -1587,14 +3271,32 @@
   ]
  },
  "00527227": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "WEST END THEATRE MANAGERS LIMITED",
+    "2013-01-02"
+   ]
+  ],
   "made": "1953-12-23",
   "codes": [
    "94110"
   ]
  },
  "00553452": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
   "made": "1955-08-18",
   "codes": [
    "01500",
@@ -1602,7 +3304,13 @@
   ]
  },
  "00561597": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "1956-02-20",
   "codes": [
    "28922"
@@ -1612,42 +3320,94 @@
   "seen": "2026-12-23"
  },
  "00581091": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "MASSEY BROS. (CRANAGE) LIMITED",
+    "1993-11-15"
+   ]
+  ],
   "made": "1957-03-28",
   "codes": [
    "10910"
   ]
  },
  "00599389": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc-limited-exemption",
+  "accounts": [
+   "group",
+   "2026-03-31"
+  ],
   "made": "1958-02-24",
   "codes": [
    "85590"
   ]
  },
  "00653789": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2024-12-31"
+  ],
   "made": "1960-03-24",
   "codes": [
    "32990"
   ]
  },
  "00679215": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-06-29"
+  ],
   "made": "1960-12-30",
   "codes": [
    "58130"
   ]
  },
  "00710682": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "1961-12-14",
   "codes": [
    "70100"
   ]
  },
  "00749504": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "group",
+   "2026-03-29"
+  ],
+  "was": [
+   [
+    "THE ROYAL NATIONAL THEATRE BOARD",
+    "2001-04-25"
+   ],
+   [
+    "NATIONAL THEATRE BOARD (THE)",
+    "1990-05-21"
+   ]
+  ],
   "made": "1963-02-08",
   "codes": [
    "90010",
@@ -1656,14 +3416,26 @@
   ]
  },
  "00791113": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-06-30"
+  ],
   "made": "1964-02-07",
   "codes": [
    "46230"
   ]
  },
  "00804559": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-09-30"
+  ],
   "made": "1964-05-08",
   "codes": [
    "68100",
@@ -1671,42 +3443,88 @@
   ]
  },
  "00820148": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2026-03-31"
+  ],
   "made": "1964-09-21",
   "codes": [
    "10910"
   ]
  },
  "00861590": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "1965-10-15",
   "codes": [
    "58110"
   ]
  },
  "00882843": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "1966-07-05",
   "codes": [
    "93110"
   ]
  },
  "00894646": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-06-29"
+  ],
+  "was": [
+   [
+    "TIMES NEWSPAPERS LONDON LIMITED",
+    "2022-11-22"
+   ],
+   [
+    "TIMES NEWSPAPERS LIMITED",
+    "2022-11-22"
+   ]
+  ],
   "made": "1966-12-22",
   "codes": [
    "58130"
   ]
  },
  "00929027": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "plc",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
   "made": "1968-03-18",
   "codes": [
    "64191"
   ]
  },
  "00931247": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "small",
+   "2025-04-30"
+  ],
   "made": "1968-04-29",
   "codes": [
    "47300",
@@ -1714,14 +3532,32 @@
   ]
  },
  "00944773": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "NEWMARKET ESTATES AND PROPERTY COMPANY LIMITED",
+    "1987-01-05"
+   ]
+  ],
   "made": "1968-12-23",
   "codes": [
    "93110"
   ]
  },
  "00951524": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "group",
+   "2026-01-31"
+  ],
   "made": "1969-04-03",
   "codes": [
    "68209",
@@ -1731,28 +3567,82 @@
   ]
  },
  "00954009": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "RANDOM HOUSE UK LIMITED",
+    "1999-07-02"
+   ],
+   [
+    "THE RANDOM CENTURY GROUP LIMITED",
+    "1992-05-27"
+   ],
+   [
+    "RANDOM HOUSE U.K. LTD.",
+    "1989-11-06"
+   ]
+  ],
   "made": "1969-05-12",
   "codes": [
    "58110"
   ]
  },
  "00972224": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "1970-02-12",
   "codes": [
    "41100"
   ]
  },
  "00991704": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "audit-exemption-subsidiary",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "OVUM EUROPE LIMITED",
+    "2014-04-30"
+   ],
+   [
+    "OVUM LIMITED",
+    "2006-02-14"
+   ]
+  ],
   "made": "1970-10-14",
   "codes": [
    "70229"
   ]
  },
  "01004502": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2026-02-28"
+  ],
+  "was": [
+   [
+    "TRAIL FINDERS LIMITED",
+    "1989-06-08"
+   ]
+  ],
   "made": "1971-03-11",
   "codes": [
    "62012",
@@ -1761,21 +3651,73 @@
   ]
  },
  "01030722": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "L.BENNETT & SON(MOTORS)LIMITED",
+    "1996-06-11"
+   ]
+  ],
   "made": "1971-11-11",
   "codes": [
    "45310"
   ]
  },
  "01062758": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "audit-exemption-subsidiary",
+   "2026-01-31"
+  ],
+  "was": [
+   [
+    "SPEARHEAD EXHIBITIONS LIMITED",
+    "2008-06-12"
+   ],
+   [
+    "PGI SPEARHEAD LIMITED",
+    "2002-01-16"
+   ],
+   [
+    "PGI-SPEARHEAD LIMITED",
+    "2000-08-17"
+   ]
+  ],
   "made": "1972-07-25",
   "codes": [
    "82301"
   ]
  },
  "01063450": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2026-01-31"
+  ],
+  "was": [
+   [
+    "RISOL LIMITED",
+    "1996-07-01"
+   ],
+   [
+    "RISOL PRODUCTS (IMPORTS) LIMITED",
+    "1990-11-21"
+   ],
+   [
+    "CASTKIRK LIMITED",
+    "1978-12-31"
+   ]
+  ],
   "made": "1972-07-31",
   "codes": [
    "46420",
@@ -1784,21 +3726,45 @@
   ]
  },
  "01076848": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "audit-exemption-subsidiary",
+   "2025-04-30"
+  ],
+  "was": [
+   [
+    "MORAN, WHITELOCK & CO. LIMITED",
+    "1976-12-31"
+   ]
+  ],
   "made": "1972-10-16",
   "codes": [
    "68209"
   ]
  },
  "01080312": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-03-31"
+  ],
   "made": "1972-11-06",
   "codes": [
    "41100"
   ]
  },
  "01100741": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "1973-03-08",
   "codes": [
    "92000",
@@ -1806,21 +3772,59 @@
   ]
  },
  "01119804": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "THE UK OIL AND GAS INDUSTRY ASSOCIATION LIMITED",
+    "2022-01-13"
+   ],
+   [
+    "THE UNITED KINGDOM OFFSHORE OIL AND GAS INDUSTRY ASSOCIATION LIMITED",
+    "2012-12-24"
+   ],
+   [
+    "U.K. OFFSHORE OPERATORS ASSOCIATION LIMITED",
+    "2007-04-24"
+   ]
+  ],
   "made": "1973-06-25",
   "codes": [
    "94120"
   ]
  },
  "01132389": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "BRITISH PHONOGRAPHIC INDUSTRY LIMITED(THE)",
+    "2007-07-19"
+   ]
+  ],
   "made": "1973-09-04",
   "codes": [
    "94990"
   ]
  },
  "01145372": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-03-31"
+  ],
   "made": "1973-11-14",
   "codes": [
    "42910",
@@ -1828,56 +3832,182 @@
   ]
  },
  "01164090": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "EUROCOPTER UK LIMITED",
+    "2014-02-28"
+   ],
+   [
+    "MCALPINE HELICOPTERS LIMITED",
+    "2007-11-07"
+   ]
+  ],
   "made": "1974-03-22",
   "codes": [
    "33160"
   ]
  },
  "01200318": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "INFORMATION TECHNOLOGY TELECOMMUNICATIONS AND ELECTRONICS ASSOCIATION",
+    "2020-07-04"
+   ],
+   [
+    "CONFEDERATION OF THE ELECTRONICS INFORMATION & COMMUNICATION TECHNOLOGIES INDUSTRY",
+    "2002-06-18"
+   ],
+   [
+    "COMPUTING SERVICES & SOFTWARE ASSOCIATION LIMITED",
+    "2002-04-24"
+   ]
+  ],
   "made": "1975-02-14",
   "codes": [
    "94110"
   ]
  },
  "01207120": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "BESTWAY CASH & CARRY LIMITED",
+    "2015-10-15"
+   ]
+  ],
   "made": "1975-04-11",
   "codes": [
    "46390"
   ]
  },
  "01232804": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "SPECTATOR (1975) LIMITED(THE)",
+    "1982-12-02"
+   ]
+  ],
   "made": "1975-11-07",
   "codes": [
    "58142"
   ]
  },
  "01238067": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-09-30"
+  ],
+  "was": [
+   [
+    "CHANT (MANAGEMENT AND PROMOTION) LIMITED",
+    "1999-10-26"
+   ],
+   [
+    "OPAL RECORDS LIMITED",
+    "1999-01-04"
+   ],
+   [
+    "LAND RECORDS LIMITED",
+    "1992-11-20"
+   ]
+  ],
   "made": "1975-12-18",
   "codes": [
    "96090"
   ]
  },
  "01262354": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "DODS PARLIAMENTARY COMMUNICATIONS LIMITED",
+    "2021-04-22"
+   ],
+   [
+    "PARLIAMENTARY COMMUNICATIONS LIMITED",
+    "2004-12-02"
+   ],
+   [
+    "T. S. PARLIAMENTARY COMMUNICATIONS LIMITED",
+    "1976-12-31"
+   ]
+  ],
   "made": "1976-06-10",
   "codes": [
    "58142"
   ]
  },
  "01266162": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "medium",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "SOTHEBY'S INTERNATIONAL REALTY LIMITED",
+    "2024-04-08"
+   ],
+   [
+    "SOTHEBY PARKE BERNET (NORTH AMERICA) LIMITED",
+    "1987-12-24"
+   ],
+   [
+    "SOTHEBY PARKE BERNET INTERNATIONAL LIMITED",
+    "1982-06-28"
+   ]
+  ],
   "made": "1976-06-29",
   "codes": [
    "68310"
   ]
  },
  "01283914": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "1976-10-29",
   "codes": [
    "22290",
@@ -1885,7 +4015,27 @@
   ]
  },
  "01344829": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "THE ROYAL AUTOMOBILE CLUB MOTOR SPORTS ASSOCIATION LIMITED",
+    "2020-10-02"
+   ],
+   [
+    "RAC MOTOR SPORTS ASSOCIATION LIMITED(THE)",
+    "1998-10-27"
+   ],
+   [
+    "BRITISH MOTOR SPORTS ASSOCIATION LIMITED (THE)",
+    "1979-12-31"
+   ]
+  ],
   "made": "1977-12-19",
   "codes": [
    "93199",
@@ -1893,7 +4043,13 @@
   ]
  },
  "01355034": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "small",
+   "2025-12-31"
+  ],
   "made": "1978-02-28",
   "codes": [
    "56302",
@@ -1901,21 +4057,69 @@
   ]
  },
  "01377507": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-04-30"
+  ],
+  "was": [
+   [
+    "K.G.L. (SURVEYING SERVICES) LIMITED",
+    "1980-12-31"
+   ]
+  ],
   "made": "1978-07-07",
   "codes": [
    "68209"
   ]
  },
  "01471066": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "SONY BMG MUSIC ENTERTAINMENT (UK) LIMITED",
+    "2009-01-02"
+   ],
+   [
+    "BMG UK & IRELAND LIMITED",
+    "2004-11-01"
+   ],
+   [
+    "BMG ENTERTAINMENT INTERNATIONAL UK & IRELAND LIMITED",
+    "2002-04-08"
+   ]
+  ],
   "made": "1980-01-04",
   "codes": [
    "93290"
   ]
  },
  "01514616": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "NORDOFF-ROBBINS MUSIC THERAPY CENTRE(THE)",
+    "1997-07-10"
+   ],
+   [
+    "NORDOFF-ROBBINS MUSIC THERAPY CENTRE LIMITED(THE)",
+    "1987-01-19"
+   ]
+  ],
   "made": "1980-08-28",
   "codes": [
    "72200",
@@ -1924,7 +4128,23 @@
   ]
  },
  "01524815": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "TRATOS LIMITED",
+    "2013-07-24"
+   ],
+   [
+    "HAMILTON CABLES LIMITED",
+    "2003-12-04"
+   ]
+  ],
   "made": "1980-10-28",
   "codes": [
    "27120",
@@ -1933,98 +4153,274 @@
   ]
  },
  "01528489": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "THE LONDON MARATHON LIMITED",
+    "2015-05-08"
+   ],
+   [
+    "LONDON MARATHON (1985) LIMITED(THE)",
+    "1992-01-17"
+   ],
+   [
+    "LONDON MARATHON (PROMOTIONS) LIMITED(THE)",
+    "1985-02-25"
+   ]
+  ],
   "made": "1980-11-17",
   "codes": [
    "93199"
   ]
  },
  "01550505": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "plc",
+  "accounts": [
+   "full",
+   "2026-03-31"
+  ],
   "made": "1981-03-12",
   "codes": [
    "64999"
   ]
  },
  "01593981": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "audit-exemption-subsidiary",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "GRAYLING COMPANY LIMITED(THE)",
+    "1993-12-22"
+   ]
+  ],
   "made": "1981-10-28",
   "codes": [
    "70210"
   ]
  },
  "01612178": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "ASSOCIATED BRITISH PORTS HOLDINGS P.L.C.",
+    "2006-11-03"
+   ],
+   [
+    "TRUSHELFCO (NO.442) LIMITED",
+    "1982-03-05"
+   ]
+  ],
   "made": "1982-02-08",
   "codes": [
    "70100"
   ]
  },
  "01630402": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-06-30"
+  ],
   "made": "1982-04-20",
   "codes": [
    "93120"
   ]
  },
  "01671921": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-03-31"
+  ],
+  "was": [
+   [
+    "ARAB INVESTMENT & TRADING COMPANY LIMITED",
+    "1997-05-12"
+   ],
+   [
+    "ARAB INVESTMENT, DEVELOPMENT FOR INDUSTRY & TRADINGLIMITED",
+    "1983-05-25"
+   ]
+  ],
   "made": "1982-10-14",
   "codes": [
    "68320"
   ]
  },
  "01672070": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "JAGUAR CARS LIMITED",
+    "2012-12-28"
+   ],
+   [
+    "LEYMOTOR FIVE LIMITED",
+    "1982-12-14"
+   ]
+  ],
   "made": "1982-10-15",
   "codes": [
    "29100"
   ]
  },
  "01675790": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-10-31"
+  ],
   "made": "1982-11-04",
   "codes": [
    "41201"
   ]
  },
  "01706358": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "TOTTENHAM HOTSPUR PUBLIC LIMITED COMPANY",
+    "2012-01-24"
+   ],
+   [
+    "NAILAGE PUBLIC LIMITED COMPANY",
+    "1983-05-23"
+   ]
+  ],
   "made": "1983-03-14",
   "codes": [
    "93110"
   ]
  },
  "01711117": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2026-03-29"
+  ],
+  "was": [
+   [
+    "PENNYLAIN HOTELS (SPARSHOLT) LIMITED",
+    "1989-03-29"
+   ],
+   [
+    "GOOD MANORS 83 LIMITED",
+    "1984-03-19"
+   ],
+   [
+    "REFAL 67 LIMITED",
+    "1983-07-14"
+   ]
+  ],
   "made": "1983-03-30",
   "codes": [
    "55100"
   ]
  },
  "01764876": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-09-30"
+  ],
+  "was": [
+   [
+    "NEWSJADE LIMITED",
+    "1984-04-30"
+   ]
+  ],
   "made": "1983-10-27",
   "codes": [
    "96090"
   ]
  },
  "01769822": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2020-12-31"
+  ],
+  "was": [
+   [
+    "GERVAIS DANONE U.K. LIMITED",
+    "1993-09-17"
+   ]
+  ],
   "made": "1983-11-14",
   "codes": [
    "46330"
   ]
  },
  "01798514": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "small",
+   "2026-03-31"
+  ],
   "made": "1984-03-08",
   "codes": [
    "68209"
   ]
  },
  "01818486": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "plc",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "PERSIMMON (1984) LIMITED",
+    "1984-07-09"
+   ]
+  ],
   "made": "1984-05-22",
   "codes": [
    "64203",
@@ -2032,14 +4428,36 @@
   ]
  },
  "01835199": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "audit-exemption-subsidiary",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "I.I.R. LIMITED",
+    "2020-02-07"
+   ],
+   [
+    "ENTERPARK LIMITED",
+    "1984-12-20"
+   ]
+  ],
   "made": "1984-07-23",
   "codes": [
    "82301"
   ]
  },
  "01849911": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "audit-exemption-subsidiary",
+   "2025-11-30"
+  ],
   "made": "1984-09-21",
   "codes": [
    "45111",
@@ -2048,63 +4466,169 @@
   ]
  },
  "01873919": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-03-31"
+  ],
+  "was": [
+   [
+    "COWAN THE BOOKMAKER LIMITED",
+    "2019-10-24"
+   ]
+  ],
   "made": "1984-12-21",
   "codes": [
    "92000"
   ]
  },
  "01889626": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "small",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "ASSOCIATION FOR THE ADVANCEMENT OF BRITISH BIOTECHNOLOGY",
+    "1989-11-13"
+   ]
+  ],
   "made": "1985-02-25",
   "codes": [
    "86900"
   ]
  },
  "01924222": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "MILLWALL FOOTBALL AND ATHLETIC COMPANY (1985) PLC(THE) LIMITED",
+    "2022-08-15"
+   ],
+   [
+    "MILLWALL FOOTBALL AND ATHLETIC COMPANY (1985) PLC(THE)",
+    "2022-08-05"
+   ],
+   [
+    "TYSONRED LIMITED",
+    "1985-08-01"
+   ]
+  ],
   "made": "1985-06-20",
   "codes": [
    "93199"
   ]
  },
  "01946330": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-09-30"
+  ],
+  "was": [
+   [
+    "CREST VEGETABLE OILS LIMITED",
+    "1994-07-26"
+   ]
+  ],
   "made": "1985-09-11",
   "codes": [
    "10410"
   ]
  },
  "01947851": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "SPORTING CLUB MIDDLESBROUGH LIMITED",
+    "1986-10-16"
+   ],
+   [
+    "BLACKPLAY LIMITED",
+    "1986-08-29"
+   ]
+  ],
   "made": "1985-09-17",
   "codes": [
    "93120"
   ]
  },
  "01956881": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "1985-11-11",
   "codes": [
    "42990"
   ]
  },
  "01966393": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-06-30"
+  ],
   "made": "1985-11-28",
   "codes": [
    "41100"
   ]
  },
  "01970570": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "total-exemption-full",
+   "2025-02-28"
+  ],
   "made": "1985-12-12",
   "codes": [
    "91030"
   ]
  },
  "01984336": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "plc",
+  "accounts": [
+   "group",
+   "2026-02-28"
+  ],
+  "was": [
+   [
+    "BLOOMSBURY PUBLISHING COMPANY LIMITED",
+    "1986-09-16"
+   ],
+   [
+    "M.B.N.1 LIMITED",
+    "1986-05-28"
+   ]
+  ],
   "made": "1986-01-30",
   "codes": [
    "58110",
@@ -2113,7 +4637,19 @@
   ]
  },
  "01997495": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "OUT-OF-TOWN SECURITIES LIMITED",
+    "1991-08-23"
+   ]
+  ],
   "made": "1986-03-07",
   "codes": [
    "41100",
@@ -2122,14 +4658,54 @@
   ]
  },
  "02011009": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-03-31"
+  ],
+  "was": [
+   [
+    "INTERCAPITAL PRIVATE GROUP LIMITED",
+    "2005-01-13"
+   ],
+   [
+    "INTERCAPITAL GROUP LIMITED.",
+    "2001-07-13"
+   ],
+   [
+    "INTERCAPITAL BROKERS LIMITED",
+    "1993-04-01"
+   ]
+  ],
   "made": "1986-04-16",
   "codes": [
    "64209"
   ]
  },
  "02020394": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "MERRILL LYNCH INVESTMENT MANAGERS LIMITED",
+    "2006-10-02"
+   ],
+   [
+    "MERCURY ASSET MANAGEMENT LTD",
+    "2000-09-29"
+   ],
+   [
+    "MERCURY WARBURG INVESTMENT MANAGEMENT LTD.",
+    "1987-09-30"
+   ]
+  ],
   "made": "1986-05-16",
   "codes": [
    "64999",
@@ -2137,91 +4713,291 @@
   ]
  },
  "02049463": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "dormant",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "02049463 LIMITED",
+    "2021-04-01"
+   ],
+   [
+    "GLOBAL MEDIA GROUP SERVICES LIMITED",
+    "2021-03-30"
+   ],
+   [
+    "AMBER RADIO LIMITED",
+    "2019-03-26"
+   ]
+  ],
   "made": "1986-08-26",
   "codes": [
    "74990"
   ]
  },
  "02050620": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "group",
+   "2026-03-31"
+  ],
   "made": "1986-08-28",
   "codes": [
    "96090"
   ]
  },
  "02072781": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "medium",
+   "2025-03-31"
+  ],
+  "was": [
+   [
+    "TELFORD EXHIBITION CENTRE LIMITED",
+    "1997-04-01"
+   ],
+   [
+    "CURVETTE LIMITED",
+    "1986-12-12"
+   ]
+  ],
   "made": "1986-11-11",
   "codes": [
    "68202"
   ]
  },
  "02107383": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "small",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "GENERAL COUNCIL OF BRITISH SHIPPING LIMITED",
+    "1992-01-29"
+   ],
+   [
+    "GCBS LIMITED",
+    "1987-06-30"
+   ]
+  ],
   "made": "1987-03-06",
   "codes": [
    "94110"
   ]
  },
  "02110626": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "1987-03-13",
   "codes": [
    "85590"
   ]
  },
  "02114486": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "FULHAM FOOTBALL CLUB (1987) LIMITED",
+    "2013-07-01"
+   ],
+   [
+    "FULHAM (87) LIMITED",
+    "1987-09-14"
+   ],
+   [
+    "MAXIMYSTIC LIMITED",
+    "1987-06-02"
+   ]
+  ],
   "made": "1987-03-24",
   "codes": [
    "93120"
   ]
  },
  "02185448": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "small",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "PFD AGENTS LIMITED",
+    "2014-05-30"
+   ],
+   [
+    "THE PETERS FRASER & DUNLOP GROUP LIMITED",
+    "2013-10-29"
+   ],
+   [
+    "RAREROUTE LIMITED",
+    "1988-04-11"
+   ]
+  ],
   "made": "1987-10-29",
   "codes": [
    "82990"
   ]
  },
  "02217792": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2026-06-30"
+  ],
+  "was": [
+   [
+    "TWINCLEAN LIMITED",
+    "1988-03-24"
+   ]
+  ],
   "made": "1988-02-05",
   "codes": [
    "64999"
   ]
  },
  "02225727": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "group",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "COMMUNITY INTEGRATED CARE LIMITED",
+    "1996-01-04"
+   ]
+  ],
   "made": "1988-03-01",
   "codes": [
    "86900"
   ]
  },
  "02238415": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "small",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "THE SOUTH BANK BOARD LIMITED",
+    "2008-05-30"
+   ]
+  ],
   "made": "1988-03-31",
   "codes": [
    "90040"
   ]
  },
  "02247735": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "SKY PLC",
+    "2018-12-19"
+   ],
+   [
+    "BRITISH SKY BROADCASTING GROUP PLC",
+    "2014-11-21"
+   ],
+   [
+    "BRITISH SKY BROADCASTING LIMITED",
+    "1994-07-01"
+   ]
+  ],
   "made": "1988-04-25",
   "codes": [
    "70100"
   ]
  },
  "02329345": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "audit-exemption-subsidiary",
+   "2025-09-30"
+  ],
+  "was": [
+   [
+    "MENTORN BARRACLOUGH CAREY PRODUCTIONS LIMITED",
+    "2007-08-20"
+   ],
+   [
+    "MENTORN FILMS LIMITED",
+    "1997-05-02"
+   ],
+   [
+    "MENTORN ENTERPRISES LIMITED",
+    "1994-11-01"
+   ]
+  ],
   "made": "1988-12-19",
   "codes": [
    "59113"
   ]
  },
  "02366970": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "E.ON UK PLC",
+    "2026-06-02"
+   ],
+   [
+    "POWERGEN UK PLC",
+    "2004-07-05"
+   ],
+   [
+    "POWERGEN PLC",
+    "1998-12-09"
+   ]
+  ],
   "made": "1989-04-01",
   "codes": [
    "35110",
@@ -2229,56 +5005,172 @@
   ]
  },
  "02413935": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "dormant",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "MAIL SOLUTIONS (ENVELOPES) LIMITED",
+    "2001-03-28"
+   ],
+   [
+    "MECH-MAIL ENVELOPES LIMITED",
+    "2000-03-27"
+   ]
+  ],
   "made": "1989-08-16",
   "codes": [
    "18129"
   ]
  },
  "02440899": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc-limited-exemption",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "CHARTER 88  ",
+    "2008-05-02"
+   ],
+   [
+    "CHARTER 88",
+    "2008-05-02"
+   ],
+   [
+    "CHARTER 88 LIMITED",
+    "1991-07-09"
+   ]
+  ],
   "made": "1989-11-08",
   "codes": [
    "94920"
   ]
  },
  "02463564": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "1990-01-26",
   "codes": [
    "64999"
   ]
  },
  "02511326": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "medium",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "JEREMY LEE ASSOCIATES LIMITED",
+    "2023-10-06"
+   ],
+   [
+    "CHARMSTAR SERVICES LIMITED",
+    "1990-12-06"
+   ]
+  ],
   "made": "1990-06-13",
   "codes": [
    "82990"
   ]
  },
  "02529667": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "NOVOCASTRIA LIMITED",
+    "2010-08-27"
+   ],
+   [
+    "ISSUEBONUS LIMITED",
+    "1990-09-24"
+   ]
+  ],
   "made": "1990-08-10",
   "codes": [
    "93110"
   ]
  },
  "02648481": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "NIIT TECHNOLOGIES LIMITED",
+    "2020-09-01"
+   ],
+   [
+    "NIIT EUROPE LIMITED",
+    "2004-05-18"
+   ],
+   [
+    "HCL EUROPE LIMITED",
+    "1998-03-09"
+   ]
+  ],
   "made": "1991-09-25",
   "codes": [
    "62020"
   ]
  },
  "02652196": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "unaudited-abridged",
+   "2025-12-31"
+  ],
   "made": "1991-10-08",
   "codes": [
    "58110"
   ]
  },
  "02662632": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "TM NUMBER TWO LIMITED",
+    "1992-04-16"
+   ],
+   [
+    "RBCO 110 LIMITED",
+    "1992-03-27"
+   ]
+  ],
   "made": "1991-11-13",
   "codes": [
    "47910",
@@ -2287,21 +5179,65 @@
   ]
  },
  "02663988": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "ORION BOOKS LIMITED",
+    "1992-02-24"
+   ],
+   [
+    "DELVERAISE LIMITED",
+    "1992-01-07"
+   ]
+  ],
   "made": "1991-11-19",
   "codes": [
    "58110"
   ]
  },
  "02680212": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "EURO CAR PARTS LIMITED",
+    "2024-02-29"
+   ],
+   [
+    "BENDER LIMITED",
+    "1992-04-29"
+   ]
+  ],
   "made": "1992-01-23",
   "codes": [
    "45320"
   ]
  },
  "02681599": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc-limited-exemption",
+  "accounts": [
+   "total-exemption-full",
+   "2026-02-28"
+  ],
+  "was": [
+   [
+    "CANADA-UNITED KINGDOM COLLOQUIA",
+    "2013-06-14"
+   ]
+  ],
   "made": "1992-01-28",
   "codes": [
    "84110",
@@ -2309,7 +5245,13 @@
   ]
  },
  "02693163": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "full",
+   "2026-03-31"
+  ],
   "made": "1992-02-26",
   "codes": [
    "84210",
@@ -2317,21 +5259,45 @@
   ]
  },
  "02719699": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-07-31"
+  ],
   "made": "1992-05-27",
   "codes": [
    "93199"
   ]
  },
  "02737866": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-03-31"
+  ],
+  "was": [
+   [
+    "GLASTONBURY FESTIVALS (1993) LIMITED",
+    "1993-01-22"
+   ]
+  ],
   "made": "1992-08-06",
   "codes": [
    "90030"
   ]
  },
  "02827333": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2024-11-04"
+  ],
   "made": "1993-06-15",
   "codes": [
    "41202",
@@ -2340,7 +5306,19 @@
   ]
  },
  "02839491": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "DEALGRADE LIMITED",
+    "1994-06-21"
+   ]
+  ],
   "made": "1993-07-26",
   "codes": [
    "22290",
@@ -2350,21 +5328,59 @@
   ]
  },
  "02851421": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "CYTEC FIBERITE LIMITED",
+    "2001-10-01"
+   ],
+   [
+    "CYTEC AEROSPACE LIMITED",
+    "1997-10-30"
+   ],
+   [
+    "SIMCO 560 LIMITED",
+    "1993-10-05"
+   ]
+  ],
   "made": "1993-09-08",
   "codes": [
    "32990"
   ]
  },
  "02856604": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "audit-exemption-subsidiary",
+   "2025-06-30"
+  ],
   "made": "1993-09-24",
   "codes": [
    "90030"
   ]
  },
  "02869292": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "small",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "NEVBRIGHT (53) LIMITED",
+    "1994-01-12"
+   ]
+  ],
   "made": "1993-11-05",
   "codes": [
    "47789",
@@ -2373,21 +5389,51 @@
   ]
  },
  "02878404": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-12-28"
+  ],
   "made": "1993-12-07",
   "codes": [
    "56103"
   ]
  },
  "02880390": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "small",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "STOKECOURT LIMITED",
+    "1994-02-21"
+   ]
+  ],
   "made": "1993-12-14",
   "codes": [
    "68209"
   ]
  },
  "02904597": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "unaudited-abridged",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "SYNSEAL HOLDINGS LIMITED",
+    "2010-03-12"
+   ]
+  ],
   "made": "1994-03-04",
   "codes": [
    "68209",
@@ -2395,7 +5441,23 @@
   ]
  },
  "02923018": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "medium",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "STONES WINE MERCHANTS LIMITED",
+    "2002-02-19"
+   ],
+   [
+    "UPSTREAM PRODUCTIONS LIMITED",
+    "1994-05-16"
+   ]
+  ],
   "made": "1994-04-26",
   "codes": [
    "47240",
@@ -2404,14 +5466,46 @@
   ]
  },
  "02987598": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "ELITE MOBILE PLC",
+    "2009-04-16"
+   ],
+   [
+    "ELITE MOBILE ACCESSORIES LIMITED",
+    "2001-12-28"
+   ]
+  ],
   "made": "1994-11-07",
   "codes": [
    "46900"
   ]
  },
  "02990055": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-01-31"
+  ],
+  "was": [
+   [
+    "ORANGE AERO ENGINE SUPPLIES LIMITED",
+    "2001-08-01"
+   ],
+   [
+    "ORANGE AVIATION LIMITED",
+    "1996-06-17"
+   ]
+  ],
   "made": "1994-11-14",
   "codes": [
    "46180",
@@ -2419,7 +5513,13 @@
   ]
  },
  "03016148": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "1995-01-25",
   "codes": [
    "41100",
@@ -2428,42 +5528,142 @@
   ]
  },
  "03041174": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-07-31"
+  ],
+  "was": [
+   [
+    "NEWCASTLE UNITED (BASKETBALL) LIMITED",
+    "1996-08-12"
+   ],
+   [
+    "OGDEN BASKETBALL (NEWCASTLE) LIMITED",
+    "1996-05-24"
+   ],
+   [
+    "INHOCO 409 LIMITED",
+    "1995-05-26"
+   ]
+  ],
   "made": "1995-04-03",
   "codes": [
    "93120"
   ]
  },
  "03068154": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "small",
+   "2026-08-31"
+  ],
+  "was": [
+   [
+    "CANNOCK LEASING LIMITED",
+    "2001-12-24"
+   ],
+   [
+    "CANNOCK ASSET FINANCE LIMITED",
+    "1996-04-16"
+   ]
+  ],
   "made": "1995-06-14",
   "codes": [
    "64910"
   ]
  },
  "03106525": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "ITV PRODUCTIONS LIMITED",
+    "2008-12-22"
+   ],
+   [
+    "GRANADA MEDIA GROUP LIMITED",
+    "2006-12-29"
+   ]
+  ],
   "made": "1995-09-26",
   "codes": [
    "59113"
   ]
  },
  "03143623": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "audit-exemption-subsidiary",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "LONDON NEWS RADIO LIMITED",
+    "2002-11-08"
+   ],
+   [
+    "BROOKFIND LIMITED",
+    "1996-01-23"
+   ]
+  ],
   "made": "1996-01-04",
   "codes": [
    "60100"
   ]
  },
  "03147640": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "DE FACTO 463 LIMITED",
+    "1996-03-12"
+   ]
+  ],
   "made": "1996-01-17",
   "codes": [
    "59113"
   ]
  },
  "03170814": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "medium",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "BATH RUGBY PLC",
+    "2011-01-11"
+   ],
+   [
+    "BATH RUGBY PLC. LIMITED",
+    "2011-01-11"
+   ],
+   [
+    "BATH RUGBY PLC.",
+    "2011-01-11"
+   ]
+  ],
   "made": "1996-03-12",
   "codes": [
    "93110",
@@ -2471,7 +5671,13 @@
   ]
  },
  "03178081": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-11-30"
+  ],
   "made": "1996-03-26",
   "codes": [
    "46900",
@@ -2479,49 +5685,143 @@
   ]
  },
  "03201382": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "unaudited-abridged",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "OPD GROUP PLC",
+    "2011-07-21"
+   ],
+   [
+    "PSD GROUP PLC",
+    "2005-12-21"
+   ],
+   [
+    "TIMEDSOURCE PUBLIC LIMITED COMPANY",
+    "1996-11-05"
+   ]
+  ],
   "made": "1996-05-21",
   "codes": [
    "64209"
   ]
  },
  "03206088": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "unaudited-abridged",
+   "2026-03-31"
+  ],
   "made": "1996-05-31",
   "codes": [
    "96090"
   ]
  },
  "03213073": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "medium",
+   "2026-06-30"
+  ],
+  "was": [
+   [
+    "BLUE SKY LEISURE LIMITED",
+    "2015-07-29"
+   ],
+   [
+    "HARLEQUIN FOOTBALL CLUB LIMITED ",
+    "2002-11-06"
+   ]
+  ],
   "made": "1996-06-12",
   "codes": [
    "93199"
   ]
  },
  "03245288": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "UK MUSIC 2009 LIMITED",
+    "2019-09-18"
+   ],
+   [
+    "UK MUSIC LIMITED",
+    "2009-01-30"
+   ],
+   [
+    "BRITISH MUSIC RIGHTS LIMITED",
+    "2008-09-26"
+   ]
+  ],
   "made": "1996-08-29",
   "codes": [
    "94990"
   ]
  },
  "03251364": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "group",
+   "2026-01-31"
+  ],
   "made": "1996-09-18",
   "codes": [
    "93199"
   ]
  },
  "03275185": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "1996-11-07",
   "codes": [
    "56301"
   ]
  },
  "03296557": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-03-31"
+  ],
+  "was": [
+   [
+    "GLOBAL RADIO SERVICES LIMITED",
+    "2021-04-01"
+   ],
+   [
+    "GCAP MEDIA SERVICES LIMITED",
+    "2008-10-30"
+   ],
+   [
+    "GWR RADIO SERVICES LIMITED",
+    "2005-05-11"
+   ]
+  ],
   "made": "1996-12-27",
   "codes": [
    "82990",
@@ -2529,84 +5829,198 @@
   ]
  },
  "03320422": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "COUNTY GROUND PROMOTIONS LIMITED",
+    "2000-07-11"
+   ]
+  ],
   "made": "1997-02-18",
   "codes": [
    "93120"
   ]
  },
  "03340027": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "unaudited-abridged",
+   "2025-11-30"
+  ],
   "made": "1997-03-25",
   "codes": [
    "64304"
   ]
  },
  "03359871": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-01-31"
+  ],
   "made": "1997-04-25",
   "codes": [
    "87100"
   ]
  },
  "03375789": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-06-30"
+  ],
   "made": "1997-05-20",
   "codes": [
    "93120"
   ]
  },
  "03407696": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "plc",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "MEASUREPROFIT PUBLIC LIMITED COMPANY",
+    "1998-04-24"
+   ]
+  ],
   "made": "1997-07-23",
   "codes": [
    "70100"
   ]
  },
  "03408967": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "TINSLEY INVESTMENTS LIMITED",
+    "2005-06-07"
+   ]
+  ],
   "made": "1997-07-24",
   "codes": [
    "96090"
   ]
  },
  "03419514": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "group",
+   "2026-06-30"
+  ],
   "made": "1997-08-08",
   "codes": [
    "93199"
   ]
  },
  "03443510": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "1997-10-02",
   "codes": [
    "01500"
   ]
  },
  "03444246": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "THE MCPS-PRS ALLIANCE LIMITED",
+    "2013-07-01"
+   ],
+   [
+    "MUSIC COPYRIGHT OPERATIONAL SERVICES LIMITED",
+    "2001-01-02"
+   ]
+  ],
   "made": "1997-09-29",
   "codes": [
    "82990"
   ]
  },
  "03462318": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-04-30"
+  ],
+  "was": [
+   [
+    "MILLENNIUM CARE U.K. LIMITED",
+    "2009-03-06"
+   ],
+   [
+    "MILLENNIUM CARE (CHORLEY) LIMITED",
+    "2001-12-05"
+   ],
+   [
+    "WORLDWARM LIMITED",
+    "1997-12-11"
+   ]
+  ],
   "made": "1997-11-07",
   "codes": [
    "86900"
   ]
  },
  "03473679": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-06-30"
+  ],
   "made": "1997-11-28",
   "codes": [
    "93199"
   ]
  },
  "03473738": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "medium",
+   "2025-07-31"
+  ],
   "made": "1997-12-01",
   "codes": [
    "01470",
@@ -2614,14 +6028,40 @@
   ]
  },
  "03481321": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "HOLDINGHAM GROUP LIMITED",
+    "2020-06-11"
+   ],
+   [
+    "HAKLUYT & COMPANY LIMITED",
+    "2011-12-09"
+   ],
+   [
+    "HAKLUYT & CO. LIMITED",
+    "1998-02-10"
+   ]
+  ],
   "made": "1997-12-15",
   "codes": [
    "70229"
   ]
  },
  "03484561": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2026-03-31"
+  ],
   "made": "1997-12-22",
   "codes": [
    "52212",
@@ -2629,112 +6069,292 @@
   ]
  },
  "03497029": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "plc",
+  "accounts": [
+   "group",
+   "2026-06-30"
+  ],
   "made": "1998-01-16",
   "codes": [
    "47110"
   ]
  },
  "03506616": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "FLITWARD LIMITED",
+    "1998-06-10"
+   ]
+  ],
   "made": "1998-02-09",
   "codes": [
    "74909"
   ]
  },
  "03514128": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-06-30"
+  ],
   "made": "1998-02-20",
   "codes": [
    "68209"
   ]
  },
  "03521776": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-04-30"
+  ],
+  "was": [
+   [
+    "NEXGEN GROUP LIMITED",
+    "2006-09-22"
+   ],
+   [
+    "NEXT GENERATION (GROUP) LIMITED ",
+    "2000-02-17"
+   ]
+  ],
   "made": "1998-03-04",
   "codes": [
    "70100"
   ]
  },
  "03547158": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "GLEEDS PROPERTY HOLDINGS LIMITED",
+    "2004-07-14"
+   ],
+   [
+    "EXPANSIVE CREVICE LIMITED",
+    "1998-08-03"
+   ]
+  ],
   "made": "1998-04-17",
   "codes": [
    "74909"
   ]
  },
  "03619145": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2024-12-31"
+  ],
+  "was": [
+   [
+    "DELPHGREEN LIMITED",
+    "1998-11-25"
+   ]
+  ],
   "made": "1998-08-20",
   "codes": [
    "46350"
   ]
  },
  "03642327": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "IBIS (455) LIMITED",
+    "1998-12-03"
+   ]
+  ],
   "made": "1998-10-01",
   "codes": [
    "93120"
   ]
  },
  "03643088": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc-limited-exemption",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "BRITISH ACADEMY OF SONGWRITERS, COMPOSERS AND AUTHORS",
+    "2026-11-27"
+   ],
+   [
+    "BRITISH ACADEMY OF COMPOSERS & SONGWRITERS",
+    "2010-05-14"
+   ]
+  ],
   "made": "1998-09-28",
   "codes": [
    "90020"
   ]
  },
  "03674231": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-03-31"
+  ],
   "made": "1998-11-25",
   "codes": [
    "88990"
   ]
  },
  "03675061": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "micro-entity",
+   "2025-11-30"
+  ],
   "made": "1998-11-27",
   "codes": [
    "94920"
   ]
  },
  "03686940": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "full",
+   "2026-03-31"
+  ],
   "made": "1998-12-16",
   "codes": [
    "93199"
   ]
  },
  "03715410": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "RAILCONSULT LIMITED",
+    "1999-08-04"
+   ],
+   [
+    "COUNTCIVIL LIMITED",
+    "1999-06-28"
+   ]
+  ],
   "made": "1999-02-18",
   "codes": [
    "49100"
   ]
  },
  "03791644": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "ROCHELLE STEVENS (FILM & TV) LIMITED",
+    "2012-11-26"
+   ]
+  ],
   "made": "1999-06-18",
   "codes": [
    "96090"
   ]
  },
  "03805556": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2024-12-31"
+  ],
+  "was": [
+   [
+    "LIVE NATION UK HOLDINGS LIMITED ",
+    "2008-01-14"
+   ],
+   [
+    "CLEAR CHANNEL ENTERTAINMENT UK HOLDINGS LIMITED",
+    "2006-02-01"
+   ],
+   [
+    "SFX U.K. HOLDINGS LIMITED",
+    "2001-11-29"
+   ]
+  ],
   "made": "1999-07-12",
   "codes": [
    "70100"
   ]
  },
  "03883707": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "IBIS (537) LIMITED",
+    "1999-12-16"
+   ]
+  ],
   "made": "1999-11-25",
   "codes": [
    "64205"
   ]
  },
  "03937344": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "small",
+   "2025-12-31"
+  ],
   "made": "2000-03-01",
   "codes": [
    "47789",
@@ -2743,56 +6363,150 @@
   ]
  },
  "03955434": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "audit-exemption-subsidiary",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "BASHELFCO 2661 LIMITED",
+    "2000-12-14"
+   ]
+  ],
   "made": "2000-03-24",
   "codes": [
    "70100"
   ]
  },
  "03959649": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "plc",
+  "accounts": [
+   "group",
+   "2025-09-30"
+  ],
   "made": "2000-03-24",
   "codes": [
    "70100"
   ]
  },
  "03977902": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "LAW 2138 LIMITED",
+    "2000-05-04"
+   ]
+  ],
   "made": "2000-04-20",
   "codes": [
    "82990"
   ]
  },
  "03982441": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-08-10"
+  ],
+  "was": [
+   [
+    "PUNCH TAVERNS (PGE) LIMITED",
+    "2019-09-23"
+   ],
+   [
+    "PUNCH GROUP (EQUITY) LIMITED",
+    "2004-09-02"
+   ],
+   [
+    "PUNCH GROUP (EMPLOYEE SHARE SCHEME) LIMITED",
+    "2000-08-11"
+   ]
+  ],
   "made": "2000-04-28",
   "codes": [
    "70100"
   ]
  },
  "04000274": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "2000-05-18",
   "codes": [
    "66300"
   ]
  },
  "04032536": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "PEABODY DEVELOPMENTS LIMITED",
+    "2004-04-14"
+   ]
+  ],
   "made": "2000-07-07",
   "codes": [
    "68100"
   ]
  },
  "04077014": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "audit-exemption-subsidiary",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "MERCHANTCANTOS SERVICES LIMITED",
+    "2022-01-19"
+   ],
+   [
+    "CANTOS COMMUNICATIONS LIMITED",
+    "2012-09-14"
+   ],
+   [
+    "INSITE EXCHANGE LIMITED",
+    "2001-03-27"
+   ]
+  ],
   "made": "2000-09-25",
   "codes": [
    "82990"
   ]
  },
  "04096414": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "unaudited-abridged",
+   "2026-03-31"
+  ],
   "made": "2000-10-25",
   "codes": [
    "46900",
@@ -2801,14 +6515,32 @@
   ]
  },
  "04108747": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "PERSIMMON HOMES DEVELOPMENTS LIMITED",
+    "2000-12-05"
+   ]
+  ],
   "made": "2000-11-16",
   "codes": [
    "41100"
   ]
  },
  "04120606": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
   "made": "2000-12-07",
   "codes": [
    "68209",
@@ -2816,77 +6548,191 @@
   ]
  },
  "04199316": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "plc",
+  "accounts": [
+   "group",
+   "2026-06-30"
+  ],
   "made": "2001-04-12",
   "codes": [
    "46900"
   ]
  },
  "04320977": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "TEMPLECO 554 LIMITED",
+    "2001-12-03"
+   ]
+  ],
   "made": "2001-11-12",
   "codes": [
    "93110"
   ]
  },
  "04334036": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "2001-12-04",
   "codes": [
    "62011"
   ]
  },
  "04348175": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-03-31"
+  ],
+  "was": [
+   [
+    "GLASTONBURY FESTIVAL 2016 LIMITED",
+    "2015-12-15"
+   ],
+   [
+    "GLASTONBURY FESTIVAL 2015 LIMITED",
+    "2015-11-30"
+   ],
+   [
+    "GLASTONBURY FESTIVAL 2014 LIMITED",
+    "2014-09-23"
+   ]
+  ],
   "made": "2002-01-07",
   "codes": [
    "93290"
   ]
  },
  "04353067": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-09-30"
+  ],
   "made": "2002-01-15",
   "codes": [
    "68100"
   ]
  },
  "04415234": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "NBC UNIVERSAL INTERNATIONAL LIMITED",
+    "2011-04-15"
+   ],
+   [
+    "UNIVERSAL PICTURES HOLDINGS UK LIMITED",
+    "2008-09-22"
+   ]
+  ],
   "made": "2002-04-12",
   "codes": [
    "70100"
   ]
  },
  "04422774": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2026-07-31"
+  ],
+  "was": [
+   [
+    "REGAL FINANCIAL LIMITED",
+    "2002-06-07"
+   ]
+  ],
   "made": "2002-04-23",
   "codes": [
    "85310"
   ]
  },
  "04424281": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-07-31"
+  ],
+  "was": [
+   [
+    "CHESTNUT NURSERY SCHOOL (NEWHAM) LTD",
+    "2011-11-01"
+   ]
+  ],
   "made": "2002-04-25",
   "codes": [
    "85100"
   ]
  },
  "04455770": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2002-06-06",
   "codes": [
    "90010"
   ]
  },
  "04487036": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "WRIGHT RESTAURANTS LTD",
+    "2026-01-19"
+   ]
+  ],
   "made": "2002-07-16",
   "codes": [
    "56102"
   ]
  },
  "04507008": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "2002-08-08",
   "codes": [
    "45111",
@@ -2894,35 +6740,97 @@
   ]
  },
  "04511776": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "B.B. COMMODITIES LIMITED",
+    "2007-09-17"
+   ]
+  ],
   "made": "2002-08-15",
   "codes": [
    "46711"
   ]
  },
  "04513462": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-01-31"
+  ],
+  "was": [
+   [
+    "A.C. LIGHTING (HOLDINGS) LIMITED",
+    "2022-04-12"
+   ]
+  ],
   "made": "2002-08-16",
   "codes": [
    "70100"
   ]
  },
  "04573250": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "medium",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "BARNSLEY FOOTBALL CLUB 2002 LIMITED",
+    "2020-01-24"
+   ],
+   [
+    "COBCO (515) LIMITED",
+    "2003-01-14"
+   ]
+  ],
   "made": "2002-10-25",
   "codes": [
    "93199"
   ]
  },
  "04586941": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "plc",
+  "accounts": [
+   "group",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "QINETIQ GROUP LIMITED",
+    "2006-01-11"
+   ],
+   [
+    "QINETIQ HOLDINGS LIMITED",
+    "2005-12-08"
+   ]
+  ],
   "made": "2002-11-11",
   "codes": [
    "70100"
   ]
  },
  "04599328": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "2002-11-25",
   "codes": [
    "42220",
@@ -2931,63 +6839,171 @@
   ]
  },
  "04659625": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2026-06-30"
+  ],
+  "was": [
+   [
+    "CORRIES SOLICITORS LIMITED",
+    "2005-12-09"
+   ],
+   [
+    "CORRIES SOLICITORS LIMITED",
+    "2005-12-09"
+   ]
+  ],
   "made": "2003-02-07",
   "codes": [
    "69102"
   ]
  },
  "04659712": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "DFT OLR1 LIMITED",
+    "2018-02-14"
+   ],
+   [
+    "GW RAILWAY LIMITED",
+    "2016-07-16"
+   ],
+   [
+    "STRUTTON RAIL LIMITED",
+    "2013-06-18"
+   ]
+  ],
   "made": "2003-02-07",
   "codes": [
    "49100"
   ]
  },
  "04741413": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-04-30"
+  ],
   "made": "2003-04-23",
   "codes": [
    "70229"
   ]
  },
  "04742426": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "small",
+   "2025-12-31"
+  ],
   "made": "2003-04-23",
   "codes": [
    "74909"
   ]
  },
  "04782459": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-06-29"
+  ],
+  "was": [
+   [
+    "DUSK HOUSE LIMITED",
+    "2003-07-07"
+   ]
+  ],
   "made": "2003-05-30",
   "codes": [
    "56101"
   ]
  },
  "04868952": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-08-31"
+  ],
   "made": "2003-08-18",
   "codes": [
    "69102"
   ]
  },
  "04870331": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "unaudited-abridged",
+   "2025-11-30"
+  ],
   "made": "2003-08-19",
   "codes": [
    "87900"
   ]
  },
  "04881705": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2024-12-31"
+  ],
+  "was": [
+   [
+    "PERTEMPS INVESTMENTS LIMITED",
+    "2010-11-29"
+   ],
+   [
+    "MACBETH 23 LIMITED",
+    "2003-10-15"
+   ]
+  ],
   "made": "2003-08-29",
   "codes": [
    "78109"
   ]
  },
  "04940414": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "BLUEHALL PROPERTIES LIMITED",
+    "2012-09-17"
+   ],
+   [
+    "UK LAND COMMERCIAL LIMITED",
+    "2008-06-18"
+   ],
+   [
+    "UK LAND COMMERICAL LIMITED",
+    "2005-04-29"
+   ]
+  ],
   "made": "2003-10-22",
   "codes": [
    "68209",
@@ -2995,84 +7011,206 @@
   ]
  },
  "04987694": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "NEW CT LIMITED",
+    "2004-07-07"
+   ],
+   [
+    "TRUSHELFCO (NO.3017) LIMITED",
+    "2004-02-11"
+   ]
+  ],
   "made": "2003-12-08",
   "codes": [
    "64209"
   ]
  },
  "05035508": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "TONOCO CONSULTANTS LIMITED",
+    "2004-05-05"
+   ]
+  ],
   "made": "2004-02-05",
   "codes": [
    "74909"
   ]
  },
  "05113719": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2026-01-31"
+  ],
+  "was": [
+   [
+    "BROOMCO (3461) LIMITED",
+    "2004-07-28"
+   ]
+  ],
   "made": "2004-04-27",
   "codes": [
    "64209"
   ]
  },
  "05204672": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
   "made": "2004-08-12",
   "codes": [
    "82990"
   ]
  },
  "05332261": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "FIELDSEC 317 LIMITED",
+    "2005-06-10"
+   ]
+  ],
   "made": "2005-01-13",
   "codes": [
    "70100"
   ]
  },
  "05337528": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-06-30"
+  ],
   "made": "2005-01-19",
   "codes": [
    "62012"
   ]
  },
  "05382541": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2005-03-04",
   "codes": [
    "96090"
   ]
  },
  "05389456": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2005-03-11",
   "codes": [
    "55900"
   ]
  },
  "05391145": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "micro-entity",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "COMPASS - DIRECTION FOR THE DEMOCRATIC LEFT LTD",
+    "2019-04-09"
+   ]
+  ],
   "made": "2005-03-14",
   "codes": [
    "94920"
   ]
  },
  "05495085": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "NAPIT REGISTRATION LIMITED",
+    "2006-08-24"
+   ]
+  ],
   "made": "2005-06-29",
   "codes": [
    "82110"
   ]
  },
  "05496189": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-09-30"
+  ],
   "made": "2005-07-01",
   "codes": [
    "86900"
   ]
  },
  "05603015": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "MOBILE-J LIMITED",
+    "2009-02-09"
+   ],
+   [
+    "JAVA MOBILE LIMITED",
+    "2006-04-20"
+   ]
+  ],
   "made": "2005-10-25",
   "codes": [
    "58290",
@@ -3080,14 +7218,26 @@
   ]
  },
  "05639696": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "small",
+   "2026-03-31"
+  ],
   "made": "2005-11-29",
   "codes": [
    "84220"
   ]
  },
  "05669451": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc-limited-exemption",
+  "accounts": [
+   "small",
+   "2025-12-31"
+  ],
   "made": "2006-01-09",
   "codes": [
    "85590",
@@ -3095,154 +7245,368 @@
   ]
  },
  "05683279": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "GOODCARE LIMITED",
+    "2026-08-05"
+   ]
+  ],
   "made": "2006-01-22",
   "codes": [
    "68209"
   ]
  },
  "05704158": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "2006-02-09",
   "codes": [
    "96090"
   ]
  },
  "05757208": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "BAA LIMITED",
+    "2012-09-21"
+   ],
+   [
+    "AIRPORT DEVELOPMENT AND INVESTMENT LIMITED",
+    "2008-10-06"
+   ],
+   [
+    "FGP BIDCO LIMITED",
+    "2006-04-06"
+   ]
+  ],
   "made": "2006-03-27",
   "codes": [
    "70100"
   ]
  },
  "05835638": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
   "made": "2006-06-02",
   "codes": [
    "93199"
   ]
  },
  "05855972": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2006-06-23",
   "codes": [
    "82990"
   ]
  },
  "05926572": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-09-30"
+  ],
   "made": "2006-09-06",
   "codes": [
    "42990"
   ]
  },
  "05933624": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "KITBAG LIMITED",
+    "2016-04-05"
+   ],
+   [
+    "HAMSARD 3017 LIMITED",
+    "2006-10-16"
+   ]
+  ],
   "made": "2006-09-13",
   "codes": [
    "47910"
   ]
  },
  "05940352": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc-limited-exemption",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "THE GREAT NORTH RUN CULTURAL AND COMMUNITY FOUNDATION",
+    "2008-04-01"
+   ]
+  ],
   "made": "2006-09-19",
   "codes": [
    "90030"
   ]
  },
  "05943538": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2006-09-22",
   "codes": [
    "90030"
   ]
  },
  "06040841": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "2007-01-03",
   "codes": [
    "68209"
   ]
  },
  "06131587": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "full",
+   "2025-11-30"
+  ],
   "made": "2007-02-28",
   "codes": [
    "94990"
   ]
  },
  "06187045": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-03-31"
+  ],
   "made": "2007-03-27",
   "codes": [
    "51102"
   ]
  },
  "06233875": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "LEEDS UNITED 2007 LIMITED",
+    "2008-06-06"
+   ]
+  ],
   "made": "2007-05-01",
   "codes": [
    "93110"
   ]
  },
  "06239184": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "CURRENT AFFAIRS LIMITED",
+    "2007-07-26"
+   ]
+  ],
   "made": "2007-05-08",
   "codes": [
    "82990"
   ]
  },
  "06251684": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "THIS IS GLOBAL LIMITED",
+    "2017-02-08"
+   ],
+   [
+    "GLOBAL RADIO UK LIMITED",
+    "2012-07-31"
+   ],
+   [
+    "EYRECOURT INVESTMENTS UK LIMITED",
+    "2007-06-22"
+   ]
+  ],
   "made": "2007-05-18",
   "codes": [
    "70100"
   ]
  },
  "06317947": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "LUDLOW REAL ESTATE LIMITED",
+    "2011-03-02"
+   ],
+   [
+    "LAYHILL SERVICES LIMITED",
+    "2010-09-24"
+   ],
+   [
+    "LAYHILL LIMITED",
+    "2008-09-09"
+   ]
+  ],
   "made": "2007-07-19",
   "codes": [
    "70100"
   ]
  },
  "06410885": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "small",
+   "2025-06-30"
+  ],
   "made": "2007-10-29",
   "codes": [
    "41100"
   ]
  },
  "06452500": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "2007-12-13",
   "codes": [
    "82990"
   ]
  },
  "06473135": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "dormant",
+   "2025-06-30"
+  ],
   "made": "2008-01-15",
   "codes": [
    "74909"
   ]
  },
  "06494521": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2008-02-05",
   "codes": [
    "82990"
   ]
  },
  "06621179": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "ARKOLAS LIMITED",
+    "2008-10-10"
+   ]
+  ],
   "made": "2008-06-16",
   "codes": [
    "88100"
   ]
  },
  "06763241": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2008-12-02",
   "codes": [
    "47990",
@@ -3250,35 +7614,71 @@
   ]
  },
  "06795804": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "small",
+   "2025-12-31"
+  ],
   "made": "2009-01-20",
   "codes": [
    "94120"
   ]
  },
  "06802470": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
   "made": "2009-01-27",
   "codes": [
    "70100"
   ]
  },
  "06816897": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "small",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "FESTIVAL ARTIST PRODUCTION LIMITED",
+    "2011-07-14"
+   ]
+  ],
   "made": "2009-02-11",
   "codes": [
    "82110"
   ]
  },
  "06819939": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2026-02-28"
+  ],
   "made": "2009-02-16",
   "codes": [
    "58190"
   ]
  },
  "06865444": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2009-04-01",
   "codes": [
    "46770",
@@ -3286,7 +7686,19 @@
   ]
  },
  "06886828": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-04-30"
+  ],
+  "was": [
+   [
+    "MJR HARRIS LIMITED",
+    "2015-01-14"
+   ]
+  ],
   "made": "2009-04-24",
   "codes": [
    "58190",
@@ -3295,21 +7707,45 @@
   ]
  },
  "06913437": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-06-30"
+  ],
   "made": "2009-05-22",
   "codes": [
    "82302"
   ]
  },
  "06957501": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "SKYTEMPS LIMITED",
+    "2011-01-21"
+   ]
+  ],
   "made": "2009-07-09",
   "codes": [
    "25990"
   ]
  },
  "06993978": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "unaudited-abridged",
+   "2025-12-31"
+  ],
   "made": "2009-08-18",
   "codes": [
    "55300",
@@ -3319,7 +7755,13 @@
   ]
  },
  "06995649": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc-limited-exemption",
+  "accounts": [
+   "group",
+   "2025-08-31"
+  ],
   "made": "2009-08-19",
   "codes": [
    "85200",
@@ -3329,7 +7771,13 @@
   ]
  },
  "07019235": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2026-02-28"
+  ],
   "made": "2009-09-15",
   "codes": [
    "68209",
@@ -3337,7 +7785,13 @@
   ]
  },
  "07036550": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-10-31"
+  ],
   "made": "2009-10-07",
   "codes": [
    "14120",
@@ -3345,14 +7799,32 @@
   ]
  },
  "07042898": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "ROLCO 316 LIMITED",
+    "2010-12-06"
+   ]
+  ],
   "made": "2009-10-14",
   "codes": [
    "70100"
   ]
  },
  "07042994": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "2009-10-14",
   "codes": [
    "62012",
@@ -3362,14 +7834,26 @@
   ]
  },
  "07078429": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "medium",
+   "2026-03-31"
+  ],
   "made": "2009-11-17",
   "codes": [
    "69102"
   ]
  },
  "07079981": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-11-30"
+  ],
   "made": "2009-11-18",
   "codes": [
    "68209",
@@ -3377,7 +7861,19 @@
   ]
  },
  "07094851": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "MACE INTERNATIONAL (UK) LIMITED",
+    "2021-02-02"
+   ]
+  ],
   "made": "2009-12-03",
   "codes": [
    "70229",
@@ -3385,7 +7881,13 @@
   ]
  },
  "07103621": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-10-31"
+  ],
   "made": "2009-12-14",
   "codes": [
    "63990",
@@ -3395,84 +7897,206 @@
   ]
  },
  "07110641": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "BUILT ENVIRONMENT NETWORKING LIMITED",
+    "2026-07-21"
+   ]
+  ],
   "made": "2009-12-22",
   "codes": [
    "74909"
   ]
  },
  "07153492": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-03-31"
+  ],
   "made": "2010-02-10",
   "codes": [
    "35300"
   ]
  },
  "07221115": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "unaudited-abridged",
+   "2025-07-31"
+  ],
   "made": "2010-04-13",
   "codes": [
    "69201"
   ]
  },
  "07238787": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "2010-04-29",
   "codes": [
    "56302"
   ]
  },
  "07353802": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-08-31"
+  ],
   "made": "2010-08-23",
   "codes": [
    "70229"
   ]
  },
  "07426849": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "small",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "ADI BUILDING MANAGEMENT SYSTEMS LIMITED",
+    "2016-01-19"
+   ]
+  ],
   "made": "2010-11-02",
   "codes": [
    "70100"
   ]
  },
  "07455308": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-11-30"
+  ],
+  "was": [
+   [
+    "ETHOS FUNDRAISING LIMITED",
+    "2022-09-01"
+   ],
+   [
+    "TEAM ARMY LIMITED",
+    "2011-08-05"
+   ]
+  ],
   "made": "2010-11-30",
   "codes": [
    "82990"
   ]
  },
  "07459469": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "LTA CLG LIMITED",
+    "2011-06-28"
+   ]
+  ],
   "made": "2010-12-03",
   "codes": [
    "93199"
   ]
  },
  "07460992": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "2010-12-06",
   "codes": [
    "90020"
   ]
  },
  "07462722": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-03-31"
+  ],
+  "was": [
+   [
+    "UK COMMERCIAL CLEANING SOLUTIONS LTD.",
+    "2021-05-10"
+   ],
+   [
+    "UK COMMERCIAL CLEANING (NORTH EAST) LTD",
+    "2012-01-26"
+   ]
+  ],
   "made": "2010-12-07",
   "codes": [
    "39000"
   ]
  },
  "07465741": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc-limited-exemption",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "THE HENRY JACKSON SOCIETY LIMITED",
+    "2011-03-03"
+   ]
+  ],
   "made": "2010-12-09",
   "codes": [
    "84210"
   ]
  },
  "07512777": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "total-exemption-full",
+   "2025-03-31"
+  ],
+  "was": [
+   [
+    "CENTRE FOR TURKEY STUDIES & DEVELOPMENT",
+    "2025-07-17"
+   ]
+  ],
   "made": "2011-02-01",
   "codes": [
    "90010",
@@ -3482,7 +8106,13 @@
   ]
  },
  "07541257": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2011-02-24",
   "codes": [
    "70229",
@@ -3490,42 +8120,104 @@
   ]
  },
  "07542121": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "small",
+   "2025-05-31"
+  ],
   "made": "2011-02-24",
   "codes": [
    "70229"
   ]
  },
  "07546773": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-07-31"
+  ],
   "made": "2011-03-01",
   "codes": [
    "93199"
   ]
  },
  "07612487": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-05-31"
+  ],
+  "was": [
+   [
+    "OTIUM ENTERTAINMENT GROUP LIMITED",
+    "2023-01-27"
+   ]
+  ],
   "made": "2011-04-21",
   "codes": [
    "93120"
   ]
  },
  "07693772": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "2011-07-05",
   "codes": [
    "32990"
   ]
  },
  "07698963": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "ITV AMBER LIMITED",
+    "2011-08-19"
+   ]
+  ],
   "made": "2011-07-08",
   "codes": [
    "59113"
   ]
  },
  "07701126": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-unlimited",
+  "accounts": [
+   "total-exemption-full",
+   "2020-12-31"
+  ],
+  "was": [
+   [
+    "MORGAN CREST LIMITED",
+    "2022-09-13"
+   ],
+   [
+    "MORGAN CREST PHOTOGRAPHY LIMITED",
+    "2017-01-26"
+   ],
+   [
+    "MORGAN CREST LIMITED",
+    "2013-05-21"
+   ]
+  ],
   "made": "2011-07-12",
   "codes": [
    "68209",
@@ -3533,7 +8225,13 @@
   ]
  },
  "07728574": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-08-31"
+  ],
   "made": "2011-08-03",
   "codes": [
    "86900",
@@ -3541,14 +8239,40 @@
   ]
  },
  "07746921": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "DOMINVS GROUP LIMITED",
+    "2023-02-22"
+   ],
+   [
+    "DOMINVS LIVING LIMITED",
+    "2013-09-24"
+   ],
+   [
+    "CPJ CORPORATE LIMITED",
+    "2012-06-26"
+   ]
+  ],
   "made": "2011-08-19",
   "codes": [
    "68320"
   ]
  },
  "07769563": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2024-09-30"
+  ],
   "made": "2011-09-12",
   "codes": [
    "77110",
@@ -3556,77 +8280,187 @@
   ]
  },
  "07818858": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "TEN ENTERPRISES LIMITED",
+    "2018-08-21"
+   ],
+   [
+    "WE MAKE WAVES LIMITED",
+    "2018-05-17"
+   ]
+  ],
   "made": "2011-10-21",
   "codes": [
    "96090"
   ]
  },
  "07833396": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc-limited-exemption",
+  "accounts": [
+   "group",
+   "2026-03-30"
+  ],
   "made": "2011-11-03",
   "codes": [
    "88990"
   ]
  },
  "07844715": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "2011-11-11",
   "codes": [
    "96090"
   ]
  },
  "07877552": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2011-12-09",
   "codes": [
    "62020"
   ]
  },
  "07934306": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2026-03-31"
+  ],
   "made": "2012-02-02",
   "codes": [
    "49100"
   ]
  },
  "07940335": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "PORTSMOUTH SUPPORTERS TRUST (OPERATIONS) LIMITED",
+    "2012-09-14"
+   ]
+  ],
   "made": "2012-02-07",
   "codes": [
    "93199"
   ]
  },
  "07956480": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "KILIMANJARO HOLDINGS LIMITED",
+    "2024-02-22"
+   ]
+  ],
   "made": "2012-02-20",
   "codes": [
    "70100"
   ]
  },
  "07993954": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-03-31"
+  ],
+  "was": [
+   [
+    "131 THE PROMENADE LIMITED",
+    "2020-02-03"
+   ]
+  ],
   "made": "2012-03-16",
   "codes": [
    "56302"
   ]
  },
  "07997040": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "ARENA LEISURE LIMITED",
+    "2012-10-17"
+   ],
+   [
+    "ARENA RACING CORPORATION LIMITED",
+    "2012-08-23"
+   ]
+  ],
   "made": "2012-03-20",
   "codes": [
    "82990"
   ]
  },
  "08046145": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-04-30"
+  ],
   "made": "2012-04-25",
   "codes": [
    "68209"
   ]
  },
  "08049710": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc-limited-exemption",
+  "accounts": [
+   "group",
+   "2025-07-31"
+  ],
+  "was": [
+   [
+    "HARPER ADAMS UNIVERSITY COLLEGE",
+    "2013-01-09"
+   ]
+  ],
   "made": "2012-04-27",
   "codes": [
    "85421",
@@ -3635,70 +8469,158 @@
   ]
  },
  "08070514": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "WESTON ECHO LIMITED",
+    "2012-09-27"
+   ]
+  ],
   "made": "2012-05-16",
   "codes": [
    "58190"
   ]
  },
  "08080948": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-07-31"
+  ],
   "made": "2012-05-23",
   "codes": [
    "38110"
   ]
  },
  "08114952": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "total-exemption-full",
+   "2026-07-31"
+  ],
   "made": "2012-06-21",
   "codes": [
    "82990"
   ]
  },
  "08137487": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "2012-07-10",
   "codes": [
    "66220"
   ]
  },
  "08143502": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-08-31"
+  ],
   "made": "2012-07-16",
   "codes": [
    "68209"
   ]
  },
  "08145699": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "OPEN DOOR AUCTIONS LIMITED",
+    "2015-02-25"
+   ]
+  ],
   "made": "2012-07-17",
   "codes": [
    "68310"
   ]
  },
  "08212925": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-03-31"
+  ],
   "made": "2012-09-13",
   "codes": [
    "47240"
   ]
  },
  "08215888": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "plc",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "TRITAX REIT PLC",
+    "2013-10-11"
+   ],
+   [
+    "TRITAX INCOME REAL ESTATE INVESTMENT TRUST PLC",
+    "2012-09-27"
+   ]
+  ],
   "made": "2012-09-14",
   "codes": [
    "68209"
   ]
  },
  "08241785": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "total-exemption-full",
+   "2025-10-31"
+  ],
+  "was": [
+   [
+    "THE MARIPOSA TRUST",
+    "2024-09-27"
+   ]
+  ],
   "made": "2012-10-05",
   "codes": [
    "94990"
   ]
  },
  "08331581": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "2012-12-14",
   "codes": [
    "41201",
@@ -3707,35 +8629,83 @@
   ]
  },
  "08376306": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-01-31"
+  ],
+  "was": [
+   [
+    "MARK PRITCHARD ADVISORY LTD",
+    "2022-03-25"
+   ]
+  ],
   "made": "2013-01-25",
   "codes": [
    "73200"
   ]
  },
  "08449586": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "plc",
+  "accounts": [
+   "group",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "SULNOX FUEL FUSIONS PLC",
+    "2018-09-08"
+   ]
+  ],
   "made": "2013-03-18",
   "codes": [
    "20530"
   ]
  },
  "08557765": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "medium",
+   "2025-11-30"
+  ],
   "made": "2013-06-05",
   "codes": [
    "51102"
   ]
  },
  "08586788": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "SANDCO 1269 LIMITED",
+    "2013-09-05"
+   ]
+  ],
   "made": "2013-06-26",
   "codes": [
    "70229"
   ]
  },
  "08597513": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "2013-07-04",
   "codes": [
    "59113",
@@ -3743,21 +8713,45 @@
   ]
  },
  "08694498": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-07-31"
+  ],
+  "was": [
+   [
+    "NAWAAB RESTAURANT (PERIVALE) LIMITED",
+    "2017-06-28"
+   ]
+  ],
   "made": "2013-09-17",
   "codes": [
    "56102"
   ]
  },
  "08708134": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2013-09-26",
   "codes": [
    "86900"
   ]
  },
  "08748737": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "dormant",
+   "2014-10-31"
+  ],
   "made": "2013-10-25",
   "codes": [
    "99999"
@@ -3765,63 +8759,133 @@
   "status": "dissolved"
  },
  "08765536": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2026-03-31"
+  ],
   "made": "2013-11-07",
   "codes": [
    "49100"
   ]
  },
  "08775686": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "small",
+   "2025-12-31"
+  ],
   "made": "2013-11-14",
   "codes": [
    "82990"
   ]
  },
  "08823586": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "2013-12-20",
   "codes": [
    "70229"
   ]
  },
  "08829779": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "WALES INTERNATIONAL CONVENTION CENTRE LIMITED",
+    "2017-03-24"
+   ],
+   [
+    "CELTIC MANOR 2014 LIMITED",
+    "2016-12-21"
+   ]
+  ],
   "made": "2014-01-02",
   "codes": [
    "68202"
   ]
  },
  "08860151": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2014-01-24",
   "codes": [
    "96090"
   ]
  },
  "08860726": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "plc",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "INFORMA LIMITED",
+    "2014-05-14"
+   ]
+  ],
   "made": "2014-01-24",
   "codes": [
    "70100"
   ]
  },
  "08918439": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-02-28"
+  ],
   "made": "2014-03-03",
   "codes": [
    "68320"
   ]
  },
  "09010358": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-04-30"
+  ],
   "made": "2014-04-24",
   "codes": [
    "70229"
   ]
  },
  "09041508": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-03-28"
+  ],
   "made": "2014-05-15",
   "codes": [
    "18129",
@@ -3829,28 +8893,62 @@
   ]
  },
  "09137387": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2026-06-30"
+  ],
   "made": "2014-07-18",
   "codes": [
    "71129"
   ]
  },
  "09199533": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "dormant",
+   "2025-09-30"
+  ],
   "made": "2014-09-02",
   "codes": [
    "93199"
   ]
  },
  "09260561": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "medium",
+   "2025-08-31"
+  ],
   "made": "2014-10-13",
   "codes": [
    "81210"
   ]
  },
  "09363499": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2024-12-31"
+  ],
+  "was": [
+   [
+    "VLRD (THE BOARDWALK) LTD",
+    "2017-09-18"
+   ],
+   [
+    "VLRD LIMITED",
+    "2016-05-24"
+   ]
+  ],
   "made": "2014-12-22",
   "codes": [
    "68320",
@@ -3858,21 +8956,45 @@
   ]
  },
  "09405401": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "2015-01-26",
   "codes": [
    "66300"
   ]
  },
  "09439764": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-09-30"
+  ],
   "made": "2015-02-13",
   "codes": [
    "82990"
   ]
  },
  "09463123": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "ALTO IT SOLUTIONS LIMITED",
+    "2016-08-12"
+   ]
+  ],
   "made": "2015-02-27",
   "codes": [
    "41100",
@@ -3882,116 +9004,278 @@
   ]
  },
  "09562237": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "total-exemption-full",
+   "2025-06-29"
+  ],
   "made": "2015-04-27",
   "codes": [
    "82990"
   ]
  },
  "09591953": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "dormant",
+   "2025-12-31"
+  ],
   "made": "2015-05-14",
   "codes": [
    "59133"
   ]
  },
  "09630980": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "total-exemption-full",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "LABOUR TOGETHER LIMITED",
+    "2026-07-08"
+   ],
+   [
+    "COMMON GOOD LABOUR LIMITED",
+    "2015-09-01"
+   ]
+  ],
   "made": "2015-06-09",
   "codes": [
    "94990"
   ]
  },
  "09657651": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-03-31"
+  ],
   "made": "2015-06-25",
   "codes": [
    "68209"
   ]
  },
  "09717350": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "plc",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "COCA-COLA EUROPEAN PARTNERS PLC",
+    "2021-05-10"
+   ],
+   [
+    "COCA-COLA EUROPEAN PARTNERS LIMITED",
+    "2016-05-04"
+   ],
+   [
+    "SPARK ORANGE LIMITED",
+    "2015-08-06"
+   ]
+  ],
   "made": "2015-08-04",
   "codes": [
    "11070"
   ]
  },
  "09718143": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "QUIDNET (GHB) LTD",
+    "2019-04-03"
+   ],
+   [
+    "GH 2015 NEWCO LIMITED",
+    "2015-11-12"
+   ],
+   [
+    "GH 2015 - RICHARD TICE 100% LIMITED",
+    "2015-08-08"
+   ]
+  ],
   "made": "2015-08-05",
   "codes": [
    "68209"
   ]
  },
  "09735057": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "2015-08-16",
   "codes": [
    "64209"
   ]
  },
  "09783645": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "dormant",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "ROOST HILLS LIMITED",
+    "2015-11-11"
+   ]
+  ],
   "made": "2015-09-18",
   "codes": [
    "99999"
   ]
  },
  "09801842": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "2015-09-30",
   "codes": [
    "41100"
   ]
  },
  "09804949": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "2015-10-02",
   "codes": [
    "60100"
   ]
  },
  "09824888": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-07-31"
+  ],
   "made": "2015-10-14",
   "codes": [
    "68209"
   ]
  },
  "09826787": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc-limited-exemption",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
   "made": "2015-10-15",
   "codes": [
    "94110"
   ]
  },
  "09836900": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-03-31"
+  ],
+  "was": [
+   [
+    "YEW TREE PRODUCTIONS LIMITED",
+    "2016-01-05"
+   ]
+  ],
   "made": "2015-10-22",
   "codes": [
    "59113"
   ]
  },
  "09883118": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-11-30"
+  ],
   "made": "2015-11-23",
   "codes": [
    "70229"
   ]
  },
  "09928412": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "plc",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "HSBC UK RFB PLC",
+    "2017-08-21"
+   ],
+   [
+    "HSBC UK RFB LIMITED",
+    "2017-08-08"
+   ]
+  ],
   "made": "2015-12-23",
   "codes": [
    "64191"
   ]
  },
  "FC019284": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "oversea-company",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "1996-06-24"
  },
  "NI015738": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-06-30"
+  ],
   "made": "1982-04-20",
   "codes": [
    "20590",
@@ -3999,106 +9283,312 @@
   ]
  },
  "NI623965": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-07-31"
+  ],
   "made": "2014-04-08",
   "codes": [
    "69102"
   ]
  },
  "OC301149": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "group",
+   "2025-06-30"
+  ],
   "made": "2001-12-13"
  },
  "OC303525": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "group",
+   "2025-06-30"
+  ],
   "made": "2002-12-09"
  },
  "OC306074": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "group",
+   "2025-03-31"
+  ],
+  "was": [
+   [
+    "FENCHURCH PARTNERS LLP",
+    "2013-10-02"
+   ]
+  ],
   "made": "2003-11-19"
  },
  "OC312267": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2005-03-17"
  },
  "OC322045": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "group",
+   "2026-04-30"
+  ],
+  "was": [
+   [
+    "DENTONS UKMEA LLP",
+    "2018-02-19"
+   ],
+   [
+    "SNR DENTON UK LLP",
+    "2013-03-28"
+   ],
+   [
+    "DENTON WILDE SAPTE LLP",
+    "2010-09-30"
+   ]
+  ],
   "made": "2006-09-01"
  },
  "OC322355": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "BLYTHE LIGGINS SOLICITORS LLP",
+    "2015-11-25"
+   ]
+  ],
   "made": "2006-09-12"
  },
  "OC328697": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "NORTON ROSE LLP",
+    "2013-06-03"
+   ]
+  ],
   "made": "2007-05-30"
  },
  "OC334406": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "group",
+   "2025-03-31"
+  ],
   "made": "2008-01-28"
  },
  "OC335189": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "full",
+   "2025-03-31"
+  ],
   "made": "2008-02-29"
  },
  "OC340697": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "SMETHURST & PAGE LLP",
+    "2009-12-10"
+   ]
+  ],
   "made": "2008-10-09"
  },
  "OC344696": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2009-04-06"
  },
  "OC345117": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "group",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "CAXTON EUROPE LLP",
+    "2025-04-07"
+   ]
+  ],
   "made": "2009-04-22"
  },
  "OC353198": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "full",
+   "2026-04-30"
+  ],
   "made": "2010-03-12"
  },
  "OC354497": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2010-04-28"
  },
  "OC356468": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "group",
+   "2025-04-30"
+  ],
   "made": "2010-07-15"
  },
  "OC356892": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "2010-08-03"
  },
  "OC371772": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2012-01-25"
  },
  "OC372714": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "group",
+   "2026-03-31"
+  ],
+  "was": [
+   [
+    "GH LEGAL SOLUTIONS LLP",
+    "2013-08-07"
+   ]
+  ],
   "made": "2012-02-22"
  },
  "OC372774": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "full",
+   "2026-03-31"
+  ],
   "made": "2012-02-23"
  },
  "OC412989": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "total-exemption-full",
+   "2025-03-31"
+  ],
   "made": "2016-07-27"
  },
  "OC418072": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "audited-abridged",
+   "2025-12-31"
+  ],
   "made": "2017-07-06"
  },
  "OC419377": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2017-10-05"
  },
  "OC448813": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "full",
+   "2025-03-31"
+  ],
+  "was": [
+   [
+    "LMH CAPITAL (UK) LLP",
+    "2023-11-28"
+   ]
+  ],
   "made": "2023-08-23"
  },
  "OC451782": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "small",
+   "2025-12-31"
+  ],
   "made": "2024-04-09"
  },
  "RC000057": {
@@ -4114,7 +9604,23 @@
   "seen": "2026-12-23"
  },
  "SC027389": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "HARPER COLLINS PUBLISHERS LIMITED",
+    "2015-09-29"
+   ],
+   [
+    "WILLIAM COLLINS LIMITED",
+    "1990-02-01"
+   ]
+  ],
   "made": "1949-11-29",
   "codes": [
    "58110",
@@ -4122,35 +9628,95 @@
   ]
  },
  "SC052543": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-03-31"
+  ],
   "made": "1973-03-15",
   "codes": [
    "93210"
   ]
  },
  "SC096623": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
   "made": "1986-01-06",
   "codes": [
    "52230"
   ]
  },
  "SC108857": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "group",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "THE EDINBURGH MILITARY TATTOO (CHARITIES) LIMITED",
+    "2010-01-06"
+   ],
+   [
+    "THE EDINBURGH MILITARY TATTOO LIMITED",
+    "1991-05-17"
+   ]
+  ],
   "made": "1988-01-22",
   "codes": [
    "88990"
   ]
  },
  "SC125363": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "plc",
+  "accounts": [
+   "group",
+   "2025-11-30"
+  ],
+  "was": [
+   [
+    "DOW INVESTMENTS LIMITED",
+    "2011-11-23"
+   ]
+  ],
   "made": "1990-05-31",
   "codes": [
    "64209"
   ]
  },
  "SC132061": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "SCOTTISH RUGBY UNION LIMITED",
+    "2022-11-02"
+   ],
+   [
+    "SCOTTISH RUGBY UNION PLC",
+    "2017-12-04"
+   ],
+   [
+    "COMLAW NO. 261 LIMITED",
+    "1991-07-02"
+   ]
+  ],
   "made": "1991-05-29",
   "codes": [
    "93110",
@@ -4158,14 +9724,32 @@
   ]
  },
  "SC247047": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
   "made": "2003-04-02",
   "codes": [
    "93199"
   ]
  },
  "SC252388": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-12-31"
+  ],
+  "was": [
+   [
+    "GOLDEN ACRE DAIRY FOODS LIMITED",
+    "2019-07-01"
+   ]
+  ],
   "made": "2003-07-07",
   "codes": [
    "46170",
@@ -4173,21 +9757,39 @@
   ]
  },
  "SC256809": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "full",
+   "2025-03-31"
+  ],
   "made": "2003-09-30",
   "codes": [
    "46190"
   ]
  },
  "SC269529": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2026-03-31"
+  ],
   "made": "2004-06-18",
   "codes": [
    "59200"
   ]
  },
  "SC292439": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "dormant",
+   "2019-10-31"
+  ],
   "made": "2005-10-31",
   "codes": [
    "99999"
@@ -4195,56 +9797,104 @@
   "status": "dissolved"
  },
  "SC331673": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc",
+  "accounts": [
+   "total-exemption-full",
+   "2026-03-31"
+  ],
   "made": "2007-10-01",
   "codes": [
    "90020"
   ]
  },
  "SC352745": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2026-05-31"
+  ],
   "made": "2008-12-19",
   "codes": [
    "68320"
   ]
  },
  "SC392439": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2026-03-31"
+  ],
   "made": "2011-01-28",
   "codes": [
    "35110"
   ]
  },
  "SC559988": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-12-31"
+  ],
   "made": "2017-03-09",
   "codes": [
    "68209"
   ]
  },
  "SC570493": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "total-exemption-full",
+   "2025-12-31"
+  ],
   "made": "2017-07-05",
   "codes": [
    "99999"
   ]
  },
  "SC586287": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2024-12-31"
+  ],
   "made": "2018-01-22",
   "codes": [
    "64209"
   ]
  },
  "SC619417": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "group",
+   "2025-03-31"
+  ],
   "made": "2019-01-28",
   "codes": [
    "74990"
   ]
  },
  "SC621728": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-02-28"
+  ],
   "made": "2019-02-19",
   "codes": [
    "45111",
@@ -4253,14 +9903,26 @@
   ]
  },
  "SC646539": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-11-30"
+  ],
   "made": "2019-11-07",
   "codes": [
    "70229"
   ]
  },
  "SC647579": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "ltd",
+  "accounts": [
+   "micro-entity",
+   "2025-09-30"
+  ],
   "made": "2019-11-20",
   "codes": [
    "64209",
@@ -4269,14 +9931,36 @@
   ]
  },
  "SC748672": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "private-limited-guarant-nsc-limited-exemption",
+  "accounts": [
+   "group",
+   "2025-06-30"
+  ],
+  "was": [
+   [
+    "SCOTTISH RUGBY UNION LIMITED",
+    "2022-11-04"
+   ],
+   [
+    "RUGBY HOLDINGS (SCOTLAND) LIMITED",
+    "2022-11-02"
+   ]
+  ],
   "made": "2022-10-28",
   "codes": [
    "93110"
   ]
  },
  "SO300895": {
-  "seen": "2026-12-23",
+  "seen": "2026-12-30",
+  "v": 2,
+  "type": "llp",
+  "accounts": [
+   "group",
+   "2026-04-30"
+  ],
   "made": "2006-05-04"
  }
 }

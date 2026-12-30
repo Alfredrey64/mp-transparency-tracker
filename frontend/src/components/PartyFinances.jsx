@@ -31,8 +31,7 @@ import { FLAG_OF } from "../lib/partyFlags";
 import { bannerColours } from "../lib/partyBrand";
 import { canonicalParty } from "../lib/donorParty";
 import { addFact, dateSpan, typeSummary, ecRecordUrl, companiesHouseUrl } from "../lib/donorFacts";
-import LEADERS from "../data/partyLeaders.json";
-import REGISTERED from "../data/registeredLeaders.json";
+import { registerLeader } from "../lib/registerLeader";
 import "../partyfinances.css";
 import "../boards.css";
 import { byDonorType, typeOfStatus } from "../lib/donorTypes";
@@ -133,8 +132,7 @@ function aboutDonor(d, party) {
 // Who took each leader's portrait, for the parties listed here. Each name links to the picture's own page, where its licence is set out.
 function PhotoCredits({ parties }) {
   const rows = parties.flatMap(({ name }) => {
-    const canon = canonicalParty(name);
-    const who = canon ? LEADERS.leaders[canon] : REGISTERED.leaders[name]?.left ? null : REGISTERED.leaders[name];
+    const who = registerLeader(name);
     const file = /\/wikipedia\/commons\/thumb\/\w\/\w\w\/([^/?]+)\//.exec(who?.photo ?? "")?.[1];
     return file ? [{ name: who.name, credit: who.credit ?? "Wikimedia Commons", href: `https://commons.wikimedia.org/wiki/File:${file}` }] : [];
   });
@@ -151,9 +149,7 @@ function PhotoCredits({ parties }) {
 function PartyCard({ p, i, to, isOpen, onToggle }) {
   const [openAbout, aboutDialog] = useAbout();
   const canon = canonicalParty(p.name);
-  // the twelve largest parties come from the Party History data; every other party from the leader it has registered with the Electoral Commission
-  const registered = REGISTERED.leaders[p.name];
-  const leader = canon ? LEADERS.leaders[canon] : registered && !registered.left ? { ...registered, role: "Registered leader" } : null;
+  const leader = registerLeader(p.name);
   const flag = canon ? FLAG_OF[canon] : null;
   const own = /^#[0-9a-f]{6}$/i.test(p.color) && p.color !== "#8A94A3" ? p.color : undefined;
   const emblem = flag ? null : partyEmblem(p.name, own);

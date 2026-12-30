@@ -80,8 +80,7 @@ const SHORT = {"Institute of Economic Affairs": "IEA", "Adam Smith Institute": "
 const GRADE_AT = { A: 10, B: 30, C: 50, D: 70, E: 90 };
 const GRADE_WORD = { A: "open about its funders", B: "mostly open", C: "partly open", D: "mostly closed", E: "undisclosed" };
 
-// One think tank's evaluation. It arrives when it scrolls into view: the grade badge turns in, a gauge on the same open-to-undisclosed scale as the picture above slides its
-// marker to the grade, and the finding follows. The words are exactly as they were; this only changes how they arrive.
+// One think tank's evaluation, with its grade and a gauge on the same open-to-undisclosed scale as the picture above. It fades in whole when it scrolls into view.
 function TankCard({ t, i, charity, onOpen }) {
   const [ref, go] = useGo(0.2);
   return (

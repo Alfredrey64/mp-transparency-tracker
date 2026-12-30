@@ -5,10 +5,19 @@ import { current } from "../news/companyRegister.js";
 const MONTH = 30 * 24 * 60 * 60 * 1000;
 const MOST_IN_ONE_RUN = 900; // about eight minutes of polite asking; the rest wait for tomorrow
 
-// { made, codes, status, seen } from the API's profile. A number Companies House does not know is remembered as such, so it is not asked about daily.
+// raised when more of the profile starts being kept, so companies already on file are read again
+export const RECORD_VERSION = 2;
+
+// { made, codes, status, type, accounts: [kind, madeUpTo], was: [[name, until]], seen } from the API's profile. A number Companies House does not know is remembered as
+// such, so it is not asked about daily.
 export function companyRecord(profile, today) {
   if (!profile) return { seen: today };
-  const record = { seen: today };
+  const record = { seen: today, v: RECORD_VERSION };
+  if (profile.type) record.type = profile.type;
+  const last = profile.accounts?.last_accounts;
+  if (last?.type && last.type !== "null" && last.made_up_to) record.accounts = [last.type, last.made_up_to];
+  const was = (profile.previous_company_names ?? []).filter((n) => n.name && n.ceased_on).sort((a, b) => b.ceased_on.localeCompare(a.ceased_on)).slice(0, 3);
+  if (was.length) record.was = was.map((n) => [n.name, n.ceased_on]);
   if (profile.date_of_creation) record.made = profile.date_of_creation;
   if (profile.sic_codes?.length) record.codes = profile.sic_codes;
   if (profile.company_status === "dissolved") record.status = "dissolved";
@@ -19,9 +28,10 @@ export function companyRecord(profile, today) {
 // New numbers first, then those last read more than a month ago, oldest first.
 export function dueNumbers(numbers, previous, today) {
   const all = [...new Set(numbers.map(companyNumberOf).filter(Boolean))];
-  const fresh = all.filter((n) => !previous[n]);
+  // never read, or read before as much was kept as now
+  const fresh = all.filter((n) => !previous[n] || (previous[n].made && previous[n].v !== RECORD_VERSION));
   const stale = all
-    .filter((n) => previous[n] && Date.parse(today) - Date.parse(previous[n].seen ?? "2000-01-01") > MONTH)
+    .filter((n) => previous[n] && !fresh.includes(n) && Date.parse(today) - Date.parse(previous[n].seen ?? "2000-01-01") > MONTH)
     .sort((a, b) => String(previous[a].seen ?? "").localeCompare(String(previous[b].seen ?? "")));
   return [...fresh, ...stale].slice(0, MOST_IN_ONE_RUN);
 }

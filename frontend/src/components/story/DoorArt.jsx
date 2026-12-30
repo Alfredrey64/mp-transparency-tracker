@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useActs } from "../../lib/useActs";
 import { showAnchor } from "../../lib/showAnchor";
 import { caseId } from "../../lib/caseId";
+import { City, Westminster } from "./DoorScenes";
 import "./stage.css";
 import "./door.css";
 
@@ -12,35 +13,26 @@ import "./door.css";
 // with the job they took afterwards. The line underneath is what the worry is about: the things that cannot be handed back at the door.
 const CARRIED = ["Contacts", "Inside knowledge", "How decisions get made"];
 
-const Building = () => (
-  <svg width="24" height="22" viewBox="0 0 52 48" fill="currentColor" aria-hidden="true"><path d="M0 14L26 0l26 14z" /><rect x="4" y="16" width="44" height="4" rx="1.500" />{[9, 23, 37].map((x) => <rect key={x} x={x} y="22" width="6" height="18" rx="1.500" />)}<rect x="1" y="42" width="50" height="5" rx="1.500" /></svg>
-);
-const Tower = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h10v20H5zM16 8h4v14h-4zM2 22h20v1.500H2z" /><path d="M7.500 5h2v2h-2zm3 0h2v2h-2zm-3 4h2v2h-2zm3 0h2v2h-2zm-3 4h2v2h-2zm3 0h2v2h-2z" fill="#3A2708" /></svg>
-);
-
-// The view from each pass: Parliament for the public job, office towers for the company one.
-const Skyline = ({ gov }) => (
-  <svg className="rd-sky" viewBox="0 0 320 56" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    {gov ? (
-      <path d="M0 56V40h14v-8h6v8h8V30h5v10h10V26l4-7 4 7v14h16V32h6v8h9V22h4v-7l3-9 3 9v7h4v18h12V34h7v6h10V28h5v12h11V34h6v6h12V20l3-5 3 5v20h9V31h7v9h13V27l4-6 4 6v13h10V35h7v5h9V30h5v10h12V37h8v3h14v16z" />
-    ) : (
-      <path d="M0 56V34h18v22h4V20h22v36h4V30h16v26h6V8h20v48h4V26h18v30h5V16l10-6 10 6v40h5V32h20v24h4V4h18v52h5V24h24v32h4V36h17v20h5V18h19v38h4V30h20v26z" />
-    )}
-  </svg>
-);
+// a small picture for each fact on a pass
+const ICONS = {
+  calendar: "M7 3v4M17 3v4M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z",
+  pound: "M16 6.500C14.500 4 9 4 9 8.500c0 3 1 4-.5 9.500M7 12h7M7 18.500h10",
+  people: "M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20c0-4 2.500-6 6-6s6 2 6 6M17 11.500a3 3 0 1 0-1-5.800M17 14.500c2.500.4 4 2.200 4 5.500",
+  check: "M12 3l8 3v6c0 4.800-3.200 8-8 9.500C7.200 20 4 16.800 4 12V6zM8.500 12l2.500 2.500 4.500-5",
+};
+const Fact = ({ icon }) => <svg className="rd-fact-ico" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICONS[icon]} /></svg>;
 
 function Pass({ side, person, filled, onRead }) {
   const gov = side === "gov";
   const facts = gov
-    ? [["In the job", person.years], ["Paid by", "Taxpayers"], ["Answers to", "Parliament and the public"]]
-    : [["Started", person.started], ["Paid by", "The company"], ["Cleared first?", person.checked?.[0], person.checked?.[1]]];
+    ? [["In the job", person.years, "calendar"], ["Paid by", "Taxpayers", "pound"], ["Answers to", "Parliament and the public", "people"]]
+    : [["Started", person.started, "calendar"], ["Paid by", "The company", "pound"], ["Cleared first?", person.checked?.[0], "check", person.checked?.[1]]];
   return (
     <div className="rd-pass" data-side={side} data-filled={filled ? "1" : "0"}>
       <span className="rd-clip" aria-hidden="true" />
       <div className="rd-band">
-        <p className="rd-pass-head">{gov ? <Building /> : <Tower />}<span>{gov ? "Working for the public" : "Working for a company"}</span></p>
-        <Skyline gov={gov} />
+        <p className="rd-pass-head"><i>{gov ? "Before" : "After"}</i><span>{gov ? "Working for the public" : "Working for a company"}</span></p>
+        {gov ? <Westminster /> : <City />}
       </div>
       <span className="rd-slot" aria-hidden="true">
         <img src={person.photo} alt="" width="100" height="100" decoding="async" />
@@ -50,7 +42,7 @@ function Pass({ side, person, filled, onRead }) {
         <b>{gov ? person.was : person.now}</b>
       </p>
       <dl className="rd-facts">
-        {facts.map(([term, value, tone]) => value ? <div key={term} data-tone={tone}><dt>{term}</dt><dd>{value}</dd></div> : null)}
+        {facts.map(([term, value, icon, tone]) => value ? <div key={term} data-tone={tone}><Fact icon={icon} /><dt>{term}</dt><dd>{value}</dd></div> : null)}
       </dl>
       <div className="rd-foot">
         {gov ? <span className="rd-left" aria-hidden="true">Left the job</span>
@@ -80,7 +72,7 @@ export function Door({ people }) {
   const over = calm || crossed === at;
   const p = people[at];
   return (
-    <figure ref={ref} className="dg dg-frame rd" data-over={over ? "1" : "0"}>
+    <figure ref={ref} className="dg dg-frame rd" data-over={over ? "1" : "0"} data-go={running ? "1" : "0"}>
       <div className="rd-pick" role="group" aria-label="Whose move to show">
         {people.map((q, k) => (
           <button key={q.name} type="button" aria-pressed={k === at} onClick={() => pick(k)}>

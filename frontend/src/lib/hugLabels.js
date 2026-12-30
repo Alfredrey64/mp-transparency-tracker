@@ -12,9 +12,11 @@ export function hugLabels(stage) {
       const scale = box.width / button.offsetWidth; // a magnified page reports screen sizes
       let left = Infinity, right = -Infinity;
       for (const part of button.children) {
+        // a picture counts as its whole circle, words as the lines they are laid out on
+        const whole = part.classList.contains("lf");
         const range = document.createRange();
-        range.selectNodeContents(part);
-        for (const line of range.getClientRects?.() ?? []) { left = Math.min(left, line.left); right = Math.max(right, line.right); }
+        if (!whole) range.selectNodeContents(part);
+        for (const line of whole ? [part.getBoundingClientRect()] : range.getClientRects?.() ?? []) { left = Math.min(left, line.left); right = Math.max(right, line.right); }
       }
       if (right <= left) continue;
       const pad = parseFloat(getComputedStyle(button).paddingLeft) || 0;

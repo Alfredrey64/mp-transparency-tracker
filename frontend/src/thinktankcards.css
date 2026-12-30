@@ -1,13 +1,11 @@
-/* The think tank evaluation cards (components/ThinkTankFunding.jsx, TankCard). Each is tinted by its grade, with the grade as a big watermark behind it, a badge that turns in, and a
-   gauge whose marker slides to the grade on the same open-to-undisclosed scale as the picture above. They start when each card scrolls into view (data-go becomes 1). The outer
-   card carries the hover and the "take me here" flash; the entrance is on the inner box, so neither replays the other. */
+/* The think tank evaluation cards (components/ThinkTankFunding.jsx, TankCard). Each is tinted by its grade, with the grade as a big watermark behind it, a badge, and a
+   gauge with a marker at the grade on the same open-to-undisclosed scale as the picture above. Each card fades in as it scrolls into view (data-go becomes 1). */
 .tt-card { position: relative; isolation: isolate; overflow: hidden; padding: 0; gap: 0; border-radius: 26px; background: linear-gradient(165deg, color-mix(in srgb, var(--tc) 11%, var(--c-paper-card)), var(--c-paper-card) 58%); border: 1px solid color-mix(in srgb, var(--tc) 30%, var(--c-hairline)); box-shadow: var(--shadow-1); transition: box-shadow 0.28s, border-color 0.28s, opacity 0.5s var(--ease-out) calc(var(--i, 0) * 110ms); }
 .tt-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 7px; background: linear-gradient(90deg, var(--tc), color-mix(in srgb, var(--tc) 45%, #fff)); transform-origin: left; z-index: 1; }
 /* The grade, huge and faint, behind the words. */
-.tt-card::after { content: attr(data-grade); position: absolute; right: -6px; bottom: -48px; z-index: -1; font: 800 230px/1 "Figures", "Newsreader", Georgia, serif; color: color-mix(in srgb, var(--tc) 9%, transparent); pointer-events: none; transition: transform 0.6s var(--ease-out); }
+.tt-card::after { content: attr(data-grade); position: absolute; right: -6px; bottom: -48px; z-index: -1; font: 800 230px/1 "Figures", "Newsreader", Georgia, serif; color: color-mix(in srgb, var(--tc) 9%, transparent); pointer-events: none; }
 /* The card itself never moves under the pointer: lifting it pulled its lower edge out from under the cursor, so it flickered up and down. */
 .tt-card:hover { border-color: var(--tc); box-shadow: var(--shadow-2), 0 0 0 2px color-mix(in srgb, var(--tc) 40%, transparent); }
-.tt-card:hover::after { transform: translate(-8px, -8px) scale(1.04); }
 .tt-card.st-case { display: flex; flex-direction: column; }
 .tt-card-in { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 24px 20px 20px; }
 /* The mark and the grade share the top line, so the name has the whole width of the card. */
@@ -52,22 +50,11 @@
 .tt-person-face img { width: 100%; height: 100%; object-fit: cover; }
 .tt-box .tt-box-money { margin-top: 8px; }
 
-/* Arrival. Hidden until the card is in view; then the shell fades in, its top bar draws out, the badge turns in, the marker slides to the grade, and the finding follows. */
+/* Arrival: each card fades in whole, once, and then stays exactly as it is. Nothing inside it moves, slides or colours in separately, and nothing is moved or
+   resized, so there is nothing for the browser to redraw when the fade ends. */
 .tt-card[data-go="0"] { opacity: 0; }
-.tt-card[data-go="1"]::before { animation: tcBar 0.8s var(--ease-out) calc(var(--i, 0) * 110ms + 100ms) backwards; }
-.tt-card[data-go="1"] .tt-card-in > header { animation: tcFade 0.6s var(--ease-out) calc(var(--i, 0) * 110ms + 150ms) backwards; }
-/* The grade only colours in: nothing that carries a letter is moved or resized, so there is nothing for the browser to redraw when it comes to rest. */
-.tt-card[data-go="1"] .tt-badge { animation: tcBadge 0.7s ease-out calc(var(--i, 0) * 110ms + 200ms) backwards; }
-.tt-card[data-go="1"] .tt-gauge { animation: tcFade 0.6s var(--ease-out) calc(var(--i, 0) * 110ms + 300ms) backwards; }
-.tt-card[data-go="1"] .tt-gauge-mark { animation: tcSlide 1.3s var(--ease-out) calc(var(--i, 0) * 110ms + 500ms) backwards; }
-.tt-card[data-go="1"] section { animation: tcFade 0.6s var(--ease-out) calc(var(--i, 0) * 110ms + 450ms) backwards; }
-.tt-card[data-go="1"]::after { animation: tcFade 0.9s var(--ease-out) calc(var(--i, 0) * 110ms + 300ms) backwards; }
-@keyframes tcBar { from { transform: scaleX(0); } }
-@keyframes tcFade { from { opacity: 0; } }
-@keyframes tcBadge { from { background-color: transparent; color: transparent; box-shadow: 0 0 0 0 transparent; } }
-@keyframes tcSlide { from { left: 0%; } }
 @media (prefers-reduced-motion: reduce) {
-  .tt-card, .tt-card::before, .tt-card::after, .tt-card *, .tt-card *::after { animation: none !important; transition: none !important; }
+  .tt-card { transition: none; }
   .tt-card[data-go="0"] { opacity: 1; }
 }
 

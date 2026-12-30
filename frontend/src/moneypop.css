@@ -29,6 +29,7 @@
 .mp-entry:hover { transform: translateX(3px); background: color-mix(in srgb, var(--pc) 10%, var(--c-paper-card)); box-shadow: var(--shadow-2, 0 4px 14px rgba(8, 16, 34, 0.12)); }
 .mp-entry:focus-visible { outline: 3px solid var(--c-brand); outline-offset: 2px; }
 [data-ranked] .df { --c: var(--pc); }
+.mp-entries[data-faces] .mp-entry { grid-template-columns: auto minmax(0, 1fr) auto auto; }
 .mp-who { min-width: 0; display: grid; gap: 4px; overflow-wrap: anywhere; }
 .mp-who b { font-weight: 700; }
 .mp-chips { display: flex; flex-wrap: wrap; gap: 5px; }

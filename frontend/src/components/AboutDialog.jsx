@@ -16,6 +16,7 @@ import { CompanyMark, FaceStack } from "./story/HoldingsBits";
 import CloseX from "./CloseX";
 import CompanyPeople from "./CompanyPeople";
 import { companyNumberOf } from "../lib/companyNumber";
+import { companyFacts } from "../lib/companyFacts";
 import DonorFace from "./DonorFace";
 import { donorFace } from "../lib/donorFaces";
 import "../entries.css";
@@ -80,6 +81,7 @@ export default function AboutDialog({ about, onClose, returnFocusRef }) {
   const known = info.blurb || info.describedAs;
   const plain = !known && about.kind === "donor" ? donorAbout({ name: about.name, status: about.status, number: about.number ?? getDonorSector(about.name)?.companyNumber }, { records, codes }) : null;
   const number = about.kind === "donor" && about.status !== "Individual" ? companyNumberOf(about.number ?? getDonorSector(about.name)?.companyNumber) : null;
+  const facts = number ? companyFacts(records[number]) : [];
   const links = [...info.links, ...(about.more ?? [])].filter((l, i, all) => all.findIndex((x) => x.href === l.href) === i);
   return (
     <div className="en-layer" data-closing={closing || undefined} onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
@@ -108,6 +110,13 @@ export default function AboutDialog({ about, onClose, returnFocusRef }) {
             <h3>{about.status === "Individual" ? "Who they are" : "What it is"}</h3>
             <p>{info.blurb ?? `${info.describedAs[0].toUpperCase()}${info.describedAs.slice(1)}.`}</p>
             {!info.blurb && <p className="en-sub">Description from Wikidata, the open knowledge base behind Wikipedia.</p>}
+          </section>
+        )}
+        {facts.length > 0 && (
+          <section>
+            <h3>The company at a glance</h3>
+            <dl className="en-glance">{facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd><b>{f.value}</b>{f.note && <small>{f.note}</small>}</dd></div>)}</dl>
+            <p className="en-sub">From its record at Companies House.</p>
           </section>
         )}
         {number && <CompanyPeople number={number} />}

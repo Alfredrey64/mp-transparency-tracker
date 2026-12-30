@@ -17,6 +17,8 @@ import { useExit } from "../lib/useExit";
 import FlowDashes from "./FlowDashes";
 import CloseX from "./CloseX";
 import DonorFace from "./DonorFace";
+import LeaderFace from "./LeaderFace";
+import { registerLeader } from "../lib/registerLeader";
 import "../moneyflow.css";
 import "../moneypop.css";
 
@@ -56,15 +58,22 @@ function Box({ at, tools, onClose, returnFocusRef }) {
               <button ref={closeRef} type="button" className="mp-x" aria-label="Close" onClick={close}><CloseX size={16} /></button>
             </header>
             <div className="mp-body">
+              {item.leader && (
+                <div className="mp-leader">
+                  <LeaderFace leader={item.leader} size={72} colour={item.colour} />
+                  <p><small>{item.leader.role} of the party today</small><b>{item.leader.name}</b></p>
+                </div>
+              )}
               <dl className="mp-figures">{item.figures.map(([dt, dd]) => <div key={dt}><dt>{dt}</dt><dd>{dd}</dd></div>)}</dl>
               {item.about && <p>{item.about}</p>}
               {item.parts.length > 1 && (
                 <section>
                   <h3>{item.partsTitle}</h3>
-                  <ul className="mp-entries">
+                  <ul className="mp-entries" data-faces={item.partsAreParties ? "" : undefined}>
                     {item.parts.map((p) => (
                       <li key={p.label}>
                         <button type="button" className="mp-entry" aria-haspopup="dialog" style={{ "--pc": p.colour }} onClick={(e) => { deeperOpener.current = e.currentTarget; setDeeper(p.at); }}>
+                          {item.partsAreParties && <LeaderFace leader={registerLeader(p.at.party)} size={44} colour={p.colour} />}
                           <span className="mp-who"><b>{p.label}</b></span>
                           <span className="mp-sum">{shortMoney(p.total)}</span>
                           <i className="mp-chev" aria-hidden="true" />
@@ -150,6 +159,8 @@ export default function PartyFlow({ rows, to, colourOf }) {
       kicker: "Donations in the latest 12 months",
       title: type && party ? `${type.label} to ${shortName(party.key)}` : type ? type.label : party.key,
       colour: party ? colour(party.key) : "#5B6577",
+      leader: party ? registerLeader(party.key) : null,
+      partsAreParties: Boolean(type),
       figures,
       about: type ? WHO[type.key] : party.key === OTHER_PARTIES ? "Every party with too small a share to draw on its own." : null,
       partsTitle: type ? "Which parties it went to" : "Which kind of donor it came from",
@@ -191,11 +202,17 @@ export default function PartyFlow({ rows, to, colourOf }) {
     <ul className="mfl-labels" data-side={side} aria-label={side === "in" ? "Kind of donor" : "Party"}>
       {nodes.map((n) => {
         const at = { [keyName]: n.key };
+        const leader = keyName === "party" ? registerLeader(n.key) : null;
         return (
           <li key={n.key} data-state={state(at)} style={{ top: n.y + n.h / 2, width: narrow ? Math.round(width * 0.4) : labelW - 8, "--c": keyName === "party" ? colour(n.key) : "#5B6577" }}>
-            <button type="button" aria-haspopup="dialog" data-open={same(open, at) ? "1" : undefined} onClick={(e) => show(at, e.currentTarget)}
+            <button type="button" aria-haspopup="dialog" data-open={same(open, at) ? "1" : undefined} onClick={(e) => show(at, e.currentTarget)} title={leader ? `${leader.role}: ${leader.name}` : undefined}
               onPointerEnter={() => setHover(at)} onPointerLeave={() => setHover(null)} onFocus={() => setHover(at)} onBlur={() => setHover(null)}>
-              <b>{amount(n.total)}</b> <span>{text(n)}</span>
+              {keyName === "party" ? (
+                <>
+                  <LeaderFace leader={leader} size={narrow ? 30 : width < 820 ? 32 : 40} colour={colour(n.key)} />
+                  <span className="pfl-words"><b>{amount(n.total)}</b> <span>{text(n)}</span></span>
+                </>
+              ) : <><b>{amount(n.total)}</b> <span>{text(n)}</span></>}
             </button>
           </li>
         );
