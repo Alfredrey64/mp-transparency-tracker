@@ -67,6 +67,7 @@ const NOT_GOVERNMENT = /university|school of|institute|foundation|limited|\bltd\
 // People, by the name the register uses. A member of either House is drawn with Parliament's portrait; anyone else only with a freely licensed photograph, credited.
 const PEOPLE = new Map(Object.entries({
   "Ben Delo": { kind: "photo", src: "/donors/ben-delo.jpg", credit: "Photo: Anne Schwarz Photography, CC BY-SA 4.0, via Wikimedia Commons, cropped" },
+  "Mark E Petterson": { kind: "photo", src: "/donors/mark-petterson.webp", credit: "Photo: FergusU, CC BY-SA 4.0, via Wikimedia Commons, cropped" },
   "Lord David Sainsbury": { kind: "photo", src: "/donors/david-sainsbury.jpg", credit: "Photo: Policy Exchange, CC BY 2.0, via Wikimedia Commons, cropped" },
 }).map(([name, face]) => [donorKey(name), face]));
 

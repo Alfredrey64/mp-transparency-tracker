@@ -40,3 +40,16 @@ export function donorAbout({ name, status, number }, { records = {}, codes = {} 
   const text = BY_TYPE[status];
   return text ? { text, from: "From the type of donor the register gives." } : null;
 }
+
+// The few lines under a donor in a party's list when no hand-written note covers them. For a person it is only what the register itself shows, so it stays true as the figures change;
+// for a body it is what its Companies House filing, its name or its register type says (donorAbout above).
+export function donorBio({ donor, party, rank, to, records, codes, number }) {
+  if (donor.status !== "Individual") return donorAbout({ name: donor.name, status: donor.status, number }, { records, codes });
+  const count = donor.facts?.count ?? 1;
+  const others = donor.others?.length ?? 0;
+  const until = to ? ` to ${new Date(to).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}` : "";
+  const gave = `In the twelve months${until}, they gave ${party} £${Math.round(donor.total).toLocaleString("en-GB")} in ${count === 1 ? "one gift" : `${count} gifts`}`;
+  const first = rank === 1 ? ", more than any other donor to it" : "";
+  const also = others ? `, and gave to ${others === 1 ? "one other party" : `${others} other parties`} too` : "";
+  return { text: `A private individual. ${gave}${first}${also}. The site has no published account of who they are, so it says nothing more about them.`, from: "From the Electoral Commission’s register." };
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { donorAbout } from "./donorAbout";
+import { donorAbout, donorBio } from "./donorAbout";
 import records from "../data/companyRecords.json";
 import codes from "../data/sicCodes.json";
 
@@ -23,4 +23,15 @@ describe("donorAbout", () => {
     expect(donorAbout({ name: "Ann Example", status: "Individual" }).text).toContain("does not guess");
     expect(donorAbout({ name: "Ann Example", status: null })).toBeNull();
   });
+});
+
+it("describes a person with no hand-written note from the register alone", () => {
+  const bio = donorBio({ donor: { name: "A Person", status: "Individual", total: 1100000, facts: { count: 1 }, others: [] }, party: "Red Party", rank: 1, to: "2026-09-29", records, codes: {} });
+  expect(bio.text).toBe("A private individual. In the twelve months to 29 September 2026, they gave Red Party £1,100,000 in one gift, more than any other donor to it. The site has no published account of who they are, so it says nothing more about them.");
+  const two = donorBio({ donor: { name: "A Person", status: "Individual", total: 2500, facts: { count: 3 }, others: [["Blue", 1], ["Green", 1]] }, party: "Red Party", rank: 4, records, codes: {} });
+  expect(two.text).toContain("£2,500 in 3 gifts, and gave to 2 other parties too.");
+});
+
+it("describes a body the way its register type or filing does", () => {
+  expect(donorBio({ donor: { name: "Example Club", status: "Unincorporated Association" }, party: "Red Party", records, codes: {} }).text).toContain("not set up as a company");
 });

@@ -70,6 +70,7 @@
 .pf-d-bar { display: block; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--c) 14%, var(--c-paper-sunk, #eef1f6)); overflow: hidden; }
 .pf-d-bar u { display: block; height: 100%; border-radius: 3px; background: var(--c); text-decoration: none; }
 .pf-d-desc { margin: 0; padding: 11px 14px 12px; border-left: 3px solid var(--c); border-radius: 4px 12px 12px 4px; background: color-mix(in srgb, var(--c) 6%, var(--c-paper-card)); font: 400 14.5px/1.65 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.pf-d-from { display: block; margin-top: 4px; font-size: 12.5px; color: var(--c-ink-soft); }
 .pf-d-src { display: inline-block; margin-left: 8px; padding: 1px 9px; border: 1px solid var(--c-hairline); border-radius: 999px; background: var(--c-paper-card); font: 700 12px/1.6 "Public Sans", system-ui, sans-serif; color: var(--c-brand-deep, var(--c-brand)); text-decoration: none; white-space: nowrap; }
 .pf-d-src:hover { border-color: var(--c-brand-deep, var(--c-brand)); }
 .pf-d-more { display: grid; gap: 10px; }

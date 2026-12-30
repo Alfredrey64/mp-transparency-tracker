@@ -8,6 +8,9 @@ import { supabase } from "../supabaseClient";
 import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, readable, TEXT_WIDTH } from "../theme";
 import { getDonorSector, sectorColor, donorSectorMetadata, industryOf } from "../lib/donorSectors";
 import { getDonorProfile, publicFundDescription } from "../lib/donorProfiles";
+import { donorBio } from "../lib/donorAbout";
+import records from "../data/companyRecords.json";
+import codes from "../data/sicCodes.json";
 import { donorKey, bestSpelling } from "../lib/donorIdentity";
 import { fetchAllRows } from "../lib/supabasePagination";
 import { listedDonations } from "../lib/registerRows";
@@ -143,7 +146,7 @@ function PhotoCredits({ parties }) {
   );
 }
 
-function PartyCard({ p, i, isOpen, onToggle }) {
+function PartyCard({ p, i, to, isOpen, onToggle }) {
   const [openAbout, aboutDialog] = useAbout();
   const canon = canonicalParty(p.name);
   // the twelve largest parties come from the Party History data; every other party from the leader it has registered with the Electoral Commission
@@ -190,6 +193,7 @@ function PartyCard({ p, i, isOpen, onToggle }) {
                 const tag = getDonorSector(d.name);
                 const profile = getDonorProfile(d.name);
                 const description = profile?.description ?? (d.status === "Public Fund" ? publicFundDescription(d.name) : null);
+                const bio = description ? null : donorBio({ donor: d, party: "this party", rank: idx + 1, to, records, codes, number: d.facts?.company ?? tag?.companyNumber });
                 const badgeColor = d.status === "Public Fund" ? COLORS.accent : tag ? sectorColor(tag.sector) : NEUTRAL_TAG_COLOR;
                 const share = p.total > 0 ? (d.total / p.total) * 100 : 0;
                 return (
@@ -212,6 +216,7 @@ function PartyCard({ p, i, isOpen, onToggle }) {
                           {profile?.sourceUrl && <a className="pf-d-src" href={profile.sourceUrl} target="_blank" rel="noreferrer">Source ↗</a>}
                         </p>
                       )}
+                      {bio && <p className="pf-d-desc">{bio.text} <small className="pf-d-from">{bio.from}</small></p>}
                       <DonorFacts d={d} />
                       <button type="button" className="pf-d-who-btn" aria-haspopup="dialog" onClick={(e) => openAbout(aboutDonor(d, p.name), e.currentTarget)}>{d.status === "Individual" ? "About this donor" : "Who they are and what they do"}</button>
                     </div>
@@ -454,7 +459,7 @@ export default function PartyFinances() {
       </div>
 
       <div className="pf-list">
-        {stats.parties.map((p, i) => <PartyCard key={p.name} p={p} i={i} isOpen={expandedParty === p.name} onToggle={() => withScrollPreserved(() => setExpandedParty(expandedParty === p.name ? null : p.name))} />)}
+        {stats.parties.map((p, i) => <PartyCard key={p.name} p={p} i={i} to={stats.to} isOpen={expandedParty === p.name} onToggle={() => withScrollPreserved(() => setExpandedParty(expandedParty === p.name ? null : p.name))} />)}
       </div>
 
       <PhotoCredits parties={stats.parties} />

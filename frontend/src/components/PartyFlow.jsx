@@ -15,6 +15,7 @@ import { useAbout } from "./useAbout";
 import { useExit } from "../lib/useExit";
 import FlowDashes from "./FlowDashes";
 import CloseX from "./CloseX";
+import DonorFace from "./DonorFace";
 import "../moneyflow.css";
 import "../moneypop.css";
 
@@ -80,7 +81,7 @@ function Box({ at, tools, onClose, returnFocusRef }) {
                   {item.donors.top.map((d, i) => (
                     <li key={d.key}>
                       <button type="button" className="mp-entry" aria-haspopup="dialog" style={{ "--pc": tools.colour(d.parties[0]) }} onClick={(e) => openAbout(tools.aboutFor(d), e.currentTarget)}>
-                        <span className="mp-rank" aria-hidden="true">{i + 1}</span>
+                        <DonorFace name={d.name} status={tools.aboutFor(d).status} size={42} rank={i + 1} />
                         <span className="mp-who">
                           <b>{d.name}</b>
                           {item.showParties && <span className="mp-chips">{d.parties.map((p) => <em key={p} style={{ "--pc": tools.colour(p) }}>{shortName(p)}</em>)}</span>}
