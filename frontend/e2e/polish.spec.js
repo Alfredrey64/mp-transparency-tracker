@@ -66,17 +66,23 @@ test("a group with only two pages shows one 'next' link, not the same page as bo
   expect(new Set(links).size).toBe(links.length);
 });
 
-test("the two diagrams on the dark money page keep their words inside their boxes", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/darkMoney");
-  await page.waitForSelector(".st-chapter figure svg");
-  const label = page.locator("svg.st-trail-wide text").filter({ hasText: /^the association$/ });
-  const fit = await label.evaluate((t) => { const box = t.getBBox(); const pill = t.previousElementSibling.previousElementSibling; return { text: box.width, pill: Number(pill.getAttribute("width")) }; });
-  expect(fit.text, "the party's 'the association' label").toBeLessThanOrEqual(fit.pill - 8);
-  // Each step on the thresholds picture has room for its title and its line.
-  const over = await page.locator("svg:not(.st-trail-tall) foreignObject").evaluateAll((els) => els.filter((f) => f.firstElementChild && f.firstElementChild.getBoundingClientRect().height > f.getBoundingClientRect().height + 1).map((f) => f.textContent.slice(0, 30)));
-  expect(over).toEqual([]);
-});
+for (const width of [1440, 390]) {
+  test(`the two diagrams on the dark money page keep their words inside their boxes, at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/darkMoney");
+    await page.waitForSelector(".dk .dk-flow");
+    // every label on the money diagram, in both views, fits the box that holds it
+    for (const view of ["How it works", "The DUP case, 2016"]) {
+      await page.locator(".dk .dg-tabs").getByRole("button", { name: view }).click();
+      const spilt = await page.locator(".dk .dk-flow").evaluate((flow) => [...flow.querySelectorAll(".dk-head, .dk-givers li, .dk-box p, .dk-sheet-head, .dk-entry, .dk-under")]
+        .filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent.slice(0, 40)));
+      expect(spilt, view).toEqual([]);
+    }
+    // Each step on the thresholds picture has room for its title and its line.
+    const over = await page.locator("svg:not(.st-trail-tall) foreignObject").evaluateAll((els) => els.filter((f) => f.getBoundingClientRect().height && f.firstElementChild && f.firstElementChild.getBoundingClientRect().height > f.getBoundingClientRect().height + 1).map((f) => f.textContent.slice(0, 30)));
+    expect(over).toEqual([]);
+  });
+}
 
 for (const width of [1440, 390]) {
   test(`the think tank diagram's 'Independent expert' label fits inside its bar, at ${width}px`, async ({ page }) => {
