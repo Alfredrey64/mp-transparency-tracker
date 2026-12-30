@@ -14,8 +14,19 @@ import Loading from "./Loading";
 import DownloadCsvButton from "./DownloadCsvButton";
 import { GlanceCard, YearColumns } from "./Glance";
 import "../standards.css";
-import { outcomeFor, outcomeMeans } from "../lib/standardsOutcome";
+import { OUTCOMES, outcomeFor, outcomeMeans } from "../lib/standardsOutcome";
 import FaceImg from "./FaceImg";
+import former from "../data/memberFaces.json";
+import blank from "../data/blankPortraits.json";
+import { plainName } from "../lib/plainName";
+
+const NO_PHOTO = new Set(blank);
+
+// Parliament's picture of someone who has left the Commons, found by name (data/memberFaces.json). null keeps their initials.
+const formerFace = (name) => {
+  const face = former[plainName(name ?? "")];
+  return face && !NO_PHOTO.has(face.id) ? face : null;
+};
 
 // A hand-written entry wins; otherwise the wording read out of the report itself by fetch-standards-details.js.
 const detailFor = (id) => MANUAL_DETAILS[String(id)] ?? AUTO_DETAILS[String(id)] ?? null;
@@ -28,27 +39,52 @@ function classifyOutcome(detail) {
   return outcome && { ...outcome, color: readable(outcome.after ? "#9C3B3B" : OUTCOME_COLOUR[outcome.key]) };
 }
 
-function OutcomeBadge({ outcome }) {
+// A small picture for each outcome, so the tags differ by shape as well as colour.
+const OUTCOME_ICON = {
+  suspension: <path d="M9 6v12M15 6v12" />,
+  apology: <path d="M5 6h14v9H11l-4 3.5V15H5Z" />,
+  "pass-revoked": <><rect x="5" y="6" width="14" height="12" rx="2" /><path d="M4 20 20 4" /></>,
+  censured: <path d="M12 5v8M12 17.2v.6" />,
+  "no-action": <path d="M6 12h12" />,
+  "no-sanction-possible": <><circle cx="12" cy="12" r="7" /><path d="M7 17 17 7" /></>,
+  "no-breach": <path d="m5.5 12.5 4.2 4.2 8.8-9.4" />,
+};
+
+function TagMark({ k }) {
+  return (
+    <span className="sr-tag-i" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">{OUTCOME_ICON[k]}</svg>
+    </span>
+  );
+}
+
+// The outcome of a report. Pressing it shows only the reports that ended the same way.
+function OutcomeBadge({ outcome, chosen, onChoose }) {
   if (!outcome) return null;
   return (
-    <span
-      style={{
-        display: "inline-block",
-        fontFamily: FONT_BODY,
-        fontWeight: 700,
-        fontSize: 11,
-        letterSpacing: "0.05em",
-        textTransform: "uppercase",
-        color: outcome.color,
-        background: `${outcome.color}1A`,
-        border: `1px solid ${outcome.color}33`,
-        padding: "3px 9px",
-        borderRadius: 999,
-        whiteSpace: "nowrap",
-      }}
-    >
-      {outcome.label}
-    </span>
+    <button type="button" className="sr-tag" style={{ "--c": outcome.color }} aria-pressed={chosen === outcome.key} onClick={() => onChoose(chosen === outcome.key ? null : outcome.key)}
+      title={chosen === outcome.key ? "Show every outcome again" : `Show only: ${OUTCOMES[outcome.key]}`}>
+      <TagMark k={outcome.key} />
+      <span>{outcome.label}</span>
+    </button>
+  );
+}
+
+// The same tags as a row of filters, each with how many reports ended that way.
+function OutcomeFilter({ counts, total, chosen, onChoose }) {
+  return (
+    <div className="sr-filter" role="group" aria-label="Show reports by outcome">
+      <p>Show by outcome</p>
+      <div>
+        <button type="button" className="sr-chip" aria-pressed={chosen === null} onClick={() => onChoose(null)}><span>All outcomes</span><b>{total}</b></button>
+        {[...Object.keys(OUTCOMES), "none"].filter((k) => counts[k] || chosen === k).map((k) => (
+          <button type="button" key={k} className="sr-chip" style={{ "--c": k === "none" ? "#64748B" : readable(OUTCOME_COLOUR[k]) }} aria-pressed={chosen === k} onClick={() => onChoose(chosen === k ? null : k)}>
+            {k === "none" ? null : <TagMark k={k} />}
+            <span>{k === "none" ? "No summary yet" : OUTCOMES[k]}</span><b>{counts[k] ?? 0}</b>
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -75,8 +111,10 @@ function StatCard({ value, label, color, index }) {
   );
 }
 
-function ReportCard({ report, politician, onSelectPolitician, index }) {
-  const color = politician ? partyColour(politician.party_colour, COLORS.inkSoft) : COLORS.inkSoft;
+function ReportCard({ report, politician, onSelectPolitician, index, chosen, onChoose }) {
+  const past = politician ? null : formerFace(report.extracted_name);
+  const color = politician ? partyColour(politician.party_colour, COLORS.inkSoft) : past?.colour ? partyColour(past.colour, COLORS.inkSoft) : COLORS.inkSoft;
+  const photo = politician?.thumbnail_url ?? (past ? `https://members-api.parliament.uk/api/Members/${past.id}/Thumbnail` : null);
   const clickable = Boolean(politician);
   const detail = detailFor(report.id);
   const outcome = classifyOutcome(detail);
@@ -96,17 +134,16 @@ function ReportCard({ report, politician, onSelectPolitician, index }) {
         borderRadius: 12,
       }}
     >
-      {politician?.thumbnail_url ? (
-        <FaceImg size={44} loading="lazy" className="sr-avatar"
-          src={politician.thumbnail_url}
-         
-          style={{ flexShrink: 0, width: 44, height: 44, borderRadius: "50%", objectFit: "cover", background: COLORS.paper, border: `1px solid ${COLORS.hairline}` }}
+      {photo ? (
+        <FaceImg size={64} width={64} height={64} loading="lazy" className="sr-avatar"
+          src={photo}
+          style={{ flexShrink: 0, width: 64, height: 64, borderRadius: "50%", objectFit: "cover", objectPosition: "center 18%", background: COLORS.paper, border: `2px solid ${color}` }}
         />
       ) : (
         <div
           className="sr-avatar"
           style={{
-            flexShrink: 0, width: 44, height: 44, borderRadius: "50%", display: "block", alignContent: "center", textAlign: "center", textBox: "trim-both cap alphabetic",
+            flexShrink: 0, width: 64, height: 64, borderRadius: "50%", display: "block", alignContent: "center", textAlign: "center", textBox: "trim-both cap alphabetic",
             background: `${color}22`, color: readable(color), fontFamily: FONT_DISPLAY, fontSize: 16, fontWeight: 600,
           }}
         >
@@ -126,7 +163,7 @@ function ReportCard({ report, politician, onSelectPolitician, index }) {
             >
               {report.extracted_name}
             </button>
-            <OutcomeBadge outcome={outcome} />
+            <OutcomeBadge outcome={outcome} chosen={chosen} onChoose={onChoose} />
           </div>
           <span className="sr-date" style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, flexShrink: 0 }}>{formatDate(report.publication_date)}</span>
         </div>
@@ -214,6 +251,7 @@ export default function StandardsReports({ onSelectPolitician }) {
   const [politicians, setPoliticians] = useState([]);
   const [query, setQuery] = useState("");
   const [currentOnly, setCurrentOnly] = useState(false);
+  const [tag, setTag] = useState(null);
 
   useEffect(() => {
     supabase
@@ -251,25 +289,28 @@ export default function StandardsReports({ onSelectPolitician }) {
     return [...counts.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([year, value]) => ({ year, parts: [{ label: "Reports", value, colour: "#B5533C" }] }));
   }, [reports]);
 
-  const filtered = useMemo(() => {
+  const matching = useMemo(() => {
     if (!reports) return [];
     const q = query.trim().toLowerCase();
     return reports.filter((r) => {
       if (currentOnly && !r.is_current_mp) return false;
-      if (q && !`${r.extracted_name} ${r.title}`.toLowerCase().includes(q)) return false;
+      if (q && !`${r.extracted_name} ${r.title} ${classifyOutcome(detailFor(r.id))?.label ?? ""}`.toLowerCase().includes(q)) return false;
       return true;
     });
   }, [reports, query, currentOnly]);
 
-  const grouped = useMemo(() => {
-    const map = new Map();
-    filtered.forEach((r) => {
-      const y = r.publication_date ? new Date(r.publication_date).getFullYear() : "Undated";
-      if (!map.has(y)) map.set(y, []);
-      map.get(y).push(r);
-    });
-    return Array.from(map.entries()).sort((a, b) => (b[0] === "Undated" ? -1 : a[0] === "Undated" ? 1 : b[0] - a[0]));
-  }, [filtered]);
+  const tagOf = (r) => classifyOutcome(detailFor(r.id))?.key ?? "none";
+  const tagCounts = {};
+  for (const r of matching) tagCounts[tagOf(r)] = (tagCounts[tagOf(r)] ?? 0) + 1;
+  const filtered = tag ? matching.filter((r) => tagOf(r) === tag) : matching;
+
+  const years = new Map();
+  filtered.forEach((r) => {
+    const y = r.publication_date ? new Date(r.publication_date).getFullYear() : "Undated";
+    if (!years.has(y)) years.set(y, []);
+    years.get(y).push(r);
+  });
+  const grouped = Array.from(years.entries()).sort((a, b) => (b[0] === "Undated" ? -1 : a[0] === "Undated" ? 1 : b[0] - a[0]));
 
   const pending = reports === null;
 
@@ -319,7 +360,7 @@ export default function StandardsReports({ onSelectPolitician }) {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by MP name…"
+            placeholder="Search by name or outcome…"
             style={{
               width: "100%", boxSizing: "border-box", padding: "11px 14px 11px 36px", fontFamily: FONT_BODY, fontSize: 13.5,
               border: `1px solid ${COLORS.hairline}`, borderRadius: 10, background: COLORS.paperCard, color: COLORS.ink,
@@ -353,6 +394,8 @@ export default function StandardsReports({ onSelectPolitician }) {
         </div>
       </div>
 
+      {reports !== null && !failed && reports.length > 0 && <OutcomeFilter counts={tagCounts} total={matching.length} chosen={tag} onChoose={setTag} />}
+
       {filtered.length > 0 && (
         <p style={{ margin: "-8px 0 20px" }}>
           <DownloadCsvButton
@@ -376,13 +419,13 @@ export default function StandardsReports({ onSelectPolitician }) {
       )}
 
       <AnimatePresence mode="wait">
-        <motion.div key={`${query}-${currentOnly}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
+        <motion.div key={`${query}-${currentOnly}-${tag}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
           {grouped.map(([year, yearReports]) => (
             <div key={year} style={{ marginBottom: 22 }}>
               <YearHeading year={year} count={yearReports.length} />
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {yearReports.map((r, i) => (
-                  <ReportCard key={r.id} report={r} politician={politicianById.get(r.politician_id)} onSelectPolitician={onSelectPolitician} index={i} />
+                  <ReportCard key={r.id} report={r} politician={politicianById.get(r.politician_id)} onSelectPolitician={onSelectPolitician} index={i} chosen={tag} onChoose={setTag} />
                 ))}
               </div>
             </div>

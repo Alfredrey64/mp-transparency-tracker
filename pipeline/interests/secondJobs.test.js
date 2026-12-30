@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { receivedOn, buildSecondJobs, windowTo, ADHOC, ONGOING } from "./secondJobs.js";
+import { receivedOn, buildSecondJobs, windowTo, payersOf, withPayers, ADHOC, ONGOING } from "./secondJobs.js";
 
 describe("second jobs", () => {
   it("reads the day a payment was received", () => {
@@ -36,6 +36,26 @@ describe("second jobs", () => {
   it("tallies parties with three or more MPs", () => {
     const out = buildSecondJobs(mps, rows, w);
     expect(out.byParty).toEqual([expect.objectContaining({ party: "Labour", mps: 3, withOutside: 2, total: 1500 })]);
+  });
+  const entry = (id, parent, fields) => [id, { id, parentInterestId: parent, fields: Object.entries(fields).map(([name, value]) => ({ name, value })) }];
+  const register = new Map([
+    entry(10, null, { PayerName: "Some Agency,", PayerNatureOfBusiness: "Speaker agency", JobTitle: "Speaking engagement" }),
+    entry(11, 10, { Value: "200.00", ReceivedDate: "2026-05-13", IsUltimatePayerDifferent: true, UltimatePayerName: "Big Bank", HoursWorked: "2.00" }),
+    entry(12, 10, { Value: "300.00", ReceivedDate: "2026-06-01", IsUltimatePayerDifferent: true, UltimatePayerName: "Big Bank" }),
+    entry(20, null, { PayerName: "Confidential", JobTitle: "Barrister" }),
+    entry(21, 20, { Value: "900.00", ReceivedDate: "2026-07-01", PaymentDescription: "" }),
+  ]);
+  it("lists who paid, under whoever ultimately paid, and leaves a confidential name out", () => {
+    expect(payersOf([11, 12, 21], register)).toEqual([
+      { name: null, via: null, work: "Barrister", business: null, total: 900, payments: [{ on: "2026-07-01", amount: 900, hours: null, note: null }] },
+      { name: "Big Bank", via: "Some Agency", work: "Speaking engagement", business: null, total: 500, payments: [{ on: "2026-06-01", amount: 300, hours: null, note: null }, { on: "2026-05-13", amount: 200, hours: 2, note: null }] },
+    ]);
+  });
+  it("refuses to list payments when one cannot be read", () => { expect(() => payersOf([11, 99], register)).toThrow(/99/); });
+  it("swaps each top MP's payment numbers for the payers", () => {
+    const out = withPayers({ top: [{ id: 1, ids: [21] }] }, register);
+    expect(out.top[0]).toMatchObject({ id: 1, payers: [{ total: 900 }] });
+    expect(out.top[0].ids).toBeUndefined();
   });
   it("window is the 12 months to the day", () => { expect(windowTo("2026-12-06")).toEqual(w); });
 });

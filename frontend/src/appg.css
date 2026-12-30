@@ -33,18 +33,18 @@
 
 /* How a group comes about: four steps joined by a line along which a pulse travels once the picture is in view. */
 .ap-flow { margin: 26px 0 0; max-width: none; padding: clamp(18px, 3vw, 28px); border-radius: 24px; background: linear-gradient(160deg, color-mix(in srgb, #1E4FB8 7%, var(--c-paper-card)), var(--c-paper-card) 55%); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1); }
-.ap-steps { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.ap-steps { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; }
 .ap-steps li { position: relative; min-width: 0; display: flex; }
 /* a small arrow between the cards, so the four read as a sequence */
-.ap-steps li:not(:last-child)::after { content: ""; position: absolute; z-index: 2; right: -12px; top: 52px; width: 10px; height: 10px; border-top: 3px solid color-mix(in srgb, var(--c-ink-soft) 65%, transparent); border-right: 3px solid color-mix(in srgb, var(--c-ink-soft) 65%, transparent); transform: rotate(45deg); }
+.ap-steps li:not(:last-child)::after { content: ""; position: absolute; z-index: 2; right: -18px; top: 76px; width: 8px; height: 8px; box-sizing: border-box; border-top: 3px solid color-mix(in srgb, var(--c-ink-soft) 65%, transparent); border-right: 3px solid color-mix(in srgb, var(--c-ink-soft) 65%, transparent); transform: rotate(45deg); }
 .ap-st { flex: 1; display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: 100%; margin: 0; padding: 0 0 16px; border-radius: 20px; border: 1.5px solid color-mix(in srgb, var(--tc) 28%, var(--c-hairline)); background: var(--c-paper-card); color: inherit; font: inherit; text-align: left; cursor: pointer; overflow: hidden; transition: transform 0.5s var(--ease-out), box-shadow 0.5s ease, border-color 0.5s ease, opacity 0.5s ease; }
 .ap-st:focus-visible { outline: 3px solid var(--c-brand); outline-offset: 2px; }
 .ap-flow[data-still="0"] .ap-steps li[data-on="0"] .ap-st { opacity: 0.7; }
 .ap-flow[data-still="0"] .ap-steps li[data-on="1"] .ap-st { border-color: var(--tc); transform: translateY(-5px); box-shadow: 0 16px 26px -16px color-mix(in srgb, var(--tc) 70%, #000); }
-.ap-scene { position: relative; display: block; height: 104px; background: color-mix(in srgb, var(--tc) 11%, var(--c-paper-card)); border-bottom: 1px solid color-mix(in srgb, var(--tc) 24%, var(--c-hairline)); }
+.ap-scene { position: relative; display: block; height: 158px; background: color-mix(in srgb, var(--tc) 11%, var(--c-paper-card)); border-bottom: 1px solid color-mix(in srgb, var(--tc) 24%, var(--c-hairline)); }
 .ap-scene svg { position: absolute; inset: 8px 12px; width: calc(100% - 24px); height: calc(100% - 16px); overflow: visible; }
 .ap-bd { position: absolute; left: 12px; top: 10px; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--tc); color: #fff; box-shadow: 0 6px 12px -6px color-mix(in srgb, var(--tc) 80%, #000); }
-.ap-bd i { position: absolute; right: -6px; top: -6px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--c-paper-card); color: var(--c-ink); border: 2px solid var(--tc); font: 800 11px/1 "Public Sans", system-ui, sans-serif; font-style: normal; }
+.ap-bd i { position: absolute; right: -6px; top: -6px; display: block; align-content: center; text-align: center; text-box: trim-both cap alphabetic; width: 20px; height: 20px; border-radius: 50%; background: var(--c-paper-card); color: var(--c-ink); border: 2px solid var(--tc); font: 800 11px/1 "Public Sans", system-ui, sans-serif; font-style: normal; }
 .ap-st b { padding: 0 16px; font: 700 18px/1.25 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); text-wrap: balance; }
 .ap-st-p { padding: 0 16px; font: 400 14px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .ap-ctl { display: flex; justify-content: center; margin-top: 12px; }
@@ -55,7 +55,10 @@
 .sc-core { fill: var(--tc); } .sc-core-i { stroke: #fff; stroke-width: 2.5; stroke-linecap: round; fill: none; }
 .sc-dot { fill: color-mix(in srgb, var(--tc) 70%, #1B2A44); stroke: var(--c-paper-card); stroke-width: 2; }
 .sc-link { stroke: color-mix(in srgb, var(--tc) 55%, transparent); stroke-width: 3; stroke-linecap: round; }
-.sc-party { stroke: var(--c-paper-card); stroke-width: 3; }
+.sc-party circle:first-child { stroke: var(--c-paper-card); stroke-width: 2.5; } .sc-head { fill: #fff; }
+.sc-orbit { fill: none; stroke: color-mix(in srgb, var(--tc) 30%, transparent); stroke-width: 1.5; stroke-dasharray: 2 5; }
+.sc-hub-glow { fill: color-mix(in srgb, var(--tc) 18%, transparent); } .sc-hub { fill: var(--c-paper-card); stroke: var(--tc); stroke-width: 3; }
+.sc-hub-i { fill: none; stroke: color-mix(in srgb, var(--tc) 70%, var(--c-ink)); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .sc-hub-t { font: 800 9.5px "Public Sans", system-ui, sans-serif; letter-spacing: 0.06em; fill: var(--c-ink); }
 .sc-desk { fill: var(--c-paper-card); stroke: var(--tc); stroke-width: 2.5; } .sc-desk-i, .sc-body-i { stroke: color-mix(in srgb, var(--tc) 60%, var(--c-ink-soft)); stroke-width: 3; stroke-linecap: round; fill: none; }
 .sc-body { fill: color-mix(in srgb, var(--c-ink-soft) 22%, var(--c-paper-card)); stroke: var(--c-ink-soft); stroke-width: 2; }
 .sc-coin { transform: translate(100px, 43px); } .sc-coin circle { fill: #F2C14E; stroke: #A9741A; stroke-width: 2; } .sc-coin text { font: 800 12px "Figures", "Newsreader", Georgia, serif; fill: #6B4A0E; }

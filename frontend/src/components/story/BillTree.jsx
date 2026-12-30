@@ -393,7 +393,7 @@ export function BillTree({ tree, colours, lit, still, go, label, onHover, onPick
       if (age > 1.1) {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
+        ctx.textBaseline = "alphabetic";
         tree.gates.forEach((g, i) => {
           if (narrow) return;
           ctx.globalAlpha = clamp((age - 1.1 - i * 0.18) / 0.4);
@@ -411,10 +411,16 @@ export function BillTree({ tree, colours, lit, still, go, label, onHover, onPick
           ctx.shadowColor = "transparent";
           ctx.shadowBlur = 0;
           ctx.shadowOffsetY = 0;
+          // the number over the words, the pair centred by the height the letters really stand, not the space the typeface reserves
+          const lower = ctx.measureText("x").actualBoundingBoxAscent || 6;
+          const count = g.n.toLocaleString("en-GB");
           ctx.fillStyle = "#2B1B0E";
-          ctx.fillText(words, g.x, g.y + 9);
           ctx.font = '800 17px "Figures", "Newsreader", Georgia, serif';
-          ctx.fillText(g.n.toLocaleString("en-GB"), g.x, g.y - 6);
+          const tall = ctx.measureText("0").actualBoundingBoxAscent || 12;
+          const top = g.y - (tall + 7 + lower) / 2;
+          ctx.fillText(count, g.x, top + tall);
+          ctx.font = '600 11px "Public Sans", system-ui, sans-serif';
+          ctx.fillText(words, g.x, top + tall + 7 + lower);
         });
         ctx.globalAlpha = 1;
       }
@@ -425,7 +431,8 @@ export function BillTree({ tree, colours, lit, still, go, label, onHover, onPick
         ctx.globalAlpha = clamp((age - 1.3) / 0.4);
         ctx.font = '800 14px "Figures", "Newsreader", Georgia, serif';
         ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
+        ctx.textBaseline = "alphabetic";
+        const tall = ctx.measureText("0").actualBoundingBoxAscent || 10;
         for (const b of boughs) {
           const text = b.n.toLocaleString("en-GB");
           const w = Math.max(28, ctx.measureText(text).width + 16);
@@ -440,7 +447,7 @@ export function BillTree({ tree, colours, lit, still, go, label, onHover, onPick
           ctx.fill();
           ctx.stroke();
           ctx.fillStyle = "#fff";
-          ctx.fillText(text, b.cx, y + 1);
+          ctx.fillText(text, b.cx, y + tall / 2);
         }
         ctx.globalAlpha = 1;
       }

@@ -55,16 +55,16 @@ export default function MoneyPopup({ item, side, model, onClose, returnFocusRef 
         </header>
         <div className="mp-body">
           <dl className="mp-figures">
-            <div><dt>In all</dt><dd>{inUnit("bn", item.amountBn, scale)}</dd></div>
+            <div><dt>In all</dt><dd>{model.say ? model.say(item.amountBn) : inUnit("bn", item.amountBn, scale)}</dd></div>
             <div><dt>Out of each £1</dt><dd>{inUnit("pence", item.amountBn, scale)}</dd></div>
-            {model.household && <div><dt>For each household</dt><dd>{inUnit("household", item.amountBn, scale)}</dd></div>}
+            {model.household && <div><dt>{model.householdLabel ?? "For each household"}</dt><dd>{inUnit("household", item.amountBn, scale)}</dd></div>}
           </dl>
           <section>
             <h3>What it is</h3>
             <p>{d.what}</p>
           </section>
           <section>
-            <h3>{spending ? "How it is spent" : item.key === "borrowing" ? "How it works" : "How it is collected"}</h3>
+            <h3>{spending ? "How it is spent" : item.key === "borrowing" ? "How it works" : model.howIn ?? "How it is collected"}</h3>
             {d.how.map((line) => <p key={line}>{line}</p>)}
           </section>
           {rates.length > 0 && (

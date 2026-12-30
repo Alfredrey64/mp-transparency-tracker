@@ -1,36 +1,82 @@
-/* The list of the largest one-off payments (components/story/MoneyTop.jsx): a card for each MP with a sharp portrait and a bar for their total against the largest. */
-.mt-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-.mt-row {
-  --pc: #7b5bd6; position: relative; display: grid; grid-template-columns: 26px 64px minmax(0, 1fr) auto; grid-template-areas: "rank face who amt" ". . track track"; column-gap: 14px; row-gap: 9px; align-items: center;
-  padding: 12px 18px 14px 12px; border-radius: 16px; background: var(--c-paper-card); border: 1px solid var(--c-hairline);
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
-}
-.mt-row:hover, .mt-row:focus-within { border-color: color-mix(in srgb, var(--pc) 55%, var(--c-hairline)); box-shadow: 0 12px 26px -18px var(--pc); }
-.mt-rank { grid-area: rank; justify-self: center; font: 700 13px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); font-variant-numeric: lining-nums tabular-nums; }
-.mt-ring { grid-area: face; display: inline-flex; width: 64px; height: 64px; border-radius: 50%; padding: 2px; background: linear-gradient(145deg, var(--pc), color-mix(in srgb, var(--pc) 55%, #000)); box-shadow: 0 8px 16px -10px color-mix(in srgb, var(--pc) 80%, #000); }
+/* The list of the largest one-off payments (components/story/MoneyTop.jsx): a card for each MP with a sharp portrait, a bar for their total against the largest, and the payers that open under it. */
+.mt-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.mt-rest { padding-top: 12px; }
+.mt-row { --pc: #7b5bd6; border-radius: 20px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); border-top: 4px solid var(--pc); transition: border-color 0.18s ease, box-shadow 0.18s ease; }
+.mt-row:hover, .mt-row:focus-within, .mt-row[data-open] { box-shadow: 0 16px 34px -24px var(--pc); border-color: color-mix(in srgb, var(--pc) 45%, var(--c-hairline)); border-top-color: var(--pc); }
+.mt-head { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; grid-template-areas: "face who amt" "face track track"; column-gap: 16px; row-gap: 8px; align-items: center; padding: 16px 18px 14px; }
+.mt-ring { grid-area: face; position: relative; display: inline-flex; width: 76px; height: 76px; border-radius: 50%; padding: 2px; box-sizing: border-box; background: linear-gradient(145deg, var(--pc), color-mix(in srgb, var(--pc) 55%, #000)); box-shadow: 0 10px 18px -12px color-mix(in srgb, var(--pc) 80%, #000); }
 .mt-face { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center top; background: var(--c-paper); border: 2.5px solid var(--c-paper-card); box-sizing: border-box; }
-.mt-initials { display: flex; align-items: center; justify-content: center; font: 700 20px "Newsreader", Georgia, serif; color: var(--pc); background: color-mix(in srgb, var(--pc) 12%, var(--c-paper-card)); }
-.mt-who { grid-area: who; display: grid; gap: 3px; min-width: 0; }
-.mt-who a { font: 700 16px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); text-decoration: none; overflow-wrap: anywhere; }
-.mt-who a::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
+.mt-initials { display: flex; align-items: center; justify-content: center; font: 700 22px "Newsreader", Georgia, serif; color: var(--pc); background: color-mix(in srgb, var(--pc) 12%, var(--c-paper-card)); }
+.mt-rank { position: absolute; right: -4px; bottom: -2px; width: 26px; height: 26px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--c-paper-card); background: var(--c-ink); color: var(--c-paper-card);
+  font: 700 12px/1 "Public Sans", system-ui, sans-serif; font-variant-numeric: lining-nums tabular-nums; display: block; align-content: center; text-align: center; text-box: trim-both cap alphabetic; }
+.mt-who { grid-area: who; display: grid; gap: 3px; min-width: 0; align-self: end; }
+.mt-who a { justify-self: start; font: 700 18px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); text-decoration: none; overflow-wrap: anywhere; }
 .mt-who a:hover { text-decoration: underline; }
 .mt-who a:focus-visible { outline: 3px solid var(--pc); outline-offset: 2px; border-radius: 6px; }
-.mt-sub { display: inline-flex; align-items: center; gap: 7px; font: 500 12.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); min-width: 0; }
+.mt-sub { display: inline-flex; align-items: center; gap: 7px; font: 500 13px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); min-width: 0; }
 .mt-sub i { flex-shrink: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--pc); }
-.mt-amt { grid-area: amt; display: grid; justify-items: end; gap: 2px; }
-.mt-amt strong { font: 800 20px/1.15 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); letter-spacing: -0.01em; font-variant-numeric: lining-nums tabular-nums; }
-.mt-amt small { font: 500 12px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.mt-track { grid-area: track; position: relative; display: block; height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--pc) 10%, var(--c-paper)); box-shadow: inset 0 1px 2px rgba(16, 24, 40, 0.07); overflow: hidden; }
+.mt-amt { grid-area: amt; display: grid; justify-items: end; gap: 2px; align-self: end; }
+.mt-amt strong { font: 800 26px/1.15 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); letter-spacing: -0.01em; font-variant-numeric: lining-nums tabular-nums; }
+.mt-amt small { font: 500 12.5px "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.mt-track { grid-area: track; align-self: start; position: relative; display: block; height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--pc) 10%, var(--c-paper)); box-shadow: inset 0 1px 2px rgba(16, 24, 40, 0.07); overflow: hidden; }
 .mt-track i { position: absolute; inset: 0 auto 0 0; width: calc(var(--w) * 100%); border-radius: 6px; transform-origin: left; background: linear-gradient(90deg, color-mix(in srgb, var(--pc) 55%, #fff), var(--pc)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 70ms + 150ms); }
-.mt-list[data-go="0"] .mt-track i { transform: scaleX(0); }
+.mt-wrap[data-go="0"] .mt-track i { transform: scaleX(0); }
+
+.mt-open { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 58px; padding: 9px 18px; border: 0; border-top: 1px solid var(--c-hairline); border-radius: 0 0 19px 19px; background: color-mix(in srgb, var(--pc) 5%, var(--c-paper-card)); color: var(--c-ink); text-align: left; cursor: pointer; }
+.mt-open:hover { background: color-mix(in srgb, var(--pc) 11%, var(--c-paper-card)); }
+.mt-open:focus-visible { outline: 3px solid var(--pc); outline-offset: -3px; }
+.mt-row[data-open] .mt-open { border-radius: 0; }
+.mt-stack { display: inline-flex; flex-shrink: 0; }
+.mt-stack .mt-badge { width: 36px; height: 36px; margin-left: -9px; border: 2px solid var(--c-paper-card); font-size: 12px; }
+.mt-stack .mt-badge:first-child { margin-left: 0; }
+.mt-open-text { display: grid; gap: 1px; min-width: 0; flex: 1; }
+.mt-open-text strong { font: 700 14.5px/1.35 "Public Sans", system-ui, sans-serif; }
+.mt-open-text small { font: 500 12.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); overflow-wrap: anywhere; }
+.mt-chev { flex-shrink: 0; transition: transform 0.25s ease; }
+.mt-row[data-open] .mt-chev { transform: rotate(180deg); }
+
+.mt-badge { flex-shrink: 0; box-sizing: border-box; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; display: inline-flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--pc) 16%, #fff); color: #14203a; font: 700 14px/1 "Public Sans", system-ui, sans-serif; border: 1px solid var(--c-hairline); }
+.mt-badge-img { background: #fff; }
+.mt-badge-img img { width: 72%; height: 72%; object-fit: contain; }
+.mt-badge-hidden { color: #5b6475; background: #eceef3; }
+
+.mt-detail { padding: 14px 16px 16px; border-top: 1px solid var(--c-hairline); background: color-mix(in srgb, var(--pc) 7%, var(--c-paper)); border-radius: 0 0 19px 19px; }
+.mt-payers { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 12px; align-items: start; }
+.mt-payer { display: grid; gap: 10px; padding: 14px; border-radius: 14px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); min-width: 0; }
+.mt-payer-top { display: flex; align-items: center; gap: 12px; }
+.mt-payer-who { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.mt-payer-who strong { font: 700 14.5px/1.35 "Public Sans", system-ui, sans-serif; color: var(--c-ink); overflow-wrap: anywhere; }
+.mt-payer-who small, .mt-payer-sum small { font: 500 12px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.mt-payer-sum { display: grid; justify-items: end; gap: 1px; flex-shrink: 0; }
+.mt-payer-sum strong { font: 800 18px/1.2 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); font-variant-numeric: lining-nums tabular-nums; }
+.mt-facts { margin: 0; display: grid; gap: 2px; }
+.mt-facts dt { font: 600 11.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); margin-top: 4px; }
+.mt-facts dd { margin: 0; font: 500 13.5px/1.45 "Public Sans", system-ui, sans-serif; color: var(--c-ink); overflow-wrap: anywhere; }
+.mt-pays { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--c-hairline); }
+.mt-pays li { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(64px, auto); column-gap: 10px; row-gap: 3px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--c-hairline); font: 500 13px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.mt-pays li:last-child { border-bottom: 0; }
+.mt-pay-hours { color: var(--c-ink-soft); font-size: 12px; }
+.mt-pay-amt { justify-self: end; font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
+.mt-pay-note { grid-column: 1 / -1; font-size: 12px; color: var(--c-ink-soft); overflow-wrap: anywhere; }
+.mt-more, .mt-all { min-height: 44px; border-radius: 999px; border: 1px solid var(--c-hairline); background: var(--c-paper-card); color: var(--c-ink); font: 700 13.5px "Public Sans", system-ui, sans-serif; cursor: pointer; padding: 0 20px; }
+.mt-more { justify-self: start; }
+.mt-all { display: block; margin: 14px auto 0; background: var(--c-ink); border-color: var(--c-ink); color: var(--c-paper-card); }
+.mt-more:focus-visible, .mt-all:focus-visible, .mt-register:focus-visible { outline: 3px solid var(--pc, #7b5bd6); outline-offset: 2px; }
+.mt-register { display: inline-block; margin-top: 12px; font: 600 13px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 
 @media (max-width: 560px) {
-  .mt-row { grid-template-columns: 54px minmax(0, 1fr) auto; grid-template-areas: "face who amt" "track track track"; column-gap: 11px; padding: 11px 13px 13px 11px; }
-  .mt-rank { display: none; }
-  .mt-ring { width: 54px; height: 54px; }
-  .mt-who a { font-size: 15px; }
-  .mt-amt strong { font-size: 17px; }
+  .mt-head { grid-template-columns: 62px minmax(0, 1fr); grid-template-areas: "face who" "face amt" "track track"; column-gap: 12px; padding: 14px 13px 13px; }
+  .mt-ring { width: 62px; height: 62px; }
+  .mt-who a { font-size: 16px; }
+  .mt-amt { justify-items: start; grid-auto-flow: column; justify-content: start; align-items: baseline; gap: 8px; align-self: start; }
+  .mt-amt strong { font-size: 21px; }
+  .mt-open { padding: 9px 13px; gap: 11px; }
+  .mt-stack .mt-badge { width: 30px; height: 30px; font-size: 11px; }
+  .mt-stack .mt-badge:nth-child(n + 4) { display: none; }
+  .mt-detail { padding: 10px 9px 13px; }
+  .mt-payer { padding: 12px 11px; }
 }
-@media (prefers-reduced-motion: reduce) { .mt-track i { transition: none; } }
-html[data-calm] .mt-track i { transition: none; }
+@media (prefers-reduced-motion: reduce) { .mt-track i, .mt-chev { transition: none; } }
+html[data-calm] .mt-track i, html[data-calm] .mt-chev { transition: none; }

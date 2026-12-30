@@ -575,7 +575,10 @@ export default function App() {
       // With a copy of the old page, the new page is drawn complete underneath it and the copy is then faded away: there is no dip to a blank or pale screen. If a copy
       // cannot be taken, the old page fades out first instead, and the new page fades in.
       const ghost = takeGhost();
-      if (!ghost) {
+      if (ghost) {
+        await ghost.ready;
+        if (id !== navId.current) { ghost.remove(); return; }
+      } else {
         root.dataset.leaving = "1";
         await new Promise((resolve) => setTimeout(resolve, 60));
         if (id !== navId.current) return;

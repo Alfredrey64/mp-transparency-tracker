@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { m as motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { COLORS, FONT_DISPLAY, FONT_BODY, FONT_MONO, readable, solid } from "../theme";
 import { STAGE_DEFS, buildRoute } from "../lib/billRoute";
@@ -55,7 +55,7 @@ const CELL = 88;
 const revealParent = { hidden: {}, visible: { transition: { staggerChildren: 0.05 } } };
 const revealNode = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 0.3, ease: "easeOut" } } };
 
-function StageNode({ label, count, color, active, onClick }) {
+function StageNode({ node, label, count, color, active, onClick }) {
   const size = count === 0 ? 26 : Math.min(30 + Math.sqrt(count) * 11, 62);
   return (
     <motion.button
@@ -69,6 +69,7 @@ function StageNode({ label, count, color, active, onClick }) {
     >
       <span style={{ display: "flex", alignItems: "center", justifyContent: "center", height: CELL, width: "100%" }}>
         <span
+          data-node={node}
           style={{
             width: size, height: size, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center",
             background: count === 0 ? COLORS.paper : active ? solid(color) : `color-mix(in srgb, ${color} 14%, ${COLORS.paper})`,
@@ -89,9 +90,7 @@ function StageNode({ label, count, color, active, onClick }) {
   );
 }
 
-const nodeSize = (count) => (count === 0 ? 26 : Math.min(30 + Math.sqrt(count) * 11, 62));
-
-function HouseRow({ house, stageCounts, activeKey, onSelect, trackRef }) {
+function HouseRow({ house, stageCounts, activeKey, onSelect }) {
   const color = HOUSE_COLOR[house];
   return (
     <div style={{ position: "relative" }}>
@@ -99,7 +98,6 @@ function HouseRow({ house, stageCounts, activeKey, onSelect, trackRef }) {
         {house === "Commons" ? "House of Commons" : "House of Lords"}
       </div>
       <motion.div
-        ref={trackRef}
         className="mp-bill-track"
         role="group"
         aria-label={`Bill stages in the House of ${house}`}
@@ -114,6 +112,7 @@ function HouseRow({ house, stageCounts, activeKey, onSelect, trackRef }) {
         {STAGE_DEFS.map((stage) => (
           <StageNode
             key={stage.key}
+            node={`${house}:${stage.key}`}
             label={stage.label}
             count={stageCounts[stage.key].length}
             color={color}
@@ -134,9 +133,8 @@ function HouseRow({ house, stageCounts, activeKey, onSelect, trackRef }) {
 function StageBoard({ tracks, activeKey, onSelect }) {
   const reduce = useReducedMotion();
   const boardRef = useRef(null);
-  const commonsRef = useRef(null);
-  const lordsRef = useRef(null);
-  const [geo, setGeo] = useState({ width: 0, commons: 0, lords: 0 });
+  // Where each circle really is, read from the page, so the ring is exactly on it whatever the screen size, text size or zoom.
+  const [geo, setGeo] = useState({});
   const [onScreen, setOnScreen] = useState(false);
   const [playing, setPlaying] = useState(!reduce);
   // Nothing moves until it is started when the visitor prefers less motion; then a caption describes the stages instead.
@@ -147,19 +145,23 @@ function StageBoard({ tracks, activeKey, onSelect }) {
   const steps = useMemo(() => buildRoute(first), [first]);
   const step = steps[Math.min(stepIndex, steps.length - 1)];
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const board = boardRef.current;
     if (!board) return undefined;
     const measure = () => {
-      const top = board.getBoundingClientRect().top;
-      const centre = (el) => (el ? toCss(el.getBoundingClientRect().top - top) + 4 + CELL / 2 : 0);
-      setGeo({ width: Math.round(board.clientWidth), commons: centre(commonsRef.current), lords: centre(lordsRef.current) });
+      const from = board.getBoundingClientRect();
+      const next = Object.fromEntries([...board.querySelectorAll("[data-node]")].map((el) => {
+        const r = el.getBoundingClientRect();
+        return [el.dataset.node, { x: toCss(r.left - from.left), y: toCss(r.top - from.top), size: toCss(r.width) }];
+      }));
+      setGeo((old) => (JSON.stringify(old) === JSON.stringify(next) ? old : next));
     };
+    measure();
     const stop = watchSize(board, measure);
     const io = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), { threshold: 0.35 });
     io.observe(board);
     return () => { stop(); io.disconnect(); };
-  }, []);
+  }, [tracks]);
 
   // Move on to the next step after this one has been shown for its time; at the end of a route, start the other route.
   useEffect(() => {
@@ -170,26 +172,25 @@ function StageBoard({ tracks, activeKey, onSelect }) {
     return () => clearTimeout(id);
   }, [playing, onScreen, stepIndex, steps.length, step.ms]);
 
-  const count = tracks[step.house][STAGE_DEFS[step.col].key].length;
-  const size = nodeSize(count) + 12;
-  const x = `${((step.col + 0.5) / STAGE_DEFS.length) * 100}%`;
-  const y = step.house === "Commons" ? geo.commons : geo.lords;
+  const node = geo[`${step.house}:${STAGE_DEFS[step.col].key}`];
+  const RING = 6; // how far the ring sits outside its circle
   const colour = HOUSE_COLOR[step.house];
   const glide = step.glide && !reduce;
-  const ready = geo.width > 0 && started;
+  const ready = Boolean(node) && started;
   return (
     <div style={{ marginBottom: 22 }}>
       <div ref={boardRef} style={{ position: "relative" }}>
-        <HouseRow house="Commons" stageCounts={tracks.Commons} activeKey={activeKey} onSelect={onSelect} trackRef={commonsRef} />
+        <HouseRow house="Commons" stageCounts={tracks.Commons} activeKey={activeKey} onSelect={onSelect} />
         <div style={{ height: 34 }} aria-hidden="true" />
-        <HouseRow house="Lords" stageCounts={tracks.Lords} activeKey={activeKey} onSelect={onSelect} trackRef={lordsRef} />
+        <HouseRow house="Lords" stageCounts={tracks.Lords} activeKey={activeKey} onSelect={onSelect} />
         <div
           aria-hidden="true"
           className="bill-ring"
           style={{
-            "--ring": step.done ? COLORS.accent : colour, left: x, top: y, width: size, height: size,
+            "--ring": step.done ? COLORS.accent : colour,
+            left: node ? node.x - RING : 0, top: node ? node.y - RING : 0, width: node ? node.size + RING * 2 : 0, height: node ? node.size + RING * 2 : 0,
             opacity: ready && step.show ? 1 : 0,
-            transition: glide ? "left 0.9s cubic-bezier(.45,.05,.2,1), top 0.7s cubic-bezier(.45,.05,.2,1), width 0.4s, height 0.4s, opacity 0.35s, border-color 0.4s" : "opacity 0.35s, width 0.3s, height 0.3s",
+            transition: glide ? ["left", "top", "width", "height"].map((k) => `${k} 0.9s cubic-bezier(.45,.05,.2,1)`).join(", ") + ", opacity 0.35s, border-color 0.4s" : "opacity 0.35s",
           }}
         />
       </div>

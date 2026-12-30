@@ -368,7 +368,7 @@
 .ffd-lad-list button:hover { border-color: var(--cc); }
 .ffd-lad-list button:focus-visible { outline: 3px solid var(--c-brand); outline-offset: 2px; }
 .ffd-lad-list li[data-on="1"] button { background: linear-gradient(100deg, color-mix(in srgb, var(--cc) 24%, var(--c-paper-card)), color-mix(in srgb, var(--cc) 9%, var(--c-paper-card))); border-color: var(--cc); box-shadow: 0 6px 18px color-mix(in srgb, var(--cc) 22%, transparent); transform: translateX(4px); }
-.ffd-lad-n { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--cc) 14%, var(--c-paper-card)); color: color-mix(in srgb, var(--cc) 55%, var(--c-ink)); font: 800 14px/1 "Public Sans", system-ui, sans-serif; transition: background-color 0.3s ease, color 0.3s ease; }
+.ffd-lad-n { flex: none; display: block; align-content: center; text-align: center; text-box: trim-both cap alphabetic; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--cc) 14%, var(--c-paper-card)); color: color-mix(in srgb, var(--cc) 55%, var(--c-ink)); font: 800 14px/1 "Public Sans", system-ui, sans-serif; transition: background-color 0.3s ease, color 0.3s ease; }
 .ffd-lad-list li[data-on="1"] .ffd-lad-n { background: var(--cc); color: #fff; }
 .ffd-lad-t { display: grid; gap: 2px; min-width: 0; }
 .ffd-lad-t b { font: 700 15.5px/1.25 "Figures", "Newsreader", Georgia, serif; }

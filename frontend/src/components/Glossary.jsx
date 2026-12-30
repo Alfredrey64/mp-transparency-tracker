@@ -345,6 +345,7 @@ export default function Glossary() {
       <style>{`
         .gl-az { display: grid; grid-template-columns: repeat(13, 34px); gap: 4px; }
         @media (max-width: 640px) { .gl-az { grid-template-columns: repeat(9, minmax(0, 1fr)); width: 100%; } }
+        .gl-az button { display: block; align-content: center; text-align: center; padding: 0; text-box: trim-both cap alphabetic; }
         .gl-tabs { display: grid; grid-template-columns: 1fr; gap: 10px; }
         @media (min-width: 720px) { .gl-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
         .gl-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }

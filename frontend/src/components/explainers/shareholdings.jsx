@@ -36,16 +36,16 @@ const COMMONS_WHY = [
   { key: "70", badge: "£", label: "Worth over £70,000", about: "Any other shareholding worth more than £70,000.", colour: "#6FB1FF" },
 ];
 const LORDS_WHY = [
-  { key: "a", badge: "a", label: "Controlling interest", about: "A shareholding that gives a controlling interest in a company.", colour: "#9C6B30" },
-  { key: "b", badge: "b", label: "Worth over £100,000", about: "A shareholding worth more than £100,000 that is not controlling.", colour: "#E0A02B" },
-  { key: "c", badge: "c", label: "Private equity", about: "A private equity investment worth more than £100,000, or more than 10% of the fund.", colour: "#B7791F" },
-  { key: "d", badge: "d", label: "Company bond or debt", about: "A corporate debt security, such as a company bond, worth more than £100,000.", colour: "#D9B26B" },
+  { key: "a", badge: "A", label: "Controlling interest", about: "A shareholding that gives a controlling interest in a company.", colour: "#9C6B30" },
+  { key: "b", badge: "B", label: "Worth over £100,000", about: "A shareholding worth more than £100,000 that is not controlling.", colour: "#E0A02B" },
+  { key: "c", badge: "C", label: "Private equity", about: "A private equity investment worth more than £100,000, or more than 10% of the fund.", colour: "#B7791F" },
+  { key: "d", badge: "D", label: "Company bond or debt", about: "A corporate debt security, such as a company bond, worth more than £100,000.", colour: "#D9B26B" },
 ];
 const LORDS_RULES = [
-  { letter: "a", text: "A shareholding that gives a controlling interest" },
-  { letter: "b", text: "A shareholding worth more than £100,000, not controlling" },
-  { letter: "c", text: "Private equity worth more than £100,000, or more than 10% of the fund" },
-  { letter: "d", text: "A company bond or other debt worth more than £100,000" },
+  { letter: "A", text: "A shareholding that gives a controlling interest" },
+  { letter: "B", text: "A shareholding worth more than £100,000, not controlling" },
+  { letter: "C", text: "Private equity worth more than £100,000, or more than 10% of the fund" },
+  { letter: "D", text: "A company bond or other debt worth more than £100,000" },
 ];
 const reasons = (defs, counts) => defs.map((d) => ({ ...d, count: counts.get(d.key) ?? 0 })).filter((d) => d.count > 0);
 

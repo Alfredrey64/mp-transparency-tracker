@@ -96,12 +96,24 @@ export function TopHolders({ items }) {
                 <HolderFace person={person} size={64} />
                 <span><b>{person.name}</b><small>{person.house === "L" ? "Peer" : "MP"}{person.party ? `, ${person.party}` : ""}</small></span>
                 <strong>{n(count)}<small>holdings</small></strong>
+                <i className="hxb-top-cue" aria-hidden="true">{open === id ? "Showing below" : "Show them"}</i>
               </button>
             </li>
           );
         })}
       </ol>
-      <Unfold open={open !== null}>{shown && <div className="hx-open"><HoldingList rows={shown.rows} /></div>}</Unfold>
+      <Unfold open={open !== null}>
+        {shown && (
+          <section className="hxb-opened" style={{ "--c": partyHue(shown.person.party) }} aria-label={`${shown.person.name}: current holdings`}>
+            <header>
+              <HolderFace person={shown.person} size={64} />
+              <span><b>{shown.person.name}</b><small>Everything on this list is declared by this {shown.person.house === "L" ? "peer" : "MP"}: {counted(shown.count, "current holding")}.</small></span>
+              <button type="button" onClick={() => toggle(open)}>Close</button>
+            </header>
+            <HoldingList rows={shown.rows} />
+          </section>
+        )}
+      </Unfold>
     </div>
   );
 }

@@ -13,7 +13,7 @@
 .dkt-stop:nth-child(2)::before { background: linear-gradient(90deg, #C9962E 55%, #E8B84B); }
 .dkt-dark::before { right: 50%; background: repeating-linear-gradient(90deg, #E8B84B 0 9px, transparent 9px 16px); -webkit-mask-image: linear-gradient(90deg, #000 35%, transparent 96%); mask-image: linear-gradient(90deg, #000 35%, transparent 96%); }
 .dkt-node { position: relative; z-index: 1; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #fff; color: #7A5410; border: 3px solid #C9962E; box-shadow: 0 6px 18px rgba(10, 14, 30, 0.25); }
-.dkt-dark .dkt-node { background: #05070D; color: #FF8FA0; border: 3px dashed #FF7A8A; font: 800 28px/1 "Figures", "Newsreader", Georgia, serif; box-shadow: 0 0 28px rgba(255, 122, 138, 0.45); }
+.dkt-dark .dkt-node { display: block; align-content: center; text-align: center; text-box: trim-both cap alphabetic; background: #05070D; color: #FF8FA0; border: 3px dashed #FF7A8A; font: 800 28px/1 "Figures", "Newsreader", Georgia, serif; box-shadow: 0 0 28px rgba(255, 122, 138, 0.45); }
 .dkt-card { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; width: 100%; box-sizing: border-box; padding: 16px 14px; border-radius: 18px; text-align: center; background: #fff; color: #1B2438; box-shadow: 0 14px 30px rgba(10, 14, 30, 0.22); }
 .dkt-card h3 { margin: 0; font-size: 13px; font-weight: 700; color: #5B6784; }
 .dkt-card strong { font: 700 clamp(17px, 2.1vw, 21px)/1.2 "Figures", "Newsreader", Georgia, serif; text-wrap: balance; }

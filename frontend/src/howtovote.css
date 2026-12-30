@@ -53,7 +53,7 @@
 .v-dl-end span { padding: 3px 12px; border-radius: 999px; background: var(--c-ink); color: var(--c-paper); font: 700 12.5px "Public Sans", system-ui, sans-serif; }
 .v-step { scroll-margin-top: 90px; overflow: hidden; border-radius: 22px; background: var(--c-paper-card); border: 1px solid color-mix(in srgb, var(--sc) 30%, var(--c-hairline)); box-shadow: var(--shadow-2); }
 .v-step-head { display: flex; align-items: center; gap: 14px; padding: 16px clamp(16px, 3vw, 26px); background: linear-gradient(105deg, var(--sc), color-mix(in srgb, var(--sc) 68%, #000)); color: #fff; }
-.v-step-n { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 14px; background: rgba(255, 255, 255, 0.2); font: 700 24px/1 "Figures", "Newsreader", Georgia, serif; }
+.v-step-n { display: block; align-content: center; text-align: center; text-box: trim-both cap alphabetic; flex: none; width: 44px; height: 44px; border-radius: 14px; background: rgba(255, 255, 255, 0.2); font: 700 24px/1 "Figures", "Newsreader", Georgia, serif; }
 .v-step-head h3 { flex: 1; margin: 0; font: 700 clamp(20px, 2.6vw, 26px)/1.2 "Figures", "Newsreader", Georgia, serif; }
 .v-step-icon { display: grid; place-items: center; width: 44px; height: 44px; opacity: 0.9; }
 .v-step-icon svg { width: 34px; height: 34px; }

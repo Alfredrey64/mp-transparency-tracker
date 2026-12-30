@@ -538,7 +538,7 @@ a[target="_blank"]::after { content: "" / " (opens in a new tab)"; }
 }
 
 /* The ring that travels through the bill stages (BillJourney.jsx). It slides from stage to stage, glows softly, and changes colour with the House. */
-.bill-ring { position: absolute; z-index: 2; border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); border: 2.5px solid var(--ring); box-shadow: 0 0 0 5px color-mix(in srgb, var(--ring) 16%, transparent), 0 6px 18px -4px color-mix(in srgb, var(--ring) 55%, transparent); }
+.bill-ring { position: absolute; z-index: 2; border-radius: 50%; pointer-events: none; box-sizing: border-box; border: 2.5px solid var(--ring); box-shadow: 0 0 0 5px color-mix(in srgb, var(--ring) 16%, transparent), 0 6px 18px -4px color-mix(in srgb, var(--ring) 55%, transparent); }
 .bill-ring::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid var(--ring); opacity: 0; animation: bill-ring-pulse 1.8s ease-out infinite; }
 @keyframes bill-ring-pulse { 0% { transform: scale(0.92); opacity: 0.5; } 100% { transform: scale(1.08); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .bill-ring::after { animation: none; } }

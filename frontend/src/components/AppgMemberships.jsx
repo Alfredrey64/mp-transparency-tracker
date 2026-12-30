@@ -107,7 +107,7 @@ const FLOW = [
   { icon: IconCoin, title: "Help from outside", text: "Running a group takes staff, called a secretariat. That help often comes from a charity, a trade body or a public affairs firm.", colour: "#E8741A" },
   { icon: IconBook, title: "Events, inquiries and reports", text: "They host speakers, run inquiries and publish reports that shape how MPs and ministers think.", colour: "#7A5AF0" },
 ];
-const PARTIES = ["#DC2626", "#0087DC", "#FAA61A", "#6AB023"];
+const PARTIES = ["#DC2626", "#0087DC", "#FAA61A", "#6AB023", "#12B6CF", "#7B3FA0"];
 
 // The small picture for each step, drawn in a box 160 wide and 84 high.
 function Scene({ i }) {
@@ -124,12 +124,26 @@ function Scene({ i }) {
     );
   }
   if (i === 1) {
-    // four parties joined into one group
-    const pts = [[34, 22], [126, 22], [34, 62], [126, 62]];
+    // members of six parties, all sitting in the one group in the middle
+    const C = [80, 62];
+    const pts = PARTIES.map((_, k) => { const a = ((k * 60 - 60) * Math.PI) / 180; return [C[0] + 47 * Math.cos(a), C[1] + 47 * Math.sin(a)].map((v) => Math.round(v * 10) / 10); });
     return (
-      <svg viewBox="0 0 160 84" aria-hidden="true">
-        {[[0, 1], [1, 3], [3, 2], [2, 0], [0, 3], [1, 2]].map(([a, b], k) => <line key={k} className="sc-link" x1={pts[a][0]} y1={pts[a][1]} x2={pts[b][0]} y2={pts[b][1]} style={{ "--k": k }} />)}
-        {pts.map(([x, y], k) => <circle key={k} className="sc-party" cx={x} cy={y} r="10" style={{ fill: PARTIES[k], "--k": k }} />)}
+      <svg viewBox="0 0 160 124" aria-hidden="true">
+        <circle className="sc-orbit" cx={C[0]} cy={C[1]} r="47" />
+        {pts.map(([x, y], k) => <line key={k} className="sc-link" x1={x} y1={y} x2={C[0]} y2={C[1]} style={{ "--k": k }} />)}
+        <circle className="sc-hub-glow" cx={C[0]} cy={C[1]} r="27" />
+        <circle className="sc-hub" cx={C[0]} cy={C[1]} r="23" />
+        <path className="sc-hub-i" d="M69 57l11-7 11 7zM71 59v7M77 59v7M83 59v7M89 59v7M69 68h22" />
+        <text className="sc-hub-t" x={C[0]} y="78.5" textAnchor="middle">APPG</text>
+        {pts.map(([x, y], k) => (
+          <g key={k} transform={`translate(${x} ${y})`}>
+            <g className="sc-party" style={{ "--k": k }}>
+              <circle r="11.5" style={{ fill: PARTIES[k] }} />
+              <circle className="sc-head" cy="-3" r="3.2" />
+              <path className="sc-head" d="M-6 6.5a6 5.4 0 0 1 12 0z" />
+            </g>
+          </g>
+        ))}
       </svg>
     );
   }

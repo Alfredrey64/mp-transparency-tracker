@@ -1,12 +1,14 @@
 // fetch-member-faces.js
 //
-// Some pages name people who are not in the current Commons list: a minister who has since left it, or one who sits in the Lords. Their faces would be two initials. This looks each
+// Some pages name people who are not in the current Commons list: a minister who has since left it, one who sits in the Lords, or a former MP named in a standards report. Their faces would be two initials. This looks each
 // such name up in Parliament's own list of members and saves the member id, so the page can show Parliament's portrait. A name is only taken when exactly one member matches it;
 // anything doubtful keeps its initials. The result is frontend/src/data/memberFaces.json; fetch-portraits.js then makes the small copies.
 //
 // Run it with: node pipeline/people/fetch-member-faces.js
 
+import "dotenv/config";
 import fs from "node:fs";
+import { createClient } from "@supabase/supabase-js";
 import { fetchRetry, mapLimit, tooManyFailed } from "../shared/httpFetch.js";
 import { plainName } from "../../frontend/src/lib/plainName.js";
 import { exactMember, bareTitle, searchWords, peerByShortTitle } from "./memberFaces.js";
@@ -15,9 +17,20 @@ const DATA = "frontend/src/data";
 const OUT = `${DATA}/memberFaces.json`;
 
 const read = (file) => JSON.parse(fs.readFileSync(`${DATA}/${file}`, "utf8"));
+// The members named in Standards Committee reports who are no longer MPs. null when the reports cannot be read, and then nothing saved before is dropped.
+async function namedInReports() {
+  const { SUPABASE_URL: url, SUPABASE_SERVICE_KEY: key } = process.env;
+  if (!url || !key) return null;
+  const { data, error } = await createClient(url, key).from("standards_reports").select("extracted_name").is("politician_id", null);
+  if (error) { console.warn(`Could not read the standards reports: ${error.message}`); return null; }
+  return data.map((r) => r.extracted_name);
+}
+
+const reported = await namedInReports();
 const names = new Set([
   ...read("ministerialTravel.json").trips.map((t) => t[1]),
   ...read("ministerialMeetings.json").meetings.map((m) => m[1]),
+  ...(reported ?? []),
 ].filter((n) => typeof n === "string" && n.trim()));
 
 async function search(words) {
@@ -50,7 +63,7 @@ if (tooManyFailed(failed, results.length)) throw new Error(`${failed} of ${resul
 
 // A name that failed this time keeps what was saved before.
 const before = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, "utf8")) : {};
-const found = {};
+const found = reported ? {} : { ...before };
 [...names].forEach((name, i) => {
   const plain = plainName(name);
   const face = results[i] === undefined ? before[plain] : results[i];

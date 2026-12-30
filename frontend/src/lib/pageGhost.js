@@ -1,4 +1,5 @@
 import { toCss } from "./zoom.js";
+import { drift, dropIds, keepColours, matchLook, pairs, scrollsOf, whenPainted } from "./ghostLikeness.js";
 // A picture of the page you are leaving, laid over the new one and then faded away, so one page melts into the next without a dip to a blank or pale screen. It is a copy
 // of the page's own markup (not a screenshot), placed where the old page was on screen, under the header and everything fixed to the screen. On a very large page only what
 // is on the screen is copied (the rest is left as empty boxes of the same size), and nothing in the copy can be clicked, focused or read out.
@@ -41,9 +42,11 @@ export function takeGhost(doc = document) {
 
   const copy = main.getElementsByTagName("*").length > MAX_NODES ? copyInView(main, view) : main.cloneNode(true);
   if (!copy) return null;
-  copy.removeAttribute("id");
+  const twins = pairs(main, copy);
+  matchLook(twins, view);
+  const scrolled = scrollsOf(twins);
   copy.removeAttribute("tabindex");
-  copy.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));
+  dropIds(copy);
 
   const inner = doc.createElement("div");
   inner.className = "page-ghost-inner";
@@ -55,9 +58,17 @@ export function takeGhost(doc = document) {
   ghost.inert = true;
   ghost.style.top = `${toCss(top)}px`;
   ghost.appendChild(inner);
+  // The "On this page" button belongs to the page and is made again for the next one, so it goes into the copy and fades out with it. The copy reaches the foot of the
+  // screen, so a button fixed to the foot stays exactly where it was.
+  for (const tool of doc.querySelectorAll('.pt-tools[data-on="1"]')) ghost.appendChild(tool.cloneNode(true));
+  keepColours(main, ghost, view);
   doc.body.appendChild(ghost);
+  for (const [el, left, down] of scrolled) { el.scrollLeft = left; el.scrollTop = down; }
+  const off = drift(twins, top);
+  if (Math.abs(off) > 0.5) inner.style.top = `${toCss(rect.top - top + off)}px`;
+  const ready = whenPainted(twins, ghost, view);
 
-  return fading(ghost);
+  return { ...fading(ghost), ready };
 }
 
 // A layer over the page that is faded away by the graphics chip, so a busy moment on the page cannot make it stutter.

@@ -39,7 +39,41 @@ const partyOf = (p) => (/^Labour \(Co-op\)$/i.test(String(p ?? "")) ? "Labour" :
 // The Parliament member number in a thumbnail address (".../Members/4212/Thumbnail"): it names the portrait files kept on the site, and is not the same as the database id. Null when there is none.
 export const faceOf = (url) => /\/Members\/(\d+)\/Thumbnail/i.exec(String(url ?? ""))?.[1] ?? null;
 
-// mps: [{ id, name, party, party_colour, constituency, thumbnail_url }]; interests: [{ politician_id, category, summary, value_amount }]; window: { from, to }.
+const fieldOf = (entry, name) => {
+  const v = entry?.fields?.find((f) => f.name === name)?.value;
+  return v === "" || v === null || v === undefined ? null : v;
+};
+const tidy = (s) => (s === null ? null : String(s).replace(/\s+/g, " ").replace(/[\s,;]+$/, "").trim() || null);
+
+// Who paid, and for what, behind the counted payments. ids: the register's numbers for those payments; entries: Map(number -> the register's own entry), holding the payments and the
+// job entries they hang from. A payment made through an agent (a speakers' bureau, a publisher's agent) is listed under whoever ultimately paid, with the agent in `via`. Where the
+// register keeps the client's name confidential, `name` is null. Throws if a counted payment has no entry, so a list that does not match its total is never written.
+export function payersOf(ids, entries) {
+  const groups = new Map();
+  for (const id of ids) {
+    const e = entries.get(id);
+    if (!e) throw new Error(`The register entry ${id} could not be read.`);
+    const job = e.parentInterestId ? entries.get(e.parentInterestId) : null;
+    const both = (name) => tidy(fieldOf(e, name)) ?? tidy(fieldOf(job, name));
+    const other = fieldOf(e, "IsUltimatePayerDifferent") === true;
+    let name = other ? tidy(fieldOf(e, "UltimatePayerName")) : both("PayerName");
+    if (name && /^confidential$/i.test(name)) name = null;
+    const via = other ? both("PayerName") : null;
+    const key = `${(name ?? "").toLowerCase()}|${(via ?? "").toLowerCase()}`;
+    const g = groups.get(key) ?? { name, via, work: both("JobTitle"), business: other ? tidy(fieldOf(e, "UltimatePayerNatureOfBusiness")) : both("PayerNatureOfBusiness"), total: 0, payments: [] };
+    const amount = Number(fieldOf(e, "Value")) || 0;
+    g.total = Math.round((g.total + amount) * 100) / 100;
+    g.payments.push({ on: fieldOf(e, "ReceivedDate"), amount, hours: Number(fieldOf(e, "HoursWorked")) || null, note: tidy(fieldOf(e, "PaymentDescription")) ?? tidy(fieldOf(e, "HoursDetails")) });
+    groups.set(key, g);
+  }
+  for (const g of groups.values()) g.payments.sort((a, b) => String(b.on).localeCompare(String(a.on)));
+  return [...groups.values()].sort((a, b) => b.total - a.total || String(a.name).localeCompare(String(b.name)));
+}
+
+// The summary with each of the top MPs' `ids` turned into the list of who paid them.
+export const withPayers = (summary, entries) => ({ ...summary, top: summary.top.map(({ ids, ...m }) => ({ ...m, payers: payersOf(ids, entries) })) });
+
+// mps: [{ id, name, party, party_colour, constituency, thumbnail_url }]; interests: [{ politician_id, category, summary, value_amount, parliament_interest_id }]; window: { from, to }.
 export function buildSecondJobs(mps, interests, { from, to }) {
   const byId = new Map(mps.map((m) => [m.id, m]));
   const paid = new Map(); // mp id -> { total, payments }
@@ -50,9 +84,10 @@ export function buildSecondJobs(mps, interests, { from, to }) {
     if (r.category !== ADHOC || !(r.value_amount > 0)) continue;
     const day = receivedOn(r.summary);
     if (!day || day < from || day > to) continue;
-    const e = paid.get(r.politician_id) ?? { total: 0, payments: 0 };
+    const e = paid.get(r.politician_id) ?? { total: 0, payments: 0, ids: [] };
     e.total += r.value_amount;
     e.payments += 1;
+    e.ids.push(r.parliament_interest_id);
     paid.set(r.politician_id, e);
   }
   const round = (v) => Math.round(v * 100) / 100;
@@ -67,7 +102,7 @@ export function buildSecondJobs(mps, interests, { from, to }) {
     parties.set(party, p);
   }
   const top = [...paid.entries()]
-    .map(([id, e]) => ({ id, name: byId.get(id).name, party: byId.get(id).party, colour: byId.get(id).party_colour ?? null, constituency: byId.get(id).constituency ?? null, face: faceOf(byId.get(id).thumbnail_url), total: round(e.total), payments: e.payments }))
+    .map(([id, e]) => ({ id, name: byId.get(id).name, party: byId.get(id).party, colour: byId.get(id).party_colour ?? null, constituency: byId.get(id).constituency ?? null, face: faceOf(byId.get(id).thumbnail_url), total: round(e.total), payments: e.payments, ids: e.ids }))
     .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name))
     .slice(0, 15);
   const anyOutside = new Set([...paid.keys(), ...ongoing]);

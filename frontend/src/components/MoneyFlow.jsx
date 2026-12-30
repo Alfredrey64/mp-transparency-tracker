@@ -41,7 +41,7 @@ export default function MoneyFlow({ model = PUBLIC }) {
   const opener = useRef(null);
   const { in: IN, out: OUT, total } = model;
   const SCALE = { total, household: model.household };
-  const amount = (n) => inUnit(unit, n, SCALE);
+  const amount = (n) => (unit === "bn" && model.say ? model.say(n) : inUnit(unit, n, SCALE));
   const show = (key) => { opener.current = buttons.current[key] ?? null; setHover(null); setOpen(key); };
   const still = useReducedMotion() || lowData() || (typeof document !== "undefined" && document.documentElement.hasAttribute("data-calm"));
   const narrow = width < 640;

@@ -29,6 +29,24 @@ const TOPIC_HINTS = {
   climate: "Emissions, weather and nature",
 };
 
+// A picture for each suggested topic, so the eight can be told apart before their names are read.
+const TOPIC_ICONS = {
+  nhs: <><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z" /><path d="M7 12h2.5l1.5-2.5 2 5 1.5-2.5H17" /></>,
+  housing: <><path d="M3.5 11 12 4l8.5 7" /><path d="M6 9.5V20h12V9.5" /><path d="M10 20v-5.5h4V20" /></>,
+  immigration: <><rect x="5" y="3.5" width="14" height="17" rx="2" /><circle cx="12" cy="10" r="3.6" /><path d="M8.4 10h7.2M12 6.4c-1.6 2-1.6 5.2 0 7.2 1.6-2 1.6-5.2 0-7.2M9 17h6" /></>,
+  "energy bills": <path d="M13 3 5.5 13.5H11L10 21l7.5-10.5H12z" />,
+  defence: <><path d="M12 3 5 6v6c0 4.2 3 7.3 7 9 4-1.7 7-4.8 7-9V6z" /><path d="m12 8.5 1.1 2.3 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" /></>,
+  water: <><path d="M12 3.5c3.5 4.2 6 7.3 6 10.5a6 6 0 0 1-12 0c0-3.2 2.5-6.3 6-10.5z" /><path d="M9 14.5a3 3 0 0 0 2.5 2.7" /></>,
+  schools: <><path d="m3 9 9-4 9 4-9 4z" /><path d="M7 11v4.5c0 1.2 2.2 2.5 5 2.5s5-1.3 5-2.5V11M21 9v5" /></>,
+  climate: <><path d="M5 19c0-8 5-13 14-14 0 9-4 14-11 14H5z" /><path d="M5 19c3-5 6-7.5 9.5-9" /></>,
+};
+
+function TopicIcon({ topic, size = 20 }) {
+  const path = TOPIC_ICONS[topic.toLowerCase()];
+  if (!path) return <IconTopic size={size} />;
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{path}</svg>;
+}
+
 // PostgREST's default page size; a single request can't return more.
 const FETCH_LIMIT = 1000;
 const fmt = (n) => n.toLocaleString("en-GB");
@@ -243,7 +261,7 @@ export default function AskedAbout({ onSelectPolitician, onNavigateForMp, initia
           <div className="ab-tiles">
             {SUGGESTED_TOPICS.map((t, i) => (
               <button key={t} type="button" className="ab-tile" style={{ "--tc": TOPIC_COLOURS[i % TOPIC_COLOURS.length] }} onClick={() => setInput(t)}>
-                <span className="ab-tile-icon" aria-hidden="true"><IconTopic size={20} /></span>
+                <span className="ab-tile-icon" aria-hidden="true"><TopicIcon topic={t} size={26} /></span>
                 <b>{topicLabel(t)}</b>
                 <small>{TOPIC_HINTS[t.toLowerCase()] ?? "See who is asking"}</small>
               </button>
