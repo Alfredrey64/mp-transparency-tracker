@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-29T12:07:42.032Z",
-  "succeededCount": 75,
-  "totalCount": 75,
+  "generatedAt": "2026-12-30T11:56:02.354Z",
+  "succeededCount": 76,
+  "totalCount": 76,
   "sources": [
     {
       "label": "Financial interests",
@@ -145,6 +145,10 @@
     },
     {
       "label": "Party leaders and portraits (Party History page)",
+      "succeeded": true
+    },
+    {
+      "label": "Registered party leaders (Electoral Commission)",
       "succeeded": true
     },
     {
