@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import { TANK_PROFILES, TANK_LOGOS } from "./thinkTankProfiles";
-import { gradeOf } from "./thinkTankRatings";
+import { RATINGS, gradeOf } from "./thinkTankRatings";
+import { TANK_BRIEFS } from "./thinkTankBriefs";
 
 const file = (path) => existsSync(new URL(`../../public/${path}`, import.meta.url));
 
@@ -18,6 +19,19 @@ describe("think tank profiles", () => {
     for (const [name, slug] of Object.entries(TANK_LOGOS)) {
       expect(gradeOf(name), name).toBeTruthy();
       expect(file(`tanks/${slug}.webp`), slug).toBe(true);
+    }
+  });
+  it("opens for every think tank in the ratings table, each shorter entry saying what it does and where that was read", () => {
+    for (const name of Object.values(RATINGS).flat()) expect(Boolean(TANK_PROFILES[name]) !== Boolean(TANK_BRIEFS[name]), name).toBe(true);
+    for (const [name, b] of Object.entries(TANK_BRIEFS)) {
+      expect(gradeOf(name), name).toBeTruthy();
+      expect(b.does && b.source.label, name).toBeTruthy();
+      expect(b.source.url).toMatch(/^https:\/\//);
+      // A photo is only shown with its credit, and only from the two places the site's security rules allow.
+      for (const person of b.people ?? []) if (person.photo) {
+        expect(person.credit, person.name).toBeTruthy();
+        expect(person.photo).toMatch(/^https:\/\/(thumb\.wikimedia\.org|members-api\.parliament\.uk)\//);
+      }
     }
   });
 });

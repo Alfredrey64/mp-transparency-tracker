@@ -27,6 +27,7 @@ import { bannerColours } from "../lib/partyBrand";
 import { canonicalParty } from "../lib/donorParty";
 import { addFact, dateSpan, typeSummary, ecRecordUrl, companiesHouseUrl } from "../lib/donorFacts";
 import LEADERS from "../data/partyLeaders.json";
+import REGISTERED from "../data/registeredLeaders.json";
 import "../partyfinances.css";
 import "../boards.css";
 import { byDonorType, typeOfStatus } from "../lib/donorTypes";
@@ -124,10 +125,30 @@ function aboutDonor(d, party) {
   };
 }
 
+// Who took each leader's portrait, for the parties listed here. Each name links to the picture's own page, where its licence is set out.
+function PhotoCredits({ parties }) {
+  const rows = parties.flatMap(({ name }) => {
+    const canon = canonicalParty(name);
+    const who = canon ? LEADERS.leaders[canon] : REGISTERED.leaders[name]?.left ? null : REGISTERED.leaders[name];
+    const file = /\/wikipedia\/commons\/thumb\/\w\/\w\w\/([^/?]+)\//.exec(who?.photo ?? "")?.[1];
+    return file ? [{ name: who.name, credit: who.credit ?? "Wikimedia Commons", href: `https://commons.wikimedia.org/wiki/File:${file}` }] : [];
+  });
+  if (!rows.length) return null;
+  return (
+    <details className="pf-credits">
+      <summary>Photo credits</summary>
+      <p>Portraits of sitting MPs and peers are from UK Parliament. The others are from Wikimedia Commons, cropped to fit:</p>
+      <ul>{rows.map((r) => <li key={r.href}>{r.name}: <a href={r.href} target="_blank" rel="noreferrer">{r.credit} ↗</a></li>)}</ul>
+    </details>
+  );
+}
+
 function PartyCard({ p, i, isOpen, onToggle }) {
   const [openAbout, aboutDialog] = useAbout();
   const canon = canonicalParty(p.name);
-  const leader = canon ? LEADERS.leaders[canon] : null;
+  // the twelve largest parties come from the Party History data; every other party from the leader it has registered with the Electoral Commission
+  const registered = REGISTERED.leaders[p.name];
+  const leader = canon ? LEADERS.leaders[canon] : registered && !registered.left ? { ...registered, role: "Registered leader" } : null;
   const flag = canon ? FLAG_OF[canon] : null;
   const brand = /^#[0-9a-f]{6}$/i.test(p.color) ? p.color : "#5B6577";
   const b = bannerColours(brand);
@@ -154,7 +175,7 @@ function PartyCard({ p, i, isOpen, onToggle }) {
             <span className="pf-title">
               <span className="pf-name">{p.name}</span>
               <span className="pf-meta">{p.donors.length} donor{p.donors.length === 1 ? "" : "s"}</span>
-              {leader && <span className="pf-led">{leader.role === "President" ? "President" : "Leader"} <b>{leader.name}</b></span>}
+              {leader && <span className="pf-led">{leader.role} <b>{leader.name}</b></span>}
             </span>
             <span className="pf-total"><span className="pf-sum"><small>From donors</small><b>{shortMoney(p.total)}</b><em>£{Math.round(p.total).toLocaleString()}</em></span><i className="pf-chev" aria-hidden="true" /></span>
           </button>
@@ -435,6 +456,8 @@ export default function PartyFinances() {
       <div className="pf-list">
         {stats.parties.map((p, i) => <PartyCard key={p.name} p={p} i={i} isOpen={expandedParty === p.name} onToggle={() => withScrollPreserved(() => setExpandedParty(expandedParty === p.name ? null : p.name))} />)}
       </div>
+
+      <PhotoCredits parties={stats.parties} />
 
       {donorSectorMetadata.generatedAt && (
         <div style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, marginTop: 14, maxWidth: "none" }}>

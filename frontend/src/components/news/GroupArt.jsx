@@ -4,7 +4,7 @@ import "./groupart.css";
 // The banner over each kind of outlet carries one picture of what sets that kind apart:
 //   broadcasters    a balance that settles level with a view in each pan, for the legal duty to be fair
 //   newspapers      one photograph on three front pages, each leaning its own way under its own headline
-//   specialists     a claim on paper with a glass passing over it, then marked checked or still in question, beside the clock tower
+//   specialists     somebody's claim with a glass passing over it, then the three answers a check can give: true, unproven or false
 //   party sites     a rosette worn openly and a megaphone, for saying whose side they are on
 // The pictures are plain page elements moved with CSS, not shapes moved inside one drawing, which Safari places wrongly when the page is magnified. Decoration only.
 
@@ -46,25 +46,29 @@ const FrontPages = () => PAGES.map(([at, ink]) => (
   </span>
 ));
 
+const MARKS = {
+  yes: <path d="m8 14.500 4 4 8-9" />,
+  ask: <><path d="M10.500 10.500a3.500 3.500 0 1 1 5 3.200c-1 .500-1.500 1.200-1.500 2.300" /><path d="M14 20.500v.100" /></>,
+  no: <path d="m9.500 9.500 9 9m0-9-9 9" />,
+};
+
 const Verdict = ({ kind }) => (
   <span className="ga-verdict" data-kind={kind}>
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#0c1730" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-      {kind === "yes" ? <path d="m8 14.500 4 4 8-9" /> : <><path d="M10.500 10.500a3.500 3.500 0 1 1 5 3.200c-1 .500-1.500 1.200-1.500 2.300" /><path d="M14 20.500v.100" /></>}
-    </svg>
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#0c1730" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">{MARKS[kind]}</svg>
   </span>
 );
 
 const Checking = () => (
   <>
-    <span className="ga-tower">
-      <svg width="30" height="82" viewBox="0 0 30 82" fill="#fff">
-        <path d="M15 0 17 12h-4ZM9 26l6-14 6 14ZM7 26h16v22H7ZM9 48h12v30H9ZM5 78h20v4H5Z" />
-        <circle cx="15" cy="37" r="6" fill="#2b2560" />
-        <path d="M15 33.500V37l2.500 1.500M12.500 54v18M17.500 54v18" stroke="#fff" strokeWidth="1.300" fill="none" />
-        <path d="M12.500 54v18M17.500 54v18" stroke="#2b2560" strokeWidth="1.300" fill="none" />
+    <span className="ga-quote">
+      <svg width="112" height="84" viewBox="0 0 112 84" fill="none">
+        <path d="M10 2h92a8 8 0 0 1 8 8v50a8 8 0 0 1-8 8H42L24 82V68H10a8 8 0 0 1-8-8V10a8 8 0 0 1 8-8Z" fill="#fff" />
+        <path d="M13 28v-6c0-6 3-9.500 9-10.500v4.500c-2.500.600-3.800 2-4 4.500h4V28ZM26 28v-6c0-6 3-9.500 9-10.500v4.500c-2.500.600-3.800 2-4 4.500h4V28Z" fill="#5b45a8" />
+        <path d="M44 17h56M44 26h40M14 58h62" stroke="#c5cfe0" strokeWidth="4" strokeLinecap="round" />
+        <rect x="11" y="35" width="90" height="13" rx="4" fill="#ffe08a" />
+        <path d="M17 41.500h72" stroke="#2b2560" strokeWidth="4" strokeLinecap="round" />
       </svg>
     </span>
-    <span className="ga-sheet"><i /><i /><i className="ga-claim" /><i /><i /></span>
     <span className="ga-glass">
       <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
         <circle cx="21" cy="21" r="16" fill="#fff" fillOpacity="0.28" stroke="#ffc53d" strokeWidth="4" />
@@ -74,6 +78,7 @@ const Checking = () => (
     </span>
     <Verdict kind="yes" />
     <Verdict kind="ask" />
+    <Verdict kind="no" />
   </>
 );
 

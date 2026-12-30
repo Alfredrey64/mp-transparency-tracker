@@ -34,6 +34,7 @@ const ORGANISATIONS = [
   [/^tssa\b|transport salaried staffs/i, logo("tssa")],
   [/fire brigades'? union|^fbu\b/i, logo("fbu")],
   [/^(the )?co-?operative group/i, logo("coop-group")],
+  [/^central england co-?op/i, logo("central-coop")],
   [/^east of england co-?op/i, logo("east-coop")],
   [/^scotmid\b|^scottish midland co-?op/i, logo("scotmid")],
   [/big local trust/i, logo("localtrust")],
@@ -43,6 +44,9 @@ const ORGANISATIONS = [
   [/joseph rowntree reform trust/i, logo("jrrt")],
   [/^best for britain/i, logo("bestforbritain")],
   [/coalition for global prosperity/i, logo("cgp.webp")],
+  [/^(the )?electoral commission/i, logo("electoral-commission")],
+  // Public money paid out by Parliament, in English or Welsh: a drawn building, not Parliament's protected emblem.
+  [/^(the )?house of (commons|lords)\b|ty'?r cyffredin/i, logo("public-funds.svg")],
   [/^faith in public/i, logo("faithinpublic")],
   [/^conservative friends of israel/i, logo("cfi")],
 ];

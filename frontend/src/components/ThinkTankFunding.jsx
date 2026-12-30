@@ -10,7 +10,6 @@ import { caseId } from "../lib/caseId";
 import { useGo } from "./story/useGo";
 import "../thinktankcards.css";
 import { TankLogo } from "./TankLogo";
-import { TANK_PROFILES } from "../data/thinkTankProfiles";
 import { useDataFile } from "../lib/useDataFile";
 import { thinkTankCharities } from "../lib/dataFiles";
 import { charityLine } from "../lib/charityView";
@@ -116,7 +115,7 @@ export default function ThinkTankFunding() {
   const [open, setOpen] = useState(null);
   const openerRef = useRef(null);
   const show = (name, el) => { openerRef.current = el; setOpen(name); };
-  const opened = THINK_TANKS.find((t) => t.listed === open);
+  const opened = open ? THINK_TANKS.find((t) => t.listed === open) ?? { listed: open, grade: gradeOf(open) } : null;
   const ladder = THINK_TANKS.map((t) => ({ ...t, short: SHORT[t.name] ?? t.name }));
   return (
     <div className="st" style={{ paddingTop: "clamp(20px, 5vw, 40px)" }}>
@@ -134,7 +133,7 @@ export default function ThinkTankFunding() {
         maxWidth={900}
       />
 
-      <TankSight dated={RATINGS_DATED} onOpen={show} profiled={(name) => Boolean(TANK_PROFILES[name])} />
+      <TankSight dated={RATINGS_DATED} onOpen={show} />
 
       <Why icon={IconThinkTank} colour="#9C6B30">
         The "expert" quoted on the news tonight could be paid, indirectly, by exactly the industry their comments defend, and under UK law, neither they nor the
@@ -198,9 +197,7 @@ export default function ThinkTankFunding() {
                 <ul>
                   {names.map((name) => (
                     <li key={name}>
-                      {TANK_PROFILES[name]
-                        ? <button type="button" aria-haspopup="dialog" onClick={(e) => show(name, e.currentTarget)}><TankLogo name={name} size={28} />{name}<i aria-hidden="true">›</i></button>
-                        : <span><TankLogo name={name} size={28} />{name}</span>}
+                      <button type="button" aria-haspopup="dialog" onClick={(e) => show(name, e.currentTarget)}><TankLogo name={name} size={28} />{name}<i aria-hidden="true">›</i></button>
                     </li>
                   ))}
                 </ul>

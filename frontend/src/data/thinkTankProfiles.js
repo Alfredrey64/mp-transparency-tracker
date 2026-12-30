@@ -62,6 +62,7 @@ export const TANK_PROFILES = {
 // A think tank's own website icon (public/tanks), by its name in the table. Sites that refused an automated reader, or had no usable icon, have none and show initials.
 // IPPR's is from Wikimedia Commons, CC BY 3.0.
 export const TANK_LOGOS = {
+  "Chatham House": "chatham-house", "Policy Exchange": "policy-exchange", "Migration Watch": "migration-watch",
   "Resolution Foundation": "resolution-foundation", "New Economics Foundation": "new-economics-foundation", "Tax Justice Network": "tax-justice-network", "Fabian Society": "fabian-society",
   "Compass": "compass", "Institute for Public Policy Research": "ippr", "Unlock Democracy": "unlock-democracy", "Runnymede Trust": "runnymede-trust", "Centre for Cross Border Studies": "cross-border-studies",
   "Institute of Welsh Affairs": "institute-of-welsh-affairs", "The Bevan Foundation": "bevan-foundation", "The Common Weal": "common-weal", "Migration Policy Scotland": "migration-policy-scotland",

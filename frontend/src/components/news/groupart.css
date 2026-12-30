@@ -12,6 +12,9 @@ p.nw-banner { position: relative; overflow: hidden; margin: 0; min-height: 120px
 .ga-stage { position: relative; flex: none; width: 210px; height: 92px; }
 .ga-stage > * { position: absolute; display: block; box-sizing: border-box; }
 .ga-stage svg { display: block; }
+/* a soft light behind each picture and a shadow under it, so that it stands on something */
+.ga-stage::before { content: ""; position: absolute; inset: -14px 6px -6px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0)); }
+.ga-stage::after { content: ""; position: absolute; left: 34px; right: 34px; bottom: -5px; height: 10px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0)); }
 
 /* broadcasters: the balance tips one way, then the other, and comes to rest level */
 .ga-post { left: 103px; top: 18px; width: 4px; height: 68px; border-radius: 2px; background: #fff; }
@@ -38,18 +41,15 @@ p.nw-banner { position: relative; overflow: hidden; margin: 0; min-height: 120px
 @keyframes ga-lean-r { 0%, 60%, 100% { rotate: 10deg; } 30% { rotate: 16deg; } }
 @keyframes ga-lift { 0%, 60%, 100% { translate: 0 0; } 30% { translate: 0 -4px; } }
 
-/* specialists: the glass passes over the claim, then it is marked */
-.ga-tower { left: 4px; top: 8px; opacity: 0.5; }
-.ga-sheet { left: 52px; top: 7px; width: 100px; height: 80px; display: flex !important; flex-direction: column; justify-content: center; gap: 8px; padding: 0 12px; border-radius: 8px; background: #fff; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.34); }
-.ga-sheet i { display: block; height: 4px; border-radius: 2px; background: #c5cfe0; }
-.ga-sheet i:nth-child(2n) { width: 74%; }
-.ga-sheet .ga-claim { height: 8px; background: #ffd56b; }
-.ga-glass { left: 60px; top: 21px; z-index: 1; animation: ga-sweep 6s ease-in-out infinite; }
-.ga-verdict { left: 166px; width: 28px; height: 28px; border-radius: 50%; animation: ga-mark 6s cubic-bezier(0.3, 1.4, 0.5, 1) infinite both; }
-.ga-verdict[data-kind="yes"] { top: 14px; background: #7ee0b5; }
-.ga-verdict[data-kind="ask"] { top: 52px; background: #ffc53d; animation-delay: 0.5s; }
-@keyframes ga-sweep { 0%, 100% { translate: -12px -10px; } 30% { translate: 44px -2px; } 55% { translate: 4px 4px; } 75% { translate: 22px 2px; } }
-@keyframes ga-mark { 0%, 34% { opacity: 0; scale: 0.3; } 42%, 92% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 1; } }
+/* specialists: the glass passes over the claim, and the three possible answers light in turn */
+.ga-quote { left: 24px; top: 5px; }
+.ga-glass { left: 50px; top: 16px; z-index: 1; animation: ga-sweep 6s ease-in-out infinite; }
+.ga-verdict { left: 158px; width: 28px; height: 28px; border-radius: 50%; box-shadow: 0 5px 10px rgba(0, 0, 0, 0.32); animation: ga-mark 6s ease-in-out infinite both; }
+.ga-verdict[data-kind="yes"] { top: 3px; background: #7ee0b5; }
+.ga-verdict[data-kind="ask"] { top: 34px; background: #ffc53d; animation-delay: 2s; }
+.ga-verdict[data-kind="no"] { top: 65px; background: #ff9a8a; animation-delay: 4s; }
+@keyframes ga-sweep { 0%, 100% { translate: -14px -8px; } 30% { translate: 40px -4px; } 55% { translate: 0 8px; } 75% { translate: 26px 6px; } }
+@keyframes ga-mark { 0%, 40%, 100% { opacity: 0.38; scale: 0.82; } 8%, 30% { opacity: 1; scale: 1.08; } }
 
 /* party sites: the rosette swings on its pin, the megaphone sounds */
 .ga-rosette { left: 14px; top: 3px; transform-origin: 50% 6px; animation: ga-swing 4s ease-in-out infinite; }

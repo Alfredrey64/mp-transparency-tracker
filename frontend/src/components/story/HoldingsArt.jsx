@@ -10,6 +10,7 @@ import { displayName } from "../../lib/holdingsView";
 import { MP_COLOUR, PEER_COLOUR } from "../../lib/holdingsLookup";
 import "../../holdings.css";
 import { counted } from "../../lib/format";
+import Glyph from "../Glyph";
 
 // The pictures on the Shares and investments page. Each is drawn from the same numbers the words beside it state, plays once when it scrolls into view, and is hidden from
 // screen readers where the text already says the same.
@@ -46,7 +47,7 @@ export function RuleGates({ lordsKinds }) {
         <h3>Peers: the Lords register</h3>
         <ol className="hxa-kinds">
           {lordsKinds.map((k, i) => (
-            <li key={k.letter} style={{ "--i": i }}><b aria-hidden="true">{k.letter}</b><span>{k.text}</span></li>
+            <li key={k.letter} style={{ "--i": i }}><b aria-hidden="true"><Glyph text={k.letter} /></b><span>{k.text}</span></li>
           ))}
         </ol>
       </section>
@@ -92,28 +93,50 @@ export function CompanyRace({ items, people }) {
   );
 }
 
-// Columns: how many members declare 1, 2, 3 to 5 ... holdings. MPs and peers are stacked in each column.
+// Columns of dots: one dot for every member, stacked by how many holdings they declare. MPs sit at the bottom of each column, peers above.
+const PER_ROW = 10;
+
+function Dots({ mps, peers, rows }) {
+  const total = mps + peers;
+  const lines = Math.ceil(total / PER_ROW);
+  return (
+    <svg className="hxa-dots" viewBox={`0 0 ${PER_ROW * 10} ${rows * 10}`} preserveAspectRatio="xMidYMax meet">
+      {Array.from({ length: lines }, (_, row) => (
+        <g key={row} style={{ "--r": row }}>
+          {Array.from({ length: Math.min(PER_ROW, total - row * PER_ROW) }, (_, col) => {
+            const at = row * PER_ROW + col;
+            return <circle key={col} cx={col * 10 + 5} cy={rows * 10 - row * 10 - 5} r="3.900" className={at < mps ? "m" : "p"} />;
+          })}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 export function SpreadColumns({ buckets }) {
   const [ref, go] = useGo(0.25);
-  const top = Math.max(1, ...buckets.map((b) => b.C + b.L));
+  const all = Math.max(1, buckets.reduce((sum, b) => sum + b.C + b.L, 0));
+  const rows = Math.ceil(Math.max(1, ...buckets.map((b) => b.C + b.L)) / PER_ROW);
   return (
     <figure ref={ref} className="hxa hxa-spread" data-go={go}>
-      <p className="hxa-key" aria-hidden="true"><span style={{ "--c": MP_COLOUR }}>MPs</span><span style={{ "--c": PEER_COLOUR }}>Peers</span></p>
+      <p className="hxa-key" aria-hidden="true"><span style={{ "--c": MP_COLOUR }}>MPs</span><span style={{ "--c": PEER_COLOUR }}>Peers</span><em>One dot is one member</em></p>
       <ol>
         {buckets.map((b, i) => (
           <li key={b.label} style={{ "--i": i }} aria-label={`${b.label} holdings: ${counted(b.C, "MP")} and ${counted(b.L, "peer")}`}>
             <span className="hxa-col" aria-hidden="true">
-              <span className="hxa-stack" style={{ "--h": `${((b.C + b.L) / top) * 100}%` }}>
-                <i className="p" style={{ flexGrow: b.L }} />
-                <i className="m" style={{ flexGrow: b.C }} />
-              </span>
+              <b>{n(b.C + b.L)}</b>
+              <Dots mps={b.C} peers={b.L} rows={rows} />
             </span>
-            <b>{n(b.C + b.L)}</b>
-            <small>{b.label}</small>
+            <span className="hxa-foot" aria-hidden="true">
+              <strong>{b.label}</strong>
+              <small>{b.label === "1" ? "holding" : "holdings"}</small>
+              <span>{Math.round(((b.C + b.L) / all) * 100)}% of members</span>
+              <span className="hxa-split"><i className="m">{n(b.C)}</i><i className="p">{n(b.L)}</i></span>
+            </span>
           </li>
         ))}
       </ol>
-      <figcaption>The figure over each column is the number of members who declare that many current holdings, MPs in blue and peers in gold.</figcaption>
+      <figcaption>The figure over each column is the number of members who declare that many current holdings. Below each, the split between MPs (blue) and peers (gold).</figcaption>
     </figure>
   );
 }

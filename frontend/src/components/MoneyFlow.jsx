@@ -1,5 +1,5 @@
 /** @jsxImportSource react */
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { BORROWING_BN, CATEGORIES, MONEY_IN, PER_HOUSEHOLD, RECEIPTS_BN, TOTAL_BN, YEAR } from "../data/publicSpending";
 import { DETAILS } from "../data/moneyDetails";
@@ -8,6 +8,7 @@ import { useStage } from "../lib/useStage";
 import FlowDashes from "./FlowDashes";
 import { lowData } from "../lib/lowData";
 import MoneyPopup from "./MoneyPopup";
+import { hugLabels } from "../lib/hugLabels";
 import "../moneyflow.css";
 
 // Money in on the left, money out on the right, as flowing ribbons whose thickness is the amount. Press a ribbon or its label and a box says what it is (MoneyPopup).
@@ -45,6 +46,8 @@ export default function MoneyFlow({ model = PUBLIC }) {
   const show = (key) => { opener.current = buttons.current[key] ?? null; setHover(null); setOpen(key); };
   const still = useReducedMotion() || lowData() || (typeof document !== "undefined" && document.documentElement.hasAttribute("data-calm"));
   const narrow = width < 640;
+  // the shading behind a label fits its words, however they wrap
+  useLayoutEffect(() => hugLabels(ref.current), [ref, width, unit]);
   const size = narrow ? { solid: 440, slot: 48, gap: 5 } : { solid: 520, slot: 40, gap: 6 };
   const layout = flowLayout(IN.map((s) => s.amountBn), OUT.map((s) => s.amountBn), size);
   // on a narrow screen the ribbons take the whole width and the words sit on them; elsewhere the words have a column each side

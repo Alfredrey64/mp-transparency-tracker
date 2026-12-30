@@ -262,7 +262,7 @@ export function SentBack() {
               <Ground />
               <To /><Office />
               <path className="gr-way" d="M212 70C190 28 130 26 104 66" />
-              <path d="M96 58l7 11 9-8" fill="none" stroke="#9a3f55" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M100.5 71.5L100.800 58.800L111.600 65.800z" fill="#9a3f55" stroke="#9a3f55" strokeWidth="2" strokeLinejoin="round" />
               <g className="gr-gift">
                 <rect x="-13" y="-8" width="26" height="20" rx="3" fill="#e9bd52" />
                 <rect x="-15" y="-13" width="30" height="8" rx="2.5" fill="#f4d37d" />

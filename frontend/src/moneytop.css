@@ -8,7 +8,7 @@
 .mt-face { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center top; background: var(--c-paper); border: 2.5px solid var(--c-paper-card); box-sizing: border-box; }
 .mt-initials { display: flex; align-items: center; justify-content: center; font: 700 22px "Newsreader", Georgia, serif; color: var(--pc); background: color-mix(in srgb, var(--pc) 12%, var(--c-paper-card)); }
 .mt-rank { position: absolute; right: -4px; bottom: -2px; width: 26px; height: 26px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--c-paper-card); background: var(--c-ink); color: var(--c-paper-card);
-  font: 700 12px/1 "Public Sans", system-ui, sans-serif; font-variant-numeric: lining-nums tabular-nums; display: block; align-content: center; text-align: center; text-box: trim-both cap alphabetic; }
+  font: 700 12px/1 "Public Sans", system-ui, sans-serif; font-variant-numeric: lining-nums tabular-nums; display: grid; place-items: center; }
 .mt-who { grid-area: who; display: grid; gap: 3px; min-width: 0; align-self: end; }
 .mt-who a { justify-self: start; font: 700 18px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); text-decoration: none; overflow-wrap: anywhere; }
 .mt-who a:hover { text-decoration: underline; }

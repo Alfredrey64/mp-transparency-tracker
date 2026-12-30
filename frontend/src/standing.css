@@ -21,7 +21,7 @@
 .sf-road > li::before { content: ""; position: absolute; left: 23px; top: 0; bottom: -18px; width: 6px; border-radius: 3px; background: color-mix(in srgb, var(--r) 28%, transparent); }
 .sf-road > li:first-child::before { top: 24px; }
 .sf-road > li:last-child::before { bottom: auto; height: 24px; }
-.sf-pin { position: relative; display: block; align-content: center; text-align: center; text-box: trim-both cap alphabetic; width: 52px; height: 52px; margin-top: 8px; border-radius: 50%; font: 700 21px/1 "Figures", "Newsreader", Georgia, serif; color: #fff; background: var(--r); box-shadow: 0 0 0 5px var(--c-paper), 0 6px 14px color-mix(in srgb, var(--r) 40%, transparent); }
+.sf-pin { position: relative; display: grid; place-items: center; width: 52px; height: 52px; margin-top: 8px; border-radius: 50%; font: 700 21px/1 "Figures", "Newsreader", Georgia, serif; color: #fff; background: var(--r); box-shadow: 0 0 0 5px var(--c-paper), 0 6px 14px color-mix(in srgb, var(--r) 40%, transparent); }
 .sf-road section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 20px; border-radius: 22px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1); }
 .sf-road footer { display: flex; flex-wrap: wrap; gap: 6px 18px; padding-top: 10px; border-top: 1px solid var(--c-hairline); }
 .sf-source { font: 600 12.5px/1.6 "Public Sans", system-ui, sans-serif; color: var(--r-ink); text-underline-offset: 3px; }

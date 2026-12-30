@@ -1,6 +1,7 @@
 /** @jsxImportSource react */
 import { useState } from "react";
 import FaceImg from "./FaceImg";
+import Glyph from "./Glyph";
 import { donorFace, donorInitials } from "../lib/donorFaces";
 import "../donorface.css";
 
@@ -17,7 +18,7 @@ export default function DonorFace({ name, status, photo, size = 48, rank }) {
       {face?.kind === "photo" ? <FaceImg src={face.src} size={size} onError={fail} loading="lazy" />
         : face ? <img src={face.src} alt="" loading="lazy" decoding="async" onError={fail} />
           : <em>{donorInitials(name, status)}</em>}
-      {rank != null && <i>{rank}</i>}
+      {rank != null && <i><Glyph text={rank} /></i>}
     </span>
   );
 }

@@ -23,6 +23,7 @@ import { lowData } from "../lib/lowData";
 import { buildSlides } from "./teacher/slides";
 import "../teacher.css";
 import { glide } from "../lib/scrollBehavior";
+import Glyph from "./Glyph";
 
 // Teacher mode: a separate way to use the site. This page explains it and starts it; the lesson itself is the full-screen presenter.
 const FIRST = Object.fromEntries(CHAPTERS.map((c) => [c.key, buildSlides().findIndex((s) => s.chapter === c.key)]));
@@ -76,7 +77,7 @@ function Route({ calm, onStart }) {
       {CHAPTERS.map((c, n) => (
         <li key={c.key} style={{ "--c": c.colour }}>
           <button type="button" onClick={(e) => onStart(FIRST[c.key], e.currentTarget)} aria-label={`Start chapter ${n + 1}: ${c.title}`}>
-            <span className="tm-route-n">{n + 1}</span>
+            <span className="tm-route-n"><Glyph text={n + 1} /></span>
             <b>{c.short}</b>
             <small>{c.minutes} min</small>
           </button>
@@ -165,7 +166,7 @@ export default function TeacherMode({ param = null }) {
           {CHAPTERS.map((c, n) => (
             <article key={c.key} className="tm-chapter" style={{ "--c": c.colour }}>
               <div className="tm-chapter-head">
-                <span className="tm-chapter-n" aria-hidden="true">{n + 1}</span>
+                <span className="tm-chapter-n" aria-hidden="true"><Glyph text={n + 1} /></span>
                 <h3>{c.title}</h3>
                 <span className="tm-chapter-time">{c.minutes} min</span>
               </div>

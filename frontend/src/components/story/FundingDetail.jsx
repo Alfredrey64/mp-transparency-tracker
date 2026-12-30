@@ -6,6 +6,7 @@ import { useReducedMotion } from "motion/react";
 import { useGo } from "./useGo";
 import { useStepper } from "./useStepper";
 import "../../fundingart.css";
+import Glyph from "../Glyph";
 
 // The "how it works in detail" pictures on the funding page: the money cascading down from tier to tier, and small workings for one town, one school and one nation.
 // Every word and number is passed in by the page, which takes it from the official documents it lists. Class prefix: ffd-
@@ -25,8 +26,8 @@ export function Cascade({ tiers, colour, label, note }) {
         {tiers.map((t, i) => (
           <li key={t.label} className="frt-step" data-first={i === 0 ? "1" : undefined} data-last={i === tiers.length - 1 ? "1" : undefined}>
             <span className="frt-rail" aria-hidden="true">
-              <b>{i + 1}</b>
-              {i < tiers.length - 1 && <span className="frt-pipe"><span><i /></span><span><i /></span><span><i /></span></span>}
+              <b><Glyph text={i + 1} /></b>
+              {i < tiers.length - 1 && <span className="frt-pipe"><span /></span>}
             </span>
             <div className="frt-body">
               <h3 className="frt-label">{t.label}</h3>
@@ -211,7 +212,7 @@ export function DecisionLadder({ levels, colour, label, note }) {
           {levels.map((l, i) => (
             <li key={l.name} data-on={i === st.step ? "1" : "0"} data-done={i < st.step ? "1" : "0"}>
               <button type="button" aria-pressed={i === st.step} onClick={() => st.pick(i)}>
-                <span className="ffd-lad-n">{i + 1}</span>
+                <span className="ffd-lad-n"><Glyph text={i + 1} /></span>
                 <span className="ffd-lad-t"><b>{l.name}</b><small>{l.level}</small></span>
               </button>
               {i < levels.length - 1 && <span className="ffd-lad-pipe" aria-hidden="true"><i /><i /></span>}

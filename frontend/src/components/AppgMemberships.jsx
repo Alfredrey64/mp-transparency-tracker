@@ -13,6 +13,7 @@ import { useStepper } from "./story/useStepper";
 import Portrait from "./Portrait";
 import { useGo } from "./story/useGo";
 import "../appg.css";
+import Glyph from "./Glyph";
 
 // Standard UK party colours, used only when a member cannot be found in the database (their own colour is used otherwise).
 const PARTY_DOT = {
@@ -131,10 +132,10 @@ function Scene({ i }) {
       <svg viewBox="0 0 160 124" aria-hidden="true">
         <circle className="sc-orbit" cx={C[0]} cy={C[1]} r="47" />
         {pts.map(([x, y], k) => <line key={k} className="sc-link" x1={x} y1={y} x2={C[0]} y2={C[1]} style={{ "--k": k }} />)}
-        <circle className="sc-hub-glow" cx={C[0]} cy={C[1]} r="27" />
-        <circle className="sc-hub" cx={C[0]} cy={C[1]} r="23" />
-        <path className="sc-hub-i" d="M69 57l11-7 11 7zM71 59v7M77 59v7M83 59v7M89 59v7M69 68h22" />
-        <text className="sc-hub-t" x={C[0]} y="78.5" textAnchor="middle">APPG</text>
+        <circle className="sc-hub-glow" cx={C[0]} cy={C[1]} r="31" />
+        <circle className="sc-hub" cx={C[0]} cy={C[1]} r="27" />
+        <path className="sc-hub-i" d="M72 52.500l8-5.500 8 5.500zM74 55.500v6M80 55.500v6M86 55.500v6M72 64.500h16" />
+        <text className="sc-hub-t" x={C[0]} y="76.500" textAnchor="middle">APPG</text>
         {pts.map(([x, y], k) => (
           <g key={k} transform={`translate(${x} ${y})`}>
             <g className="sc-party" style={{ "--k": k }}>
@@ -187,7 +188,7 @@ function GroupFlow() {
           return (
             <li key={f.title} data-on={on ? "1" : "0"} data-done={!still && i < st.step ? "1" : "0"} style={{ "--tc": f.colour, "--i": i }}>
               <button type="button" className="ap-st" onClick={() => st.pick(i)} aria-current={on ? "step" : undefined}>
-                <span className="ap-scene"><Scene i={i} /><span className="ap-bd" aria-hidden="true"><Icon size={22} /><i>{i + 1}</i></span></span>
+                <span className="ap-scene"><Scene i={i} /><span className="ap-bd" aria-hidden="true"><Icon size={22} /><i><Glyph text={i + 1} /></i></span></span>
                 <b>{f.title}</b>
                 <span className="ap-st-p">{f.text}</span>
               </button>

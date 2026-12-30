@@ -505,6 +505,7 @@ html { scrollbar-gutter: stable; }
 @media (prefers-reduced-motion: reduce) { .loading-block, .loading-slow { animation: none; } }
 
 /* Text for screen readers only. */
+.glyph { display: block; flex: none; margin-inline: auto; fill: currentColor; overflow: visible; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* Tell screen readers a link opens in a new tab or window, without showing anything extra. */

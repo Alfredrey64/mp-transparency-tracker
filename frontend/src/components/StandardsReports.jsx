@@ -13,6 +13,7 @@ import PLAIN_AUTO from "../data/plainEntriesAuto.json";
 import Loading from "./Loading";
 import DownloadCsvButton from "./DownloadCsvButton";
 import { GlanceCard, YearColumns } from "./Glance";
+import ReportYears from "./story/ReportYears";
 import "../standards.css";
 import { OUTCOMES, outcomeFor, outcomeMeans } from "../lib/standardsOutcome";
 import FaceImg from "./FaceImg";
@@ -42,9 +43,9 @@ function classifyOutcome(detail) {
 // A small picture for each outcome, so the tags differ by shape as well as colour.
 const OUTCOME_ICON = {
   suspension: <path d="M9 6v12M15 6v12" />,
-  apology: <path d="M5 6h14v9H11l-4 3.5V15H5Z" />,
+  apology: <path d="M5 5.750h14v9H11l-4 3.500v-3.500H5Z" />,
   "pass-revoked": <><rect x="5" y="6" width="14" height="12" rx="2" /><path d="M4 20 20 4" /></>,
-  censured: <path d="M12 5v8M12 17.2v.6" />,
+  censured: <path d="M12 5.600v8.200M12 18v.400" />,
   "no-action": <path d="M6 12h12" />,
   "no-sanction-possible": <><circle cx="12" cy="12" r="7" /><path d="M7 17 17 7" /></>,
   "no-breach": <path d="m5.5 12.5 4.2 4.2 8.8-9.4" />,
@@ -53,7 +54,7 @@ const OUTCOME_ICON = {
 function TagMark({ k }) {
   return (
     <span className="sr-tag-i" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">{OUTCOME_ICON[k]}</svg>
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.600" strokeLinecap="round" strokeLinejoin="round">{OUTCOME_ICON[k]}</svg>
     </span>
   );
 }
@@ -231,7 +232,7 @@ function ReportCard({ report, politician, onSelectPolitician, index, chosen, onC
 
 function YearHeading({ year, count }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "6px 0 4px" }}>
+    <div id={`sr-y-${year}`} style={{ display: "flex", alignItems: "center", gap: 12, margin: "6px 0 4px", scrollMarginTop: "calc(var(--header-h, 72px) + 18px)" }}>
       <span style={{ fontFamily: FONT_DISPLAY, fontSize: 20, color: COLORS.ink }}>{year}</span>
       <span style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: COLORS.inkSoft, background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 999, padding: "2px 10px" }}>
         {count} {count === 1 ? "report" : "reports"}
@@ -252,6 +253,7 @@ export default function StandardsReports({ onSelectPolitician }) {
   const [query, setQuery] = useState("");
   const [currentOnly, setCurrentOnly] = useState(false);
   const [tag, setTag] = useState(null);
+  const [pickedYear, setPickedYear] = useState(null);
 
   useEffect(() => {
     supabase
@@ -300,6 +302,14 @@ export default function StandardsReports({ onSelectPolitician }) {
   }, [reports, query, currentOnly]);
 
   const tagOf = (r) => classifyOutcome(detailFor(r.id))?.key ?? "none";
+  const pickYear = (year) => {
+    setQuery("");
+    setCurrentOnly(false);
+    setTag(null);
+    setPickedYear(year);
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.hasAttribute("data-calm");
+    setTimeout(() => document.getElementById(`sr-y-${year}`)?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }), 120);
+  };
   const tagCounts = {};
   for (const r of matching) tagCounts[tagOf(r)] = (tagCounts[tagOf(r)] ?? 0) + 1;
   const filtered = tag ? matching.filter((r) => tagOf(r) === tag) : matching;
@@ -335,7 +345,8 @@ export default function StandardsReports({ onSelectPolitician }) {
 
       {(byYear.length > 1 || pending) && (
         <GlanceCard id="h-sr-glance" title="Reports by year" lead="How many reports the committee published about a named MP in each year." style={{ marginTop: 0, marginBottom: 20, visibility: pending ? "hidden" : undefined }}>
-          <YearColumns years={pending ? PLACEHOLDER_YEARS : byYear} label="Number of standards reports published each year" />
+          {pending ? <YearColumns years={PLACEHOLDER_YEARS} label="Number of standards reports published each year" />
+            : <ReportYears reports={reports} outcomeOf={tagOf} onPick={pickYear} picked={pickedYear} />}
         </GlanceCard>
       )}
 

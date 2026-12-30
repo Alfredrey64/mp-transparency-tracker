@@ -6,6 +6,7 @@ import "../../heroscene.css";
 import "../../farmart.css";
 import "../../dayscene.css";
 import Clouds from "./Clouds";
+import Numeral from "../Glyph";
 
 // Pictures for the Farming and food page. Each plays once, when it scrolls into view (and is already finished for anyone who has asked for calmer motion), and every figure in
 // them is one the page already states. A picture that carries figures is a role="img" with the figures in its label; the drawings that only decorate are hidden from screen readers.
@@ -290,9 +291,9 @@ export function ReliefGate({ colour = "#6A4AC4", example = 4 }) {
       <section className="fm-gate-sec" aria-label="A worked example">
         <p className="fm-gate-h">A worked example: a farm worth {money(example)}</p>
         <ol className="fm-steps">
-          <li><span className="fm-step-n">1</span><b>{money(below)}</b><span>The first {money(below)} has full relief, so none of it is taxed.</span><em>£0 tax</em></li>
-          <li><span className="fm-step-n">2</span><b>{money(above)}</b><span>The other {money(above)} has {reliefAbove}% relief, so {money(taxedPart)} of it is taxed.</span><em>{money(taxedPart)} taxed</em></li>
-          <li className="fm-step-res"><span className="fm-step-n">3</span><b>{money(tax)}</b><span>{IHT.full}% of {money(taxedPart)}. The same as {IHT.rateAbove}% of the {money(above)}.</span><em>{money(tax)} tax</em></li>
+          <li><span className="fm-step-n"><Numeral text="1" /></span><b>{money(below)}</b><span>The first {money(below)} has full relief, so none of it is taxed.</span><em>£0 tax</em></li>
+          <li><span className="fm-step-n"><Numeral text="2" /></span><b>{money(above)}</b><span>The other {money(above)} has {reliefAbove}% relief, so {money(taxedPart)} of it is taxed.</span><em>{money(taxedPart)} taxed</em></li>
+          <li className="fm-step-res"><span className="fm-step-n"><Numeral text="3" /></span><b>{money(tax)}</b><span>{IHT.full}% of {money(taxedPart)}. The same as {IHT.rateAbove}% of the {money(above)}.</span><em>{money(tax)} tax</em></li>
         </ol>
       </section>
       <figcaption><small>Effective rates and the example are our arithmetic from the figures above ({IHT.full}% on half the value is {IHT.rateAbove}%). They leave out other allowances and reliefs, so they are an illustration, not a tax bill.</small></figcaption>

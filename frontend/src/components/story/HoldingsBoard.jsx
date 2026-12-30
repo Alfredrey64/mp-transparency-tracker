@@ -10,6 +10,7 @@ import { partyHue } from "../../lib/areaReps";
 import { MP_COLOUR, PEER_COLOUR, lookUp } from "../../lib/holdingsLookup";
 import "../../holdings.css";
 import { counted } from "../../lib/format";
+import Glyph from "../Glyph";
 
 // The big pictures on the Shares and investments page.
 //   ReasonBoard    why each holding had to be declared, for each House, as a bar cut into the register's own reasons.
@@ -33,7 +34,7 @@ function ReasonCard({ title, colour, kinds, total }) {
       <ul>
         {kinds.map((k, i) => (
           <li key={k.key} style={{ "--k": i, "--c": k.colour }}>
-            <span className="hxb-badge" aria-hidden="true">{k.badge}</span>
+            <span className="hxb-badge" aria-hidden="true"><Glyph text={k.badge} /></span>
             <span className="hxb-reason-text"><b>{k.label}</b><small>{k.about}</small></span>
             <span className="hxb-reason-n"><b>{n(k.count)}</b><small>{total ? Math.round((k.count / total) * 100) : 0}%</small></span>
           </li>

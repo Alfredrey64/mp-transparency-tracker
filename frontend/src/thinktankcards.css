@@ -95,30 +95,25 @@
 /* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
 :where([data-theme="dark"]) .tt-card h4 { color: color-mix(in srgb, var(--tc) 35%, var(--c-ink)); }
 
-/* The wall at the top (story/TankSight.jsx): readable on the left, blacked out on the right. */
-.tsw { display: grid; gap: 18px; padding: clamp(18px, 3vw, 30px); border-radius: 28px; color: #fff; background: radial-gradient(120% 140% at 0% 0%, #2B4A7A 0%, #16233F 45%, #0B1122 100%); box-shadow: var(--shadow-2); font-family: "Public Sans", system-ui, sans-serif; }
+/* The wall at the top (story/TankSight.jsx): three groups, from most open to least, each card carrying its mark, name and grade. */
+.tsw { display: grid; gap: 18px; padding: clamp(16px, 3vw, 30px); border-radius: 28px; color: #fff; background: radial-gradient(120% 140% at 0% 0%, #2B4A7A 0%, #16233F 45%, #0B1122 100%); box-shadow: var(--shadow-2); font-family: "Public Sans", system-ui, sans-serif; }
 .tsw h2 { margin: 0; color: #fff; font: 700 clamp(24px, 3.6vw, 36px)/1.15 "Figures", "Newsreader", Georgia, serif; text-wrap: balance; }
 .tsw header p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.5; color: #C9D4EC; }
-.tsw-zones { display: flex; flex-wrap: wrap; gap: 12px; }
-.tsw-zone { flex: var(--n) 1 230px; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: 20px; background: rgba(255, 255, 255, 0.07); border-top: 5px solid var(--zc); }
-.tsw-zone[data-zone="none"] { background: repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.34) 0 10px, rgba(0, 0, 0, 0.2) 10px 20px); }
-.tsw-zone > p { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: center; margin: 0; }
-.tsw-zone > p b { grid-row: 1 / span 2; font: 800 clamp(40px, 5.4vw, 60px)/1 "Figures", "Newsreader", Georgia, serif; color: var(--zc); font-variant-numeric: lining-nums; }
-.tsw-zone > p span { font-weight: 800; font-size: 15px; line-height: 1.25; align-self: end; }
-.tsw-zone > p small { font-size: 12.5px; color: #C9D4EC; align-self: start; }
-.tsw-zone ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 7px; align-content: start; }
+.tsw-zones { display: grid; gap: 14px; }
+.tsw-zone { min-width: 0; display: grid; gap: 14px; padding: 16px clamp(10px, 1.6vw, 18px) 18px; border-radius: 20px; background: linear-gradient(180deg, color-mix(in srgb, var(--zc) 15%, rgba(255, 255, 255, 0.05)), rgba(255, 255, 255, 0.05) 110px); border: 1px solid color-mix(in srgb, var(--zc) 34%, transparent); }
+.tsw-zone > p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0; }
+.tsw-zone > p b { font: 800 clamp(36px, 4.6vw, 52px)/1 "Figures", "Newsreader", Georgia, serif; color: var(--zc); font-variant-numeric: lining-nums; }
+.tsw-zone > p span { font-weight: 800; font-size: 17px; line-height: 1.25; }
+.tsw-zone > p small { margin-left: auto; font-weight: 700; font-size: 12.5px; color: #C9D4EC; }
+.tsw-zone ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 9px; }
 .tsw-zone li { display: grid; }
-.tsw-zone li button { display: grid; justify-items: center; gap: 6px; min-height: 58px; padding: 5px 4px 7px; border: 0; border-radius: 11px; background: #F4F6FA; cursor: pointer; transition: box-shadow 0.15s; }
-.tsw-zone li button[data-on] { box-shadow: 0 0 0 3px var(--zc), 0 8px 18px rgba(0, 0, 0, 0.45); }
-.tsw .tt-logo { --tc: #3A4A6B; border-radius: 8px; }
-/* The funders line: what can be read is drawn as words would be, the rest is a solid black bar that sweeps in. */
-.tsw-line { position: relative; display: block; width: 100%; height: 8px; border-radius: 2px; overflow: hidden; background: repeating-linear-gradient(90deg, #5B6B90 0 7px, transparent 7px 10px); }
-.tsw-line i { position: absolute; top: 0; bottom: 0; right: 0; left: var(--seen); background: #05070D; transform-origin: right; }
-.tsw-read { display: grid; gap: 2px; min-height: 44px; margin: 0; align-content: center; font-size: 13.5px; line-height: 1.45; color: #C9D4EC; }
-.tsw-read b { font-size: 16px; color: #fff; }
+.tsw-zone li button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 8px 12px; border: 0; border-radius: 14px; background: #F6F8FC; color: #16233F; cursor: pointer; box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.8), inset 0 -3px 0 var(--zc); transition: transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out); }
+.tsw-zone li button:hover { transform: translateY(-3px); box-shadow: 0 16px 24px -14px rgba(0, 0, 0, 0.85), inset 0 -3px 0 var(--zc); }
+.tsw-zone li button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.tsw .tt-logo { --tc: #3A4A6B; border-radius: 10px; }
+.tsw-name { font: 700 12px/1.3 "Public Sans", system-ui, sans-serif; text-align: center; text-wrap: balance; overflow-wrap: anywhere; hyphens: auto; }
+.tsw-grade { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: var(--zc); color: #0B1122; font-style: normal; font-size: 11px; }
 .tsw[data-go="0"] .tsw-zone li { opacity: 0; }
 .tsw[data-go="1"] .tsw-zone li { animation: tswIn 0.45s var(--ease-out) calc(var(--k, 0) * 26ms) backwards; }
-.tsw[data-go="1"] .tsw-line i { animation: tswBlack 0.7s var(--ease-out) calc(0.7s + var(--k, 0) * 26ms) backwards; }
 @keyframes tswIn { from { opacity: 0; transform: translateY(8px) scale(0.8); } }
-@keyframes tswBlack { from { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) { .tsw * { animation: none !important; } .tsw[data-go="0"] .tsw-zone li { opacity: 1; } }

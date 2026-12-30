@@ -133,6 +133,34 @@ function Tank({ x, y, d, id }) {
   );
 }
 
+// Who is watching: three people on a sofa, seen from behind, each with their own hair and jumper.
+const VIEWERS = [
+  { x: 56, jumper: "#2E7D78", hair: "#3B2A20", d: "M -10.5 -12 C -12 -26 12 -26 10.5 -12 C 10 -6 6 -5 0 -5 C -6 -5 -10 -6 -10.5 -12 Z", ears: true },
+  { x: 100, jumper: "#C07A2C", hair: "#8A3F22", d: "M -11 -13 C -13 -28 13 -28 11 -13 C 11 -6 15 -1 13 3 C 6 6 -6 6 -13 3 C -15 -1 -11 -6 -11 -13 Z", ears: false },
+  { x: 144, jumper: "#6A4C8C", hair: "#A9AFBC", d: "M -10.5 -12 C -12 -26 12 -26 10.5 -12 C 9 -7 5 -6 0 -6 C -5 -6 -9 -7 -10.5 -12 Z M -5 -24 a 5.5 5.5 0 1 1 10 0 Z", ears: true },
+];
+
+function Viewers() {
+  return (
+    <g>
+      {VIEWERS.map((v, k) => (
+        <g key={v.x} transform={`translate(${v.x} 164)`}>
+          <g className="ttm-head-seen" style={{ "--k": k }}>
+            <path d="M -18 20 C -18 2 -9 -2 0 -2 C 9 -2 18 2 18 20 Z" fill={v.jumper} />
+            <rect x="-4" y="-8" width="8" height="9" rx="3" fill="#D9A57C" />
+            {v.ears && <><circle cx="-10.5" cy="-13" r="3" fill="#E0AE87" /><circle cx="10.5" cy="-13" r="3" fill="#E0AE87" /></>}
+            <path d={v.d} fill={v.hair} />
+          </g>
+        </g>
+      ))}
+      <rect x="22" y="174" width="156" height="22" rx="10" fill="#3A4C74" />
+      <rect x="30" y="177" width="140" height="4" rx="2" fill="#fff" opacity="0.16" />
+      <rect x="10" y="168" width="20" height="30" rx="9" fill="#2C3B5E" />
+      <rect x="170" y="168" width="20" height="30" rx="9" fill="#2C3B5E" />
+    </g>
+  );
+}
+
 // What the audience gets: a television, a presentable person, a "LIVE" flag and a caption that says "independent". The only clue is the small think tank badge in the corner.
 // LIVE is drawn as strokes, not type, so it sits in the middle of its red flag whichever font and browser draws the page.
 function Expert({ x, y, d, id }) {
@@ -141,8 +169,7 @@ function Expert({ x, y, d, id }) {
       <g className="ttm-card" style={{ "--d": d }}>
         <rect className="ttm-spot" x="-12" y="-12" width="224" height="154" rx="30" fill={`url(#tt-glow${id})`} />
         <rect y="6" width="200" height="130" rx="18" fill="#101A30" opacity="0.14" />
-        <path d="M 86 128 h 28 l 7 14 h -42 z" fill="#1B2438" />
-        <rect x="62" y="140" width="76" height="7" rx="3.5" fill="#1B2438" />
+        <path d="M 82 129 h 36 l 5 8 h -46 z" fill="#1B2438" />
         <rect width="200" height="130" rx="18" fill="#141C2E" />
         <rect x="7" y="7" width="186" height="116" rx="12" fill={`url(#tt-screen${id})`} />
         <path d="M 92 7 h 16 l 46 92 h -108 z" fill="#fff" opacity="0.1" />
@@ -170,14 +197,7 @@ function Expert({ x, y, d, id }) {
             <rect x="-9" y="7" width="18" height="2.6" rx="1.2" fill="#9C6B30" />
           </g>
         </g>
-        {[[52, 0], [100, 1], [148, 2]].map(([cx, k]) => (
-          <g key={cx} transform={`translate(${cx} 160)`}>
-            <g className="ttm-head-seen" style={{ "--k": k }}>
-              <path d="M -17 24 q 2 -15 17 -15 q 15 0 17 15 z" fill="#4C5F86" />
-              <circle r="9.5" fill="#4C5F86" />
-            </g>
-          </g>
-        ))}
+        <Viewers />
       </g>
     </g>
   );
@@ -198,16 +218,16 @@ function MaskedWide() {
   const [ref, go, t0] = useGoMotion(0.3, 2.6);
   const still = useReducedMotion();
   return (
-    <svg ref={ref} data-go={go} className="st-trail-wide ttm" viewBox="0 0 1000 340" role="img" aria-label="An undisclosed funder pays a think tank. The think tank's own staff and views then appear on air as an expert presented as independent, and the audience sees only the expert, not who is behind them">
+    <svg ref={ref} data-go={go} className="st-trail-wide ttm" viewBox="0 0 1000 352" role="img" aria-label="An undisclosed funder pays a think tank. The think tank's own staff and views then appear on air as an expert presented as independent, and the audience sees only the expert, not who is behind them">
       <Defs id="" />
       <g className="ttm-zone" style={{ "--d": 0 }}>
         <g>
-          <rect x="10" y="12" width="590" height="262" rx="26" fill="#F4F6FA" stroke="#C9D3E6" strokeWidth="2" strokeDasharray="8 6" />
+          <rect x="10" y="12" width="590" height="298" rx="26" fill="#F4F6FA" stroke="#C9D3E6" strokeWidth="2" strokeDasharray="8 6" />
           <text x="320" y="48" textAnchor="middle" fontSize="16" fontWeight="800" fill="#7A2E2E" fontFamily={F}>Hidden by law</text>
           <MiniLock x={247} y={36} />
         </g>
         <g>
-          <rect x="750" y="12" width="240" height="262" rx="26" fill="#EEF4FB" stroke="#C9DAEE" strokeWidth="2" />
+          <rect x="750" y="12" width="240" height="298" rx="26" fill="#EEF4FB" stroke="#C9DAEE" strokeWidth="2" />
           <text x="870" y="48" textAnchor="middle" fontSize="16" fontWeight="800" fill="#3F5F85" fontFamily={F}>What you see</text>
         </g>
       </g>
@@ -215,10 +235,10 @@ function MaskedWide() {
       <path className="ttm-pipe" d="M 236 168 H 372" stroke="#9C3B3B" strokeWidth="4" strokeDasharray="2 9" strokeLinecap="round" fill="none" />
       <Funder id="" x={36} y={103} d={1} />
       <Tank id="" x={382} y={103} d={2} />
-      <Expert id="" x={770} y={86} d={3} />
+      <Expert id="" x={770} y={103} d={3} />
       {t0 !== null && <Coins path="M 236 168 H 398" start={t0} />}
       <Influence start={t0} still={still} x={592} y={168} len={172} d={3.4} label={{ x: 676, y: 128, w: 164, text: "Its staff, its views" }} sub={{ x: 676, y: 205, text: "sounds \u201Cindependent\u201D" }} />
-      <text className="ttm-note" x="500" y="316" textAnchor="middle" fontSize="15" fontWeight="700" fill={SOFT} fontFamily={F}>The audience only ever sees the “expert” on the right, not who is behind them.</text>
+      <text className="ttm-note" x="500" y="336" textAnchor="middle" fontSize="15" fontWeight="700" fill={SOFT} fontFamily={F}>The audience only ever sees the “expert” on the right, not who is behind them.</text>
     </svg>
   );
 }
@@ -228,7 +248,7 @@ function MaskedTall() {
   const [ref, go, t0] = useGoMotion(0.2, 2.6);
   const still = useReducedMotion();
   return (
-    <svg ref={ref} data-go={go} className="st-trail-tall ttm" viewBox="0 0 360 736" aria-hidden="true">
+    <svg ref={ref} data-go={go} className="st-trail-tall ttm" viewBox="0 0 360 752" aria-hidden="true">
       <Defs id="t" />
       <g className="ttm-zone" style={{ "--d": 0 }}>
         <g>
@@ -237,7 +257,7 @@ function MaskedTall() {
           <MiniLock x={123} y={22} />
         </g>
         <g>
-          <rect x="8" y="462" width="344" height="236" rx="24" fill="#EEF4FB" stroke="#C9DAEE" strokeWidth="2" />
+          <rect x="8" y="462" width="344" height="252" rx="24" fill="#EEF4FB" stroke="#C9DAEE" strokeWidth="2" />
           <text x="30" y="494" textAnchor="start" fontSize="16" fontWeight="800" fill="#3F5F85" fontFamily={F}>What you see</text>
         </g>
       </g>
@@ -247,7 +267,7 @@ function MaskedTall() {
       <Expert id="t" x={80} y={506} d={3} />
       {t0 !== null && <Coins path="M 180 196 V 262" count={2} start={t0} />}
       <Influence start={t0} still={still} x={180} y={376} len={132} rot={90} d={3.4} label={{ x: 272, y: 420, w: 156, text: "Its staff, its views" }} sub={{ x: 272, y: 450, text: "sounds \u201Cindependent\u201D" }} />
-      <text className="ttm-note" x="180" y="722" textAnchor="middle" fontSize="14.500" fontWeight="700" fill={SOFT} fontFamily={F}>The audience only ever sees the “expert”.</text>
+      <text className="ttm-note" x="180" y="738" textAnchor="middle" fontSize="14.500" fontWeight="700" fill={SOFT} fontFamily={F}>The audience only ever sees the “expert”.</text>
     </svg>
   );
 }

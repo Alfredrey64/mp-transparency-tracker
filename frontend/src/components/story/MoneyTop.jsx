@@ -7,6 +7,7 @@ import { payerLogo } from "../../lib/payerLogos";
 import { donorInitials } from "../../lib/donorFaces";
 import { partyColour, initials } from "../../lib/format";
 import "../../moneytop.css";
+import Glyph from "../Glyph";
 
 // The largest one-off payments on the What MPs cost and earn page: a card for each MP with their sharp portrait, the total, a bar against the largest total and the pictures of who paid.
 // Opening a card lists each payer: what they do and what the work was (both in the register's words), and every payment with its date and hours. The first three cards show; the rest
@@ -82,7 +83,7 @@ function Row({ r, i, max }) {
   return (
     <li className="mt-row" data-open={open || undefined} style={{ "--pc": pc, "--w": Math.max(0.012, r.total / max), "--i": Math.min(i, 5) }}>
       <div className="mt-head">
-        <span className="mt-ring"><Face face={r.face} name={r.name} size={72} /><b className="mt-rank" aria-hidden="true">{i + 1}</b></span>
+        <span className="mt-ring"><Face face={r.face} name={r.name} size={72} /><b className="mt-rank" aria-hidden="true"><Glyph text={i + 1} /></b></span>
         <span className="mt-who">
           <a href={`#/mp/${r.id}`}>{r.name}</a>
           <span className="mt-sub"><i aria-hidden="true" />{r.party}{r.constituency ? `, ${r.constituency}` : ""}</span>

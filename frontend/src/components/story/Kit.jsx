@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import CountUp from "../CountUp";
 import AnimatedValue from "./AnimatedValue";
 import "../../story.css";
+import Glyph from "../Glyph";
 
 // The building blocks of the "What's hidden" pages, so the four of them read as one family: a dark scoreboard of headline figures, numbered chapters
 // each with its own colour, pull quotes, myth-and-fact cards and a fold-out for the long version of a point. Pages bring their own diagrams.
@@ -131,7 +132,7 @@ export function Steps({ steps }) {
     <ol className="st-steps">
       {steps.map((s, i) => (
         <li key={s.title} style={{ "--tc": s.colour, "--i": i }}>
-          <span className="st-step-n" aria-hidden="true">{i + 1}</span>
+          <span className="st-step-n" aria-hidden="true"><Glyph text={i + 1} /></span>
           <div><b>{s.title}</b>{s.text && <p>{s.text}</p>}</div>
           {s.example && <div className="st-step-ex"><span>{s.exampleLabel ?? "In real life"}</span><p>{s.example}</p></div>}
         </li>

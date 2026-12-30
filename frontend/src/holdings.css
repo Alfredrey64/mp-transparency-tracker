@@ -33,7 +33,7 @@
 .hxa-kinds { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 1fr; }
 .hxa-kinds li { display: flex; gap: 12px; align-items: center; min-height: 46px; padding: 5px 0; font: 500 14.5px/1.45 "Public Sans", system-ui, sans-serif; color: var(--c-ink); transition: opacity 0.5s ease, transform 0.5s ease; transition-delay: calc(0.25s + var(--i) * 120ms); }
 .hxa-kinds li + li { border-top: 1px solid var(--c-hairline); }
-.hxa-kinds b { flex: none; display: block; align-content: center; text-align: center; text-box: trim-both cap alphabetic; width: 30px; height: 30px; border-radius: 50%; background: var(--c); color: #fff; font: 800 14px/1 "Public Sans", system-ui, sans-serif; }
+.hxa-kinds b { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--c); color: #fff; font: 800 14px/1 "Public Sans", system-ui, sans-serif; }
 .hxa-gates[data-go="0"] .hxa-kinds li { opacity: 0; transform: translateX(-10px); }
 
 /* The companies most often declared. */
@@ -47,16 +47,29 @@
 }
 
 /* How many holdings each member declares. */
-.hxa-spread ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; align-items: end; }
-.hxa-spread li { display: grid; justify-items: center; gap: 3px; text-align: center; min-width: 0; }
-.hxa-col { display: flex; align-items: flex-end; width: 100%; height: 170px; }
-.hxa-stack { display: flex; flex-direction: column; width: 100%; height: var(--h); min-height: 4px; border-radius: 10px 10px 4px 4px; overflow: hidden; transform-origin: bottom; transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: calc(0.1s + var(--i) * 90ms); }
-.hxa-stack i { display: block; flex-basis: 0; min-height: 0; }
-.hxa-stack .m { background: #2C7DA0; }
-.hxa-stack .p { background: #B7791F; }
-.hxa-spread[data-go="0"] .hxa-stack { transform: scaleY(0); }
-.hxa-spread li b { font: 800 17px/1.1 "Public Sans", system-ui, sans-serif; color: var(--c-ink); font-variant-numeric: lining-nums; }
-.hxa-spread li small { font: 600 12px/1.25 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hxa-spread ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(4px, 1.4vw, 14px); }
+.hxa-spread li { display: flex; flex-direction: column; min-width: 0; text-align: center; border-radius: 18px; background: linear-gradient(180deg, color-mix(in srgb, var(--c-paper-card) 40%, transparent), var(--c-paper-card)); border: 1px solid var(--c-hairline); overflow: hidden; box-shadow: 0 16px 26px -24px rgba(10, 18, 36, 0.7); transition: transform 0.25s var(--ease-out), box-shadow 0.25s; }
+.hxa-spread li:hover { transform: translateY(-4px); box-shadow: 0 22px 30px -22px rgba(10, 18, 36, 0.7); }
+.hxa-col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 8px; padding: 14px clamp(4px, 1vw, 12px) 12px; }
+.hxa-col b { font: 800 clamp(16px, 2.6vw, 24px)/1 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); font-variant-numeric: lining-nums tabular-nums; }
+.hxa-dots { display: block; width: 100%; max-width: 118px; height: clamp(150px, 26vw, 250px); }
+.hxa-dots .m { fill: #2C7DA0; }
+.hxa-dots .p { fill: #C08426; }
+.hxa-foot { display: grid; justify-items: center; gap: 1px; padding: 10px 4px 12px; border-top: 1px solid var(--c-hairline); background: var(--c-paper); font-family: "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.hxa-foot strong { font-size: clamp(12.5px, 1.7vw, 17px); line-height: 1.2; color: var(--c-ink); }
+.hxa-foot small, .hxa-foot > span { font-size: 12px; font-weight: 600; line-height: 1.35; }
+.hxa-foot .hxa-split { display: flex; gap: 4px; margin-top: 7px; }
+.hxa-split i { min-width: 24px; padding: 2px 6px; box-sizing: border-box; border-radius: 999px; font: 700 11.5px/1.35 "Public Sans", system-ui, sans-serif; font-style: normal; color: #fff; }
+.hxa-split .m { background: #24698A; }
+.hxa-split .p { background: #8F5F14; }
+.hxa-key em { margin-left: auto; font-style: normal; font-weight: 500; }
+@media (max-width: 640px) {
+  .hxa-spread ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hxa-dots g { transition: opacity 0.35s, transform 0.35s var(--ease-out); transition-delay: calc(var(--r) * 45ms + var(--i) * 80ms); }
+  .hxa-spread[data-go="0"] .hxa-dots g { opacity: 0; transform: translateY(-8px); }
+}
 
 /* The list: a badge for each company, and a bar splitting its holders into MPs and peers. */
 @keyframes hxOpen { from { opacity: 0; transform: translateY(-6px); } }
@@ -101,7 +114,7 @@ html[data-calm] :is(.hxa-slice, .hxa-coin, .hxa-kinds li, .hxa-bar i, .hxa-stack
 .hxb-reason ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; flex: 1; align-content: start; }
 .hxb-reason li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--c) 9%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--c) 28%, transparent); transition: opacity 0.5s ease calc(var(--k) * 110ms + 0.5s), transform 0.5s ease calc(var(--k) * 110ms + 0.5s); }
 .hxb-reasons[data-go="0"] .hxb-reason li { opacity: 0; transform: translateY(10px); }
-.hxb-badge { display: block; align-content: center; text-align: center; text-box: trim-both cap alphabetic; width: 40px; height: 40px; border-radius: 12px; background: var(--c); color: #fff; font: 800 18px/1 "Public Sans", system-ui, sans-serif; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.22); }
+.hxb-badge { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--c); color: #fff; font: 800 18px/1 "Public Sans", system-ui, sans-serif; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.22); }
 .hxb-reason-text { display: grid; gap: 1px; min-width: 0; }
 .hxb-reason-text b { font: 700 15px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
 .hxb-reason-text small { font: 500 13px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }

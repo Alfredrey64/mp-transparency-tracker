@@ -1,5 +1,6 @@
 import CountValue from "./CountValue";
 import "../glancestrip.css";
+import Glyph from "./Glyph";
 
 // Two small building blocks shared by the money, elections and government pages, so a page opens with its headline figures and a plain "how to read this"
 // before any detail. Figures count up when they first scroll into view (see CountValue); each tile has its own colour.
@@ -30,7 +31,7 @@ export function HowToRead({ steps, title = "How to read this page" }) {
       <ol>
         {steps.map((s, i) => (
           <li key={s.title} style={{ "--hc": COLOURS[i % COLOURS.length] }}>
-            <span aria-hidden="true">{i + 1}</span>
+            <span aria-hidden="true"><Glyph text={i + 1} /></span>
             <div><b>{s.title}</b><p>{s.text}</p></div>
           </li>
         ))}

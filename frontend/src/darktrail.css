@@ -1,10 +1,22 @@
 /* The £435,000 followed back into the dark (story/DarkTrail.jsx). Read left to right on a wide screen, top to bottom on a narrow one: either way, daylight to black. */
 .dkt { container-type: inline-size; overflow: hidden; border-radius: 28px; background: #05070D; box-shadow: var(--shadow-2); font-family: "Public Sans", system-ui, sans-serif; }
-.dkt-fade { background: linear-gradient(90deg, #FFF9EC, #EFE4CB 30%, #4A4F66 58%, #0B0F1D 72%, #05070D); }
-.dkt header { padding: clamp(20px, 3.4vw, 34px) clamp(18px, 3vw, 32px) clamp(22px, 3vw, 30px); }
+.dkt-fade { background: linear-gradient(90deg, #FFF9EC, #F5E8C8 32%, #B9925F 49%, #4B3550 60%, #151A33 72%, #05070D); }
+.dkt header { position: relative; padding: clamp(20px, 3.4vw, 34px) clamp(18px, 3vw, 32px) clamp(22px, 3vw, 30px); }
 .dkt h2 { margin: 0; max-width: 62%; color: #1B2438; font: 700 clamp(25px, 3.9vw, 40px)/1.12 "Figures", "Newsreader", Georgia, serif; text-wrap: balance; }
 .dkt h2 b { color: #8E2339; white-space: nowrap; }
 .dkt header p { margin: 8px 52% 0 0; font-size: 14.5px; line-height: 1.5; color: #454F68; }
+/* the funder's file, in the black corner: only where there is room beside the heading */
+.dkt-file { display: none; }
+@container (min-width: 880px) {
+  .dkt-file { position: absolute; top: 16px; right: 28px; display: grid; gap: 8px; width: 264px; box-sizing: border-box; padding: 12px 18px 13px; border-radius: 16px; background: rgba(17, 22, 40, 0.86); border: 1px solid rgba(255, 122, 138, 0.34); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); rotate: 1.2deg; }
+  .dkt-file b { color: #fff; font: 700 16px/1.25 "Figures", "Newsreader", Georgia, serif; }
+  .dkt-file span { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; color: #AAB4CE; font-size: 12px; font-weight: 700; }
+  .dkt-file i { display: block; height: 11px; border-radius: 3px; background: linear-gradient(180deg, #000, #0a0d18); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.13); transform-origin: left; }
+  .dkt-file em { justify-self: end; margin-top: 2px; padding: 3px 10px; border: 2px solid #FF7A8A; border-radius: 6px; color: #FF8FA0; font: normal 800 13px/1.3 "Public Sans", system-ui, sans-serif; rotate: -7deg; }
+}
+/* coins going the way the money went: a track as long as one stretch of line slides left, carrying a coin at its end, and passes under the next marker */
+.dkt-coin { position: absolute; top: 24px; left: 50%; width: 100%; height: 22px; pointer-events: none; opacity: 0; }
+.dkt-coin b { position: absolute; left: -11px; top: 0; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFE7A3, #E0A62E 72%); border: 1.5px solid #fff; box-sizing: border-box; color: #6E4A06; font-size: 12px; box-shadow: 0 2px 8px rgba(224, 166, 46, 0.55); }
 .dkt-trail { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
 .dkt-stop { position: relative; display: grid; grid-template-rows: auto 1fr; justify-items: center; gap: 14px; min-width: 0; padding: 6px 12px 26px; }
 /* The line the money came along: solid in the light, broken as it reaches the dark, then gone. */
@@ -29,6 +41,11 @@
 .dkt-dark[data-lit] .dkt-blank { opacity: 1; }
 .dkt[data-go="0"] .dkt-card, .dkt[data-go="0"] .dkt-node { opacity: 0; }
 .dkt[data-go="0"] .dkt-stop::before { transform: scaleX(0); }
+.dkt[data-go="1"] .dkt-coin { animation: dktMoney 4.6s linear calc(3s + (2 - var(--i)) * 1.15s) infinite; }
+.dkt[data-go="1"] .dkt-file i { animation: dktBlack 0.5s var(--ease-out) calc(1.7s + var(--i) * 0.14s) backwards; }
+.dkt[data-go="1"] .dkt-file em { animation: dktPop 0.45s var(--ease-out) 2.4s backwards; }
+@keyframes dktMoney { 0% { opacity: 0; transform: translateX(0); } 4% { opacity: 1; } 24% { opacity: 1; } 25% { opacity: 0; transform: translateX(-100%); } 100% { opacity: 0; transform: translateX(-100%); } }
+@keyframes dktBlack { from { transform: scaleX(0); } }
 .dkt[data-go="1"] .dkt-node { animation: dktPop 0.45s var(--ease-out) calc(var(--i) * 0.75s) backwards; }
 .dkt[data-go="1"] .dkt-card { animation: dktRise 0.55s var(--ease-out) calc(0.12s + var(--i) * 0.75s) backwards; }
 .dkt[data-go="1"] .dkt-stop::before { animation: dktLine 0.75s linear calc(var(--i) * 0.75s - 0.2s) backwards; }
@@ -40,6 +57,7 @@
 @container (max-width: 640px) {
   .dkt-fade { background: linear-gradient(180deg, #FFF9EC, #EFE4CB 46%, #4A4F66 68%, #0B0F1D 80%, #05070D); }
   .dkt h2 { max-width: none; }
+  .dkt-coin { display: none; }
   .dkt header p { margin-right: 0; }
   .dkt-trail { grid-template-columns: minmax(0, 1fr); }
   .dkt-stop { grid-template-columns: 58px minmax(0, 1fr); grid-template-rows: auto; justify-items: stretch; align-items: start; gap: 12px; padding: 0 14px 18px; }

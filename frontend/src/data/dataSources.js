@@ -89,6 +89,7 @@ export const DAILY = [
   ["government", "National Audit Office reports", row("National Audit Office reports", ["National Audit Office", "https://www.nao.org.uk/"])],
   ["government", "Full Fact pledge list", row("The government's pledges and verdicts on them", ["Full Fact", "https://fullfact.org/government-tracker/"])],
   ["government", "Party leaders and portraits (Party History page)", row("Party leaders", ["Wikipedia", "https://en.wikipedia.org/"])],
+  ["government", "Registered party leaders (Electoral Commission)", row("Every party's registered leader", ["Electoral Commission", "https://search.electoralcommission.org.uk/Search/Registrations"])],
 
   ["local", "Constituency results & petitions", row("Constituency results and local petitions", MEMBERS)],
   ["local", "Constituency history (former MPs)", row("Who has held each seat", MEMBERS)],
@@ -152,6 +153,7 @@ export const BY_HAND = [
   { hand: "donor-profiles", ...row("Short profiles of the biggest donors", ["The page linked beside each profile", ""]) },
   { hand: "think-tank-ratings", ...row("How open each think tank is about funding", ["Who Funds You?", "https://whofundsyou.org/the-ratings/"]) },
   { hand: "think-tank-profiles", ...row("Who runs each of the best known think tanks, and what it does", ["Each organisation’s own pages and the Charity Commission register", ""]) },
+  { hand: "think-tank-briefs", ...row("What every other rated think tank does, and who runs it", ["Each organisation’s own pages, Wikipedia and the source linked in each entry", ""]) },
   { hand: "association-rules", ...row("When a club or group has to name who gives it money", ["The law on legislation.gov.uk", "https://www.legislation.gov.uk/ukpga/2000/41/schedule/19A"]) },
   { hand: "foreign-influence-register", ...row("Foreign Influence Registration Scheme", ["GOV.UK public register", "https://foreign-influence-registration-scheme.service.gov.uk/public-register"]) },
   { hand: "organisation-notes", ...row("What the organisations named by ministers are", ["Wikipedia, each article matched by hand", "https://en.wikipedia.org"]) },

@@ -9,10 +9,21 @@
 .fr-total > span { font: 700 15px/1.3 "Public Sans", system-ui, sans-serif; max-width: 18ch; }
 .fr-total small { font: 500 12.5px/1.3 "Public Sans", system-ui, sans-serif; color: rgba(255, 255, 255, 0.78); }
 .fr-facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.fr-facts li { display: grid; align-content: center; justify-items: center; text-align: center; gap: 8px; padding: 14px 10px; border-radius: 14px; background: color-mix(in srgb, var(--tc) 9%, var(--c-paper-card, #fff)); }
-.fr-facts b { font: 800 34px/1 "Public Sans", system-ui, sans-serif; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--tc) 72%, var(--c-ink, #1B2438)); }
-.fr-facts span { font: 500 13px/1.4 var(--font-body, "Public Sans", system-ui, sans-serif); color: var(--c-ink, #1B2438); max-width: 20ch; }
-
+.fr-facts li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 7px; padding: 16px 12px 14px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--fc) 30%, var(--c-hairline, #D5DAE6)); background: linear-gradient(180deg, color-mix(in srgb, var(--fc) 11%, var(--c-paper-card, #fff)), var(--c-paper-card, #fff)); box-shadow: inset 0 3px 0 var(--fc); }
+.fr-facts b { font: 800 42px/1 "Figures", "Newsreader", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; color: color-mix(in srgb, var(--fc) 82%, var(--c-ink, #1B2438)); }
+.fr-facts span { font: 600 13px/1.4 var(--font-body, "Public Sans", system-ui, sans-serif); color: var(--c-ink, #1B2438); max-width: 22ch; text-wrap: balance; }
+.fr-flags, .fr-share { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-end; gap: 3px; margin-top: auto; padding-top: 8px; max-width: 176px; }
+/* a grid, so the rows come out even: the flags five to a row, the squares (one for each register entry) seven */
+.fr-flags, .fr-share { display: grid; grid-auto-flow: row; justify-content: center; max-width: none; }
+.fr-flags { grid-template-columns: repeat(5, 26px); }
+.fr-share { grid-template-columns: repeat(7, 14px); }
+.fr-flags .fr-flag { width: 26px; height: 17.500px; border-radius: 2px; }
+.fr-share u { width: 14px; height: 14px; border-radius: 3px; background: color-mix(in srgb, var(--fc) 16%, var(--c-paper-card, #fff)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fc) 30%, transparent); }
+.fr-share u[data-on] { background: var(--fc); box-shadow: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .fr-share u[data-on] { transition: background-color 0.3s ease; transition-delay: calc(var(--k) * 35ms); }
+  [data-go="0"].fr-snap .fr-share u[data-on] { background: color-mix(in srgb, var(--fc) 16%, var(--c-paper-card, #fff)); }
+}
 .fr-snap-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: stretch; }
 .fr-panel { display: flex; flex-direction: column; min-width: 0; padding: 14px 16px; border: 1px solid var(--c-hairline, #D5DAE6); border-radius: 14px; }
 .fr-snap h3 { margin: 0 0 12px; font: 700 14px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink, #1B2438); }
@@ -68,7 +79,11 @@
   .fr-bars li { grid-template-columns: 30px minmax(0, 8.5em) minmax(0, 1fr) 1.2em; gap: 7px; }
   .fr-facts { gap: 6px; }
   .fr-facts li { padding: 12px 6px; }
-  .fr-facts b { font-size: 28px; }
+  .fr-facts b { font-size: 30px; }
+  .fr-flags { grid-template-columns: repeat(5, 16px); }
+  .fr-share { grid-template-columns: repeat(7, 9px); }
+  .fr-flags .fr-flag { width: 16px; height: 11px; }
+  .fr-share u { width: 9px; height: 9px; border-radius: 2px; }
   .fr-facts span { font-size: 11.5px; }
   .fr-cols { grid-template-rows: 160px; gap: 2px; }
 }

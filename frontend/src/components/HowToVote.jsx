@@ -8,6 +8,7 @@ import { Reveal } from "./Motion";
 import { useT } from "../lib/useLang";
 import "../howtovote.css";
 import { glide } from "../lib/scrollBehavior";
+import Glyph from "./Glyph";
 
 // How to vote: who can vote in what, then the four practical steps (register, choose how, get your ID, polling day), then what happens next.
 // Plain steps with links to the official sites. Deadlines are given as "working days before polling day" so they never go out of date;
@@ -159,7 +160,7 @@ function StepCard({ step, children }) {
   return (
     <Reveal as="section" id={`v-${step.id}`} className="v-step" style={{ "--sc": step.colour }} aria-labelledby={`h-${step.id}`}>
       <header className="v-step-head">
-        <span className="v-step-n" aria-hidden="true">{step.n}</span>
+        <span className="v-step-n" aria-hidden="true"><Glyph text={step.n} /></span>
         <h3 id={`h-${step.id}`}>{t(step.title)}</h3>
         <span className="v-step-icon" aria-hidden="true">{ICONS[step.id]}</span>
       </header>

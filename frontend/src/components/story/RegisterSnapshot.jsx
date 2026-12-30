@@ -32,6 +32,11 @@ function Flag({ code }) {
   return code ? <img className="fr-flag" src={`/flags/${code}.svg`} alt="" width="30" height="20" loading="lazy" decoding="async" /> : <span className="fr-flag fr-flag-none" aria-hidden="true" />;
 }
 
+// One square for each entry on the register, filled for those the figure counts.
+function Share({ on, of }) {
+  return <i className="fr-share" aria-hidden="true">{Array.from({ length: of }, (_, k) => <u key={k} data-on={k < on ? "1" : undefined} style={{ "--k": k }} />)}</i>;
+}
+
 export default function RegisterSnapshot({ colour = "#5A7FA6" }) {
   const [ref, go] = useGo(0.2);
   const cols = span(REG.months);
@@ -42,9 +47,18 @@ export default function RegisterSnapshot({ colour = "#5A7FA6" }) {
       <div className="fr-head">
         <p className="fr-total"><b><AnimatedValue text={String(REG.total)} /></b><span>entries on the public register</span><small>on {asOf}</small></p>
         <ul className="fr-facts">
-          <li><b>{REG.countries.length}</b><span>countries or territories named as giving the direction</span></li>
-          <li><b>{REG.nameNotDisplayed}</b><span>entries that do not show who registered</span></li>
-          <li><b>{REG.total - REG.nameNotDisplayed}</b><span>entries that name the person or firm</span></li>
+          <li style={{ "--fc": "#3F6FB5" }}>
+            <b>{REG.countries.length}</b><span>countries or territories named as giving the direction</span>
+            <i className="fr-flags" aria-hidden="true">{REG.countries.map((c) => <Flag key={c.name} code={c.flag} />)}</i>
+          </li>
+          <li style={{ "--fc": "#B4532A" }}>
+            <b>{REG.nameNotDisplayed}</b><span>entries that do not show who registered</span>
+            <Share on={REG.nameNotDisplayed} of={REG.total} />
+          </li>
+          <li style={{ "--fc": "#2F7D5C" }}>
+            <b>{REG.total - REG.nameNotDisplayed}</b><span>entries that name the person or firm</span>
+            <Share on={REG.total - REG.nameNotDisplayed} of={REG.total} />
+          </li>
         </ul>
       </div>
       <div className="fr-snap-grid">

@@ -9,6 +9,7 @@ import { longDate } from "../lib/councils";
 import { MP_SALARY } from "../data/referenceFigures";
 import { ROLES, COUNCIL_DATES, DATES_SOURCE, RETURN_DAYS, RETURN_SOURCE, spendLimit, depositReturned } from "../data/standRules";
 import "../standing.css";
+import Glyph from "./Glyph";
 
 const pounds = (n) => `£${Math.round(n).toLocaleString("en-GB")}`;
 
@@ -191,7 +192,7 @@ export default function StandForElection() {
         <ol className="sf-road">
           {stops.map((stop, i) => (
             <li key={stop.id} id={`sf-${stop.id}`}>
-              <span className="sf-pin" aria-hidden="true">{i + 1}</span>
+              <span className="sf-pin" aria-hidden="true"><Glyph text={i + 1} /></span>
               <section aria-labelledby={`h-sf-${stop.id}`}>
                 <h2 id={`h-sf-${stop.id}`}>{stop.title}</h2>
                 {stop.text && <p>{stop.text}</p>}

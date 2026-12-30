@@ -42,9 +42,9 @@
 .ap-flow[data-still="0"] .ap-steps li[data-on="0"] .ap-st { opacity: 0.7; }
 .ap-flow[data-still="0"] .ap-steps li[data-on="1"] .ap-st { border-color: var(--tc); transform: translateY(-5px); box-shadow: 0 16px 26px -16px color-mix(in srgb, var(--tc) 70%, #000); }
 .ap-scene { position: relative; display: block; height: 158px; background: color-mix(in srgb, var(--tc) 11%, var(--c-paper-card)); border-bottom: 1px solid color-mix(in srgb, var(--tc) 24%, var(--c-hairline)); }
-.ap-scene svg { position: absolute; inset: 8px 12px; width: calc(100% - 24px); height: calc(100% - 16px); overflow: visible; }
+.ap-scene > svg { position: absolute; inset: 8px 12px; width: calc(100% - 24px); height: calc(100% - 16px); overflow: visible; }
 .ap-bd { position: absolute; left: 12px; top: 10px; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--tc); color: #fff; box-shadow: 0 6px 12px -6px color-mix(in srgb, var(--tc) 80%, #000); }
-.ap-bd i { position: absolute; right: -6px; top: -6px; display: block; align-content: center; text-align: center; text-box: trim-both cap alphabetic; width: 20px; height: 20px; border-radius: 50%; background: var(--c-paper-card); color: var(--c-ink); border: 2px solid var(--tc); font: 800 11px/1 "Public Sans", system-ui, sans-serif; font-style: normal; }
+.ap-bd i { position: absolute; right: -6px; top: -6px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--c-paper-card); color: var(--c-ink); border: 2px solid var(--tc); font: 800 11px/1 "Public Sans", system-ui, sans-serif; font-style: normal; }
 .ap-st b { padding: 0 16px; font: 700 18px/1.25 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); text-wrap: balance; }
 .ap-st-p { padding: 0 16px; font: 400 14px/1.55 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .ap-ctl { display: flex; justify-content: center; margin-top: 12px; }
@@ -58,7 +58,7 @@
 .sc-party circle:first-child { stroke: var(--c-paper-card); stroke-width: 2.5; } .sc-head { fill: #fff; }
 .sc-orbit { fill: none; stroke: color-mix(in srgb, var(--tc) 30%, transparent); stroke-width: 1.5; stroke-dasharray: 2 5; }
 .sc-hub-glow { fill: color-mix(in srgb, var(--tc) 18%, transparent); } .sc-hub { fill: var(--c-paper-card); stroke: var(--tc); stroke-width: 3; }
-.sc-hub-i { fill: none; stroke: color-mix(in srgb, var(--tc) 70%, var(--c-ink)); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .sc-hub-t { font: 800 9.5px "Public Sans", system-ui, sans-serif; letter-spacing: 0.06em; fill: var(--c-ink); }
+.sc-hub-i { fill: none; stroke: color-mix(in srgb, var(--tc) 70%, var(--c-ink)); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .sc-hub-t { font: 800 10.500px "Public Sans", system-ui, sans-serif; letter-spacing: 0.02em; fill: var(--c-ink); }
 .sc-desk { fill: var(--c-paper-card); stroke: var(--tc); stroke-width: 2.5; } .sc-desk-i, .sc-body-i { stroke: color-mix(in srgb, var(--tc) 60%, var(--c-ink-soft)); stroke-width: 3; stroke-linecap: round; fill: none; }
 .sc-body { fill: color-mix(in srgb, var(--c-ink-soft) 22%, var(--c-paper-card)); stroke: var(--c-ink-soft); stroke-width: 2; }
 .sc-coin { transform: translate(100px, 43px); } .sc-coin circle { fill: #F2C14E; stroke: #A9741A; stroke-width: 2; } .sc-coin text { font: 800 12px "Figures", "Newsreader", Georgia, serif; fill: #6B4A0E; }

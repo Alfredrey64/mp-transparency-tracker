@@ -7,6 +7,7 @@ import { OutletMark, Out, Stance } from "./bits";
 import { NAMES, ago } from "./words";
 import { useGrow } from "../../lib/useGrow";
 import "./compare.css";
+import Glyph from "../Glyph";
 
 // "Same story, compared": pick a story where outlets plainly chose different words and read their headlines one by one, with those words marked.
 // Nothing is interpreted: the words come from fixed lists (lib/headlineWords.js). Outlets that printed the same headline, word for word, share a card.
@@ -14,12 +15,10 @@ import "./compare.css";
 const BADGE = { broadcast: "Broadcaster: must be impartial", lab: "Backed Labour in 2024", con: "Backed the Conservatives in 2024", sided: "Openly on a side", other: "No party backed or recorded" };
 const order = (source) => CAMPS.findIndex((c) => c.key === campOf(source));
 
-// the step numbers are drawn, not typed: a typed figure sits high or low in its circle depending on the font and browser
-const DIGITS = { 1: "M14 12.200 18 9v14", 2: "M12.200 12.600C12.400 10.400 14 9 16.100 9c2.300 0 3.900 1.500 3.900 3.700 0 3.200-4.400 5.700-7.900 10.300H20" };
 function Step({ n, id, children }) {
   return (
     <h3 id={id} className="sbs-step">
-      <i aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d={DIGITS[n]} /></svg></i>
+      <i aria-hidden="true"><Glyph text={n} /></i>
       <span>{children}</span>
     </h3>
   );

@@ -1,0 +1,1134 @@
+{
+ "retrieved": "2026-12-30",
+ "source": "Electoral Commission register of political parties; portraits from UK Parliament and Wikimedia Commons",
+ "leaders": {
+  "A Better Way to Govern": {
+   "name": "Michael Benfield"
+  },
+  "A Sovereign Britain – The Resistance League": {
+   "name": "Rehiana Ali"
+  },
+  "Aberdeenshire People": {
+   "name": "Marc Wilkinson"
+  },
+  "Abolish the Scottish Parliament Party": {
+   "name": "John Ferguson"
+  },
+  "Abolish The Welsh Assembly Party": {
+   "name": "Richard Suchorzewski"
+  },
+  "Abundance Party": {
+   "name": "Connie Adu-Poku"
+  },
+  "Albion": {
+   "name": "Krish Nathaniel"
+  },
+  "Alderley Edge First": {
+   "name": "Mike Dudley-Jones"
+  },
+  "All Communities Together": {
+   "name": "Jayson Hargreaves"
+  },
+  "Alliance - Alliance Party of Northern Ireland": {
+   "name": "Naomi Long",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Naomi_Long_MLA.jpg/330px-Naomi_Long_MLA.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Northern Ireland Assembly, OGL v1.0"
+  },
+  "Alliance EPP (European People’s Party) UK": {
+   "name": "Dirk Hazell"
+  },
+  "Alliance for Democracy and Freedom": {
+   "name": "Ken Thomson"
+  },
+  "Alliance For Green Socialism": {
+   "name": "Michael Davies"
+  },
+  "Alliance for London": {
+   "name": "Dirk Hazell"
+  },
+  "Alliance to Liberate Scotland": {
+   "name": "Hazel Lyon"
+  },
+  "Animal Welfare Party": {
+   "name": "Vanessa Helen Hudson"
+  },
+  "Aontú": {
+   "name": "Peadar Tóíbín"
+  },
+  "Apolitical Democrats": {
+   "name": "David Edward Yates"
+  },
+  "Arise": {
+   "name": "Pamela Fitzpatrick"
+  },
+  "Ashfield Independents": {
+   "name": "Helen Smith"
+  },
+  "Ashford Independent": {
+   "name": "Noel Ovenden"
+  },
+  "Ashtead Independents": {
+   "name": "Chris Hunt"
+  },
+  "Aspire": {
+   "name": "Kalam Mahmud Abu Taher Choudhury"
+  },
+  "Atomist": {
+   "name": "Stirling McNeillie"
+  },
+  "Basingstoke & Deane Independents": {
+   "name": "Christopher Tomblin"
+  },
+  "Beach Party": {
+   "name": "Andrew Robertson"
+  },
+  "Birmingham Community Independents": {
+   "name": "Edward Renyard"
+  },
+  "Birmingham Indy Residents Group": {
+   "name": "Jenny Nolan"
+  },
+  "Blue Revolution": {
+   "name": "Carol Broomfield Douglas"
+  },
+  "Borderland": {
+   "name": "Jamie Armstrong"
+  },
+  "Both Unions Party of Northern Ireland": {
+   "name": "Dirk Hazell"
+  },
+  "Brentford, Isleworth, Heston & Hounslow Independents": {
+   "name": "Theo Dennison"
+  },
+  "Brighton & Hove Independents": {
+   "name": "Bridget Fishleigh"
+  },
+  "Britain First": {
+   "name": "Paul Golding"
+  },
+  "Britain's New Dawn": {
+   "name": "John Owen"
+  },
+  "British Democratic Party": {
+   "name": "James Lewthwaite"
+  },
+  "British National Party": {
+   "name": "Adam Walker"
+  },
+  "British Unionist Party": {
+   "name": "John Ferguson"
+  },
+  "Broxtowe Alliance": {
+   "name": "milan radulovic"
+  },
+  "Broxtowe Independent Group": {
+   "name": "Richard MacRae"
+  },
+  "Build": {
+   "name": "Alex Baynham"
+  },
+  "Bury Independents": {
+   "name": "Steven Middleton"
+  },
+  "Camden People's Alliance": {
+   "name": "Andrew Feinstein"
+  },
+  "Campaign Against Pedestrianisation of Oxford Street": {
+   "name": "Kevin R Coyne"
+  },
+  "Canvey Island Independent Party": {
+   "name": "David Blackwell"
+  },
+  "Caterham Residents": {
+   "name": "Peter Roberts"
+  },
+  "Change for Plymouth": {
+   "name": "David Partner"
+  },
+  "Charter Party": {
+   "name": "Stuart Haycock"
+  },
+  "Chesterfield And North Derbyshire Independents (CANDI)": {
+   "name": "Paul Stone"
+  },
+  "Chislehurst Matters": {
+   "name": "Michael Jack"
+  },
+  "Christchurch Independents": {
+   "name": "Andrew Martin"
+  },
+  "Christian Democratic Party": {
+   "name": "Anton de Piro d'Amico Inguanez"
+  },
+  "Christian Party \"Proclaiming Christ's Lordship\"": {
+   "name": "Jeff Green"
+  },
+  "Christian Peoples Alliance": {
+   "name": "Sidney Clifford Cordle"
+  },
+  "Citizen's First": {
+   "name": "Roger Keech"
+  },
+  "City Independents": {
+   "name": "Ann James"
+  },
+  "Civic Independents Alliance": {
+   "name": "Rob Moreton"
+  },
+  "Climate Party": {
+   "name": "Edmund Gemmell"
+  },
+  "Co-operative Party": {
+   "name": "Jim McMahon",
+   "photo": "https://members-api.parliament.uk/api/Members/4569/Portrait?cropType=ThreeFour"
+  },
+  "Common Good": {
+   "name": "Richard Rodgers"
+  },
+  "Common Sense Party": {
+   "name": "Graham Cartmell"
+  },
+  "Communist League Election Campaign": {
+   "name": "Jonathan Silberman"
+  },
+  "Communist Party": {
+   "name": "Alex Gordon"
+  },
+  "Communities United Party": {
+   "name": "Kamran Malik"
+  },
+  "Community Alliance Kirklees": {
+   "name": "Catherine Scott"
+  },
+  "Community Campaign (Hart)": {
+   "name": "Edward James Radley"
+  },
+  "Community First": {
+   "name": "Ronald Alan Neal"
+  },
+  "Confelicity": {
+   "name": "James Miller"
+  },
+  "Conservative and Unionist Party": {
+   "name": "Kemi Badenoch",
+   "photo": "https://members-api.parliament.uk/api/Members/4597/Portrait?cropType=ThreeFour"
+  },
+  "Cornerstone": {
+   "name": "Charles Hamilton"
+  },
+  "Count Binface Party": {
+   "name": "Jonathan Harvey"
+  },
+  "Cross-Community Labour Alternative": {
+   "name": "Sean Burns"
+  },
+  "CumbriaFirst": {
+   "name": "Jonathan Davies"
+  },
+  "Democratic Unionist Party - D.U.P.": {
+   "name": "Gavin Robinson",
+   "photo": "https://members-api.parliament.uk/api/Members/4360/Portrait?cropType=ThreeFour"
+  },
+  "Derbyshire Community Party": {
+   "name": "Ben Bellamy"
+  },
+  "Derwentside Independents": {
+   "name": "Joan Nicholson"
+  },
+  "Devizes Guardians": {
+   "name": "Jonathan Hunter"
+  },
+  "Ealing Community Independents Party": {
+   "name": "Craig Smith"
+  },
+  "East Cleveland Independent": {
+   "name": "Stephen Kay"
+  },
+  "Edgeley Community Association": {
+   "name": "Matthew Wynne"
+  },
+  "Edinburgh & East Lothian People": {
+   "name": "Marc Wilkinson"
+  },
+  "Edlington and Warmsworth First": {
+   "name": "Chris Mitchell"
+  },
+  "Elm Park Residents' Association": {
+   "name": "Bryan Thomas Vincent"
+  },
+  "English Constitution Party": {
+   "name": "Graham Moore"
+  },
+  "English Democrats": {
+   "name": "Robin Tilbrook"
+  },
+  "English National Party": {
+   "name": "Robin Tilbrook"
+  },
+  "Equality Party": {
+   "name": "Kay Wesley"
+  },
+  "Equity Justice Peace": {
+   "name": "Syed Jafari"
+  },
+  "Esher Residents Association": {
+   "name": "Simon Leifer"
+  },
+  "Essex People": {
+   "name": "Marc Wilkinson"
+  },
+  "European Party": {
+   "name": "Dirk Hazell"
+  },
+  "Everyone is God Party": {
+   "name": "Marcus White"
+  },
+  "Evolve Democracy": {
+   "name": "Tim Hallett"
+  },
+  "Failsworth Independent Party": {
+   "name": "Brian Hobin"
+  },
+  "Fant & Oakwood Independents": {
+   "name": "Paul Harper"
+  },
+  "Farnham Residents": {
+   "name": "George Murray"
+  },
+  "Farnworth and Kearsley First Party": {
+   "name": "Tracey Wilkinson"
+  },
+  "FederalUK": {
+   "name": "Jonathan Davies"
+  },
+  "Fianna Fáil - The Republican Party": {
+   "name": "Micheal Martin"
+  },
+  "Flintshire People's Voice": {
+   "name": "Sam Swash"
+  },
+  "Formby Residents Action Group": {
+   "name": "Maria Bennett"
+  },
+  "Forward Party": {
+   "name": "Adham Alkhatip"
+  },
+  "Free Palestine": {
+   "name": "Shahed Ali"
+  },
+  "Freedom Alliance": {
+   "name": "Martin Davies"
+  },
+  "Future Party": {
+   "name": "Shabbir Patel"
+  },
+  "Garforth and Swillington Independents Party": {
+   "name": "Mark Dobson"
+  },
+  "Great British Reformation": {
+   "name": "Deep Singh"
+  },
+  "Great Yarmouth First": {
+   "name": "Barry Gravenell"
+  },
+  "Greater Manchester People": {
+   "name": "Marc Wilkinson"
+  },
+  "Green Party": {
+   "name": "Zack Polanski",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Green_Party_Group_Shot_6_%28cropped2%29.jpg/330px-Green_Party_Group_Shot_6_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Bristol Green Party, CC0"
+  },
+  "Guildford Greenbelt Group": {
+   "name": "Ramsey Nagaty"
+  },
+  "Gwlad": {
+   "name": "Gwyn Wigley Evans"
+  },
+  "Hackney Independent Socialist Collective": {
+   "name": "Elizabeth Henton"
+  },
+  "Halstead Residents' Association": {
+   "name": "James John Bond"
+  },
+  "Hampshire Independents": {
+   "name": "Alan Stone"
+  },
+  "Handforth 'Ratepayers' Association (Independent)": {
+   "name": "Aled Brewerton"
+  },
+  "Haringey Socialist Alliance": {
+   "name": "Amelie Cooper"
+  },
+  "Harlow Alliance Party": {
+   "name": "Nicholas Taylor"
+  },
+  "Harold Wood Hill Park Residents Association": {
+   "name": "Darren Wise"
+  },
+  "Havering Boro Independent Group": {
+   "name": "Darren Wise"
+  },
+  "Havering Residents Association": {
+   "name": "Gillian Ford"
+  },
+  "Henley Residents Group": {
+   "name": "Gill Dodds"
+  },
+  "Heritage Party": {
+   "name": "David Kurten"
+  },
+  "Hertsmere First Independents": {
+   "name": "Marc Amron"
+  },
+  "Hinchley Wood Residents": {
+   "name": "James Crawshaw"
+  },
+  "Homeland Party": {
+   "name": "Kenny Smith"
+  },
+  "Hoo Peninsula Independents": {
+   "name": "Michael Pearce"
+  },
+  "Hornchurch Residents Association": {
+   "name": "Bryan Thomas Vincent"
+  },
+  "Horwich & Blackrod First Independents": {
+   "name": "David James Grant"
+  },
+  "Identity Party": {
+   "name": "Craig Buckley"
+  },
+  "Imagine": {
+   "name": "Isra Mohammed"
+  },
+  "Independence for Scotland Party": {
+   "name": "Colette Walker"
+  },
+  "Independent Alliance (Kent)": {
+   "name": "Francis Michael Taylor"
+  },
+  "Independent Green Voice": {
+   "name": "Alistair McConnachie"
+  },
+  "Independent Loughton Residents Association": {
+   "name": "Chidi Nweke"
+  },
+  "Independent Network": {
+   "name": "Marianne Jane Overton"
+  },
+  "Independent Oxford Alliance": {
+   "name": "Anne Gwinnett"
+  },
+  "Independent Party Movement": {
+   "name": "Nadeen Stockhouse"
+  },
+  "Independent Sovereign Democratic Britain": {
+   "name": "Michael Scott-Hayward"
+  },
+  "Independents @ Swansea": {
+   "name": "Annelie Fitzgerald"
+  },
+  "Independents for Direct Democracy": {
+   "name": "John Rees-Evans"
+  },
+  "Independents for Dorset": {
+   "name": "Les Fry"
+  },
+  "Independents for Frome": {
+   "name": "Stephen Tanner"
+  },
+  "Independents for Herefordshire": {
+   "name": "David Hitchiner"
+  },
+  "Independents for Hessle": {
+   "name": "David Nolan"
+  },
+  "Independents for Tunbridge Wells": {
+   "name": "David Hayward"
+  },
+  "Ingleby Barwick Independent Society": {
+   "name": "Kevin Faulks"
+  },
+  "Interactive Democracy": {
+   "name": "Zissis Papatzikis"
+  },
+  "Islington Community Independents": {
+   "name": "Ilkay Cinko-Oner"
+  },
+  "It's Our County (Herefordshire)": {
+   "name": "Elizabeth Harvey"
+  },
+  "iXDemocracy": {
+   "name": "Gregory Butterworth"
+  },
+  "Kingston Independent Residents Group": {
+   "name": "James Giles"
+  },
+  "Knowle Community Party": {
+   "name": "Gareth Hopkins"
+  },
+  "Labour Party": {
+   "name": "Andrew Burnham",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Prime_Minister_Andy_Burnham_portrait_%28cropped%29.jpg/330px-Prime_Minister_Andy_Burnham_portrait_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Prime Minister's Office, OGL 3"
+  },
+  "Left Unity": {
+   "name": "Kate Hudson"
+  },
+  "Levellers": {
+   "name": "Martin Eakins"
+  },
+  "Liberal Democrats": {
+   "name": "Edward Davey",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Official_portrait_of_Ed_Davey_MP_crop_2%2C_2024.jpg/330px-Official_portrait_of_Ed_Davey_MP_crop_2%2C_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "©House of Commons, CC BY 3.0"
+  },
+  "Libertarian Party": {
+   "name": "Marco Bocci"
+  },
+  "Life": {
+   "name": "Andrew Percy"
+  },
+  "Lincolnshire Independents Lincolnshire First": {
+   "name": "Marianne Jane Overton"
+  },
+  "Link Party": {
+   "name": "Tony Welch"
+  },
+  "Liverpool Community Independents": {
+   "name": "Alan Gibbons"
+  },
+  "Llantwit First Independents": {
+   "name": "David Powell"
+  },
+  "Local Alliance": {
+   "name": "Timothy Johnson"
+  },
+  "Lydiate and Maghull Community Independents": {
+   "name": "Patrick McKinley"
+  },
+  "Lytham St Annes Independents": {
+   "name": "John Raymond Davies"
+  },
+  "Mainstream": {
+   "name": "James Christopher Rooney"
+  },
+  "Majority": {
+   "name": "Christine Lomas"
+  },
+  "Mebyon Kernow - The Party for Cornwall": {
+   "name": "Richard Michael Cole"
+  },
+  "Mercian Party": {
+   "name": "Lee Emerick"
+  },
+  "Merton Park Ward Independent Residents": {
+   "name": "Edward Foley"
+  },
+  "Mexborough First": {
+   "name": "andrew pickering"
+  },
+  "Middleton Independents Party": {
+   "name": "Keeley O'Mara"
+  },
+  "Morecambe Bay Independents": {
+   "name": "Geoff Knight"
+  },
+  "Morley Borough Independents": {
+   "name": "Robert Finnigan"
+  },
+  "National Democratic Party": {
+   "name": "Roger Hill"
+  },
+  "National Flood Prevention Party": {
+   "name": "Ewan Larcombe"
+  },
+  "National Front": {
+   "name": "Tony Lee Martin"
+  },
+  "National Housing Party United Kingdom": {
+   "name": "Patrick McGinnis"
+  },
+  "National Liberal Party - True Liberalism": {
+   "name": "Upkar Singh Rai"
+  },
+  "National Rebirth Party": {
+   "name": "Alek Yerbury"
+  },
+  "National Unity Party (NUP)": {
+   "name": "Thomas Wood"
+  },
+  "Net Tax Payers Consent Party": {
+   "name": "Andrew Osborne"
+  },
+  "New Open Non-Political Organised Leadership": {
+   "name": "Neil O'Neil"
+  },
+  "New United Kingdom Party": {
+   "name": "Zaheer Mohammad"
+  },
+  "Newham Independents Party": {
+   "name": "Mehmood Mirza"
+  },
+  "Newport Independents Party": {
+   "name": "Kevin Whitehead"
+  },
+  "NI Common Sense Basic Income Party": {
+   "name": "John Synnott"
+  },
+  "NI People": {
+   "name": "Tony Mallon"
+  },
+  "Nork Residents' Association": {
+   "name": "Robert John Ferris"
+  },
+  "Northern Heart": {
+   "name": "Robert Vance"
+  },
+  "Northern Independence Party": {
+   "name": "Heather Oldfield Steenson"
+  },
+  "Northern Ireland Labour Representation Committee": {
+   "name": "Kathryn Johnston"
+  },
+  "Nottingham Independents": {
+   "name": "Kevin Clarke"
+  },
+  "Nottingham People’s Alliance": {
+   "name": "kirsty jones"
+  },
+  "Old Swan Against the Cuts": {
+   "name": "Martin Ralph"
+  },
+  "Old Windsor Residents Association": {
+   "name": "Jane Dawson"
+  },
+  "One Leicester": {
+   "name": "Rita Patel"
+  },
+  "One Nation": {
+   "name": "Jaginder Singh Nichal"
+  },
+  "Open Party": {
+   "name": "Richard Hadwin"
+  },
+  "Our Precious World Party": {
+   "name": "Colin Henshaw"
+  },
+  "Our West Lancashire": {
+   "name": "Adrian Owens"
+  },
+  "Oxted & Limpsfield Residents Group": {
+   "name": "Catherine Sayer"
+  },
+  "Patria": {
+   "name": "Andrew Emerson"
+  },
+  "People Against Bureaucracy Group": {
+   "name": "Stanley Kenneth Smith"
+  },
+  "People Before Profit": {
+   "name": "Eamonn McCann",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Eamonn_McCann.jpg/330px-Eamonn_McCann.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "User:Ardfern, CC BY-SA 3.0"
+  },
+  "People's Alliance for Change and Equality": {
+   "name": "Michael Forster"
+  },
+  "Peterborough First": {
+   "name": "Christopher John Harper"
+  },
+  "Pirate Party UK": {
+   "name": "Jason Artemis Winstanley"
+  },
+  "Plaid Cymru - The Party of Wales": {
+   "name": "Rhun Ap Iorwerth",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Official_portrait_of_First_Minister_Rhun_ap_Iorwerth%2C_2026_%28cropped%29.jpg/330px-Official_portrait_of_First_Minister_Rhun_ap_Iorwerth%2C_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Welsh Government, OGL 3"
+  },
+  "PolitePolitics": {
+   "name": "Terry Maguire"
+  },
+  "Poole Engage Party": {
+   "name": "Judy Butt"
+  },
+  "Populist Party": {
+   "name": "Russell White"
+  },
+  "Portishead Independents": {
+   "name": "Paul Andrew Gardner"
+  },
+  "Progress": {
+   "name": "Maxi Gorynski"
+  },
+  "Progress and Reform Party": {
+   "name": "William Wright"
+  },
+  "Progressive Unionist Party of Northern Ireland": {
+   "name": "Russell Watton"
+  },
+  "Propel": {
+   "name": "Neil McEvoy"
+  },
+  "Psychedelic Future": {
+   "name": "Jason Pilley"
+  },
+  "Putting Crewe First, Independent Residents Group.": {
+   "name": "Brian Silvester"
+  },
+  "Radcliffe First": {
+   "name": "Judith Sheppard"
+  },
+  "Rainhill Independents": {
+   "name": "James Tasker"
+  },
+  "Rebooting Democracy": {
+   "name": "Keith Garrett"
+  },
+  "Rebuild Britain": {
+   "name": "Sarah-Mae Connolly"
+  },
+  "Redbridge Independents": {
+   "name": "Vaseem Ahmed"
+  },
+  "Redbridge Matters": {
+   "name": "Mohammed Khaled Noor"
+  },
+  "Redbridge Trade Union Party": {
+   "name": "Andy Walker"
+  },
+  "Reform 2000 Party": {
+   "name": "Erol Basarik"
+  },
+  "Reform UK": {
+   "name": "Nigel Paul Farage",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Official_portrait_of_Nigel_Farage_MP_%283x4_cropped%29.jpg/330px-Official_portrait_of_Nigel_Farage_MP_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Laurie Noble, CC BY 3.0"
+  },
+  "ReGenerate": {
+   "name": "Carrie Lucas"
+  },
+  "Rejoin EU": {
+   "name": "Richard Hewison"
+  },
+  "Renew": {
+   "name": "James Clarke"
+  },
+  "Residents Associations of Epsom and Ewell": {
+   "name": "Dan Addison"
+  },
+  "Residents for Guildford and Villages": {
+   "name": "Jonathan Bigmore"
+  },
+  "Residents for Uttlesford": {
+   "name": "Dan Starr"
+  },
+  "Residents of Wilmslow": {
+   "name": "David Jefferay"
+  },
+  "Restoration Party": {
+   "name": "Oladapo Sijuwola"
+  },
+  "Restore Britain": {
+   "name": "Rupert Lowe",
+   "photo": "https://members-api.parliament.uk/api/Members/5158/Portrait?cropType=ThreeFour"
+  },
+  "Revolutionary Communist Party Britain (Marxist-Leninist)": {
+   "name": "Chris Coleman"
+  },
+  "Rochford District Residents": {
+   "name": "John Mason"
+  },
+  "Rother Association of Independent Councillors": {
+   "name": "Doug Oliver"
+  },
+  "Runnymede Independent Residents' Group": {
+   "name": "Siân Williams"
+  },
+  "Rushcliffe Independents": {
+   "name": "Edward Birch"
+  },
+  "Save Us Now": {
+   "name": "Graham Steele"
+  },
+  "Scotland - Unhyphenated": {
+   "name": "Alexander Hogg"
+  },
+  "Scottish Common Party": {
+   "name": "Muhammed Kamran Butt"
+  },
+  "Scottish Democrats": {
+   "name": "Francis Breadalbane"
+  },
+  "Scottish Family Party": {
+   "name": "Richard Lucas"
+  },
+  "Scottish Green Party": {
+   "name": "Ross Greer",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Green_Party_Group_Ross_Greer_%283x4_cropped%29.jpg/330px-Green_Party_Group_Ross_Greer_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Bristol Green Party, CC0"
+  },
+  "Scottish Libertarian Party": {
+   "name": "Thomas Laird"
+  },
+  "Scottish National Party (SNP)": {
+   "name": "John Ramsay Swinney",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/First_Minister_John_Swinney_%28cropped%29.jpg/330px-First_Minister_John_Swinney_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Scottish Government, CC BY 4.0"
+  },
+  "Scottish Rural Party": {
+   "name": "Alexander Fletcher"
+  },
+  "Scottish Socialist Party": {
+   "name": "Colin Fox"
+  },
+  "Scottish Unionist Party": {
+   "name": "Jonathan Stanley"
+  },
+  "SDLP (Social Democratic & Labour Party)": {
+   "name": "Claire Hanna",
+   "photo": "https://members-api.parliament.uk/api/Members/4827/Portrait?cropType=ThreeFour"
+  },
+  "Seaham Community Party": {
+   "name": "Barry Taylor"
+  },
+  "Sinn Féin": {
+   "name": "Mary Lou McDonald",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Mary_Lou_McDonald_in_March_2026_%28cropped_3x4%29.jpg/330px-Mary_Lou_McDonald_in_March_2026_%28cropped_3x4%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Number 10, OGL 3"
+  },
+  "Social Democratic Party": {
+   "name": "William Clouston",
+   "left": true
+  },
+  "Socialist Alternative": {
+   "name": "Hannah Sell"
+  },
+  "Socialist Equality Party": {
+   "name": "Christopher Howard Marsden"
+  },
+  "Socialist Labour Party": {
+   "name": "James McDaid"
+  },
+  "Solidarity": {
+   "name": "Ashley Walker"
+  },
+  "South Holland Independents": {
+   "name": "Paul Barnes"
+  },
+  "South Woodham Ferrers Residents Party": {
+   "name": "Keith Bentley"
+  },
+  "Southport Community Independents": {
+   "name": "Sean Halsall"
+  },
+  "Southwark Independent Socialists": {
+   "name": "Jacob Garnham-Warnock"
+  },
+  "Sovereignty": {
+   "name": "Brian Nugent"
+  },
+  "Stafford Borough Independents": {
+   "name": "Robert Kenney"
+  },
+  "Standish Independents": {
+   "name": "Gareth Fairhurst"
+  },
+  "Swale Independents": {
+   "name": "Mike Baldock"
+  },
+  "Swanscombe and Greenhithe Residents' Association": {
+   "name": "Dawn Johnston"
+  },
+  "System Change": {
+   "name": "Peter Forrest"
+  },
+  "Taking The Initiative Party": {
+   "name": "Nicola Zingwari"
+  },
+  "Tameside Independent Group": {
+   "name": "Gerald Cooney"
+  },
+  "Tandridge Residents' Alliance": {
+   "name": "Christopher Farr"
+  },
+  "Tattenham & Preston Residents": {
+   "name": "Nicholas Dudley Harrison"
+  },
+  "Temple and Farringdon Together": {
+   "name": "Wendy Mead"
+  },
+  "Tendring First": {
+   "name": "Edward Thomas Allen"
+  },
+  "Tewkesbury and Twyning Independents": {
+   "name": "John McCloy"
+  },
+  "Thames Ditton / Weston Green Residents' Association": {
+   "name": "Alex Batchelor"
+  },
+  "The All In Party": {
+   "name": "Stacy Hart"
+  },
+  "The Autonomous Party": {
+   "name": "Tara Love-Perry"
+  },
+  "The Black Country Party": {
+   "name": "Pete Lowe"
+  },
+  "the Borough first Independents": {
+   "name": "Charles Hollingsworth"
+  },
+  "The Common People": {
+   "name": "John Harris"
+  },
+  "The Constitution and Reform Party": {
+   "name": "Thomas Fox"
+  },
+  "The Democratic Party": {
+   "name": "Matthew Ward"
+  },
+  "The Entertainment Party": {
+   "name": "Gwinyayi Gabriel Nyagowa"
+  },
+  "The Freeholders Party": {
+   "name": "Marc Alan Berger"
+  },
+  "The Georgist Party": {
+   "name": "Thomas Hall"
+  },
+  "The Justice & Anti-Corruption Party": {
+   "name": "Donald George Jerrard"
+  },
+  "The Liberal Party": {
+   "name": "Stephen Richard Radford"
+  },
+  "The Maldon District Independent Group": {
+   "name": "Richard Siddall"
+  },
+  "The Mitre TW9": {
+   "name": "Chris French"
+  },
+  "The Molesey Residents Association": {
+   "name": "Stuart John Selleck"
+  },
+  "The Motoring Party": {
+   "name": "Jane Lawrence"
+  },
+  "The North East Party": {
+   "name": "Mary Cartwright"
+  },
+  "The Official Monster Raving Loony Party": {
+   "name": "Alan Hope"
+  },
+  "The Oldham Group Party": {
+   "name": "Kamran Ghafoor"
+  },
+  "The Other Party": {
+   "name": "Dominic Ryder"
+  },
+  "The Party for Poole People Ltd.": {
+   "name": "Felicity Rice"
+  },
+  "The Peace Party - Non-violence, Justice, Environment": {
+   "name": "John Morris"
+  },
+  "The People's Independent Party": {
+   "name": "Warren Gibson"
+  },
+  "The Peoples Party For Better Government": {
+   "name": "Christopher Prior"
+  },
+  "The Potteries Party": {
+   "name": "Andy Polshaw"
+  },
+  "The Progressive Unity Party": {
+   "name": "Alan Tracey"
+  },
+  "The Protest Party": {
+   "name": "Robert Miles"
+  },
+  "The Reclaim Party": {
+   "name": "Laurence Fox",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/LaurenceFox-Oxford-20080918.jpg/330px-LaurenceFox-Oxford-20080918.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Wiki alf ., CC BY-SA 3.0"
+  },
+  "The Republican Socialist Party": {
+   "name": "Steve Freeman"
+  },
+  "The Revolting Party": {
+   "name": "Jonathan Tilt"
+  },
+  "The Rubbish Party": {
+   "name": "sally cogley"
+  },
+  "The Sensible Party": {
+   "name": "Peter Saxton"
+  },
+  "The Socialist Party of Great Britain": {
+   "name": "Keith Graham"
+  },
+  "The Sovereign Party": {
+   "name": "Gruffydd Meredith"
+  },
+  "The Spitfire Party": {
+   "name": "Raymond Hall"
+  },
+  "The Sustainable Party": {
+   "name": "Gordon Wylie"
+  },
+  "The Universal Good Party": {
+   "name": "Simon Rous"
+  },
+  "The Vessel Party": {
+   "name": "Amaar Suliman"
+  },
+  "The Walton Society": {
+   "name": "Christopher Sadler"
+  },
+  "The Whig Party": {
+   "name": "Waleed Ghani"
+  },
+  "The Wise Party": {
+   "name": "Lisa Hopkins"
+  },
+  "The Workers Party": {
+   "name": "John Lowry"
+  },
+  "The Yoruba Party in the UK": {
+   "name": "Olusola Oni"
+  },
+  "Thornaby Independent Association": {
+   "name": "Stephen Francis Walmsely"
+  },
+  "Tomorrow's World Order": {
+   "name": "David Gomadza"
+  },
+  "Touch Love Worldwide (UK)": {
+   "name": "Harriet Gore"
+  },
+  "Tower Hamlets Independents": {
+   "name": "Lilian Collins"
+  },
+  "Trade Unionist and Socialist Coalition": {
+   "name": "Dave Nellist"
+  },
+  "Traditional Unionist Voice - TUV": {
+   "name": "James Hugh Allister",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Official_portrait_of_Jim_Allister_MP_crop_2.jpg/330px-Official_portrait_of_Jim_Allister_MP_crop_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "©House of Commons / Roger Harris, CC BY 3.0"
+  },
+  "Tunbridge Wells Alliance": {
+   "name": "Nancy Elizabeth Warne"
+  },
+  "UK Independence Party (UKIP)": {
+   "name": "Nicholas Tenconi",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Nick_Tenconi%2C_Portsmouth_Let%27s_Take_Our_City_Back%21_2_%28cropped%29.jpg/330px-Nick_Tenconi%2C_Portsmouth_Let%27s_Take_Our_City_Back%21_2_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "credit": "Tim Sheerman-Chase, CC BY 2.0"
+  },
+  "UK Voice": {
+   "name": "Ketankumar Pipaliya"
+  },
+  "Ulster Unionist Party": {
+   "name": "Jonathan Burrows"
+  },
+  "Unity Independents": {
+   "name": "Jakob Williamson"
+  },
+  "Uplands": {
+   "name": "Peter May"
+  },
+  "Upminster and Cranham Residents Association": {
+   "name": "Christopher Wilkins"
+  },
+  "Vectis Party": {
+   "name": "Linda Pitcher"
+  },
+  "Volt United Kingdom": {
+   "name": "Jason Hughes"
+  },
+  "Vox Pop": {
+   "name": "Odysseas Constantine"
+  },
+  "Wakefield Independents": {
+   "name": "Nic Stansby"
+  },
+  "Wales Communities First Independent Party": {
+   "name": "Stephen Hunt"
+  },
+  "Walsall Community Independents Party": {
+   "name": "Aftab Nawaz"
+  },
+  "Waltham Forest Independent Socialists": {
+   "name": "Aysha Rafique"
+  },
+  "Welwyn Garden City Party": {
+   "name": "Anthony Fisher"
+  },
+  "Wessex Regionalists": {
+   "name": "James Gunter"
+  },
+  "West Berkshire Residents": {
+   "name": "Adrian Abbs"
+  },
+  "West Dunbartonshire Community Party": {
+   "name": "Drew MacEoghainn"
+  },
+  "Westhoughton First Independents": {
+   "name": "Jack Speight"
+  },
+  "Whitby Area Independents": {
+   "name": "chris Riddolls"
+  },
+  "Whitehill & Bordon Community Party": {
+   "name": "Andrew Tree"
+  },
+  "Whitnash Residents Association": {
+   "name": "Barry Alan Franklin"
+  },
+  "Whyteleafe Residents Group": {
+   "name": "Deano Cline"
+  },
+  "Wickford Independents": {
+   "name": "Alan Ball"
+  },
+  "Wigan Independents": {
+   "name": "Gareth Fairhurst"
+  },
+  "Winchester Independents": {
+   "name": "Michael Francis Caldwell"
+  },
+  "Workers Party of Britain": {
+   "name": "George Galloway"
+  },
+  "Workers Revolutionary Party": {
+   "name": "Frank Sweeney"
+  },
+  "Working for Sidcup": {
+   "name": "Dimitri Shvorob"
+  },
+  "World humanity revolution, UK": {
+   "name": "Nurul Islam"
+  },
+  "Wycombe Independents": {
+   "name": "Julia Wassell"
+  },
+  "Yes 2 Europe": {
+   "name": "Brendan Donnelly"
+  },
+  "Yeshua": {
+   "name": "Colin Rankine"
+  },
+  "Yorkshire Party": {
+   "name": "Daniel Woodlock"
+  },
+  "Your Bradford Independent group": {
+   "name": "Talat Sajawal"
+  },
+  "Your Party": {
+   "name": "Jeremy Corbyn",
+   "photo": "https://members-api.parliament.uk/api/Members/185/Portrait?cropType=ThreeFour"
+  }
+ }
+}
