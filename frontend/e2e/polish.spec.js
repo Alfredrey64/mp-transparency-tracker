@@ -83,8 +83,13 @@ for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/thinkTanks");
     await page.waitForSelector(".st-chapter figure svg", { state: "attached" });
-    const fit = await page.locator("svg:visible text").filter({ hasText: /^“Independent” expert$/ }).evaluate((t) => ({ text: t.getBBox().width, bar: Number(t.previousElementSibling.getAttribute("width")) }));
-    expect(fit.text, "the label").toBeLessThanOrEqual(fit.bar - 12);
+    const room = await page.locator("svg:visible text").filter({ hasText: /^“Independent” expert$/ }).evaluate((t) => {
+      const words = t.getBBox();
+      const [bar, accent] = [...t.parentElement.querySelectorAll(":scope > rect")].slice(-2).map((r) => r.getBBox());
+      return { left: words.x - (accent.x + accent.width), right: bar.x + bar.width - (words.x + words.width) };
+    });
+    expect(room.left, "space between the red mark and the label").toBeGreaterThanOrEqual(6);
+    expect(room.right, "space after the label").toBeGreaterThanOrEqual(6);
   });
 }
 
