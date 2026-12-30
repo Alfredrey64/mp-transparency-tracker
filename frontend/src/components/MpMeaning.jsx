@@ -7,8 +7,6 @@ import WhatThisMeans, { Everyday } from "./WhatThisMeans";
 
 const gbp = (n) => `£${Math.round(n).toLocaleString("en-GB")}`;
 const pct = (n) => `${(Math.round(n * 10) / 10).toFixed(1).replace(/\.0$/, "")}%`;
-// Whole years completed, as the banner and the career rings count them.
-const yrs = (n) => `${Math.floor(n)} year${Math.floor(n) === 1 ? "" : "s"}`;
 
 function useMine(politician, key) {
   const bench = useBenchmarks();
@@ -55,13 +53,3 @@ export function RebelMeaning({ politician }) {
   }) : null;
   return <WhatThisMeans result={result} caveat="A free vote isn't a rebellion, and the whip's instructions aren't published, so this is a proxy." style={{ marginTop: 14 }} />;
 }
-
-export function YearsMeaning({ politician }) {
-  const { value, sorted } = useMine(politician, "years");
-  const result = sorted && value != null ? describeAmongMps({
-    value, sorted, format: yrs, zero: "have served under a year",
-    lead: (v) => `This MP has served for ${v}`, typical: (v) => `The typical MP has served for ${v}`, zeroSelf: "This MP has served for under a year",
-  }) : null;
-  return <WhatThisMeans result={result} caveat="Some MPs have had breaks in service." />;
-}
-

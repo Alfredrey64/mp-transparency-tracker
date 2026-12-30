@@ -21,27 +21,39 @@ const ICONS = {
 };
 const Fact = ({ icon }) => <svg className="rd-fact-ico" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICONS[icon]} /></svg>;
 
-// Who is on each side of the door, for the top of each pass: the office left, and the organisations joined. A mark is shown only where the site holds the organisation's own.
+// Who is on each side of the door, for the top of each pass: the office left, and the organisations joined, each a panel in its own colours. `what` says what it is in a few
+// words, `crest` is the large shape cut off by the corner, and a logo is shown only where the site holds the organisation's own.
 const ORGS = {
-  "George Osborne": { gov: [{ name: "HM Treasury" }], pri: [{ name: "BlackRock", mark: "/logos/blackrock-com.png" }, { name: "Evening Standard", mark: "/logos/standard-co-uk.png" }] },
-  "David Cameron": { gov: [{ name: "10 Downing Street" }], pri: [{ name: "Greensill Capital" }] },
-  "Boris Johnson": { gov: [{ name: "10 Downing Street" }], pri: [{ name: "Daily Mail", mark: "/logos/dailymail-co-uk.png" }] },
-  "George Freeman MP": { gov: [{ name: "Department for Science, Innovation and Technology" }], pri: [{ name: "A satellite-data firm", icon: "satellite" }] },
+  "George Osborne": {
+    gov: [{ name: "HM Treasury", what: "The government\u2019s finance ministry", crest: "£", tone: "treasury", does: ["The Budget", "Taxes", "Spending"] }],
+    pri: [{ name: "BlackRock", what: "Investment manager", mark: "/logos/blackrock-com.png", tone: "blackrock" }, { name: "Evening Standard", what: "London newspaper", mark: "/logos/standard-co-uk.png", tone: "standard" }],
+  },
+  "David Cameron": {
+    gov: [{ name: "10 Downing Street", what: "The Prime Minister\u2019s office", crest: "10", tone: "downing", does: ["Cabinet", "New laws", "Security"] }],
+    pri: [{ name: "Greensill Capital", what: "Lender that collapsed in 2021", crest: "G", tone: "greensill", does: ["Lending"] }],
+  },
+  "Boris Johnson": {
+    gov: [{ name: "10 Downing Street", what: "The Prime Minister\u2019s office", crest: "10", tone: "downing", does: ["Cabinet", "New laws", "Security"] }],
+    pri: [{ name: "Daily Mail", what: "National newspaper", mark: "/logos/dailymail-co-uk.png", tone: "mail", does: ["A paid column"] }],
+  },
+  "George Freeman MP": {
+    gov: [{ name: "Science, Innovation and Technology", what: "The government department", crest: "DSIT", tone: "science", does: ["Research", "Tech rules", "Funding"] }],
+    pri: [{ name: "A satellite-data firm", what: "Works with data from space", crest: "orbit", tone: "orbit", does: ["Satellite data"] }],
+  },
 };
-const BUILDING = "M3 21h18M5 21V10M9.500 21V10M14.500 21V10M19 21V10M3 10l9-6 9 6z";
-const SATELLITE = "M5 9l4-4 4 4-4 4zM11 15l4-4 4 4-4 4zM9.500 12.500l2 2M4 20a5 5 0 0 0-1-3M7 20a8 8 0 0 0-3-6";
-const Line = ({ d }) => <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>;
+const Orbit = () => <svg viewBox="0 0 120 120" width="150" height="150" fill="none" stroke="currentColor"><ellipse cx="60" cy="60" rx="56" ry="22" transform="rotate(-24 60 60)" strokeWidth="1.5" /><ellipse cx="60" cy="60" rx="40" ry="14" transform="rotate(-24 60 60)" strokeWidth="1" /><circle cx="60" cy="60" r="17" strokeWidth="1.5" /><circle cx="108" cy="33" r="5" fill="currentColor" stroke="none" /></svg>;
 
 function Brand({ side, name }) {
   const list = ORGS[name]?.[side] ?? [];
   return (
     <div className="rd-brand" data-count={list.length}>
-      {list.map((o) => (
-        <span key={o.name} className="rd-org">
-          <span className="rd-mark" aria-hidden="true">
-            {o.mark ? <img src={o.mark} alt="" width="58" height="58" decoding="async" /> : side === "gov" ? <Line d={BUILDING} /> : o.icon === "satellite" ? <Line d={SATELLITE} /> : <b>{o.name[0]}</b>}
-          </span>
+      {list.map((o, i) => (
+        <span key={o.name} className="rd-org" data-tone={o.tone} style={{ "--i": i }}>
+          <span className="rd-crest" data-long={o.crest?.length > 2 ? "1" : undefined} aria-hidden="true">{o.crest === "orbit" ? <Orbit /> : o.crest ?? (o.mark ? <img src={o.mark} alt="" width="150" height="150" decoding="async" /> : null)}</span>
+          {o.mark && <span className="rd-mark" aria-hidden="true"><img src={o.mark} alt="" width="42" height="42" decoding="async" /></span>}
           <span className="rd-org-name">{o.name}</span>
+          <span className="rd-org-what">{o.what}</span>
+          {o.does && <span className="rd-does">{o.does.map((d) => <i key={d}>{d}</i>)}</span>}
         </span>
       ))}
     </div>

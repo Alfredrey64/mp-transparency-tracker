@@ -10,20 +10,49 @@
 .rd-timer { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, #8A5C9E, #E0A84A); transform-origin: left; animation: rdTime 5.6s linear both; }
 @keyframes rdTime { from { transform: scaleX(0); } }
 
-.rd-scene { --door: clamp(120px, 21cqw, 190px); --gap: clamp(10px, 2cqw, 22px); --slot: 112px; --head: 48px; --art: 166px; --band: calc(var(--head) + var(--art)); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--door) minmax(0, 1fr); gap: var(--gap); align-items: stretch; }
+.rd-scene { --door: clamp(120px, 21cqw, 190px); --gap: clamp(10px, 2cqw, 22px); --slot: 112px; --head: 48px; --art: 196px; --band: calc(var(--head) + var(--art)); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--door) minmax(0, 1fr); gap: var(--gap); align-items: stretch; }
 .rd-pass { position: relative; display: flex; flex-direction: column; align-items: stretch; border-radius: 24px; background: linear-gradient(180deg, #fff 55%, var(--wash)); color: #1B2438; text-align: center; box-shadow: 0 22px 44px rgba(4, 9, 22, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.22); transition: opacity 0.5s ease, scale 0.6s var(--ease-spring); }
 .rd-pass[data-side="gov"] { --c: #6B3F86; --deep: #3F2354; --wash: #F1E9F8; } .rd-pass[data-side="pri"] { --c: #8A5A10; --deep: #563706; --wash: #FCF0D9; }
 .rd-clip { position: absolute; z-index: 2; left: 50%; top: -9px; width: 52px; height: 15px; margin-left: -26px; border-radius: 6px; background: linear-gradient(#F2F5FC, #AEB9D0); box-shadow: inset 0 0 0 4px rgba(11, 20, 42, 0.14); }
 /* the top of the pass: what the job looks out on */
 .rd-band { display: flex; flex-direction: column; height: var(--band); overflow: hidden; border-radius: 24px 24px 0 0; }
-/* the office left and the organisations joined: their names and marks on the pass's own deep colour, under a soft light */
-.rd-brand { flex: none; box-sizing: border-box; height: var(--art); display: flex; align-items: flex-start; justify-content: center; gap: 14px; padding: 12px 10px 0; background: radial-gradient(75% 110% at 50% -10%, rgba(255, 255, 255, 0.2), transparent 68%), linear-gradient(165deg, var(--c), var(--deep) 78%); box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.28); }
-.rd-org { display: grid; justify-items: center; align-content: start; gap: 6px; min-width: 0; max-width: 100%; }
-.rd-brand[data-count="2"] .rd-org { flex: 1 1 0; max-width: 140px; }
-.rd-mark { display: grid; place-items: center; width: 50px; height: 50px; overflow: hidden; border-radius: 14px; background: #fff; color: var(--deep); box-shadow: 0 10px 22px rgba(4, 9, 22, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.5); }
+/* the office left and the organisations joined: a panel each, in its own colours, filling the top of the pass edge to edge */
+.rd-brand { flex: none; display: flex; height: var(--art); }
+.rd-org { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; box-sizing: border-box; overflow: hidden; padding: 15px 16px 0; background: var(--bg); color: var(--ink, #fff); text-align: left; isolation: isolate; }
+.rd-brand[data-count="2"] .rd-org { padding-inline: 13px; }
+.rd-brand[data-count="2"] .rd-org + .rd-org { align-items: flex-end; text-align: right; }
+.rd-brand[data-count="1"] .rd-org { padding-right: 34%; }
+.rd-mark { flex: none; width: 42px; height: 42px; margin-bottom: 9px; overflow: hidden; border-radius: 11px; background: #fff; box-shadow: 0 8px 18px rgba(4, 9, 22, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.45); }
 .rd-mark img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.rd-mark b { font: 700 27px/1 "Newsreader", Georgia, serif; }
-.rd-org-name { font: 600 15px/1.2 "Newsreader", Georgia, serif; color: #fff; text-wrap: balance; }
+.rd-org-name { font: 600 19px/1.12 "Newsreader", Georgia, serif; letter-spacing: -0.005em; text-wrap: balance; }
+.rd-brand[data-count="1"] .rd-org-name { font-size: 23px; }
+.rd-brand[data-count="1"] .rd-mark { margin-bottom: 7px; width: 38px; height: 38px; }
+.rd-org-what { margin-top: 6px; padding-top: 6px; border-top: 2px solid var(--rule); font: 600 11.5px/1.35 "Public Sans", system-ui, sans-serif; opacity: 0.92; }
+.rd-does { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: auto; padding-bottom: 12px; }
+.rd-does i { display: flex; align-items: center; gap: 6px; font: 700 11.5px/1.3 "Public Sans", system-ui, sans-serif; font-style: normal; white-space: nowrap; }
+.rd-does i::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: var(--rule); }
+.rd-crest { position: absolute; z-index: -1; right: -8px; top: 50%; translate: 0 -54%; display: block; font: 600 150px/1 "Newsreader", Georgia, serif; letter-spacing: -0.04em; color: var(--rule); opacity: 0.3; }
+.rd-crest[data-long="1"] { font-size: 66px; letter-spacing: -0.02em; }
+.rd-crest img { display: block; width: 150px; height: 150px; object-fit: cover; }
+.rd-brand[data-count="2"] .rd-crest { right: auto; left: 50%; top: auto; bottom: -62px; translate: -50% 0; opacity: 0.13; }
+.rd-crest:has(img) { opacity: 0.14; }
+.rd-org[data-tone="treasury"] { --bg: linear-gradient(150deg, #5B2F86, #2A1247 80%); --rule: #E5C16B; }
+.rd-org[data-tone="downing"] { --bg: linear-gradient(150deg, #262B3A, #07090F 80%); --rule: #E5C16B; }
+.rd-org[data-tone="science"] { --bg: linear-gradient(150deg, #0F5E73, #08273B 80%); --rule: #6FE0D4; }
+.rd-org[data-tone="blackrock"] { --bg: linear-gradient(160deg, #23262E, #000 75%); --rule: #F5F5F5; }
+.rd-org[data-tone="standard"] { --bg: linear-gradient(160deg, #FFF9EE, #EFE3CB); --ink: #221A12; --rule: #B5451F; }
+.rd-org[data-tone="mail"] { --bg: linear-gradient(150deg, #1457C9, #06235C 82%); --rule: #CFE0FF; }
+.rd-org[data-tone="greensill"] { --bg: linear-gradient(150deg, #1F7A55, #07301F 82%); --rule: #BCEBD2; }
+.rd-org[data-tone="orbit"] { --bg: radial-gradient(130% 120% at 88% 40%, #1D4E89, #07132B 70%); --rule: #7FD0FF; }
+.rd-crest:has(svg) { right: -26px; opacity: 0.75; }
+/* each panel's words rise into place as the person arrives, and a light passes once across the panels */
+.rd[data-over="1"] .rd-pass[data-side="pri"] .rd-org > :not(.rd-crest) { animation: rdWords 0.55s var(--ease-out) calc(1s + var(--i) * 0.14s) both; }
+.rd[data-over="1"] .rd-pass[data-side="pri"] .rd-crest { animation: rdCrest 1.1s var(--ease-out) 0.9s both; }
+@keyframes rdCrest { from { scale: 1.35; opacity: 0; } }
+.rd-org::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.22) 50%, transparent 65%); translate: -110% 0; pointer-events: none; }
+.rd[data-over="1"] .rd-pass[data-side="pri"] .rd-org::after { animation: rdSweep 1.2s ease-in-out calc(1.15s + var(--i) * 0.14s); }
+@keyframes rdSweep { to { translate: 110% 0; } }
+html[data-calm="true"] .rd :is(.rd-org > *, .rd-org::after) { animation: none !important; }
 .rd-pass-head { box-sizing: border-box; height: var(--head); display: flex; align-items: center; justify-content: center; gap: 9px; margin: 0; padding: 4px 10px 0; background: var(--deep); color: #fff; font: 800 14.5px/1.2 "Public Sans", system-ui, sans-serif; text-align: left; }
 .rd-pass-head i { padding: 4px 12px; border-radius: 999px; background: #fff; color: var(--deep); font: 800 12px/1.3 "Public Sans", system-ui, sans-serif; font-style: normal; }
 .rd-slot { position: relative; display: block; align-self: center; box-sizing: border-box; width: var(--slot); height: var(--slot); margin-top: calc(var(--slot) / -2); border-radius: 50%; border: 5px solid #fff; background: #E7EBF5; box-shadow: 0 10px 22px rgba(4, 9, 22, 0.32); }
@@ -84,7 +113,7 @@
 @media (max-width: 760px) { .rd-pick { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rd-pick button { justify-content: flex-start; text-align: left; } }
 /* on a narrow screen the passes stack, with the door between them, and the face crosses inside the passes */
 @container rd (max-width: 520px) {
-  .rd-scene { grid-template-columns: minmax(0, 1fr); --slot: 96px; --art: 152px; }
+  .rd-scene { grid-template-columns: minmax(0, 1fr); --slot: 96px; --art: 186px; }
   .rd-door { justify-self: center; width: 150px; height: 120px; }
   .rd-walker { display: none; }
   .rd-pass[data-side="pri"] .rd-slot img { opacity: 1; transition: opacity 0.4s ease; }

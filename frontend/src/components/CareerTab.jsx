@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { YearsMeaning } from "./MpMeaning";
 import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, readable } from "../theme";
 import { loadCareerDetail, peekCareerDetail } from "../lib/careerDetail";
 import {
@@ -312,11 +311,11 @@ export default function CareerTab({ politician, house = "commons" }) {
       {/* A peer's page goes straight to the chart: the "Career so far" panel is for MPs only. Its figures say what the later sentences of the story did, so only the first ones are kept. */}
       {hasAnything && summary && house !== "lords" && (
         <CareerGlance
-          summary={summary} detail={detail} now={now}
+          summary={summary} detail={detail} now={now} person={politician}
           // The length of service has its own tile, so the sentence stops before saying it again.
           lede={story.slice(0, summary.lordsFrom && summary.firstElected ? 2 : 1).map((line) => line.replace(/, (about \d+ years|less than a year) in the Commons\.$/, "."))}
           // The comparison counts from the first election, breaks and all, so it is left out for anyone who has had a break: it would contradict the tile.
-          foot={summary.firstElected && (now - Date.parse(summary.firstElected)) / (365.25 * 24 * 3600 * 1000) - summary.yearsInCommons < 1 ? <YearsMeaning politician={politician} /> : null}
+          compare={summary.firstElected && (now - Date.parse(summary.firstElected)) / (365.25 * 24 * 3600 * 1000) - summary.yearsInCommons < 1}
         />
       )}
 

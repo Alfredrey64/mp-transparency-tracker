@@ -1,9 +1,10 @@
 // Which picture stands for a name in the money lists: an organisation's or party's own mark, a government's flag, or a person's photo. A name is only placed here after the
 // picture was checked against the body or person it shows. Anything else gets no picture, and the page shows initials: a blank is better than a wrong face.
-// The files are in public/donors/ and public/flags/. Organisation marks are each body's own website icon, or the logo file on Wikimedia Commons.
+// The files are in public/donors/ and public/flags/; lib/donorMarks.js holds the longer list of names matched to their own websites. Organisation marks are each body's own website icon, or the logo file on Wikimedia Commons.
 import { donorKey } from "./donorIdentity";
 import { domainFor, logoFor } from "./companyLogos";
 import { companyKey } from "./holdingsView";
+import { DONOR_MARKS } from "./donorMarks";
 
 const logo = (file, credit) => ({ kind: "logo", src: `/donors/${file.includes(".") ? file : `${file}.png`}`, ...(credit ? { credit } : {}) });
 
@@ -25,6 +26,10 @@ const PARTIES = [
   [/^restore britain/i, logo("p-restore")],
   [/^(the )?reclaim party/i, logo("p-reclaim")],
   [/^uk independence party|^ukip\b/i, logo("p-ukip")],
+  // a party's own group on a council, as Electoral Commission entries name it
+  [/\b(liberal democrat|lib dem)s?( council)? group$/i, logo("p-libdem")],
+  [/\blabour( council)? group$/i, logo("p-labour")],
+  [/\bconservative( council)? group$/i, logo("p-conservative")],
 ];
 
 const ORGANISATIONS = [
@@ -96,6 +101,14 @@ const PEOPLE = new Map(Object.entries({
   "Ben Delo": { kind: "photo", src: "/donors/ben-delo.jpg", credit: "Photo: Anne Schwarz Photography, CC BY-SA 4.0, via Wikimedia Commons, cropped" },
   "Mark E Petterson": { kind: "photo", src: "/donors/mark-petterson.webp", credit: "Photo: FergusU, CC BY-SA 4.0, via Wikimedia Commons, cropped" },
   "Lord David Sainsbury": { kind: "photo", src: "/donors/david-sainsbury.jpg", credit: "Photo: Policy Exchange, CC BY 2.0, via Wikimedia Commons, cropped" },
+  "Mr Graham Kirkham": { kind: "photo", src: "/donors/graham-kirkham.jpg", credit: "Photo: Sagaciousphil, CC BY-SA 3.0, via Wikimedia Commons, cropped" },
+  "Michael Ashcroft": { kind: "photo", src: "/donors/michael-ashcroft.jpg", credit: "Photo: Policy Exchange, CC BY 2.0, via Wikimedia Commons, cropped" },
+  "Lord John Nash": { kind: "photo", src: "/donors/john-nash.jpg", credit: "Photo: UK Government, OGL 3, via Wikimedia Commons, cropped" },
+  "Philip Charles Harris": { kind: "photo", src: "/donors/philip-charles-harris.jpg", credit: "Photo: Roger Harris, CC BY 3.0, via Wikimedia Commons, cropped" },
+  "Ewan Kirk": { kind: "photo", src: "/donors/ewan-kirk.jpg", credit: "Photo: Oz Koca, CC BY-SA 4.0, via Wikimedia Commons, cropped" },
+  "Lord Fink": { kind: "photo", src: "/donors/fink.jpg", credit: "Photo: House of Lords, CC BY 3.0, via Wikimedia Commons, cropped" },
+  "Lord Michael Farmer": { kind: "photo", src: "/donors/michael-farmer.jpg", credit: "Photo: House of Lords, CC BY 3.0, via Wikimedia Commons, cropped" },
+  "Mr Jon P Moynihan": { kind: "photo", src: "/donors/jon-p-moynihan.jpg", credit: "Photo: House of Lords, CC BY 3.0, via Wikimedia Commons, cropped" },
 }).map(([name, face]) => [donorKey(name), face]));
 
 export function donorFace(name) {
@@ -109,12 +122,14 @@ export function donorFace(name) {
     const flag = COUNTRIES.find(([test]) => test.test(text))?.[1];
     if (flag) return { kind: "flag", src: `/flags/${flag}` };
   }
+  const mark = DONOR_MARKS[donorKey(text)];
+  if (mark) return { kind: "logo", src: mark.startsWith("/") ? mark : `/donors/${mark}.png` };
   const key = companyKey(text);
   const saved = domainFor(key) ? logoFor(key) : null;
   return saved ? { kind: "logo", src: saved } : null;
 }
 
-export const faceFiles = () => [...PARTIES, ...ORGANISATIONS].map(([, f]) => f.src).concat([...PEOPLE.values()].map((f) => f.src).filter((s) => s.startsWith("/")), COUNTRIES.map(([, f]) => f && `/flags/${f}`).filter(Boolean));
+export const faceFiles = () => [...PARTIES, ...ORGANISATIONS].map(([, f]) => f.src).concat([...PEOPLE.values()].map((f) => f.src)).concat(Object.values(DONOR_MARKS).map((m) => (m.startsWith("/") ? m : `/donors/${m}.png`))).concat([...PEOPLE.values()].map((f) => f.src).filter((s) => s.startsWith("/")), COUNTRIES.map(([, f]) => f && `/flags/${f}`).filter(Boolean));
 
 // Two letters for a name with no picture: first and last name for a person, the first two words for anything else.
 export function donorInitials(name, status) {
