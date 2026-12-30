@@ -12,7 +12,10 @@ describe("think tank profiles", () => {
       expect(gradeOf(name), name).toBeTruthy();
       expect(p.does && p.known && p.founded && p.people.length && p.sources.length, name).toBeTruthy();
       for (const s of p.sources) expect(s.url).toMatch(/^https:\/\//);
-      for (const person of p.people) if (person.photo) expect(file(`people/${person.photo}.webp`), person.photo).toBe(true);
+      for (const person of p.people) if (person.photo) {
+        expect(file(`people/${person.photo}.webp`), person.photo).toBe(true);
+        expect(person.credit, person.name).toBeTruthy();
+      }
     }
   });
   it("has a picture for every logo it names, under a name in the table", () => {

@@ -33,7 +33,6 @@ export default function TankDialog({ tank, grade, gradeMeans, colour, finding, c
   const full = TANK_PROFILES[tank];
   const p = full ?? { ...TANK_BRIEFS[tank], people: TANK_BRIEFS[tank].people ?? [], sources: [TANK_BRIEFS[tank].source] };
   const credits = p.people.filter((x) => x.credit);
-  const parliament = full && p.people.some((x) => x.photo);
   return (
     <div className="en-layer" data-closing={closing || undefined} onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
       <div ref={panelRef} className="en-box tt-box" role="dialog" aria-modal="true" aria-labelledby="tt-h" tabIndex={-1} style={{ "--ec": colour }}>
@@ -54,7 +53,6 @@ export default function TankDialog({ tank, grade, gradeMeans, colour, finding, c
           <section>
             <h3>Who runs it</h3>
             <ul className="tt-people">{p.people.map((x) => <Person key={x.name} p={x} />)}</ul>
-            {parliament && <p className="en-sub">Portraits: UK Parliament, CC BY 3.0.</p>}
             {credits.length > 0 && <p className="en-sub">Photos: {credits.map((x) => `${x.name} (${x.credit})`).join("; ")}.</p>}
           </section>
         )}
