@@ -23,6 +23,8 @@
 .ffd-nodes[data-n="1"] .frt-ico { grid-row: 1 / span 3; align-self: center; width: 56px; height: 56px; margin: 0; }
 .ffd-nodes[data-n="1"] .ffd-node > :not(.frt-ico) { grid-column: 2; }
 .ffd-nodes[data-n="1"] .ffd-node strong { font-size: 34px; }
+/* a narrow phone has no room for the figure beside the icon */
+@media (max-width: 420px) { .ffd-nodes[data-n="1"] .ffd-node { display: flex; align-items: center; text-align: center; padding: 18px 14px; } .ffd-nodes[data-n="1"] .frt-ico { align-self: center; } }
 .frt-step[data-first] .ffd-node { background: linear-gradient(150deg, color-mix(in srgb, var(--cc) 88%, #0b1424), color-mix(in srgb, var(--cc) 60%, #0b1424)); border-color: transparent; }
 .frt-step[data-first] .ffd-node :is(b, strong), .frt-step[data-first] .ffd-node > span:not(.frt-ico) { color: #fff; }
 .frt-step[data-first] .frt-ico { background: rgba(255, 255, 255, 0.18); }
