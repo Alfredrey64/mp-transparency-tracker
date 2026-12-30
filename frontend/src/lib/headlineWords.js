@@ -2,6 +2,7 @@
 // applied to every outlet alike: words that carry a judgement or a feeling ("fury", "gift"), and different words for one thing ("strike", "bombing"). It does not say what
 // an outlet meant. Pure and tested.
 import { STANCE } from "./newsStance";
+import { devicesIn } from "./headlineDevices";
 
 // the small words every sentence has, which say nothing about how a story is told
 const SMALL = new Set("a an and are as at be been but by can could did do does for from had has have he her his how i if in into is it its just may might more most no not of off on one or our out over own say said says she so than that the their them then there these they this to up us was we were what when where which while who why will with would you your after about amid again all also any back before being both down during each few first get gets got last make makes new now only other same some still such too two under until very against cannot cant can’t wont won’t live latest".split(" "));
@@ -29,7 +30,8 @@ export const FAMILIES = [
 ].map(([about, words]) => ({ about, keys: new Set(words.split(" ").map(keyOf)) }));
 
 // Words that carry a judgement or a feeling, whoever uses them.
-const LOADED = new Set(("slam slams slammed blast blasts blasted fury furious outrage outraged chaos chaotic crisis betray betrayal betrayed surrender surrendered humiliation humiliating humiliated bombshell shock shocking shocked storm row backlash snub snubbed meltdown mocked savage savaged axed slashed soar soared soaring surge surged plunge plunged crackdown loophole scandal disaster disastrous fiasco shame shameful madness panic fears threat threatens brutal thugs flood swamped invasion grab blitz gift lets rips ripped vile sick insane ludicrous farce shambles shambolic mayhem turmoil bloodbath nightmare horror sparks erupts explodes reckless disgrace disgraceful sneak sneaky caves caved ditched dumps desperate dire apocalypse fails failing failed rage raging heartless cruel callous bonkers whopping staggering secret secretly u-turn climbdown illegal revolt exodus weak branded nonsense rubbishes lottery").split(" ").map(keyOf));
+const LOADED = new Set(("slam slams slammed blast blasts blasted fury furious outrage outraged chaos chaotic crisis betray betrayal betrayed surrender surrendered humiliation humiliating humiliated bombshell shock shocking shocked storm row backlash snub snubbed meltdown mocked savage savaged axed slashed soar soared soaring surge surged plunge plunged crackdown loophole scandal disaster disastrous fiasco shame shameful madness panic fears threat threatens brutal thugs flood swamped invasion grab blitz gift lets rips ripped vile sick insane ludicrous farce shambles shambolic mayhem turmoil bloodbath nightmare horror sparks erupts explodes reckless disgrace disgraceful sneak sneaky caves caved ditched dumps desperate dire apocalypse fails failing failed rage raging heartless cruel callous bonkers whopping staggering secret secretly u-turn climbdown illegal revolt exodus weak branded nonsense rubbishes lottery "
+  + "fuming hammered savaging sensational stunning astonishing outrageous disgusting sickening horrific horrifying terrifying alarming grim bleak hypocrisy hypocrite liar lies lying cover-up scam sham stitch-up rip-off fleeced giveaway bonanza freebie splurge squander squandered flop squirm scramble scrambles begs bows kowtow sell-out traitor menace plague scourge witch-hunt purge gagging silenced muzzle coward cowardly spineless smear sleaze cronyism stinks shameless withering astronomical farcical").split(" ").map(keyOf));
 
 const familyOf = (key) => FAMILIES.findIndex((f) => f.keys.has(key));
 const clean = (word) => word.replace(/^[^\p{L}\p{N}£]+|[^\p{L}\p{N}%]+$/gu, "").replace(/[’']s$/, "");
@@ -109,8 +111,19 @@ export function compareWords(items) {
     common: [...used.entries()].filter(([key, u]) => u.n >= half && !LOADED.has(key)).map(([, u]) => u).sort((a, b) => b.n - a.n || a.word.localeCompare(b.word)).slice(0, 6),
     swaps,
     items: items.map((item) => {
-      const parts = item.title.split(/(\s+)/).filter(Boolean).map((text) => ({ text, kind: /^\s+$/.test(text) ? null : kind(keyOf(text)) }));
-      return { ...item, parts, loaded: [...new Set(parts.filter((p) => p.kind === "loaded").map((p) => clean(p.text).toLowerCase()))] };
+      const devices = devicesIn(item.title);
+      // a question mark on its own needs no highlight; its chip says it
+      const ranges = devices.flatMap((d) => (d.key === "question" ? [] : d.ranges));
+      let from = 0;
+      const parts = item.title.split(/(\s+)/).filter(Boolean).map((text) => {
+        const start = from;
+        from += text.length;
+        if (/^\s+$/.test(text)) return { text, kind: null };
+        const own = kind(keyOf(text));
+        const flagged = ranges.some(([a, b]) => start < b && from > a);
+        return { text, kind: own === "loaded" || own === "swap" ? own : flagged ? "device" : own };
+      });
+      return { ...item, parts, devices, loaded: [...new Set(parts.filter((p) => p.kind === "loaded").map((p) => clean(p.text).toLowerCase()))] };
     }),
   };
 }
@@ -119,8 +132,9 @@ export function compareWords(items) {
 export function choiceScore(items) {
   const { swaps, items: read } = compareWords(items);
   const uses = new Map();
-  for (const i of read) for (const w of i.loaded) uses.set(w, (uses.get(w) ?? 0) + 1);
-  return swaps.length * 2 + read.filter((i) => i.loaded.some((w) => uses.get(w) < read.length)).length;
+  const chosen = read.map((i) => [...new Set([...i.loaded, ...i.devices.filter((d) => d.key === "fight" || d.key === "label").flatMap((d) => d.found)])]);
+  for (const words of chosen) for (const w of words) uses.set(w, (uses.get(w) ?? 0) + 1);
+  return swaps.length * 2 + chosen.filter((words) => words.some((w) => uses.get(w) < read.length)).length;
 }
 
 // headlines that are the same word for word, whatever their punctuation, gathered together in the order they first appear

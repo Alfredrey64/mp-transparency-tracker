@@ -59,9 +59,16 @@ function Card({ card, n }) {
           </li>
         ))}
       </ul>
-      <Out className="sbs-line" href={first.link}>{first.parts.map((p, i) => (p.kind === "loaded" || p.kind === "swap" ? <mark key={i} data-kind={p.kind}>{p.text}</mark> : p.text))}</Out>
+      <Out className="sbs-line" href={first.link}>{first.parts.map((p, i) => (p.kind && p.kind !== "shared" ? <mark key={i} data-kind={p.kind}>{p.text}</mark> : p.text))}</Out>
+      <div className="sbs-found">
       <div className="sbs-only">
         {first.loaded.length ? <><b>Loaded words:</b>{first.loaded.map((w) => <span key={w}>{w}</span>)}</> : <span className="sbs-none">No loaded words from our list.</span>}
+      </div>
+      {first.devices.length > 0 && (
+        <dl className="sbs-how">
+          {first.devices.map((d) => <div key={d.key}><dt>{d.name}</dt><dd>{d.found.length ? d.found.join(", ") : "the headline is a question"}</dd></div>)}
+        </dl>
+      )}
       </div>
       <p className="sbs-read">{same ? <>Read it at {card.map((i) => <Out key={i.link} href={i.link}>{NAMES[i.source]}</Out>)}</> : <Out href={first.link}>Read the article</Out>}</p>
     </li>
@@ -88,6 +95,7 @@ export default function Compare({ news }) {
   }
   const cards = sameHeadlines([...got.items].sort((a, b) => order(a.source) - order(b.source)));
   const present = new Set(got.items.map((i) => campOf(i.source)));
+  const devices = [...new Map(got.items.flatMap((i) => i.devices).map((d) => [d.key, d])).values()];
   const absent = CAMPS.filter((c) => !present.has(c.key) && c.key !== "other");
   const choose = (s, button) => {
     setAt(s.items[0].link);
@@ -143,15 +151,22 @@ export default function Compare({ news }) {
             <p className="sbs-key">
               <span><mark data-kind="loaded">Loaded words</mark> carry a judgement or a feeling</span>
               {got.swaps.length > 0 && <span><mark data-kind="swap">Blue words</mark> are different choices for the same thing</span>}
+              {devices.some((d) => d.key !== "question") && <span><mark data-kind="device">Underlined words</mark> are a writing device, named under the headline</span>}
             </p>
             <ul className="sbs-camps" key={`headlines ${story.items[0].link}`} data-n={cards.length}>
               {cards.map((card, n) => <Card key={card[0].link} card={card} n={n} />)}
             </ul>
+            {devices.length > 0 && (
+              <div className="sbs-means">
+                <b>What those devices do</b>
+                <dl>{devices.map((d) => <div key={d.key}><dt>{d.name}</dt><dd>{d.means}</dd></div>)}</dl>
+              </div>
+            )}
             {absent.length > 0 && <p className="sbs-absent">No headline on this from: {absent.map((c) => c.label.replace(/^Backed /, "papers that backed ").replace(/^./, (x) => x.toLowerCase())).join("; ")}.</p>}
           </div>
         </section>
       </div>
-      <p className="nw-note">Only stories with a visible difference in wording are listed. Words are marked from one fixed list, applied to every outlet alike, so it can miss some and catch a few used innocently. A loaded word is not by itself proof of bias: open the article and judge.</p>
+      <p className="nw-note">Only stories with a visible difference in wording are listed. Words and devices are found by fixed lists and patterns, applied to every outlet alike, so they can miss some and catch a few used innocently. None of them is by itself proof of bias: open the article and judge.</p>
     </div>
   );
 }
