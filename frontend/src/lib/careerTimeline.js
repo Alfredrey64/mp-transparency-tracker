@@ -61,11 +61,15 @@ export function unionYears(spans, now = Date.now()) {
 // Seat spells in the biography are split wherever the boundaries changed,
 // so one long run for the same seat can arrive as several rows. Join rows
 // for the same seat that follow on from each other.
+// "Plymouth, Sutton and Devonport" and "Plymouth Sutton and Devonport" are one seat: Parliament writes a renamed or repunctuated seat as a new one.
+const seatKey = (name) => String(name).replace(/[^\p{L}]/gu, "").toLowerCase();
+
 export function mergeSeats(seats) {
   const out = [];
   for (const [name, start, end, elected] of seats) {
     const prev = out[out.length - 1];
-    if (prev && prev.name === name && prev.end && start && ms(start) - ms(prev.end) <= 400 * DAY) {
+    if (prev && seatKey(prev.name) === seatKey(name) && prev.end && start && ms(start) - ms(prev.end) <= 400 * DAY) {
+      prev.name = name; // as it is written now
       prev.end = end;
       prev.elected += elected;
     } else {

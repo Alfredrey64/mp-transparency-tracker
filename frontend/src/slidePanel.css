@@ -1,0 +1,3 @@
+/* The panel a card opens under its row (components/SlidePanel.jsx): the full width of the grid it sits in. Its movement is worked out in lib/slideHeight.js. */
+.slide-panel { grid-column: 1 / -1; min-width: 0; }
+.slide-panel[data-open="false"] { pointer-events: none; }

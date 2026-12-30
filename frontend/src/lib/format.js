@@ -5,11 +5,13 @@ export function exactPounds(amount) {
   return `£${n.toLocaleString("en-GB", { minimumFractionDigits: places, maximumFractionDigits: places })}`;
 }
 
+const LONG_DATE = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
 export function formatDate(dateStr) {
   if (!dateStr) return null;
   const d = new Date(dateStr);
   if (isNaN(d)) return dateStr;
-  return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  return LONG_DATE.format(d);
 }
 
 // "3 hours ago" rather than a bare timestamp, for the one place (the

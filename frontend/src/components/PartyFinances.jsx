@@ -1,9 +1,9 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef, useLayoutEffect, useCallback, memo } from "react";
 import PageLead from "./PageLead";
 import { shortMoney } from "../lib/shortMoney";
 import WhatThisMeans from "./WhatThisMeans";
 import { partyConcentrationMeaning } from "../lib/moneyMeaning";
-import { m as motion, AnimatePresence } from "motion/react";
+import { m as motion } from "motion/react";
 import { supabase } from "../supabaseClient";
 import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, readable, TEXT_WIDTH } from "../theme";
 import { getDonorSector, sectorColor, donorSectorMetadata, industryOf } from "../lib/donorSectors";
@@ -18,23 +18,19 @@ import { isPublicMoney, latestTwelveMonths } from "../lib/moneyKinds";
 import { formatDate } from "../lib/format";
 import { LoadFailedNote } from "./LoadFailedNote";
 import { PageHeader } from "./shared";
-import { withScrollPreserved } from "../lib/preserveScroll";
 import { IconPartyFinance } from "./icons";
 import Loading from "./Loading";
-import { FOLD } from "../lib/foldMotion";
 import { useProgressiveRows } from "../lib/useProgressiveRows";
-import PartyFlag from "./PartyFlag";
-import PartyEmblem from "./PartyEmblem";
-import { partyEmblem } from "../lib/partyEmblem";
-import LeaderPortrait from "./LeaderPortrait";
-import { FLAG_OF } from "../lib/partyFlags";
 import { bannerColours } from "../lib/partyBrand";
+import LeaderFace from "./LeaderFace";
+import { slideHeight } from "../lib/slideHeight";
+import { flushSync } from "react-dom";
 import { canonicalParty } from "../lib/donorParty";
 import { addFact, dateSpan, typeSummary, ecRecordUrl, companiesHouseUrl } from "../lib/donorFacts";
 import { registerLeader } from "../lib/registerLeader";
 import "../partyfinances.css";
 import "../boards.css";
-import { byDonorType, typeOfStatus } from "../lib/donorTypes";
+import { byDonorType, typeOfStatus, DONOR_TYPES } from "../lib/donorTypes";
 import PartyFlow from "./PartyFlow";
 import DonorFace from "./DonorFace";
 import { useAbout } from "./useAbout";
@@ -99,8 +95,8 @@ function DonorFacts({ d }) {
   );
 }
 
-// One box for each party: a banner in the party's colour with its flag behind and its leader's portrait on the right (the same look as the Party History cards), the money it
-// received, and, when opened, its largest donors as a plain list. The banner is the button; the portrait and flag are decoration.
+// One box for each party, all laid out alike: its place in the ranking and its leader on a block of the party's colour, then the money it received against the largest
+// party's and, when opened, its largest donors. The whole banner is the button; the portrait is decoration.
 // What the pop-up says for one donor to one party: the register's own facts, and the links to check them.
 function aboutDonor(d, party) {
   const f = d.facts;
@@ -146,98 +142,145 @@ function PhotoCredits({ parties }) {
   );
 }
 
-function PartyCard({ p, i, to, isOpen, onToggle }) {
+// Where one party's money came from, by the kind of donor the register records: a full-width bar with its parts named, so two parties can be told apart at a glance.
+function Makeup({ donors, total }) {
+  const sums = {};
+  for (const d of donors) { const type = typeOfStatus(d.status) ?? "other"; sums[type] = (sums[type] ?? 0) + d.total; }
+  const parts = Object.keys(DONOR_TYPES).filter((type) => sums[type] > 0).map((type) => ({ type, share: sums[type] / Math.max(1, total) })).sort((a, b) => b.share - a.share);
+  if (!parts.length) return null;
+  return (
+    <span className="pf-mix">
+      <span className="pf-mix-bar" aria-hidden="true">{parts.map((x) => <i key={x.type} data-type={x.type} style={{ flexGrow: x.share }} />)}</span>
+      <span className="pf-mix-key">
+        {parts.map((x) => <span key={x.type} data-type={x.type}><i aria-hidden="true" />{DONOR_TYPES[x.type]} <b>{x.share < 0.005 ? "under 1%" : `${Math.round(x.share * 100)}%`}</b></span>)}
+      </span>
+    </span>
+  );
+}
+
+const PartyCard = memo(function PartyCard({ p, i, to, share, isOpen, quick, onToggle }) {
   const [openAbout, aboutDialog] = useAbout();
-  const canon = canonicalParty(p.name);
   const leader = registerLeader(p.name);
-  const flag = canon ? FLAG_OF[canon] : null;
   const own = /^#[0-9a-f]{6}$/i.test(p.color) && p.color !== "#8A94A3" ? p.color : undefined;
-  const emblem = flag ? null : partyEmblem(p.name, own);
-  const brand = emblem ? emblem.colour : own ?? "#5B6577";
+  const canon = canonicalParty(p.name);
+  const brand = own ?? (canon ? p.color : "#5B6577");
   const b = bannerColours(brand);
   const panelId = `pf-${i}`;
+  const card = useRef(null);
+  // The list is in the page while the card is open and while it is closing. It is also drawn ahead, hidden, once the pointer or the keyboard reaches the card, so the press
+  // itself has nothing left to build.
+  const [closing, setClosing] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [was, setWas] = useState(isOpen);
+  if (was !== isOpen) {
+    setWas(isOpen);
+    setClosing(was && !quick);
+  }
+  const inPage = isOpen || closing;
   // A party with hundreds of donors draws the first few as the card opens and the rest once it has finished opening (see useProgressiveRows).
   const [settled, setSettled] = useState(false);
-  const [shown, resetShown] = useProgressiveRows(p.donors.length, { ready: isOpen && settled });
+  const [shown, resetShown] = useProgressiveRows(p.donors.length, { first: 4, step: 30, ready: isOpen && settled });
+
+  useLayoutEffect(() => {
+    const el = card.current;
+    const list = el.querySelector(`#${panelId}`);
+    if (!list) return undefined;
+    const shut = () => { setSettled(false); resetShown(); };
+    if (!isOpen && !closing) return undefined;
+    list.hidden = false;
+    const full = el.offsetHeight;
+    const closed = full - list.offsetHeight;
+    const slide = isOpen ? slideHeight(el, closed, full, { radius: 20 }) : slideHeight(el, full, closed, { radius: 20 });
+    let live = true;
+    slide.finished.then(() => {
+      if (!live) return;
+      if (!isOpen) list.hidden = true; // out of the layout in the same task as the glide is let go
+      slide.release();
+      if (isOpen) setSettled(true);
+      else { setClosing(false); shut(); }
+    });
+    return () => { live = false; slide.release(); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only opening and closing start a slide
+  }, [isOpen, closing]);
+
+  // drawn again only when more of them are wanted, not each time the card opens or shuts
+  const donorList = useMemo(() => p.donors.length > 0 && (
+    <ol className="pf-donors">
+          {p.donors.slice(0, shown).map((d, idx) => {
+            const tag = getDonorSector(d.name);
+            const profile = getDonorProfile(d.name);
+            const description = profile?.description ?? (d.status === "Public Fund" ? publicFundDescription(d.name) : null);
+            const bio = description ? null : donorBio({ donor: d, party: "this party", rank: idx + 1, to, records, codes, number: d.facts?.company ?? tag?.companyNumber });
+            const badgeColor = d.status === "Public Fund" ? COLORS.accent : tag ? sectorColor(tag.sector) : NEUTRAL_TAG_COLOR;
+            const share = p.total > 0 ? (d.total / p.total) * 100 : 0;
+            return (
+              <li key={d.name} className="pf-donor">
+                <div className="pf-d-head">
+                  <DonorFace name={d.name} status={d.status} size={52} rank={idx + 1} />
+                  <div className="pf-d-top">
+                    <span className="pf-d-who">
+                      <button type="button" className="pf-d-name" aria-haspopup="dialog" onClick={(e) => openAbout(aboutDonor(d, p.name), e.currentTarget)}>{d.name}</button>
+                      <span className="pf-d-tag" style={{ color: readable(badgeColor), background: `${badgeColor}1a` }}>{d.status}</span>
+                    </span>
+                    <span className="pf-d-amt"><b>£{Math.round(d.total).toLocaleString()}</b><small>{share < 1 ? "under 1%" : `${Math.round(share)}%`} of the party's total</small></span>
+                  </div>
+                </div>
+                <div className="pf-d-body">
+                  <i className="pf-d-bar" aria-hidden="true"><u style={{ width: `${Math.max(1.5, Math.min(100, share))}%` }} /></i>
+                  {description && (
+                    <p className="pf-d-desc">
+                      {description}
+                      {profile?.sourceUrl && <a className="pf-d-src" href={profile.sourceUrl} target="_blank" rel="noreferrer">Source ↗</a>}
+                    </p>
+                  )}
+                  {bio && <p className="pf-d-desc">{bio.text} <small className="pf-d-from">{bio.from}</small></p>}
+                  <DonorFacts d={d} />
+                  <button type="button" className="pf-d-who-btn" aria-haspopup="dialog" onClick={(e) => openAbout(aboutDonor(d, p.name), e.currentTarget)}>{d.status === "Individual" ? "About this donor" : "Who they are and what they do"}</button>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+  ), [p, shown, to, openAbout]);
+  const warm = () => setReady(true);
   return (
-    <motion.article
-      layout="position"
-      initial={{ opacity: 0, y: 10 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.3, delay: (i % 8) * 0.04 }}
-      className="pf-card"
-      data-open={isOpen ? "1" : "0"}
-      data-dark={b.dark ? "1" : "0"}
-      style={{ "--c": brand, "--b1": b.from, "--b2": b.to, "--on": b.on }}
-    >
-      <header className={leader ? "pf-banner" : "pf-banner pf-solo"}>
-        <div className="pf-art" aria-hidden="true"><span className="pf-pattern" />{flag ? <PartyFlag kind={flag} /> : <PartyEmblem motif={emblem.motif} />}</div>
+    <article ref={card} className="pf-card" data-open={isOpen ? "1" : "0"} style={{ "--c": brand, "--b1": b.from, "--b2": b.to, "--on": b.on }}>
+      <header className="pf-banner">
+        <span className="pf-block" aria-hidden="true">
+          <span className="pf-rank">{i + 1}</span>
+          <LeaderFace leader={leader} size={72} colour="#fff" />
+        </span>
         <h3 className="pfin-head">
-          <button type="button" className="pf-hit" aria-expanded={isOpen} aria-controls={panelId} onClick={onToggle}>
+          <button type="button" className="pf-hit" aria-expanded={isOpen} aria-controls={panelId} onClick={(e) => onToggle(p.name, e.currentTarget)} onPointerEnter={warm} onPointerDown={warm} onFocus={warm}>
             <span className="pf-title">
               <span className="pf-name">{p.name}</span>
               <span className="pf-facts">
                 {leader && <span className="pf-fact pf-led"><small>{leader.role}</small> <b>{leader.name}</b></span>}
                 <span className="pf-fact pf-meta"><small>{p.donors.length === 1 ? "Donor" : "Donors"}</small> <b>{p.donors.length}</b></span>
               </span>
+              <Makeup donors={p.donors} total={p.total} />
             </span>
-            <span className="pf-total"><span className="pf-sum"><small>From donors</small><b>{shortMoney(p.total)}</b><em>£{Math.round(p.total).toLocaleString()}</em></span><i className="pf-chev" aria-hidden="true" /></span>
+            <span className="pf-total">
+              <span className="pf-sum"><b>{shortMoney(p.total)}</b><em>£{Math.round(p.total).toLocaleString()}</em><small>{share < 0.005 ? "under 1%" : `${Math.round(share * 100)}%`} of all donations</small></span>
+              <i className="pf-chev" aria-hidden="true" />
+            </span>
           </button>
         </h3>
-        {leader && <LeaderPortrait leader={leader} />}
       </header>
-      <AnimatePresence initial={false} onExitComplete={() => { setSettled(false); resetShown(); }}>
-        {isOpen && (
-          <motion.div id={panelId} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={FOLD} style={{ overflow: "hidden" }} onAnimationComplete={() => setSettled(true)}>
-            {p.donors.length > 0 && <ol className="pf-donors">
-              {p.donors.slice(0, shown).map((d, idx) => {
-                const tag = getDonorSector(d.name);
-                const profile = getDonorProfile(d.name);
-                const description = profile?.description ?? (d.status === "Public Fund" ? publicFundDescription(d.name) : null);
-                const bio = description ? null : donorBio({ donor: d, party: "this party", rank: idx + 1, to, records, codes, number: d.facts?.company ?? tag?.companyNumber });
-                const badgeColor = d.status === "Public Fund" ? COLORS.accent : tag ? sectorColor(tag.sector) : NEUTRAL_TAG_COLOR;
-                const share = p.total > 0 ? (d.total / p.total) * 100 : 0;
-                return (
-                  <li key={d.name} className="pf-donor">
-                    <div className="pf-d-head">
-                      <DonorFace name={d.name} status={d.status} size={52} rank={idx + 1} />
-                      <div className="pf-d-top">
-                        <span className="pf-d-who">
-                          <button type="button" className="pf-d-name" aria-haspopup="dialog" onClick={(e) => openAbout(aboutDonor(d, p.name), e.currentTarget)}>{d.name}</button>
-                          <span className="pf-d-tag" style={{ color: readable(badgeColor), background: `${badgeColor}1a` }}>{d.status}</span>
-                        </span>
-                        <span className="pf-d-amt"><b>£{Math.round(d.total).toLocaleString()}</b><small>{share < 1 ? "under 1%" : `${Math.round(share)}%`} of the party's total</small></span>
-                      </div>
-                    </div>
-                    <div className="pf-d-body">
-                      <i className="pf-d-bar" aria-hidden="true"><u style={{ width: `${Math.max(1.5, Math.min(100, share))}%` }} /></i>
-                      {description && (
-                        <p className="pf-d-desc">
-                          {description}
-                          {profile?.sourceUrl && <a className="pf-d-src" href={profile.sourceUrl} target="_blank" rel="noreferrer">Source ↗</a>}
-                        </p>
-                      )}
-                      {bio && <p className="pf-d-desc">{bio.text} <small className="pf-d-from">{bio.from}</small></p>}
-                      <DonorFacts d={d} />
-                      <button type="button" className="pf-d-who-btn" aria-haspopup="dialog" onClick={(e) => openAbout(aboutDonor(d, p.name), e.currentTarget)}>{d.status === "Individual" ? "About this donor" : "Who they are and what they do"}</button>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>}
+      {(inPage || ready) && (
+          <div id={panelId} hidden={!inPage} inert={!isOpen}>
+            {donorList}
             {p.publicMoney.length > 0 && (
               <p className="pf-public">
                 <b>Public money, not counted above:</b> {p.publicMoney.map((x) => `£${Math.round(x.total).toLocaleString()} from ${x.name}`).join(", ")}. This is paid to parties out of public funds to support their work, so it is not a donation.
               </p>
             )}
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
       {aboutDialog}
-    </motion.article>
+    </article>
   );
-}
+});
 
 // One row per name: the amount, its share where a share means something, and a bar against the biggest. The three boxes on this page all use it.
 function BarList({ rows, max }) {
@@ -265,10 +308,104 @@ function BarList({ rows, max }) {
   );
 }
 
+// Everything above the list of parties. It is kept apart so that opening a party does not draw all of this again.
+const Overview = memo(function Overview({ stats }) {
+  const maxPartyBar = Math.max(1, ...stats.parties.map((p) => p.total));
+  const maxSectorBar = Math.max(1, ...stats.sectorBars.map((s) => s.total));
+  const taggedPct = stats.totalValue > 0 ? Math.round((stats.taggedValue / stats.totalValue) * 100) : 0;
+  const people = stats.types.find((t) => t.type === "person")?.share ?? 0;
+
+  return (
+    <>
+      <PageHeader
+        icon={IconPartyFinance}
+        title="Who funds the parties"
+        subtitle="Donations made directly to political parties over the latest 12 months on record. This is a separate system from MPs' own declared interests, regulated and published by the Electoral Commission rather than Parliament."
+        maxWidth={900}
+      />
+
+      <PageLead
+        colour="#E8741A"
+        figure={{ value: shortMoney(stats.totalValue), label: "given by donors", sub: stats.to ? `in the 12 months to ${formatDate(stats.to)}` : "in 12 months" }}
+        facts={[
+          { value: String(stats.parties.filter((p) => p.total > 0).length), label: "parties received money", sub: "from registered donors" },
+          { value: shortMoney(stats.parties[0]?.total), label: `went to ${stats.parties[0]?.name?.replace(/ and Unionist Party/, "")}`, sub: `${Math.round(((stats.parties[0]?.total ?? 0) / Math.max(1, stats.totalValue)) * 100)}% of the total`, share: (stats.parties[0]?.total ?? 0) / Math.max(1, stats.totalValue) },
+          { value: `${Math.round(people * 100)}%`, label: "came from individual people", sub: "rather than companies, unions or clubs", share: people },
+        ]}
+        steps={[
+          { title: "Start with the totals", text: "The bars show how much each party was given. Longer means more money." },
+          { title: "See who gave it", text: "People, companies, unions or clubs, as the register records each donor. Below it, businesses are grouped by industry where that can be shown with confidence." },
+          { title: "Open a party", text: "The list further down opens to name that party's biggest donors, with what is known about each." },
+        ]}
+      />
+
+      <PartyFlow rows={stats.yearRows} to={stats.to} colourOf={ecPartyColor} />
+
+      {/* The actual numbers, first — this used to sit below a rules
+          explainer and three separate text boxes, most of which just
+          repeated what the page subtitle already says. Real content
+          belongs above the reference material, not after it. */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", gap: 24, marginTop: 24, marginBottom: 20 }}>
+        <section className="pf-board" data-no-balance="">
+          <h2 className="pf-board-h">Given by donors, by party</h2>
+          <WhatThisMeans result={partyConcentrationMeaning({ parties: stats.parties })} style={{ marginTop: 0, marginBottom: 14 }} />
+          <BarList rows={stats.parties.filter((p) => p.total > 0).map((p) => ({ key: p.name, label: p.name, total: p.total, share: p.total / Math.max(1, stats.totalValue), colour: p.color }))} max={maxPartyBar} />
+          {stats.parties.length === 0 && <p className="pf-board-note">No data yet. Check back after the next daily update.</p>}
+        </section>
+
+        <div className="pf-side">
+        <section className="pf-board" data-no-balance="">
+          <h2 className="pf-board-h">Who the money came from</h2>
+          <p className="pf-board-note">The type of donor the Electoral Commission records. Nothing is guessed from a name.</p>
+          <BarList rows={stats.types.map((t) => ({ key: t.type, label: t.label, total: t.total, share: t.share }))} max={stats.totalValue} />
+        </section>
+
+        <section className="pf-board" data-no-balance="">
+          <h2 className="pf-board-h">Money by industry</h2>
+          <p className="pf-board-note">
+            {stats.totalValue > 0
+              ? `£${Math.round(stats.taggedValue).toLocaleString()} of £${Math.round(stats.totalValue).toLocaleString()} matched to an industry (${taggedPct}%): the rest is people, clubs, and businesses whose industry cannot be told for certain. Every trade union can be placed but only ${Math.round((stats.companyTagged / Math.max(1, stats.companyValue)) * 100)}% of the money from companies can, so unions look bigger here beside business than they are.`
+              : "Across all parties, where confidently identifiable"}
+          </p>
+          <BarList rows={stats.sectorBars.map((x) => ({ key: x.sector, label: x.sector, total: x.total, colour: x.color }))} max={maxSectorBar} />
+          {stats.sectorBars.length === 0 && <p className="pf-board-note">No sector-tagged donations yet.</p>}
+        </section>
+        </div>
+      </div>
+
+      <div
+        style={{
+          background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 12, padding: "12px 16px",
+          marginBottom: 32, maxWidth: "none", fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.55, color: COLORS.inkSoft,
+        }}
+      >
+        {stats.publicValue > 0 && <>These totals leave out <strong style={{ color: COLORS.ink }}>£{Math.round(stats.publicValue).toLocaleString()}</strong> of public money paid to parties in the same period, which is shown inside each party&apos;s box. </>}
+        <strong style={{ color: COLORS.ink }}>Missing a donation you saw in the news?</strong> Parties file quarterly,
+        with up to 20 working days after the quarter ends, so recent press reports can lag the official register by
+        a few months. That's a gap in the reporting timeline, not in this site's data; it's picked up automatically
+        once filed.
+      </div>
+
+      <PartyFinanceRulesSection />
+    </>
+  );
+});
+
 export default function PartyFinances() {
   const [rows, setRows] = useState(null);
   const [failed, setFailed] = useState(false);
-  const [expandedParty, setExpandedParty] = useState(null);
+  // Which party is open. `swapped` names one that is taken away at once because another was pressed while it was open; the pressed card then stays where it is on screen.
+  const [box, setBox] = useState({ open: null, swapped: null });
+  const openBox = useRef(null);
+  const togglePartyBox = useCallback((name, button) => {
+    const before = openBox.current;
+    const next = before === name ? null : name;
+    const swapped = next !== null && before !== null ? before : null;
+    openBox.current = next;
+    const top = button.getBoundingClientRect().top;
+    flushSync(() => setBox({ open: next, swapped }));
+    if (swapped) window.scrollBy({ top: button.getBoundingClientRect().top - top, behavior: "instant" });
+  }, []);
 
   useEffect(() => {
     async function load() {
@@ -373,85 +510,11 @@ export default function PartyFinances() {
     );
   }
 
-  const maxPartyBar = Math.max(1, ...stats.parties.map((p) => p.total));
-  const maxSectorBar = Math.max(1, ...stats.sectorBars.map((s) => s.total));
-  const taggedPct = stats.totalValue > 0 ? Math.round((stats.taggedValue / stats.totalValue) * 100) : 0;
-  const people = stats.types.find((t) => t.type === "person")?.share ?? 0;
-
   return (
     <div style={{ maxWidth: 1240, margin: "0 auto", padding: PAGE_PADDING }}>
-      <PageHeader
-        icon={IconPartyFinance}
-        title="Who funds the parties"
-        subtitle="Donations made directly to political parties over the latest 12 months on record. This is a separate system from MPs' own declared interests, regulated and published by the Electoral Commission rather than Parliament."
-        maxWidth={900}
-      />
-
       <div className="editorial-body">
 
-      <PageLead
-        colour="#E8741A"
-        figure={{ value: shortMoney(stats.totalValue), label: "given by donors", sub: stats.to ? `in the 12 months to ${formatDate(stats.to)}` : "in 12 months" }}
-        facts={[
-          { value: String(stats.parties.filter((p) => p.total > 0).length), label: "parties received money", sub: "from registered donors" },
-          { value: shortMoney(stats.parties[0]?.total), label: `went to ${stats.parties[0]?.name?.replace(/ and Unionist Party/, "")}`, sub: `${Math.round(((stats.parties[0]?.total ?? 0) / Math.max(1, stats.totalValue)) * 100)}% of the total`, share: (stats.parties[0]?.total ?? 0) / Math.max(1, stats.totalValue) },
-          { value: `${Math.round(people * 100)}%`, label: "came from individual people", sub: "rather than companies, unions or clubs", share: people },
-        ]}
-        steps={[
-          { title: "Start with the totals", text: "The bars show how much each party was given. Longer means more money." },
-          { title: "See who gave it", text: "People, companies, unions or clubs, as the register records each donor. Below it, businesses are grouped by industry where that can be shown with confidence." },
-          { title: "Open a party", text: "The list further down opens to name that party's biggest donors, with what is known about each." },
-        ]}
-      />
-
-      <PartyFlow rows={stats.yearRows} to={stats.to} colourOf={ecPartyColor} />
-
-      {/* The actual numbers, first — this used to sit below a rules
-          explainer and three separate text boxes, most of which just
-          repeated what the page subtitle already says. Real content
-          belongs above the reference material, not after it. */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", gap: 24, marginTop: 24, marginBottom: 20 }}>
-        <section className="pf-board" data-no-balance="">
-          <h2 className="pf-board-h">Given by donors, by party</h2>
-          <WhatThisMeans result={partyConcentrationMeaning({ parties: stats.parties })} style={{ marginTop: 0, marginBottom: 14 }} />
-          <BarList rows={stats.parties.filter((p) => p.total > 0).map((p) => ({ key: p.name, label: p.name, total: p.total, share: p.total / Math.max(1, stats.totalValue), colour: p.color }))} max={maxPartyBar} />
-          {stats.parties.length === 0 && <p className="pf-board-note">No data yet. Check back after the next daily update.</p>}
-        </section>
-
-        <div className="pf-side">
-        <section className="pf-board" data-no-balance="">
-          <h2 className="pf-board-h">Who the money came from</h2>
-          <p className="pf-board-note">The type of donor the Electoral Commission records. Nothing is guessed from a name.</p>
-          <BarList rows={stats.types.map((t) => ({ key: t.type, label: t.label, total: t.total, share: t.share }))} max={stats.totalValue} />
-        </section>
-
-        <section className="pf-board" data-no-balance="">
-          <h2 className="pf-board-h">Money by industry</h2>
-          <p className="pf-board-note">
-            {stats.totalValue > 0
-              ? `£${Math.round(stats.taggedValue).toLocaleString()} of £${Math.round(stats.totalValue).toLocaleString()} matched to an industry (${taggedPct}%): the rest is people, clubs, and businesses whose industry cannot be told for certain. Every trade union can be placed but only ${Math.round((stats.companyTagged / Math.max(1, stats.companyValue)) * 100)}% of the money from companies can, so unions look bigger here beside business than they are.`
-              : "Across all parties, where confidently identifiable"}
-          </p>
-          <BarList rows={stats.sectorBars.map((x) => ({ key: x.sector, label: x.sector, total: x.total, colour: x.color }))} max={maxSectorBar} />
-          {stats.sectorBars.length === 0 && <p className="pf-board-note">No sector-tagged donations yet.</p>}
-        </section>
-        </div>
-      </div>
-
-      <div
-        style={{
-          background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 12, padding: "12px 16px",
-          marginBottom: 32, maxWidth: "none", fontFamily: FONT_BODY, fontSize: 12.5, lineHeight: 1.55, color: COLORS.inkSoft,
-        }}
-      >
-        {stats.publicValue > 0 && <>These totals leave out <strong style={{ color: COLORS.ink }}>£{Math.round(stats.publicValue).toLocaleString()}</strong> of public money paid to parties in the same period, which is shown inside each party&apos;s box. </>}
-        <strong style={{ color: COLORS.ink }}>Missing a donation you saw in the news?</strong> Parties file quarterly,
-        with up to 20 working days after the quarter ends, so recent press reports can lag the official register by
-        a few months. That's a gap in the reporting timeline, not in this site's data; it's picked up automatically
-        once filed.
-      </div>
-
-      <PartyFinanceRulesSection />
+      <Overview stats={stats} />
 
       <div style={{ marginBottom: 16, marginTop: 8 }}>
         <h2 style={{ fontFamily: FONT_DISPLAY, fontSize: 22, color: COLORS.ink, marginBottom: 4 }}>Party by Party</h2>
@@ -461,7 +524,7 @@ export default function PartyFinances() {
       </div>
 
       <div className="pf-list">
-        {stats.parties.map((p, i) => <PartyCard key={p.name} p={p} i={i} to={stats.to} isOpen={expandedParty === p.name} onToggle={() => withScrollPreserved(() => setExpandedParty(expandedParty === p.name ? null : p.name))} />)}
+        {stats.parties.map((p, i) => <PartyCard key={p.name} p={p} i={i} to={stats.to} share={p.total / Math.max(1, stats.totalValue)} isOpen={box.open === p.name} quick={box.swapped === p.name} onToggle={togglePartyBox} />)}
       </div>
 
       <PhotoCredits parties={stats.parties} />

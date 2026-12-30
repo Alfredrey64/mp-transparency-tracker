@@ -17,8 +17,9 @@ export function addFact(prev, row) {
   };
 }
 
-const MONTH = { month: "short", year: "numeric", timeZone: "UTC" };
-export const monthYear = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", MONTH);
+// one formatter for every donor: building one for each date took a tenth of a second when a party with many donors was opened
+const MONTH = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+export const monthYear = (iso) => MONTH.format(new Date(`${iso}T00:00:00Z`));
 
 // "Sep 2025", or "Sep 2025 to Jun 2026" when the gifts span months.
 export function dateSpan(f) {

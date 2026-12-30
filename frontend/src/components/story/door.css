@@ -10,23 +10,22 @@
 .rd-timer { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, #8A5C9E, #E0A84A); transform-origin: left; animation: rdTime 5.6s linear both; }
 @keyframes rdTime { from { transform: scaleX(0); } }
 
-.rd-scene { --door: clamp(120px, 21cqw, 190px); --gap: clamp(10px, 2cqw, 22px); --slot: 112px; --head: 48px; --art: 124px; --band: calc(var(--head) + var(--art)); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--door) minmax(0, 1fr); gap: var(--gap); align-items: stretch; }
+.rd-scene { --door: clamp(120px, 21cqw, 190px); --gap: clamp(10px, 2cqw, 22px); --slot: 112px; --head: 48px; --art: 166px; --band: calc(var(--head) + var(--art)); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--door) minmax(0, 1fr); gap: var(--gap); align-items: stretch; }
 .rd-pass { position: relative; display: flex; flex-direction: column; align-items: stretch; border-radius: 24px; background: linear-gradient(180deg, #fff 55%, var(--wash)); color: #1B2438; text-align: center; box-shadow: 0 22px 44px rgba(4, 9, 22, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.22); transition: opacity 0.5s ease, scale 0.6s var(--ease-spring); }
 .rd-pass[data-side="gov"] { --c: #6B3F86; --deep: #3F2354; --wash: #F1E9F8; } .rd-pass[data-side="pri"] { --c: #8A5A10; --deep: #563706; --wash: #FCF0D9; }
 .rd-clip { position: absolute; z-index: 2; left: 50%; top: -9px; width: 52px; height: 15px; margin-left: -26px; border-radius: 6px; background: linear-gradient(#F2F5FC, #AEB9D0); box-shadow: inset 0 0 0 4px rgba(11, 20, 42, 0.14); }
 /* the top of the pass: what the job looks out on */
 .rd-band { display: flex; flex-direction: column; height: var(--band); overflow: hidden; border-radius: 24px 24px 0 0; }
-.rd-scene-art { flex: none; width: 100%; height: var(--art); display: block; }
+/* the office left and the organisations joined: their names and marks on the pass's own deep colour, under a soft light */
+.rd-brand { flex: none; box-sizing: border-box; height: var(--art); display: flex; align-items: flex-start; justify-content: center; gap: 14px; padding: 12px 10px 0; background: radial-gradient(75% 110% at 50% -10%, rgba(255, 255, 255, 0.2), transparent 68%), linear-gradient(165deg, var(--c), var(--deep) 78%); box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.28); }
+.rd-org { display: grid; justify-items: center; align-content: start; gap: 6px; min-width: 0; max-width: 100%; }
+.rd-brand[data-count="2"] .rd-org { flex: 1 1 0; max-width: 140px; }
+.rd-mark { display: grid; place-items: center; width: 50px; height: 50px; overflow: hidden; border-radius: 14px; background: #fff; color: var(--deep); box-shadow: 0 10px 22px rgba(4, 9, 22, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.5); }
+.rd-mark img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rd-mark b { font: 700 27px/1 "Newsreader", Georgia, serif; }
+.rd-org-name { font: 600 15px/1.2 "Newsreader", Georgia, serif; color: #fff; text-wrap: balance; }
 .rd-pass-head { box-sizing: border-box; height: var(--head); display: flex; align-items: center; justify-content: center; gap: 9px; margin: 0; padding: 4px 10px 0; background: var(--deep); color: #fff; font: 800 14.5px/1.2 "Public Sans", system-ui, sans-serif; text-align: left; }
 .rd-pass-head i { padding: 4px 12px; border-radius: 999px; background: #fff; color: var(--deep); font: 800 12px/1.3 "Public Sans", system-ui, sans-serif; font-style: normal; }
-.rd-star { animation: rdTwinkle 3.4s ease-in-out infinite; }
-.rd-star:nth-of-type(even) { animation-delay: -1.7s; }
-.rd-lamp { animation: rdLamp 4.2s ease-in-out calc(var(--i) * -0.8s) infinite; }
-.rd-ripple { animation: rdRipple 3.6s ease-in-out calc(var(--i) * -0.45s) infinite; }
-.rd[data-go="0"] :is(.rd-star, .rd-lamp, .rd-ripple) { animation: none; }
-@keyframes rdTwinkle { 50% { opacity: 0.25; } }
-@keyframes rdLamp { 45%, 60% { opacity: 0.35; } }
-@keyframes rdRipple { 50% { transform: translateX(9px); opacity: 0.35; } }
 .rd-slot { position: relative; display: block; align-self: center; box-sizing: border-box; width: var(--slot); height: var(--slot); margin-top: calc(var(--slot) / -2); border-radius: 50%; border: 5px solid #fff; background: #E7EBF5; box-shadow: 0 10px 22px rgba(4, 9, 22, 0.32); }
 .rd-slot img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: top; }
 .rd-pass[data-side="pri"] .rd-slot img { opacity: 0; }
@@ -50,8 +49,8 @@
 .rd[data-over="1"] .rd-pass[data-side="pri"] { transition-delay: 0.85s; }
 .rd[data-over="1"] .rd-pass[data-side="pri"] :is(.rd-pass-job, .rd-facts, .rd-read) { animation: rdWords 0.5s var(--ease-out) 0.95s both; }
 .rd[data-over="1"] .rd-pass[data-side="gov"] :is(.rd-pass-job, .rd-facts) { opacity: 0.55; transition: opacity 0.5s ease 0.7s; }
-.rd-scene-art { transition: filter 0.5s ease 0.7s; }
-.rd[data-over="1"] .rd-pass[data-side="gov"] .rd-scene-art { filter: saturate(0.45) brightness(0.9); }
+.rd-brand { transition: filter 0.5s ease 0.7s; }
+.rd[data-over="1"] .rd-pass[data-side="gov"] .rd-brand { filter: saturate(0.45) brightness(0.9); }
 /* their picture stays on the old pass, faded, so it reads as where they were */
 .rd-pass[data-side="gov"] .rd-slot img { transition: filter 0.5s ease 0.6s, opacity 0.5s ease 0.6s; }
 .rd[data-over="1"] .rd-pass[data-side="gov"] .rd-slot img { filter: grayscale(1); opacity: 0.45; }
@@ -85,7 +84,7 @@
 @media (max-width: 760px) { .rd-pick { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rd-pick button { justify-content: flex-start; text-align: left; } }
 /* on a narrow screen the passes stack, with the door between them, and the face crosses inside the passes */
 @container rd (max-width: 520px) {
-  .rd-scene { grid-template-columns: minmax(0, 1fr); --slot: 96px; --art: 108px; }
+  .rd-scene { grid-template-columns: minmax(0, 1fr); --slot: 96px; --art: 152px; }
   .rd-door { justify-self: center; width: 150px; height: 120px; }
   .rd-walker { display: none; }
   .rd-pass[data-side="pri"] .rd-slot img { opacity: 1; transition: opacity 0.4s ease; }

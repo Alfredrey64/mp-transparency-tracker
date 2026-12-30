@@ -27,6 +27,8 @@ import { LoadFailedNote } from "./LoadFailedNote";
 import Loading from "./Loading";
 import { usePhone } from "../lib/usePhone";
 import DonorFace from "./DonorFace";
+import DonorPairs from "./DonorPairs";
+import { donorPairs } from "../lib/donorPairs";
 import { useAbout } from "./useAbout";
 
 const UNTAGGED_COLOR = COLORS.inkSoft;
@@ -86,7 +88,7 @@ export default function DonorsLobbying() {
         mpMap.set(mpName, { total: (existing?.total ?? 0) + amount, partyColor: mpPartyColor });
 
         if (!sectorDetail.has(sector)) sectorDetail.set(sector, []);
-        sectorDetail.get(sector).push({ donor: row.donor_name.trim(), mpName, partyColor: mpPartyColor, amount });
+        sectorDetail.get(sector).push({ donor: row.donor_name.trim(), mpName, partyColor: mpPartyColor, amount, date: row.date_registered ?? null });
       }
 
       const normKey = donorKey(row.donor_name);
@@ -130,7 +132,8 @@ export default function DonorsLobbying() {
           .map(([name, v]) => ({ name, total: v.total, partyColor: v.partyColor }))
           .sort((a, b) => b.total - a.total)
           .slice(0, 3),
-        allDonations: (sectorDetail.get(sector) ?? []).sort((a, b) => b.amount - a.amount),
+        allDonations: sectorDetail.get(sector) ?? [],
+        pairs: donorPairs(sectorDetail.get(sector) ?? []),
       }))
       .sort((a, b) => b.total - a.total)
       .slice(0, 8);
@@ -141,7 +144,7 @@ export default function DonorsLobbying() {
   // The photo, seat and party of the MPs named in the sector cards: one small lookup for the few shown, not a column on every row of the register.
   const [mpInfo, setMpInfo] = useState(() => new Map());
   useEffect(() => {
-    const names = [...new Set((stats?.sectorLeaderboards ?? []).flatMap((s) => s.topMps.map((m) => m.name)))].filter((n) => n && n !== "Unknown MP");
+    const names = [...new Set((stats?.sectorLeaderboards ?? []).flatMap((s) => s.pairs.map((p) => p.mpName)))].filter((n) => n && n !== "Unknown MP");
     if (!names.length) return undefined;
     let alive = true;
     supabase.from("politicians").select("name, thumbnail_url, constituency, party").in("name", names)
@@ -338,7 +341,7 @@ export default function DonorsLobbying() {
         itemKey={(s) => s.sector}
         min={370}
         gap={16}
-        label={(s) => `${s.sector}: every gift and donation declared`}
+        label={(s) => `${s.sector}: who gave to whom`}
         card={(s, { open, toggle, panelId }) => {
           const lead = s.topMps[0]?.total || 1;
           return (
@@ -377,16 +380,8 @@ export default function DonorsLobbying() {
         }}
         panel={(s) => (
           <div className="dn-card dn-panel" style={{ "--sc": s.color }}>
-            <h3 className="dn-panel-title"><span className="dn-card-ico" aria-hidden="true"><SectorIcon sector={s.sector} size={20} /></span>{s.sector}: every gift and donation declared</h3>
-            <div className="dn-all">
-              {s.allDonations.slice(0, 40).map((don, di) => (
-                <div key={di} className="dn-row" style={{ "--pc": don.partyColor }}>
-                  <span><i />{don.donor} to {don.mpName}</span>
-                  <b>£{Math.round(don.amount).toLocaleString()}</b>
-                </div>
-              ))}
-              {s.allDonations.length > 40 && <div className="dn-row"><span>+{s.allDonations.length - 40} more not shown</span></div>}
-            </div>
+            <h3 className="dn-panel-title"><span className="dn-card-ico" aria-hidden="true"><SectorIcon sector={s.sector} size={20} /></span>{s.sector}: who gave to whom</h3>
+            <DonorPairs pairs={s.pairs} mpInfo={mpInfo} />
           </div>
         )}
       />

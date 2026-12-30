@@ -1,38 +1,73 @@
-// The dials on the Career tab's "at a glance" panel, worked out from summarise() in careerTimeline.js. Pure, so it can be tested.
-// Each dial is one figure with a ring round it. The ring is always a share of something, and the line under the label says of what: of the career (time in a seat, in government,
-// on the front bench, with the current party), of the elections fought, or of the committees they have ever sat on that they sit on now.
+// The tiles on the Career tab's "Career so far", worked out from summarise() and buildEvents() in careerTimeline.js. Pure, so it can be tested.
+// Each tile is one figure, one plain sentence about it, and the dated entries behind it, newest first. Colours match the lanes of the chart below.
+import { buildEvents, duration, mergeSeats, monthYear } from "./careerTimeline";
 
-const YEAR = 365.25 * 24 * 3600 * 1000;
 // Whole years completed, as the banner at the top of the page counts them.
-const yrs = (n) => (n >= 1 ? `${Math.floor(n)}` : n > 0 ? "<1" : "0");
-const years = (n) => `${yrs(n)} ${yrs(n) === "1" || yrs(n) === "<1" ? "year" : "years"}`;
-const clamp = (n) => Math.max(0, Math.min(1, n || 0));
-const percent = (n) => `${Math.round(n * 100)}%`;
+const whole = (n) => (n >= 1 ? `${Math.floor(n)}` : n > 0 ? "<1" : "0");
+const unit = (value, one, many) => (value === "1" || value === "<1" ? one : many);
+const newest = (a, b) => (b.start ?? "").localeCompare(a.start ?? "");
 
-export function glanceDials(s, now = Date.now(), party = {}) {
-  const first = [s.firstElected, s.lordsFrom].filter(Boolean).map((d) => Date.parse(d)).sort((a, b) => a - b)[0];
-  const span = Math.max(1, first ? (now - first) / YEAR : 1, (s.yearsInCommons || 0) + (s.yearsInLords || 0));
-  const share = (n) => clamp(n / span);
-  const length = (n) => ({ value: yrs(n), unit: yrs(n) === "1" || yrs(n) === "<1" ? "year" : "years" });
+export function glanceStats(s, detail, now = Date.now()) {
+  const events = buildEvents(detail);
+  const when = (start, end) => `${monthYear(start)} to ${end ? monthYear(end) : "now"}`;
+  const entry = (e) => ({ title: e.title, sub: e.sub, when: when(e.start, e.end), length: duration(e.start, e.end, now), current: e.ongoing });
+  const of = (kind) => events.filter((e) => e.kind === kind).sort(newest);
 
-  const dials = [];
-  if (s.lordsFrom) dials.push({ key: "lords", colour: "#C08BFF", ...length(s.yearsInLords), label: "in the Lords", note: `since ${s.lordsFrom.slice(0, 4)}`, fill: share(s.yearsInLords) });
-  if (s.firstElected) {
-    const fought = s.electionsWon + s.electionsLost;
-    dials.push({ key: "commons", colour: "#6E9BFF", ...length(s.yearsInCommons), label: s.lordsFrom ? "as an MP" : "in the Commons", note: `first elected ${s.firstElected.slice(0, 4)}`, fill: share(s.yearsInCommons) });
-    dials.push({ key: "elections", colour: "#9DB8FF", value: String(s.electionsWon), label: s.electionsWon === 1 ? "election won" : "elections won", note: s.electionsLost ? `of ${fought} fought` : "none lost", fill: clamp(s.electionsWon / Math.max(1, fought)) });
+  // years in one House: the figure, when it began (and ended), and whether there was a gap
+  const time = (key, colour, label, spells, total) => {
+    const sorted = [...spells].sort((a, b) => a[0].localeCompare(b[0]));
+    const first = sorted[0][0];
+    const last = sorted[sorted.length - 1][1];
+    const line = sorted.length > 1 ? `First from ${monthYear(first)}, with a break` : last ? `${monthYear(first)} to ${monthYear(last)}` : `Since ${monthYear(first)}`;
+    const value = whole(total);
+    const items = sorted.map(([start, end]) => ({ title: label, when: when(start, end), length: duration(start, end, now), current: !end })).reverse();
+    return { key, colour, label, value, unit: unit(value, "year", "years"), line, items };
+  };
+  const posts = (key, colour, label, kind, one, many) => {
+    const list = of(kind);
+    const current = list.find((e) => e.ongoing);
+    const value = String(list.length);
+    return {
+      key, colour, label, value, unit: unit(value, one, many), empty: !list.length,
+      line: current ? `Now: ${current.title}` : list.length ? `Latest: ${list[0].title}` : "None on record",
+      items: list.map(entry),
+    };
+  };
+
+  const stats = [];
+  if (detail.lords?.length) stats.push(time("lords", "#9B4FE0", "In the Lords", detail.lords, s.yearsInLords));
+  const commons = detail.h.length ? detail.h : mergeSeats(detail.s).map((seat) => [seat.start, seat.end]);
+  if (commons.some((spell) => spell[0])) stats.push(time("commons", "#1E4FB8", "In the Commons", commons.filter((spell) => spell[0]), s.yearsInCommons));
+
+  if (s.electionsWon || s.electionsLost) {
+    const won = mergeSeats(detail.s).filter((seat) => seat.elected > 0).map((seat) => ({
+      title: seat.name, sub: `Elected ${seat.elected === 1 ? "once" : `${seat.elected} times`}`, when: when(seat.start, seat.end), start: seat.start, mark: "won",
+    }));
+    const lost = detail.l.map(([seat, date]) => ({ title: seat, sub: "Stood and lost", when: monthYear(date), start: date, mark: "lost" }));
+    stats.push({
+      key: "elections", colour: "#4F6FD8", label: "Elections", value: String(s.electionsWon), unit: "won",
+      line: s.electionsLost ? `${s.electionsLost} lost` : "None lost on record", items: [...won, ...lost].sort(newest),
+    });
   }
-  const post = (key, colour, count, time, one, many) => ({
-    key, colour, value: String(count), label: count === 1 ? one : many, empty: !count,
-    note: count ? `${years(time)}, ${percent(share(time))} of career` : "never held one", fill: count ? share(time) : 0,
+
+  stats.push(posts("gov", "#1FA97C", "Government", "gov", "post", "posts"));
+  stats.push(posts("shadow", "#D98A14", "Shadow front bench", "opp", "post", "posts"));
+
+  const committees = of("committee").sort((a, b) => Number(b.ongoing) - Number(a.ongoing) || newest(a, b));
+  const value = String(committees.length);
+  stats.push({
+    key: "committees", colour: "#2F8FBF", label: "Committees", value, unit: unit(value, "committee", "committees"), empty: !committees.length,
+    line: s.committeesNow ? `Sitting on ${s.committeesNow} now` : committees.length ? "Not sitting on one now" : "None on record", items: committees.map(entry),
   });
-  dials.push(post("gov", "#35D6A0", s.governmentPosts, s.governmentYears, "government post", "government posts"));
-  dials.push(post("shadow", "#FFB547", s.shadowPosts, s.shadowYears, "shadow post", "shadow posts"));
-  dials.push({ key: "committees", colour: "#55C8EC", value: String(s.committees), label: s.committees === 1 ? "committee" : "committees", empty: !s.committees, note: s.committeesNow ? `${s.committeesNow} sitting now` : s.committees ? "none now" : "none yet", fill: s.committees ? clamp(s.committeesNow / s.committees) : 0 });
-  dials.push({
-    key: "party", colour: party.colour ?? "#A99BFF", value: String(s.partyChanges), label: s.partyChanges === 1 ? "party change" : "party changes",
-    note: s.partyChanges ? (party.name ? `now ${party.name}` : "counting spells as an independent") : party.name ? `always ${party.name}` : "same party throughout",
-    fill: s.partyChanges ? share(party.years) : 1,
-  });
-  return dials;
+
+  const spells = detail.p ?? [];
+  if (spells.length) {
+    const [name] = spells[spells.length - 1];
+    stats.push({
+      key: "party", colour: "#8A6D3B", label: "Party", value: name, words: true,
+      line: s.partyChanges ? `Changed ${s.partyChanges === 1 ? "once" : `${s.partyChanges} times`}, counting spells as an independent` : "Same party throughout",
+      items: [...spells].reverse().map(([party, start, end]) => ({ title: party, when: when(start, end), length: duration(start, end, now), current: !end })),
+    });
+  }
+  return stats;
 }

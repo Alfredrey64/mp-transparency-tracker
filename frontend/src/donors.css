@@ -33,18 +33,31 @@
 .dn-more:hover { background: color-mix(in srgb, var(--sc) 12%, var(--c-paper-card)); }
 .dn-chev { width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform 0.3s var(--ease-out, ease-out); }
 .dn-card[data-open="1"] .dn-chev { transform: translateY(2px) rotate(225deg); }
-.dn-panel { gap: 0; }
+/* a block, not the card's grid: Safari sized that grid's only column to the narrowest card list and left most of the panel empty */
+.dn-panel { display: block; }
 .dn-panel-title { display: flex; align-items: center; gap: 12px; margin: 0; padding: 14px 18px; font: 700 17px/1.25 "Figures", "Newsreader", Georgia, serif; color: #fff; background: linear-gradient(150deg, color-mix(in srgb, var(--sc) 62%, #0b1424), color-mix(in srgb, var(--sc) 42%, #0b1424)); }
 .dn-panel-title .dn-card-ico { width: 34px; height: 34px; border-radius: 11px; }
-.dn-all { display: grid; gap: 0; max-height: 360px; overflow-y: auto; padding: 4px 18px 8px; }
-.dn-all .dn-row { padding: 8px 0; }
-.dn-all .dn-row + .dn-row { border-top: 1px solid var(--c-hairline); }
+/* the opened list: one card for each giver and MP */
+.dp-list { list-style: none; margin: 0; padding: 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 12px; background: color-mix(in srgb, var(--sc) 6%, var(--c-paper-card)); }
+.dp-card { position: relative; display: grid; align-content: start; gap: 4px; padding: 14px 14px 18px; border-radius: 16px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1); overflow: hidden; min-width: 0; }
+.dp-card p { margin: 0; font-family: "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); overflow-wrap: anywhere; }
+.dp-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.dp-top .df:last-of-type { box-shadow: 0 0 0 2px var(--c-paper-card), 0 0 0 4.5px var(--pc); margin-left: 3px; }
+.dp-arrow { flex: none; position: relative; width: 22px; height: 2px; background: color-mix(in srgb, var(--sc) 55%, var(--c-hairline)); }
+.dp-arrow::after { content: ""; position: absolute; right: 0; top: -2px; width: 6px; height: 6px; box-sizing: border-box; border: solid color-mix(in srgb, var(--sc) 80%, var(--c-ink)); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.dp-sum { margin-left: auto; padding-left: 6px; font: 800 19px/1.1 "Public Sans", system-ui, sans-serif; letter-spacing: -0.015em; font-variant-numeric: lining-nums tabular-nums; color: var(--c-ink); white-space: nowrap; }
+.dp-card .dp-from { font-weight: 800; font-size: 14.5px; line-height: 1.3; color: var(--c-ink); }
+.dp-card .dp-to { font-size: 13px; line-height: 1.4; }
+.dp-to b { color: var(--c-ink); }
+.dp-card .dp-when { font-size: 12px; line-height: 1.4; }
+.dp-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: color-mix(in srgb, var(--sc) 14%, transparent); }
+.dp-bar::after { content: ""; position: absolute; inset: 0 auto 0 0; width: max(3%, calc(var(--w) * 100%)); background: var(--sc); }
+.dp-credit { margin: 0; padding: 0 16px 10px; font: 500 11.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); background: color-mix(in srgb, var(--sc) 6%, var(--c-paper-card)); }
+.dp-all { display: block; width: 100%; min-height: 48px; border: 0; border-top: 1px solid var(--c-hairline); background: var(--c-paper-card); cursor: pointer; font: 700 13.5px "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--sc) 78%, var(--c-ink)); }
+.dp-all:hover { background: color-mix(in srgb, var(--sc) 10%, var(--c-paper-card)); }
 @media (max-width: 420px) { .dn-card-head { grid-template-columns: auto minmax(0, 1fr); min-height: 0; } .dn-card-sum { grid-column: 1 / -1; grid-template-columns: auto auto; justify-content: space-between; align-items: baseline; justify-items: start; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.2); } .dn-card-sum small { display: none; } .dn-card-sum em { justify-self: end; } }
-.dn-row { display: flex; justify-content: space-between; gap: 10px; font: 500 12.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.dn-row span { display: inline-flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.dn-row i { width: 7px; height: 7px; border-radius: 50%; background: var(--pc); flex: none; }
-.dn-row b { color: var(--c-ink); flex: none; }
 
 /* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
 :where([data-theme="dark"]) .dn-ico { color: color-mix(in srgb, var(--sc) 36%, var(--c-ink)); }
+:where([data-theme="dark"]) .dp-all { color: color-mix(in srgb, var(--sc) 35%, var(--c-ink)); }
 :where([data-theme="dark"]) .dn-more { color: color-mix(in srgb, var(--sc) 35%, var(--c-ink)); }

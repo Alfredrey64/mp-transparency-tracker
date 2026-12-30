@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { useActs } from "../../lib/useActs";
 import { showAnchor } from "../../lib/showAnchor";
 import { caseId } from "../../lib/caseId";
-import { City, Westminster } from "./DoorScenes";
 import "./stage.css";
 import "./door.css";
 
@@ -22,6 +21,33 @@ const ICONS = {
 };
 const Fact = ({ icon }) => <svg className="rd-fact-ico" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICONS[icon]} /></svg>;
 
+// Who is on each side of the door, for the top of each pass: the office left, and the organisations joined. A mark is shown only where the site holds the organisation's own.
+const ORGS = {
+  "George Osborne": { gov: [{ name: "HM Treasury" }], pri: [{ name: "BlackRock", mark: "/logos/blackrock-com.png" }, { name: "Evening Standard", mark: "/logos/standard-co-uk.png" }] },
+  "David Cameron": { gov: [{ name: "10 Downing Street" }], pri: [{ name: "Greensill Capital" }] },
+  "Boris Johnson": { gov: [{ name: "10 Downing Street" }], pri: [{ name: "Daily Mail", mark: "/logos/dailymail-co-uk.png" }] },
+  "George Freeman MP": { gov: [{ name: "Department for Science, Innovation and Technology" }], pri: [{ name: "A satellite-data firm", icon: "satellite" }] },
+};
+const BUILDING = "M3 21h18M5 21V10M9.500 21V10M14.500 21V10M19 21V10M3 10l9-6 9 6z";
+const SATELLITE = "M5 9l4-4 4 4-4 4zM11 15l4-4 4 4-4 4zM9.500 12.500l2 2M4 20a5 5 0 0 0-1-3M7 20a8 8 0 0 0-3-6";
+const Line = ({ d }) => <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>;
+
+function Brand({ side, name }) {
+  const list = ORGS[name]?.[side] ?? [];
+  return (
+    <div className="rd-brand" data-count={list.length}>
+      {list.map((o) => (
+        <span key={o.name} className="rd-org">
+          <span className="rd-mark" aria-hidden="true">
+            {o.mark ? <img src={o.mark} alt="" width="58" height="58" decoding="async" /> : side === "gov" ? <Line d={BUILDING} /> : o.icon === "satellite" ? <Line d={SATELLITE} /> : <b>{o.name[0]}</b>}
+          </span>
+          <span className="rd-org-name">{o.name}</span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
 function Pass({ side, person, filled, onRead }) {
   const gov = side === "gov";
   const facts = gov
@@ -32,7 +58,7 @@ function Pass({ side, person, filled, onRead }) {
       <span className="rd-clip" aria-hidden="true" />
       <div className="rd-band">
         <p className="rd-pass-head"><i>{gov ? "Before" : "After"}</i><span>{gov ? "Working for the public" : "Working for a company"}</span></p>
-        {gov ? <Westminster /> : <City />}
+        <Brand side={side} name={person.name} />
       </div>
       <span className="rd-slot" aria-hidden="true">
         <img src={person.photo} alt="" width="100" height="100" decoding="async" />

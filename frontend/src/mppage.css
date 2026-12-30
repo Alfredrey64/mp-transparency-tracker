@@ -6,7 +6,7 @@
 /* The top of an MP's page: the photo on the left; then a name, which party and seat, how long and how much, and the two buttons, all starting on the same left edge; and the map on the right,
    as tall as those lines. */
 .page-hero:has(.mp-band)::before { content: none; } /* no seats drawn behind: the map is this banner's picture */
-.mp-band { display: grid; grid-template-columns: auto minmax(0, 1fr) clamp(172px, 21vw, 248px); grid-template-areas: "photo text map"; align-items: center; gap: clamp(18px, 2.8vw, 34px); }
+.mp-band { display: grid; grid-template-columns: auto minmax(0, max-content) minmax(clamp(172px, 21vw, 248px), 1fr); grid-template-areas: "photo text map"; align-items: center; gap: clamp(18px, 2.8vw, 34px); }
 .mp-band-photo { grid-area: photo; }
 .mp-band-text { grid-area: text; }
 .mp-facts { display: flex; flex-wrap: wrap; column-gap: 22px; row-gap: 4px; margin: 0; font: 500 15px/1.35 "Public Sans", system-ui, sans-serif; color: var(--c-on-navy-soft); }
@@ -75,18 +75,20 @@ button.mp-pill-link:focus-visible, .mp-band-star:focus-visible { outline: 3px so
 }
 
 /* the map on the banner (components/SeatMap.jsx) */
-.smap { grid-area: map; align-self: center; position: relative; width: 100%; height: 100%; min-height: 188px; max-height: 236px; padding: 0; overflow: hidden; cursor: pointer; font: inherit; color: #fff; background: rgba(8, 16, 36, 0.55); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 20px; transition: border-color 0.2s ease; }
+/* the map is taller than the words beside it and reaches into the banner's own padding, so it is large without making the banner any taller */
+.smap { grid-area: map; align-self: center; justify-self: end; container-type: inline-size; position: relative; width: min(100%, 430px); height: clamp(236px, 27vw, 268px); margin-block: -50px -26px; padding: 0; overflow: hidden; cursor: pointer; font: inherit; color: #fff; background: rgba(8, 16, 36, 0.55); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 20px; transition: border-color 0.2s ease; }
 .smap:hover { border-color: rgba(255, 255, 255, 0.55); }
 .smap:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .smap-view { position: absolute; inset: 0; display: block; }
-.smap-zoom { position: absolute; left: 0; top: 0; display: block; width: 100%; height: calc(100% - 24px); }
+.smap-zoom { position: absolute; left: 0; top: 4px; display: block; width: calc(100% - 68px); height: calc(100% - 38px); overflow: visible; } /* the part of the country sits clear of the UK map in the corner */
 .smap-land { fill: rgba(255, 255, 255, 0.07); stroke: rgba(255, 255, 255, 0.2); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .smap-here { fill: color-mix(in srgb, var(--sm) 62%, #2a3a5c); stroke: rgba(255, 255, 255, 0.75); stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 /* The inset has a set width and height in the map's own proportions, so the drawing sits dead centre in its box in every browser. */
-.smap-uk { position: absolute; top: 8px; right: 8px; display: block; padding: 6px; border-radius: 9px; background: rgba(8, 16, 36, 0.82); line-height: 0; }
-.smap-uk svg { display: block; width: 34px; height: 65px; }
-.smap-uk .smap-land { fill: rgba(255, 255, 255, 0.32); stroke: none; }
-.smap-uk .smap-here { fill: color-mix(in srgb, var(--sm) 80%, #fff); stroke: none; }
+.smap-uk { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 70px; height: 122px; border-radius: 12px; background: rgba(8, 16, 36, 0.9); border: 1px solid rgba(255, 255, 255, 0.3); line-height: 0; }
+.smap-uk svg { display: block; width: 55px; height: 105px; }
+@container (max-width: 240px) { .smap-uk { width: 56px; height: 100px; } .smap-uk svg { width: 44px; height: 84px; } .smap-zoom { width: calc(100% - 40px); } }
+.smap-uk .smap-land { fill: #C9D3EA; stroke: rgba(8, 16, 36, 0.55); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
+.smap-uk .smap-here { fill: color-mix(in srgb, var(--sm) 88%, #fff); stroke: #fff; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .smap-ping { fill: none; stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; animation: smPing 2.6s ease-out infinite; }
 .smap-pin { animation: smDrop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) 0.25s backwards; }
 .smap-name { position: absolute; left: 10px; bottom: 8px; max-width: calc(100% - 20px); padding: 4px 10px; border-radius: 999px; background: rgba(8, 16, 36, 0.82); font: 700 12px/1.3 "Public Sans", system-ui, sans-serif; text-align: left; }
@@ -94,10 +96,10 @@ button.mp-pill-link:focus-visible, .mp-band-star:focus-visible { outline: 3px so
 @keyframes smPing { 0% { opacity: 0.9; transform: scale(0.3); } 80%, 100% { opacity: 0; transform: scale(1.7); } }
 @keyframes smDrop { from { opacity: 0; transform: translateY(-18px); } }
 @media (max-width: 700px) {
-  .smap { justify-self: start; width: 108px; height: 108px; min-height: 0; border-radius: 50%; }
+  .smap { justify-self: start; width: 122px; height: 122px; margin-block: -7px; border-radius: 50%; }
   .smap-zoom, .smap-name { display: none; }
-  .smap-uk { inset: 0; display: grid; place-items: center; padding: 0; background: none; }
-  .smap-uk svg { width: 48px; height: 92px; }
+  .smap-uk { inset: 0; width: auto; height: auto; border: 0; background: none; }
+  .smap-uk svg { width: 55px; height: 105px; }
 }
 html[data-calm] .smap * { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .smap * { animation: none !important; } }

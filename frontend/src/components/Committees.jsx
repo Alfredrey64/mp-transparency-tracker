@@ -1,5 +1,4 @@
-import { useState, useEffect, useMemo, useRef, useCallback } from "react";
-import { holdPlace } from "../lib/holdPlace";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { supabase } from "../supabaseClient";
 import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, readable, solid } from "../theme";
 import { PageHeader } from "./shared";
@@ -8,6 +7,8 @@ import { GlossaryTerm } from "./GlossaryTerm";
 import { counted, partyColour, stripHtml, formatDate } from "../lib/format";
 import { isScrolling } from "../lib/scrollState";
 import { IconCommittee } from "./icons";
+import SlidePanel from "./SlidePanel";
+import { useOpenPanel } from "../lib/useOpenPanel";
 import { CommitteeIcon } from "./committeeIcon";
 import { committeeColour, committeesBySubject } from "../lib/committeeColour";
 import CountUp from "./CountUp";
@@ -214,29 +215,19 @@ function Panel({ title, note, children }) {
   );
 }
 
-// The details of the open committee: members and open inquiries. They open as a panel under the row the card is in, growing downward, so no card moves
-// sideways or changes size. The panel is drawn closed, opens on the next frame, and is taken away again once it has closed.
-function CommitteeDetails({ committee, open, onGone }) {
+// The details of the open committee: members and open inquiries. They open as a panel under the row the card is in (components/SlidePanel.jsx), so no card moves
+// sideways or changes size.
+const detailId = (id) => `cm-detail-${id}`;
+
+function CommitteeDetails({ committee, open, from, onGone }) {
   const colour = committeeColour(committee.name);
   // Parliament's own description often ends with its social media links and newsletter, which are not about the committee.
   const purpose = stripHtml(committee.purpose)?.split(/\s*(?:Follow (?:us|the Committee) on|Follow @|You can follow|Subscribe to the)\b/i)[0].trim();
   const n = committee.members?.length ?? 0;
   const q = committee.inquiries?.length ?? 0;
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => requestAnimationFrame(() => setMounted(true)));
-    return () => cancelAnimationFrame(frame);
-  }, []);
-  useEffect(() => {
-    if (open) return undefined;
-    const timer = setTimeout(onGone, 360);
-    return () => clearTimeout(timer);
-  }, [open, onGone]);
-  const shown = open && mounted;
   const mpIds = useMpIds();
   return (
-    <div id={`cm-detail-${committee.id}`} className="cm-detail" data-open={shown ? "true" : "false"} inert={!shown} role="region" aria-label={`${committee.name}: members and inquiries`}>
-      <div className="cm-detail-in">
+    <SlidePanel id={`cm-detail-${committee.id}`} className="cm-detail" open={open} from={from} onGone={onGone} aria-label={`${committee.name}: members and inquiries`}>
         <div style={{ border: `1px solid ${colour}`, borderRadius: 16, background: `color-mix(in srgb, ${colour} 5%, ${COLORS.paperCard})`, boxShadow: `var(--shadow-1), inset 0 4px 0 ${colour}`, padding: "20px 20px 18px" }}>
           <div style={{ fontFamily: FONT_DISPLAY, fontSize: 17, fontWeight: 800, color: COLORS.ink, marginBottom: 14, lineHeight: 1.25 }}>{committee.name}</div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", gap: "16px 28px" }}>
@@ -255,8 +246,7 @@ function CommitteeDetails({ committee, open, onGone }) {
           )}
         </div>
         </div>
-      </div>
-    </div>
+    </SlidePanel>
   );
 }
 
@@ -269,7 +259,7 @@ function CommitteeCard({ committee, open, onToggle, index = 0 }) {
 
   return (
     <div className="cm-card" data-open={open ? "1" : "0"} style={{ "--i": index, "--hc": committeeColour(committee.name), "--house": solid(houseColor) }}>
-      <button onClick={(e) => { holdPlace(e.currentTarget); onToggle(); }} aria-expanded={open} aria-controls={`cm-detail-${committee.id}`} className="cm-card-btn">
+      <button onClick={onToggle} aria-expanded={open} aria-controls={`cm-detail-${committee.id}`} className="cm-card-btn">
         <span className="cm-head">
           <span className="cm-ico" aria-hidden="true"><CommitteeIcon name={committee.name} size={28} /></span>
           <span className="cm-title">
@@ -310,9 +300,6 @@ export default function Committees() {
   const [houseFilter, setHouseFilter] = useState("All");
   const [sortId, setSortId] = useState("subject");
   const [query, setQuery] = useState("");
-  const [openId, setOpenId] = useState(null);
-  // The committees whose details panel is on the page: the open one, and one that is still closing.
-  const [panelIds, setPanelIds] = useState([]);
   const gridRef = useRef(null);
   const listRef = useRef(null);
   const [columns, setColumns] = useState(1);
@@ -326,13 +313,6 @@ export default function Committees() {
     ro.observe(grid);
     return () => ro.disconnect();
   }, [committees, sortId, houseFilter, query]);
-  const toggleCommittee = (id) => {
-    if (openId === id) { setOpenId(null); return; }
-    setPanelIds((ids) => (ids.includes(id) ? ids : [...ids, id]));
-    setOpenId(id);
-  };
-  const dropPanel = useCallback((id) => setPanelIds((ids) => ids.filter((x) => x !== id)), []);
-
   useEffect(() => {
     supabase.from("committees").select("*").order("name", { ascending: true }).then(({ data, error }) => {
       setFailed(Boolean(error));
@@ -373,6 +353,16 @@ export default function Committees() {
       .filter((c) => !q || c.name.toLowerCase().includes(q) || String(c.chair_name ?? "").toLowerCase().includes(q))
       .sort(SORTS.find((x) => x.id === sortId).fn);
   }, [committees, houseFilter, q, sortId]);
+
+  // Which committee's panel is open. The row a card is in comes from where it sits in its subject's list.
+  const rowOf = (id) => {
+    for (const group of sortId === "subject" ? committeesBySubject(filtered) : [{ key: "all", items: filtered }]) {
+      const at = group.items.findIndex((x) => x.id === id);
+      if (at >= 0) return `${group.key}-${Math.floor(at / columns)}`;
+    }
+    return "";
+  };
+  const { openKey: openId, closingKey, from, toggle: toggleCommittee, shut, dropClosing } = useOpenPanel({ idFor: detailId, sameRow: (a, b) => rowOf(a) === rowOf(b) });
 
   return (
     <div style={{ maxWidth: 1240, margin: "0 auto", padding: PAGE_PADDING }}>
@@ -421,10 +411,10 @@ export default function Committees() {
               <PartyRing parties={overall.parties} total={overall.total} />
             </Panel>
             <Panel title="Busiest committees" note="Most open inquiries. Press one to find it.">
-              <BarList items={overall.inquiries} color="#E07A1F" unit="inquiries" onPick={(name) => { setQuery(name); setOpenId(null); }} />
+              <BarList items={overall.inquiries} color="#E07A1F" unit="inquiries" onPick={(name) => { setQuery(name); shut(); }} />
             </Panel>
             <Panel title="Biggest committees" note="Most members. Press one to find it.">
-              <BarList items={overall.biggest} color={HOUSE_COLOR.Commons} unit="members" onPick={(name) => { setQuery(name); setOpenId(null); }} />
+              <BarList items={overall.biggest} color={HOUSE_COLOR.Commons} unit="members" onPick={(name) => { setQuery(name); shut(); }} />
             </Panel>
           </div>
 
@@ -466,7 +456,7 @@ export default function Committees() {
                     // A committee's details sit under the last card of the row it is in.
                     const rowEnd = (at) => Math.min(group.items.length - 1, (Math.floor(at / columns) + 1) * columns - 1);
                     group.items.forEach((d, at) => {
-                      if (rowEnd(at) === i && at <= i && panelIds.includes(d.id)) out.push(<CommitteeDetails key={`detail-${d.id}`} committee={d} open={openId === d.id} onGone={() => dropPanel(d.id)} />);
+                      if (rowEnd(at) === i && at <= i && (openId === d.id || closingKey === d.id)) out.push(<CommitteeDetails key={`detail-${d.id}`} committee={d} open={openId === d.id} from={openId === d.id ? from : 0} onGone={dropClosing} />);
                     });
                     return out;
                   })}

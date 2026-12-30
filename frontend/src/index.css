@@ -440,7 +440,7 @@ img[data-broken] { opacity: 0 !important; }
 /* A name or label is never cut short with "…" at any width: it wraps instead, so a long name such as "Defence and Home Affairs Division, Prime Minister's Office, Research and
    Security" is read in full. A row that really needs one fixed line says so with .keep-line (the page-top breadcrumb, a band label inside a drawing). e2e/truncation.audit.mjs
    checks every page for text that is still cut. */
-main [style*="text-overflow: ellipsis"]:not(.keep-line), .dn-who b, .dn-row span, .cp-bar-name, .as-parties b, .rk-who, .rk-pod-party span, .lv-side b, .cb-label, .tier-pill { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere; }
+main [style*="text-overflow: ellipsis"]:not(.keep-line), .dn-who b, .cp-bar-name, .as-parties b, .rk-who, .rk-pod-party span, .lv-side b, .cb-label, .tier-pill { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere; }
 @keyframes cm-seg { from { stroke-dasharray: 0 var(--C); } }
 @keyframes cm-bar { from { transform: scaleX(0); } }
 @keyframes cm-card { from { opacity: 0; transform: translateY(10px); } }

@@ -38,7 +38,7 @@ export default function SeatMap({ constituency, colour }) {
         <span className="smap-uk">
           <svg viewBox={`0 0 ${data.map.width} ${data.map.height}`} aria-hidden="true">
             {data.map.regions.map((r) => <path key={r.key} d={r.d} className={r.key === at.region.key ? "smap-here" : "smap-land"} />)}
-            <circle cx={x} cy={y} r="26" fill="#fff" />
+            <circle cx={x} cy={y} r="24" fill="#fff" stroke="#0B1B33" strokeWidth="11" />
           </svg>
         </span>
         <span className="smap-name">{at.region.name}</span>

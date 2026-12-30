@@ -26,15 +26,6 @@ const LANE_COLOURS = { lords: "#9B4FE0", commons: "#1E4FB8", seat: "#1E4FB8", go
 const ROW = 24;
 const LABEL_W = 104;
 
-// The party they are in now, and for how long without a break.
-function currentParty(detail, now) {
-  const spells = detail.p ?? [];
-  const name = spells[spells.length - 1]?.[0];
-  let i = spells.length - 1;
-  while (i > 0 && spells[i - 1][0] === name) i -= 1;
-  return name ? { name, colour: partyColourByName(name), years: (now - ms(spells[i][1])) / (365.25 * 24 * 3600 * 1000) } : {};
-}
-
 // Dark text on pale bars, white on dark ones.
 function textOn(hex) {
   const h = hex.replace("#", "");
@@ -321,10 +312,10 @@ export default function CareerTab({ politician, house = "commons" }) {
       {/* A peer's page goes straight to the chart: the "Career so far" panel is for MPs only. Its figures say what the later sentences of the story did, so only the first ones are kept. */}
       {hasAnything && summary && house !== "lords" && (
         <CareerGlance
-          summary={summary} now={now} party={currentParty(detail, now)}
-          // The length of service is in the first ring, so the sentence stops before saying it again.
+          summary={summary} detail={detail} now={now}
+          // The length of service has its own tile, so the sentence stops before saying it again.
           lede={story.slice(0, summary.lordsFrom && summary.firstElected ? 2 : 1).map((line) => line.replace(/, (about \d+ years|less than a year) in the Commons\.$/, "."))}
-          // The comparison counts from the first election, breaks and all, so it is left out for anyone who has had a break: it would contradict the ring.
+          // The comparison counts from the first election, breaks and all, so it is left out for anyone who has had a break: it would contradict the tile.
           foot={summary.firstElected && (now - Date.parse(summary.firstElected)) / (365.25 * 24 * 3600 * 1000) - summary.yearsInCommons < 1 ? <YearsMeaning politician={politician} /> : null}
         />
       )}

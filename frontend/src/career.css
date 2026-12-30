@@ -1,29 +1,35 @@
-/* The "Career so far" panel. Loaded with the Career tab: a navy card, like the banner above it, with one ring for each headline figure. */
-.cg { container-type: inline-size; overflow: hidden; border-radius: 20px; background: radial-gradient(120% 140% at 0% 0%, #2a2f55 0%, #171d38 46%, #10162c 100%); color: #fff; box-shadow: var(--shadow-2); }
-.cg-head { display: grid; gap: 3px; padding: 18px 22px 0; }
-.cg-head h2 { margin: 0; font: 600 21px/1.25 "Newsreader", Georgia, serif; }
-.cg-head p { margin: 0; font: 500 13.5px/1.5 "Public Sans", system-ui, sans-serif; color: #c3cbe4; }
-.cg-dials { list-style: none; margin: 0; padding: 18px 8px 20px; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); row-gap: 20px; }
-.cg-dials li { display: grid; justify-items: center; align-content: start; gap: 2px; padding: 0 8px; text-align: center; min-width: 0; opacity: 0; transform: translateY(8px); transition: opacity 0.45s var(--ease-out) calc(var(--i) * 70ms), transform 0.5s var(--ease-out) calc(var(--i) * 70ms); }
-.cg[data-go="1"] .cg-dials li { opacity: 1; transform: none; }
-.cg-ring { position: relative; display: grid; place-items: center; width: 92px; height: 92px; margin-bottom: 8px; }
-.cg-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-.cg-ring circle { fill: none; stroke-width: 7; }
-.cg-track { stroke: rgba(255, 255, 255, 0.1); }
-.cg-arc { stroke: var(--tc); stroke-linecap: round; stroke-dasharray: 0 100; transition: stroke-dasharray 1.1s var(--ease-out) calc(0.2s + var(--i) * 70ms); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--tc) 45%, transparent)); }
-.cg[data-go="1"] .cg-arc { stroke-dasharray: var(--len) 100; }
-.cg-ring > span { position: relative; display: grid; justify-items: center; }
-.cg-ring b { font: 700 29px/1 "Figures", "Newsreader", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; }
-.cg-ring small { margin-top: 1px; font: 600 11px/1.2 "Public Sans", system-ui, sans-serif; color: #aeb8d6; }
-.cg-label { font: 700 13.5px/1.3 "Public Sans", system-ui, sans-serif; }
-.cg-note { font: 500 12px/1.4 "Public Sans", system-ui, sans-serif; color: color-mix(in srgb, var(--tc) 45%, #c3cbe4); text-wrap: balance; }
-.cg-dials li[data-empty="1"] :is(.cg-ring b, .cg-label, .cg-note) { color: #8c96b5; }
-.cg-foot { background: var(--c-paper-card); }
-.cg-foot > div { margin: 0 !important; border-radius: 0 !important; padding: 12px 20px !important; border-left: 0 !important; }
-@container (max-width: 759px) { .cg-dials { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cg-ring { width: 80px; height: 80px; } .cg-ring b { font-size: 25px; } }
-@container (max-width: 279px) { .cg-dials { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (prefers-reduced-motion: reduce) { .cg .cg-dials li, .cg .cg-arc { transition: none; opacity: 1; transform: none; } }
-html[data-calm] .cg-dials li, html[data-calm] .cg-arc { transition: none; }
+/* "Career so far" on the Career tab (components/CareerGlance.jsx): one plain tile for each figure, opening to its dated entries. */
+.cg { display: grid; gap: 14px; }
+.cg-head { display: grid; gap: 3px; }
+.cg-head h2 { margin: 0; font: 600 21px/1.25 "Newsreader", Georgia, serif; color: var(--c-ink); }
+.cg-head p { margin: 0; font: 500 13.5px/1.5 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.cg-head .cg-hint { font-size: 12.5px; }
+.cg-tile { display: grid; min-width: 0; border-radius: 16px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1); transition: border-color 0.2s, box-shadow 0.2s; }
+.cg-tile:hover:not([data-empty="1"]), .cg-tile[data-open="1"] { border-color: var(--tc); box-shadow: 0 8px 22px color-mix(in srgb, var(--tc) 18%, transparent); }
+.cg-tile button { all: unset; box-sizing: border-box; position: relative; display: grid; align-content: start; gap: 6px; padding: 15px 16px 16px; cursor: pointer; border-radius: 16px; min-width: 0; }
+.cg-tile button:disabled { cursor: default; }
+.cg-tile button:focus-visible { outline: 3px solid var(--tc); outline-offset: 2px; }
+.cg-kind { display: flex; align-items: center; gap: 9px; padding-right: 16px; font: 700 13px/1.25 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.cg-ico { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: color-mix(in srgb, var(--tc) 14%, transparent); color: color-mix(in srgb, var(--tc) 80%, var(--c-ink)); }
+.cg-value { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; margin-top: 4px; color: var(--c-ink); }
+.cg-value b { font: 800 32px/1.05 "Public Sans", system-ui, sans-serif; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
+.cg-value[data-words="1"] b { font-size: 21px; line-height: 1.2; letter-spacing: -0.01em; }
+.cg-value small { font: 700 14px/1.2 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.cg-line { font: 500 12.5px/1.45 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cg-tile[data-empty="1"] :is(.cg-value, .cg-value small) { color: var(--c-ink-soft); }
+.cg-tile[data-empty="1"] .cg-ico { filter: grayscale(1); opacity: 0.6; }
+.cg-chev { position: absolute; top: 24px; right: 16px; width: 7px; height: 7px; border: solid var(--c-ink-soft); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.3s var(--ease-out); }
+.cg-tile[data-open="1"] .cg-chev { transform: rotate(225deg) translate(-3px, -3px); }
+.cg-panel { padding: 16px 18px 18px; border-radius: 18px; background: var(--c-paper-card); border: 1px solid color-mix(in srgb, var(--tc) 45%, var(--c-hairline)); box-shadow: inset 0 4px 0 var(--tc); }
+.cg-panel h3 { margin: 2px 0 12px; font: 700 16px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.cg-panel ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px; }
+.cg-panel li { display: grid; align-content: start; gap: 3px; min-width: 0; padding: 11px 13px; border-radius: 12px; background: color-mix(in srgb, var(--tc) 7%, transparent); border-left: 3px solid var(--tc); font: 500 12.5px/1.45 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.cg-panel li[data-mark="lost"] { border-left-color: #C2415D; background: color-mix(in srgb, #C2415D 7%, transparent); }
+.cg-panel li b { font-size: 13.5px; font-weight: 700; line-height: 1.35; color: var(--c-ink); overflow-wrap: anywhere; }
+.cg-when em { margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--tc) 18%, transparent); font-style: normal; font-weight: 700; font-size: 11.5px; color: var(--c-ink); }
+.cg-foot { border-radius: 14px; overflow: hidden; border: 1px solid var(--c-hairline); background: var(--c-paper-card); }
+.cg-foot > div { margin: 0 !important; border-radius: 0 !important; padding: 12px 18px !important; border-left: 0 !important; }
+@media (max-width: 640px) { .cg-tile button { padding: 12px 12px 14px; } .cg-kind { font-size: 12px; gap: 7px; } .cg-ico { width: 30px; height: 30px; border-radius: 9px; } .cg-value b { font-size: 27px; } .cg-value[data-words="1"] b { font-size: 17px; } .cg-chev { top: 21px; right: 11px; } }
 
 /* The career chart: the bars draw in from the left, lane by lane, once the chart scrolls into view, and a bar that is still going gives off one soft pulse at its end. */
 .cl[data-go="0"] .career-bar { opacity: 0; transform: scaleX(0); }
@@ -95,7 +101,6 @@ html[data-calm] .cl-tip { transition: none; transform: none; }
 
 /* Dark theme: accent text mixed with the light ink so it reads on dark surfaces (generated from the rules above; see the contrast audit). */
 :where([data-theme="dark"]) .cg-ico { color: color-mix(in srgb, var(--tc) 36%, var(--c-ink)); }
-:where([data-theme="dark"]) .cg-num small { color: color-mix(in srgb, var(--tc) 34%, var(--c-ink)); }
 :where([data-theme="dark"]) .cl-tip-lane { color: color-mix(in srgb, var(--tc) 32%, var(--c-ink)); }
 
 /* Each entry in "Every step, in order" opens a box saying what it was. */

@@ -1,67 +1,66 @@
-/* The party boxes on the Party finances page (components/PartyFinances.jsx): a banner in the party's colour with its flag and leader, then, when opened, its largest donors. */
-.pf-list { display: grid; gap: 16px; margin-bottom: 20px; }
-.pf-card { overflow: hidden; border-radius: 22px; background: var(--c-paper-card); border: 1px solid color-mix(in srgb, var(--c) 28%, var(--c-hairline)); box-shadow: var(--shadow-1); transition: box-shadow 0.25s var(--ease-out, ease-out); }
-@media (hover: hover) { .pf-card:hover { box-shadow: var(--shadow-2, 0 14px 28px -16px rgba(10, 20, 36, 0.35)); } }
+/* The party boxes on the Party finances page (components/PartyFinances.jsx): every party laid out the same way. A block of the party's colour holds its place in the
+   ranking and its leader; beside it the name, a bar showing its money against the largest party's, and the sum. Opened, its largest donors are listed underneath. */
+.pf-list { display: grid; gap: 14px; margin-bottom: 20px; }
+.pf-card { overflow: hidden; border-radius: 20px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); box-shadow: var(--shadow-1); transition: box-shadow 0.25s var(--ease-out, ease-out), border-color 0.2s ease; }
+.pf-card[data-open="1"] { border-color: color-mix(in srgb, var(--c) 55%, var(--c-hairline)); box-shadow: var(--shadow-2); }
+@media (hover: hover) { .pf-card:hover { box-shadow: var(--shadow-2, 0 14px 28px -16px rgba(10, 20, 36, 0.35)); border-color: color-mix(in srgb, var(--c) 45%, var(--c-hairline)); } }
 
-.pf-banner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; min-height: 152px; padding: 0 0 0 24px; overflow: hidden; color: var(--on, #fff); background: linear-gradient(160deg, var(--b1), var(--b2)); }
-.pf-banner::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, color-mix(in srgb, var(--on) 55%, transparent), transparent 70%); pointer-events: none; }
-.pf-art { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.pf-art svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
-.pf-pattern { position: absolute; inset: 0; background: radial-gradient(70% 140% at 90% 100%, rgba(255, 255, 255, 0.26), transparent 62%), linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 45%); }
-.pf-card[data-dark="1"] .pf-pattern { background: radial-gradient(70% 140% at 90% 100%, rgba(255, 255, 255, 0.34), transparent 62%); }
-.pf-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(98deg, var(--b1) 0%, var(--b1) 58%, color-mix(in srgb, var(--b1) 88%, transparent) 70%, color-mix(in srgb, var(--b1) 58%, transparent) 85%, color-mix(in srgb, var(--b2) 8%, transparent) 100%); }
-/* a flag is muted so the words stay readable over it; the drawn designs are pale already, so only the words’ own side is covered */
-.pf-art:has(.pf-emblem)::after { background: linear-gradient(90deg, var(--b1) 0%, var(--b1) 30%, transparent 66%); }
+.pf-banner { position: relative; display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: stretch; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 9%, var(--c-paper-card)), var(--c-paper-card) 55%); }
+.pf-block { position: relative; display: grid; place-items: center; min-height: 124px; background: linear-gradient(155deg, var(--b1), var(--b2)); color: var(--on, #fff); }
+.pf-block .lf { box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.55); border-width: 3px; }
+.pf-rank { position: absolute; left: 10px; top: 8px; font: 800 13px/1 "Public Sans", system-ui, sans-serif; font-variant-numeric: lining-nums tabular-nums; opacity: 0.85; }
 
 /* the heading holds the one button; its ::after stretches over the whole banner so the banner is the click target */
-.pfin-head { margin: 0; min-width: 0; align-self: stretch; display: grid; }
-.pf-hit { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; width: 100%; padding: 0 220px 0 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: inherit; }
+.pfin-head { margin: 0; min-width: 0; display: grid; }
+.pf-hit { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px 22px; width: 100%; padding: 18px 20px 18px 22px; border: 0; background: none; color: var(--c-ink); text-align: left; cursor: pointer; font: inherit; }
 .pf-hit::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-/* the amount and the arrow are pinned beside the leader's portrait (92px arch + 22px margin + 8px), centred on the banner's middle line, whatever a browser does with the grid columns */
-.pf-total { position: absolute; z-index: 2; right: 122px; top: 0; bottom: 0; display: inline-flex; align-items: center; gap: 12px; }
-.pf-solo .pf-total { right: 8px; }
 .pf-hit:focus-visible { outline: none; }
-.pf-hit:focus-visible::after { outline: 3px solid var(--on); outline-offset: -8px; border-radius: 18px; }
-/* The name, a short rule, then who leads the party and how many gave to it, each under its own small heading. The block sits on the banner's middle line. */
-.pf-title { display: grid; align-content: center; justify-items: start; min-width: 0; padding: 20px 0 22px; position: relative; z-index: 2; }
-.pf-name { font: 700 clamp(25px, 3vw, 33px)/1.08 "Figures", "Newsreader", Georgia, serif; letter-spacing: -0.012em; text-wrap: balance; }
-.pf-name::after { content: ""; display: block; width: 44px; height: 3px; margin: 13px 0 12px; border-radius: 3px; background: color-mix(in srgb, var(--on) 78%, transparent); }
-.pf-facts { display: flex; flex-wrap: wrap; align-items: stretch; row-gap: 10px; }
-.pf-fact { display: grid; align-content: start; gap: 3px; padding: 0 22px; border-left: 1px solid color-mix(in srgb, var(--on) 30%, transparent); }
+.pf-hit:focus-visible::after { outline: 3px solid var(--c-brand); outline-offset: -4px; border-radius: 17px; }
+.pf-title { display: grid; justify-items: start; gap: 8px; min-width: 0; }
+.pf-name { font: 700 clamp(21px, 2.5vw, 27px)/1.12 "Figures", "Newsreader", Georgia, serif; letter-spacing: -0.012em; text-wrap: balance; }
+.pf-facts { display: flex; flex-wrap: wrap; row-gap: 4px; }
+.pf-fact { display: inline-flex; align-items: baseline; gap: 6px; padding: 0 14px; border-left: 1px solid var(--c-hairline); }
 .pf-fact:first-child { padding-left: 0; border-left: 0; }
-.pf-fact small { font: 600 12px/1.3 "Public Sans", system-ui, sans-serif; letter-spacing: 0.01em; color: color-mix(in srgb, var(--on) 80%, transparent); }
-.pf-fact b { font: 700 17px/1.3 "Public Sans", system-ui, sans-serif; letter-spacing: -0.005em; font-variant-numeric: lining-nums tabular-nums; color: var(--on); }
-/* the total sits on a solid plate in a darker (or, on a bright banner, lighter) shade of the party colour, so it reads cleanly whatever the flag is doing behind it */
-.pf-sum { position: relative; z-index: 2; display: grid; justify-items: center; text-align: center; gap: 8px; min-width: 150px; padding: 12px 16px; border-radius: 16px; background: color-mix(in srgb, var(--b1) 72%, #000); border: 1px solid color-mix(in srgb, var(--on) 28%, transparent); box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.55); }
-.pf-card[data-dark="1"] .pf-sum { background: color-mix(in srgb, var(--b1) 38%, #fff); }
-.pf-sum small { font: 700 11px/1.2 "Public Sans", system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: color-mix(in srgb, var(--on) 82%, transparent); }
-.pf-sum b { letter-spacing: -0.025em; font: 800 clamp(28px, 3.6vw, 37px)/1.02 "Public Sans", system-ui, sans-serif; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; color: var(--on); }
-.pf-sum em { font: 600 13px/1.2 "Public Sans", system-ui, sans-serif; font-style: normal; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--on) 84%, transparent); }
-/* the arrow sits beside the total, on the same middle line of the banner as the donor count */
-.pf-chev { position: relative; z-index: 2; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--on) 16%, transparent); border: 1px solid color-mix(in srgb, var(--on) 36%, transparent); flex-shrink: 0; transition: transform 0.3s var(--ease-out, ease-out), background-color 0.2s; }
-.pf-chev::before { content: ""; width: 8px; height: 8px; border: solid var(--on); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.pf-fact small { font: 600 12.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.pf-fact b { font: 700 14.5px/1.4 "Public Sans", system-ui, sans-serif; font-variant-numeric: lining-nums tabular-nums; }
+.pf-mix { justify-self: stretch; display: grid; gap: 8px; margin-top: 3px; }
+.pf-mix-bar { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; }
+.pf-mix-bar i { flex-basis: 0; min-width: 4px; background: var(--tc); }
+.pf-mix-key { display: flex; flex-wrap: wrap; gap: 4px 16px; font: 500 12.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.pf-mix-key > span { display: inline-flex; align-items: center; gap: 6px; }
+.pf-mix-key i { flex: none; width: 9px; height: 9px; border-radius: 3px; background: var(--tc); }
+.pf-mix-key b { font-weight: 800; color: var(--c-ink); font-variant-numeric: lining-nums tabular-nums; }
+/* one colour for each kind of donor, the same on every card */
+.pf-mix [data-type="person"] { --tc: #2F6FE0; }
+.pf-mix [data-type="company"] { --tc: #0E9F7E; }
+.pf-mix [data-type="union"] { --tc: #D9486B; }
+.pf-mix [data-type="association"] { --tc: #E09A1F; }
+.pf-mix [data-type="other"] { --tc: #8A94A6; }
+.pf-total { display: flex; align-items: center; gap: 16px; }
+.pf-sum { display: grid; justify-items: end; gap: 5px; min-width: 128px; text-align: right; }
+.pf-sum b { font: 800 clamp(26px, 3vw, 32px)/1 "Public Sans", system-ui, sans-serif; letter-spacing: -0.025em; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.pf-sum em { font: 600 13px/1.2 "Public Sans", system-ui, sans-serif; font-style: normal; font-variant-numeric: tabular-nums; color: var(--c-ink-soft); }
+.pf-sum small { font: 600 12px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.pf-chev { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--c) 12%, transparent); border: 1px solid color-mix(in srgb, var(--c) 34%, var(--c-hairline)); flex-shrink: 0; transition: transform 0.3s var(--ease-out, ease-out), background-color 0.2s; }
+.pf-chev::before { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
 .pf-card[data-open="1"] .pf-chev { transform: rotate(180deg); }
-.pf-hit:hover .pf-chev { background: color-mix(in srgb, var(--on) 28%, transparent); }
-
-/* the leader, in the same arch as on the Party History cards but smaller */
-.pf-banner .ph-arch { position: relative; pointer-events: none; width: 92px; height: 116px; margin-right: 22px; border-radius: 46px 46px 0 0; }
-.pf-banner .ph-mono { font-size: 32px; }
+.pf-hit:hover .pf-chev { background: color-mix(in srgb, var(--c) 24%, transparent); }
 @media (max-width: 560px) {
-  .pf-banner { padding-left: 16px; min-height: 124px; }
-  .pf-banner .ph-arch { width: 64px; height: 84px; margin-right: 14px; border-radius: 32px 32px 0 0; }
-  .pf-banner .ph-mono { font-size: 22px; }
-  .pf-hit { gap: 12px; padding: 16px 4px 18px 0; }
-  .pf-title { padding: 0; }
-  .pf-name::after { margin: 10px 0; }
-  .pf-fact { padding: 0 14px; }
-  .pf-fact b { font-size: 15.5px; }
-  .pf-total, .pf-solo .pf-total { position: static; justify-content: space-between; gap: 12px; }
-  .pf-sum { flex: 1; }
+  .pf-banner { grid-template-columns: 78px minmax(0, 1fr); }
+  .pf-block { min-height: 132px; }
+  .pf-block .lf { --ls: 54px !important; }
+  .pf-hit { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 14px 14px 14px 16px; }
+  .pf-total { justify-content: space-between; }
+  .pf-facts { display: grid; }
+  .pf-fact { padding: 0; border-left: 0; }
+  .pf-sum { grid-template-columns: auto auto; justify-content: start; align-items: baseline; justify-items: start; column-gap: 9px; text-align: left; min-width: 0; }
+  .pf-sum small { grid-column: 1 / -1; }
+  .pf-sum b { font-size: 25px; }
 }
 
 /* the donors: one card each, with a round badge of initials and its rank, the amount and share at the right, then the bar, what is known about them, and the register facts in one strip */
 .pf-donors { list-style: none; margin: 0; padding: 16px 20px 20px; display: grid; gap: 12px; background: color-mix(in srgb, var(--c) 6%, var(--c-paper-sunk, #eef1f6)); border-top: 1px solid color-mix(in srgb, var(--c) 22%, var(--c-hairline)); max-height: min(calc(72vh / var(--ui-zoom, 1)), 620px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
-.pf-donor { display: block; overflow: hidden; border: 1px solid color-mix(in srgb, var(--c) 20%, var(--c-hairline)); border-radius: 16px; background: var(--c-paper-card); box-shadow: 0 1px 2px rgba(10, 20, 36, 0.05); }
+.pf-donor { content-visibility: auto; contain-intrinsic-size: auto 330px; display: block; overflow: hidden; border: 1px solid color-mix(in srgb, var(--c) 20%, var(--c-hairline)); border-radius: 16px; background: var(--c-paper-card); box-shadow: 0 1px 2px rgba(10, 20, 36, 0.05); }
 .pf-d-head { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 18px; background: linear-gradient(100deg, color-mix(in srgb, var(--c) 14%, var(--c-paper-card)), color-mix(in srgb, var(--c) 4%, var(--c-paper-card))); border-bottom: 1px solid color-mix(in srgb, var(--c) 18%, var(--c-hairline)); }
 .pf-d-top { display: flex; align-items: center; justify-content: space-between; gap: 6px 18px; min-width: 0; }
 .pf-d-who { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }

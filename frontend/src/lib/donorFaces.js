@@ -49,6 +49,33 @@ const ORGANISATIONS = [
   [/^(the )?house of (commons|lords)\b|ty'?r cyffredin/i, logo("public-funds.svg")],
   [/^faith in public/i, logo("faithinpublic")],
   [/^conservative friends of israel/i, logo("cfi")],
+  // unions
+  [/^public and commercial services union/i, logo("pcs")],
+  [/^(national union of )?rail,? maritime (and|&) transport|^rmt\b/i, logo("rmt")],
+  [/^bakers,? food (and|&) allied workers/i, logo("bfawu")],
+  [/^national union of journalists/i, logo("nuj")],
+  [/^(the )?prison officers'? association/i, logo("poa")],
+  [/^social workers union/i, logo("swu")],
+  // sport and the arts
+  [/^(the )?(f\.?a\.? )?premier league/i, logo("premier-league")],
+  [/^(the )?jockey club/i, logo("jockey-club")],
+  [/^(the )?professional darts corporation/i, logo("pdc", "Logo: Wikimedia Commons, CC BY-SA 4.0")],
+  [/^tottenham hotspur/i, logo("tottenham")],
+  [/^manchester united/i, logo("man-utd")],
+  [/^glastonbury festival/i, logo("glastonbury")],
+  // companies
+  [/^persimmon\b/i, logo("persimmon")],
+  [/^ecotricity/i, logo("ecotricity")],
+  [/^randox\b/i, logo("randox")],
+  [/^jaguar land rover/i, logo("jlr")],
+  [/^tratos\b/i, logo("tratos")],
+  [/^excool\b/i, logo("excool")],
+  [/^aviramp\b/i, logo("aviramp")],
+  [/^agratas\b/i, logo("agratas")],
+  [/^attestor\b/i, logo("attestor")],
+  [/^signum global/i, logo("signum")],
+  [/^airbus\b/i, { kind: "logo", src: "/logos/airbus-com.png" }],
+  [/^(national westminster|natwest)\b/i, { kind: "logo", src: "/logos/natwestgroup-com.png" }],
 ];
 
 // A government, an embassy or a ministry: its country's flag.
