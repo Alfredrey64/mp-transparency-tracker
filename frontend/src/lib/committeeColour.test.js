@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { committeeColour } from "./committeeColour";
+import { committeeColour, committeesBySubject } from "./committeeColour";
 
 describe("committeeColour", () => {
   it("gives a committee the colour of its subject", () => {
@@ -18,4 +18,15 @@ describe("committeeColour", () => {
     expect(committeeColour("Liaison Committee")).toBe("#5B6784");
     expect(committeeColour(undefined)).toBe("#5B6784");
   });
+});
+
+it("puts every committee in exactly one subject group", () => {
+  const list = [{ name: "Treasury Committee" }, { name: "Petitions Committee" }, { name: "Defence Committee" }, { name: "Health and Social Care Committee" }];
+  const groups = committeesBySubject(list);
+  expect(groups.flatMap((g) => g.items)).toHaveLength(list.length);
+  expect(groups.map((g) => g.label)).toEqual(["Money and business", "Health and public services", "Defence and foreign affairs", "Other committees"]);
+});
+
+it("files the Built Environment Committee with housing, not with the environment", () => {
+  expect(committeeColour("Built Environment Committee")).toBe(committeeColour("Housing, Communities and Local Government Committee"));
 });

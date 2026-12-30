@@ -10,7 +10,7 @@ import { IconCivilService, IconCourt, IconAudit, IconAid, IconSignal, IconWheat,
 const BY_WORD = [
   [/built environment|planning/i, (size) => <IconPlanning size={size} />],
   [/housing|communities|local government/i, (size) => <IconHouse size={size} />],
-  [/treasury|financial|economic affairs|estimate/i, (size) => <IconCoin size={size} />],
+  [/treasury|financ|economic affairs|estimate/i, (size) => <IconCoin size={size} />],
   [/public accounts/i, (size) => <IconLedger size={size} />],
   [/health|autism/i, (size) => <IconHealth size={size} />],
   [/education|numeracy|social mobility/i, (size) => <IconMortarboard size={size} />],

@@ -5,7 +5,7 @@ import { SUBJECT_COLOUR as C } from "./subjectColours.js";
 const COLOUR_BY_WORD = [
   [/treasury|financial|finance bill|economic affairs|estimate|public accounts|audit committee|business|industry|trade/i, C.economy],
   [/health|autism|vaccin|public services/i, C.health],
-  [/environment|climate|energy|food and rural|farming|agriculture/i, C.environment],
+  [/(?<!built )environment|climate|energy|food and rural|farming|agriculture/i, C.environment],
   [/transport|housing|communities|local government|built environment|planning/i, C.transport],
   [/defence|national security|arms export|foreign|international|european/i, C.defence],
   [/justice|home affairs|human rights|domestic abuse|constitution|public administration|standards|privileges/i, C.justice],
@@ -15,4 +15,15 @@ const COLOUR_BY_WORD = [
 
 export function committeeColour(name) {
   return COLOUR_BY_WORD.find(([re]) => re.test(name ?? ""))?.[1] ?? C.other;
+}
+
+// The same groups, with the words used to head them where committees are listed by subject.
+const SUBJECTS = [
+  ["economy", "Money and business"], ["health", "Health and public services"], ["environment", "Environment, energy and farming"], ["transport", "Transport, housing and communities"],
+  ["defence", "Defence and foreign affairs"], ["justice", "Justice and home affairs"], ["learning", "Education, work, culture and technology"], ["nations", "Scotland, Wales and Northern Ireland"],
+  ["other", "Other committees"],
+];
+
+export function committeesBySubject(committees) {
+  return SUBJECTS.map(([key, label]) => ({ key, label, colour: C[key], items: committees.filter((c) => committeeColour(c.name) === C[key]) })).filter((g) => g.items.length);
 }

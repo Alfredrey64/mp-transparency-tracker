@@ -442,7 +442,6 @@ main [style*="text-overflow: ellipsis"]:not(.keep-line), .dn-who b, .dn-row span
 @keyframes cm-seg { from { stroke-dasharray: 0 var(--C); } }
 @keyframes cm-bar { from { transform: scaleX(0); } }
 @keyframes cm-card { from { opacity: 0; transform: translateY(10px); } }
-@keyframes cm-dot { from { opacity: 0; transform: scale(0.2); } }
 
 /* The most and least deprived lists sit side by side when there is room. */
 .dep-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 32px; }

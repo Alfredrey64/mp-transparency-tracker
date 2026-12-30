@@ -8,6 +8,7 @@ import { counted, partyColour, stripHtml, formatDate } from "../lib/format";
 import { isScrolling } from "../lib/scrollState";
 import { IconCommittee } from "./icons";
 import { CommitteeIcon } from "./committeeIcon";
+import { committeeColour, committeesBySubject } from "../lib/committeeColour";
 import CountUp from "./CountUp";
 import Loading from "./Loading";
 import { fetchAllRows } from "../lib/supabasePagination";
@@ -91,37 +92,21 @@ function InquiryRow({ inquiry }) {
   );
 }
 
-// The committee as a row of seats: one dot for every member, in their party's colour (the chair ringed), grouped by party, with the biggest parties named underneath so
-// the colours need no legend. The dots pop in one after another; the colours are the same as everywhere else on the site.
-function Membership({ members }) {
-  const info = useMemo(() => {
+// Who holds the places, as one bar split by party. The names and counts are read out to a screen reader and shown on hover; opening the committee lists every member.
+function PartyBar({ members }) {
+  const parties = useMemo(() => {
     const groups = new Map();
     for (const m of members ?? []) {
       const key = m.party || "Other";
       if (!groups.has(key)) groups.set(key, { name: key, count: 0, color: partyColour(m.party_colour, COLORS.inkSoft) });
       groups.get(key).count += 1;
     }
-    const parties = [...groups.values()].sort((x, y) => y.count - x.count || x.name.localeCompare(y.name));
-    const order = new Map(parties.map((p, i) => [p.name, i]));
-    const people = [...(members ?? [])]
-      .sort((x, y) => (order.get(x.party || "Other") ?? 0) - (order.get(y.party || "Other") ?? 0))
-      .map((m) => ({ color: partyColour(m.party_colour, COLORS.inkSoft), chair: m.is_chair, label: `${m.name}${m.party ? `, ${m.party}` : ""}${m.is_chair ? " (Chair)" : ""}` }));
-    return { parties, people };
+    return [...groups.values()].sort((x, y) => y.count - x.count || x.name.localeCompare(y.name));
   }, [members]);
-  const n = info.people.length;
-  if (!n) return null;
-  const shown = info.parties.slice(0, 3);
-  const others = info.parties.slice(3).reduce((t, p) => t + p.count, 0);
+  if (!parties.length) return <span className="cm-bar2" data-empty="1" aria-hidden="true" />;
   return (
-    <span className="cm-mem">
-      <span className="cm-mem-n"><b>{n}</b> {n === 1 ? "member" : "members"}</span>
-      <span className="cm-seats" role="img" aria-label={`${counted(n, "member")} by party: ${info.parties.map((p) => `${p.name} ${p.count}`).join(", ")}`}>
-        {info.people.map((p, i) => <i key={i} className="cm-dot cm-seat" data-chair={p.chair ? "1" : "0"} style={{ "--d": i, background: p.color }} title={p.label} />)}
-      </span>
-      <span className="cm-parties" aria-hidden="true">
-        {shown.map((p) => <span key={p.name}><i style={{ background: p.color }} />{p.name} <b>{p.count}</b></span>)}
-        {others > 0 && <span className="cm-parties-more">+{others} more</span>}
-      </span>
+    <span className="cm-bar2" role="img" aria-label={`By party: ${parties.map((p) => `${p.name} ${p.count}`).join(", ")}`}>
+      {parties.map((p) => <i key={p.name} style={{ flexGrow: p.count, background: p.color }} title={`${p.name}: ${p.count}`} />)}
     </span>
   );
 }
@@ -231,8 +216,9 @@ function Panel({ title, note, children }) {
 // The details of the open committee: members and open inquiries. They open as a panel under the row the card is in, growing downward, so no card moves
 // sideways or changes size. The panel is drawn closed, opens on the next frame, and is taken away again once it has closed.
 function CommitteeDetails({ committee, open, onGone }) {
-  const houseColor = HOUSE_COLOR[committee.house] ?? COLORS.inkSoft;
-  const purpose = stripHtml(committee.purpose);
+  const colour = committeeColour(committee.name);
+  // Parliament's own description often ends with its social media links and newsletter, which are not about the committee.
+  const purpose = stripHtml(committee.purpose)?.split(/\s*(?:Follow (?:us|the Committee) on|Follow @|You can follow|Subscribe to the)\b/i)[0].trim();
   const n = committee.members?.length ?? 0;
   const q = committee.inquiries?.length ?? 0;
   const [mounted, setMounted] = useState(false);
@@ -250,19 +236,19 @@ function CommitteeDetails({ committee, open, onGone }) {
   return (
     <div id={`cm-detail-${committee.id}`} className="cm-detail" data-open={shown ? "true" : "false"} inert={!shown} role="region" aria-label={`${committee.name}: members and inquiries`}>
       <div className="cm-detail-in">
-        <div style={{ border: `1px solid ${houseColor}`, borderRadius: 16, background: `color-mix(in srgb, ${houseColor} 5%, ${COLORS.paperCard})`, boxShadow: `var(--shadow-1), inset 0 4px 0 ${houseColor}`, padding: "20px 20px 18px" }}>
+        <div style={{ border: `1px solid ${colour}`, borderRadius: 16, background: `color-mix(in srgb, ${colour} 5%, ${COLORS.paperCard})`, boxShadow: `var(--shadow-1), inset 0 4px 0 ${colour}`, padding: "20px 20px 18px" }}>
           <div style={{ fontFamily: FONT_DISPLAY, fontSize: 17, fontWeight: 800, color: COLORS.ink, marginBottom: 14, lineHeight: 1.25 }}>{committee.name}</div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", gap: "16px 28px" }}>
           <div style={{ minWidth: 0 }}>
             {purpose && <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.ink, lineHeight: 1.6, marginBottom: 14 }}>{purpose}</div>}
-            <div style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 11, color: COLORS.inkSoft, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 8 }}>Members ({n})</div>
+            <div style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 13.5, color: COLORS.ink, marginBottom: 8 }}>Members ({n})</div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
               {(committee.members ?? []).map((m, i) => <MemberChip key={i} member={m} showHouse={committee.house === "Joint"} mpIds={mpIds} />)}
             </div>
           </div>
           {q > 0 && (
             <div style={{ minWidth: 0 }}>
-              <div style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 11, color: COLORS.inkSoft, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 4 }}>Open inquiries</div>
+              <div style={{ fontFamily: FONT_BODY, fontWeight: 700, fontSize: 13.5, color: COLORS.ink, marginBottom: 4 }}>Open inquiries</div>
               {committee.inquiries.map((inq, i) => <InquiryRow key={i} inquiry={inq} />)}
             </div>
           )}
@@ -274,35 +260,43 @@ function CommitteeDetails({ committee, open, onGone }) {
 }
 
 function CommitteeCard({ committee, open, onToggle, index = 0 }) {
-  const color = partyColour(committee.chair_party_colour, COLORS.accent);
+  const chair = committee.members?.find((m) => m.is_chair);
   const houseColor = HOUSE_COLOR[committee.house] ?? COLORS.inkSoft;
+  const n = committee.members?.length ?? 0;
   const q = committee.inquiries?.length ?? 0;
+  const pmid = chair?.parliament_member_id;
 
   return (
-    <div className="cm-card" data-open={open ? "1" : "0"} style={{ "--i": index, "--hc": houseColor, "--hs": solid(houseColor) }}>
+    <div className="cm-card" data-open={open ? "1" : "0"} style={{ "--i": index, "--hc": committeeColour(committee.name), "--house": solid(houseColor) }}>
       <button onClick={onToggle} aria-expanded={open} aria-controls={`cm-detail-${committee.id}`} className="cm-card-btn">
-        <span className="cm-band">
-          <span className="cm-house"><i aria-hidden="true" />{committee.house}</span>
-          {q > 0 && <span className="cm-inq">{q} open {q === 1 ? "inquiry" : "inquiries"}</span>}
-        </span>
         <span className="cm-head">
-          <span className="cm-ico" aria-hidden="true"><CommitteeIcon name={committee.name} /></span>
-          <span title={committee.name} className="cm-name">{committee.name}</span>
-        </span>
-        <span className="cm-chair">
-          {committee.chair_name && <i aria-hidden="true" className="cm-chair-dot" style={{ background: color }} />}
-          <span className="cm-chair-text">
-            {committee.chair_name ? <>Chair<strong>{committee.chair_name}</strong></> : "Chair not currently listed"}
+          <span className="cm-ico" aria-hidden="true"><CommitteeIcon name={committee.name} size={28} /></span>
+          <span className="cm-title">
+            <span className="cm-name">{committee.name}</span>
+            <span className="cm-house"><i aria-hidden="true" />{committee.house}</span>
           </span>
         </span>
-        <Membership members={committee.members} />
-        <span className="cm-more">{open ? "Hide details ▴" : "Show members and inquiries ▾"}</span>
+        <span className="cm-chair">
+          {committee.chair_name ? (
+            <>
+              <Portrait name={committee.chair_name} photo={pmid ? `https://members-api.parliament.uk/api/Members/${pmid}/Thumbnail` : null} colour={partyColour(committee.chair_party_colour, COLORS.inkSoft)} size={38} className="cm-face" />
+              <span className="cm-chair-text"><small>Chair</small><strong>{committee.chair_name}</strong></span>
+            </>
+          ) : <span className="cm-chair-text"><small>Chair</small><strong>Not currently listed</strong></span>}
+        </span>
+        <PartyBar members={committee.members} />
+        <span className="cm-foot">
+          <span>{n > 0 ? counted(n, "member") : "No members listed"}</span>
+          {q > 0 && <span className="cm-inq">{q} open {q === 1 ? "inquiry" : "inquiries"}</span>}
+          <svg className="cm-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </span>
       </button>
     </div>
   );
 }
 
 const SORTS = [
+  { id: "subject", label: "Subject", fn: (a, b) => a.name.localeCompare(b.name) },
   { id: "name", label: "A to Z", fn: (a, b) => a.name.localeCompare(b.name) },
   { id: "members", label: "Most members", fn: (a, b) => (b.members?.length ?? 0) - (a.members?.length ?? 0) || a.name.localeCompare(b.name) },
   { id: "inquiries", label: "Most open inquiries", fn: (a, b) => (b.inquiries?.length ?? 0) - (a.inquiries?.length ?? 0) || a.name.localeCompare(b.name) },
@@ -313,22 +307,24 @@ export default function Committees() {
   const [committees, setCommittees] = useState(null);
   const [failed, setFailed] = useState(false);
   const [houseFilter, setHouseFilter] = useState("All");
-  const [sortId, setSortId] = useState("name");
+  const [sortId, setSortId] = useState("subject");
   const [query, setQuery] = useState("");
   const [openId, setOpenId] = useState(null);
   // The committees whose details panel is on the page: the open one, and one that is still closing.
   const [panelIds, setPanelIds] = useState([]);
   const gridRef = useRef(null);
+  const listRef = useRef(null);
   const [columns, setColumns] = useState(1);
   useEffect(() => {
-    const grid = gridRef.current;
+    const grid = listRef.current?.querySelector(".cm-grid");
+    gridRef.current = grid;
     if (!grid || typeof ResizeObserver === "undefined") return undefined;
     const measure = () => setColumns(Math.max(1, getComputedStyle(grid).gridTemplateColumns.split(" ").filter(Boolean).length));
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(grid);
     return () => ro.disconnect();
-  }, [committees]);
+  }, [committees, sortId, houseFilter, query]);
   const toggleCommittee = (id) => {
     if (openId === id) { setOpenId(null); return; }
     setPanelIds((ids) => (ids.includes(id) ? ids : [...ids, id]));
@@ -459,19 +455,26 @@ export default function Committees() {
           </div>
 
           {filtered.length === 0 && <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft }}>No committee matches that.</div>}
-          <div ref={gridRef} data-no-balance="" className="cm-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 340px), 1fr))", gap: 14, alignItems: "stretch" }}>
-            {filtered.flatMap((c, i) => {
-              const out = [<CommitteeCard key={c.id} index={i} committee={c} open={openId === c.id} onToggle={() => toggleCommittee(c.id)} />];
-              // A committee's details sit under the last card of the row it is in.
-              const rowEnd = (at) => Math.min(filtered.length - 1, (Math.floor(at / columns) + 1) * columns - 1);
-              filtered.forEach((d, at) => {
-                if (rowEnd(at) === i && at <= i && panelIds.includes(d.id)) out.push(<CommitteeDetails key={`detail-${d.id}`} committee={d} open={openId === d.id} onGone={() => dropPanel(d.id)} />);
-              });
-              return out;
-            })}
+          <div ref={listRef} className="cm-list">
+            {(sortId === "subject" ? committeesBySubject(filtered) : [{ key: "all", items: filtered }]).map((group) => (
+              <section key={group.key} style={{ "--hc": group.colour }}>
+                {group.label && <h2 className="cm-group"><i aria-hidden="true" />{group.label}<span>{counted(group.items.length, "committee")}</span></h2>}
+                <div data-no-balance="" className="cm-grid">
+                  {group.items.flatMap((c, i) => {
+                    const out = [<CommitteeCard key={c.id} index={i} committee={c} open={openId === c.id} onToggle={() => toggleCommittee(c.id)} />];
+                    // A committee's details sit under the last card of the row it is in.
+                    const rowEnd = (at) => Math.min(group.items.length - 1, (Math.floor(at / columns) + 1) * columns - 1);
+                    group.items.forEach((d, at) => {
+                      if (rowEnd(at) === i && at <= i && panelIds.includes(d.id)) out.push(<CommitteeDetails key={`detail-${d.id}`} committee={d} open={openId === d.id} onGone={() => dropPanel(d.id)} />);
+                    });
+                    return out;
+                  })}
+                </div>
+              </section>
+            ))}
           </div>
           <p style={{ fontFamily: FONT_BODY, fontSize: 12, color: COLORS.inkSoft, marginTop: 18, lineHeight: 1.55 }}>
-            Each dot is one member, in their party's colour; a ringed dot is the chair. {phone ? "Open a committee to see who is on it." : "Hover a dot for the name."}
+            The coloured bar on each committee shows which parties hold its places. {phone ? "Open a committee to see who is on it." : "Press a committee to see who is on it."}
           </p>
         </>
       )}
