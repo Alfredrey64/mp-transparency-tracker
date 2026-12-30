@@ -1,45 +1,38 @@
-/** @jsxImportSource react */
-import { glanceGroups } from "../lib/careerGlance";
+import { glanceDials } from "../lib/careerGlance";
 import { useGo } from "./story/useGo";
 import AnimatedValue from "./story/AnimatedValue";
-import { IconLords, IconGroup, IconBallot, IconCabinet, IconMeeting, IconCommittee, IconSplit } from "./icons";
 import "../career.css";
 
-// The "at a glance" panel on the Career tab: the career's headline figures as coloured tiles in three groups. Each tile has an icon, a number that counts up and, for lengths of
-// time, a bar showing what share of the whole career it was. They rise in one after another when the panel scrolls into view.
-const ICONS = { lords: IconLords, commons: IconGroup, ballot: IconBallot, cabinet: IconCabinet, meeting: IconMeeting, committee: IconCommittee, split: IconSplit };
-
-export default function CareerGlance({ summary, now }) {
+// The "Career so far" panel on the Career tab: who they have sat for, then the headline figures as a row of rings that draw themselves as the panel comes into view.
+// `lede` is the sentences the figures cannot say (the seats, and any time in the Lords), `party` the party they are in now, and `foot` the line that places them among other MPs.
+export default function CareerGlance({ summary, now, lede = [], party, foot }) {
   const [ref, go] = useGo(0.15);
-  const groups = glanceGroups(summary, now);
-  let n = 0;
+  const dials = glanceDials(summary, now, party);
   return (
-    <section ref={ref} className="cg" data-go={go} aria-label="The career at a glance">
-      {groups.map((g) => (
-        <div key={g.title} className="cg-group">
-          <h3>{g.title}</h3>
-          <ul style={{ "--cols": g.tiles.length }}>
-            {g.tiles.map((t) => {
-              const Icon = ICONS[t.icon];
-              const i = n++;
-              return (
-                <li key={t.key} className="cg-tile" data-empty={t.empty ? "1" : "0"} style={{ "--tc": t.colour, "--i": i }}>
-                  <span className="cg-ico" aria-hidden="true">{Icon && <Icon size={20} />}</span>
-                  <b className="cg-num"><AnimatedValue text={t.value} />{t.unit && <small>{t.unit}</small>}</b>
-                  <span className="cg-label">{t.label}</span>
-                  <span className="cg-note">{t.note}</span>
-                  {t.share !== null && (
-                    <span className="cg-share" role="img" aria-label={`${Math.round(t.share * 100)}% of the career`}>
-                      <i style={{ "--w": `${Math.max(3, Math.round(t.share * 100))}%` }} />
-                      <em>{Math.round(t.share * 100)}% of the career</em>
-                    </span>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))}
+    <section ref={ref} className="cg" data-go={go} aria-labelledby="cg-title">
+      <div className="cg-head">
+        <h2 id="cg-title">Career so far</h2>
+        {lede.map((line) => <p key={line}>{line}</p>)}
+      </div>
+      <ul className="cg-dials" style={{ "--n": dials.length }}>
+        {dials.map((d, i) => (
+          <li key={d.key} data-empty={d.empty ? "1" : "0"} style={{ "--tc": d.colour, "--i": i, "--len": Math.round(d.fill * 100) }}>
+            <span className="cg-ring">
+              <svg viewBox="0 0 80 80" aria-hidden="true">
+                <circle className="cg-track" cx="40" cy="40" r="34" />
+                {d.fill > 0 && <circle className="cg-arc" cx="40" cy="40" r="34" pathLength="100" />}
+              </svg>
+              <span>
+                <b><AnimatedValue text={d.value} /></b>
+                {d.unit && <small>{d.unit}</small>}
+              </span>
+            </span>
+            <span className="cg-label">{d.label}</span>
+            <span className="cg-note">{d.note}</span>
+          </li>
+        ))}
+      </ul>
+      {foot && <div className="cg-foot">{foot}</div>}
     </section>
   );
 }

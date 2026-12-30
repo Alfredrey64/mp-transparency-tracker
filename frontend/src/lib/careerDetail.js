@@ -9,6 +9,7 @@ const SETS = {
 };
 const DIRS = { commons: "careerDetail", lords: "lordsCareerDetail" };
 const loaded = new Map();
+const arrived = new Map();
 
 export function shardFor(memberId) {
   return String(Number(memberId) % SHARDS).padStart(2, "0");
@@ -16,7 +17,10 @@ export function shardFor(memberId) {
 
 function loadShard(key, load) {
   if (!loaded.has(key)) {
-    loaded.set(key, load().catch((err) => {
+    loaded.set(key, load().then((shard) => {
+      arrived.set(key, shard);
+      return shard;
+    }).catch((err) => {
       loaded.delete(key);
       throw err;
     }));
@@ -29,6 +33,12 @@ export function loadCareerDetail(memberId, house = "commons") {
   const load = SETS[house]?.[key];
   if (!load) return Promise.resolve(null);
   return loadShard(key, load).then((shard) => shard[memberId] ?? null);
+}
+
+// The record if its file has already arrived (null if it has none for this member), and undefined if it has not.
+export function peekCareerDetail(memberId, house = "commons") {
+  const shard = arrived.get(`../data/${DIRS[house]}/${shardFor(memberId)}.json`);
+  return shard ? shard[memberId] ?? null : undefined;
 }
 
 // Every record for one House, as { [memberId]: detail }.

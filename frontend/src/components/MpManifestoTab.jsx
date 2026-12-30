@@ -1,7 +1,7 @@
 // The Manifesto tab on an MP's page: where a promise their party made has come to a Commons vote, how they voted, in plain words.
 import Mark from "./Mark";
 import { useState, useEffect, useMemo } from "react";
-import { supabase } from "../supabaseClient";
+import { loadManifestoData, peekManifestoData } from "../lib/manifestoData";
 import { COLORS, FONT_BODY, FONT_DISPLAY } from "../theme";
 import { categoriseBill, isGovernmentBill, matchBillForVote } from "../lib/bills";
 import { findManifesto } from "../data/partyManifestos";
@@ -13,7 +13,6 @@ import { GlossaryTerm } from "./GlossaryTerm";
 import { LoadFailedNote } from "./LoadFailedNote";
 import VoteItem from "./VoteItem";
 import Unfold from "./Unfold";
-import { stillListed } from "../lib/billStatus";
 import AiNote from "./AiNote";
 
 const card = { background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 12, padding: 16, fontFamily: FONT_BODY };
@@ -58,21 +57,17 @@ function Area({ section, party }) {
 }
 
 export function ManifestoTabContent({ politician }) {
-  const [votes, setVotes] = useState(null);
-  const [bills, setBills] = useState(null);
+  const [data, setData] = useState(() => peekManifestoData(politician.id));
   const [failed, setFailed] = useState(false);
+  const votes = data?.votes ?? null;
+  const bills = data?.bills ?? null;
 
   useEffect(() => {
-    async function load() {
-      const [{ data: v, error: ve }, { data: b, error: be }] = await Promise.all([
-        supabase.from("voting_records").select("division_id, title, date, voted_aye, voted_with_party_majority, aye_count, no_count, source_url").eq("politician_id", politician.id),
-        supabase.from("bills").select("short_title, long_title, sponsoring_department, current_stage"),
-      ]);
-      if (ve || be) { setFailed(true); return; }
-      setVotes(v ?? []);
-      setBills(stillListed(b));
-    }
-    load().catch(() => setFailed(true));
+    let off = false;
+    loadManifestoData(politician.id)
+      .then((next) => { if (!off) setData(next); })
+      .catch(() => { if (!off) setFailed(true); });
+    return () => { off = true; };
   }, [politician.id]);
 
   const manifesto = useMemo(() => findManifesto(politician.party), [politician.party]);

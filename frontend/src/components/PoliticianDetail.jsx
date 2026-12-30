@@ -1,14 +1,16 @@
 import FaceImg from "./FaceImg";
 import PartyChangeNote from "./PartyChangeNote";
 import { usePartyChange } from "../lib/usePartyChange";
-import { useState, useEffect, useMemo, lazy, Suspense } from "react";
+import { useState, useEffect, useMemo, useRef, lazy, Suspense } from "react";
 import PageGuide from "./PageGuide";
 import { DeclaredMeaning } from "./MpMeaning";
 import ShareButton from "./ShareButton";
 import { mpReportSpec } from "../lib/shareSpecs";
-import { loadCareerDetail } from "../lib/careerDetail";
+import { loadCareerDetail, peekCareerDetail } from "../lib/careerDetail";
+import { loadManifestoData, peekManifestoData } from "../lib/manifestoData";
+import { preloadable } from "../lib/preloadable";
 import { mpSpeaking } from "../lib/dataFiles";
-import { m as motion, AnimatePresence } from "motion/react";
+import { m as motion } from "motion/react";
 import { supabase } from "../supabaseClient";
 import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, readable } from "../theme";
 import { HeroBand } from "./shared";
@@ -18,7 +20,7 @@ import { withScrollPreserved } from "../lib/preserveScroll";
 
 // The Career tab pulls in a chart and a chunk of career data, so it loads
 // only when someone opens it.
-const CareerTab = lazy(() => import("./CareerTab"));
+const [CareerTab, loadCareerTab] = preloadable(() => import("./CareerTab"));
 const MinisterTripsBox = lazy(() => import("./MinisterTripsBox"));
 import MpSummary from "./MpSummary";
 import MpMoneyProfile from "./MpMoneyProfile";
@@ -94,7 +96,11 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
   const [interestsFailed, setInterestsFailed] = useState(false);
   const [gifts, setGifts] = useState(null);
   const [giftsFailed, setGiftsFailed] = useState(false);
+  // The pill moves the moment a tab is pressed (activeTab); what is under it changes when it is ready to be drawn whole (shownTab).
   const [activeTab, setActiveTab] = useState("all");
+  const [shownTab, setShownTab] = useState("all");
+  const [swapped, setSwapped] = useState(false);
+  const pressed = useRef("all");
   const [avatarErrored, setAvatarErrored] = useState(false);
   const [avatarLoaded, setAvatarLoaded] = useState(false);
   const [watched, setWatched] = useState(() => isWatched(politician.id));
@@ -142,14 +148,47 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
   const photoIn = !politician.thumbnail_url || avatarLoaded || avatarErrored;
   const ready = useReadyOnce(!loading && gifts !== null && committeeRows !== null && summaryReady && Boolean(benchmarks) && photoIn);
 
+  // Career and Manifesto read things of their own. They are fetched once the profile has settled (the second not on a connection set to save data), and again on the first
+  // sign of a press, so that either tab can be drawn whole.
+  const memberId = politician.parliament_member_id;
+  const needs = {
+    career: { have: () => loadCareerTab.done() && peekCareerDetail(memberId) !== undefined, fetch: () => Promise.all([loadCareerTab(), loadCareerDetail(memberId)]) },
+    manifesto: { have: () => Boolean(peekManifestoData(politician.id)), fetch: () => loadManifestoData(politician.id) },
+  };
+  const prepare = (key) => { needs[key]?.fetch().catch(() => {}); };
+  useEffect(() => {
+    if (!ready) return undefined;
+    const timer = window.setTimeout(() => {
+      Promise.all([loadCareerTab(), loadCareerDetail(memberId)]).catch(() => {});
+      if (!navigator.connection?.saveData) loadManifestoData(politician.id).catch(() => {});
+    }, 1200);
+    return () => window.clearTimeout(timer);
+  }, [ready, memberId, politician.id]);
+
+  // What is wanted is usually here, and the pill and the view change in one step. If it is still on its way the old view stays for up to 0.7 seconds rather than
+  // giving way to a "Loading" line and jumping again.
+  const pickTab = (key) => {
+    pressed.current = key;
+    const show = () => {
+      if (pressed.current !== key) return;
+      withScrollPreserved(() => { setActiveTab(key); setShownTab(key); setSwapped(true); });
+    };
+    if (!needs[key] || needs[key].have()) {
+      show();
+      return;
+    }
+    setActiveTab(key);
+    Promise.race([needs[key].fetch(), new Promise((done) => window.setTimeout(done, 700))]).then(show, show);
+  };
+
   const claims = politician.ipsa_expenses?.claims ?? [];
 
   const filteredInterests = useMemo(() => {
-    if (activeTab === "donations") return interests.filter((item) => item.value_amount != null);
-    if (activeTab === "roles") return stillCurrent(interests).filter((item) => ONGOING_ROLE_CATEGORIES.includes(item.category));
-    if (activeTab === "family") return currentFirst(interests.filter((item) => FAMILY_AND_PROPERTY.test(item.category ?? "")));
+    if (shownTab === "donations") return interests.filter((item) => item.value_amount != null);
+    if (shownTab === "roles") return stillCurrent(interests).filter((item) => ONGOING_ROLE_CATEGORIES.includes(item.category));
+    if (shownTab === "family") return currentFirst(interests.filter((item) => FAMILY_AND_PROPERTY.test(item.category ?? "")));
     return currentFirst(interests);
-  }, [interests, activeTab]);
+  }, [interests, shownTab]);
 
   const totalDeclaredValue = useMemo(() => totalOf(interests), [interests]);
 
@@ -280,7 +319,8 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
         <PageGuide viewKey="mp" style={{ marginTop: 20 }} />
 
         <ProfileGrid
-          leftFull={activeTab === "career"}
+          leftFull={shownTab === "career"}
+          view={shownTab}
           alignTo="FundingBySectorBox"
           left={(
             <>
@@ -291,7 +331,9 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
               {DETAIL_TABS.map((tab) => (
                 <button
                   key={tab.key}
-                  onClick={() => withScrollPreserved(() => setActiveTab(tab.key))}
+                  onClick={() => pickTab(tab.key)}
+                  onPointerEnter={() => prepare(tab.key)}
+                  onFocus={() => prepare(tab.key)}
                   style={{
                     position: "relative",
                     flexShrink: 0,
@@ -319,14 +361,14 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
               ))}
             </div>
 
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              {activeTab === "claims" ? (
+            <div key={shownTab} className="mp-panel" data-swap={swapped ? "1" : undefined}>
+              {shownTab === "claims" ? (
                 <ClaimsTabContent politician={politician} claims={claims} />
-              ) : activeTab === "gifts" ? (
+              ) : shownTab === "gifts" ? (
                 <GiftsTabContent gifts={gifts} failed={giftsFailed} />
-              ) : activeTab === "manifesto" ? (
+              ) : shownTab === "manifesto" ? (
                 <ManifestoTabContent politician={politician} />
-              ) : activeTab === "career" ? (
+              ) : shownTab === "career" ? (
                 <Suspense fallback={<div style={{ fontFamily: FONT_BODY, color: COLORS.inkSoft, padding: "20px 0" }}>Loading career…</div>}>
                   <CareerTab politician={politician} />
                 </Suspense>
@@ -340,28 +382,17 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
                     <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft, textAlign: "center", padding: "20px 0" }}>
                       {interests.length === 0
                         ? "No declared financial interests found for this MP."
-                        : `No entries in "${DETAIL_TABS.find((t) => t.key === activeTab)?.label}" for this MP.`}
+                        : `No entries in "${DETAIL_TABS.find((t) => t.key === shownTab)?.label}" for this MP.`}
                     </div>
                   )}
 
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeTab}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.15 }}
-                    >
                       <FoldList style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                      {filteredInterests.map((item, i) => {
+                      {filteredInterests.map((item) => {
                         const meta = categoryMeta(item.category);
                         return (
-                          <motion.div
+                          <div
                             key={item.id}
                             className="contrib glow"
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.35, delay: Math.min(i, 10) * 0.04, ease: [0.22, 1, 0.36, 1] }}
                             style={{ "--k": meta.color }}
                           >
                             <span aria-hidden="true" className="contrib-bar" />
@@ -393,12 +424,10 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
                             )}
                             {/* below the heading row and the full width of the card, so labelled rows have room */}
                             {item.detail && <RegisterLines lines={item.detail} />}
-                          </motion.div>
+                          </div>
                         );
                       })}
                       </FoldList>
-                    </motion.div>
-                  </AnimatePresence>
                 </>
               )}
             </div>

@@ -7,7 +7,8 @@ import WhatThisMeans, { Everyday } from "./WhatThisMeans";
 
 const gbp = (n) => `£${Math.round(n).toLocaleString("en-GB")}`;
 const pct = (n) => `${(Math.round(n * 10) / 10).toFixed(1).replace(/\.0$/, "")}%`;
-const yrs = (n) => `${Math.round(n)} year${Math.round(n) === 1 ? "" : "s"}`;
+// Whole years completed, as the banner and the career rings count them.
+const yrs = (n) => `${Math.floor(n)} year${Math.floor(n) === 1 ? "" : "s"}`;
 
 function useMine(politician, key) {
   const bench = useBenchmarks();

@@ -103,3 +103,9 @@ html[data-calm] .smap * { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .smap * { animation: none !important; } }
 /* The pin, share and star sit level with the middle of the words beside them. */
 .mp-band .mp-pill svg, .mp-band-actions button svg { display: block; flex: none; position: relative; top: -1px; }
+
+/* A change of tab on an MP's page: the new view is there in one step and fades in where it stands, with nothing sliding. */
+.mp-panel { display: flex; flex-direction: column; gap: 10px; }
+.mp-panel[data-swap="1"] { animation: mpPanel 0.26s ease-out backwards; }
+@keyframes mpPanel { from { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .mp-panel[data-swap="1"] { animation: none; } }

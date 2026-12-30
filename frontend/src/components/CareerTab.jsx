@@ -1,8 +1,8 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { YearsMeaning } from "./MpMeaning";
-import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, readable, TEXT_WIDTH } from "../theme";
-import { loadCareerDetail } from "../lib/careerDetail";
+import { COLORS, FONT_BODY, FONT_DISPLAY, numeric, readable } from "../theme";
+import { loadCareerDetail, peekCareerDetail } from "../lib/careerDetail";
 import {
   EVENT_KINDS, axisTicks, buildEvents, buildLanes, careerStory, chartRange, duration, monthYear, ms, partyColourByName, summarise,
 } from "../lib/careerTimeline";
@@ -25,6 +25,15 @@ const RolePopup = lazy(() => import("./RolePopup"));
 const LANE_COLOURS = { lords: "#9B4FE0", commons: "#1E4FB8", seat: "#1E4FB8", gov: "#1FA97C", opp: "#E8A33D", other: "#7B6CF0", committee: "#2F8FBF" };
 const ROW = 24;
 const LABEL_W = 104;
+
+// The party they are in now, and for how long without a break.
+function currentParty(detail, now) {
+  const spells = detail.p ?? [];
+  const name = spells[spells.length - 1]?.[0];
+  let i = spells.length - 1;
+  while (i > 0 && spells[i - 1][0] === name) i -= 1;
+  return name ? { name, colour: partyColourByName(name), years: (now - ms(spells[i][1])) / (365.25 * 24 * 3600 * 1000) } : {};
+}
 
 // Dark text on pale bars, white on dark ones.
 function textOn(hex) {
@@ -260,7 +269,11 @@ function Log({ events, now, onPick }) {
 export default function CareerTab({ politician, house = "commons" }) {
   // A peer's row id in the peers table is their Parliament member id.
   const memberId = house === "lords" ? politician.id : politician.parliament_member_id;
-  const [state, setState] = useState({ id: null, detail: null, failed: false });
+  // Fetched ahead by the profile as a rule, and then drawn straight away with no "Loading" line first.
+  const [state, setState] = useState(() => {
+    const ready = memberId == null ? undefined : peekCareerDetail(memberId, house);
+    return ready === undefined ? { id: null, detail: null, failed: false } : { id: memberId, detail: ready, failed: false };
+  });
   const [now] = useState(() => Date.now());
 
   useEffect(() => {
@@ -303,24 +316,17 @@ export default function CareerTab({ politician, house = "commons" }) {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-      {/* A peer's page goes straight to the chart: the figures and sentences of "Career so far" are shown for MPs only. */}
-      {house !== "lords" && (
-        <section>
-          <h2 style={{ fontFamily: FONT_DISPLAY, fontSize: 21, color: COLORS.ink, margin: "0 0 8px" }}>Career so far</h2>
-          {story.map((line) => (
-            <p key={line} style={{ fontFamily: FONT_BODY, fontSize: 14.5, lineHeight: 1.65, color: COLORS.ink, margin: "0 0 4px", maxWidth: TEXT_WIDTH }}>{line}</p>
-          ))}
-          {!hasAnything && <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft }}>Parliament's record holds no dated career entries for this MP.</p>}
-        </section>
-      )}
-      {house === "lords" && !hasAnything && <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft, margin: 0 }}>Parliament's record holds no dated career entries for this peer.</p>}
+      {!hasAnything && <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft, margin: 0 }}>Parliament's record holds no dated career entries for this {house === "lords" ? "peer" : "MP"}.</p>}
 
-      {hasAnything && summary && house !== "lords" && <CareerGlance summary={summary} now={now} />}
-
-      {hasAnything && house !== "lords" && summary?.firstElected && (
-        <div style={{ marginTop: -12 }}>
-          <YearsMeaning politician={politician} />
-        </div>
+      {/* A peer's page goes straight to the chart: the "Career so far" panel is for MPs only. Its figures say what the later sentences of the story did, so only the first ones are kept. */}
+      {hasAnything && summary && house !== "lords" && (
+        <CareerGlance
+          summary={summary} now={now} party={currentParty(detail, now)}
+          // The length of service is in the first ring, so the sentence stops before saying it again.
+          lede={story.slice(0, summary.lordsFrom && summary.firstElected ? 2 : 1).map((line) => line.replace(/, (about \d+ years|less than a year) in the Commons\.$/, "."))}
+          // The comparison counts from the first election, breaks and all, so it is left out for anyone who has had a break: it would contradict the ring.
+          foot={summary.firstElected && (now - Date.parse(summary.firstElected)) / (365.25 * 24 * 3600 * 1000) - summary.yearsInCommons < 1 ? <YearsMeaning politician={politician} /> : null}
+        />
       )}
 
       {hasAnything && (
