@@ -2,7 +2,7 @@
 // applied to every outlet alike: words that carry a judgement or a feeling ("fury", "gift"), and different words for one thing ("strike", "bombing"). It does not say what
 // an outlet meant. Pure and tested.
 import { STANCE } from "./newsStance";
-import { devicesIn } from "./headlineDevices";
+import { devicesIn, quoted } from "./headlineDevices";
 
 // the small words every sentence has, which say nothing about how a story is told
 const SMALL = new Set("a an and are as at be been but by can could did do does for from had has have he her his how i if in into is it its just may might more most no not of off on one or our out over own say said says she so than that the their them then there these they this to up us was we were what when where which while who why will with would you your after about amid again all also any back before being both down during each few first get gets got last make makes new now only other same some still such too two under until very against cannot cant can’t wont won’t live latest".split(" "));
@@ -30,7 +30,7 @@ export const FAMILIES = [
 ].map(([about, words]) => ({ about, keys: new Set(words.split(" ").map(keyOf)) }));
 
 // Words that carry a judgement or a feeling, whoever uses them.
-const LOADED = new Set(("slam slams slammed blast blasts blasted fury furious outrage outraged chaos chaotic crisis betray betrayal betrayed surrender surrendered humiliation humiliating humiliated bombshell shock shocking shocked storm row backlash snub snubbed meltdown mocked savage savaged axed slashed soar soared soaring surge surged plunge plunged crackdown loophole scandal disaster disastrous fiasco shame shameful madness panic fears threat threatens brutal thugs flood swamped invasion grab blitz gift lets rips ripped vile sick insane ludicrous farce shambles shambolic mayhem turmoil bloodbath nightmare horror sparks erupts explodes reckless disgrace disgraceful sneak sneaky caves caved ditched dumps desperate dire apocalypse fails failing failed rage raging heartless cruel callous bonkers whopping staggering secret secretly u-turn climbdown illegal revolt exodus weak branded nonsense rubbishes lottery "
+const LOADED = new Set(("slam slams slammed blast blasts blasted fury furious outrage outraged chaos chaotic crisis betray betrayal betrayed surrender surrendered humiliation humiliating humiliated bombshell shock shocking shocked storm row backlash snub snubbed meltdown mocked savage savaged axed slashed soar soared soaring surge surged plunge plunged crackdown loophole scandal disaster disastrous fiasco shame shameful madness panic fears threat threatens brutal thugs flood swamped invasion grab blitz gift lets rips ripped vile sick insane ludicrous farce shambles shambolic mayhem turmoil bloodbath nightmare horror sparks erupts explodes reckless disgrace disgraceful sneak sneaky caves caved ditched dumps desperate dire apocalypse fails failing failed rage raging heartless cruel callous bonkers whopping staggering secret secretly u-turn climbdown runaway revolt exodus weak branded nonsense rubbishes lottery "
   + "fuming hammered savaging sensational stunning astonishing outrageous disgusting sickening horrific horrifying terrifying alarming grim bleak hypocrisy hypocrite liar lies lying cover-up scam sham stitch-up rip-off fleeced giveaway bonanza freebie splurge squander squandered flop squirm scramble scrambles begs bows kowtow sell-out traitor menace plague scourge witch-hunt purge gagging silenced muzzle coward cowardly spineless smear sleaze cronyism stinks shameless withering astronomical farcical").split(" ").map(keyOf));
 
 const familyOf = (key) => FAMILIES.findIndex((f) => f.keys.has(key));
@@ -67,6 +67,14 @@ export function sameEvent(stories) {
     }
     return { ...story, items: story.items.filter((i) => core.includes(i)) };
   }).filter((s) => s.items.length >= 2);
+}
+
+// How strongly a headline is worded, counted from what was found in it. It says nothing about whether the story is true or what was meant.
+export const TONES = ["Plainly worded", "Some colour", "Strongly worded"];
+const STRONG = new Set(["fight", "picture", "shout", "label"]);
+export function toneOf(ownWords, devices) {
+  const points = ownWords.length * 2 + devices.reduce((n, d) => n + (STRONG.has(d.key) ? 2 : 1), 0);
+  return points === 0 ? 0 : points <= 2 ? 1 : 2;
 }
 
 // `items` are one story's headlines, one from each outlet. Returns the words most of them share, the places where they used different words for one thing, and each
@@ -115,15 +123,21 @@ export function compareWords(items) {
       // a question mark on its own needs no highlight; its chip says it
       const ranges = devices.flatMap((d) => (d.key === "question" ? [] : d.ranges));
       let from = 0;
+      // a loaded word inside quotation marks is someone else's, which the outlet chose to repeat
+      const spoken = quoted(item.title);
+      const heard = new Set();
       const parts = item.title.split(/(\s+)/).filter(Boolean).map((text) => {
         const start = from;
         from += text.length;
         if (/^\s+$/.test(text)) return { text, kind: null };
         const own = kind(keyOf(text));
+        const inQuotes = own === "loaded" && spoken.some(([a, b]) => start < b && from > a);
+        if (inQuotes) heard.add(clean(text).toLowerCase());
         const flagged = ranges.some(([a, b]) => start < b && from > a);
         return { text, kind: own === "loaded" || own === "swap" ? own : flagged ? "device" : own };
       });
-      return { ...item, parts, devices, loaded: [...new Set(parts.filter((p) => p.kind === "loaded").map((p) => clean(p.text).toLowerCase()))] };
+      const loaded = [...new Set(parts.filter((p) => p.kind === "loaded").map((p) => clean(p.text).toLowerCase()))];
+      return { ...item, parts, devices, loaded, ownWords: loaded.filter((word) => !heard.has(word)), quotedWords: [...heard], tone: toneOf(loaded.filter((word) => !heard.has(word)), devices) };
     }),
   };
 }
@@ -132,7 +146,7 @@ export function compareWords(items) {
 export function choiceScore(items) {
   const { swaps, items: read } = compareWords(items);
   const uses = new Map();
-  const chosen = read.map((i) => [...new Set([...i.loaded, ...i.devices.filter((d) => d.key === "fight" || d.key === "label").flatMap((d) => d.found)])]);
+  const chosen = read.map((i) => [...new Set([...i.loaded, ...i.devices.filter((d) => d.key === "fight" || d.key === "label" || d.key === "disputed").flatMap((d) => d.found)])]);
   for (const words of chosen) for (const w of words) uses.set(w, (uses.get(w) ?? 0) + 1);
   return swaps.length * 2 + chosen.filter((words) => words.some((w) => uses.get(w) < read.length)).length;
 }

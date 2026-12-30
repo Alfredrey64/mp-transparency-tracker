@@ -46,9 +46,19 @@ export default function DarkFlow() {
         <p className="dk-head" data-col="3"><i>3</i>{real ? "What the public was told" : "The party declares it"}</p>
 
         <ul className="dk-givers">
-          {(real ? [["The original source", "Never disclosed"]] : [["Donor A", "Not named"], ["Donor B", "Not named"], ["Donor C", "Not named"]]).map(([who, note], k) => (
-            <li key={who} style={{ "--c": real ? "#8C3B52" : COLOURS[k] }}>
-              <span className="dk-face"><Person unknown={real} /></span>
+          {real ? (
+            // the file there would be on whoever paid, with every line of it blacked out
+            <li className="dk-secret">
+              <span className="dk-mystery" aria-hidden="true"><Person unknown /></span>
+              <b>The original source</b>
+              <span className="dk-file" aria-hidden="true">
+                {["Name", "Based in", "Gave how much"].map((field, k) => <span key={field}><span>{field}</span><i style={{ "--k": k }} /></span>)}
+              </span>
+              <em><EyeOff />Never disclosed</em>
+            </li>
+          ) : [["Donor A", "Not named"], ["Donor B", "Not named"], ["Donor C", "Not named"]].map(([who, note], k) => (
+            <li key={who} style={{ "--c": COLOURS[k] }}>
+              <span className="dk-face"><Person /></span>
               <span><b>{who}</b><em><EyeOff />{note}</em></span>
             </li>
           ))}

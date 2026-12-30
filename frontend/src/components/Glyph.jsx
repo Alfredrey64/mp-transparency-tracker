@@ -3,7 +3,7 @@ import { GLYPHS } from "../lib/glyphs";
 const GAP = 1.4;
 // Letters with a heavy upright on the left look left of centre even when their edges are exactly centred, so each is moved right by about the amount its weight sits left of the middle
 // (measured from the shapes, in the same units as the 10-unit capital height).
-const NUDGE = { A: 0.3, B: 0.5, C: 0.45, D: 0.45, E: 0.6, "£": 0.5 };
+const NUDGE = { A: 0.3, B: 0.5, C: 0.45, D: 0.75, E: 0.6, "£": 0.5 };
 
 // A letter or number for a circle badge, drawn from the site's own font as a shape centred on its ink, so it sits dead centre in every browser.
 // The badge around it centres the shape (display: grid; place-items: center); the badge's font size sets the height of the capitals.

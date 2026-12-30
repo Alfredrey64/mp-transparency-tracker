@@ -81,9 +81,9 @@ export default function MoneyFlow({ model = PUBLIC }) {
       <div className="mfl-units" role="group" aria-label="Show the amounts as">
         {model.units.map(([key, label]) => <button key={key} type="button" aria-pressed={unit === key} onClick={() => setUnit(key)}>{label}</button>)}
       </div>
-      <div className="mfl-totals">
-        <span>In: {amount(total)}</span>
-        <span>Out: {amount(total)}</span>
+      <div className="mfl-totals" data-cols={narrow ? undefined : "1"} style={{ "--lw": `${labelW}px` }}>
+        <p><span><small>Money in</small> <b>{amount(total)}</b></span></p>
+        <p><span><small>Money out</small> <b>{amount(total)}</b></span></p>
       </div>
       <div ref={ref} className="mfl-stage" data-over={narrow ? "1" : undefined} style={{ height: layout.height }}>
         {width > 0 && (

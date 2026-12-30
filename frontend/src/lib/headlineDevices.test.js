@@ -40,6 +40,30 @@ describe("headline devices", () => {
     expect(found("Another DECADE of this as £290MILLION goes", "shout")).toEqual(["decade", "million"]);
   });
 
+  it("calls “illegal migrant” disputed and leaves an unlawful act alone", () => {
+    expect(found("Unit tracking illegal migrants is cut", "disputed")).toEqual(["illegal migrants"]);
+    const [a, b] = compareWords([{ source: "a", title: "Court rules the illegal strike must stop" }, { source: "b", title: "Team for illegal migrant cases halved" }]).items;
+    expect(a.loaded).toEqual([]);
+    expect(a.devices).toEqual([]);
+    expect(b.devices.map((d) => d.key)).toEqual(["disputed"]);
+  });
+
+  it("tells an outlet's own loaded words from ones it is quoting, and grades the wording", () => {
+    const [a, b] = compareWords([{ source: "a", title: "Ministers rubbish ‘nonsense’ claim about the dog" }, { source: "b", title: "Ministers answer questions about the dog" }]).items;
+    expect(a.ownWords).toEqual([]);
+    expect(a.quotedWords).toEqual(["nonsense"]);
+    expect(b.tone).toBe(0);
+    expect(compareWords([{ source: "a", title: "Fury as woke council declares war on bunting" }]).items[0].tone).toBe(2);
+  });
+
+  it("notices a verb that judges and a headline speaking for the whole country", () => {
+    expect(found("Minister admits plan is late", "verb")).toEqual(["admits"]);
+    expect(found("Brits poke fun at minister", "everyone")).toEqual(["brits"]);
+    expect(keys("Minister says plan is late")).toEqual([]);
+    expect(found("Minister claims cuts will save money", "verb")).toEqual(["claims"]);
+    expect(keys("Benefit claims rise as storm claims lives")).not.toContain("verb");
+  });
+
   it("marks the words in the headline and counts a fight word as a choice", () => {
     const items = [{ source: "a", title: "Ministers discuss rail fares with unions" }, { source: "b", title: "Ministers in battle with unions over rail fares" }];
     const got = compareWords(items);

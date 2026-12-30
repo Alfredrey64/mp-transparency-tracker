@@ -1,5 +1,6 @@
 /** @jsxImportSource react */
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, useLayoutEffect } from "react";
+import { hugLabels } from "../lib/hugLabels";
 import { createPortal } from "react-dom";
 import { useReducedMotion } from "motion/react";
 import { flowNodes, OTHER_PARTIES, partyFlow, standsOut } from "../lib/partyFlow";
@@ -117,6 +118,8 @@ export default function PartyFlow({ rows, to, colourOf }) {
   const [unit, setUnit] = useState("money");
   const opener = useRef(null);
   const still = useReducedMotion() || lowData() || (typeof document !== "undefined" && document.documentElement.hasAttribute("data-calm"));
+  // the shading behind a label fits its words, however they wrap
+  useLayoutEffect(() => hugLabels(ref.current), [ref, width, unit]);
   if (flow.total <= 0) return null;
 
   const narrow = width < 640;
@@ -209,7 +212,10 @@ export default function PartyFlow({ rows, to, colourOf }) {
       <div className="mfl-units" role="group" aria-label="Show the amounts as">
         {UNITS.map(([key, label]) => <button key={key} type="button" aria-pressed={unit === key} onClick={() => setUnit(key)}>{label}</button>)}
       </div>
-      <div className="mfl-totals"><span>Given by</span><span>Received by</span></div>
+      <div className="mfl-totals" data-cols={narrow ? undefined : "1"} style={{ "--lw": `${labelW}px` }}>
+        <p><span><small>Given by donors</small> <b>{amount(flow.total)}</b></span></p>
+        <p><span><small>Received by parties</small> <b>{amount(flow.total)}</b></span></p>
+      </div>
       <div ref={ref} className="mfl-stage" data-over={narrow ? "1" : undefined} style={{ height: layout.height }}>
         {width > 0 && (
           <>

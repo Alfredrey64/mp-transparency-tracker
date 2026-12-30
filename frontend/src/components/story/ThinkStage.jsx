@@ -1,6 +1,7 @@
 /** @jsxImportSource react */
 // What a think tank can be, as a scene in a studio: a funder nobody has to name, the think tank, and the "independent expert" on the television. It opens on what an
 // audience is given (the television alone) and then draws back to show the rest. The switches let either be looked at again.
+import { useLayoutEffect, useRef } from "react";
 import { useActs } from "../../lib/useActs";
 import "./stage.css";
 import "./thinkstage.css";
@@ -127,12 +128,25 @@ const SAY = [
 export default function ThinkStage() {
   const { ref, seen, at, pick } = useActs(2, { every: 3, once: true });
   const behind = at === 1;
+  // until the rest is shown, the picture stands in the middle of the room that its explanation will later need: half of that room is how far down it starts
+  const scene = useRef(null);
+  useLayoutEffect(() => {
+    const el = scene.current;
+    const box = el?.querySelector(".tk-conflict");
+    if (!box || typeof ResizeObserver === "undefined") return undefined;
+    const set = () => el.style.setProperty("--shift", `${Math.round((box.offsetHeight + parseFloat(getComputedStyle(box).marginTop)) / 2)}px`);
+    const ro = new ResizeObserver(set);
+    ro.observe(box);
+    set();
+    return () => ro.disconnect();
+  }, []);
   return (
     <figure ref={ref} className="dg dg-frame tk" data-at={at} data-go={seen ? "1" : "0"} aria-label="The possible conflict of interest: a funder who may gain from a policy can pay a think tank without being named, and the think tank's own people can then appear on television as an independent expert arguing for it">
       <div className="dg-tabs" role="group" aria-label="What the audience sees, or what is behind it">
         <button type="button" aria-pressed={!behind} onClick={() => pick(0)}>What you see</button>
         <button type="button" aria-pressed={behind} onClick={() => pick(1)}>What is behind it</button>
       </div>
+      <div ref={scene} className="tk-scene">
       <div className="tk-row">
         <Part part="funder" hidden={!behind} title="A funder" text="may gain from a policy, and need not be named"><FunderArt /></Part>
         <Link mark={COIN} label="money" />
@@ -143,6 +157,7 @@ export default function ThinkStage() {
       <div className="tk-conflict" aria-hidden={!behind}>
         <b>The conflict of interest</b>
         <p>Whoever pays for the &ldquo;independent&rdquo; view may be the one who gains if it wins.</p>
+      </div>
       </div>
       <p className="dg-say" aria-live="polite">{SAY[at]}</p>
     </figure>

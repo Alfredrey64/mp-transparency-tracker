@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { companyRecord, dueNumbers } from "./companyRecords.js";
+import { companyPeople, companyRecord, dueNumbers, officerName } from "./companyRecords.js";
 
 describe("companyRecord", () => {
   it("keeps the start date, the business codes and whether the company is going", () => {
@@ -14,5 +14,27 @@ describe("dueNumbers", () => {
   it("asks about new numbers first, then ones not read for a month, and nothing else", () => {
     const previous = { "00000001": { seen: "2026-12-20" }, "00000002": { seen: "2026-10-01" }, "00000003": {} };
     expect(dueNumbers(["1", "2", "3", "SC619417", "376645", "not a number", null, "376645"], previous, "2026-12-22")).toEqual(["SC619417", "00376645", "00000003", "00000002"]);
+  });
+});
+
+describe("companyPeople", () => {
+  it("writes names as people do", () => {
+    expect(officerName("McDONALD, Jane Ann")).toBe("Jane Ann McDonald");
+    expect(officerName("O'NEIL-SMITH, Sam")).toBe("Sam O'Neil-Smith");
+    expect(officerName("EXAMPLE NOMINEES LIMITED")).toBe("EXAMPLE NOMINEES LIMITED");
+  });
+
+  it("keeps who serves and who controls now, and nothing private", () => {
+    const officers = { items: [
+      { name: "SMITH, John", officer_role: "director", date_of_birth: { year: 1960, month: 1 }, nationality: "British" },
+      { name: "JONES, Ann", officer_role: "director", resigned_on: "2025-01-01" },
+      { name: "BROWN, Lee", officer_role: "secretary" },
+    ] };
+    const control = { items: [
+      { name: "Mr John Smith", kind: "individual-person-with-significant-control", natures_of_control: ["ownership-of-shares-75-to-100-percent"], address: { premises: "1" } },
+      { name: "Old Owner", ceased_on: "2024-01-01", natures_of_control: [] },
+    ] };
+    expect(companyPeople(officers, control, "2026-12-30")).toEqual({ seen: "2026-12-30", officers: [["John Smith", "Director"]], control: [{ name: "John Smith", shares: "75" }] });
+    expect(companyPeople(null, null, "2026-12-30")).toEqual({ seen: "2026-12-30" });
   });
 });

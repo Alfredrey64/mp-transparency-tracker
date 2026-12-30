@@ -19,21 +19,43 @@ const Tower = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h10v20H5zM16 8h4v14h-4zM2 22h20v1.500H2z" /><path d="M7.500 5h2v2h-2zm3 0h2v2h-2zm-3 4h2v2h-2zm3 0h2v2h-2zm-3 4h2v2h-2zm3 0h2v2h-2z" fill="#3A2708" /></svg>
 );
 
+// The view from each pass: Parliament for the public job, office towers for the company one.
+const Skyline = ({ gov }) => (
+  <svg className="rd-sky" viewBox="0 0 320 56" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    {gov ? (
+      <path d="M0 56V40h14v-8h6v8h8V30h5v10h10V26l4-7 4 7v14h16V32h6v8h9V22h4v-7l3-9 3 9v7h4v18h12V34h7v6h10V28h5v12h11V34h6v6h12V20l3-5 3 5v20h9V31h7v9h13V27l4-6 4 6v13h10V35h7v5h9V30h5v10h12V37h8v3h14v16z" />
+    ) : (
+      <path d="M0 56V34h18v22h4V20h22v36h4V30h16v26h6V8h20v48h4V26h18v30h5V16l10-6 10 6v40h5V32h20v24h4V4h18v52h5V24h24v32h4V36h17v20h5V18h19v38h4V30h20v26z" />
+    )}
+  </svg>
+);
+
 function Pass({ side, person, filled, onRead }) {
   const gov = side === "gov";
+  const facts = gov
+    ? [["In the job", person.years], ["Paid by", "Taxpayers"], ["Answers to", "Parliament and the public"]]
+    : [["Started", person.started], ["Paid by", "The company"], ["Cleared first?", person.checked?.[0], person.checked?.[1]]];
   return (
     <div className="rd-pass" data-side={side} data-filled={filled ? "1" : "0"}>
       <span className="rd-clip" aria-hidden="true" />
-      <p className="rd-pass-head">{gov ? <Building /> : <Tower />}<span>{gov ? "Working for the public" : "Working for a company"}</span></p>
+      <div className="rd-band">
+        <p className="rd-pass-head">{gov ? <Building /> : <Tower />}<span>{gov ? "Working for the public" : "Working for a company"}</span></p>
+        <Skyline gov={gov} />
+      </div>
       <span className="rd-slot" aria-hidden="true">
-        <img src={person.photo} alt="" width="84" height="84" decoding="async" />
+        <img src={person.photo} alt="" width="100" height="100" decoding="async" />
       </span>
       <p className="rd-pass-job">
+        <span>{person.name}</span>
         <b>{gov ? person.was : person.now}</b>
-        <span>{gov ? "Paid from taxes" : "Paid by the company"}</span>
       </p>
-      {!gov && <button type="button" className="rd-read" onClick={onRead} tabIndex={filled ? 0 : -1}>Read what happened<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M6 13l6 6 6-6" /></svg></button>}
-      {gov && <span className="rd-left" aria-hidden="true">Left the job</span>}
+      <dl className="rd-facts">
+        {facts.map(([term, value, tone]) => value ? <div key={term} data-tone={tone}><dt>{term}</dt><dd>{value}</dd></div> : null)}
+      </dl>
+      <div className="rd-foot">
+        {gov ? <span className="rd-left" aria-hidden="true">Left the job</span>
+          : <button type="button" className="rd-read" onClick={onRead} tabIndex={filled ? 0 : -1}>Read what happened<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M6 13l6 6 6-6" /></svg></button>}
+      </div>
     </div>
   );
 }
@@ -127,37 +149,6 @@ const Hall = () => (
   <svg width="56" height="50" viewBox="0 0 52 48" fill="currentColor" aria-hidden="true"><path d="M0 14L26 0l26 14z" /><rect x="4" y="16" width="44" height="4" rx="1.500" />{[9, 23, 37].map((x) => <rect key={x} x={x} y="22" width="6" height="18" rx="1.500" />)}<rect x="1" y="42" width="50" height="5" rx="1.500" /></svg>
 );
 
-// The old committee is cut into a grid of pieces, each a copy of the whole card with all but its own square hidden, so that the words themselves come apart.
-const COLS = 8;
-const ROWS = 5;
-// a fixed scatter, the same every time, from the piece's number
-const jitter = (n, k) => ((Math.sin(n * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
-const PIECES = Array.from({ length: COLS * ROWS }, (_, n) => {
-  const col = n % COLS;
-  const row = Math.floor(n / COLS);
-  const left = col < COLS / 2;
-  const out = Math.abs(col + 0.5 - COLS / 2) / (COLS / 2);
-  return {
-    "--l": `${(col / COLS) * 100}%`, "--r": `${100 - ((col + 1) / COLS) * 100}%`, "--t": `${(row / ROWS) * 100}%`, "--b": `${100 - ((row + 1) / ROWS) * 100}%`,
-    "--ox": `${((col + 0.5) / COLS) * 100}%`, "--oy": `${((row + 0.5) / ROWS) * 100}%`,
-    // towards the middle of the new card on its own side
-    "--dx": `${((left ? 0.25 : 0.75) - (col + 0.5) / COLS) * 100 + (jitter(n, 1) - 0.5) * 14}%`,
-    "--dy": `${(0.5 - (row + 0.5) / ROWS) * 60 + (jitter(n, 2) - 0.5) * 26}%`,
-    "--spin": `${(left ? -1 : 1) * (30 + jitter(n, 3) * 120)}deg`,
-    "--wait": `${(out * 0.34 + jitter(n, 4) * 0.22).toFixed(2)}s`,
-    "--back": `${((1 - out) * 0.2).toFixed(2)}s`,
-  };
-});
-const SPECKS = Array.from({ length: 36 }, (_, n) => {
-  const left = n % 2 === 0;
-  return {
-    "--x": `${42 + jitter(n, 5) * 16}%`, "--y": `${15 + jitter(n, 6) * 70}%`, "--s": `${3 + jitter(n, 7) * 6}px`,
-    "--c": left ? "#D9B3F0" : "#FFD28A",
-    "--dx": `${(left ? -1 : 1) * (60 + jitter(n, 8) * 190)}px`, "--dy": `${(jitter(n, 9) - 0.5) * 120}px`,
-    "--wait": `${(0.1 + jitter(n, 10) * 0.8).toFixed(2)}s`,
-  };
-});
-
 const OldFace = () => (
   <div className="aco-face">
     <Hall />
@@ -186,21 +177,25 @@ export function Replaced() {
           </div>
         ))}
         <div className="aco-bodies">
-          <div className="aco-new" data-side="m" aria-hidden={at !== 1}>
-            <span className="aco-mark"><AdviserMark /></span>
-            <b>Independent Adviser on Ministerial Standards</b>
-            <span className="aco-note"><strong>61</strong> applications in its first reporting year, 2025 to 26</span>
-          </div>
-          <div className="aco-new" data-side="c" aria-hidden={at !== 1}>
-            <span className="aco-mark"><ShieldMark /></span>
-            <b>Civil Service Commission</b>
-            <span className="aco-note">Takes their applications now</span>
-          </div>
-          <div className="aco-old" aria-hidden="true">
-            {PIECES.map((style, n) => <div key={n} className="aco-piece" style={style}><OldFace /></div>)}
-          </div>
-          <div className="aco-whole" aria-hidden={at !== 0}><OldFace /></div>
-          <div className="aco-specks" aria-hidden="true">{SPECKS.map((style, n) => <i key={n} style={style} />)}</div>
+          {/* Each side is one card with two faces: half of the old committee on the front, the body that took over on the back. */}
+          {[
+            ["m", <AdviserMark key="m" />, "Independent Adviser on Ministerial Standards", <span key="n" className="aco-note"><strong>61</strong> applications in its first reporting year, 2025 to 26</span>],
+            ["c", <ShieldMark key="c" />, "Civil Service Commission", <span key="n" className="aco-note">Takes their applications now</span>],
+          ].map(([side, mark, name, note]) => (
+            <div key={side} className="aco-flip" data-side={side}>
+              <div className="aco-turn">
+                <div className="aco-front" aria-hidden="true"><OldFace /></div>
+                <div className="aco-new" aria-hidden={at !== 1}>
+                  <span className="aco-mark">{mark}</span>
+                  <b>{name}</b>
+                  {note}
+                </div>
+              </div>
+            </div>
+          ))}
+          <span className="aco-beam" aria-hidden="true" />
+          <p className="aco-stamp" aria-hidden="true"><b>Abolished</b><span>13 October 2025</span></p>
+          {at === 0 && <p className="sr-only">One committee, the Advisory Committee on Business Appointments, for both groups.</p>}
         </div>
       </div>
       <p className="dg-say" aria-live="polite">{at === 0 ? "Before: one committee advised both groups on the jobs they wanted to take." : "ACOBA was abolished on 13 October 2025. Its work was split in two."}</p>

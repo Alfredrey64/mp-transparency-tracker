@@ -10,22 +10,22 @@ import { Door, Ticks, Cutoff, Replaced } from "./story/DoorArt";
 // struggled, and four cases that shaped the debate.
 const CASES = [
   {
-    name: "George Osborne", was: "Chancellor of the Exchequer", now: "BlackRock adviser and Evening Standard editor", photo: "/people/george-osborne.webp", initials: "GO", role: "Chancellor of the Exchequer, 2010 to 2016", colour: "#9C6B30",
+    name: "George Osborne", years: "2010 to 2016", started: "January 2017", checked: ["For BlackRock, yes. For the Standard, not before accepting", "part"], was: "Chancellor of the Exchequer", now: "BlackRock adviser and Evening Standard editor", photo: "/people/george-osborne.webp", initials: "GO", role: "Chancellor of the Exchequer, 2010 to 2016", colour: "#9C6B30",
     what: "Sought ACOBA's advice before joining BlackRock as an adviser in January 2017, as the rules required. Two months later, he accepted the editorship of the Evening Standard without clearing it with ACOBA first.",
     outcome: "A committee of MPs accused him of showing \"disrespect\" for the rules. He went on to take at least ten private-sector roles within five years of leaving the Treasury: none of which ACOBA had any power to block.",
   },
   {
-    name: "David Cameron", was: "Prime Minister", now: "Adviser to Greensill Capital", photo: "/people/david-cameron.webp", initials: "DC", role: "Prime Minister, 2010 to 2016", colour: "#5B4E8A",
+    name: "David Cameron", years: "2010 to 2016", started: "August 2018", checked: ["No need: more than two years had passed", "no"], was: "Prime Minister", now: "Adviser to Greensill Capital", photo: "/people/david-cameron.webp", initials: "DC", role: "Prime Minister, 2010 to 2016", colour: "#5B4E8A",
     what: "Became an adviser to Greensill Capital and, when the firm ran into trouble, personally lobbied the Chancellor to grant it access to a state-backed Covid loan scheme.",
     outcome: "None of it broke any rule, because it happened more than two years after he'd left office, ACOBA's jurisdiction over him had already expired entirely. The case became the clearest illustration of the old system's built-in expiry date.",
   },
   {
-    name: "Boris Johnson", was: "Prime Minister", now: "Daily Mail columnist", photo: "/people/boris-johnson.webp", initials: "BJ", role: "Prime Minister, 2019 to 2022", colour: "#9C3B3B",
+    name: "Boris Johnson", years: "2019 to 2022", checked: ["Not before he took the role on", "no"], was: "Prime Minister", now: "Daily Mail columnist", photo: "/people/boris-johnson.webp", initials: "BJ", role: "Prime Minister, 2019 to 2022", colour: "#9C3B3B",
     what: "Broke ACOBA's rules on three separate occasions after leaving government, both during and after his premiership, including taking up paid roles before the committee had signed off on them.",
     outcome: "ACOBA has no statutory power to fine or block a breach, only to publicly say so, which is what it did each time.",
   },
   {
-    name: "George Freeman MP", was: "Science minister", now: "Adviser to a satellite-data firm", photo: "/people/george-freeman.webp", initials: "GF", role: "Minister for Science, Research and Innovation until November 2023", colour: "#3F7D5C",
+    name: "George Freeman MP", years: "Until November 2023", started: "April 2024", checked: ["Yes: told not to lobby for the firm", "yes"], was: "Science minister", now: "Adviser to a satellite-data firm", photo: "/people/george-freeman.webp", initials: "GF", role: "Minister for Science, Research and Innovation until November 2023", colour: "#3F7D5C",
     what: "Became a paid adviser to the satellite-data firm GHGSat in April 2024. ACOBA's advice was explicit: he should not lobby government on the company's behalf. In 2025, leaked emails reported by The Times appeared to show him discussing what to ask ministers with GHGSat's director before tabling written questions on space data and emissions tracking.",
     outcome: "Freeman self-referred and was investigated by the Registrar of Consultant Lobbyists over whether this amounted to unregistered lobbying. See the Consultant Lobbyists page. The Registrar cleared him on that specific question in October 2025; the rules, he noted, don't stop an MP asking questions on a topic where they have a financial interest, as long as it's properly declared.",
   },

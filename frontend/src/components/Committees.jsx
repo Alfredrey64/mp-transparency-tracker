@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
+import { holdPlace } from "../lib/holdPlace";
 import { supabase } from "../supabaseClient";
 import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, readable, solid } from "../theme";
 import { PageHeader } from "./shared";
@@ -268,7 +269,7 @@ function CommitteeCard({ committee, open, onToggle, index = 0 }) {
 
   return (
     <div className="cm-card" data-open={open ? "1" : "0"} style={{ "--i": index, "--hc": committeeColour(committee.name), "--house": solid(houseColor) }}>
-      <button onClick={onToggle} aria-expanded={open} aria-controls={`cm-detail-${committee.id}`} className="cm-card-btn">
+      <button onClick={(e) => { holdPlace(e.currentTarget); onToggle(); }} aria-expanded={open} aria-controls={`cm-detail-${committee.id}`} className="cm-card-btn">
         <span className="cm-head">
           <span className="cm-ico" aria-hidden="true"><CommitteeIcon name={committee.name} size={28} /></span>
           <span className="cm-title">

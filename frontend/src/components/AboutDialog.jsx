@@ -14,6 +14,8 @@ import codes from "../data/sicCodes.json";
 import { INDUSTRY_COLOURS } from "../lib/companyIndustry";
 import { CompanyMark, FaceStack } from "./story/HoldingsBits";
 import CloseX from "./CloseX";
+import CompanyPeople from "./CompanyPeople";
+import { companyNumberOf } from "../lib/companyNumber";
 import DonorFace from "./DonorFace";
 import { donorFace } from "../lib/donorFaces";
 import "../entries.css";
@@ -62,6 +64,7 @@ function CompanyDoes({ about, info }) {
       <h3>What it does</h3>
       {parts.map((p) => <div key={p.text}><p>{p.text}</p><p className="en-sub">{p.from}</p></div>)}
       {parts.length === 0 && (data || failed) && <p>{NOTHING_SAID}</p>}
+      {found && <CompanyPeople number={companyNumberOf(found)} />}
       <p><a href={found ? `https://find-and-update.company-information.service.gov.uk/company/${encodeURIComponent(found)}` : `https://find-and-update.company-information.service.gov.uk/search?q=${encodeURIComponent(about.name)}`} target="_blank" rel="noreferrer">{found ? "See its record at Companies House" : "Search for it at Companies House"}<span className="sr-only"> (opens in a new tab)</span></a></p>
     </section>
   );
@@ -76,6 +79,7 @@ export default function AboutDialog({ about, onClose, returnFocusRef }) {
   const colour = info.industry ? INDUSTRY_COLOURS[info.industry] : null;
   const known = info.blurb || info.describedAs;
   const plain = !known && about.kind === "donor" ? donorAbout({ name: about.name, status: about.status, number: about.number ?? getDonorSector(about.name)?.companyNumber }, { records, codes }) : null;
+  const number = about.kind === "donor" && about.status !== "Individual" ? companyNumberOf(about.number ?? getDonorSector(about.name)?.companyNumber) : null;
   const links = [...info.links, ...(about.more ?? [])].filter((l, i, all) => all.findIndex((x) => x.href === l.href) === i);
   return (
     <div className="en-layer" data-closing={closing || undefined} onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
@@ -106,6 +110,7 @@ export default function AboutDialog({ about, onClose, returnFocusRef }) {
             {!info.blurb && <p className="en-sub">Description from Wikidata, the open knowledge base behind Wikipedia.</p>}
           </section>
         )}
+        {number && <CompanyPeople number={number} />}
         {about.stands?.length > 0 && (
           <section>
             <h3>What stands out</h3>

@@ -2,7 +2,14 @@
 .mfl { margin: 14px 0 22px; padding: clamp(14px, 2.4vw, 26px); border-radius: 20px; background: var(--c-paper-card); border: 1px solid var(--c-hairline); }
 .mfl-head b { display: block; font: 800 clamp(20px, 3vw, 30px)/1.15 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); text-wrap: balance; }
 .mfl-head span { display: block; margin-top: 6px; font: 400 14px/1.5 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.mfl-totals { display: flex; justify-content: space-between; gap: 12px; margin: 16px 0 8px; font: 800 clamp(14px, 1.6vw, 17px)/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.mfl-totals { display: flex; justify-content: space-between; gap: 12px; margin: 16px 0 10px; }
+.mfl-totals p { margin: 0; min-width: 0; }
+.mfl-totals span { display: inline-grid; gap: 2px; padding: 8px 14px 9px; border-radius: 14px; border: 1px solid var(--c-hairline); background: var(--c-paper); text-align: left; }
+.mfl-totals small { font: 700 12px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.mfl-totals b { font: 800 clamp(18px, 2.2vw, 24px)/1.15 "Figures", "Newsreader", Georgia, serif; color: var(--c-ink); font-variant-numeric: lining-nums tabular-nums; }
+/* each total stands at the head of its own column of words, against the same edge as they do */
+.mfl-totals[data-cols] p { width: calc(var(--lw) - 8px); }
+.mfl-totals[data-cols] p:first-child { display: flex; justify-content: flex-end; }
 .mfl-stage { position: relative; }
 .mfl-stage svg { display: block; overflow: visible; }
 
@@ -36,8 +43,11 @@
 .mfl-units { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
 .mfl-units button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--c-hairline); background: var(--c-paper); color: var(--c-ink); font: 600 13px "Figures", "Public Sans", system-ui, sans-serif; cursor: pointer; }
 .mfl-units button[aria-pressed="true"] { border-color: var(--c-ink); background: var(--c-ink); color: var(--c-paper-card); }
-/* the words for money coming in start at the left edge, under its total */
-.mfl-stage:not([data-over]) .mfl-labels[data-side="in"] button { padding: 6px 10px; }
+/* with a column each side, every label stands the same short way from its own bar: those coming in end against theirs, those going out start from theirs */
+.mfl-stage:not([data-over]) .mfl-labels[data-side="in"] li { display: flex; justify-content: flex-end; }
+.mfl-stage:not([data-over]) .mfl-labels button { padding: 6px 10px; }
+/* the money going in is set against its flow, as the money going out is, so both sit the same distance away */
+.mfl-stage:not([data-over]) .mfl-labels[data-side="in"] button { text-align: right; }
 
 /* On a narrow screen the words sit on their own ribbons, just in from the bar, with a halo of the card colour to keep them clear. */
 .mfl-stage[data-over] .mfl-labels li { pointer-events: none; }

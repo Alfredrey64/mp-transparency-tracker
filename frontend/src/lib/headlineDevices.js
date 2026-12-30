@@ -12,7 +12,20 @@ export function quoted(title) {
 const matches = (title, ...res) => res.flatMap((re) => [...title.matchAll(re)].map((m) => [m.index, m.index + m[0].length]));
 const inside = (ranges) => ([from, to]) => ranges.some(([a, b]) => from >= a && to <= b);
 
+// Where a term is disputed, both sides are given, each with a page that says so. Checked 30 December 2026.
+const DISPUTE = [
+  { name: "Immigration Act 1971, section 24", href: "https://www.legislation.gov.uk/ukpga/1971/77/section/24" },
+  { name: "The Migration Observatory at Oxford", href: "https://migrationobservatory.ox.ac.uk/resources/briefings/irregular-migration-in-the-uk/" },
+];
+
 export const DEVICES = [
+  { key: "disputed", name: "Disputed term", sources: DISPUTE,
+    means: "“Illegal migrant”: entering without permission is an offence, and the law says “illegal entry”. The Migration Observatory at Oxford says “unauthorised” instead, having found that readers see it as clearer and more impartial than “illegal”.",
+    find: (t) => matches(t, /\billegal (?:migrants?|immigrants?)\b/gi) },
+  { key: "verb", name: "A verb that judges", means: "“Admits” suggests something was hidden, “claims” casts doubt and “insists” suggests pushback. “Says” does none of these.",
+    find: (t) => matches(t, /(?<!\b(?:benefits?|credit|insurance|asylum|compensation|expenses?|damages|pension|sickness|disability|welfare|PIP|their|the|false|new|fraud) )\bclaim(?:s|ed)\b(?! (?:lives|the lives|victims))/gi, /\b(?:admit(?:s|ted)?|confess(?:es|ed)?|insist(?:s|ed)?|boast(?:s|ed)?|brag(?:s|ged)?|revealed|exposed|bleat(?:s|ed)?|whinges?|whines?)\b/gi) },
+  { key: "everyone", name: "Speaks for everyone", means: "Says the whole country did or thinks something, which may come from a handful of people.",
+    find: (t) => matches(t, /\b(?:Brits|Britons|the nation)\b/gi).filter((r) => !inside(quoted(t))(r)) },
   { key: "fight", name: "Fighting talk", means: "The language of war or a brawl, used for an argument.",
     find: (t) => matches(t, /\b(?:civil war|war on|war of words|declares? war|battles?|showdown|ambush(?:es|ed)?|lash(?:es|ed)? out|hits? back|fires? back|hammer blow|blow to|under fire|takes? aim|tears? into|locks? horns|on the warpath)\b/gi) },
   { key: "picture", name: "Picture language", means: "A vivid image that colours how serious or foolish something seems.",
@@ -29,7 +42,7 @@ export const DEVICES = [
     find: (t) => matches(t, /\b(?:could|might|set to|poised to|expected to|reportedly|allegedly|on course to|on the brink)\b/gi, /\bmay\b/g) },
   { key: "you", name: "Speaks to you", means: "Makes the story about the reader, or draws a side called us.",
     // words someone is quoted as saying are theirs, not the outlet's
-    find: (t) => matches(t, /\b(?:you|your|we|our|Brits|taxpayers|hard[- ]?working (?:families|people|Brits))\b/gi).filter((r) => !inside(quoted(t))(r)) },
+    find: (t) => matches(t, /\b(?:you|your|we|our|taxpayers|hard[- ]?working (?:families|people|Brits))\b/gi).filter((r) => !inside(quoted(t))(r)) },
   { key: "size", name: "Turned up loud", means: "Makes something sound bigger or more dramatic than the plain figure would.",
     find: (t) => matches(t, /\b(?:huge|massive|biggest|historic|unprecedented|sky[- ]high|skyrocket(?:s|ing|ed)?|never before)\b/gi) },
   { key: "quote", name: "Word in quotes", means: "Holds a word at arm’s length, or puts a strong word in someone else’s mouth.",
@@ -46,6 +59,6 @@ export const DEVICES = [
 ];
 
 // every device in one headline, with the words it was found in and where they sit
-export const devicesIn = (title) => DEVICES.map((d) => ({ key: d.key, name: d.name, means: d.means, ranges: d.find(title) }))
+export const devicesIn = (title) => DEVICES.map((d) => ({ key: d.key, name: d.name, means: d.means, sources: d.sources, ranges: d.find(title) }))
   .filter((d) => d.ranges.length)
   .map((d) => ({ ...d, found: [...new Set(d.ranges.map(([a, b]) => title.slice(a, b).toLowerCase()).filter((w) => w !== "?"))] }));

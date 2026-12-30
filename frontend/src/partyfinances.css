@@ -10,6 +10,8 @@
 .pf-pattern { position: absolute; inset: 0; background: radial-gradient(70% 140% at 90% 100%, rgba(255, 255, 255, 0.26), transparent 62%), linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 45%); }
 .pf-card[data-dark="1"] .pf-pattern { background: radial-gradient(70% 140% at 90% 100%, rgba(255, 255, 255, 0.34), transparent 62%); }
 .pf-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(98deg, var(--b1) 0%, var(--b1) 58%, color-mix(in srgb, var(--b1) 88%, transparent) 70%, color-mix(in srgb, var(--b1) 58%, transparent) 85%, color-mix(in srgb, var(--b2) 8%, transparent) 100%); }
+/* a flag is muted so the words stay readable over it; the drawn designs are pale already, so only the words’ own side is covered */
+.pf-art:has(.pf-emblem)::after { background: linear-gradient(90deg, var(--b1) 0%, var(--b1) 30%, transparent 66%); }
 
 /* the heading holds the one button; its ::after stretches over the whole banner so the banner is the click target */
 .pfin-head { margin: 0; min-width: 0; align-self: stretch; display: grid; }

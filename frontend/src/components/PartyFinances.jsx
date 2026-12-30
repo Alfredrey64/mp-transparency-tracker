@@ -24,6 +24,8 @@ import Loading from "./Loading";
 import { FOLD } from "../lib/foldMotion";
 import { useProgressiveRows } from "../lib/useProgressiveRows";
 import PartyFlag from "./PartyFlag";
+import PartyEmblem from "./PartyEmblem";
+import { partyEmblem } from "../lib/partyEmblem";
 import LeaderPortrait from "./LeaderPortrait";
 import { FLAG_OF } from "../lib/partyFlags";
 import { bannerColours } from "../lib/partyBrand";
@@ -153,7 +155,9 @@ function PartyCard({ p, i, to, isOpen, onToggle }) {
   const registered = REGISTERED.leaders[p.name];
   const leader = canon ? LEADERS.leaders[canon] : registered && !registered.left ? { ...registered, role: "Registered leader" } : null;
   const flag = canon ? FLAG_OF[canon] : null;
-  const brand = /^#[0-9a-f]{6}$/i.test(p.color) ? p.color : "#5B6577";
+  const own = /^#[0-9a-f]{6}$/i.test(p.color) && p.color !== "#8A94A3" ? p.color : undefined;
+  const emblem = flag ? null : partyEmblem(p.name, own);
+  const brand = emblem ? emblem.colour : own ?? "#5B6577";
   const b = bannerColours(brand);
   const panelId = `pf-${i}`;
   // A party with hundreds of donors draws the first few as the card opens and the rest once it has finished opening (see useProgressiveRows).
@@ -172,7 +176,7 @@ function PartyCard({ p, i, to, isOpen, onToggle }) {
       style={{ "--c": brand, "--b1": b.from, "--b2": b.to, "--on": b.on }}
     >
       <header className={leader ? "pf-banner" : "pf-banner pf-solo"}>
-        <div className="pf-art" aria-hidden="true"><span className="pf-pattern" />{flag && <PartyFlag kind={flag} />}</div>
+        <div className="pf-art" aria-hidden="true"><span className="pf-pattern" />{flag ? <PartyFlag kind={flag} /> : <PartyEmblem motif={emblem.motif} />}</div>
         <h3 className="pfin-head">
           <button type="button" className="pf-hit" aria-expanded={isOpen} aria-controls={panelId} onClick={onToggle}>
             <span className="pf-title">

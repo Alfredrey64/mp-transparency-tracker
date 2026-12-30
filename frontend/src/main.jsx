@@ -18,6 +18,7 @@ import { installScrollAnchor } from './lib/scrollAnchor.js'
 import { restOffscreen } from './lib/restOffscreen.js'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { LOADERS } from './pageLoaders'
+import { hideBrokenImages } from './lib/brokenImages'
 import { preloadPage } from './lib/lazyPage'
 import { currentRoute } from './lib/route'
 
@@ -25,6 +26,7 @@ import { currentRoute } from './lib/route'
 document.documentElement.dataset.settling = '1'
 setTimeout(() => { delete document.documentElement.dataset.settling }, 10000)
 
+hideBrokenImages()
 installRouting()
 startDisplay()
 startAnalytics()

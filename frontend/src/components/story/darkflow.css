@@ -14,6 +14,22 @@
 .dk-givers em { display: inline-flex; align-items: center; gap: 5px; font: 700 12px/1.3 "Public Sans", system-ui, sans-serif; font-style: normal; color: #9C3B3B; }
 .dk-givers em svg { flex: none; }
 
+/* the source nobody has named: a file with every line blacked out */
+.dk-givers li.dk-secret { position: relative; flex-direction: column; justify-content: center; gap: 12px; padding: 18px 14px 16px; border: 2px dashed rgba(255, 156, 180, 0.65); background: radial-gradient(120% 90% at 50% 0%, #7C3049 0%, #47182A 62%, #35121F 100%); color: #fff; text-align: center; }
+.dk-mystery { display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%; background: #1E0A12; box-shadow: 0 0 0 6px rgba(255, 156, 180, 0.16); }
+.dk-mystery svg { width: 48px; height: 48px; }
+.dk-mystery circle, .dk-mystery path { fill: #C9808F; }
+.dk-mystery text { fill: #1E0A12; }
+.dk[data-go="1"] .dk-mystery { animation: dkPulse 3.2s ease-in-out infinite; }
+@keyframes dkPulse { 50% { box-shadow: 0 0 0 13px rgba(255, 156, 180, 0.04); } }
+.dk-secret > b { font: 800 clamp(15px, 2cqw, 19px)/1.25 "Figures", "Newsreader", Georgia, serif; text-wrap: balance; }
+.dk-file { align-self: stretch; display: grid; gap: 1px; border-radius: 10px; overflow: hidden; }
+.dk-file > span { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 8px; padding: 9px 10px; background: rgba(255, 255, 255, 0.1); text-align: left; font: 700 11.5px/1.3 "Public Sans", system-ui, sans-serif; color: #F6CFD8; }
+.dk-file i { display: block; height: 13px; border-radius: 3px; background: #0D0408; transform-origin: left; }
+.dk[data-go="1"] .dk-file i { animation: dkBlack 0.55s ease-out calc(0.25s + var(--k) * 0.22s) backwards; }
+@keyframes dkBlack { from { transform: scaleX(0); } }
+.dk-givers li.dk-secret em { padding: 6px 13px; border-radius: 999px; background: #FF9CB4; color: #3A0D1A; font-weight: 800; }
+
 .dk-tracks { grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: 12px; align-items: center; }
 .dk-tracks[data-side="in"] { grid-column: 2; } .dk-tracks[data-side="out"] { grid-column: 4; }
 .dk-track { position: relative; display: block; height: 26px; container-type: inline-size; }
@@ -53,7 +69,7 @@
 .dk[data-go="1"] .dk-stamp { animation: dkStamp 4.8s ease-in-out 1.4s infinite both; }
 @keyframes dkStamp { 0% { opacity: 0; scale: 1.9; } 9%, 82% { opacity: 1; scale: 1; } 92%, 100% { opacity: 0; scale: 1; } }
 
-.dk-under { grid-row: 3; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 2px 0 0; padding: 10px 14px; border-radius: 0 0 16px 16px; border: 2px solid; border-top: 0; font: 800 13.5px/1.4 "Public Sans", system-ui, sans-serif; text-align: center; text-wrap: balance; }
+.dk-under { grid-row: 3; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 2px 0 0; padding: 10px 14px; border-radius: 14px; border: 2px solid; font: 800 13.5px/1.4 "Public Sans", system-ui, sans-serif; text-align: center; text-wrap: balance; }
 .dk-under svg { flex: none; }
 .dk-under[data-k="hidden"] { grid-column: 1 / 4; border-color: #E58A8A; color: #FFC2C2; }
 .dk-under[data-k="seen"] { grid-column: 5; border-color: #5FE0BB; color: #A6F0D8; }
@@ -72,6 +88,5 @@
   .dk-track::before { left: 11px; right: auto; top: 0; bottom: 0; width: 4px; height: auto; }
   .dk-track i { left: 2px; top: 0; translate: 0 calc((84px - 22px) * var(--k) / 2); }
   .dk[data-go="1"] .dk-track i { animation-name: dkDrop; }
-  .dk-under { border-top: 2px solid; border-radius: 14px; }
 }
 @keyframes dkDrop { 0% { translate: 0 0; opacity: 0; } 14% { opacity: 1; } 86% { opacity: 1; } 100% { translate: 0 62px; opacity: 0; } }

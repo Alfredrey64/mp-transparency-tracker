@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import Loading from "../Loading";
 import { arrange } from "../../lib/newsPick";
-import { CAMPS, campOf, comparable, compareWords, sameHeadlines } from "../../lib/headlineWords";
+import { CAMPS, TONES, campOf, comparable, compareWords, sameHeadlines } from "../../lib/headlineWords";
 import { OutletMark, Out, Stance } from "./bits";
 import { NAMES, ago } from "./words";
 import { useGrow } from "../../lib/useGrow";
@@ -59,10 +59,13 @@ function Card({ card, n }) {
           </li>
         ))}
       </ul>
+      <p className="sbs-tone" data-tone={first.tone}><span aria-hidden="true"><i /><i /><i /></span><b>{TONES[first.tone]}</b></p>
       <Out className="sbs-line" href={first.link}>{first.parts.map((p, i) => (p.kind && p.kind !== "shared" ? <mark key={i} data-kind={p.kind}>{p.text}</mark> : p.text))}</Out>
       <div className="sbs-found">
       <div className="sbs-only">
-        {first.loaded.length ? <><b>Loaded words:</b>{first.loaded.map((w) => <span key={w}>{w}</span>)}</> : <span className="sbs-none">No loaded words from our list.</span>}
+        {first.ownWords.length > 0 && <><b>Loaded words:</b>{first.ownWords.map((w) => <span key={w}>{w}</span>)}</>}
+        {first.quotedWords.length > 0 && <><b>Quoting someone else:</b>{first.quotedWords.map((w) => <span key={w} data-quoted="1">‘{w}’</span>)}</>}
+        {first.loaded.length === 0 && <span className="sbs-none">No loaded words from our list.</span>}
       </div>
       {first.devices.length > 0 && (
         <dl className="sbs-how">
@@ -159,14 +162,19 @@ export default function Compare({ news }) {
             {devices.length > 0 && (
               <div className="sbs-means">
                 <b>What those devices do</b>
-                <dl>{devices.map((d) => <div key={d.key}><dt>{d.name}</dt><dd>{d.means}</dd></div>)}</dl>
+                <dl>{devices.map((d) => (
+                  <div key={d.key}>
+                    <dt>{d.name}</dt>
+                    <dd>{d.means}{d.sources && <span className="sbs-src">{d.sources.map((from) => <Out key={from.href} href={from.href}>{from.name}</Out>)}</span>}</dd>
+                  </div>
+                ))}</dl>
               </div>
             )}
             {absent.length > 0 && <p className="sbs-absent">No headline on this from: {absent.map((c) => c.label.replace(/^Backed /, "papers that backed ").replace(/^./, (x) => x.toLowerCase())).join("; ")}.</p>}
           </div>
         </section>
       </div>
-      <p className="nw-note">Only stories with a visible difference in wording are listed. Words and devices are found by fixed lists and patterns, applied to every outlet alike, so they can miss some and catch a few used innocently. None of them is by itself proof of bias: open the article and judge.</p>
+      <p className="nw-note">Only stories with a visible difference in wording are listed. Words and devices are found by fixed lists and patterns, applied to every outlet alike, so they can miss some and catch a few used innocently. The strength shown on each headline is a count of what was found, not a verdict: it cannot tell what was meant or whether the story is true. Open the article and judge.</p>
     </div>
   );
 }

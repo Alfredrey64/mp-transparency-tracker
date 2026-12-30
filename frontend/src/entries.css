@@ -179,3 +179,11 @@
 .en-stands { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
 .en-stands li { position: relative; padding-left: 18px; font: 500 15px/1.5 "Public Sans", system-ui, sans-serif; }
 .en-stands li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 7px; height: 7px; border-radius: 2px; background: #5B4BC4; }
+
+/* directors and controllers of a company (CompanyPeople.jsx) */
+.en-people { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+.en-people li { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 9px 12px; border-radius: 12px; background: var(--c-paper); border: 1px solid var(--c-hairline); }
+.en-people li > span:first-child { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: color-mix(in srgb, var(--c-brand) 16%, var(--c-paper-card)); color: var(--c-ink); font: 800 12.5px/1 "Public Sans", system-ui, sans-serif; }
+.en-people li > span:last-child { display: grid; gap: 1px; min-width: 0; }
+.en-people b { font: 700 14.5px/1.35 "Public Sans", system-ui, sans-serif; color: var(--c-ink); overflow-wrap: anywhere; }
+.en-people small { font: 500 12.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }

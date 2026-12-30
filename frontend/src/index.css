@@ -348,6 +348,8 @@ main:has(.ons-jumpbar, .ma-jump, .tl-nav, .cr-sticky) :where(:focus-visible) { s
   padding: 12px 18px; border: 2px solid #1E4FB8; border-radius: 10px; cursor: pointer; transition: top 0.15s;
 }
 .skip-link:focus { top: 12px; }
+/* a picture that never arrived leaves its space empty instead of a torn-page icon (lib/brokenImages.js) */
+img[data-broken] { opacity: 0 !important; }
 #main-content:focus { outline: none; }
 
 /* Printing and saving as PDF: plain black on white, no sidebar or controls, every card whole.

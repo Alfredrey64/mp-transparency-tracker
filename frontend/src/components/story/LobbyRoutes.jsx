@@ -87,21 +87,33 @@ function Node({ node: [art, title, sub, photo], step }) {
   );
 }
 
-// One stretch of the route. A sealed letter crosses each in turn, so the message is seen to travel the whole way.
-const Link = ({ leg }) => (
-  <span className="lb-link" data-leg={leg} aria-hidden="true">
-    <i>
-      <svg width="30" height="22" viewBox="0 0 30 22"><rect x="1" y="1" width="28" height="20" rx="4" fill="#fff" /><path d="M3 4l12 9 12-9" fill="none" stroke="#33436B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /><circle cx="15" cy="13" r="3.500" fill="#E8A53A" /></svg>
-    </i>
+const Envelope = () => (
+  <svg width="34" height="24" viewBox="0 0 34 24"><rect x="1" y="1" width="32" height="22" rx="4.500" fill="#fff" /><path d="M3 4.500l14 10 14-10" fill="none" stroke="#33436B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /><circle cx="17" cy="14.500" r="4" fill="#E8A53A" /></svg>
+);
+
+// The one unbroken line a message travels along, under (or, on a narrow screen, beside) the four cards, with a stop at the middle of each. It fills as the letter passes.
+const Rail = () => (
+  <span className="lb-rail" aria-hidden="true">
+    <span className="lb-track">
+      <i className="lb-fill" />
+      {[0, 1, 2, 3].map((k) => <i key={k} className="lb-stop" style={{ "--k": k }} />)}
+      <span className="lb-post"><Envelope /></span>
+    </span>
   </span>
 );
 
-// The register itself, standing in the middle of the route: it gains a line as the letter goes past, or gains nothing.
+const Seal = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.700 10v8M14.300 10v8M19 10v8M3 21h18" /></svg>
+);
+
+// The register itself, a page standing in the middle of the route: it gains a line as the letter goes past, or gains nothing.
 const Book = ({ entry }) => (
-  <span className="lb-book" data-entry={entry ? "1" : "0"}>
-    <span className="lb-book-head">The register</span>
-    <i /><i />
-    <span className="lb-line">{entry ? <><Mark tick />{entry}</> : "Nothing added"}</span>
+  <span className="lb-book" data-entry={entry ? "1" : "0"} data-step="3">
+    <span className="lb-book-head"><Seal />The register</span>
+    <span className="lb-rows" aria-hidden="true">
+      {[0, 1].map((k) => <span key={k} className="lb-old"><i /><i /></span>)}
+    </span>
+    <span className="lb-line">{entry ? <><Mark tick />{entry}</> : <><Mark />Nothing added</>}</span>
   </span>
 );
 
@@ -110,9 +122,11 @@ function Lane({ kind, tag, nodes, entry, off, aside }) {
     <div className="lb-lane" data-kind={kind} data-off={off ? "1" : undefined}>
       <p className="lb-tag"><span><Mark tick={kind === "hired"} /></span>{tag}</p>
       {aside && <p className="lb-aside">{aside}</p>}
-      <div className="lb-row">
-        <Node node={nodes[0]} step="1" /><Link leg="1" /><Node node={nodes[1]} step="2" /><Link leg="2" />
-        <Book entry={entry} /><Link leg="3" /><Node node={nodes[2]} step="3" />
+      <div className="lb-route">
+        <div className="lb-row">
+          <Node node={nodes[0]} step="1" /><Node node={nodes[1]} step="2" /><Book entry={entry} /><Node node={nodes[2]} step="4" />
+        </div>
+        <Rail />
       </div>
     </div>
   );
