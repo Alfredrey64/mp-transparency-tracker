@@ -8,28 +8,60 @@ import { useCalm } from "../../lib/useCalm";
 import "./stage.css";
 import "./lobbyroutes.css";
 
-const ICONS = {
-  building: <><path d="M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17" /><path d="M16 10h2a1 1 0 0 1 1 1v10M3 21h18M9 7h3M9 11h3M9 15h3" /></>,
-  briefcase: <><rect x="3" y="8" width="18" height="12" rx="2" /><path d="M9 8V5.500A1.500 1.500 0 0 1 10.500 4h3A1.500 1.500 0 0 1 15 5.500V8M3 13h18" /></>,
-  people: <><circle cx="9" cy="8" r="3.500" /><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6" /><path d="M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.800 3.500 2.700 3.500 5.500" /></>,
-  hall: <><path d="M3 9l9-5.500L21 9M4 21h16M6 18v-7M10 18v-7M14 18v-7M18 18v-7M4 18h16" /></>,
-  tick: <path d="M5 12.500l4.500 4.500L19 7.500" />,
-  hidden: <><path d="M3 12s3.200-6 9-6 9 6 9 6-3.200 6-9 6-9-6-9-6z" /><circle cx="12" cy="12" r="2.500" /><path d="M4 20L20 4" /></>,
+// The pictures on the cards: solid two-tone drawings on a 72 by 56 field.
+const ART = {
+  company: (
+    <>
+      <rect x="8" y="16" width="24" height="36" rx="2" fill="#5B74B8" /><rect x="32" y="4" width="30" height="48" rx="2" fill="#2F4470" />
+      {[10, 19, 28, 37].map((y) => [37, 45, 53].map((x) => <rect key={`${x}-${y}`} x={x} y={y} width="4" height="5" rx="1" fill={(x + y) % 3 === 0 ? "#FFD36B" : "#B9C8EE"} />))}
+      {[22, 31, 40].map((y) => [13, 22].map((x) => <rect key={`${x}-${y}`} x={x} y={y} width="5" height="5" rx="1" fill="#DCE5FB" />))}
+      <rect x="43" y="44" width="8" height="8" rx="1" fill="#FFD36B" /><rect x="2" y="52" width="68" height="3" rx="1.500" fill="#9AA8CB" />
+    </>
+  ),
+  firm: (
+    <>
+      <path d="M26 16V9a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v7h-5v-5.500H31V16z" fill="#2F4470" />
+      <rect x="7" y="15" width="58" height="37" rx="7" fill="#3E5693" /><path d="M7 22a7 7 0 0 1 7-7h44a7 7 0 0 1 7 7v7c-9 5-19 7-29 7S16 34 7 29z" fill="#5B74B8" />
+      <rect x="30" y="31" width="12" height="10" rx="2.500" fill="#FFD36B" /><rect x="34.500" y="34" width="3" height="4" rx="1" fill="#7A5A12" />
+    </>
+  ),
+  staff: (
+    <>
+      {[[15, 22, "#8B6FC4", "#E7B48F"], [57, 22, "#2E9E83", "#8C5A3C"]].map(([x, y, suit, skin]) => <g key={x}><circle cx={x} cy={y} r="8" fill={skin} /><path d={`M${x - 13} 52c0-12 5-18 13-18s13 6 13 18z`} fill={suit} /></g>)}
+      <circle cx="36" cy="17" r="10.500" fill="#C68863" /><path d="M19 52c0-15 7-22 17-22s17 7 17 22z" fill="#2F4470" />
+      <path d="M32 31l4 4 4-4-2 14-2 4-2-4z" fill="#FFD36B" /><rect x="2" y="52" width="68" height="3" rx="1.500" fill="#9AA8CB" />
+    </>
+  ),
+  hall: (
+    <>
+      <path d="M36 2v10" stroke="#2F4470" strokeWidth="2.500" /><path d="M37 2h12l-3.500 3.500L49 9H37z" fill="#D9485F" />
+      <path d="M8 24L36 10l28 14z" fill="#2F4470" /><circle cx="36" cy="19" r="3.200" fill="#FFD36B" />
+      <rect x="10" y="24" width="52" height="4" fill="#5B74B8" />
+      {[14, 25, 36, 47, 58].map((x) => <rect key={x} x={x - 3.500} y="28" width="7" height="19" rx="1" fill="#B9C8EE" />)}
+      <rect x="8" y="47" width="56" height="4" fill="#5B74B8" /><rect x="3" y="51" width="66" height="4" rx="1.500" fill="#2F4470" />
+    </>
+  ),
 };
-const Icon = ({ name, size = 22, width = 1.9 }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[name]}</svg>;
+const Art = ({ name }) => <svg className="lb-art" viewBox="0 0 72 56" aria-hidden="true">{ART[name]}</svg>;
 
-const HIRED = [["building", "A company", "wants a decision changed"], ["briefcase", "A consultancy", "paid to lobby for it"], ["hall", "A minister", "or a department's top civil servant"]];
+const Mark = ({ tick }) => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {tick ? <path d="M5 12.500l4.500 4.500L19 7.500" /> : <path d="M3 3l18 18M10.600 5.200A10 10 0 0 1 12 5c5 0 8.500 4 10 7a17 17 0 0 1-2.600 3.600M6.600 6.700C4.400 8.200 2.900 10.400 2 12c1.500 3 5 7 10 7a9.600 9.600 0 0 0 4.400-1.100" />}
+  </svg>
+);
+
+const HIRED = [["company", "A company", "wants a decision changed"], ["firm", "A consultancy", "paid to lobby for it"], ["hall", "A minister", "or a department's top civil servant"]];
 
 const VIEWS = {
   how: {
     label: "How it works",
-    own: [["building", "The same company", "or any other organisation"], ["people", "Its own staff", "directors and in-house teams"], HIRED[2]],
+    own: [["company", "The same company", "or any other organisation"], ["staff", "Its own staff", "directors and in-house teams"], HIRED[2]],
   },
   greensill: {
     label: "Greensill, 2020",
     own: [
-      ["building", "Greensill Capital", "a finance firm wanting into a government Covid loan scheme"],
-      ["people", "David Cameron", "its paid adviser, and a former Prime Minister", "/people/david-cameron.webp"],
+      ["company", "Greensill Capital", "a finance firm wanting into a government Covid loan scheme"],
+      ["staff", "David Cameron", "its paid adviser, and a former Prime Minister", "/people/david-cameron.webp"],
       ["hall", "Chancellor and officials", "messaged and asked to let the firm in"],
     ],
     say: "Nothing had to be registered: he worked for the firm, so he was not a consultant lobbyist. The Treasury did not let Greensill into the scheme.",
@@ -37,41 +69,50 @@ const VIEWS = {
   smmt: {
     label: "Car makers, 2026",
     own: [
-      ["building", "Car makers' trade body", "the Society of Motor Manufacturers and Traders"],
-      ["people", "Its own people", "speaking for the organisation as a whole"],
+      ["company", "Car makers' trade body", "the Society of Motor Manufacturers and Traders"],
+      ["staff", "Its own people", "speaking for the organisation as a whole"],
       ["hall", "Ministers", "eight meetings listed in government releases"],
     ],
     say: "The Registrar found it did not need to register: its messages give the organisation's own collective view, not one on behalf of a single member.",
   },
 };
 
-function Node({ node: [icon, title, sub, photo] }) {
+function Node({ node: [art, title, sub, photo], step }) {
   return (
-    <span className="lb-node">
-      <span className="lb-ico">{photo ? <img src={photo} alt="" width="46" height="46" loading="lazy" decoding="async" /> : <Icon name={icon} />}</span>
+    <span className="lb-node" data-step={step}>
+      <span className="lb-pic">{photo ? <img src={photo} alt="" width="68" height="68" loading="lazy" decoding="async" /> : <Art name={art} />}</span>
       <b>{title}</b>
       <span>{sub}</span>
     </span>
   );
 }
 
-const Link = () => (
-  <span className="lb-link" aria-hidden="true">
-    {[0, 1].map((i) => (
-      <i key={i} style={{ "--i": i }}>
-        <svg width="24" height="18" viewBox="0 0 24 18"><rect x="1" y="1" width="22" height="16" rx="3" fill="#fff" /><path d="M3 4l9 7 9-7" fill="none" stroke="#33436B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-      </i>
-    ))}
+// One stretch of the route. A sealed letter crosses each in turn, so the message is seen to travel the whole way.
+const Link = ({ leg }) => (
+  <span className="lb-link" data-leg={leg} aria-hidden="true">
+    <i>
+      <svg width="30" height="22" viewBox="0 0 30 22"><rect x="1" y="1" width="28" height="20" rx="4" fill="#fff" /><path d="M3 4l12 9 12-9" fill="none" stroke="#33436B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /><circle cx="15" cy="13" r="3.500" fill="#E8A53A" /></svg>
+    </i>
   </span>
 );
 
-function Lane({ kind, tag, icon, nodes, off, aside }) {
+// The register itself, standing in the middle of the route: it gains a line as the letter goes past, or gains nothing.
+const Book = ({ entry }) => (
+  <span className="lb-book" data-entry={entry ? "1" : "0"}>
+    <span className="lb-book-head">The register</span>
+    <i /><i />
+    <span className="lb-line">{entry ? <><Mark tick />{entry}</> : "Nothing added"}</span>
+  </span>
+);
+
+function Lane({ kind, tag, nodes, entry, off, aside }) {
   return (
     <div className="lb-lane" data-kind={kind} data-off={off ? "1" : undefined}>
-      <p className="lb-tag"><span><Icon name={icon} size={15} width={2.8} /></span>{tag}</p>
+      <p className="lb-tag"><span><Mark tick={kind === "hired"} /></span>{tag}</p>
       {aside && <p className="lb-aside">{aside}</p>}
       <div className="lb-row">
-        <Node node={nodes[0]} /><Link /><Node node={nodes[1]} /><Link /><Node node={nodes[2]} />
+        <Node node={nodes[0]} step="1" /><Link leg="1" /><Node node={nodes[1]} step="2" /><Link leg="2" />
+        <Book entry={entry} /><Link leg="3" /><Node node={nodes[2]} step="3" />
       </div>
     </div>
   );
@@ -93,8 +134,8 @@ export function TwoRoutes({ register }) {
         {Object.entries(VIEWS).map(([id, x]) => <button key={id} type="button" aria-pressed={view === id} onClick={() => setView(id)}>{x.label}</button>)}
       </div>
       <div className="lb-lanes">
-        <Lane kind="hired" tag="On the public register" icon="tick" nodes={HIRED} off={real} aside={real ? "Not the route taken here. A hired firm would have had to register and name its client." : null} />
-        <Lane key={view} kind="own" tag="Not on any register" icon="hidden" nodes={v.own} />
+        <Lane kind="hired" tag="On the public register" nodes={HIRED} entry="Client named" off={real} aside={real ? "Not the route taken here. A hired firm would have had to register and name its client." : null} />
+        <Lane key={view} kind="own" tag="Not on any register" nodes={v.own} entry={view === "smmt" && joined ? "Since listed" : null} />
       </div>
       <p className="dg-say" aria-live="polite">{real ? say : `${firms} consultancies are on the register. Lobbying done by an organisation's own people is not counted at all.`}</p>
       {view === "greensill" && <p className="lb-credit">Portrait: UK Parliament, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">CC BY 3.0<span className="sr-only"> (opens in a new tab)</span></a>.</p>}
