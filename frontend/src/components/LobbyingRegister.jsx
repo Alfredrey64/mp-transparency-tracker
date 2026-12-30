@@ -1,7 +1,8 @@
 import { useState, useMemo } from "react";
 import { Why, Chapter, Show, Pull, Cards } from "./story/Kit";
 import CountUp from "./CountUp";
-import { TwoRoutes, Iceberg } from "./story/LobbyArt";
+import { Iceberg } from "./story/LobbyArt";
+import { TwoRoutes } from "./story/LobbyRoutes";
 import { COLORS, FONT_BODY, readable, TEXT_WIDTH } from "../theme";
 import { PageHeader } from "./shared";
 import { GlossaryTerm } from "./GlossaryTerm";
@@ -208,14 +209,17 @@ export default function LobbyingRegister() {
       </Why>
 
       <Chapter n={1} title={<>What '<GlossaryTerm term="Lobbying">lobbying</GlossaryTerm>' actually means</>} colour="#5A7FA6" lede="Trying to persuade someone in government to make a particular decision, support a bill, change a regulation, award a contract.">
-        <Show visual={<TwoRoutes firms={LOBBYISTS.length} />}>
+        <div className="st-show">
+          <TwoRoutes register={LOBBYISTS} />
+          <div className="st-prose st-show-text">
           <p>
             It isn't inherently improper: charities, trade unions, patient groups and residents' associations all lobby government too, not only corporations. The
             concern isn't that persuasion happens. It's whether the public can see who's doing it, for whom, and why, so a minister's eventual decision can be judged
             with that context in mind.
           </p>
           <p>This particular register only captures one specific slice of that activity: the route through a consultancy.</p>
-        </Show>
+          </div>
+        </div>
       </Chapter>
 
       <Chapter n={2} title="What has to be registered" colour="#3F7D5C" lede="One specific, narrow activity, and a legal duty only since 2014.">

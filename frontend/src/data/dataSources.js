@@ -154,6 +154,8 @@ export const BY_HAND = [
   { hand: "think-tank-ratings", ...row("How open each think tank is about funding", ["Who Funds You?", "https://whofundsyou.org/the-ratings/"]) },
   { hand: "think-tank-profiles", ...row("Who runs each of the best known think tanks, and what it does", ["Each organisation’s own pages and the Charity Commission register", ""]) },
   { hand: "think-tank-briefs", ...row("What every other rated think tank does, and who runs it", ["Each organisation’s own pages, Wikipedia and the source linked in each entry", ""]) },
+  { hand: "ministers-later-jobs", ...row("Who vets ministers’ later jobs, and the four cases", ["GOV.UK and the Civil Service Commission", "https://www.gov.uk/government/news/closure-of-the-independent-advisory-committee-on-business-appointments-acoba"]) },
+  { hand: "lobbying-cases", ...row("Who has to register as a lobbyist, and the cases told", ["The Lobbying Act 2014 and the Registrar’s case summaries", "https://www.legislation.gov.uk/ukpga/2014/4"]) },
   { hand: "association-rules", ...row("When a club or group has to name who gives it money", ["The law on legislation.gov.uk", "https://www.legislation.gov.uk/ukpga/2000/41/schedule/19A"]) },
   { hand: "foreign-influence-register", ...row("Foreign Influence Registration Scheme", ["GOV.UK public register", "https://foreign-influence-registration-scheme.service.gov.uk/public-register"]) },
   { hand: "organisation-notes", ...row("What the organisations named by ministers are", ["Wikipedia, each article matched by hand", "https://en.wikipedia.org"]) },

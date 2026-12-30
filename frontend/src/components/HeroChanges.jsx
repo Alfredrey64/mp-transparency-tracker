@@ -33,15 +33,17 @@ export default function HeroChanges() {
                   <b>{c.title}</b>
                   {c.to && (
                     <span className="hc-figs">
-                      {c.from ? (
-                        <>
-                          <span className="hc-was">{c.from}</span>
-                          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
-                          <span className="sr-only"> changing to </span>
-                        </>
-                      ) : null}
-                      <strong>{c.to}</strong>
-                      <small>{c.measure ?? c.unit}</small>
+                      {(c.measure ?? c.unit) && <span className="hc-measure">{c.measure ?? c.unit}</span>}
+                      <span className="hc-nums">
+                        {c.from ? (
+                          <>
+                            <span className="hc-was">{c.from}</span>
+                            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+                            <span className="sr-only"> changing to </span>
+                          </>
+                        ) : null}
+                        <strong>{c.to}</strong>
+                      </span>
                     </span>
                   )}
                 </span>

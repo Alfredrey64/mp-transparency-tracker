@@ -5,7 +5,8 @@ import { GlossaryTerm } from "./GlossaryTerm";
 import { IconThinkTank, IconSearch, IconBroadcast, IconQuestion, IconRegister } from "./icons";
 import { Why, Chapter, Pull, Cards, Visual } from "./story/Kit";
 import TankSight from "./story/TankSight";
-import { Masked, Ladder } from "./story/ThinkArt";
+import { Ladder } from "./story/ThinkArt";
+import ThinkStage from "./story/ThinkStage";
 import { caseId } from "../lib/caseId";
 import { useGo } from "./story/useGo";
 import "../thinktankcards.css";
@@ -141,7 +142,7 @@ export default function ThinkTankFunding() {
       </Why>
 
       <Chapter n={1} title="What a think tank is" colour="#5A7FA6" lede="An organisation that researches policy questions and publishes reports and recommendations aimed at influencing government and public debate.">
-        <Visual><Masked /></Visual>
+        <ThinkStage />
         <div className="st-split" data-flip="0">
           <div className="st-prose" style={{ "--tc": "#5A7FA6" }}>
             <p>

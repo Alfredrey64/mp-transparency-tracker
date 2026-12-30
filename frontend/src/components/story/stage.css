@@ -1,0 +1,17 @@
+/* The navy stage that the larger story diagrams are played on: a soft light from above, white cards on it, and a row of switches where a picture has more than one state.
+   It sets its own colours, so it reads the same in the light and dark themes. */
+.dg { position: relative; margin: 0; padding: clamp(14px, 2.6vw, 28px); border-radius: 24px; background: radial-gradient(130% 100% at 50% -10%, #2A3D6B 0%, #132140 52%, #0B142A 100%); color: #fff; box-shadow: 0 18px 40px rgba(11, 20, 42, 0.22); overflow: hidden; isolation: isolate; font-family: "Public Sans", system-ui, sans-serif; }
+.dg figcaption, .st-visual .dg figcaption, .dg-say { margin: 16px 0 0; padding: 12px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.14); font: 600 14.5px/1.55 "Public Sans", system-ui, sans-serif; color: #CBD6EE; text-align: center; text-wrap: balance; }
+.dg-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; width: fit-content; max-width: 100%; margin: 0 auto 18px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); }
+.dg-tabs button { min-height: 40px; padding: 8px 16px; border: 0; border-radius: 999px; background: transparent; color: #DCE5F8; font: 700 13.5px/1.25 "Public Sans", system-ui, sans-serif; cursor: pointer; transition: background-color 0.25s ease, color 0.25s ease; }
+.dg-tabs button:hover { background: rgba(255, 255, 255, 0.12); }
+.dg-tabs button[aria-pressed="true"] { background: #fff; color: #0B142A; }
+.dg button:focus-visible { outline: 3px solid #FFC53D; outline-offset: 2px; }
+.dg-frame { margin: 0 0 20px; }
+/* the glow that shows where pressing a person has taken you */
+.anchor-flash { animation: anchor-flash 2.3s ease-out; }
+.anchor-flash:focus { outline: none; }
+@keyframes anchor-flash { 0%, 45% { box-shadow: 0 0 0 4px #FFC53D, 0 14px 34px rgba(255, 197, 61, 0.35); } 100% { box-shadow: 0 0 0 4px rgba(255, 197, 61, 0); } }
+@media (max-width: 520px) { .dg { border-radius: 18px; } .dg-tabs { width: 100%; border-radius: 18px; } .dg-tabs button { flex: 1 1 auto; padding: 8px 10px; font-size: 13px; } }
+html[data-calm] .dg *, html[data-calm] .dg *::before, html[data-calm] .dg *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .dg *, .dg *::before, .dg *::after { animation: none !important; transition: none !important; } }

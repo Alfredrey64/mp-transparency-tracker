@@ -2,29 +2,30 @@ import { useState } from "react";
 import { PageHeader } from "./shared";
 import { GlossaryTerm } from "./GlossaryTerm";
 import { IconDoor, IconShield, IconGavel, IconCompare } from "./icons";
-import { Board, Why, Chapter, Show, Pull, Cards, Visual } from "./story/Kit";
+import { Board, Why, Chapter, Show, Pull, Cards } from "./story/Kit";
+import { caseId } from "../lib/caseId";
 import { Door, Ticks, Cutoff, Replaced } from "./story/DoorArt";
 
 // The revolving door between government and industry, as a story: the idea, what the rules are for, what replaced the old committee, why the old system
 // struggled, and four cases that shaped the debate.
 const CASES = [
   {
-    name: "George Osborne", photo: "/people/george-osborne.webp", initials: "GO", role: "Chancellor of the Exchequer, 2010 to 2016", colour: "#9C6B30",
+    name: "George Osborne", was: "Chancellor of the Exchequer", now: "BlackRock adviser and Evening Standard editor", photo: "/people/george-osborne.webp", initials: "GO", role: "Chancellor of the Exchequer, 2010 to 2016", colour: "#9C6B30",
     what: "Sought ACOBA's advice before joining BlackRock as an adviser in January 2017, as the rules required. Two months later, he accepted the editorship of the Evening Standard without clearing it with ACOBA first.",
     outcome: "A committee of MPs accused him of showing \"disrespect\" for the rules. He went on to take at least ten private-sector roles within five years of leaving the Treasury: none of which ACOBA had any power to block.",
   },
   {
-    name: "David Cameron", photo: "/people/david-cameron.webp", initials: "DC", role: "Prime Minister, 2010 to 2016", colour: "#5B4E8A",
+    name: "David Cameron", was: "Prime Minister", now: "Adviser to Greensill Capital", photo: "/people/david-cameron.webp", initials: "DC", role: "Prime Minister, 2010 to 2016", colour: "#5B4E8A",
     what: "Became an adviser to Greensill Capital and, when the firm ran into trouble, personally lobbied the Chancellor to grant it access to a state-backed Covid loan scheme.",
     outcome: "None of it broke any rule, because it happened more than two years after he'd left office, ACOBA's jurisdiction over him had already expired entirely. The case became the clearest illustration of the old system's built-in expiry date.",
   },
   {
-    name: "Boris Johnson", photo: "/people/boris-johnson.webp", initials: "BJ", role: "Prime Minister, 2019 to 2022", colour: "#9C3B3B",
+    name: "Boris Johnson", was: "Prime Minister", now: "Daily Mail columnist", photo: "/people/boris-johnson.webp", initials: "BJ", role: "Prime Minister, 2019 to 2022", colour: "#9C3B3B",
     what: "Broke ACOBA's rules on three separate occasions after leaving government, both during and after his premiership, including taking up paid roles before the committee had signed off on them.",
     outcome: "ACOBA has no statutory power to fine or block a breach, only to publicly say so, which is what it did each time.",
   },
   {
-    name: "George Freeman MP", photo: "/people/george-freeman.webp", initials: "GF", role: "Minister for Science, Research and Innovation until November 2023", colour: "#3F7D5C",
+    name: "George Freeman MP", was: "Science minister", now: "Adviser to a satellite-data firm", photo: "/people/george-freeman.webp", initials: "GF", role: "Minister for Science, Research and Innovation until November 2023", colour: "#3F7D5C",
     what: "Became a paid adviser to the satellite-data firm GHGSat in April 2024. ACOBA's advice was explicit: he should not lobby government on the company's behalf. In 2025, leaked emails reported by The Times appeared to show him discussing what to ask ministers with GHGSat's director before tabling written questions on space data and emissions tracking.",
     outcome: "Freeman self-referred and was investigated by the Registrar of Consultant Lobbyists over whether this amounted to unregistered lobbying. See the Consultant Lobbyists page. The Registrar cleared him on that specific question in October 2025; the rules, he noted, don't stop an MP asking questions on a topic where they have a financial interest, as long as it's properly declared.",
   },
@@ -60,7 +61,7 @@ export default function RevolvingDoor() {
       </Why>
 
       <Chapter n={1} title="Why this is called a 'revolving door'" colour="#5A7FA6" lede="People moving freely back and forth between government and the industries government regulates, funds, or buys from.">
-        <Visual><Door /></Visual>
+        <Door people={CASES} />
         <div className="st-split" data-flip="0">
           <div className="st-prose" style={{ "--tc": "#5A7FA6" }}>
             <p>
@@ -87,7 +88,7 @@ export default function RevolvingDoor() {
       </Chapter>
 
       <Chapter n={3} title="ACOBA has gone. Here is what replaced it" colour="#9C6B30" lede="The Advisory Committee on Business Appointments gave this advice for exactly 50 years, and was abolished on 13 October 2025.">
-        <Visual><Replaced /></Visual>
+        <Replaced />
         <div className="st-prose" style={{ "--tc": "#9C6B30" }}>
           <p>
             Applications from <strong>former ministers</strong> now go to the Prime Minister's own Independent Adviser on Ministerial Standards, while{" "}
@@ -107,14 +108,17 @@ export default function RevolvingDoor() {
           { icon: IconCompare, colour: "#9C6B30", title: "A hard two-year cutoff", text: "Its jurisdiction over anyone expired two years after they left office, regardless of how directly relevant their new job was." },
           { icon: IconGavel, colour: "#9C3B3B", title: "Never once said no", text: "ACOBA has not refused a single application since 2010, whatever the appointment." },
         ]} />
-        <Show visual={<Cutoff />} caption="The case of the former Prime Minister who lobbied for Greensill fell into the red part, so nothing was breached."><p>The cutoff is easiest to see on a line of time. Anything that happens in the red part is outside the rules.</p></Show>
+        <div className="st-show">
+          <Cutoff />
+          <div className="st-prose st-show-text"><p>Anything that happens after the two years is outside the old rules, however closely the new job is tied to the old one.</p></div>
+        </div>
         <Show visual={<Ticks />}><p>In its last four years the committee dealt with <strong>817 applications</strong>. Each dot is one. None was refused.</p></Show>
       </Chapter>
 
       <Chapter n={5} title="Four real cases" colour="#E8741A" lede="Chosen to show the range, from a technical process failure, to a case that fell entirely outside the rules' reach, to one still being tested under the new system.">
         <ul className="st-case-grid">
           {CASES.map((c) => (
-            <li key={c.name} className="st-case" style={{ "--tc": c.colour }}>
+            <li key={c.name} id={caseId(c.name)} className="st-case" style={{ "--tc": c.colour }}>
               <header><Face src={c.photo} initials={c.initials} /><div><h3>{c.name}</h3><p>{c.role}</p></div></header>
               <section><h4>What happened</h4><p>{c.what}</p></section>
               <section><h4>What followed</h4><p>{c.outcome}</p></section>

@@ -42,9 +42,8 @@ const loops = rules.flatMap(({ selector, body }) => {
 });
 
 describe("looping dashed lines", () => {
-  it("finds the lines it is meant to check, including ones whose dashes are written on the element", () => {
+  it("finds the lines it is meant to check", () => {
     expect(loops.length).toBeGreaterThan(8);
-    expect(loops.some((l) => l.where.includes("ttm-shaft"))).toBe(true);
   });
 
   it("each move a whole number of dash patterns, so none jumps as it goes round", () => {

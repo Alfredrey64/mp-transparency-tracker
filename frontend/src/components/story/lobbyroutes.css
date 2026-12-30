@@ -1,0 +1,35 @@
+/* The two routes to a minister (LobbyRoutes.jsx). */
+.lb-lanes { display: grid; gap: 14px; }
+.lb-lane { --c: #5FE0BB; position: relative; padding: 14px; border-radius: 18px; border: 1.5px solid color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 9%, transparent); }
+.lb-lane[data-kind="own"] { --c: #FF9C9C; border-style: dashed; animation: lbIn 0.45s var(--ease-out) backwards; }
+.lb-tag { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font: 800 14px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c); }
+.lb-tag span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--c); color: #0B142A; }
+.lb-aside { margin: -6px 0 12px; font: 600 13px/1.45 "Public Sans", system-ui, sans-serif; color: #D7DFF2; }
+.lb-row { display: grid; grid-template-columns: minmax(0, 1fr) clamp(34px, 7vw, 84px) minmax(0, 1fr) clamp(34px, 7vw, 84px) minmax(0, 1fr); align-items: stretch; transition: opacity 0.4s ease, filter 0.4s ease; }
+.lb-lane[data-off] .lb-row { opacity: 0.3; filter: saturate(0.2); }
+.lb-node { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 14px 10px; border-radius: 16px; background: #fff; color: #1B2438; text-align: center; }
+.lb-ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #EAF0FB; color: #2F4470; overflow: hidden; }
+.lb-ico img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.lb-node b { font: 800 clamp(14px, 1.6vw, 17px)/1.25 "Figures", "Newsreader", Georgia, serif; text-wrap: balance; }
+.lb-node > span:last-child { font: 600 12.5px/1.4 "Public Sans", system-ui, sans-serif; color: #55607F; text-wrap: balance; }
+.lb-link { position: relative; overflow: hidden; }
+.lb-link::before { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 1.5px); height: 3px; background: color-mix(in srgb, var(--c) 70%, transparent); }
+.lb-link i { position: absolute; inset: 0; opacity: 0; animation: lbAcross 2.6s linear calc(var(--i) * 1.3s) infinite; }
+.lb-link i svg { position: absolute; left: -12px; top: calc(50% - 9px); }
+.lb[data-go="0"] .lb-link i, .lb-lane[data-off] .lb-link i { animation: none; }
+.lb-credit { margin: 8px 0 0; font: 500 11.5px/1.4 "Public Sans", system-ui, sans-serif; color: #9AA8CB; text-align: center; }
+.lb-credit a { color: inherit; }
+@keyframes lbAcross { 0% { transform: translateX(0); opacity: 0; } 14%, 86% { opacity: 1; } 100% { transform: translateX(100%); opacity: 0; } }
+@keyframes lbDown { 0% { transform: translateY(0); opacity: 0; } 14%, 86% { opacity: 1; } 100% { transform: translateY(100%); opacity: 0; } }
+@keyframes lbIn { from { opacity: 0; translate: 0 8px; } }
+@media (max-width: 640px) {
+  .lb-lane { padding: 12px; }
+  .lb-lane[data-off] .lb-row { display: none; }
+  .lb-lane[data-off] .lb-aside { margin-bottom: 0; }
+  .lb-row { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 30px auto 30px auto; }
+  .lb-node { grid-template-columns: 40px minmax(0, 1fr); justify-items: start; align-content: center; column-gap: 12px; row-gap: 2px; padding: 10px 12px; text-align: left; }
+  .lb-ico { grid-row: span 2; width: 40px; height: 40px; }
+  .lb-link::before { left: calc(50% - 1.5px); right: auto; top: 0; bottom: 0; width: 3px; height: auto; }
+  .lb-link i { animation-name: lbDown; }
+  .lb-link i svg { left: calc(50% - 12px); top: -9px; }
+}
