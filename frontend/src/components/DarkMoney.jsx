@@ -2,7 +2,8 @@ import { PageHeader } from "./shared";
 import { GlossaryTerm } from "./GlossaryTerm";
 import { IconDarkMoney, IconShield, IconSearch, IconGroup, IconPartyFinance } from "./icons";
 import { Why, Chapter, Split, Pull, Steps, Cards, Visual } from "./story/Kit";
-import { MoneyTrail, Thresholds, SpendBar, Secrecy } from "./story/DarkMoneyArt";
+import { Thresholds, SpendBar, Secrecy } from "./story/DarkMoneyArt";
+import DarkFlow from "./story/DarkFlow";
 import DarkTrail from "./story/DarkTrail";
 import { ASSOCIATION_RULES } from "../data/associationRules";
 import "../darktrail.css";
@@ -52,7 +53,7 @@ export default function DarkMoney() {
             exactly how, because it's the one mechanism that shows up again and again in the real cases below.
           </p>
         </div>
-        <Visual><MoneyTrail /></Visual>
+        <Visual><DarkFlow /></Visual>
         <Pull colour="#9C3B3B">
           The unincorporated association in the middle is the only link in this chain the law doesn't require anyone to name, which is exactly how a real
           £435,000 donation reached the DUP in 2016 with its original source never disclosed.

@@ -1,69 +1,91 @@
 /** @jsxImportSource react */
 // The pictures on the page about ministers' later jobs: the revolving door with the four people whose cases follow it, the one committee splitting into two bodies,
 // the two-year limit played out on one of those cases, and every application the committee dealt with.
-import { useState } from "react";
-import { useInView } from "../../lib/useInView";
-import { useCalm } from "../../lib/useCalm";
+import { useEffect, useState } from "react";
 import { useActs } from "../../lib/useActs";
 import { showAnchor } from "../../lib/showAnchor";
 import { caseId } from "../../lib/caseId";
 import "./stage.css";
 import "./door.css";
 
-// Where each of the four sits round the door, clockwise from the top right.
-const SEATS = [{ x: 73, y: 27, turn: 45 }, { x: 73, y: 73, turn: 135 }, { x: 27, y: 73, turn: 225 }, { x: 27, y: 27, turn: 315 }];
-const TURN = 20; // seconds for one full turn of the door
+// One person at a time goes through. On the left is the pass they held in government; the door turns, their face crosses over, and the pass on the right fills in
+// with the job they took afterwards. The line underneath is what the worry is about: the things that cannot be handed back at the door.
+const CARRIED = ["Contacts", "Inside knowledge", "How decisions get made"];
 
-// A person as a card to press: who they are, the job in government, and the job afterwards. Pressing it goes to what happened, further down the page.
-function Mover({ p, lit, setLit }) {
+const Building = () => (
+  <svg width="24" height="22" viewBox="0 0 52 48" fill="currentColor" aria-hidden="true"><path d="M0 14L26 0l26 14z" /><rect x="4" y="16" width="44" height="4" rx="1.500" />{[9, 23, 37].map((x) => <rect key={x} x={x} y="22" width="6" height="18" rx="1.500" />)}<rect x="1" y="42" width="50" height="5" rx="1.500" /></svg>
+);
+const Tower = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h10v20H5zM16 8h4v14h-4zM2 22h20v1.500H2z" /><path d="M7.500 5h2v2h-2zm3 0h2v2h-2zm-3 4h2v2h-2zm3 0h2v2h-2zm-3 4h2v2h-2zm3 0h2v2h-2z" fill="#3A2708" /></svg>
+);
+
+function Pass({ side, person, filled, onRead }) {
+  const gov = side === "gov";
   return (
-    <li>
-      <button type="button" className="rd-card" data-lit={lit === p.name ? "1" : undefined} onClick={() => showAnchor(caseId(p.name))}
-        onMouseEnter={() => setLit(p.name)} onMouseLeave={() => setLit(null)} onFocus={() => setLit(p.name)} onBlur={() => setLit(null)}
-        aria-label={`${p.name}: ${p.was}, then ${p.now}. Read what happened.`}>
-        <span className="rd-face"><img src={p.photo} alt="" width="56" height="56" loading="lazy" decoding="async" /></span>
-        <span className="rd-words">
-          <b>{p.name}</b>
-          <span className="rd-was">{p.was}</span>
-          <span className="rd-now">{p.now}</span>
-        </span>
-        <svg className="rd-go" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
-      </button>
-    </li>
+    <div className="rd-pass" data-side={side} data-filled={filled ? "1" : "0"}>
+      <span className="rd-clip" aria-hidden="true" />
+      <p className="rd-pass-head">{gov ? <Building /> : <Tower />}<span>{gov ? "Working for the public" : "Working for a company"}</span></p>
+      <span className="rd-slot" aria-hidden="true">
+        <img src={person.photo} alt="" width="84" height="84" decoding="async" />
+      </span>
+      <p className="rd-pass-job">
+        <b>{gov ? person.was : person.now}</b>
+        <span>{gov ? "Paid from taxes" : "Paid by the company"}</span>
+      </p>
+      {!gov && <button type="button" className="rd-read" onClick={onRead} tabIndex={filled ? 0 : -1}>Read what happened<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M6 13l6 6 6-6" /></svg></button>}
+      {gov && <span className="rd-left" aria-hidden="true">Left the job</span>}
+    </div>
   );
 }
 
-// The same four ride round the door itself. Its left half is government and its right half industry: a rim turns from one colour to the other, and a pound sign
-// appears, as a face crosses over. Holding the pointer over the door stops it, so that a face can be pressed.
+// How each move reads as a sentence.
+const SENTENCE = {
+  "George Osborne": "George Osborne went from running the Treasury to advising BlackRock and editing the Evening Standard.",
+  "David Cameron": "David Cameron went from Prime Minister to advising Greensill Capital.",
+  "Boris Johnson": "Boris Johnson went from Prime Minister to writing a column for the Daily Mail.",
+  "George Freeman MP": "George Freeman went from science minister to advising a satellite-data firm.",
+};
+
 export function Door({ people }) {
-  const calm = useCalm();
-  const [watch, seen] = useInView(0.2);
-  const [lit, setLit] = useState(null);
-  const [a, b, c, d] = people;
+  const { ref, seen, at, pick, running, calm } = useActs(people.length, { every: 5.6, calmStart: 0 });
+  // each person starts on the government side and crosses a moment later
+  const [crossed, setCrossed] = useState(-1);
+  useEffect(() => {
+    if (!seen || calm) return undefined;
+    const id = window.setTimeout(() => setCrossed(at), 1100);
+    return () => { window.clearTimeout(id); setCrossed(-1); };
+  }, [at, seen, calm]);
+  const over = calm || crossed === at;
+  const p = people[at];
   return (
-    <figure ref={watch} className="dg dg-frame rd" data-go={seen || calm ? "1" : "0"} style={{ "--turn": `${TURN}s` }}>
-      <div className="rd-stage">
-        <ul className="rd-side" data-side="left"><Mover p={a} lit={lit} setLit={setLit} /><Mover p={c} lit={lit} setLit={setLit} /></ul>
-        <div className="rd-middle" aria-hidden="true">
-        <div className="rd-door">
-          <div className="rd-turn">
-            <i className="rd-wing" /><i className="rd-wing" data-w="2" />
-            {people.map((p, k) => (
-              <span key={p.name} className="rd-seat" data-side={SEATS[k].x > 50 ? "ind" : "gov"} style={{ left: `${SEATS[k].x}%`, top: `${SEATS[k].y}%` }}>
-                <span className="rd-rider" data-lit={lit === p.name ? "1" : undefined} onClick={() => showAnchor(caseId(p.name))}>
-                  <span className="rd-photo" style={{ animationDelay: `${-(SEATS[k].turn / 360) * TURN}s` }}><img src={p.photo} alt="" width="64" height="64" loading="lazy" decoding="async" /></span>
-                  <em style={{ animationDelay: `${-(SEATS[k].turn / 360) * TURN}s` }}>£</em>
-                </span>
-              </span>
-            ))}
-            <i className="rd-hub" />
-          </div>
-        </div>
-        <p className="rd-halves"><span data-side="gov">Government</span><span data-side="ind">Industry</span></p>
-        </div>
-        <ul className="rd-side" data-side="right"><Mover p={b} lit={lit} setLit={setLit} /><Mover p={d} lit={lit} setLit={setLit} /></ul>
+    <figure ref={ref} className="dg dg-frame rd" data-over={over ? "1" : "0"}>
+      <div className="rd-pick" role="group" aria-label="Whose move to show">
+        {people.map((q, k) => (
+          <button key={q.name} type="button" aria-pressed={k === at} onClick={() => pick(k)}>
+            <img src={q.photo} alt="" width="34" height="34" loading="lazy" decoding="async" />
+            <span>{q.name}</span>
+            {k === at && running && <i className="rd-timer" aria-hidden="true" />}
+          </button>
+        ))}
       </div>
-      <figcaption>Nothing stops the same person passing through, in either direction. Press a person to read what happened.</figcaption>
+      <div className="rd-scene" key={p.name}>
+        <Pass side="gov" person={p} filled={!over} />
+        <div className="rd-door" aria-hidden="true">
+          <span className="rd-canopy" />
+          <span className="rd-drum">
+            <span className="rd-spin">{[0, 1, 2, 3].map((k) => <i key={k} style={{ "--k": k }} />)}</span>
+            <i className="rd-post" />
+          </span>
+          <span className="rd-floor" />
+        </div>
+        <Pass side="pri" person={p} filled={over} onRead={() => showAnchor(caseId(p.name))} />
+        <span className="rd-walker" aria-hidden="true"><span><img src={p.photo} alt="" width="84" height="84" decoding="async" /></span></span>
+      </div>
+      <div className="rd-carry">
+        <p>What goes through the door with them</p>
+        <ul>{CARRIED.map((c, i) => <li key={c} style={{ "--i": i }}>{c}</li>)}</ul>
+      </div>
+      <figcaption aria-live="polite">{SENTENCE[p.name] ?? `${p.name}: ${p.was}, then ${p.now}.`}</figcaption>
     </figure>
   );
 }
@@ -102,20 +124,54 @@ const Person = ({ two }) => (
 );
 
 const Hall = () => (
-  <svg width="40" height="36" viewBox="0 0 52 48" fill="currentColor" aria-hidden="true"><path d="M0 14L26 0l26 14z" /><rect x="4" y="16" width="44" height="4" rx="1.500" />{[9, 23, 37].map((x) => <rect key={x} x={x} y="22" width="6" height="18" rx="1.500" />)}<rect x="1" y="42" width="50" height="5" rx="1.500" /></svg>
+  <svg width="56" height="50" viewBox="0 0 52 48" fill="currentColor" aria-hidden="true"><path d="M0 14L26 0l26 14z" /><rect x="4" y="16" width="44" height="4" rx="1.500" />{[9, 23, 37].map((x) => <rect key={x} x={x} y="22" width="6" height="18" rx="1.500" />)}<rect x="1" y="42" width="50" height="5" rx="1.500" /></svg>
 );
 
-const OldBody = () => (
-  <>
+// The old committee is cut into a grid of pieces, each a copy of the whole card with all but its own square hidden, so that the words themselves come apart.
+const COLS = 8;
+const ROWS = 5;
+// a fixed scatter, the same every time, from the piece's number
+const jitter = (n, k) => ((Math.sin(n * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
+const PIECES = Array.from({ length: COLS * ROWS }, (_, n) => {
+  const col = n % COLS;
+  const row = Math.floor(n / COLS);
+  const left = col < COLS / 2;
+  const out = Math.abs(col + 0.5 - COLS / 2) / (COLS / 2);
+  return {
+    "--l": `${(col / COLS) * 100}%`, "--r": `${100 - ((col + 1) / COLS) * 100}%`, "--t": `${(row / ROWS) * 100}%`, "--b": `${100 - ((row + 1) / ROWS) * 100}%`,
+    "--ox": `${((col + 0.5) / COLS) * 100}%`, "--oy": `${((row + 0.5) / ROWS) * 100}%`,
+    // towards the middle of the new card on its own side
+    "--dx": `${((left ? 0.25 : 0.75) - (col + 0.5) / COLS) * 100 + (jitter(n, 1) - 0.5) * 14}%`,
+    "--dy": `${(0.5 - (row + 0.5) / ROWS) * 60 + (jitter(n, 2) - 0.5) * 26}%`,
+    "--spin": `${(left ? -1 : 1) * (30 + jitter(n, 3) * 120)}deg`,
+    "--wait": `${(out * 0.34 + jitter(n, 4) * 0.22).toFixed(2)}s`,
+    "--back": `${((1 - out) * 0.2).toFixed(2)}s`,
+  };
+});
+const SPECKS = Array.from({ length: 36 }, (_, n) => {
+  const left = n % 2 === 0;
+  return {
+    "--x": `${42 + jitter(n, 5) * 16}%`, "--y": `${15 + jitter(n, 6) * 70}%`, "--s": `${3 + jitter(n, 7) * 6}px`,
+    "--c": left ? "#D9B3F0" : "#FFD28A",
+    "--dx": `${(left ? -1 : 1) * (60 + jitter(n, 8) * 190)}px`, "--dy": `${(jitter(n, 9) - 0.5) * 120}px`,
+    "--wait": `${(0.1 + jitter(n, 10) * 0.8).toFixed(2)}s`,
+  };
+});
+
+const OldFace = () => (
+  <div className="aco-face">
     <Hall />
     <b>ACOBA</b>
     <span>Advisory Committee on Business Appointments</span>
-    <small>One committee advised both, from 1975</small>
-  </>
+    <small>One committee for both, from 1975</small>
+  </div>
 );
 
+const AdviserMark = () => <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="10" cy="7.500" r="4" /><path d="M3 21c0-4.500 3-7 7-7 1.400 0 2.700.3 3.700 1" /><path d="M14 18.500l2.500 2.500 5-5.500" /></svg>;
+const ShieldMark = () => <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 2.500l8 3v6c0 5-3.400 8.500-8 10-4.600-1.500-8-5-8-10v-6z" /><path d="M8.500 12l2.500 2.500 4.500-5" /></svg>;
+
 export function Replaced() {
-  const { ref, seen, at, pick } = useActs(2, { every: 3.2, once: true });
+  const { ref, seen, at, pick } = useActs(2, { every: 2.6, once: true });
   return (
     <figure ref={ref} className="dg dg-frame aco" data-at={at} data-go={seen ? "1" : "0"}>
       <div className="dg-tabs" role="group" aria-label="Before and after ACOBA was abolished">
@@ -131,15 +187,20 @@ export function Replaced() {
         ))}
         <div className="aco-bodies">
           <div className="aco-new" data-side="m" aria-hidden={at !== 1}>
+            <span className="aco-mark"><AdviserMark /></span>
             <b>Independent Adviser on Ministerial Standards</b>
-            <span><strong>61</strong> applications in its first reporting year, 2025 to 26</span>
+            <span className="aco-note"><strong>61</strong> applications in its first reporting year, 2025 to 26</span>
           </div>
           <div className="aco-new" data-side="c" aria-hidden={at !== 1}>
+            <span className="aco-mark"><ShieldMark /></span>
             <b>Civil Service Commission</b>
-            <span>Takes their applications now</span>
+            <span className="aco-note">Takes their applications now</span>
           </div>
-          <div className="aco-old" data-side="m" aria-hidden={at !== 0}><OldBody /></div>
-          <div className="aco-old" data-side="c" aria-hidden="true"><OldBody /></div>
+          <div className="aco-old" aria-hidden="true">
+            {PIECES.map((style, n) => <div key={n} className="aco-piece" style={style}><OldFace /></div>)}
+          </div>
+          <div className="aco-whole" aria-hidden={at !== 0}><OldFace /></div>
+          <div className="aco-specks" aria-hidden="true">{SPECKS.map((style, n) => <i key={n} style={style} />)}</div>
         </div>
       </div>
       <p className="dg-say" aria-live="polite">{at === 0 ? "Before: one committee advised both groups on the jobs they wanted to take." : "ACOBA was abolished on 13 October 2025. Its work was split in two."}</p>

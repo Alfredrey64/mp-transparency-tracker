@@ -1409,13 +1409,11 @@
 /* Pictures drawn with the shared dmx pieces (dark money trail): parts arrive one after another once the picture is in view, the dashes on the money's path run along it, and a pale band keeps passing over the hooded association. */
 @keyframes dmxPop { from { opacity: 0; transform: translateY(12px); } }
 @keyframes dmxDash { to { stroke-dashoffset: -30; } }
-@keyframes dmxVeil { 0% { transform: translateX(0); } 55%, 100% { transform: translateX(330px); } }
 .dmx[data-go="0"] .dmx-in { opacity: 0; }
 .dmx[data-go="1"] .dmx-in { animation: dmxPop 0.7s var(--ease-out) calc(var(--d, 0) * 1s) backwards; }
 .dmx-dash { animation: dmxDash 1.1s linear infinite; }
-.dmx[data-go="0"] .dmx-dash, .dmx[data-go="0"] .dmx-veil { animation: none; }
-.dmx-veil { animation: dmxVeil 4.5s ease-in-out 1.6s infinite; }
-@media (prefers-reduced-motion: reduce) { .dmx .dmx-in, .dmx-dash, .dmx-veil { animation: none !important; } }
+.dmx[data-go="0"] .dmx-dash { animation: none; }
+@media (prefers-reduced-motion: reduce) { .dmx .dmx-in, .dmx-dash { animation: none !important; } }
 @keyframes dmxPing { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(2.4); opacity: 0; } }
 .dmx-ping { transform-box: fill-box; transform-origin: center; animation: dmxPing 2.2s ease-out 1.4s infinite; }
 .dmx[data-go="0"] .dmx-ping { animation: none; }
