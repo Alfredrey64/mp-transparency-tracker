@@ -23,7 +23,18 @@ export default function TankSight({ dated, onOpen }) {
           const names = z.grades.flatMap((g) => RATINGS[g]);
           return (
             <div key={z.key} className="tsw-zone" data-zone={z.key} style={{ "--zc": z.colour, "--n": names.length }}>
-              <p><b>{names.length}</b> <span>{z.says}</span> <small>graded {z.grades.length > 1 ? `${z.grades.slice(0, -1).join(", ")} or ${z.grades.at(-1)}` : z.grades[0]}</small></p>
+              <div className="tsw-head">
+                <b>{names.length}</b>
+                <p>
+                  <strong>{z.says}</strong>
+                  <span className="tsw-share" aria-hidden="true"><i style={{ width: `${(names.length / RATED) * 100}%` }} /></span>
+                </p>
+                <span className="tsw-grades">
+                  <span aria-hidden="true">{z.grades.length > 1 ? "Grades" : "Grade"}</span>
+                  {z.grades.map((g) => <i key={g} aria-hidden="true"><Glyph text={g} /></i>)}
+                  <span className="sr-only">graded {z.grades.length > 1 ? `${z.grades.slice(0, -1).join(", ")} or ${z.grades.at(-1)}` : z.grades[0]}</span>
+                </span>
+              </div>
               <ul>
                 {names.map((name, k) => (
                   <li key={name} style={{ "--k": k }}>
