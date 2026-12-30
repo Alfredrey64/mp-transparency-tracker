@@ -69,14 +69,6 @@ describe("councilShareSpec", () => {
   });
 });
 
-describe("mpReportSpec note", () => {
-  it("keeps the note as whole parts so the card can drop one from the end instead of cutting a sentence", () => {
-    const spec = mpReportSpec({ politician: { name: "A B", party: "Labour", cabinet_role: "Minister of State", party_colour: "#E4003B" }, career: [1994, 3, 0], votes: { cast: 10, withParty: 9, against: [] }, committees: ["Treasury Committee"] });
-    expect(spec.noteParts).toEqual(["Minister of State", "MP since 1994", "Sits on Treasury Committee"]);
-    expect(spec.note).toBe("Minister of State. MP since 1994. Sits on Treasury Committee.");
-  });
-});
-
 describe("wrapLines", () => {
   const measure = (t) => t.length * 10;
   it("wraps on word boundaries", () => {
@@ -98,38 +90,59 @@ describe("mpReportSpec", () => {
   const gift = "Gifts, benefits and hospitality from UK sources";
   const interests = [{ category: gift, value_amount: 9000 }, { category: gift, value_amount: 3500 }, { category: gift, value_amount: null }];
   const topSources = [{ name: "Acme Ltd", total: 9000 }, { name: "Big Co", total: 3500 }];
-  it("says specific things about this MP: their money, their votes and their claims", () => {
+  const titles = (s) => s.columns.flat().map((c) => c.title);
+  const items = (s, title) => s.columns.flat().find((c) => c.title === title)?.items;
+  it("says specific things about this MP: their post, their past posts, their seat, their money, their votes and their claims", () => {
     const s = mpReportSpec({
-      politician, career: [2019, 2, 0], interests, topSources, committees: ["Transport Committee", "Treasury Committee", "Home Affairs Committee"], questions: 40,
+      politician, career: [2019, 2, 0], interests, topSources, committees: ["Transport Committee", "Treasury Committee"], questions: 40, speaking: { count: 120 },
+      detail: { g: [["Minister of State (Department for Transport)", "Department for Transport", "2025-09-06", null], ["Assistant Whip", "Whips", "2024-07-09", "2025-09-06"]], o: [["Shadow Minister (Transport)", "Department for Transport", "2021-12-04", "2024-05-30"]] },
+      result: { result: { date: "2024-07-04", isGeneralElection: true, majority: 4240, turnoutPct: 61.4, candidates: [{ share: 0.45 }, { party: "Conservative" }] } },
       votes: { cast: 200, withParty: 190, against: [{ title: "Rail Bill", date: "2026-03-01" }, { title: "Tax Bill" }] },
-      expenses: { year: "25_26", total: 4119, previousYear: { total: 26352 }, byCategory: [{ category: "Staffing", amount: 3000 }] },
+      expenses: { year: "25_26", total: 4119, previousYear: { total: 26352 } },
       link: "x",
     });
-    expect(s.kicker).toBe("MP report card");
-    expect(s.stats.map((x) => x.value)).toEqual(["95%", "200", "£12,500", "40"]);
-    expect(s.stats[2].label).toBe("declared, in 2 entries");
-    expect(s.note).toBe("Minister for Rail. MP since 2019. Sits on Transport Committee and Treasury Committee and 1 more.");
-    expect(s.panelTitle).toBe("Biggest declared sources of money");
-    expect(s.bars.map((b) => [b.label, b.valueText, b.fraction])).toEqual([["Acme Ltd", "£9,000", 1], ["Big Co", "£3,500", 3500 / 9000]]);
-    expect(s.panelFacts).toHaveLength(2);
-    expect(s.panelFacts[0].text).toBe("Voted against their party 2 times. Most recent: Rail Bill.");
-    expect(s.panelFacts[1].text).toBe("£4,119 claimed in 2025/26, against £26,352 the year before.");
+    expect(s.role).toEqual({ label: "In government now", posts: [{ title: "Minister of State (Department for Transport)", note: "Since September 2025" }] });
+    expect(s.since).toBe("First elected to the Commons in 2019");
+    expect(s.stats.map((x) => x.value)).toEqual(["95%", "£12,500", "120", "40"]);
+    expect(s.stats[1].label).toBe("declared, in 2 entries");
+    expect(items(s, "Government posts held before")).toEqual([{ title: "Assistant Whip", years: "2024 to 2025" }]);
+    expect(items(s, "Shadow and party posts before")).toEqual([{ title: "Shadow Minister (Transport)", years: "2021 to 2024" }]);
+    expect(items(s, "How they won the seat")).toEqual(["Won in 2024 by 4,240 votes, ahead of Conservative.", "45% of the vote, turnout 61%."]);
+    expect(items(s, "Where declared money came from").map((b) => [b.label, b.valueText, b.fraction])).toEqual([["Acme Ltd", "£9,000", 1], ["Big Co", "£3,500", 3500 / 9000]]);
+    expect(items(s, "How they vote")).toEqual(["Voted against their party 2 times in 200 votes. Most recent: Rail Bill."]);
+    expect(items(s, "Business costs")).toEqual(["£4,119 claimed in 2025/26, against £26,352 the year before. Mostly pays staff and office costs."]);
   });
-  it("falls back to business costs for the panel when nothing is declared", () => {
-    const s = mpReportSpec({ politician, expenses: { year: "25_26", total: 100, byCategory: [{ category: "Travel", amount: 60 }, { category: "Staffing", amount: 40 }] }, link: "x" });
-    expect(s.panelTitle).toBe("Business costs claimed, 2025/26");
-    expect(s.bars.map((b) => b.label)).toEqual(["Travel", "Staffing"]);
+  it("says so plainly when they hold no government or front bench post, and has no role to claim when the record did not load", () => {
+    expect(mpReportSpec({ politician, detail: { g: [], o: [] }, link: "x" }).role.posts[0].title).toBe("No government or front bench post");
+    expect(mpReportSpec({ politician, link: "x" }).role.posts[0].title).toBe("Minister for Rail");
+    expect(mpReportSpec({ politician: { name: "B", party: "Labour" }, link: "x" }).role).toBeNull();
+    expect(mpReportSpec({ politician: { name: "C", party: "Speaker" }, link: "x" }).role.posts[0].title).toBe("Speaker of the House of Commons");
+  });
+  it("gives a post held twice one line, and keeps government posts apart from later shadow ones", () => {
+    const g = [["Health Secretary", "x", "2009-06-05", "2010-05-11"], ["Whip", "x", "2005-01-01", "2006-01-01"], ["Whip", "x", "2006-01-02", "2007-01-01"]];
+    const o = [["Shadow Home Secretary", "x", "2015-09-13", "2016-10-06"]];
+    const s = mpReportSpec({ politician, detail: { g, o }, link: "x" });
+    expect(items(s, "Government posts held before")).toEqual([{ title: "Health Secretary", years: "2009 to 2010" }, { title: "Whip", years: "2005 to 2007" }]);
+    expect(items(s, "Shadow and party posts before")).toEqual([{ title: "Shadow Home Secretary", years: "2015 to 2016" }]);
+  });
+  it("leaves out claims from years ago", () => {
+    const s = mpReportSpec({ politician, expenses: { year: "17_18", total: 84964 }, now: new Date("2026-12-30"), link: "x" });
+    expect(titles(s)).not.toContain("Business costs");
+  });
+  it("calls an opposition post by its side", () => {
+    const post = (title, party) => mpReportSpec({ politician: { name: "A", party }, detail: { g: [], o: [[title, "x", "2025-01-01", null]] }, link: "x" }).role.label;
+    expect(post("Shadow Chancellor of the Exchequer", "Conservative")).toBe("In the shadow team now");
+    expect(post("Liberal Democrat Spokesperson (Health)", "Liberal Democrat")).toBe("Speaks for their party now");
   });
   it("says so when an MP has always voted with their party", () => {
     const s = mpReportSpec({ politician, votes: { cast: 30, withParty: 30, against: [] }, link: "x" });
-    expect(s.panelFacts[0].text).toBe("With their party in all 30 recorded votes.");
+    expect(items(s, "How they vote")).toEqual(["With their party in all 30 recorded votes."]);
   });
   it("leaves out anything it does not know, rather than showing a zero", () => {
     const s = mpReportSpec({ politician: { name: "B", party: "Independent" }, link: "x" });
     expect(s.stats).toEqual([]);
-    expect(s.note).toBeNull();
-    expect(s.bars).toEqual([]);
-    expect(s.panelFacts).toEqual([]);
+    expect(titles(s)).toEqual([]);
+    expect(s.since).toBeNull();
   });
 });
 
@@ -151,11 +164,11 @@ describe("areaShareSpec", () => {
 
 describe("business costs on the report card", () => {
   const expenses = { total: 6366, year: "26_27", previousYear: { year: "25_26", total: 335578 } };
-  const fact = (now) => mpReportSpec({ politician: { name: "A B" }, expenses, now }).panelFacts.find((f) => f.label === "Business costs").text;
+  const fact = (now) => mpReportSpec({ politician: { name: "A B" }, expenses, now }).columns.flat().find((c) => c.title === "Business costs").items[0];
   it("calls a year still running 'so far' and does not set it against a whole year as like for like", () => {
-    expect(fact(new Date("2026-12-13"))).toBe("£6,366 claimed so far in 2026/27. £335,578 in the whole year before.");
+    expect(fact(new Date("2026-12-13"))).toBe("£6,366 claimed so far in 2026/27. £335,578 in the whole year before. Mostly pays staff and office costs.");
   });
   it("compares two finished years", () => {
-    expect(fact(new Date("2027-06-01"))).toBe("£6,366 claimed in 2026/27, against £335,578 the year before.");
+    expect(fact(new Date("2027-06-01"))).toBe("£6,366 claimed in 2026/27, against £335,578 the year before. Mostly pays staff and office costs.");
   });
 });

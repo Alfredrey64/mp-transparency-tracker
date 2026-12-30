@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { drawShareCard, sourceLine, W, H, FOOT } from "./shareCard";
+import { drawShareCard, cardSize, sourceLine, W, H, FOOT } from "./shareCard";
 import * as specs from "./shareSpecs";
 
 // A stand-in for the canvas that notes where every piece of text lands, so each kind of card can be checked for words drawn over one another or off the edge.
@@ -33,9 +33,11 @@ function problems(spec) {
   const { ctx, texts } = fakeCanvas();
   drawShareCard(ctx, spec);
   const out = [];
+  const [, height] = cardSize(spec, ctx);
+  const foot = height - (H - FOOT);
   for (const [i, a] of texts.entries()) {
-    if (a.x0 < 0 || a.x1 > W + 1 || a.y0 < 0 || a.y1 > H) out.push(`off the card: ${a.value}`);
-    if (a.y0 < FOOT && a.y1 > FOOT) out.push(`on the foot's edge: ${a.value}`);
+    if (a.x0 < 0 || a.x1 > W + 1 || a.y0 < 0 || a.y1 > height) out.push(`off the card: ${a.value}`);
+    if (a.y0 < foot && a.y1 > foot) out.push(`on the foot's edge: ${a.value}`);
     for (const b of texts.slice(i + 1)) {
       if (a.x0 < b.x1 - 1 && b.x0 < a.x1 - 1 && a.y0 < b.y1 - 1 && b.y0 < a.y1 - 1) out.push(`"${a.value}" is drawn over "${b.value}"`);
     }
@@ -55,6 +57,12 @@ const line = { points: Array.from({ length: 30 }, (_, i) => [1996 + i, 2 + (i % 
 
 const CARDS = {
   "report card, everything": specs.mpReportSpec({ politician: mp, career: [1992], votes, interests: [{ interest_category: "Employment and earnings", value: 3400000, id: 1 }], expenses: { total: 245000, year: "24_25", previousYear: { total: 30100 } }, committees, questions: 12040, topSources: sources }),
+  "report card, a long career and two posts": specs.mpReportSpec({
+    politician: mp, career: [1997], votes, committees, questions: 12040, topSources: sources, speaking: { count: 1234 },
+    interests: [{ interest_category: "Employment and earnings", value: 3400000, id: 1 }], expenses: { total: 245000, year: "24_25", previousYear: { total: 30100 } },
+    detail: { g: ["2026-07-22", "2025-01-01"].map((d) => ["Parliamentary Under-Secretary of State (Department for Business, Innovation, Science and Trade) (Jointly with the Department for Energy Security and Net Zero)", "x", d, null]).concat([["Assistant Whip", "x", "2024-07-09", "2025-01-01"]]), o: Array.from({ length: 6 }, (_, i) => [`Shadow Minister (Department for Communities and Local Government) (Housing and Planning) number ${i}`, "x", "2010-05-12", `201${i}-10-08`]) },
+    result: { result: { date: "2024-07-04", isGeneralElection: true, majority: 15080, turnoutPct: 52.6, candidates: [{ share: 0.59 }, { party: "Scottish National Party" }] } },
+  }),
   "report card, a plain name": specs.mpReportSpec({ politician: { ...mp, name: "Sir Geoffrey Cox", party: "Conservative", cabinet_role: null }, career: [2005], votes, committees: [], questions: 3 }),
   "MP": specs.mpShareSpec({ politician: mp, career: [2005, 6, 2], interestCount: 14, totalDeclared: 3400000 }),
   "seat": specs.seatShareSpec(seat),
@@ -82,5 +90,13 @@ describe("share cards", () => {
   it("does not repeat the site's name in the source line", () => {
     expect(sourceLine("Domesday Live · from Parliament's official records")).toBe("From Parliament's official records");
     expect(sourceLine("Domesday Live")).toBe("");
+  });
+});
+
+describe("the report card", () => {
+  it("leads with the post the MP holds, and gets its columns onto the picture", () => {
+    const { texts } = problems(CARDS["report card, a long career and two posts"]);
+    const words = texts.map((t) => t.value);
+    for (const heading of ["In government now", "Government posts held before", "How they won the seat", "Where declared money came from", "How they vote"]) expect(words).toContain(heading);
   });
 });

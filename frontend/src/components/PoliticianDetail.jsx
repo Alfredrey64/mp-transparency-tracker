@@ -6,6 +6,8 @@ import PageGuide from "./PageGuide";
 import { DeclaredMeaning } from "./MpMeaning";
 import ShareButton from "./ShareButton";
 import { mpReportSpec } from "../lib/shareSpecs";
+import { loadCareerDetail } from "../lib/careerDetail";
+import { mpSpeaking } from "../lib/dataFiles";
 import { m as motion, AnimatePresence } from "motion/react";
 import { supabase } from "../supabaseClient";
 import { COLORS, FONT_DISPLAY, FONT_BODY, PAGE_PADDING, readable } from "../theme";
@@ -196,24 +198,33 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
                   {politician.constituency}
                 </button>
               </li>
-              {office && <li className="mp-tenure">MP for {office}</li>}
             </ul>
+            {(office || totalDeclaredValue > 0) && (
+              <p className="mp-facts">
+                {office && <span>MP for <b>{office}</b></span>}
+                {totalDeclaredValue > 0 && <span><b>£{Math.round(totalDeclaredValue).toLocaleString("en-GB")}</b> declared money</span>}
+              </p>
+            )}
             <div className="mp-band-actions">
               <ShareButton
                 filename={`${politician.name}-report-card`}
                 label="Share report card"
+                size={[1200, 1300]}
                 getSpec={async () => {
-                  const [careers, rows, questions, money] = await Promise.all([
+                  const [careers, rows, questions, money, detail, result, speaking] = await Promise.all([
                     import("../data/mpCareers.json").then((m) => m.default),
                     fetchAllRows(() => supabase.from("voting_records").select("title, date, voted_with_party_majority").eq("politician_id", politician.id).order("date", { ascending: false })).catch(() => []),
                     supabase.from("written_questions").select("*", { count: "exact", head: true }).eq("politician_id", politician.id).then((r) => r.count ?? 0).catch(() => 0),
                     topSources(interests, 4),
+                    loadCareerDetail(politician.parliament_member_id).catch(() => null),
+                    import("../data/constituencies.json").then((m) => Object.values(m.default.constituencies).find((c) => c.mp?.memberId === politician.parliament_member_id) ?? null).catch(() => null),
+                    mpSpeaking().then((m) => m.default.members?.[politician.parliament_member_id] ?? null).catch(() => null),
                   ]);
                   const counted = rows.filter((r) => r.voted_with_party_majority !== null && r.voted_with_party_majority !== undefined);
                   const votes = counted.length ? { cast: counted.length, withParty: counted.filter((r) => r.voted_with_party_majority).length, against: counted.filter((r) => !r.voted_with_party_majority).map((r) => ({ title: r.title, date: r.date })), hasParty: !/^(independent|speaker)/i.test(politician.party ?? "") } : null;
-                  return mpReportSpec({ politician, career: careers.mps[politician.parliament_member_id], votes, interests, expenses: politician.ipsa_expenses ?? null, committees: myCommittees.map((c) => c.name), questions, topSources: money, link: window.location.href });
+                  return mpReportSpec({ politician, career: careers.mps[politician.parliament_member_id], detail, result, speaking, votes, interests, expenses: politician.ipsa_expenses ?? null, committees: myCommittees.map((c) => c.name), questions, topSources: money, link: window.location.href });
                 }}
-                style={{ color: "#fff", background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.45)", borderRadius: 999, minHeight: 44, padding: "0 20px", fontSize: 14 }}
+                style={{ color: "#fff", background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.45)", borderRadius: 999, minHeight: 44, padding: "0 17px", fontSize: 14 }}
               />
               <button
                 type="button"
@@ -226,12 +237,6 @@ export default function PoliticianDetail({ politician, onBack, onNavigate }) {
                 <IconStar size={17} filled={watched} />
                 {watched ? "Watching" : "Watch this MP"}
               </button>
-              {totalDeclaredValue > 0 && (
-                <div className="mp-stat">
-                  <b>£{Math.round(totalDeclaredValue).toLocaleString()}</b>
-                  <span>declared money</span>
-                </div>
-              )}
             </div>
           </div>
           <SeatMap constituency={politician.constituency} colour={color} />

@@ -1,4 +1,5 @@
 // The small map on an MP's banner: their part of the country drawn large, a pin on the constituency, and the whole UK in the corner to show where that part is.
+// On a phone there is only room for a small round one, so it shows the whole UK.
 // The outlines are fetched only when a profile is opened.
 import { useEffect, useState } from "react";
 import { navigate } from "../lib/route";
@@ -33,12 +34,15 @@ export default function SeatMap({ constituency, colour }) {
             </g>
           </g>
         </svg>
-        <svg className="smap-uk" viewBox={`0 0 ${data.map.width} ${data.map.height}`} aria-hidden="true">
-          {data.map.regions.map((r) => <path key={r.key} d={r.d} className={r.key === at.region.key ? "smap-here" : "smap-land"} />)}
-          <circle cx={x} cy={y} r="24" fill="#fff" />
-        </svg>
+        {/* The whole UK: in the corner to say where that part is, and on a phone it is the map. */}
+        <span className="smap-uk">
+          <svg viewBox={`0 0 ${data.map.width} ${data.map.height}`} aria-hidden="true">
+            {data.map.regions.map((r) => <path key={r.key} d={r.d} className={r.key === at.region.key ? "smap-here" : "smap-land"} />)}
+            <circle cx={x} cy={y} r="26" fill="#fff" />
+          </svg>
+        </span>
+        <span className="smap-name">{at.region.name}</span>
       </span>
-      <span className="smap-name"><b>{constituency}</b><small>{at.region.name}</small></span>
     </button>
   );
 }

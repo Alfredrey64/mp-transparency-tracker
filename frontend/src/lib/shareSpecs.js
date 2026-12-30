@@ -1,6 +1,6 @@
 // What goes on each share card, as plain data. The drawing is in
 // shareCard.js; keeping the content here means it can be tested without a
-// canvas. A card is 1200 x 630 and holds a kicker, a title, a subtitle, up to
+// canvas. A card is 1200 x 630 (an MP's report card is taller, see reportCard.js) and holds a kicker, a title, a subtitle, up to
 // four big figures, up to six bars and/or a hexagon map, and a footer.
 import { inTotals, totalOf, oneRowPerEntry } from "./moneyKinds.js";
 import { financialYearLabel } from "./format.js";
@@ -34,77 +34,114 @@ export function mpShareSpec({ politician, career, interestCount = 0, totalDeclar
   };
 }
 
-// An MP's report card: what this particular MP does with the job, on one image. The left shows the headline figures and their role; the panel on the
-// right shows where their declared money came from (or, failing that, what they claimed in business costs), then specifics on how they vote and claim.
+// An MP's report card: the post they hold, the ones they held before, how they won their seat, their declared money and what they do in the Commons, on one tall image.
 // Anything not known is left out, never shown as a zero.
-// votes: { cast, withParty, against: [{ title, date }] } (against newest first); interests: their declared interests (rows); expenses: the IPSA summary.
-export function mpReportSpec({ politician, career, votes, interests = [], expenses = null, committees = [], questions = 0, link, topSources = [], now = new Date() }) {
+// votes: { cast, withParty, against: [{ title, date }] } (against newest first); detail: their row of careerDetail ({ g, o } posts as [title, department, from, to]);
+// result: their seat's entry in constituencies.json; speaking: { count, median }; interests: their declared interests (rows); expenses: the IPSA summary.
+const monthYear = (d) => new Date(`${String(d).slice(0, 10)}T12:00:00Z`).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+const yearSpan = (from, to) => {
+  const a = String(from).slice(0, 4);
+  const b = String(to).slice(0, 4);
+  return a === b ? a : `${a} to ${b}`;
+};
+
+// The job they hold now, from Parliament's record of government and party posts.
+function roleNow(politician, detail) {
+  if (/^speaker/i.test(politician.party ?? "")) return { label: "Role now", posts: [{ title: "Speaker of the House of Commons", note: "Chairs debates and does not vote with any party." }] };
+  const open = (list) => (list ?? []).filter((p) => !p[3]).map((p) => ({ title: p[0].trim(), note: p[2] ? `Since ${monthYear(p[2])}` : null }));
+  const government = open(detail?.g);
+  if (government.length) return { label: "In government now", posts: government.slice(0, 2) };
+  const party = open(detail?.o);
+  if (party.length) return { label: party[0].title.startsWith("Shadow") ? "In the shadow team now" : "Speaks for their party now", posts: party.slice(0, 2) };
+  if (!detail && politician.cabinet_role) return { label: "In government now", posts: [{ title: politician.cabinet_role, note: null }] };
+  if (!detail) return null;
+  return { label: "Role now", posts: [{ title: "No government or front bench post", note: "Their work is in the Commons, its committees and their constituency." }] };
+}
+
+export function mpReportSpec({ politician, career, detail = null, result = null, speaking = null, votes, interests = [], expenses = null, committees = [], questions = 0, link, topSources = [], now = new Date() }) {
   // Claims for the year now running are only part of a year, so they are called "so far" and never set against a whole year as if like for like.
   const running = 2000 + Number(String(expenses?.year ?? "").split("_")[0]) === (now.getMonth() >= 3 ? now.getFullYear() : now.getFullYear() - 1);
-  const stats = [];
-  if (votes?.cast > 0) {
-    if (votes.hasParty !== false) stats.push({ value: `${Math.round((votes.withParty / votes.cast) * 100)}%`, label: "of votes with their party" });
-    stats.push({ value: fmt(votes.cast), label: "votes recorded" });
-  }
+  const hasParty = votes?.hasParty !== false;
+  const accent = colour(politician.party_colour);
   const valued = oneRowPerEntry(interests.filter(inTotals));
   const total = totalOf(interests);
   const entries = oneRowPerEntry(interests).length;
+
+  const stats = [];
+  // A share of only a handful of votes would mislead, so it is left to the sentence below, which gives both numbers.
+  if (votes?.cast >= 10 && hasParty) stats.push({ value: `${Math.round((votes.withParty / votes.cast) * 100)}%`, label: "of votes with their party" });
   if (entries > 0) stats.push({ value: total > 0 ? `£${fmt(total)}` : String(entries), label: total > 0 ? `declared, in ${plural(valued.length, "entry", "entries")}` : entries === 1 ? "declared interest" : "declared interests" });
+  if (speaking?.count > 0) stats.push({ value: fmt(speaking.count), label: "times spoke in the Commons in a year" });
   if (questions > 0) stats.push({ value: fmt(questions), label: "written questions asked" });
-  if (stats.length < 4 && committees.length > 0) stats.push({ value: String(committees.length), label: committees.length === 1 ? "committee" : "committees" });
+  if (stats.length < 4 && votes?.cast > 0) stats.push({ value: fmt(votes.cast), label: "votes recorded" });
 
-  const bits = [];
-  if (politician.cabinet_role) bits.push(politician.cabinet_role);
-  if (Array.isArray(career) && career[0] != null) bits.push(`MP since ${career[0]}`);
-  if (committees.length) bits.push(`Sits on ${committees.slice(0, 2).join(" and ")}${committees.length > 2 ? ` and ${committees.length - 2} more` : ""}`);
+  // Parliament records a post again when its holder is reappointed: one line for each post, from the first day to the last, newest first.
+  const past = (list) => {
+    const held = new Map();
+    for (const p of (list ?? []).filter((x) => x[3])) {
+      const title = p[0].trim();
+      const was = held.get(title);
+      held.set(title, was ? { from: p[2] < was.from ? p[2] : was.from, to: p[3] > was.to ? p[3] : was.to } : { from: p[2], to: p[3] });
+    }
+    return [...held].sort(([, a], [, b]) => String(b.to).localeCompare(String(a.to))).map(([title, span]) => ({ title, years: yearSpan(span.from, span.to) }));
+  };
 
-  // The panel: declared money by source, else business costs by category.
-  let panelTitle = null;
-  let bars = [];
-  if (topSources.length) {
-    const max = topSources[0].total || 1;
-    panelTitle = "Biggest declared sources of money";
-    bars = topSources.slice(0, 4).map((t) => ({ label: t.name, valueText: `£${fmt(t.total)}`, fraction: t.total / max, colour: colour(politician.party_colour) }));
-  } else if (expenses?.byCategory?.length) {
-    const cats = expenses.byCategory.filter((c) => c.amount > 0).slice(0, 4);
-    const max = cats[0]?.amount || 1;
-    panelTitle = `Business costs claimed${running ? " so far" : ""}, ${financialYearLabel(expenses.year)}`;
-    bars = cats.map((c) => ({ label: c.category, valueText: `£${fmt(c.amount)}`, fraction: c.amount / max, colour: colour(politician.party_colour) }));
+  const seat = [];
+  const r = result?.result;
+  if (r?.majority != null) {
+    const second = r.candidates?.[1]?.party;
+    const share = r.candidates?.[0]?.share;
+    const when = r.isGeneralElection === false ? `the ${String(r.date).slice(0, 4)} by-election` : String(r.date).slice(0, 4);
+    seat.push(`Won in ${when} by ${fmt(r.majority)} votes${second ? `, ahead of ${second}` : ""}.`);
+    const bits = [share != null ? `${Math.round(share * 100)}% of the vote` : null, r.turnoutPct != null ? `turnout ${Math.round(r.turnoutPct)}%` : null].filter(Boolean).join(", ");
+    if (bits) seat.push(`${bits.charAt(0).toUpperCase()}${bits.slice(1)}.`);
   }
 
-  const panelFacts = [];
-  if (votes?.cast > 0 && votes.hasParty !== false) {
+  const voting = [];
+  if (votes?.cast > 0 && hasParty) {
     const n = votes.against?.length ?? 0;
-    panelFacts.push({
-      label: "How they vote",
-      text: n === 0 ? `With their party in all ${fmt(votes.cast)} recorded votes.` : `Voted against their party ${plural(n, "time", "times")}. Most recent: ${votes.against[0].title}.`,
-    });
+    voting.push(n === 0 ? `With their party in all ${fmt(votes.cast)} recorded votes.` : `Voted against their party ${plural(n, "time", "times")} in ${fmt(votes.cast)} votes. Most recent: ${votes.against[0].title}.`);
   }
-  if (expenses?.total > 0) {
+
+  // Only this financial year or the one before: an MP back after years away has old claims on record, which would read as current.
+  const fy = now.getMonth() >= 3 ? now.getFullYear() : now.getFullYear() - 1;
+  const costs = [];
+  if (expenses?.total > 0 && 2000 + Number(String(expenses.year ?? "").split("_")[0]) >= fy - 1) {
     const prev = expenses.previousYear?.total;
     const year = financialYearLabel(expenses.year);
     let text = `£${fmt(expenses.total)} claimed ${running ? "so far in" : "in"} ${year}`;
     if (prev > 0) text += running ? `. £${fmt(prev)} in the whole year before` : `, against £${fmt(prev)} the year before`;
-    panelFacts.push({ label: "Business costs", text: `${text}.` });
-  }
-  if (topSources.length && total > 0) {
-    const share = topSources[0].total / total;
-    if (share >= 0.5 && topSources.length > 1) panelFacts.push({ label: "Where the money came from", text: `${Math.round(share * 100)}% of the declared value came from ${topSources[0].name}.` });
+    costs.push(`${text}. Mostly pays staff and office costs.`);
   }
 
+  const max = topSources[0]?.total || 1;
+  const money = topSources.slice(0, 3).map((t) => ({ label: t.name, valueText: `£${fmt(t.total)}`, fraction: t.total / max, colour: accent }));
+
+  const section = (title, kind, items) => (items.length ? { title, kind, items } : null);
+  const left = [
+    section("Government posts held before", "posts", past(detail?.g).slice(0, 3)),
+    section("How they won the seat", "text", seat),
+    section("Shadow and party posts before", "posts", past(detail?.o).slice(0, 2)),
+    section("Committees they sit on", "text", committees.slice(0, 3).map((c) => c.replace(/ Committee$/, ""))),
+  ].filter(Boolean);
+  const right = [
+    section("Where declared money came from", "bars", money),
+    section("How they vote", "text", voting),
+    section("Business costs", "text", costs),
+  ].filter(Boolean);
+
   return {
+    layout: "report",
     kicker: "MP report card",
     photo: politician.thumbnail_url ?? null,
     initials: String(politician.name ?? "").replace(/^(The |Rt Hon |Dame |Sir |Lord |Baroness |Lady |Dr |Mr |Mrs |Ms )+/i, "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase(),
     title: politician.name,
     subtitle: [politician.party, politician.constituency].filter(Boolean).join(" · "),
-    accent: colour(politician.party_colour),
+    since: Array.isArray(career) && career[0] != null ? `First elected to the Commons in ${career[0]}` : null,
+    accent,
+    role: roleNow(politician, detail),
     stats: stats.slice(0, 4),
-    note: bits.length ? bits.join(". ") + "." : null,
-    noteParts: bits,
-    panelTitle,
-    bars,
-    panelFacts: panelFacts.slice(0, 2),
+    columns: [left, right],
     footer: `${CARD_SITE} · from Parliament's official records`,
     link,
   };

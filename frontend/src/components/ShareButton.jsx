@@ -19,7 +19,7 @@ function IconShare({ size = 15 }) {
 // A "Share" button. getSpec returns what goes on the card (see
 // lib/shareSpecs.js), when the button is clicked, so nothing is worked out
 // until someone asks for it. `filename` names the downloaded image.
-export default function ShareButton({ getSpec, filename = "domesday-live", label = "Share", style }) {
+export default function ShareButton({ getSpec, filename = "domesday-live", label = "Share", style, size }) {
   const t = useT();
   const [open, setOpen] = useState(null);
   return (
@@ -35,7 +35,7 @@ export default function ShareButton({ getSpec, filename = "domesday-live", label
       {open && (
         <ErrorBoundary quiet>
           <Suspense fallback={null}>
-            <ShareDialog getSpec={getSpec} filename={filename} returnFocusTo={open.opener} onClose={() => setOpen(null)} />
+            <ShareDialog getSpec={getSpec} filename={filename} returnFocusTo={open.opener} size={size} onClose={() => setOpen(null)} />
           </Suspense>
         </ErrorBoundary>
       )}

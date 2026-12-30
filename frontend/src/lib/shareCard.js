@@ -3,6 +3,7 @@
 // Space is shared out from the bottom up (foot, figures, then the heading), so nothing is ever drawn over anything else; what will not fit is left off.
 import { FONT_DISPLAY, FONT_BODY, FONT_NUMERIC } from "../theme";
 import { wrapLines } from "./shareSpecs";
+import { drawReportCard, reportHeight, REPORT_W } from "./reportCard";
 import { fullPortraitUrl, hqPortraitUrl } from "./portrait";
 import { COVER_LEFT, COVER_RIGHT, PAGE_LEFT, PAGE_RIGHT, RIBBON, RULES_LEFT, RULES_RIGHT } from "./bookMark";
 
@@ -275,8 +276,8 @@ async function loadPortrait(url) {
 
 // The portrait: a tall rounded frame with the party colour along its foot, or the person's initials on that colour.
 const FACE = { x: PAD, y: MAST + 34, w: 176, h: 216 };
-function drawPortrait(ctx, photo, initials, accent) {
-  const { x, y, w, h } = FACE;
+function drawPortrait(ctx, photo, initials, accent, box = FACE) {
+  const { x, y, w, h } = box;
   ctx.save();
   ctx.shadowColor = "rgba(0,0,0,0.45)";
   ctx.shadowBlur = 24;
@@ -340,12 +341,12 @@ export function sourceLine(footer) {
   return line.charAt(0).toUpperCase() + line.slice(1);
 }
 
-function drawFoot(ctx, spec) {
+function drawFoot(ctx, spec, foot = FOOT, height = H) {
   ctx.fillStyle = "#0b1024";
-  ctx.fillRect(0, FOOT, W, H - FOOT);
+  ctx.fillRect(0, foot, W, height - foot);
   ctx.font = `400 18px ${FONT_BODY}`;
-  text(ctx, fit(ctx, sourceLine(spec.footer), W - PAD * 2 - 280), PAD, FOOT + 41, { font: `400 18px ${FONT_BODY}`, colour: FAINT });
-  text(ctx, "domesdaylive.co.uk", W - PAD, FOOT + 41, { font: `700 19px ${FONT_BODY}`, colour: INK, align: "right" });
+  text(ctx, fit(ctx, sourceLine(spec.footer), W - PAD * 2 - 280), PAD, foot + 41, { font: `400 18px ${FONT_BODY}`, colour: FAINT });
+  text(ctx, "domesdaylive.co.uk", W - PAD, foot + 41, { font: `700 19px ${FONT_BODY}`, colour: INK, align: "right" });
 }
 
 // Rows of seats in a half circle, for a card with nothing to chart.
@@ -486,8 +487,14 @@ function drawHeading(ctx, spec, width, limit, big) {
   drawNote(ctx, noteLines(ctx, spec, width, room), PAD, y + 42);
 }
 
-// The whole card, on a 1200 x 630 canvas context. Separate from the canvas itself so a test can check what goes where.
+const kit = () => ({ text, wrap, fit, roundRect, shade, lightness, drawMasthead, drawPortrait, drawFoot });
+
+// A card's size: an MP's report card is taller than the rest, by as much as it has to say.
+export const cardSize = (spec, ctx) => (spec?.layout === "report" ? [REPORT_W, reportHeight(ctx, spec, kit())] : [W, H]);
+
+// The whole card, on a canvas context of that size. Separate from the canvas itself so a test can check what goes where.
 export function drawShareCard(ctx, spec, photo = null) {
+  if (spec.layout === "report") return drawReportCard(ctx, spec, photo, kit());
   const accent = spec.accent || "#1E4FB8";
   const wantsPortrait = Boolean(spec.photo || spec.initials);
   const hasBars = Boolean(spec.bars?.length || spec.panelFacts?.length);
@@ -531,9 +538,10 @@ export async function renderShareCard(spec, { withPhoto = true } = {}) {
   await loadFonts();
   const photo = withPhoto && spec.photo ? await loadPortrait(spec.photo) : null;
   const canvas = document.createElement("canvas");
-  canvas.width = W * SCALE;
-  canvas.height = H * SCALE;
   const ctx = canvas.getContext("2d");
+  const [w, h] = cardSize(spec, ctx); // measuring needs the context; setting the size afterwards clears it
+  canvas.width = w * SCALE;
+  canvas.height = h * SCALE;
   ctx.scale(SCALE, SCALE);
   drawShareCard(ctx, spec, photo);
 

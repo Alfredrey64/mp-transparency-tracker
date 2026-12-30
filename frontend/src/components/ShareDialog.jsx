@@ -13,7 +13,9 @@ import { useDialog } from "../lib/useDialog";
 // above) because it is mostly a picture. Behaves like a proper dialog:
 // focus moves in and returns, Escape and a click outside close it, Tab stays
 // inside, and the page behind doesn't scroll.
-export default function ShareDialog({ getSpec, filename, returnFocusTo, onClose: closeNow }) {
+export default function ShareDialog({ getSpec, filename, returnFocusTo, onClose: closeNow, size = [1200, 630] }) {
+  const [drawn, setDrawn] = useState(null); // the picture's own size, once it is here: a report card is only as tall as it needs to be
+  const [w, h] = drawn ?? size;
   const [closing, onClose] = useExit(closeNow);
   const [url, setUrl] = useState(null);
   const [blob, setBlob] = useState(null);
@@ -96,9 +98,9 @@ export default function ShareDialog({ getSpec, filename, returnFocusTo, onClose:
           </button>
         </div>
 
-        <div style={{ aspectRatio: "1200 / 630", background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 12, overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div style={{ aspectRatio: `${w} / ${h}`, maxWidth: size[1] > 630 ? `calc(${((64 * w) / h).toFixed(1)}vh / var(--ui-zoom, 1))` : undefined, margin: "0 auto", background: COLORS.paperCard, border: `1px solid ${COLORS.hairline}`, borderRadius: 12, overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
           {url ? (
-            <img loading="lazy" decoding="async" src={url} alt="The share card: a picture summarising this page" style={{ width: "100%", height: "100%", display: "block" }} />
+            <img loading="lazy" decoding="async" src={url} onLoad={(e) => setDrawn([e.currentTarget.naturalWidth, e.currentTarget.naturalHeight])} alt="The share card: a picture summarising this page" style={{ width: "100%", height: "100%", display: "block" }} />
           ) : (
             <span style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: COLORS.inkSoft }}>{error ? "Couldn't make the image. Try again in a moment." : "Drawing your card…"}</span>
           )}
