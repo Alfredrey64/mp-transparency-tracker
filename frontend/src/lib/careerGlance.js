@@ -1,5 +1,5 @@
-// The four strips under the staircase in "Career so far": time served, elections, committees and party, worked out from summarise() and buildEvents() in careerTimeline.js.
-// Pure, so it can be tested. The staircase of posts itself is lib/careerClimb.js.
+// The four facts under the chart in "Career so far": time served, elections, committees and party, worked out from summarise() and buildEvents() in careerTimeline.js.
+// Pure, so it can be tested. The ranks and the chart of them over time are lib/careerClimb.js.
 import { buildEvents, duration, mergeSeats, monthYear, ms } from "./careerTimeline";
 
 // Whole years completed, as the banner at the top of the page counts them.

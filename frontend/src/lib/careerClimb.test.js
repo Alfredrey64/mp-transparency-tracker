@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
-import { climb, stepFor, STEPS } from "./careerClimb";
+import { careerPath, climb, stepFor, STEPS, GENERAL_ELECTIONS } from "./careerClimb";
 
 const at = (title, side) => { const i = stepFor(title, side); return i === null ? null : STEPS[i].key; };
 const detail = (more) => ({ h: [], s: [], p: [], g: [], o: [], x: [], c: [], l: [], lords: [], ...more });
@@ -58,5 +58,48 @@ describe("climb", () => {
   it("leaves a backbencher on the first step", () => {
     const c = climb(detail({ s: [["Testford", "2024-07-04", null, 1]] }));
     expect(c).toMatchObject({ top: 0, now: null, other: [] });
+  });
+});
+
+describe("careerPath", () => {
+  const NOW = Date.parse("2026-01-01");
+  it("steps up for a post and back down when it ends, ignoring a reshuffle's few days", () => {
+    const c = careerPath(detail({
+      s: [["Testford", "2017-06-08", "2024-05-30", 2], ["Testford", "2024-07-04", null, 1]],
+      h: [["2017-06-08", "2024-05-30"], ["2024-07-04", null]],
+      o: [["Shadow Minister (Defence)", "Defence", "2018-01-10", "2019-01-10"], ["Shadow Minister (Home Office)", "Home Office", "2019-01-20", "2020-03-01"]],
+    }), NOW);
+    expect(c.spells.map((s) => s.rank)).toEqual([0, 2, 0]);
+    expect(c.spells[1].side).toBe("opp");
+    expect(c.spells[1].titles).toHaveLength(2);
+    expect(c.votes.map((v) => [new Date(v.at).getFullYear(), v.won])).toEqual([[2017, true], [2019, true], [2024, true]]);
+  });
+  it("leaves a break in service as a gap, and marks a by-election and a lost election", () => {
+    const c = careerPath(detail({
+      s: [["Testford", "2005-05-05", "2010-04-12", 1], ["Otherton", "2014-10-09", null, 4]],
+      l: [["Testford", "2010-05-06"]],
+    }), NOW);
+    expect(c.spells.map((s) => s.rank)).toEqual([0, null, 0]);
+    expect(c.votes.find((v) => !v.won)).toMatchObject({ seat: "Testford" });
+    expect(c.votes.some((v) => v.won && v.seat === "Otherton" && new Date(v.at).getFullYear() === 2014)).toBe(true);
+  });
+  it("has nothing to draw for someone who never sat", () => {
+    expect(careerPath(detail({}), NOW)).toBe(null);
+  });
+});
+
+// The chart ticks each general election from a list in the code. After a new one, the refreshed career data has hundreds of seats beginning on a day the list lacks.
+describe("the list of general elections", () => {
+  it("has every day on which more than a hundred seats began", () => {
+    const dir = new URL("../data/careerDetail/", import.meta.url);
+    const starts = new Map();
+    for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
+      for (const d of Object.values(JSON.parse(readFileSync(new URL(file, dir), "utf8")))) {
+        for (const [, start] of d?.s ?? []) starts.set(start, (starts.get(start) ?? 0) + 1);
+      }
+    }
+    const big = [...starts].filter(([, n]) => n > 100).map(([day]) => day);
+    expect(big.length).toBeGreaterThan(0);
+    expect(big.filter((day) => !GENERAL_ELECTIONS.includes(day))).toEqual([]);
   });
 });
