@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T12:00:29.312Z",
-  "succeededCount": 76,
+  "generatedAt": "2027-01-01T12:09:32.717Z",
+  "succeededCount": 73,
   "totalCount": 76,
   "sources": [
     {
@@ -153,7 +153,7 @@
     },
     {
       "label": "Councils (councillors, make-up, election dates)",
-      "succeeded": true
+      "succeeded": false
     },
     {
       "label": "Councillor list (searchable, every council)",
@@ -185,7 +185,7 @@
     },
     {
       "label": "Statutory instruments",
-      "succeeded": true
+      "succeeded": false
     },
     {
       "label": "Backbench bills and early day motions",
@@ -281,7 +281,7 @@
     },
     {
       "label": "Acts of Parliament made law this year (legislation.gov.uk)",
-      "succeeded": true
+      "succeeded": false
     },
     {
       "label": "What each report, instrument and amended clause says it is about (from the authors' own documents)",
