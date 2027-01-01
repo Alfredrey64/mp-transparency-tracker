@@ -74,7 +74,8 @@ const DISSOLVED = 120 * DAY;
 export const GENERAL_ELECTIONS = ["1970-06-18", "1974-02-28", "1974-10-10", "1979-05-03", "1983-06-09", "1987-06-11", "1992-04-09", ...Object.values(ELECTIONS).filter((d) => d > "1992-04-09")];
 
 // The same record as a line through time, for the chart: how high they were in each stretch since they first sat in the Commons, and the elections along the way.
-// { from, to, spells: [{ from, to, rank, side, titles }], votes: [{ at, won, seat }] }; rank is null for time out of the Commons with no post. Null if they never sat.
+// { from, to, spells: [{ from, to, rank, side, titles }], chapters: [{ …the same, and seat }], votes: [{ at, won, seat }] }; rank is null for time out of the Commons with no post.
+// Null if they never sat.
 export function careerPath(detail, now = Date.now()) {
   const sat = (detail.h.length ? detail.h : mergeSeats(detail.s).map((s) => [s.start, s.end]))
     .filter((s) => s[0])
@@ -91,26 +92,58 @@ export function careerPath(detail, now = Date.now()) {
   const posts = climb(detail, now).steps.flatMap((step, rank) => (rank ? step.items.map((e) => ({ title: e.title, side: e.side, rank, a: ms(e.start), b: e.end ? ms(e.end) : now })) : []));
   const marks = [...new Set([from, now, ...sat.flat(), ...posts.flatMap((p) => [p.a, p.b])])].filter((t) => t >= from && t <= now).sort((a, b) => a - b);
 
-  const spells = [];
-  for (let i = 0; i + 1 < marks.length; i++) {
-    const [a, b] = [marks[i], marks[i + 1]];
+  // the seats and parties have their own boundaries, so a chapter can say which they held at the time
+  const places = detail.s.filter((r) => r[1]).map(([name, a, b]) => ({ name, a: ms(a), b: b ? ms(b) : now }));
+  const cuts = [...new Set([...marks, ...places.flatMap((r) => [r.a, r.b])])].filter((t) => t >= from && t <= now).sort((a, b) => a - b);
+  const parts = [];
+  for (let i = 0; i + 1 < cuts.length; i++) {
+    const [a, b] = [cuts[i], cuts[i + 1]];
     const mid = (a + b) / 2;
     const held = posts.filter((p) => p.a <= mid && mid < p.b);
     // the highest post held then; a government or shadow post is named ahead of a party one on the same step
     held.sort((x, y) => y.rank - x.rank || Number(x.side === "party") - Number(y.side === "party"));
     const rank = held.length ? held[0].rank : sat.some(([x, y]) => x <= mid && mid < y) ? 0 : null;
-    const titles = held.filter((p) => p.rank === rank).map((p) => p.title);
-    spells.push({ from: a, to: b, rank, side: held[0]?.side ?? null, titles });
+    const seat = places.find((r) => r.a <= mid && mid < r.b)?.name ?? null;
+    parts.push({ from: a, to: b, rank, side: held[0]?.side ?? null, titles: [...new Set(held.map((p) => p.title))], seat });
   }
-  const joined = [];
-  spells.forEach((s, i) => {
-    const last = joined[joined.length - 1];
-    const blip = !s.rank && s.to - s.from < BLIP && last?.rank > 0 && spells[i + 1]?.rank > 0;
-    if (last && (blip || (last.rank === s.rank && last.side === s.side))) {
-      last.to = s.to;
-      last.titles = [...new Set([...last.titles, ...s.titles])];
-    } else joined.push({ ...s });
-  });
+  // A few weeks with no post recorded between two posts is not drawn as a drop to the backbenches: a reshuffle, or the dissolution before a general election.
+  for (let i = 0; i < parts.length; i++) {
+    if (parts[i].rank !== 0 || !(parts[i - 1]?.rank > 0)) continue;
+    let j = i;
+    while (parts[j + 1]?.rank === 0) j++;
+    const gap = parts[j].to - parts[i].from;
+    const election = parts.slice(i, j + 1).some((x) => !x.seat);
+    if (parts[j + 1]?.rank > 0 && gap < (election ? DISSOLVED : BLIP)) {
+      // up to polling day the gap reads as the post before it, and from polling day as the post that follows
+      const poll = election ? GENERAL_ELECTIONS.map(ms).find((g) => g >= parts[i].from && g < parts[j].to) : undefined;
+      for (let k = i; k <= j; k++) {
+        const { rank, side, titles } = poll !== undefined && parts[k].from >= poll ? parts[j + 1] : parts[i - 1];
+        Object.assign(parts[k], { rank, side, titles });
+      }
+    }
+    i = j;
+  }
+  // the weeks of a dissolution stay with the seat they held going into it, so a new seat starts on polling day
+  for (let i = 1; i < parts.length; i++) {
+    if (!parts[i].seat && parts[i].rank !== null && parts[i].to - parts[i].from < DISSOLVED) parts[i].seat = parts[i - 1].seat;
+  }
+  // Chapters: one for each stretch in which their posts and seat stayed the same.
+  const chapters = [];
+  for (const part of parts) {
+    const last = chapters[chapters.length - 1];
+    const same = last && last.rank === part.rank && last.side === part.side && last.seat === part.seat && last.titles.join("|") === part.titles.join("|");
+    if (same) last.to = part.to;
+    else chapters.push({ ...part });
+  }
+  // The line: chapters on the same step and the same side run together.
+  const spells = [];
+  for (const c of chapters) {
+    const last = spells[spells.length - 1];
+    if (last && last.rank === c.rank && last.side === c.side) {
+      last.to = c.to;
+      last.titles = [...new Set([...last.titles, ...c.titles])];
+    } else spells.push({ from: c.from, to: c.to, rank: c.rank, side: c.side, titles: c.titles });
+  }
 
   // a general election counts as won if they held a seat straight afterwards; a seat that began on any other day was a by-election
   const general = GENERAL_ELECTIONS.map(ms);
@@ -121,5 +154,5 @@ export function careerPath(detail, now = Date.now()) {
     ...seats.filter((r) => !general.some((g) => near(g, r.a))).map((r) => ({ at: r.a, won: true, seat: r.seat })),
     ...detail.l.map(([seat, date]) => ({ at: ms(date), won: false, seat })),
   ].filter((v) => v.at >= from - 3 * DAY && v.at <= now).sort((a, b) => a.at - b.at);
-  return { from, to: now, spells: joined, votes };
+  return { from, to: now, spells, chapters, votes };
 }

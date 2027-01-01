@@ -72,7 +72,20 @@ describe("careerPath", () => {
     expect(c.spells.map((s) => s.rank)).toEqual([0, 2, 0]);
     expect(c.spells[1].side).toBe("opp");
     expect(c.spells[1].titles).toHaveLength(2);
+    expect(c.chapters.map((x) => x.titles.join())).toEqual(["", "Shadow Minister (Defence)", "Shadow Minister (Home Office)", ""]);
+    expect(c.chapters.every((x) => x.seat === "Testford")).toBe(true);
     expect(c.votes.map((v) => [new Date(v.at).getFullYear(), v.won])).toEqual([[2017, true], [2019, true], [2024, true]]);
+  });
+  it("does not drop to the backbenches for the weeks of a dissolution between two posts", () => {
+    const c = careerPath(detail({
+      s: [["Testford", "2017-06-08", "2024-05-30", 2], ["Newford", "2024-07-04", null, 1]],
+      h: [["2017-06-08", "2024-05-30"], ["2024-07-04", null]],
+      o: [["Shadow Minister (Defence)", "Defence", "2023-01-10", "2024-05-30"]],
+      g: [["Parliamentary Under-Secretary of State", "Defence", "2024-07-09", null]],
+    }), NOW);
+    expect(c.spells.map((s) => [s.rank, s.side])).toEqual([[0, null], [2, "opp"], [2, "gov"]]);
+    expect(c.chapters.map((x) => x.seat)).toEqual(["Testford", "Testford", "Newford"]);
+    expect(new Date(c.chapters[2].from).toISOString().slice(0, 10)).toBe("2024-07-04");
   });
   it("leaves a break in service as a gap, and marks a by-election and a lost election", () => {
     const c = careerPath(detail({
