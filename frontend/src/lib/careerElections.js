@@ -1,6 +1,6 @@
-// The result behind a tick on the career chart, from the results this site already holds: 2010 to 2019 in electionHistory.json, and the latest vote in each of
-// today's seats in constituencies.json (so a by-election, or the next general election, appears without anything being changed here). The older results' candidate
-// names are in data/electionNames/<year>.json, in the same order as their votes.
+// The result behind a tick on the career chart, from the results this site already holds: 2010 to 2019 in electionHistory.json, the latest vote in each of
+// today's seats in constituencies.json (so a by-election, or the next general election, appears without anything being changed here), and every by-election since
+// 2010 in byElectionResults.json. The older general election results' candidate names are in data/electionNames/<year>.json, in the same order as their votes.
 import { seatKey } from "./constituency";
 import { plainName } from "./plainName";
 
@@ -24,7 +24,7 @@ export function partyAt(spells, t) {
 
 // { rows: [{ party, name, colour, votes, share }], majority, majorityPct, turnout, source } or null if this vote is not held here.
 // `won` and `party` guard against a seat of the same name being a different contest: a win is only shown if their party came first.
-export function resultFor({ seat, day, won, party }, { history, current, names }) {
+export function resultFor({ seat, day, won, party }, { history, current, names, byElections }) {
   const key = seatKey(seat);
   const latest = current?.[key]?.result;
   let found = null;
@@ -42,6 +42,13 @@ export function resultFor({ seat, day, won, party }, { history, current, names }
         majority: row.m, majorityPct: row.p, turnout: row.t, source: "Democracy Club",
       };
     }
+  }
+  const by = !found && byElections?.[`${day}|${key}`];
+  if (by) {
+    found = {
+      rows: by.rows.map(([name, theirParty, colour, votes]) => ({ party: theirParty, name, colour: colour ? `#${colour}` : null, votes, share: (votes / by.total) * 100 })),
+      majority: by.majority, majorityPct: (by.majority / by.total) * 100, turnout: by.turnout, source: "UK Parliament",
+    };
   }
   if (!found) return null;
   // Parliament lists the Speaker as an independent at the polls

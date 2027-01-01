@@ -1,0 +1,36 @@
+/* The box that opens from a lobbying firm (LobbyFirmBox.jsx), and the button its card is. */
+button.st-firm { width: 100%; margin: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+button.st-firm:focus-visible { outline: 3px solid var(--c-ink); outline-offset: 2px; }
+button.st-firm:hover { border-color: color-mix(in srgb, var(--fc) 60%, var(--c-hairline)); }
+.st-firm-text { display: grid; gap: 4px; justify-items: start; min-width: 0; }
+.st-firm-open { display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; font: 800 12.5px/1.3 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.st-firm-open i { display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: var(--fc); color: #fff; font: 800 12px/1 "Public Sans", system-ui, sans-serif; font-style: normal; }
+
+.lfb .mp-top { justify-content: flex-start; align-items: center; }
+.lfb .mp-top .st-firm-mono { flex: none; display: grid; place-items: center; width: 58px; height: 58px; box-sizing: border-box; overflow: hidden; border-radius: 16px; border: 1px solid var(--c-hairline); background: #fff; color: #1B2438; font: 800 17px "Public Sans", system-ui, sans-serif; }
+.lfb .mp-top .st-firm-mono img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.lfb-title { flex: 1; min-width: 0; }
+.lfb-title h2 { overflow-wrap: anywhere; }
+.lfb ul { list-style: none; margin: 0; padding: 0; }
+.lfb-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.lfb-stats li { display: grid; justify-items: center; gap: 4px; padding: 14px 10px; border-radius: 16px; background: color-mix(in srgb, var(--c) 9%, var(--c-paper-card)); border: 1px solid color-mix(in srgb, var(--c) 28%, var(--c-hairline)); text-align: center; }
+.lfb-stats svg { color: color-mix(in srgb, var(--c) 70%, var(--c-ink)); }
+.lfb-stats b { font: 800 30px/1 "Figures", "Newsreader", Georgia, serif; }
+.lfb-stats span { font: 600 12.5px/1.35 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); text-wrap: balance; }
+.lfb .lfb-owners { display: grid; gap: 8px; }
+.lfb-owners li { display: grid; gap: 2px; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--c-hairline); border-left: 4px solid var(--c); }
+.lfb-owners b { font: 800 15px/1.35 "Public Sans", system-ui, sans-serif; overflow-wrap: anywhere; }
+.lfb-owners span { font: 500 13.5px/1.45 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.lfb .lfb-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 8px; }
+.lfb-people li { display: grid; gap: 1px; padding: 9px 12px; border-radius: 12px; background: color-mix(in srgb, var(--c-ink) 5%, transparent); }
+.lfb-people b { font: 700 14px/1.35 "Public Sans", system-ui, sans-serif; overflow-wrap: anywhere; }
+.lfb-people span { font: 500 12.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
+.lfb .lfb-how { display: grid; gap: 8px; margin-top: 10px; }
+.lfb-how li { position: relative; padding-left: 20px; font: 400 14.5px/1.55 "Public Sans", system-ui, sans-serif; }
+.lfb-how li::before { content: ""; position: absolute; left: 2px; top: 0.55em; width: 8px; height: 8px; border-radius: 3px; background: var(--c); }
+.lfb .lfb-clients { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.lfb-clients li { padding: 7px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 35%, var(--c-hairline)); background: color-mix(in srgb, var(--c) 7%, var(--c-paper-card)); font: 700 13px/1.35 "Public Sans", system-ui, sans-serif; overflow-wrap: anywhere; }
+.lfb-case { padding: 13px 16px; border-radius: 14px; border: 1px solid var(--c-hairline); }
+.lfb-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.lfb-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--c-hairline); color: var(--c-ink); font: 700 13.5px "Public Sans", system-ui, sans-serif; text-decoration: none; }
+.lfb-links a:hover { background: color-mix(in srgb, var(--c) 10%, transparent); }

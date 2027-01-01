@@ -14,7 +14,7 @@ import { TankLogo } from "./TankLogo";
 import { useDataFile } from "../lib/useDataFile";
 import { thinkTankCharities } from "../lib/dataFiles";
 import { charityLine } from "../lib/charityView";
-import { RATINGS, RATINGS_DATED, RATINGS_URL, GRADE_MEANS, RATED, gradeOf } from "../data/thinkTankRatings";
+import { RATINGS_DATED, RATINGS_URL, GRADE_MEANS, gradeOf } from "../data/thinkTankRatings";
 
 const TankDialog = lazy(() => import("./TankDialog"));
 
@@ -26,7 +26,7 @@ const GRADE_COLOR = {
   E: "#9C3B3B",
 };
 
-// Seven prominent think tanks looked at more closely. This site chose them; every rated think tank is listed further down.
+// Seven prominent think tanks looked at more closely. This site chose them; every rated think tank is in the picture at the top of the page.
 // `listed` is the name in the Who Funds You? table, which is where each grade comes from, so a card cannot disagree with it.
 const CASES = [
   {
@@ -133,7 +133,7 @@ export default function ThinkTankFunding() {
         maxWidth={900}
       />
 
-      <TankSight dated={RATINGS_DATED} onOpen={show} />
+      <TankSight dated={RATINGS_DATED} source={RATINGS_URL} onOpen={show} />
 
       <Why icon={IconThinkTank} colour="#9C6B30">
         The "expert" quoted on the news tonight could be paid, indirectly, by exactly the industry their comments defend, and under UK law, neither they nor the
@@ -180,37 +180,14 @@ export default function ThinkTankFunding() {
         </div>
       </Chapter>
 
-      <Chapter n={4} title="Seven you may have heard from" colour="#E8741A" lede="Seven prominent think tanks, looked at more closely. This site picked them, so they are not a picture of the whole field: how well they score says nothing about their side of politics. Every rated think tank is listed next.">
+      <Chapter n={4} title="Seven you may have heard from" colour="#E8741A" lede="Seven prominent think tanks, looked at more closely. This site picked them, so they are not a picture of the whole field: how well they score says nothing about their side of politics. Every rated think tank is at the top of this page.">
         <Visual><Ladder tanks={ladder} /></Visual>
         <ul className="st-case-grid">
           {THINK_TANKS.map((t, i) => <TankCard key={t.name} t={t} i={i} charity={charities?.[t.name]} onOpen={show} />)}
         </ul>
       </Chapter>
 
-      <Chapter n={5} title="Every rating" colour="#5A7FA6" lede={`All ${RATED} think tanks on the Who Funds You? table as of ${RATINGS_DATED}, with nothing left out. Groups of many political views appear at more than one grade.`}>
-        <ul className="tt-all">
-          {Object.entries(RATINGS).map(([grade, names]) => (
-            <li key={grade} style={{ "--tc": GRADE_COLOR[grade] }}>
-              <div className="tt-all-grade"><h3><b>{grade}</b><span className="sr-only">: {GRADE_WORD[grade]}</span></h3><small>{names.length} {names.length === 1 ? "think tank" : "think tanks"}</small></div>
-              <div className="tt-all-body">
-                <p>{GRADE_MEANS[grade]}.</p>
-                <ul>
-                  {names.map((name) => (
-                    <li key={name}>
-                      <button type="button" aria-haspopup="dialog" onClick={(e) => show(name, e.currentTarget)}><TankLogo name={name} size={28} />{name}<i aria-hidden="true">›</i></button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <p className="tt-all-source">
-          Source: <a href={RATINGS_URL} target="_blank" rel="noreferrer">Who Funds You? ratings<span className="sr-only"> (opens in a new tab)</span></a>. A rating describes openness about money, not the quality of anyone's research.
-        </p>
-      </Chapter>
-
-      <Chapter n={6} title="Why this matters for what you see on the news" colour="#9C6B30" lede="A think tank fellow introduced on air as an 'independent' or 'leading' analyst is giving their institution's view a platform without the audience necessarily knowing who funds it.">
+      <Chapter n={5} title="Why this matters for what you see on the news" colour="#9C6B30" lede="A think tank fellow introduced on air as an 'independent' or 'leading' analyst is giving their institution's view a platform without the audience necessarily knowing who funds it.">
         <Cards items={[
           { icon: IconBroadcast, colour: "#5A7FA6", title: "The same gap as on air", text: "It sits right alongside the questions raised on the Media Literacy page about who's regulated to be impartial and who isn't." },
           { icon: IconQuestion, colour: "#9C6B30", title: "A grade is a prompt, not a verdict", text: "Knowing an organisation's transparency grade doesn't tell you whether a specific argument is right or wrong." },

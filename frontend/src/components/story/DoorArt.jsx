@@ -8,69 +8,70 @@ import { caseId } from "../../lib/caseId";
 import "./stage.css";
 import "./door.css";
 
-// One person at a time goes through. On the left is the pass they held in government; the door turns, their face crosses over, and the pass on the right fills in
-// with the job they took afterwards. The line underneath is what the worry is about: the things that cannot be handed back at the door.
-const CARRIED = ["Contacts", "Inside knowledge", "How decisions get made"];
+// One person at a time goes through. On the left is the job they held in government; the door turns, their face crosses over, and the table underneath fills in
+// line by line with how the same things look at the company. Last comes what the committee said, and what goes through the door with them.
+const CARRIED = [
+  { title: "Contacts", text: "People in government who will take their call", icon: "M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20c0-4 2.500-6 6-6s6 2 6 6M17 11.500a3 3 0 1 0-1-5.800M17 14.500c2.500.4 4 2.200 4 5.500" },
+  { title: "Inside knowledge", text: "What ministers were planning, and why", icon: "M12 3a6 6 0 0 0-3.500 10.900V17h7v-3.100A6 6 0 0 0 12 3zM9.500 20.500h5" },
+  { title: "How decisions get made", text: "Who to approach, and at what point", icon: "M4 6h5v5H4zM15 13h5v5h-5zM9 8.500h4a4 4 0 0 1 4 4v.5" },
+];
+const Glyph = ({ d, size = 20 }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
 
-// a small picture for each fact on a pass
-const ICONS = {
-  calendar: "M7 3v4M17 3v4M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z",
-  pound: "M16 6.500C14.500 4 9 4 9 8.500c0 3 1 4-.5 9.500M7 12h7M7 18.500h10",
-  people: "M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20c0-4 2.500-6 6-6s6 2 6 6M17 11.500a3 3 0 1 0-1-5.800M17 14.500c2.500.4 4 2.200 4 5.500",
-  check: "M12 3l8 3v6c0 4.800-3.200 8-8 9.500C7.200 20 4 16.800 4 12V6zM8.500 12l2.500 2.500 4.500-5",
+// Fine line drawings for the top of each side, all in one hand: what the place is, drawn rather than labelled.
+const DRAWINGS = {
+  // a government building: pediment, columns, steps and a flag
+  facade: ["M20 52 100 14l80 38z", "M28 58h144", "M40 62v52M52 62v52", "M74 62v52M86 62v52", "M114 62v52M126 62v52", "M148 62v52M160 62v52", "M24 118h152", "M14 126h172", "M100 14V3M100 3h16l-4 4 4 4h-16"],
+  // a black front door with its fanlight, number and lamp, set in brickwork
+  door: ["M62 126V40a38 38 0 0 1 76 0v86", "M72 126V48a28 28 0 0 1 56 0v78", "M72 50h56M100 20v30M80 28l20 22 20-22", "M96 92a4 4 0 1 0 8 0 4 4 0 1 0-8 0", "M50 126h100M44 134h112", "M14 44h36M14 60h24M14 76h36M14 92h24M14 108h36", "M150 44h36M162 60h24M150 76h36M162 92h24M150 108h36"],
+  // office towers
+  towers: ["M18 130V62h38v68", "M56 130V18l46 14v98", "M102 130V48h40v82", "M142 130V78h34v52", "M68 40v8M68 60v8M68 80v8M68 100v8M88 46v8M88 66v8M88 86v8M88 106v8", "M30 76h14M30 92h14M30 108h14M114 64h16M114 82h16M114 100h16M152 94h14M152 110h14", "M4 130h192"],
+  // a newspaper, folded
+  paper: ["M30 30h118v96H42a12 12 0 0 1-12-12z", "M148 50h22v64a12 12 0 0 1-12 12", "M46 46h86", "M46 60h40v32H46z", "M96 62h36M96 74h36M96 86h36", "M46 104h86M46 114h62"],
+  // a satellite circling the earth
+  orbit: ["M100 40a34 34 0 1 0 0 68 34 34 0 1 0 0-68z", "M68 66c18 8 46 8 64 0M68 84c18 8 46 8 64 0M100 40c-16 18-16 50 0 68M100 40c16 18 16 50 0 68", "M26 104C44 60 120 22 178 30", "M150 12l18 18M144 18l18 18M166 6l10 10-8 8-10-10z", "M138 24l10 10-8 8-10-10z"],
 };
-const Fact = ({ icon }) => <svg className="rd-fact-ico" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICONS[icon]} /></svg>;
+const Drawing = ({ kind }) => (
+  <svg className="rd-art" viewBox="0 0 200 140" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {DRAWINGS[kind].map((d, i) => <path key={i} d={d} pathLength="1" style={{ "--i": i }} />)}
+  </svg>
+);
 
-// Who is on each side of the door, for the top of each pass: the office left, and the organisations joined, each a panel in its own colours. `what` says what it is in a few
-// words, `crest` is the large shape cut off by the corner, and a logo is shown only where the site holds the organisation's own.
+// Who is on each side of the door: the office left, and the organisations joined. A logo is shown only where the site holds the organisation's own.
 const ORGS = {
   "George Osborne": {
-    gov: [{ name: "HM Treasury", what: "The government\u2019s finance ministry", crest: "£", tone: "treasury", does: ["The Budget", "Taxes", "Spending"] }],
-    pri: [{ name: "BlackRock", what: "Investment manager", mark: "/logos/blackrock-com.png", tone: "blackrock" }, { name: "Evening Standard", what: "London newspaper", mark: "/logos/standard-co-uk.png", tone: "standard" }],
+    gov: { art: "facade", tone: "treasury", list: [{ name: "HM Treasury", what: "The government\u2019s finance ministry" }] },
+    pri: { art: "towers", tone: "ink", list: [{ name: "BlackRock", what: "Investment manager", mark: "/logos/blackrock-com.png" }, { name: "Evening Standard", what: "London newspaper", mark: "/logos/standard-co-uk.png" }] },
   },
   "David Cameron": {
-    gov: [{ name: "10 Downing Street", what: "The Prime Minister\u2019s office", crest: "10", tone: "downing", does: ["Cabinet", "New laws", "Security"] }],
-    pri: [{ name: "Greensill Capital", what: "Lender that collapsed in 2021", crest: "G", tone: "greensill", does: ["Lending"] }],
+    gov: { art: "door", tone: "downing", list: [{ name: "10 Downing Street", what: "The Prime Minister\u2019s office" }] },
+    pri: { art: "towers", tone: "greensill", list: [{ name: "Greensill Capital", what: "A lender that collapsed in 2021" }] },
   },
   "Boris Johnson": {
-    gov: [{ name: "10 Downing Street", what: "The Prime Minister\u2019s office", crest: "10", tone: "downing", does: ["Cabinet", "New laws", "Security"] }],
-    pri: [{ name: "Daily Mail", what: "National newspaper", mark: "/logos/dailymail-co-uk.png", tone: "mail", does: ["A paid column"] }],
+    gov: { art: "door", tone: "downing", list: [{ name: "10 Downing Street", what: "The Prime Minister\u2019s office" }] },
+    pri: { art: "paper", tone: "mail", list: [{ name: "Daily Mail", what: "A national newspaper", mark: "/logos/dailymail-co-uk.png" }] },
   },
   "George Freeman MP": {
-    gov: [{ name: "Science, Innovation and Technology", what: "The government department", crest: "DSIT", tone: "science", does: ["Research", "Tech rules", "Funding"] }],
-    pri: [{ name: "A satellite-data firm", what: "Works with data from space", crest: "orbit", tone: "orbit", does: ["Satellite data"] }],
+    gov: { art: "facade", tone: "science", list: [{ name: "Science, Innovation and Technology", what: "A government department" }] },
+    pri: { art: "orbit", tone: "orbit", list: [{ name: "A satellite-data firm", what: "Works with data gathered from space" }] },
   },
 };
-const Orbit = () => <svg viewBox="0 0 120 120" width="150" height="150" fill="none" stroke="currentColor"><ellipse cx="60" cy="60" rx="56" ry="22" transform="rotate(-24 60 60)" strokeWidth="1.5" /><ellipse cx="60" cy="60" rx="40" ry="14" transform="rotate(-24 60 60)" strokeWidth="1" /><circle cx="60" cy="60" r="17" strokeWidth="1.5" /><circle cx="108" cy="33" r="5" fill="currentColor" stroke="none" /></svg>;
 
-function Brand({ side, name }) {
-  const list = ORGS[name]?.[side] ?? [];
-  return (
-    <div className="rd-brand" data-count={list.length}>
-      {list.map((o, i) => (
-        <span key={o.name} className="rd-org" data-tone={o.tone} style={{ "--i": i }}>
-          <span className="rd-crest" data-long={o.crest?.length > 2 ? "1" : undefined} aria-hidden="true">{o.crest === "orbit" ? <Orbit /> : o.crest ?? (o.mark ? <img src={o.mark} alt="" width="150" height="150" decoding="async" /> : null)}</span>
-          {o.mark && <span className="rd-mark" aria-hidden="true"><img src={o.mark} alt="" width="42" height="42" decoding="async" /></span>}
-          <span className="rd-org-name">{o.name}</span>
-          <span className="rd-org-what">{o.what}</span>
-          {o.does && <span className="rd-does">{o.does.map((d) => <i key={d}>{d}</i>)}</span>}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-function Pass({ side, person, filled, onRead }) {
+function Side({ side, person, filled }) {
   const gov = side === "gov";
-  const facts = gov
-    ? [["In the job", person.years, "calendar"], ["Paid by", "Taxpayers", "pound"], ["Answers to", "Parliament and the public", "people"]]
-    : [["Started", person.started, "calendar"], ["Paid by", "The company", "pound"], ["Cleared first?", person.checked?.[0], "check", person.checked?.[1]]];
+  const org = ORGS[person.name]?.[side];
   return (
     <div className="rd-pass" data-side={side} data-filled={filled ? "1" : "0"}>
-      <span className="rd-clip" aria-hidden="true" />
-      <div className="rd-band">
-        <p className="rd-pass-head"><i>{gov ? "Before" : "After"}</i><span>{gov ? "Working for the public" : "Working for a company"}</span></p>
-        <Brand side={side} name={person.name} />
+      <div className="rd-hero" data-tone={org?.tone}>
+        <p className="rd-tag"><i>{gov ? "Before" : "After"}</i>{gov ? "Working for the public" : "Working for a company"}</p>
+        {org && <Drawing kind={org.art} />}
+        <ul className="rd-orgs" data-count={org?.list.length}>
+          {org?.list.map((o, i) => (
+            <li key={o.name} style={{ "--i": i }}>
+              {o.mark && <span className="rd-mark" aria-hidden="true"><img src={o.mark} alt="" width="42" height="42" decoding="async" /></span>}
+              <span><b>{o.name}</b><em>{o.what}</em></span>
+            </li>
+          ))}
+        </ul>
       </div>
       <span className="rd-slot" aria-hidden="true">
         <img src={person.photo} alt="" width="100" height="100" decoding="async" />
@@ -79,16 +80,17 @@ function Pass({ side, person, filled, onRead }) {
         <span>{person.name}</span>
         <b>{gov ? person.was : person.now}</b>
       </p>
-      <dl className="rd-facts">
-        {facts.map(([term, value, icon, tone]) => value ? <div key={term} data-tone={tone}><Fact icon={icon} /><dt>{term}</dt><dd>{value}</dd></div> : null)}
-      </dl>
-      <div className="rd-foot">
-        {gov ? <span className="rd-left" aria-hidden="true">Left the job</span>
-          : <button type="button" className="rd-read" onClick={onRead} tabIndex={filled ? 0 : -1}>Read what happened<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M6 13l6 6 6-6" /></svg></button>}
-      </div>
     </div>
   );
 }
+
+// The same questions asked of both jobs, so the answers read straight across.
+const rows = (p) => [
+  ["When", p.years, p.started ? `From ${p.started}` : "After leaving office"],
+  ["Who pays", "Taxpayers", "The company"],
+  ["Who they answer to", "Parliament and the public", "Their employer"],
+];
+const VERDICT = { yes: "M8 12.500l2.800 2.800 5.200-5.800", part: "M12 7.500v5.500M12 16.500v.1", no: "M8.500 8.500l7 7M15.500 8.500l-7 7" };
 
 // How each move reads as a sentence.
 const SENTENCE = {
@@ -99,16 +101,17 @@ const SENTENCE = {
 };
 
 export function Door({ people }) {
-  const { ref, seen, at, pick, running, calm } = useActs(people.length, { every: 5.6, calmStart: 0 });
+  const { ref, seen, at, pick, running, calm } = useActs(people.length, { every: 7, calmStart: 0 });
   // each person starts on the government side and crosses a moment later
   const [crossed, setCrossed] = useState(-1);
   useEffect(() => {
     if (!seen || calm) return undefined;
-    const id = window.setTimeout(() => setCrossed(at), 1100);
+    const id = window.setTimeout(() => setCrossed(at), 900);
     return () => { window.clearTimeout(id); setCrossed(-1); };
   }, [at, seen, calm]);
   const over = calm || crossed === at;
   const p = people[at];
+  const [answer, tone] = p.checked ?? [];
   return (
     <figure ref={ref} className="dg dg-frame rd" data-over={over ? "1" : "0"} data-go={running ? "1" : "0"}>
       <div className="rd-pick" role="group" aria-label="Whose move to show">
@@ -121,7 +124,7 @@ export function Door({ people }) {
         ))}
       </div>
       <div className="rd-scene" key={p.name}>
-        <Pass side="gov" person={p} filled={!over} />
+        <Side side="gov" person={p} filled={!over} />
         <div className="rd-door" aria-hidden="true">
           <span className="rd-canopy" />
           <span className="rd-drum">
@@ -130,12 +133,31 @@ export function Door({ people }) {
           </span>
           <span className="rd-floor" />
         </div>
-        <Pass side="pri" person={p} filled={over} onRead={() => showAnchor(caseId(p.name))} />
+        <Side side="pri" person={p} filled={over} />
         <span className="rd-walker" aria-hidden="true"><span><img src={p.photo} alt="" width="84" height="84" decoding="async" /></span></span>
       </div>
+
+      <dl className="rd-ledger" key={`l-${p.name}`}>
+        {rows(p).map(([term, was, now], i) => (
+          <div key={term} style={{ "--i": i }}>
+            <dt>{term}</dt>
+            <dd data-side="gov"><span className="sr-only">In government: </span>{was}</dd>
+            <dd data-side="pri"><span className="sr-only">At the company: </span><b>{now}</b></dd>
+          </div>
+        ))}
+      </dl>
+
+      {answer && (
+        <div className="rd-verdict" data-tone={tone} key={`v-${p.name}`}>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d={VERDICT[tone]} /></svg>
+          <p><span>Did they clear it with the committee first?</span><b>{answer}</b></p>
+          <button type="button" className="rd-read" onClick={() => showAnchor(caseId(p.name))}>Read what happened<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M6 13l6 6 6-6" /></svg></button>
+        </div>
+      )}
+
       <div className="rd-carry">
         <p>What goes through the door with them</p>
-        <ul>{CARRIED.map((c, i) => <li key={c} style={{ "--i": i }}>{c}</li>)}</ul>
+        <ul>{CARRIED.map((c, i) => <li key={c.title} style={{ "--i": i }}><Glyph d={c.icon} size={24} /><b>{c.title}</b><span>{c.text}</span></li>)}</ul>
       </div>
       <figcaption aria-live="polite">{SENTENCE[p.name] ?? `${p.name}: ${p.was}, then ${p.now}.`}</figcaption>
     </figure>

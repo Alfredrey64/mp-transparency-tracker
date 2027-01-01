@@ -21,6 +21,14 @@ describe("resultFor", () => {
     expect(resultFor({ seat: "Nowhere", day: "2017-06-08", won: false }, { history })).toBeNull();
   });
 
+  it("reads a by-election from the saved list, with each share worked out from the votes", () => {
+    const byElections = { "2011-03-03|barnsley central": { rows: [["Dan Jarvis", "Labour", "d50000", 14724], ["Jane Collins", "UK Independence Party", "722889", 2953]], total: 24219, majority: 11771, turnout: 37 } };
+    const found = resultFor({ seat: "Barnsley Central", day: "2011-03-03", won: true, party: "Labour" }, { byElections });
+    expect(found.rows[0]).toMatchObject({ name: "Dan Jarvis", colour: "#d50000", votes: 14724 });
+    expect(found.rows[0].share).toBeCloseTo(60.8, 1);
+    expect(found.majority).toBe(11771);
+    expect(resultFor({ seat: "Barnsley Central", day: "2011-03-03", won: true, party: "Conservative" }, { byElections })).toBeNull();
+  });
   it("knows which party they were in on a day", () => {
     const spells = [["Conservative", "2017-06-08", "2024-05-01"], ["Reform UK", "2024-05-02", null]];
     expect(partyOn(spells, "2019-12-12")).toBe("Conservative");

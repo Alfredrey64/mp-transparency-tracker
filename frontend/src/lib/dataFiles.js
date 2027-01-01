@@ -3,6 +3,7 @@ import { withPlainLines } from "./backbenchList";
 import { withMeanings, withVoteMeanings } from "./meaning";
 
 export const companyPeople = () => import("../data/companyPeople.json");
+export const lobbyistProfiles = () => import("../data/lobbyistProfiles.json");
 export const councilsIndex = () => import("../data/councilsIndex.json");
 export const constituencies = () => import("../data/constituencies.json");
 export const crimePeople = () => import("../data/crimePeople.json");

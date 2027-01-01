@@ -30,13 +30,15 @@ function useResults(votes) {
     let live = true;
     const years = [...new Set(votes.map((v) => new Date(v.at).getFullYear()).filter((y) => HISTORY_YEARS.includes(y)))];
     const newer = votes.some((v) => v.at >= Date.UTC(2020, 0, 1));
+    const between = votes.some((v) => !GENERAL.has(isoDay(v.at)));
     const soft = (p) => p.catch(() => null);
     Promise.all([
       years.length ? soft(import("../data/electionHistory.json").then((m) => m.default)) : null,
       newer ? soft(import("../data/constituencies.json").then((m) => m.default.constituencies)) : null,
       soft(Promise.all(years.map((y) => NAMES[`../data/electionNames/${y}.json`]?.().then((n) => [y, n]))).then((all) => Object.fromEntries(all.filter(Boolean)))),
       soft(import("../data/constituencyHistory.json").then((m) => Object.entries(m.default.bySeat).flatMap(([seat, list]) => list.map((x) => ({ ...x, seat }))))),
-    ]).then(([history, current, names, former]) => live && setData({ history, current, names, former: former ?? [] }));
+      between ? soft(import("../data/byElectionResults.json").then((m) => m.default.results)) : null,
+    ]).then(([history, current, names, former, byElections]) => live && setData({ history, current, names, byElections, former: former ?? [] }));
     return () => { live = false; };
   }, [votes]);
   return data;
@@ -80,7 +82,7 @@ function Vote({ vote, data, party, person, memberId, photo }) {
       {!data && <p className="ep-note">Fetching the result…</p>}
       {data && !result && (
         <p className="ep-note">
-          {general ? "This site holds general election vote counts from 2010 only." : "This site does not hold the vote count for this by-election."}{" "}
+          {general ? "This site holds general election vote counts from 2010 only." : day < "2010" ? "This site holds by-election vote counts from 2010 only." : "This site does not hold the vote count for this by-election."}{" "}
           {memberId && <a href={`https://members.parliament.uk/member/${memberId}/career`} target="_blank" rel="noreferrer">Their record on Parliament’s website<span className="sr-only"> (opens in a new tab)</span></a>}
         </p>
       )}

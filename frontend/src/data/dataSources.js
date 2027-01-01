@@ -51,6 +51,7 @@ export const DAILY = [
   ["parliament", "MP careers (terms, posts, party changes)", row("MPs' careers", MEMBERS)],
   ["parliament", "Former MPs", row("MPs who have left", MEMBERS)],
   ["parliament", "By-elections", row("By-elections", MEMBERS)],
+  ["parliament", "By-election results", row("By-election results", MEMBERS)],
   ["parliament", "House of Lords peers", row("Members of the House of Lords", MEMBERS)],
   ["parliament", "Lords careers (arrival, former MPs, posts)", row("Peers' careers", MEMBERS)],
   ["parliament", "Who is in the House of Lords", row("How many peers there are, their parties, and who has left", MEMBERS)],
@@ -78,6 +79,7 @@ export const DAILY = [
   ["money", "What MPs cost (IPSA total spend)", row("What each MP costs in total", IPSA)],
   ["money", "Ministerial gifts & hospitality", row("Ministers' gifts and hospitality", GOVUK)],
   ["money", "Register of consultant lobbyists", row("Register of consultant lobbyists", ["Office of the Registrar of Consultant Lobbyists", "https://registrarofconsultantlobbyists.org.uk/"])],
+  ["money", "Lobbying firms' profiles", row("Lobbying firms' clients and owners", ["the Registrar of Consultant Lobbyists and Companies House", "https://registrarofconsultantlobbyists.org.uk/"])],
   ["money", "Think tank charity register entries", row("Think tanks registered as charities", ["Charity Commission", "https://register-of-charities.charitycommission.gov.uk/"])],
 
   ["government", "ONS statistics (economy, prices, jobs, health, population)", row("The economy, prices, jobs, health and population", ONS)],

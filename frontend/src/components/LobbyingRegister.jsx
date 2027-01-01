@@ -1,4 +1,8 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef, lazy, Suspense } from "react";
+import { useDataFile } from "../lib/useDataFile";
+import { lobbyistProfiles } from "../lib/dataFiles";
+import { clientWord } from "../lib/lobbyFirm";
+import "./lobbyfirm.css";
 import { Why, Chapter, Show, Pull, Cards } from "./story/Kit";
 import CountUp from "./CountUp";
 import { Iceberg } from "./story/LobbyArt";
@@ -91,6 +95,8 @@ function CaseFile({ c, i }) {
 }
 
 
+const LobbyFirmBox = lazy(() => import("./LobbyFirmBox"));
+
 const SORTS = [...KINDS, UNSTATED];
 
 // The firm's own icon where this site holds one, its initials otherwise (and if the picture fails to load).
@@ -109,6 +115,11 @@ function RegisterSearch() {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState(null);
   const [shown, setShown] = useState(24);
+  const saved = useDataFile(lobbyistProfiles).data;
+  const [open, setOpen] = useState(null);
+  const openerRef = useRef(null);
+  const show = (firm, el) => { openerRef.current = el; setOpen(firm); };
+  const allCounts = useMemo(() => Object.values(saved?.firms ?? {}).map((f) => f.clients.length), [saved]);
   const counts = useMemo(() => {
     const n = {};
     for (const f of LOBBYISTS) n[kindOf(f.name).id] = (n[kindOf(f.name).id] ?? 0) + 1;
@@ -123,9 +134,9 @@ function RegisterSearch() {
   return (
     <div>
       <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: COLORS.inkSoft, lineHeight: 1.65, margin: "0 0 16px", maxWidth: TEXT_WIDTH }}>
-        A copy of the official register, refreshed every week from the Registrar's own download. It shows who's registered, not who they lobbied for or when. Where a
-        firm's general practice area is well-established public knowledge it is shown under the name: a broad category only, not a claim about a client or issue.
-        Most firms are smaller consultancies this site can't confidently categorise, so they're left unlabelled rather than guessed at.
+        A copy of the official register, refreshed every week. Press a firm to see who owns and runs it, how it works and the clients it declared for the latest quarter.
+        Where a firm's general practice area is well-established public knowledge it is shown under the name: a broad category only, not a claim about a client or
+        issue. Most firms are smaller consultancies this site can't confidently categorise, so they're left unlabelled rather than guessed at.
       </p>
       <div style={{ position: "relative", maxWidth: 440, marginBottom: 14 }}>
         <span style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: COLORS.inkSoft, display: "flex" }}><IconSearch size={16} /></span>
@@ -147,20 +158,33 @@ function RegisterSearch() {
         {filtered.slice(0, shown).map((firm, i) => {
           const focus = LOBBYIST_FOCUS[firm.name];
           const kind = kindOf(firm.name);
+          const profile = saved?.firms[firm.name];
           return (
-            <li key={firm.name} className="st-firm" data-known={focus ? "1" : "0"} style={{ "--k": i % 12, "--fc": kind.colour }}>
-              <FirmMark name={firm.name} />
-              <div>
-                <b>{firm.name}</b>
-                {focus && <em>{kind.label}</em>}
-                <span>{focus ?? "Practice area not stated here"}</span>
-                <small>On the register since {formatDate(firm.registeredSince)}</small>
-              </div>
+            <li key={firm.name}>
+              <button type="button" className="st-firm" aria-haspopup="dialog" data-known={focus ? "1" : "0"} style={{ "--k": i % 12, "--fc": kind.colour }} onClick={(e) => show(firm, e.currentTarget)}>
+                <FirmMark name={firm.name} />
+                <span className="st-firm-text">
+                  <b>{firm.name}</b>
+                  {focus && <em>{kind.label}</em>}
+                  <span>{focus ?? "Practice area not stated here"}</span>
+                  <small>On the register since {formatDate(firm.registeredSince)}</small>
+                  <span className="st-firm-open">{profile?.quarter ? (profile.clients.length ? `See its ${clientWord(profile.clients.length)}` : "No clients listed: see more") : "See more"}<i aria-hidden="true">›</i></span>
+                </span>
+              </button>
             </li>
           );
         })}
       </ul>
       {filtered.length > shown && <div style={{ display: "flex", justifyContent: "center", marginTop: 16 }}><button type="button" className="btn btn-secondary btn-lg" onClick={() => setShown((n) => n + 24)}>Show {Math.min(24, filtered.length - shown)} more of {filtered.length - shown} left</button></div>}
+      {open && (
+        <Suspense fallback={null}>
+          <LobbyFirmBox
+            name={open.name} firm={saved?.firms[open.name]} since={formatDate(open.registeredSince)} focus={LOBBYIST_FOCUS[open.name]} kind={LOBBYIST_FOCUS[open.name] ? kindOf(open.name).label : null}
+            colour={kindOf(open.name).colour} mark={<FirmMark name={open.name} />} investigation={CASES.find((c) => open.name.toLowerCase().startsWith(c.name.toLowerCase()))}
+            allCounts={allCounts} checkedOn={saved?.checkedOn} returnFocusRef={openerRef} onClose={() => setOpen(null)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }
@@ -257,7 +281,7 @@ export default function LobbyingRegister() {
         <Cards items={[
           { icon: IconShield, colour: "#3F7D5C", title: "On the register is a real signal", text: "If a firm appears on this register, that's a genuine, useful signal. It's telling you a client paid someone specifically to approach the very top of government." },
           { icon: IconSearch, colour: "#9C3B3B", title: "Absent tells you nothing", text: "If a company isn't on it, that tells you nothing either way: the vast majority of real-world lobbying, done in-house or aimed at officials below permanent secretary level, simply never has to appear here." },
-          { icon: IconGavel, colour: "#5A7FA6", title: "A snapshot, not a live feed", text: "The list above is a copy of the Registrar's own download, refreshed every week, so a firm that signs up or leaves can take several days to show here. For current, quarter-by-quarter client lists per firm, search the official register at registrarofconsultantlobbyists.org.uk." },
+          { icon: IconGavel, colour: "#5A7FA6", title: "A snapshot, not a live feed", text: "The list above and each firm's clients are copies of the Registrar's own records, refreshed every week, so a change can take several days to show here. For earlier quarters, search the official register at registrarofconsultantlobbyists.org.uk." },
         ]} />
         <p className="st-note"><a href="https://registrarofconsultantlobbyists.org.uk/" target="_blank" rel="noreferrer" style={{ color: COLORS.ink, fontWeight: 600 }}>Open the official register</a></p>
       </Chapter>

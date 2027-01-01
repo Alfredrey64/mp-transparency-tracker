@@ -10,7 +10,7 @@ const ZONES = [
   { key: "part", grades: ["B", "C", "D"], colour: "#FFB45E", says: "show you part of it" },
   { key: "none", grades: ["E"], colour: "#FF7A8A", says: "show you next to nothing" },
 ];
-export default function TankSight({ dated, onOpen }) {
+export default function TankSight({ dated, source, onOpen }) {
   const [ref, go] = useGo(0.15);
   return (
     <section ref={ref} className="tsw" data-go={go} aria-label="At a glance">
@@ -51,6 +51,10 @@ export default function TankSight({ dated, onOpen }) {
           );
         })}
       </div>
+      <p className="tsw-source">
+        Source: <a href={source} target="_blank" rel="noreferrer">Who Funds You? ratings<span className="sr-only"> (opens in a new tab)</span></a>, every think tank on its table. A grade describes
+        openness about money, not the quality of anyone's research.
+      </p>
     </section>
   );
 }
