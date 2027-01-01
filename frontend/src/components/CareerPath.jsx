@@ -1,7 +1,8 @@
 /** @jsxImportSource react */
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { inPower } from "../lib/careerClimb";
-import { duration, ms } from "../lib/careerTimeline";
+import { partyAt } from "../lib/careerElections";
+import { duration, ms, partyColourByName } from "../lib/careerTimeline";
 import { useOpenPanel } from "../lib/useOpenPanel";
 import { useGo } from "./story/useGo";
 import FaceImg from "./FaceImg";
@@ -9,8 +10,6 @@ import SlidePanel from "./SlidePanel";
 
 const SHORT = { mp: "Backbench", whip: "Whip", junior: "Junior", state: "Minister", cabinet: "Cabinet", leader: "Leader" };
 const SIDE = { gov: "In government", opp: "In opposition", party: "Party post" };
-const COLOUR = { gov: "var(--gov)", opp: "var(--opp)", party: "var(--party)" };
-const PLAIN = "var(--plain)";
 const POWER = { Labour: "Labour government", Conservative: "Conservative government", Coalition: "Coalition government" };
 const WHO_IN = { Labour: "Labour in government", Conservative: "the Conservatives in government", Coalition: "a Conservative and Liberal Democrat coalition" };
 
@@ -75,45 +74,137 @@ function Icon({ d, fill }) {
   return <svg viewBox="0 0 24 24" width="14" height="14" fill={fill ? "currentColor" : "none"} stroke="currentColor" strokeWidth={fill ? 0 : 3} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
 }
 
-// Plays the career from the start: each chapter gets the same time, and the marker travels across it. `at` is the moment shown, or null when not playing.
-function useReplay(chapters) {
-  const [at, setAt] = useState(null);
-  const frame = useRef(0);
-  const stop = () => {
-    cancelAnimationFrame(frame.current);
-    frame.current = 0;
-    setAt(null);
+const ease = (k) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
+const still = () => document.documentElement.dataset.calm === "true" || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+// Replay, as a series of short journeys: along the line to the next milestone, then up or down to the next rank. The words change the moment the marker arrives.
+function journeys(chapters, level, x) {
+  const legs = [];
+  chapters.forEach((c, i) => {
+    const length = x(c.to) - x(c.from);
+    legs.push({ from: c.from, to: c.to - 1, y0: level(c), y1: level(c), ms: Math.min(1500, Math.max(600, length * 3.5)) });
+    const next = chapters[i + 1];
+    // on arrival the words move on, and the marker climbs (or rests a moment) while they are read
+    if (next) legs.push({ from: next.from, to: next.from, y0: level(c), y1: level(next), ms: 420 });
+  });
+  const total = legs.reduce((sum, l) => sum + l.ms, 0);
+  const pace = Math.min(1, Math.max(0.55, 16000 / total));
+  return legs.map((l) => ({ ...l, ms: l.ms * pace }));
+}
+
+// A critically damped spring, in small steps: it eases away, eases in and does not overshoot. `pull` is how briskly.
+function spring(at, speed, goal, pull, dt) {
+  for (let left = dt; left > 0; left -= 0.008) {
+    const h = Math.min(0.008, left);
+    speed += (pull * pull * (goal - at) - 2 * pull * speed) * h;
+    at += speed * h;
+  }
+  return [at, speed];
+}
+
+// The marker and the upright line through it. They are moved directly, frame by frame, so the chart is not redrawn as they slide. The marker springs along the line
+// towards wherever it is wanted, and during Replay follows the journeys above. `under` is the chapter the marker is over, which is what the words describe.
+function useRider({ goal, chapters, level, x, span, from, to }) {
+  const face = useRef(null);
+  const cursor = useRef(null);
+  const head = useRef(null);
+  const replayFrame = useRef(0);
+  const [playing, setPlaying] = useState(false);
+  const [under, setUnder] = useState(chapters.length - 1);
+
+  const chapterAt = (t) => {
+    const i = chapters.findIndex((c) => t >= c.from && t < c.to);
+    return i === -1 ? chapters.length - 1 : i;
   };
-  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+  const yAt = (t) => level(chapters[chapterAt(t)]);
+  const live = useRef(null);
+  useLayoutEffect(() => { live.current = { yAt, x, chapterAt }; });
+
+  const paint = useCallback((t, y, say = true) => {
+    head.current = { ...head.current, t, y };
+    const left = `${((t - from) / span) * 100}%`;
+    if (face.current) Object.assign(face.current.style, { left, top: `${y}px` });
+    if (cursor.current) {
+      cursor.current.style.left = left;
+      cursor.current.dataset.on = t < to - 86400000 ? "1" : "0";
+    }
+    if (say) setUnder(live.current.chapterAt(t));
+  }, [from, span, to]);
+
+  // where the rows of the chart are, so that the marker is put back if they move
+  const rows = chapters.map(level).join();
+  useLayoutEffect(() => {
+    if (playing) return undefined;
+    if (!head.current || still()) {
+      paint(goal, live.current.yAt(goal));
+      return undefined;
+    }
+    let frame = 0;
+    let last = performance.now();
+    const glide = (now) => {
+      const dt = Math.min(0.048, Math.max(0.008, (now - last) / 1000));
+      last = now;
+      const { x: place } = live.current;
+      let { t, y, vt = 0, vy = 0 } = head.current;
+      // brisk when it is close (following a pointer), gentler over a long way
+      const pull = 26 - 13 * Math.min(1, Math.abs(place(goal) - place(t)) / 300);
+      [t, vt] = spring(t, vt, goal, pull, dt);
+      if (Math.abs(place(goal) - place(t)) < 0.4 && Math.abs(place(t + vt) - place(t)) < 8) [t, vt] = [goal, 0];
+      const want = live.current.yAt(t);
+      [y, vy] = spring(y, vy, want, 24, dt);
+      if (Math.abs(want - y) < 0.4 && Math.abs(vy) < 8) [y, vy] = [want, 0];
+      head.current = { t, y, vt, vy };
+      paint(t, y);
+      if (t !== goal || y !== want) frame = requestAnimationFrame(glide);
+    };
+    frame = requestAnimationFrame(glide);
+    return () => cancelAnimationFrame(frame);
+  }, [goal, playing, rows, paint]);
+
+  const stop = () => {
+    cancelAnimationFrame(replayFrame.current);
+    setPlaying(false);
+  };
+  useEffect(() => () => cancelAnimationFrame(replayFrame.current), []);
+
   const play = () => {
-    const step = Math.min(1600, Math.max(700, 9000 / chapters.length));
+    // first it runs back along the line to the beginning, quietly, and the words change when it gets there
+    const back = head.current && !still() ? [{ from: head.current.t, to: chapters[0].from, back: true, ms: 650 }] : [];
+    const legs = [...back, ...journeys(chapters, level, x)];
+    let n = 0;
     let began = null;
     const tick = (now) => {
       began ??= now;
-      const gone = now - began;
-      const i = Math.floor(gone / step);
-      if (i >= chapters.length) return stop();
-      const c = chapters[i];
-      setAt(c.from + (c.to - c.from - 1) * Math.min(1, (gone - i * step) / (step * 0.7)));
-      frame.current = requestAnimationFrame(tick);
+      const leg = legs[n];
+      const k = Math.min(1, (now - began) / leg.ms);
+      const t = leg.from + (leg.to - leg.from) * ease(k);
+      if (leg.back) paint(t, head.current.y + (yAt(t) - head.current.y) * Math.max(0.3, k), false);
+      else paint(t, leg.y0 + (leg.y1 - leg.y0) * ease(Math.min(1, k * 1.6)));
+      if (k === 1) {
+        n += 1;
+        began = now;
+        if (n === legs.length) return setPlaying(false);
+      }
+      replayFrame.current = requestAnimationFrame(tick);
     };
-    cancelAnimationFrame(frame.current);
-    setAt(chapters[0].from);
-    frame.current = requestAnimationFrame(tick);
+    cancelAnimationFrame(replayFrame.current);
+    if (head.current) head.current = { t: head.current.t, y: head.current.y };
+    setPlaying(true);
+    replayFrame.current = requestAnimationFrame(tick);
   };
-  return { at, play, stop };
+
+  return { face, cursor, under, playing, play, stop };
 }
 
 // The career as one line through time: along the bottom rank while a backbencher, stepping up for each post and back down when it ends.
 // Point at it, drag along it, use the arrows or press Replay, and the marker and the line of words underneath show what they were doing then.
-export default function CareerPath({ path, ladder, person, onPick }) {
+export default function CareerPath({ path, ladder, person, parties, onPick }) {
   const { openKey, closingKey, from, toggle, dropClosing } = useOpenPanel({ idFor: rankId, sameRow: same, reveal: true });
   const [ref, go] = useGo(0.2);
   const field = useRef(null);
   const [width, setWidth] = useState(600);
   const [pinned, setPinned] = useState(null);
   const [hover, setHover] = useState(null);
-  const replay = useReplay(path.chapters);
   const gradient = useId();
   const fade = useId();
 
@@ -133,12 +224,17 @@ export default function CareerPath({ path, ladder, person, onPick }) {
   const x = (t) => (Math.min(path.to, Math.max(path.from, t)) - path.from) * (width / span);
   const pct = (t) => `${(x(t) / width) * 100}%`;
 
-  const shown = hover ?? replay.at ?? pinned ?? path.to;
-  const found = path.chapters.findIndex((c) => shown >= c.from && shown < c.to);
+  // where the reader wants the marker; Replay takes it over while it runs
+  const goal = hover ?? pinned ?? path.to;
+  const level = (c) => y[c.rank ?? 0];
+  const { face: faceRef, cursor: cursorRef, under, playing, play, stop } = useRider({ goal, chapters: path.chapters, level, x, span, from: path.from, to: path.to });
+  // the chapter wanted (what the arrows count from) and the one the marker is over now (what the words describe)
+  const found = path.chapters.findIndex((c) => goal >= c.from && goal < c.to);
   const index = found === -1 ? path.chapters.length - 1 : found;
-  const chapter = path.chapters[index];
-  const level = y[chapter.rank ?? 0];
-  const moved = shown < path.to;
+  const chapter = path.chapters[Math.min(under, path.chapters.length - 1)];
+  // the party they belonged to gives the line its colour
+  const colourAt = (t) => partyColourByName(partyAt(parties, t));
+  const tint = partyColourByName(chapter.party);
   const many = path.chapters.length > 1;
   // the posts behind the moment shown, each of which can be pressed
   const entries = [...ladder.steps.slice(1).flatMap((s) => s.items), ...ladder.other];
@@ -146,7 +242,9 @@ export default function CareerPath({ path, ladder, person, onPick }) {
     const held = entries.filter((e) => e.title === title);
     return held.find((e) => ms(e.start) < chapter.to && (!e.end || ms(e.end) > chapter.from)) ?? held[0];
   }).filter(Boolean);
-  const where = [SIDE[chapter.side], chapter.seat && `MP for ${chapter.seat}`, posts.length > 2 && `${posts.length - 2} more`].filter(Boolean).join(", ");
+  // the party is named only for someone who has sat for more than one
+  const party = new Set((parties ?? []).map((r) => r[0])).size > 1 && (chapter.party === "Independent" ? "sitting as an independent" : chapter.party);
+  const where = [SIDE[chapter.side], chapter.seat && `MP for ${chapter.seat}`, party, posts.length > 2 && `${posts.length - 2} more`].filter(Boolean).join(", ");
 
   const moment = (e) => {
     const box = e.currentTarget.getBoundingClientRect();
@@ -154,7 +252,7 @@ export default function CareerPath({ path, ladder, person, onPick }) {
   };
   // jumping to a chapter puts the marker in the middle of it; the latest one is simply "now"
   const jump = (i) => {
-    replay.stop();
+    stop();
     const c = path.chapters[Math.min(path.chapters.length - 1, Math.max(0, i))];
     setPinned(c === path.chapters[path.chapters.length - 1] ? null : (c.from + c.to) / 2);
   };
@@ -165,15 +263,14 @@ export default function CareerPath({ path, ladder, person, onPick }) {
     jump(to);
   };
 
-  // One colour along the line for each spell. The upright next to a backbench spell keeps the colour of the post: grey starts a little way along the flat.
-  const colours = path.spells.filter((s) => s.rank !== null).flatMap((s, i, all) => {
-    const [a, b] = [x(s.from), x(s.to)];
-    if (!s.side) return b - a > 20 ? [[(a + 10) / width, PLAIN], [(b - 10) / width, PLAIN]] : [];
-    const blend = Math.min(4, (b - a) / 2);
-    const start = all[i - 1] && !all[i - 1].side ? a - 8 : a + blend;
-    const end = all[i + 1] && !all[i + 1].side ? b + 8 : b - blend;
-    return [[start / width, COLOUR[s.side]], [end / width, COLOUR[s.side]]];
+  // one colour along the line for each party spell, changing sharply on the day they moved
+  const moves = (parties ?? []).filter((r) => r[1]).map(([name, start]) => ({ name, at: ms(start) })).filter((r, i) => i === 0 || (r.at > path.from && r.at < path.to));
+  const colours = moves.flatMap((r, i) => {
+    const a = i === 0 ? 0 : x(r.at) / width;
+    const b = moves[i + 1] ? x(moves[i + 1].at) / width : 1;
+    return [[a, partyColourByName(r.name)], [b, partyColourByName(r.name)]];
   });
+  const shownParties = [...new Set(moves.map((r) => r.name))];
   const lines = runs(path.spells).map((run) => {
     const points = run.flatMap((s) => [[x(s.from), y[s.rank]], [x(s.to), y[s.rank]]]);
     return { key: run[0].from, line: rounded(points), area: `${rounded(points)} L${x(run[run.length - 1].to)} ${y[0]} L${x(run[0].from)} ${y[0]} Z` };
@@ -202,11 +299,10 @@ export default function CareerPath({ path, ladder, person, onPick }) {
   if (!labels.length || labels[0].at > 38) labels.unshift({ key: "start", at: 0, text: year(path.from) });
 
   const power = inPower(path.from, path.to).map((g) => ({ ...g, left: x(g.from), wide: x(g.to) - x(g.from) }));
-  const sides = ["gov", "opp", "party"].filter((k) => path.spells.some((s) => s.side === k));
   const said = `${month(chapter.from)} to ${chapter.to === path.to ? "now" : month(chapter.to)}`;
 
   return (
-    <div ref={ref} className="cg-path" data-go={go} data-moving={replay.at !== null || hover !== null ? "1" : "0"}>
+    <div ref={ref} className="cg-path" data-go={go}>
       <div className="cg-chart">
         <ol className="cg-ranks">
           {ladder.steps.map((s, i) => (
@@ -234,8 +330,8 @@ export default function CareerPath({ path, ladder, person, onPick }) {
             aria-valuenow={index + 1}
             aria-valuetext={`${said}: ${describe(chapter)}`}
             onKeyDown={keys}
-            onPointerMove={(e) => { if (e.pointerType === "mouse" || e.buttons) { replay.stop(); setHover(moment(e)); } }}
-            onPointerDown={(e) => { replay.stop(); const t = moment(e); setHover(t); setPinned(t); }}
+            onPointerMove={(e) => { if (e.pointerType === "mouse" || e.buttons) { stop(); setHover(moment(e)); } }}
+            onPointerDown={(e) => { stop(); const t = moment(e); setHover(t); setPinned(t); }}
             onPointerUp={(e) => { if (e.pointerType !== "mouse") setHover(null); else setPinned(moment(e)); }}
             onPointerLeave={() => setHover(null)}
             onPointerCancel={() => setHover(null)}
@@ -261,17 +357,17 @@ export default function CareerPath({ path, ladder, person, onPick }) {
                 {lines.map((l) => <path key={`a-${l.key}`} d={l.area} fill={`url(#${gradient})`} mask={`url(#${fade})`} className="cg-area" />)}
                 {/* the gradient has no height of its own on a flat line, which is why it is drawn in the chart's units */}
                 {lines.map((l) => <path key={l.key} d={l.line} fill="none" stroke={`url(#${gradient})`} strokeWidth="6" strokeLinecap="round" />)}
-                {swaps.map((c) => <circle key={c.from} className="cg-swap" cx={x(c.from)} cy={y[c.rank]} r="4.500" style={{ stroke: COLOUR[c.side] }} />)}
+                {swaps.map((c) => <circle key={c.from} className="cg-swap" cx={x(c.from)} cy={y[c.rank]} r="4.500" style={{ stroke: colourAt(c.from) }} />)}
               </svg>
             </div>
-            <span className="cg-cursor" data-on={moved ? "1" : "0"} style={{ left: pct(shown) }} aria-hidden="true" />
-            <span className="cg-face" data-side={chapter.side ?? undefined} style={{ left: pct(shown), top: level }} aria-hidden="true"><Face person={person} /></span>
+            <span ref={cursorRef} className="cg-cursor" aria-hidden="true" />
+            <span ref={faceRef} className="cg-face" style={{ "--sc": tint }} aria-hidden="true"><Face person={person} /></span>
           </div>
           <div className="cg-votes">
             {path.votes.map((v, i) => (
               <button type="button" className="cg-vote" key={`${v.at}-${v.seat}`} data-won={v.won ? "1" : "0"} style={{ left: `${(ticks[i] / width) * 100}%` }} title={`${v.won ? "Won" : "Lost"} ${v.seat}, ${month(v.at)}: see the result`}
                 aria-label={`${v.won ? "Won" : "Lost"} ${v.seat}, ${month(v.at)}: see the result`} aria-haspopup="dialog"
-                onClick={(e) => { replay.stop(); setPinned(v.at + 86400000); onPick({ votes: [v], title: v.seat }, e.currentTarget); }}>
+                onClick={(e) => { stop(); setPinned(v.at + 86400000); onPick({ votes: [v], title: v.seat }, e.currentTarget); }}>
                 <Icon d={v.won ? "M5 13l4 4L19 7" : "M7 7l10 10M17 7L7 17"} />
               </button>
             ))}
@@ -288,14 +384,14 @@ export default function CareerPath({ path, ladder, person, onPick }) {
         </div>
       </div>
 
-      <div className="cg-now" data-side={chapter.side ?? undefined}>
+      <div className="cg-now" style={{ "--sc": tint }}>
         <p className="cg-now-when">
           <b>{said}</b>
           <span>{duration(iso(chapter.from), iso(chapter.to), path.to)}</span>
         </p>
         <div className="cg-now-what" data-many={posts.length > 1 ? "1" : "0"}>
           {posts.length ? posts.slice(0, 2).map((e) => (
-            <button key={`${e.title}-${e.start}`} type="button" className="cg-term" aria-haspopup="dialog" title="See what this job is" onClick={(ev) => { replay.stop(); onPick(e, ev.currentTarget); }}>
+            <button key={`${e.title}-${e.start}`} type="button" className="cg-term" aria-haspopup="dialog" title="See what this job is" onClick={(ev) => { stop(); onPick(e, ev.currentTarget); }}>
               <span>{e.title}</span><i aria-hidden="true">i</i>
             </button>
           )) : <b>{describe(chapter)}</b>}
@@ -305,15 +401,15 @@ export default function CareerPath({ path, ladder, person, onPick }) {
           <div className="cg-now-go">
             <button type="button" aria-label="Earlier" disabled={index === 0} onClick={() => jump(index - 1)}><Icon d="M15 5l-7 7 7 7" /></button>
             <button type="button" aria-label="Later" disabled={index === path.chapters.length - 1} onClick={() => jump(index + 1)}><Icon d="M9 5l7 7-7 7" /></button>
-            <button type="button" className="cg-play" onClick={() => { if (replay.at !== null) return replay.stop(); setPinned(null); replay.play(); }}>
-              <Icon d={replay.at === null ? "M7 4.500v15l12-7.500z" : "M6 5h4v14H6zM14 5h4v14h-4z"} fill />{replay.at === null ? "Replay" : "Stop"}
+            <button type="button" className="cg-play" onClick={() => { if (playing) return stop(); setPinned(null); play(); }}>
+              <Icon d={!playing ? "M7 4.500v15l12-7.500z" : "M6 5h4v14H6zM14 5h4v14h-4z"} fill />{!playing ? "Replay" : "Stop"}
             </button>
           </div>
         )}
       </div>
 
       <div className="cg-under">
-        {sides.length > 0 && <p className="cg-key">{sides.map((k) => <span key={k} data-side={k}>{SIDE[k]}</span>)}</p>}
+        {shownParties.length > 0 && <p className="cg-key">Line colour: {shownParties.map((n) => <span key={n} style={{ "--sc": partyColourByName(n) }}>{n}</span>)}</p>}
         <p className="cg-tip">{many ? "Point or drag along the chart to move through the years. " : ""}Press a tick, a post or any entry to read about it.</p>
         {ladder.other.length > 0 && (
           <button type="button" className="cg-other" aria-expanded={openKey === "other"} aria-controls={rankId("other")} onClick={() => toggle("other")}>
@@ -323,7 +419,7 @@ export default function CareerPath({ path, ladder, person, onPick }) {
       </div>
       {[...ladder.steps, { key: "other", label: "Other posts in Parliament or the party", items: ladder.other }].map((s) => (openKey === s.key || closingKey === s.key) && (
         <SlidePanel key={s.key} id={rankId(s.key)} aria-label={`${s.label}: the entries`} open={openKey === s.key} from={openKey === s.key ? from : 0} onGone={dropClosing}>
-          <div className="cg-panel"><h4>{s.key === "mp" ? "Seats held" : s.label}</h4><Entries items={s.items} onPick={onPick} /></div>
+          <div className="cg-panel"><h4>{s.key === "mp" ? "Seats held" : s.label}</h4><Entries items={s.items} onPick={onPick} colourOf={(e) => (e.start ? colourAt(ms(e.start)) : undefined)} /></div>
         </SlidePanel>
       ))}
     </div>
@@ -332,11 +428,11 @@ export default function CareerPath({ path, ladder, person, onPick }) {
 
 const WHO = { gov: "Government", opp: "Opposition", party: "Party" };
 
-export function Entries({ items, onPick }) {
+export function Entries({ items, onPick, colourOf }) {
   return (
     <ul className="cg-list">
       {items.map((e, i) => (
-        <li key={`${e.title}-${e.when}-${i}`} data-mark={e.mark} data-side={e.side === "seat" ? undefined : e.side}>
+        <li key={`${e.title}-${e.when}-${i}`} data-mark={e.mark} style={colourOf ? { "--tc": colourOf(e) } : undefined}>
           <button type="button" aria-haspopup="dialog" onClick={(ev) => onPick(e, ev.currentTarget)}>
             <b>{e.title}</b>
             {e.sub && <span>{e.sub}</span>}

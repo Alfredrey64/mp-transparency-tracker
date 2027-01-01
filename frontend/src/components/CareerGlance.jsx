@@ -85,7 +85,7 @@ export default function CareerGlance({ summary, detail, person, now, lede = [], 
     const below = all?.length ? Math.round((all.filter((n) => Math.floor(n) < commons.value).length / all.length) * 100) : null;
     const value = commons.head.replace(/ in the Commons$/, "");
     facts.push({
-      key: "time", ask: "Time as an MP", colour: "#3563E9", value, items: [...commons.items, ...(lords?.items ?? [])],
+      key: "time", ask: "Time as an MP", colour: "#6B55D6", value, items: [...commons.items, ...(lords?.items ?? [])],
       sub: all?.length ? (commons.value > typical ? `Longer than ${below}% of MPs sitting now` : `The typical MP has served ${typical} years`) : commons.line,
       art: all?.length ? <span className="cg-meter"><i style={{ width: `${Math.max(4, below)}%` }} /></span> : <span className="cg-meter"><i style={{ width: "100%" }} /></span>,
     });
@@ -124,14 +124,14 @@ export default function CareerGlance({ summary, detail, person, now, lede = [], 
           <h3>{say}</h3>
           <p>{sub}</p>
         </div>
-        {path && <CareerPath path={path} ladder={ladder} person={person} onPick={pick} />}
+        {path && <CareerPath path={path} ladder={ladder} person={person} parties={detail.p} onPick={pick} />}
         <Facts facts={facts} onPick={pick} />
       </div>
       {picked && (
         <Suspense fallback={null}>
           {picked.event
             ? <RolePopup event={picked.event} person={person.name} now={now} onClose={shut} returnFocusRef={opener} />
-            : <ElectionPopup title={picked.title} votes={picked.votes} parties={detail.p} person={person.name} memberId={person.parliament_member_id} onClose={shut} returnFocusRef={opener} />}
+            : <ElectionPopup title={picked.title} votes={picked.votes} parties={detail.p} person={person.name} memberId={person.parliament_member_id} photo={person.thumbnail_url} onClose={shut} returnFocusRef={opener} />}
         </Suspense>
       )}
     </section>

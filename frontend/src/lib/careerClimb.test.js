@@ -96,6 +96,15 @@ describe("careerPath", () => {
     expect(c.votes.find((v) => !v.won)).toMatchObject({ seat: "Testford" });
     expect(c.votes.some((v) => v.won && v.seat === "Otherton" && new Date(v.at).getFullYear() === 2014)).toBe(true);
   });
+  it("starts a new chapter when they change party, without moving the line", () => {
+    const c = careerPath(detail({
+      s: [["Testford", "2019-12-12", null, 1]],
+      h: [["2019-12-12", null]],
+      p: [["Conservative", "2019-12-12", "2024-02-24"], ["Independent", "2024-02-24", "2024-03-11"], ["Reform UK", "2024-03-11", null]],
+    }), NOW);
+    expect(c.chapters.map((x) => x.party)).toEqual(["Conservative", "Independent", "Reform UK"]);
+    expect(c.spells).toHaveLength(1);
+  });
   it("has nothing to draw for someone who never sat", () => {
     expect(careerPath(detail({}), NOW)).toBe(null);
   });

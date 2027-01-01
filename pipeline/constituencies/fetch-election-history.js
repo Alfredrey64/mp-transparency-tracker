@@ -7,6 +7,9 @@
 // 2. Files each seat's results under the name of today's constituency with the same name, and writes
 //    frontend/src/data/electionHistory.json for the Elections tab on a constituency's page and the compare page.
 //
+// 3. Also writes each year's candidate names to frontend/src/data/electionNames/<year>.json, in the same order as the votes,
+//    for the result box on an MP's Career tab. They are kept apart so the pages that only need the votes stay small.
+//
 // Worth being clear about its limit, because the pages are too: the 2024 boundaries redrew many seats, so an older result is
 // for the old seat of that name, not exactly the same ground as today's. Seats with no old seat of the same name (new in 2024,
 // or renamed) simply have no history.
@@ -22,6 +25,7 @@ import { normaliseConstituencyName } from "./constituencyData.js";
 import { fetchRetry } from "../shared/httpFetch.js";
 
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "frontend", "src", "data", "electionHistory.json");
+const NAMES = path.join(path.dirname(OUT), "electionNames");
 const EXPORT = "https://candidates.democracyclub.org.uk/data/export_csv/";
 const ELECTIONS = [["parl.2010-05-06", 2010], ["parl.2015-05-07", 2015], ["parl.2017-06-08", 2017], ["parl.2019-12-12", 2019]];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -93,6 +97,7 @@ const pct = (x) => Math.round(x * 1000) / 10;
 async function main() {
   const parties = {};
   const bySeat = {};
+  const names = {};
   for (const [id, year] of ELECTIONS) {
     console.log(`${year}...`);
     const [head, ...rows] = parseCsv(await getText(`${EXPORT}?election_id=${id}&field_group=results`)).filter((r) => r.length > 5);
@@ -101,13 +106,13 @@ async function main() {
       if (i < 0) throw new Error(`column not found: ${name}`);
       return i;
     };
-    const c = { label: col("post_label"), ballot: col("ballot_paper_id"), party: col("party_name"), votes: col("votes_cast"), electorate: col("total_electorate"), turnout: col("turnout_reported") };
+    const c = { label: col("post_label"), name: col("person_name"), ballot: col("ballot_paper_id"), party: col("party_name"), votes: col("votes_cast"), electorate: col("total_electorate"), turnout: col("turnout_reported") };
     const seats = new Map();
     for (const r of rows) {
       const votes = Number(r[c.votes]);
       if (!Number.isFinite(votes) || r[c.votes] === "") continue;
       if (!seats.has(r[c.ballot])) seats.set(r[c.ballot], { label: r[c.label], electorate: Number(r[c.electorate]) || null, turnout: Number(r[c.turnout]) || null, cands: [] });
-      seats.get(r[c.ballot]).cands.push({ party: r[c.party], votes });
+      seats.get(r[c.ballot]).cands.push({ party: r[c.party], name: r[c.name], votes });
     }
     let n = 0;
     for (const s of seats.values()) {
@@ -121,6 +126,7 @@ async function main() {
         p: pct((cands[0].votes - cands[1].votes) / total),
         c: cands.slice(0, 6).map((x) => { const p = party(x.party); if (p.colour) parties[p.name] = p.colour; return [p.name, pct(x.votes / total), x.votes]; }),
       });
+      (names[year] ??= {})[normaliseConstituencyName(s.label)] = cands.slice(0, 6).map((x) => x.name);
       n++;
     }
     console.log(`  ${n} seats`);
@@ -128,6 +134,8 @@ async function main() {
   for (const list of Object.values(bySeat)) list.sort((a, b) => a.y - b.y);
   if (Object.keys(bySeat).length < 600) throw new Error(`only ${Object.keys(bySeat).length} seats have results`);
   fs.writeFileSync(OUT, `${JSON.stringify({ generatedAt: new Date().toISOString(), years: ELECTIONS.map((e) => e[1]), parties, bySeat })}\n`);
+  fs.mkdirSync(NAMES, { recursive: true });
+  for (const [year, seats] of Object.entries(names)) fs.writeFileSync(path.join(NAMES, `${year}.json`), `${JSON.stringify(seats)}\n`);
   console.log(`Saved ${path.relative(process.cwd(), OUT)}: ${Object.keys(bySeat).length} seats`);
 }
 

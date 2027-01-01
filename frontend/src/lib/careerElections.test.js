@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { partyOn, resultFor } from "./careerElections";
+import { memberFor, partyOn, resultFor } from "./careerElections";
 
 const history = { parties: { Labour: "d50000" }, bySeat: { "testford north": [{ y: 2017, t: 61, m: 300, p: 30, c: [["Labour", 60, 600], ["Conservative", 30, 300]] }] } };
 const current = { testford: { result: { date: "2024-07-04", majority: 100, majorityPct: 10, turnoutPct: 55, candidates: [{ name: "A Person", party: "Labour", colour: "d50000", votes: 500, share: 0.5 }] } } };
@@ -25,5 +25,23 @@ describe("resultFor", () => {
     const spells = [["Conservative", "2017-06-08", "2024-05-01"], ["Reform UK", "2024-05-02", null]];
     expect(partyOn(spells, "2019-12-12")).toBe("Conservative");
     expect(partyOn(spells, "2025-01-01")).toBe("Reform UK");
+  });
+});
+
+describe("memberFor", () => {
+  const members = [
+    { id: 1, name: "Mr Sam Jones", party: "Labour", colour: "d50000", seat: "testford" },
+    { id: 2, name: "Sam Jones", party: "Conservative", colour: "0063ba", seat: "elsewhere" },
+    { id: 3, name: "Alex Smith", party: "Labour", colour: "d50000", seat: "northby" },
+  ];
+
+  it("takes the one who held the seat, or else the one of the same party", () => {
+    expect(memberFor({ name: "Sam Jones", party: "Independent", seat: "Testford" }, members)).toBe(1);
+    expect(memberFor({ name: "Sam Jones", party: "Conservative", seat: "Southby" }, members)).toBe(2);
+  });
+
+  it("leaves a namesake of another party without a photograph", () => {
+    expect(memberFor({ name: "Alex Smith", party: "Green Party", seat: "Southby" }, members)).toBeNull();
+    expect(memberFor({ name: "Nobody Known", party: "Labour", seat: "Testford" }, members)).toBeNull();
   });
 });

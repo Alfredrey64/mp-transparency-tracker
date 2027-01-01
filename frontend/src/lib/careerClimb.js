@@ -1,5 +1,6 @@
 // How high an MP has climbed: every post Parliament records, sorted onto six ranks. The sorting goes by the post's title, so a new appointment lands on its step by itself. A title
 // that fits none (a party chair, a Deputy Speaker, a special envoy) is kept apart and listed, never guessed onto a step.
+import { partyAt } from "./careerElections";
 import { duration, mergeSeats, monthYear, ms } from "./careerTimeline";
 import { GOVERNMENTS } from "./governments";
 import { ELECTIONS } from "./pledgeWindow";
@@ -115,7 +116,7 @@ export function inPower(from, to) {
 }
 
 // The same record as a line through time, for the chart: how high they were in each stretch since they first sat in the Commons, and the elections along the way.
-// { from, to, spells: [{ from, to, rank, side, titles }], chapters: [{ …the same, and seat }], votes: [{ at, won, seat }] }; rank is null for time out of the Commons with no post.
+// { from, to, spells: [{ from, to, rank, side, titles }], chapters: [{ …the same, and seat and party }], votes: [{ at, won, seat }] }; rank is null for time out of the Commons with no post.
 // Null if they never sat.
 export function careerPath(detail, now = Date.now()) {
   const sat = (detail.h.length ? detail.h : mergeSeats(detail.s).map((s) => [s.start, s.end]))
@@ -135,7 +136,8 @@ export function careerPath(detail, now = Date.now()) {
 
   // the seats and parties have their own boundaries, so a chapter can say which they held at the time
   const places = detail.s.filter((r) => r[1]).map(([name, a, b]) => ({ name, a: ms(a), b: b ? ms(b) : now }));
-  const cuts = [...new Set([...marks, ...places.flatMap((r) => [r.a, r.b])])].filter((t) => t >= from && t <= now).sort((a, b) => a - b);
+  const moves = (detail.p ?? []).filter((r) => r[1]).map((r) => ms(r[1]));
+  const cuts = [...new Set([...marks, ...moves, ...places.flatMap((r) => [r.a, r.b])])].filter((t) => t >= from && t <= now).sort((a, b) => a - b);
   const parts = [];
   for (let i = 0; i + 1 < cuts.length; i++) {
     const [a, b] = [cuts[i], cuts[i + 1]];
@@ -145,7 +147,7 @@ export function careerPath(detail, now = Date.now()) {
     held.sort((x, y) => y.rank - x.rank || Number(x.side === "party") - Number(y.side === "party"));
     const rank = held.length ? held[0].rank : sat.some(([x, y]) => x <= mid && mid < y) ? 0 : null;
     const seat = places.find((r) => r.a <= mid && mid < r.b)?.name ?? null;
-    parts.push({ from: a, to: b, rank, side: held[0]?.side ?? null, titles: [...new Set(held.map((p) => p.title))], seat });
+    parts.push({ from: a, to: b, rank, side: held[0]?.side ?? null, titles: [...new Set(held.map((p) => p.title))], seat, party: partyAt(detail.p, mid) });
   }
   // A few weeks with no post recorded between two posts is not drawn as a drop to the backbenches: a reshuffle, or the dissolution before a general election.
   for (let i = 0; i < parts.length; i++) {
@@ -168,11 +170,11 @@ export function careerPath(detail, now = Date.now()) {
   for (let i = 1; i < parts.length; i++) {
     if (!parts[i].seat && parts[i].rank !== null && parts[i].to - parts[i].from < DISSOLVED) parts[i].seat = parts[i - 1].seat;
   }
-  // Chapters: one for each stretch in which their posts and seat stayed the same.
+  // Chapters: one for each stretch in which their posts, seat and party stayed the same.
   const chapters = [];
   for (const part of parts) {
     const last = chapters[chapters.length - 1];
-    const same = last && last.rank === part.rank && last.side === part.side && last.seat === part.seat && last.titles.join("|") === part.titles.join("|");
+    const same = last && last.rank === part.rank && last.side === part.side && last.seat === part.seat && last.party === part.party && last.titles.join("|") === part.titles.join("|");
     if (same) last.to = part.to;
     else chapters.push({ ...part });
   }

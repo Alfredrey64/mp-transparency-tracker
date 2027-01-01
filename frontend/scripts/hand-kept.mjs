@@ -78,6 +78,7 @@ export const AUTOMATIC = [
 
 // Files that are history, structure or wording that cannot go stale, or that carry their own date in CHECKED / `checked:` (the weekly check reads those separately).
 export const FIXED = [
+  /^electionNames\//, // who stood in past general elections, written with electionHistory by pipeline/constituencies/fetch-election-history.js
   /^sicCodes\.json$/, // Companies House's list of business codes, set by the 2007 standard classification
   /^(ageing|care|defence|education|health|inequality|transport|trust|brexit|devolution|energy)\.js$/, // the page's own CHECKED date is watched (45 days); inequality.js is also a row above
   /^(generalElection2024|spending2024|electionHistory|boundaryChanges|electionMargins|electionSeatNames|electionsHistory|electionLeaders|devolvedElectionLeaders|seatHexes|seatHexes2019|regionMap|constituencyPlaces|mayorMap|councilSeats|regionalProfile)\.(js|json)$/,
