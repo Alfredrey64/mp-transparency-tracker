@@ -1,12 +1,17 @@
 /** @jsxImportSource react */
+import { lazy, Suspense, useRef, useState } from "react";
 import { careerStrips } from "../lib/careerGlance";
-import { careerPath, climb } from "../lib/careerClimb";
-import { partyColourByName } from "../lib/careerTimeline";
+import { careerPath, climb, contests, contestsFor } from "../lib/careerClimb";
+import { ms, partyColourByName } from "../lib/careerTimeline";
 import { useBenchmarks } from "../lib/useBenchmarks";
 import { useOpenPanel } from "../lib/useOpenPanel";
 import CareerPath, { Entries } from "./CareerPath";
 import SlidePanel from "./SlidePanel";
 import "../career.css";
+
+// What the boxes say, and the records they read, are fetched when first pressed.
+const RolePopup = lazy(() => import("./RolePopup"));
+const ElectionPopup = lazy(() => import("./ElectionPopup"));
 
 const factId = (key) => `cg-fact-${key}`;
 const same = () => true;
@@ -25,7 +30,7 @@ function headline(ladder) {
 }
 
 // Four answers in one row, each drawn the same way: the question, the figure, a line about it and a small picture.
-function Facts({ facts }) {
+function Facts({ facts, onPick }) {
   const { openKey, closingKey, from, toggle, dropClosing } = useOpenPanel({ idFor: factId, sameRow: same, reveal: true });
   return (
     <div className="cg-facts">
@@ -43,7 +48,7 @@ function Facts({ facts }) {
       </ul>
       {facts.map((f) => (openKey === f.key || closingKey === f.key) && (
         <SlidePanel key={f.key} id={factId(f.key)} aria-label={`${f.ask}: the entries`} open={openKey === f.key} from={openKey === f.key ? from : 0} onGone={dropClosing}>
-          <div className="cg-panel" style={{ "--tc": f.colour }}><h4>{f.ask}</h4><Entries items={f.items} /></div>
+          <div className="cg-panel" style={{ "--tc": f.colour }}><h4>{f.heading ?? f.ask}</h4><Entries items={f.items} onPick={onPick} /></div>
         </SlidePanel>
       ))}
     </div>
@@ -59,6 +64,20 @@ export default function CareerGlance({ summary, detail, person, now, lede = [], 
   const ladder = climb(detail, now);
   const path = careerPath(detail, now);
   const { say, sub } = headline(ladder);
+  const [picked, setPicked] = useState(null);
+  const opener = useRef(null);
+  // a pressed tick brings its own vote; a seat brings the votes that filled it; anything else says what it was
+  const pick = (item, el) => {
+    opener.current = el;
+    const all = item.seat || item.lost ? contests(detail) : [];
+    if (item.votes) return setPicked(item);
+    if (item.lost) return setPicked({ title: item.lost.name, votes: all.filter((v) => !v.won && v.seat === item.lost.name && v.at === ms(item.lost.date)) });
+    if (!item.seat) return setPicked({ event: item.event });
+    const { name, start, end } = item.seat;
+    const votes = contestsFor(all, item.seat);
+    return setPicked(votes.length ? { title: name, votes } : { event: { kind: "seat", title: `MP for ${name}`, start, end } });
+  };
+  const shut = () => setPicked(null);
 
   const facts = [];
   if (commons) {
@@ -82,7 +101,7 @@ export default function CareerGlance({ summary, detail, person, now, lede = [], 
   }
   const sitting = committees.tags.filter((t) => t.current);
   facts.push({
-    key: "committees", ask: "Committees now", colour: "#0E8C9A", value: String(summary.committeesNow), items: committees.items,
+    key: "committees", ask: "Committees now", heading: "Every committee, current ones first", colour: "#0E8C9A", value: String(summary.committeesNow), items: committees.items,
     sub: sitting.length ? `${sitting[0].name}${sitting.length > 1 ? ` and ${sitting.length - 1} more` : ""}` : committees.items.length ? "None at the moment" : "None on record",
     art: <span className="cg-seg">{(committees.tags.length ? committees.tags.slice(0, 16) : [{}]).map((t, i) => <i key={i} data-on={t.current ? "1" : "0"} />)}</span>,
   });
@@ -105,9 +124,16 @@ export default function CareerGlance({ summary, detail, person, now, lede = [], 
           <h3>{say}</h3>
           <p>{sub}</p>
         </div>
-        {path && <CareerPath path={path} ladder={ladder} person={person} />}
-        <Facts facts={facts} />
+        {path && <CareerPath path={path} ladder={ladder} person={person} onPick={pick} />}
+        <Facts facts={facts} onPick={pick} />
       </div>
+      {picked && (
+        <Suspense fallback={null}>
+          {picked.event
+            ? <RolePopup event={picked.event} person={person.name} now={now} onClose={shut} returnFocusRef={opener} />
+            : <ElectionPopup title={picked.title} votes={picked.votes} parties={detail.p} person={person.name} memberId={person.parliament_member_id} onClose={shut} returnFocusRef={opener} />}
+        </Suspense>
+      )}
     </section>
   );
 }

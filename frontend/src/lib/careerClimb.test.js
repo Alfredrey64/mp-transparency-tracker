@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
-import { careerPath, climb, stepFor, STEPS, GENERAL_ELECTIONS } from "./careerClimb";
+import { careerPath, climb, stepFor, STEPS, GENERAL_ELECTIONS, inPower } from "./careerClimb";
 
 const at = (title, side) => { const i = stepFor(title, side); return i === null ? null : STEPS[i].key; };
 const detail = (more) => ({ h: [], s: [], p: [], g: [], o: [], x: [], c: [], l: [], lords: [], ...more });
@@ -114,5 +114,14 @@ describe("the list of general elections", () => {
     const big = [...starts].filter(([, n]) => n > 100).map(([day]) => day);
     expect(big.length).toBeGreaterThan(0);
     expect(big.filter((day) => !GENERAL_ELECTIONS.includes(day))).toEqual([]);
+  });
+});
+
+describe("inPower", () => {
+  it("names the party in office, with the coalition on its own and changes on polling day", () => {
+    const day = (t) => new Date(t).toISOString().slice(0, 10);
+    expect(inPower(Date.UTC(2005, 0, 1), Date.UTC(2026, 0, 1)).map((r) => [r.party, day(r.from)])).toEqual([
+      ["Labour", "2005-01-01"], ["Coalition", "2010-05-06"], ["Conservative", "2015-05-07"], ["Labour", "2024-07-04"],
+    ]);
   });
 });

@@ -1,6 +1,7 @@
 // How high an MP has climbed: every post Parliament records, sorted onto six ranks. The sorting goes by the post's title, so a new appointment lands on its step by itself. A title
 // that fits none (a party chair, a Deputy Speaker, a special envoy) is kept apart and listed, never guessed onto a step.
 import { duration, mergeSeats, monthYear, ms } from "./careerTimeline";
+import { GOVERNMENTS } from "./governments";
 import { ELECTIONS } from "./pledgeWindow";
 
 export const STEPS = [
@@ -44,13 +45,13 @@ const newest = (a, b) => Number(b.current) - Number(a.current) || (b.start ?? ""
 export function climb(detail, now = Date.now()) {
   const steps = STEPS.map((s) => ({ ...s, items: [] }));
   const other = [];
-  const entry = (title, sub, start, end, side) => ({ title, sub: sub || null, side, start, end: end || null, current: !end, when: `${monthYear(start)} to ${end ? monthYear(end) : "now"}`, length: duration(start, end, now) });
+  const entry = (title, sub, start, end, side, opens) => ({ title, sub: sub || null, side, start, end: end || null, current: !end, ...(opens ?? { event: { kind: side === "party" ? "other" : side, title, sub: sub || null, start, end: end || null } }), when: `${monthYear(start)} to ${end ? monthYear(end) : "now"}`, length: duration(start, end, now) });
   const place = (title, sub, start, end, side) => {
     if (!start) return;
     const at = stepFor(title, side);
     (at === null ? other : steps[at].items).push(entry(title, sub, start, end, side));
   };
-  for (const seat of mergeSeats(detail.s)) steps[0].items.push(entry(`MP for ${seat.name}`, null, seat.start, seat.end, "seat"));
+  for (const seat of mergeSeats(detail.s)) steps[0].items.push(entry(`MP for ${seat.name}`, null, seat.start, seat.end, "seat", { seat: { name: seat.name, start: seat.start, end: seat.end || null } }));
   for (const [post, dept, start, end] of detail.g) place(post, dept, start, end, "gov");
   for (const [post, dept, start, end] of detail.o) place(post, dept, start, end, "opp");
   for (const [post, start, end] of detail.x) place(post, null, start, end, "party");
@@ -65,6 +66,7 @@ export function climb(detail, now = Date.now()) {
 }
 
 const DAY = 24 * 60 * 60 * 1000;
+const COALITION = ["2010-05-06", "2015-05-07"];
 // A reshuffle or a new session can leave a few days with nothing recorded: a gap this short is not drawn as a drop back to the backbenches.
 const BLIP = 45 * DAY;
 // Parliament is dissolved for some weeks before a general election, so a gap this short between two spells is not time away from the Commons.
@@ -72,6 +74,45 @@ const DISSOLVED = 120 * DAY;
 
 // every general election since the longest-serving MP first sat; a test fails if the career data shows one that is missing here
 export const GENERAL_ELECTIONS = ["1970-06-18", "1974-02-28", "1974-10-10", "1979-05-03", "1983-06-09", "1987-06-11", "1992-04-09", ...Object.values(ELECTIONS).filter((d) => d > "1992-04-09")];
+
+// Every election they stood in, oldest first: [{ at, won, seat }]. A general election counts as won if they held a seat straight afterwards; a seat that began on
+// any other day was a by-election.
+export function contests(detail) {
+  const general = GENERAL_ELECTIONS.map(ms);
+  const seats = detail.s.filter((r) => r[1]).map(([seat, a, b]) => ({ seat, a: ms(a), b: b ? ms(b) : Infinity }));
+  const near = (x, y) => Math.abs(x - y) <= 3 * DAY;
+  return [
+    ...general.flatMap((g) => { const s = seats.find((r) => r.a <= g + 3 * DAY && r.b > g + 3 * DAY); return s ? [{ at: g, won: true, seat: s.seat }] : []; }),
+    ...seats.filter((r) => !general.some((g) => near(g, r.a))).map((r) => ({ at: r.a, won: true, seat: r.seat })),
+    ...detail.l.map(([seat, date]) => ({ at: ms(date), won: false, seat })),
+  ].sort((a, b) => a.at - b.at);
+}
+
+// The contests behind one spell in a seat.
+export function contestsFor(all, { name, start, end }) {
+  return all.filter((v) => v.won && v.seat === name && v.at >= ms(start) - 3 * DAY && (!end || v.at < ms(end)));
+}
+
+// Who was in government between two moments, for the strip under the chart: [{ from, to, party }]. The coalition is its own stretch, so a Liberal Democrat
+// minister of those years does not appear under another party's name. A change of party in office starts on polling day.
+export function inPower(from, to) {
+  const polls = GENERAL_ELECTIONS.map(ms);
+  const when = (y) => {
+    const t = Date.UTC(Math.floor(y), Math.round((y % 1) * 12), 1);
+    return polls.find((p) => Math.abs(p - t) < 40 * DAY) ?? t;
+  };
+  const runs = [];
+  const add = (party, at) => { if (runs[runs.length - 1]?.party !== party) runs.push({ party, at }); };
+  for (const g of GOVERNMENTS) {
+    const at = when(g.from);
+    if (at === ms(COALITION[0])) {
+      add("Coalition", at);
+      add(g.party, ms(COALITION[1]));
+    } else if (at > ms(COALITION[0]) && at < ms(COALITION[1])) continue;
+    else add(g.party, at);
+  }
+  return runs.map((r, i) => ({ party: r.party, from: Math.max(from, r.at), to: Math.min(to, runs[i + 1]?.at ?? to) })).filter((r) => r.to > r.from);
+}
 
 // The same record as a line through time, for the chart: how high they were in each stretch since they first sat in the Commons, and the elections along the way.
 // { from, to, spells: [{ from, to, rank, side, titles }], chapters: [{ …the same, and seat }], votes: [{ at, won, seat }] }; rank is null for time out of the Commons with no post.
@@ -145,14 +186,6 @@ export function careerPath(detail, now = Date.now()) {
     } else spells.push({ from: c.from, to: c.to, rank: c.rank, side: c.side, titles: c.titles });
   }
 
-  // a general election counts as won if they held a seat straight afterwards; a seat that began on any other day was a by-election
-  const general = GENERAL_ELECTIONS.map(ms);
-  const seats = detail.s.filter((r) => r[1]).map(([seat, a, b]) => ({ seat, a: ms(a), b: b ? ms(b) : Infinity }));
-  const near = (x, y) => Math.abs(x - y) <= 3 * DAY;
-  const votes = [
-    ...general.flatMap((g) => { const s = seats.find((r) => r.a <= g + 3 * DAY && r.b > g + 3 * DAY); return s ? [{ at: g, won: true, seat: s.seat }] : []; }),
-    ...seats.filter((r) => !general.some((g) => near(g, r.a))).map((r) => ({ at: r.a, won: true, seat: r.seat })),
-    ...detail.l.map(([seat, date]) => ({ at: ms(date), won: false, seat })),
-  ].filter((v) => v.at >= from - 3 * DAY && v.at <= now).sort((a, b) => a.at - b.at);
+  const votes = contests(detail).filter((v) => v.at >= from - 3 * DAY && v.at <= now);
   return { from, to: now, spells, chapters, votes };
 }

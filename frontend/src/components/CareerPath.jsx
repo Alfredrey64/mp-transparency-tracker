@@ -1,6 +1,7 @@
 /** @jsxImportSource react */
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { duration } from "../lib/careerTimeline";
+import { inPower } from "../lib/careerClimb";
+import { duration, ms } from "../lib/careerTimeline";
 import { useOpenPanel } from "../lib/useOpenPanel";
 import { useGo } from "./story/useGo";
 import FaceImg from "./FaceImg";
@@ -10,6 +11,8 @@ const SHORT = { mp: "Backbench", whip: "Whip", junior: "Junior", state: "Ministe
 const SIDE = { gov: "In government", opp: "In opposition", party: "Party post" };
 const COLOUR = { gov: "var(--gov)", opp: "var(--opp)", party: "var(--party)" };
 const PLAIN = "var(--plain)";
+const POWER = { Labour: "Labour government", Conservative: "Conservative government", Coalition: "Coalition government" };
+const WHO_IN = { Labour: "Labour in government", Conservative: "the Conservatives in government", Coalition: "a Conservative and Liberal Democrat coalition" };
 
 const rankId = (key) => `cg-rank-${key}`;
 const same = () => true;
@@ -103,7 +106,7 @@ function useReplay(chapters) {
 
 // The career as one line through time: along the bottom rank while a backbencher, stepping up for each post and back down when it ends.
 // Point at it, drag along it, use the arrows or press Replay, and the marker and the line of words underneath show what they were doing then.
-export default function CareerPath({ path, ladder, person }) {
+export default function CareerPath({ path, ladder, person, onPick }) {
   const { openKey, closingKey, from, toggle, dropClosing } = useOpenPanel({ idFor: rankId, sameRow: same, reveal: true });
   const [ref, go] = useGo(0.2);
   const field = useRef(null);
@@ -112,6 +115,7 @@ export default function CareerPath({ path, ladder, person }) {
   const [hover, setHover] = useState(null);
   const replay = useReplay(path.chapters);
   const gradient = useId();
+  const fade = useId();
 
   useLayoutEffect(() => {
     const el = field.current;
@@ -136,6 +140,13 @@ export default function CareerPath({ path, ladder, person }) {
   const level = y[chapter.rank ?? 0];
   const moved = shown < path.to;
   const many = path.chapters.length > 1;
+  // the posts behind the moment shown, each of which can be pressed
+  const entries = [...ladder.steps.slice(1).flatMap((s) => s.items), ...ladder.other];
+  const posts = chapter.titles.map((title) => {
+    const held = entries.filter((e) => e.title === title);
+    return held.find((e) => ms(e.start) < chapter.to && (!e.end || ms(e.end) > chapter.from)) ?? held[0];
+  }).filter(Boolean);
+  const where = [SIDE[chapter.side], chapter.seat && `MP for ${chapter.seat}`, posts.length > 2 && `${posts.length - 2} more`].filter(Boolean).join(", ");
 
   const moment = (e) => {
     const box = e.currentTarget.getBoundingClientRect();
@@ -173,6 +184,12 @@ export default function CareerPath({ path, ladder, person }) {
     return prev && c.rank > 0 && prev.rank === c.rank && prev.side === c.side && prev.titles.join() !== c.titles.join();
   }).reduce((out, c) => (out.length && x(c.from) - x(out[out.length - 1].from) < 14 ? out : [...out, c]), []);
 
+  // ticks for elections close together are nudged apart, so each can be seen and pressed
+  const gap = width < 420 ? 18 : 24;
+  const ticks = path.votes.map((v) => x(v.at));
+  for (let i = 1; i < ticks.length; i++) ticks[i] = Math.max(ticks[i], ticks[i - 1] + gap);
+  for (let i = ticks.length - 1; i >= 0; i--) ticks[i] = Math.min(ticks[i], i === ticks.length - 1 ? width : ticks[i + 1] - gap);
+
   // the year goes under each election, where there is room for it
   const labels = [];
   let last = -100;
@@ -184,6 +201,7 @@ export default function CareerPath({ path, ladder, person }) {
   }
   if (!labels.length || labels[0].at > 38) labels.unshift({ key: "start", at: 0, text: year(path.from) });
 
+  const power = inPower(path.from, path.to).map((g) => ({ ...g, left: x(g.from), wide: x(g.to) - x(g.from) }));
   const sides = ["gov", "opp", "party"].filter((k) => path.spells.some((s) => s.side === k));
   const said = `${month(chapter.from)} to ${chapter.to === path.to ? "now" : month(chapter.to)}`;
 
@@ -201,6 +219,7 @@ export default function CareerPath({ path, ladder, person }) {
             </li>
           )).reverse()}
           <li className="cg-ranks-votes" aria-hidden="true">Elections</li>
+          <li className="cg-ranks-gov" aria-hidden="true">In power</li>
         </ol>
         <div className="cg-plot">
           <div
@@ -229,9 +248,17 @@ export default function CareerPath({ path, ladder, person }) {
                   <linearGradient id={gradient} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={width} y2="0">
                     {colours.map(([at, colour], i) => <stop key={i} offset={Math.min(1, Math.max(0, at))} style={{ stopColor: colour }} />)}
                   </linearGradient>
+                  <linearGradient id={`${fade}-down`} x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stopColor="#fff" stopOpacity="1" />
+                    <stop offset="1" stopColor="#fff" stopOpacity="0.16" />
+                  </linearGradient>
+                  {/* the shading under the line is strongest just below it and fades towards the bottom row */}
+                  <mask id={fade} maskUnits="userSpaceOnUse" x="0" y="0" width={width} height={total}>
+                    <rect x="0" y="0" width={width} height={total} fill={`url(#${fade}-down)`} />
+                  </mask>
                 </defs>
                 {path.spells.filter((s) => s.rank === null).map((s) => <line key={s.from} className="cg-away" x1={x(s.from)} x2={x(s.to)} y1={y[0]} y2={y[0]} />)}
-                {lines.map((l) => <path key={`a-${l.key}`} d={l.area} fill={`url(#${gradient})`} className="cg-area" />)}
+                {lines.map((l) => <path key={`a-${l.key}`} d={l.area} fill={`url(#${gradient})`} mask={`url(#${fade})`} className="cg-area" />)}
                 {/* the gradient has no height of its own on a flat line, which is why it is drawn in the chart's units */}
                 {lines.map((l) => <path key={l.key} d={l.line} fill="none" stroke={`url(#${gradient})`} strokeWidth="6" strokeLinecap="round" />)}
                 {swaps.map((c) => <circle key={c.from} className="cg-swap" cx={x(c.from)} cy={y[c.rank]} r="4.500" style={{ stroke: COLOUR[c.side] }} />)}
@@ -241,14 +268,22 @@ export default function CareerPath({ path, ladder, person }) {
             <span className="cg-face" data-side={chapter.side ?? undefined} style={{ left: pct(shown), top: level }} aria-hidden="true"><Face person={person} /></span>
           </div>
           <div className="cg-votes">
-            {path.votes.map((v) => (
-              <button type="button" className="cg-vote" key={`${v.at}-${v.seat}`} data-won={v.won ? "1" : "0"} style={{ left: pct(v.at) }} title={`${v.won ? "Won" : "Lost"} ${v.seat}, ${month(v.at)}`}
-                aria-label={`${v.won ? "Won" : "Lost"} ${v.seat}, ${month(v.at)}`} onClick={() => { replay.stop(); setPinned(v.at + 86400000); }}>
+            {path.votes.map((v, i) => (
+              <button type="button" className="cg-vote" key={`${v.at}-${v.seat}`} data-won={v.won ? "1" : "0"} style={{ left: `${(ticks[i] / width) * 100}%` }} title={`${v.won ? "Won" : "Lost"} ${v.seat}, ${month(v.at)}: see the result`}
+                aria-label={`${v.won ? "Won" : "Lost"} ${v.seat}, ${month(v.at)}: see the result`} aria-haspopup="dialog"
+                onClick={(e) => { replay.stop(); setPinned(v.at + 86400000); onPick({ votes: [v], title: v.seat }, e.currentTarget); }}>
                 <Icon d={v.won ? "M5 13l4 4L19 7" : "M7 7l10 10M17 7L7 17"} />
               </button>
             ))}
             {labels.map((l) => <span key={l.key} data-edge={l.at < 14 ? "start" : undefined} style={{ left: `${(l.at / width) * 100}%` }}>{l.text}</span>)}
             <span data-edge="end" style={{ left: "100%" }}>Now</span>
+          </div>
+          <div className="cg-gov" role="img" aria-label={`In power: ${power.map((g) => `${WHO_IN[g.party]} from ${year(g.from)}`).join(", then ")}`}>
+            {power.map((g) => (
+              <span key={g.from} data-party={g.party} style={{ left: `${(g.left / width) * 100}%`, width: `${(g.wide / width) * 100}%` }} title={`${POWER[g.party]}, ${month(g.from)} to ${g.to === path.to ? "now" : month(g.to)}`}>
+                {g.wide >= 150 ? POWER[g.party] : g.wide >= 82 ? (g.party === "Conservative" ? "Conservative" : g.party) : g.wide >= 34 ? { Labour: "Lab", Conservative: "Con", Coalition: "Coal." }[g.party] : ""}
+              </span>
+            ))}
           </div>
         </div>
       </div>
@@ -258,10 +293,14 @@ export default function CareerPath({ path, ladder, person }) {
           <b>{said}</b>
           <span>{duration(iso(chapter.from), iso(chapter.to), path.to)}</span>
         </p>
-        <p className="cg-now-what">
-          <b>{describe(chapter)}</b>
-          <span>{[SIDE[chapter.side], chapter.seat && `MP for ${chapter.seat}`].filter(Boolean).join(", ")}</span>
-        </p>
+        <div className="cg-now-what" data-many={posts.length > 1 ? "1" : "0"}>
+          {posts.length ? posts.slice(0, 2).map((e) => (
+            <button key={`${e.title}-${e.start}`} type="button" className="cg-term" aria-haspopup="dialog" title="See what this job is" onClick={(ev) => { replay.stop(); onPick(e, ev.currentTarget); }}>
+              <span>{e.title}</span><i aria-hidden="true">i</i>
+            </button>
+          )) : <b>{describe(chapter)}</b>}
+          <span className="cg-now-where">{where}</span>
+        </div>
         {many && (
           <div className="cg-now-go">
             <button type="button" aria-label="Earlier" disabled={index === 0} onClick={() => jump(index - 1)}><Icon d="M15 5l-7 7 7 7" /></button>
@@ -275,7 +314,7 @@ export default function CareerPath({ path, ladder, person }) {
 
       <div className="cg-under">
         {sides.length > 0 && <p className="cg-key">{sides.map((k) => <span key={k} data-side={k}>{SIDE[k]}</span>)}</p>}
-        {many && <p className="cg-tip">Point or drag along the chart to move through the years.</p>}
+        <p className="cg-tip">{many ? "Point or drag along the chart to move through the years. " : ""}Press a tick, a post or any entry to read about it.</p>
         {ladder.other.length > 0 && (
           <button type="button" className="cg-other" aria-expanded={openKey === "other"} aria-controls={rankId("other")} onClick={() => toggle("other")}>
             {ladder.other.length === 1 ? "One other post" : `${ladder.other.length} other posts`} off this ladder
@@ -284,7 +323,7 @@ export default function CareerPath({ path, ladder, person }) {
       </div>
       {[...ladder.steps, { key: "other", label: "Other posts in Parliament or the party", items: ladder.other }].map((s) => (openKey === s.key || closingKey === s.key) && (
         <SlidePanel key={s.key} id={rankId(s.key)} aria-label={`${s.label}: the entries`} open={openKey === s.key} from={openKey === s.key ? from : 0} onGone={dropClosing}>
-          <div className="cg-panel"><h4>{s.key === "mp" ? "Seats held" : s.label}</h4><Entries items={s.items} /></div>
+          <div className="cg-panel"><h4>{s.key === "mp" ? "Seats held" : s.label}</h4><Entries items={s.items} onPick={onPick} /></div>
         </SlidePanel>
       ))}
     </div>
@@ -293,14 +332,17 @@ export default function CareerPath({ path, ladder, person }) {
 
 const WHO = { gov: "Government", opp: "Opposition", party: "Party" };
 
-export function Entries({ items }) {
+export function Entries({ items, onPick }) {
   return (
     <ul className="cg-list">
       {items.map((e, i) => (
         <li key={`${e.title}-${e.when}-${i}`} data-mark={e.mark} data-side={e.side === "seat" ? undefined : e.side}>
-          <b>{e.title}</b>
-          {e.sub && <span>{e.sub}</span>}
-          <span className="cg-when">{WHO[e.side] && <i>{WHO[e.side]}</i>}{e.when}{e.length ? `, ${e.length}` : ""}{e.current && <em>Current</em>}</span>
+          <button type="button" aria-haspopup="dialog" onClick={(ev) => onPick(e, ev.currentTarget)}>
+            <b>{e.title}</b>
+            {e.sub && <span>{e.sub}</span>}
+            <span className="cg-when">{WHO[e.side] && <i>{WHO[e.side]}</i>}{e.when}{e.length ? `, ${e.length}` : ""}{e.current && <em>Current</em>}</span>
+            <i className="cg-go" aria-hidden="true" />
+          </button>
         </li>
       ))}
     </ul>
