@@ -26,9 +26,11 @@
 
 /* ---- the mix ---- */
 .gl-bar { display: flex; gap: 2px; height: 52px; border-radius: 12px; overflow: hidden; background: var(--c-paper-sunk); }
-.gl-seg { flex-basis: 0; min-width: 3px; display: grid; place-items: center; transform-origin: left center; transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), flex-grow 0.8s; transition-delay: calc(var(--i) * 70ms); }
+.gl-seg { container-type: inline-size; flex-basis: 0; min-width: 3px; display: grid; place-items: center; transform-origin: left center; transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), flex-grow 0.8s; transition-delay: calc(var(--i) * 70ms); }
 .gl-seg span { font: 800 13px/1 "Figures", "Public Sans", system-ui, sans-serif; color: #fff; font-style: normal; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
 .gl-seg[data-fuel="solar"] span, .gl-seg[data-fuel="other"] span { color: #1B2438; text-shadow: none; }
+/* A figure shows only where its own segment is wide enough for it; the list underneath always has every one. */
+@container (max-width: 31px) { .gl-seg span { display: none; } }
 .gl:not([data-go="1"]) .gl-seg { transform: scaleX(0); transition: none; }
 .gl-legend { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 18px; }
 .gl-legend li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; gap: 8px; font: 600 14px/1.3 "Figures", "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
