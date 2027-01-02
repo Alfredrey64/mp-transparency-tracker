@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2027-01-01T12:09:32.717Z",
-  "succeededCount": 73,
-  "totalCount": 76,
+  "generatedAt": "2027-01-02T11:18:15.943Z",
+  "succeededCount": 75,
+  "totalCount": 78,
   "sources": [
     {
       "label": "Financial interests",
@@ -61,6 +61,10 @@
     },
     {
       "label": "By-elections",
+      "succeeded": true
+    },
+    {
+      "label": "By-election results",
       "succeeded": true
     },
     {
@@ -141,7 +145,7 @@
     },
     {
       "label": "Other elected representatives (police, mayors, devolved members)",
-      "succeeded": true
+      "succeeded": false
     },
     {
       "label": "Party leaders and portraits (Party History page)",
@@ -185,7 +189,7 @@
     },
     {
       "label": "Statutory instruments",
-      "succeeded": false
+      "succeeded": true
     },
     {
       "label": "Backbench bills and early day motions",
@@ -217,6 +221,10 @@
     },
     {
       "label": "Register of consultant lobbyists",
+      "succeeded": true
+    },
+    {
+      "label": "Lobbying firms' profiles",
       "succeeded": true
     },
     {
