@@ -1,10 +1,11 @@
 /** @jsxImportSource react */
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import codes from "../data/sicCodes.json";
 import { noOwners, onFile, owners, standing, summary, yearsSince, clientWord } from "../lib/lobbyFirm";
 import { companyFacts } from "../lib/companyFacts";
 import { formatDate } from "../lib/format";
+import { lobbyPerson, personInitials } from "../lib/lobbyPeople";
 import { useDialog } from "../lib/useDialog";
 import { useExit } from "../lib/useExit";
 import CloseX from "./CloseX";
@@ -18,6 +19,16 @@ const ICONS = {
   code: "M12 3l8 3v6c0 4.800-3.200 8-8 9.500C7.200 20 4 16.800 4 12V6zM8.500 12l2.500 2.500 4.500-5",
 };
 const Glyph = ({ d }) => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
+
+// A person's picture where there is a checked one, and their initials where there is not.
+function Who({ found, name }) {
+  const [broken, setBroken] = useState(false);
+  return (
+    <span className="lfb-face" aria-hidden="true">
+      {found && !broken ? <img src={found.photo} alt="" width="52" height="52" decoding="async" onError={() => setBroken(true)} /> : personInitials(name)}
+    </span>
+  );
+}
 
 // The box that opens from a firm on the Paid lobbyists page: who owns and runs it, what it does, how it operates and who it lobbied for in the latest quarter.
 //   firm: its saved profile; mark: the picture or initials drawn on its card; investigation: the Registrar's case about it, if the page tells one.
@@ -36,6 +47,8 @@ export default function LobbyFirmBox({ name, firm, since, focus, kind, colour, m
   const facts = companyFacts(company);
   const business = onFile(company, codes);
   const place = firm?.quarter ? standing(clients.length, allCounts) : null;
+  // one credit for each picture, however many ways the person's name is written
+  const credits = [...new Map([...runners.map(([n]) => n), ...held.map((o) => o.name)].map((n) => [lobbyPerson(name, n), n]).filter(([p]) => p).map(([p, n]) => [p.photo, [n, p]])).values()];
   const stats = !firm ? [] : [
     firm.quarter && { icon: "clients", value: clients.length, label: `${clients.length === 1 ? "client" : "clients"} declared, ${firm.quarter}` },
     company?.made && { icon: "age", value: Math.max(0, yearsSince(company.made)), label: "years since the company was set up" },
@@ -75,9 +88,12 @@ export default function LobbyFirmBox({ name, firm, since, focus, kind, colour, m
                 <ul className="lfb-owners">
                   {held.map((o) => (
                     <li key={o.name}>
-                      <b>{o.name}</b>
-                      <span>{o.holds}</span>
-                      {o.above && <span className="lfb-above">{o.above}</span>}
+                      <Who found={lobbyPerson(name, o.name)} name={o.name} />
+                      <span className="lfb-who">
+                        <b>{o.name}</b>
+                        <span>{o.holds}</span>
+                        {o.above && <span className="lfb-above">{o.above}</span>}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -86,7 +102,7 @@ export default function LobbyFirmBox({ name, firm, since, focus, kind, colour, m
                 <p className="mp-small">
                   The company the firm gives as its own is {company.name}{facts[0] ? `, registered in ${facts[0].value}` : ""}.
                   {facts.find((f) => f.label === "Kind of company") ? ` ${facts.find((f) => f.label === "Kind of company").value}: ${facts.find((f) => f.label === "Kind of company").note[0].toLowerCase()}${facts.find((f) => f.label === "Kind of company").note.slice(1)}` : ""}
-                  {company.status ? ` Companies House lists its status as ${company.status.replace(/-/g, " ")}.` : ""}
+                  {company.status ? ` Its status is recorded as ${company.status.replace(/-/g, " ")}.` : ""}
                 </p>
               )}
             </section>
@@ -96,9 +112,19 @@ export default function LobbyFirmBox({ name, firm, since, focus, kind, colour, m
             <section>
               <h3>Who runs it</h3>
               <ul className="lfb-people">
-                {runners.map(([person, role]) => <li key={`${person}-${role}`}><b>{person}</b>{role && <span>{role}</span>}</li>)}
+                {runners.map(([person, role]) => (
+                  <li key={`${person}-${role}`}>
+                    <Who found={lobbyPerson(name, person)} name={person} />
+                    <span className="lfb-who"><b>{person}</b>{role && <span>{role}</span>}</span>
+                  </li>
+                ))}
               </ul>
               {more > 0 && <p className="mp-small">And {more} more.</p>}
+              {credits.length > 0 && (
+                <p className="mp-small lfb-credit">
+                  Pictures: {credits.map(([n, p], i) => <span key={n}>{i > 0 && "; "}<a href={p.page} target="_blank" rel="noreferrer">{n}<Away /></a>, {p.credit}</span>)}.
+                </p>
+              )}
             </section>
           )}
 
@@ -106,7 +132,7 @@ export default function LobbyFirmBox({ name, firm, since, focus, kind, colour, m
             <section>
               <h3>What it does and how it works</h3>
               {focus && <p>{focus}.</p>}
-              {business.length > 0 && <p>Business on file at Companies House: {business.join("; ")}.</p>}
+              {business.length > 0 && <p>Line of business: {business.join("; ")}.</p>}
               <ul className="lfb-how">
                 <li>A client pays it, and it speaks to ministers or permanent secretaries on that client’s behalf. That is what the register is for.</li>
                 <li>Every three months it must name the clients it did this for, or say it had none.</li>

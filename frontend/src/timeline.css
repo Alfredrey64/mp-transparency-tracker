@@ -70,3 +70,4 @@
 :where([data-theme="dark"]) .tl-node b { color: color-mix(in srgb, var(--ea) 32%, var(--c-ink)); }
 :where([data-theme="dark"]) .tl-party { color: color-mix(in srgb, var(--cc) 32%, var(--c-ink)); }
 :where([data-theme="dark"]) .tl-result { color: color-mix(in srgb, var(--cc) 36%, var(--c-ink)); }
+@media (max-width: 480px) { .tl-tabs { max-width: 100%; } .tl-tabs button { padding: 10px 11px; font-size: 13.5px; } }

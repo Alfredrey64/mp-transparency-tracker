@@ -29,8 +29,8 @@ export const owners = (company) => (company?.owners ?? []).map((o) => ({
 
 // Why there is no owner to name.
 export function noOwners(firm) {
-  if (!firm.company) return "The register gives no company number that matches a Companies House record, so this site cannot say who owns it.";
-  return "Companies House lists no single person or company controlling more than a quarter of it. A company with shares traded on a stock market does not have to list one.";
+  if (!firm.company) return "The register gives no company number that matches a company record, so this site cannot say who owns it.";
+  return "No single person or company is listed as controlling more than a quarter of it. A company with shares traded on a stock market does not have to list one.";
 }
 
 export const yearsSince = (iso, today = new Date()) => {
@@ -56,10 +56,10 @@ export function summary({ name, firm, since, focus }) {
   out.push(`${name} is paid by clients to lobby government ministers for them, and has been on the official register since ${since}.`);
   if (focus) out.push(`What it is generally known for: ${focus[0].toLowerCase()}${focus.slice(1)}.`);
   const who = owners(firm.company);
-  if (who.length) out.push(`Companies House names ${list(who.map((o) => o.name))} as controlling it.`);
+  if (who.length) out.push(`${list(who.map((o) => o.name))} ${who.length === 1 ? "controls" : "control"} it.`);
   if (firm.quarter) out.push(firm.clients.length ? `It declared ${clientWord(firm.clients.length)} for ${firm.quarter}.` : `The register lists no clients for it for ${firm.quarter}.`);
   return out;
 }
 
-// The business the company has on file, in Companies House's own words.
-export const onFile = (company, codes) => (company?.codes ?? []).map((c) => codes[c]).filter(Boolean);
+// The business the company has on file, in the official classification's words, with its one abbreviation ("not elsewhere classified") written out.
+export const onFile = (company, codes) => (company?.codes ?? []).map((c) => codes[c]?.replace(/\s*n\.e\.c\.?/i, " (not listed elsewhere)").replace(/\.$/, "")).filter(Boolean);

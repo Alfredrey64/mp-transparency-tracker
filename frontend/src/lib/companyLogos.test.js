@@ -6,6 +6,7 @@ import { COMPANY_DOMAINS, NO_LOGO, logoFor, logoSlug } from "./companyLogos";
 import { FOUND } from "./companyDomainsFound";
 import { LOGO_FILES } from "./companyLogoFiles";
 import { PAYER_DOMAINS, payerLogo } from "./payerLogos";
+import { ORG_DOMAINS, ORG_FILES, orgLogo } from "./orgLogos";
 
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "public", "logos");
 
@@ -17,7 +18,8 @@ describe("company logos", () => {
   it("only maps companies and payers to a website, and every saved file belongs to one of them", () => {
     const found = Object.entries(FOUND.found).filter(([k]) => !NO_LOGO.has(k)).map(([, d]) => d);
     const payers = PAYER_DOMAINS.map(([, d]) => d);
-    const slugs = new Set([...Object.values(COMPANY_DOMAINS), ...payers, ...found].map(logoSlug));
+    const orgs = ORG_DOMAINS.map(([, d]) => d);
+    const slugs = new Set([...Object.values(COMPANY_DOMAINS), ...payers, ...orgs, ...found].map(logoSlug));
     for (const slug of Object.keys(LOGO_FILES)) expect(slugs.has(slug), slug).toBe(true);
     for (const d of [...Object.values(COMPANY_DOMAINS), ...payers, ...found]) expect(d).toMatch(/^[a-z0-9.-]+\.[a-z]+$/);
   });
@@ -44,6 +46,15 @@ describe("company logos", () => {
     expect(payerLogo("GB News Ltd")).toEqual({ kind: "logo", src: "/logos/gbnews-com.png" });
     expect(payerLogo("Man Capital LLP")).toBeNull();
     expect(payerLogo("")).toBeNull();
+  });
+
+  it("lets the icon script read every organisation's website, and has the files it names", () => {
+    const text = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "orgLogos.js"), "utf8");
+    const read = [...text.slice(text.indexOf("ORG_DOMAINS = ["), text.indexOf("\n];")).matchAll(/", "([a-z0-9.-]+\.[a-z]+)"\]/g)].map((m) => m[1]);
+    expect(read).toEqual(ORG_DOMAINS.map(([, d]) => d));
+    for (const src of Object.values(ORG_FILES)) expect(fs.existsSync(path.join(dir, "..", src)), src).toBe(true);
+    expect(orgLogo("BBC")).toBe("/logos/bbc-co-uk.png");
+    expect(orgLogo("Nobody In Particular")).toBeNull();
   });
 
   it("keeps most of the best-known companies' icons", () => {

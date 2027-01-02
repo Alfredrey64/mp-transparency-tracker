@@ -6,6 +6,8 @@ import { IconMeeting, IconSearch } from "./icons";
 import Loading from "./Loading";
 import { FilterRow, FilterList } from "./MeetingFilters";
 import { Batches } from "./Unfold";
+import MeetingRanking from "./MeetingRanking";
+import { glide } from "../lib/scrollBehavior";
 import { monthLabel, dayParts, shortDepartment, splitAttendees, tally, meetingsFrom, mainQuarter, longDate } from "../lib/meetingsView";
 
 // Every department's quarterly returns, collected daily from GOV.UK (pipeline/interests/fetch-ministerial-meetings.js).
@@ -89,9 +91,10 @@ function Meetings({ file }) {
   const [query, setQuery] = useState("");
   const [department, setDepartment] = useState(null);
   const [minister, setMinister] = useState(null);
+  const [org, setOrg] = useState(null);
   // How far down the list has been opened, for one search and set of filters: a new one starts from the top again.
   const [opened, setOpened] = useState({ view: "", n: PAGE });
-  const view = `${query}|${department}|${minister}`;
+  const view = `${query}|${department}|${minister}|${org?.key}`;
   const shown = opened.view === view ? opened.n : PAGE;
 
   const all = useMemo(() => meetingsFrom(file), [file]);
@@ -106,13 +109,16 @@ function Meetings({ file }) {
     return all.filter((m) => {
       if (department && m.department !== department) return false;
       if (minister && m.minister !== minister) return false;
+      if (org && !org.ids.has(m.id)) return false;
       return !q || `${m.minister} ${m.organisation} ${m.purpose}`.toLowerCase().includes(q);
     });
-  }, [all, query, department, minister]);
+  }, [all, query, department, minister, org]);
   const inMonth = useMemo(() => Object.fromEntries(tally(filtered, (m) => monthLabel(m.date))), [filtered]);
 
-  const filtering = Boolean(query || department || minister);
-  const clear = () => { setQuery(""); setDepartment(null); setMinister(null); };
+  const filtering = Boolean(query || department || minister || org);
+  const clear = () => { setQuery(""); setDepartment(null); setMinister(null); setOrg(null); };
+  // one organisation from the ranking: the other filters are cleared so the number shown matches the number promised
+  const choose = (next) => { clear(); setOrg(next); if (next) window.setTimeout(() => document.getElementById("mm-list")?.scrollIntoView({ behavior: glide(), block: "start" }), 0); };
   const maxMinister = byMinister[0]?.[1] ?? 0;
   const maxDepartment = byDepartment[0]?.[1] ?? 0;
   const count = (n) => n.toLocaleString("en-GB");
@@ -133,7 +139,9 @@ function Meetings({ file }) {
         ]}
       />
 
-      <div className="mm-wrap">
+      <MeetingRanking meetings={all} chosen={org?.key ?? null} onChoose={choose} />
+
+      <div className="mm-wrap" id="mm-list" style={{ scrollMarginTop: "calc(var(--header-h, 64px) + 12px)" }}>
       <div className="mm-layout">
         <aside className="mm-side">
           {usual && (
@@ -188,7 +196,7 @@ function Meetings({ file }) {
           <div style={{ ...text, fontSize: 13.5, margin: "18px 0 6px", minHeight: 22 }} aria-live="polite">
             {filtering ? (
               <>
-                Showing {count(filtered.length)} of {count(all.length)} meetings.{" "}
+                Showing {count(filtered.length)} of {count(all.length)} meetings{org ? ` with ${org.name}` : ""}.{" "}
                 <button onClick={clear} style={{ background: "none", border: "none", padding: 0, font: "inherit", color: COLORS.ink, fontWeight: 600, textDecoration: "underline", cursor: "pointer" }}>
                   Clear filters
                 </button>

@@ -10,7 +10,7 @@
 .rd-timer { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, #8A5C9E, #E0A84A); transform-origin: left; animation: rdTime 7s linear both; }
 @keyframes rdTime { from { transform: scaleX(0); } }
 
-.rd-scene { --door: clamp(120px, 21cqw, 190px); --gap: clamp(10px, 2cqw, 22px); --slot: 112px; --band: 296px; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--door) minmax(0, 1fr); gap: var(--gap); align-items: stretch; }
+.rd-scene { --door: clamp(120px, 21cqw, 190px); --gap: clamp(10px, 2cqw, 22px); --slot: 112px; --band: 336px; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--door) minmax(0, 1fr); gap: var(--gap); align-items: stretch; }
 .rd { --door: clamp(120px, 21cqw, 190px); --gap: clamp(10px, 2cqw, 22px); }
 .rd-pass { position: relative; display: flex; flex-direction: column; border-radius: 22px; background: #fff; color: #1B2438; text-align: center; box-shadow: 0 22px 44px rgba(4, 9, 22, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.2); transition: opacity 0.5s ease, scale 0.6s var(--ease-spring); }
 .rd-pass[data-side="gov"] { --c: #6B3F86; } .rd-pass[data-side="pri"] { --c: #8A5A10; }
@@ -27,6 +27,12 @@
 .rd-hero[data-tone="orbit"] { --bg: radial-gradient(120% 130% at 88% 0%, #21599A, #061026 72%); --rule: #86D4FF; }
 .rd-art { flex: 1 1 0; align-self: center; width: 100%; min-height: 0; margin: 8px 0; color: var(--rule); opacity: 0.75; }
 .rd-art path { stroke-dasharray: 1 1; }
+/* the drawings with colour and moving parts of their own: at full strength, their moving lines never drawn on as dashes */
+.rd-art-full { opacity: 1; overflow: visible; }
+.rd-art path.rd-still { stroke-dasharray: none; }
+.rd-scene .rd-art path.rd-still { animation: none; stroke-dashoffset: 0; }
+.rd-scene .rd-art-full .rd-case { animation: rdCase 0.7s var(--ease-spring) 1s both; }
+@keyframes rdCase { from { opacity: 0; } }
 .rd-scene .rd-art path { animation: rdDraw 1.1s var(--ease-out) calc(0.1s + var(--i) * 0.07s) both; }
 @keyframes rdDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .rd-pass[data-side="pri"][data-filled="0"] .rd-art path { animation: none; stroke-dashoffset: 1; }
@@ -86,7 +92,13 @@
 /* before and after, line by line: the question sits under the door, its two answers under the two jobs */
 .rd-ledger { margin: clamp(14px, 2cqw, 20px) 0 0; display: grid; gap: 6px; }
 .rd-ledger > div { display: grid; grid-template-columns: minmax(0, 1fr) var(--door) minmax(0, 1fr); gap: var(--gap); align-items: stretch; }
-.rd-ledger dt { grid-column: 2; grid-row: 1; display: grid; place-items: center; font: 700 12.5px/1.3 "Public Sans", system-ui, sans-serif; color: #B9C6E4; text-align: center; text-wrap: balance; }
+/* the question is a label on a line that runs to both answers */
+.rd-ledger dt { grid-column: 2; grid-row: 1; display: flex; align-items: center; margin: 0 calc(-1 * var(--gap)); }
+.rd-ledger dt::before, .rd-ledger dt::after { content: ""; flex: 1 1 6px; min-width: 6px; height: 2px; }
+.rd-ledger dt::before { background: linear-gradient(90deg, rgba(199, 155, 224, 0.75), rgba(199, 155, 224, 0.2)); }
+.rd-ledger dt::after { background: linear-gradient(90deg, rgba(240, 190, 90, 0.2), rgba(240, 190, 90, 0.75)); }
+.rd-ledger dt span { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; background: #1B2848; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24), 0 6px 14px rgba(4, 9, 22, 0.35); font: 800 12px/1.25 "Public Sans", system-ui, sans-serif; color: #fff; text-align: center; text-wrap: balance; }
+.rd-ledger dt svg { flex: none; color: #FFD48A; }
 .rd-ledger dd { grid-row: 1; display: flex; align-items: center; justify-content: center; min-height: 46px; margin: 0; padding: 8px 14px; border-radius: 13px; font: 700 14px/1.35 "Public Sans", system-ui, sans-serif; text-align: center; text-wrap: balance; }
 .rd-ledger dd[data-side="gov"] { grid-column: 1; background: rgba(199, 155, 224, 0.15); box-shadow: inset 0 0 0 1px rgba(199, 155, 224, 0.32); color: #E7D6F4; }
 .rd-ledger dd[data-side="pri"] { grid-column: 3; position: relative; background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
@@ -119,7 +131,7 @@ html[data-calm="true"] .rd :is(.rd-art path, .rd-orgs li, .rd-pass-job) { animat
 @container rd (max-width: 660px) { .rd-verdict { flex-wrap: wrap; } .rd-read { margin-left: 48px; } .rd-carry ul { grid-template-columns: minmax(0, 1fr); } }
 /* on a narrow screen the two jobs stack, with the door between them, and the face crosses inside them */
 @container rd (max-width: 520px) {
-  .rd-scene { grid-template-columns: minmax(0, 1fr); --slot: 96px; --band: 272px; }
+  .rd-scene { grid-template-columns: minmax(0, 1fr); --slot: 96px; --band: 308px; }
   .rd-door { justify-self: center; width: 150px; height: 120px; }
   .rd-walker { display: none; }
   .rd-pass[data-side="pri"] .rd-slot img { opacity: 1; transition: opacity 0.4s ease; }
@@ -127,7 +139,7 @@ html[data-calm="true"] .rd :is(.rd-art path, .rd-orgs li, .rd-pass-job) { animat
   .rd[data-over="1"] .rd-pass[data-side="pri"] .rd-slot img { transition-delay: 0.9s; }
   .rd-pass-job { min-height: 0; }
   .rd-ledger > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  .rd-ledger dt { grid-column: 1 / -1; grid-row: 1; margin-top: 6px; }
+  .rd-ledger dt { grid-column: 1 / -1; grid-row: 1; margin: 6px 0 0; }
   .rd-ledger dd { grid-row: 2; padding: 8px; font-size: 13px; }
   .rd-ledger dd[data-side="pri"] { grid-column: 2; }
   .rd-read { margin-left: 0; width: 100%; justify-content: center; }

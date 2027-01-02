@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useActs } from "../../lib/useActs";
 import { showAnchor } from "../../lib/showAnchor";
 import { caseId } from "../../lib/caseId";
+import { TreasuryArt, ScienceArt, OrbitArt } from "./DoorDrawings";
 import "./stage.css";
 import "./door.css";
 
@@ -19,27 +20,28 @@ const Glyph = ({ d, size = 20 }) => <svg width={size} height={size} viewBox="0 0
 
 // Fine line drawings for the top of each side, all in one hand: what the place is, drawn rather than labelled.
 const DRAWINGS = {
-  // a government building: pediment, columns, steps and a flag
-  facade: ["M20 52 100 14l80 38z", "M28 58h144", "M40 62v52M52 62v52", "M74 62v52M86 62v52", "M114 62v52M126 62v52", "M148 62v52M160 62v52", "M24 118h152", "M14 126h172", "M100 14V3M100 3h16l-4 4 4 4h-16"],
   // a black front door with its fanlight, number and lamp, set in brickwork
   door: ["M62 126V40a38 38 0 0 1 76 0v86", "M72 126V48a28 28 0 0 1 56 0v78", "M72 50h56M100 20v30M80 28l20 22 20-22", "M96 92a4 4 0 1 0 8 0 4 4 0 1 0-8 0", "M50 126h100M44 134h112", "M14 44h36M14 60h24M14 76h36M14 92h24M14 108h36", "M150 44h36M162 60h24M150 76h36M162 92h24M150 108h36"],
   // office towers
   towers: ["M18 130V62h38v68", "M56 130V18l46 14v98", "M102 130V48h40v82", "M142 130V78h34v52", "M68 40v8M68 60v8M68 80v8M68 100v8M88 46v8M88 66v8M88 86v8M88 106v8", "M30 76h14M30 92h14M30 108h14M114 64h16M114 82h16M114 100h16M152 94h14M152 110h14", "M4 130h192"],
   // a newspaper, folded
   paper: ["M30 30h118v96H42a12 12 0 0 1-12-12z", "M148 50h22v64a12 12 0 0 1-12 12", "M46 46h86", "M46 60h40v32H46z", "M96 62h36M96 74h36M96 86h36", "M46 104h86M46 114h62"],
-  // a satellite circling the earth
-  orbit: ["M100 40a34 34 0 1 0 0 68 34 34 0 1 0 0-68z", "M68 66c18 8 46 8 64 0M68 84c18 8 46 8 64 0M100 40c-16 18-16 50 0 68M100 40c16 18 16 50 0 68", "M26 104C44 60 120 22 178 30", "M150 12l18 18M144 18l18 18M166 6l10 10-8 8-10-10z", "M138 24l10 10-8 8-10-10z"],
 };
-const Drawing = ({ kind }) => (
+const OWN = { treasury: TreasuryArt, science: ScienceArt, orbit: OrbitArt };
+const Drawing = ({ kind }) => {
+  const Own = OWN[kind];
+  if (Own) return <Own />;
+  return (
   <svg className="rd-art" viewBox="0 0 200 140" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     {DRAWINGS[kind].map((d, i) => <path key={i} d={d} pathLength="1" style={{ "--i": i }} />)}
   </svg>
-);
+  );
+};
 
 // Who is on each side of the door: the office left, and the organisations joined. A logo is shown only where the site holds the organisation's own.
 const ORGS = {
   "George Osborne": {
-    gov: { art: "facade", tone: "treasury", list: [{ name: "HM Treasury", what: "The government\u2019s finance ministry" }] },
+    gov: { art: "treasury", tone: "treasury", list: [{ name: "HM Treasury", what: "The government\u2019s finance ministry" }] },
     pri: { art: "towers", tone: "ink", list: [{ name: "BlackRock", what: "Investment manager", mark: "/logos/blackrock-com.png" }, { name: "Evening Standard", what: "London newspaper", mark: "/logos/standard-co-uk.png" }] },
   },
   "David Cameron": {
@@ -51,7 +53,7 @@ const ORGS = {
     pri: { art: "paper", tone: "mail", list: [{ name: "Daily Mail", what: "A national newspaper", mark: "/logos/dailymail-co-uk.png" }] },
   },
   "George Freeman MP": {
-    gov: { art: "facade", tone: "science", list: [{ name: "Science, Innovation and Technology", what: "A government department" }] },
+    gov: { art: "science", tone: "science", list: [{ name: "Science, Innovation and Technology", what: "A government department" }] },
     pri: { art: "orbit", tone: "orbit", list: [{ name: "A satellite-data firm", what: "Works with data gathered from space" }] },
   },
 };
@@ -86,9 +88,9 @@ function Side({ side, person, filled }) {
 
 // The same questions asked of both jobs, so the answers read straight across.
 const rows = (p) => [
-  ["When", p.years, p.started ? `From ${p.started}` : "After leaving office"],
-  ["Who pays", "Taxpayers", "The company"],
-  ["Who they answer to", "Parliament and the public", "Their employer"],
+  ["When", p.years, p.started ? `From ${p.started}` : "After leaving office", "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.500 2"],
+  ["Who pays", "Taxpayers", "The company", "M3 6h18v12H3zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM6 12h.1M18 12h.1"],
+  ["Who they answer to", "Parliament and the public", "Their employer", "M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20c0-4 2.500-6 6-6s6 2 6 6M17 11.500a3 3 0 1 0-1-5.800M17 14.500c2.500.4 4 2.200 4 5.500"],
 ];
 const VERDICT = { yes: "M8 12.500l2.800 2.800 5.200-5.800", part: "M12 7.500v5.500M12 16.500v.1", no: "M8.500 8.500l7 7M15.500 8.500l-7 7" };
 
@@ -138,9 +140,9 @@ export function Door({ people }) {
       </div>
 
       <dl className="rd-ledger" key={`l-${p.name}`}>
-        {rows(p).map(([term, was, now], i) => (
+        {rows(p).map(([term, was, now, icon], i) => (
           <div key={term} style={{ "--i": i }}>
-            <dt>{term}</dt>
+            <dt><span><Glyph d={icon} size={15} />{term}</span></dt>
             <dd data-side="gov"><span className="sr-only">In government: </span>{was}</dd>
             <dd data-side="pri"><span className="sr-only">At the company: </span><b>{now}</b></dd>
           </div>

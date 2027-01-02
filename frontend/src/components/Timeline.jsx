@@ -13,6 +13,8 @@ import { glide } from "../lib/scrollBehavior";
 import { FOLD } from "../lib/foldMotion";
 import { useTrackProgress } from "../lib/useTrackProgress";
 import FaceImg from "./FaceImg";
+import TimelineShort from "./TimelineShort";
+import { govId } from "../lib/governmentSpells";
 
 function PmAvatar({ name, color, size = 40 }) {
   const [loaded, setLoaded] = useState(false);
@@ -159,7 +161,7 @@ function GovernmentEntry({ entry, showTerm }) {
 
   return (
     <div
-      className="tl-card tl-gov" data-open={open ? "1" : "0"} style={{ "--cc": color }}
+      id={govId(entry)} className="tl-card tl-gov" data-open={open ? "1" : "0"} style={{ "--cc": color, scrollMarginTop: 120 }}
       onClick={toggle}
       {...keyboardActivate(toggle, { label: `${entry.pm}, ${entry.party}, ${entry.year}. ${open ? "Hide" : "Show"} the details`, expanded: open })}
     >
@@ -322,7 +324,8 @@ const eraStat = (era) => {
 };
 
 const TABS = [
-  { key: "timeline", label: "Full Timeline" },
+  { key: "short", label: "Short view" },
+  { key: "timeline", label: "In full" },
   { key: "pms", label: "Prime Ministers" },
 ];
 
@@ -350,12 +353,25 @@ function EraNav({ groups, idPrefix = "", onJump }) {
 }
 
 export default function Timeline() {
-  const [tab, setTab] = useState("timeline");
+  const [tab, setTab] = useState("short");
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
 
   function jumpTo(key) {
     document.getElementById(key)?.scrollIntoView({ behavior: glide(), block: "start" });
+  }
+
+  // From the short view to one government in the full one: a jump, not a scroll through thirty screens, and a glow so the eye finds it.
+  function see(government) {
+    setTab("timeline");
+    window.setTimeout(() => {
+      const card = document.getElementById(govId(government));
+      if (!card) return;
+      card.scrollIntoView({ block: "center" });
+      card.classList.add("anchor-flash");
+      card.focus({ preventScroll: true });
+      window.setTimeout(() => card.classList.remove("anchor-flash"), 2400);
+    }, 60);
   }
 
   return (
@@ -383,6 +399,8 @@ export default function Timeline() {
           </button>
         ))}
       </div>
+
+      {tab === "short" && <TimelineShort governments={SORTED_GOVERNMENTS} eras={ERAS} Face={PmAvatar} onPick={see} />}
 
       {tab === "timeline" && (
         <>

@@ -14,6 +14,8 @@ import { plainName } from "../../frontend/src/lib/plainName.js";
 import { exactMember, bareTitle, searchWords, peerByShortTitle } from "./memberFaces.js";
 
 const DATA = "frontend/src/data";
+// hand-checked matches for peers named by their own names (see the file)
+const PEERS = JSON.parse(fs.readFileSync("pipeline/people/peerNames.json", "utf8")).names;
 const OUT = `${DATA}/memberFaces.json`;
 
 const read = (file) => JSON.parse(fs.readFileSync(`${DATA}/${file}`, "utf8"));
@@ -39,6 +41,12 @@ async function search(words) {
   return (await res.json()).items.map((i) => i.value);
 }
 
+async function member(id) {
+  const res = await fetchRetry(`https://members-api.parliament.uk/api/Members/${id}`);
+  if (!res.ok) throw new Error(`Members answered ${res.status}`);
+  return (await res.json()).value;
+}
+
 // A peer is listed by Parliament under their title alone. The minister's own GOV.UK page gives that title.
 async function fromGovUk(plain) {
   const res = await fetchRetry(`https://www.gov.uk/api/content/government/people/${plain.replace(/[^a-z]+/g, "-")}`);
@@ -54,7 +62,7 @@ async function fromGovUk(plain) {
 const results = await mapLimit([...names], 4, async (name) => {
   const plain = plainName(name);
   try {
-    const hit = exactMember(plain, await search(plain)) ?? (await fromGovUk(plain));
+    const hit = PEERS[plain] ? await member(PEERS[plain]) : exactMember(plain, await search(plain)) ?? (await fromGovUk(plain));
     return hit ? { id: hit.id, colour: hit.latestParty?.backgroundColour ? `#${hit.latestParty.backgroundColour}` : null } : null;
   } catch { return undefined; }
 });

@@ -13,12 +13,18 @@ function payerDomains() {
   return [...text.slice(text.indexOf("PAYER_DOMAINS = ["), text.indexOf("\n];")).matchAll(/, "([a-z0-9.-]+\.[a-z]+)"\]/g)].map((m) => m[1]);
 }
 
+// The organisations ministers meet most (src/lib/orgLogos.js).
+function orgDomains() {
+  const text = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "src", "lib", "orgLogos.js"), "utf8");
+  return [...text.slice(text.indexOf("ORG_DOMAINS = ["), text.indexOf("\n];")).matchAll(/", "([a-z0-9.-]+\.[a-z]+)"\]/g)].map((m) => m[1]);
+}
+
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "public", "logos");
 fs.mkdirSync(dir, { recursive: true });
 const refresh = process.argv.includes("--refresh");
 // The hand-written sites, then those scripts/find-company-domains.mjs found (hand-written ones win for the same company).
 const foundOnly = Object.entries(FOUND.found).filter(([key]) => !COMPANY_DOMAINS[key] && !NO_LOGO.has(key)).map(([, domain]) => domain);
-const domains = [...new Set([...Object.values(COMPANY_DOMAINS), ...payerDomains(), ...foundOnly])];
+const domains = [...new Set([...Object.values(COMPANY_DOMAINS), ...payerDomains(), ...orgDomains(), ...foundOnly])];
 
 // The picture's kind and width from its first bytes: a PNG keeps its width at bytes 16 to 19; a JPEG's is in its first "start of frame" marker.
 function inspect(buf) {

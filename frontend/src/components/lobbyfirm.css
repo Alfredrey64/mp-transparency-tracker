@@ -18,11 +18,16 @@ button.st-firm:hover { border-color: color-mix(in srgb, var(--fc) 60%, var(--c-h
 .lfb-stats b { font: 800 30px/1 "Figures", "Newsreader", Georgia, serif; }
 .lfb-stats span { font: 600 12.5px/1.35 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); text-wrap: balance; }
 .lfb .lfb-owners { display: grid; gap: 8px; }
-.lfb-owners li { display: grid; gap: 2px; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--c-hairline); border-left: 4px solid var(--c); }
+.lfb-owners li { display: flex; align-items: center; gap: 13px; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--c-hairline); border-left: 4px solid var(--c); }
+.lfb-who { display: grid; gap: 2px; min-width: 0; }
+.lfb-face { flex: none; display: grid; place-items: center; width: 52px; height: 52px; overflow: hidden; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--c) 55%, var(--c-hairline)); background: linear-gradient(140deg, color-mix(in srgb, var(--c) 26%, var(--c-paper-card)), color-mix(in srgb, var(--c) 8%, var(--c-paper-card))); font: 800 16px/1 "Public Sans", system-ui, sans-serif; color: var(--c-ink); }
+.lfb-face img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.lfb-credit { margin-top: 10px; }
+.lfb-credit a { color: inherit; }
 .lfb-owners b { font: 800 15px/1.35 "Public Sans", system-ui, sans-serif; overflow-wrap: anywhere; }
 .lfb-owners span { font: 500 13.5px/1.45 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
-.lfb .lfb-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 8px; }
-.lfb-people li { display: grid; gap: 1px; padding: 9px 12px; border-radius: 12px; background: color-mix(in srgb, var(--c-ink) 5%, transparent); }
+.lfb .lfb-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 8px; }
+.lfb-people li { display: flex; align-items: center; gap: 11px; padding: 9px 12px 9px 9px; border-radius: 14px; background: color-mix(in srgb, var(--c-ink) 5%, transparent); }
 .lfb-people b { font: 700 14px/1.35 "Public Sans", system-ui, sans-serif; overflow-wrap: anywhere; }
 .lfb-people span { font: 500 12.5px/1.4 "Public Sans", system-ui, sans-serif; color: var(--c-ink-soft); }
 .lfb .lfb-how { display: grid; gap: 8px; margin-top: 10px; }

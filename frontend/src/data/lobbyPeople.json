@@ -1,0 +1,12 @@
+{
+  "about": "Pictures of people named in a lobbying firm's box. A person is listed only where an encyclopaedia article about them names the same firm, checked by hand, so that a namesake is never shown. Everyone else has their initials.",
+  "checkedOn": "2027-01-02",
+  "people": [
+    { "names": ["Andrew Lansley", "Andrew David Lansley", "Lord Andrew David Lansley"], "firms": ["Low Associates Limited"], "member": 123 },
+    { "names": ["James O'Shaughnessy", "James Richard O'Shaughnessy"], "firms": ["Newmarket Strategy Limited"], "member": 4545 },
+    { "names": ["Gary Sambrook", "Gary William Sambrook", "Gary SAMBROOK"], "firms": ["Gary Sambrook Consultancy Limited", "Walk Through Walls (OTTG) Limited"], "member": 4760 },
+    { "names": ["Alan Donnelly"], "firms": ["Sovereign Strategy Limited"], "photo": "/people/lobby/alan-donnelly.jpg", "credit": "European Parliament, via Wikimedia Commons", "page": "https://commons.wikimedia.org/wiki/File:Alan_Donnelly_1999.jpg" },
+    { "names": ["Conall McDevitt", "Conall Patrick McDevitt"], "firms": ["Hume Brophy Communications (UK) Ltd"], "photo": "/people/lobby/conall-mcdevitt.jpg", "credit": "IIEA, CC BY 4.0, cropped", "page": "https://commons.wikimedia.org/wiki/File:Conall_McDevitt_2017.jpg" },
+    { "names": ["Ibrahim Dogus"], "firms": ["SME4Labour Limited"], "photo": "/people/lobby/ibrahim-dogus.jpg", "credit": "Jwslubbock, CC BY-SA 4.0, cropped", "page": "https://commons.wikimedia.org/wiki/File:Ibrahim_Dogus_Bira.jpg" }
+  ]
+}

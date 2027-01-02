@@ -12,6 +12,10 @@ import DownloadCsvButton from "./DownloadCsvButton";
 import { WRITTEN_QUESTION_COLUMNS } from "../lib/exportColumns";
 import Loading from "./Loading";
 import FaceImg from "./FaceImg";
+import QuestionsByDepartment from "./QuestionsByDepartment";
+import { countByDepartment } from "../lib/departmentColour";
+import { fetchAllRows } from "../lib/supabasePagination";
+import { glide } from "../lib/scrollBehavior";
 import "../writtenquestions.css";
 
 const WINDOW_DAYS = 30;
@@ -30,7 +34,7 @@ function DepartmentDropdown({ value, options, onChange }) {
   }, [open]);
 
   const items = ["All", ...options];
-  const label = value === "All" ? "All departments" : value;
+  const label = value === "All" ? "All departments" : value.trim();
 
   return (
     <div ref={ref} style={{ position: "relative", width: "100%" }}>
@@ -90,7 +94,7 @@ function DepartmentDropdown({ value, options, onChange }) {
                     overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
                   }}
                 >
-                  {d === "All" ? "All departments" : d}
+                  {d === "All" ? "All departments" : d.trim()}
                 </motion.button>
               );
             })}
@@ -261,21 +265,39 @@ export default function WrittenQuestions({ onSelectPolitician, initialQuery = ""
 
   const politicianById = useMemo(() => new Map(politicians.map((p) => [p.id, p])), [politicians]);
 
-  const departments = useMemo(() => {
-    if (!rows) return [];
-    const counts = new Map();
-    for (const r of rows) {
-      if (!r.answering_body_name) continue;
-      counts.set(r.answering_body_name, (counts.get(r.answering_body_name) ?? 0) + 1);
-    }
-    return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([name]) => name);
-  }, [rows]);
+  // Every question of the last month, by department: only the two columns the chart needs, so reading all of them stays quick.
+  const [counts, setCounts] = useState(null);
+  useEffect(() => {
+    let off = false;
+    fetchAllRows(() => supabase.from("written_questions").select("answering_body_name,date_answered").order("id"))
+      .then((all) => { if (!off) setCounts(countByDepartment(all)); })
+      .catch(() => { if (!off) setCounts([]); });
+    return () => { off = true; };
+  }, []);
+  const departments = useMemo(() => (counts ?? []).map((d) => d.name), [counts]);
+  const total = useMemo(() => (counts ?? []).reduce((sum, d) => sum + d.total, 0), [counts]);
+
+  // The list holds the newest 1,000 questions. Choosing a department reads its own newest 1,000, and shows what is already here until they arrive.
   const [departmentFilter, setDepartmentFilter] = useState("All");
+  const [theirs, setTheirs] = useState({});
+  useEffect(() => {
+    if (departmentFilter === "All") return undefined;
+    let off = false;
+    supabase.from("written_questions").select("*").eq("answering_body_name", departmentFilter).order("date_tabled", { ascending: false })
+      .then(({ data, error }) => { if (!off && !error) setTheirs((t) => ({ ...t, [departmentFilter]: data ?? [] })); });
+    return () => { off = true; };
+  }, [departmentFilter]);
+  const source = departmentFilter === "All" ? rows : theirs[departmentFilter] ?? rows;
+  const inDepartment = counts?.find((d) => d.name === departmentFilter)?.total ?? null;
+  const choose = (name) => {
+    setDepartmentFilter(name);
+    if (name !== "All") window.setTimeout(() => document.getElementById("wq-list")?.scrollIntoView({ behavior: glide(), block: "start" }), 0);
+  };
 
   const filtered = useMemo(() => {
-    if (!rows) return [];
+    if (!source) return [];
     const q = query.trim().toLowerCase();
-    return rows.filter((r) => {
+    return source.filter((r) => {
       if (houseFilter !== "All" && r.house !== houseFilter) return false;
       if (departmentFilter !== "All" && r.answering_body_name !== departmentFilter) return false;
       if (statusFilter === "Answered" && !r.date_answered) return false;
@@ -283,7 +305,7 @@ export default function WrittenQuestions({ onSelectPolitician, initialQuery = ""
       if (q && !(`${r.asking_member_name} ${r.question_text} ${r.heading ?? ""}`.toLowerCase().includes(q))) return false;
       return true;
     });
-  }, [rows, query, houseFilter, departmentFilter, statusFilter]);
+  }, [source, query, houseFilter, departmentFilter, statusFilter]);
 
   return (
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: PAGE_PADDING }}>
@@ -304,7 +326,9 @@ export default function WrittenQuestions({ onSelectPolitician, initialQuery = ""
         hundreds of thousands of questions. Answers shown are the government's own words, unedited.
       </div>
 
-      <div style={{ position: "relative", maxWidth: 460, marginBottom: 20 }}>
+      <QuestionsByDepartment counts={counts} chosen={departmentFilter} onChoose={choose} days={WINDOW_DAYS} />
+
+      <div id="wq-list" style={{ position: "relative", maxWidth: 460, marginBottom: 20, scrollMarginTop: "calc(var(--header-h, 64px) + 12px)" }}>
         <span style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", color: COLORS.inkSoft, display: "flex" }}>
           <IconSearch size={15} />
         </span>
@@ -391,6 +415,11 @@ export default function WrittenQuestions({ onSelectPolitician, initialQuery = ""
 
       {filtered.length > 0 && (
         <div style={{ marginBottom: 14 }}>
+          <p style={{ margin: "0 0 10px", fontFamily: FONT_BODY, fontSize: 13, color: COLORS.inkSoft }}>
+            {departmentFilter === "All"
+              ? total > (rows?.length ?? 0) && `The list and search cover the newest ${rows.length.toLocaleString("en-GB")} of ${total.toLocaleString("en-GB")} questions. Choose a department to go further back.`
+              : inDepartment && `${departmentFilter.trim()}: ${inDepartment.toLocaleString("en-GB")} questions in the last ${WINDOW_DAYS} days${inDepartment > 1000 ? ", of which the newest 1,000 are listed here" : ""}.`}
+          </p>
           <DownloadCsvButton label={`Download these ${counted(filtered.length, "question and answer", "questions and answers")} (CSV)`} slug="written-questions" columns={WRITTEN_QUESTION_COLUMNS} rows={filtered} />
         </div>
       )}

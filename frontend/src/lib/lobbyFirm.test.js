@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { noOwners, owners, standing, stakeLine, summary, yearsSince } from "./lobbyFirm";
+import { noOwners, owners, standing, stakeLine, summary, yearsSince, onFile } from "./lobbyFirm";
 
 describe("a lobbying firm's box", () => {
   it("says what an owner holds, without inventing a figure", () => {
@@ -11,9 +11,12 @@ describe("a lobbying firm's box", () => {
     const [one] = owners({ owners: [{ name: "Holdco Ltd", shares: "50", above: ["A Person", "B Person"] }] });
     expect(one.above).toBe("Itself controlled by A Person and B Person.");
   });
+  it("writes out the classification's abbreviation and leaves no double full stop", () => {
+    expect(onFile({ codes: ["1", "2"] }, { 1: "Other business support service activities n.e.c.", 2: "Public relations." })).toEqual(["Other business support service activities (not listed elsewhere)", "Public relations"]);
+  });
   it("says why no owner can be named", () => {
     expect(noOwners({})).toMatch(/no company number/);
-    expect(noOwners({ company: { name: "X" } })).toMatch(/no single person or company/);
+    expect(noOwners({ company: { name: "X" } })).toMatch(/No single person or company/);
   });
   it("puts a client count in its place only near the top", () => {
     const all = [40, 30, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0];

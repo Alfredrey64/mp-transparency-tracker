@@ -32,18 +32,31 @@ export default function HeroChanges() {
                   <span className="hc-topic">{TOPICS[c.topic].label}</span>
                   <b>{c.title}</b>
                   {c.to && (
-                    <span className="hc-figs">
-                      {(c.measure ?? c.unit) && <span className="hc-measure">{c.measure ?? c.unit}</span>}
-                      <span className="hc-nums">
-                        {c.from ? (
-                          <>
-                            <span className="hc-was">{c.from}</span>
-                            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
-                            <span className="sr-only"> changing to </span>
-                          </>
-                        ) : null}
-                        <strong>{c.to}</strong>
+                    <span className="hc-figs" data-lone={c.from ? undefined : "1"}>
+                      <span className="hc-sum">
+                        {(c.measure ?? c.unit) && <span className="hc-measure">{c.measure ?? c.unit}</span>}
+                        <span className="hc-nums">
+                          {c.from ? (
+                            <>
+                              <span className="hc-was">{c.from}</span>
+                              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+                              <span className="sr-only"> changing to </span>
+                            </>
+                          ) : null}
+                          <strong>{c.to}</strong>
+                        </span>
                       </span>
+                      {/* a new sum with nothing before it leaves room beside it for who it is for */}
+                      {!c.from && c.who && (
+                        <span className="hc-reach">
+                          {c.bands && (
+                            <span className="hc-bands" aria-hidden="true">
+                              {[..."ABCDEFGH"].map((band, n) => <i key={band} data-on={band >= c.bands[0] && band <= c.bands[1] ? "1" : undefined} style={{ "--n": n }}>{band}</i>)}
+                            </span>
+                          )}
+                          <span>{c.who}</span>
+                        </span>
+                      )}
                     </span>
                   )}
                 </span>
